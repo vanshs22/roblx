@@ -26,7 +26,7 @@ The person only makes choices. You run every command and write every file. Expla
 3. **Gates are stops.** At a STOP, show the thing, ask, wait. "Just make it": pick your top idea and default voice, stop only at the stills.
 4. **Original work only.** Never reuse a line, joke, name or character from a reference video or from the engine's example scripts. `studio_check.py script` refuses any 5-word run that matches them. No game, platform or brand names in the script, captions, signs or title card (hashtags in the post text are the person's call).
 5. **Kid-safe.** Danger is weather, heights, dark woods, a shadow. Nobody is shown hurt; horror ends on a line, not on gore.
-6. **One render at a time.** Long commands run in the background with a log; check it every 2 minutes and tell the person the latest progress line. Never end your turn while a render runs.
+6. **One render at a time, through `studio/tools/render.sh`.** It clears a stale render lock, starts the render with the right environment and writes a log. Check the log every 2 minutes and tell the person the latest progress line. If the log says `WAIT: another render is running`, the lock is stale: run render.sh again, do not start more renders.
 7. **Every claim comes from a file you looked at or a number a script printed.** You cannot hear audio: say so, and say which sounds are where.
 
 ## Setup (first time)
