@@ -1,0 +1,6 @@
+upstream/
+node_modules/
+.venv/
+*.mp4
+*.zip
+__pycache__/
