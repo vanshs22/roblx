@@ -1,0 +1,632 @@
+{
+ "provider": "free",
+ "voice": "en-US-AnaNeural",
+ "duration": 31.565,
+ "lines": [
+  {
+   "index": 0,
+   "text": "In this town, every compliment makes you one inch taller.",
+   "start": 0,
+   "end": 2.476,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.04,
+     "end": 0.173
+    },
+    {
+     "word": "this",
+     "start": 0.181,
+     "end": 0.321
+    },
+    {
+     "word": "town,",
+     "start": 0.329,
+     "end": 0.571
+    },
+    {
+     "word": "every",
+     "start": 0.72,
+     "end": 0.946
+    },
+    {
+     "word": "compliment",
+     "start": 0.954,
+     "end": 1.36
+    },
+    {
+     "word": "makes",
+     "start": 1.368,
+     "end": 1.571
+    },
+    {
+     "word": "you",
+     "start": 1.579,
+     "end": 1.673
+    },
+    {
+     "word": "one",
+     "start": 1.681,
+     "end": 1.837
+    },
+    {
+     "word": "inch",
+     "start": 1.845,
+     "end": 2.032
+    },
+    {
+     "word": "taller.",
+     "start": 2.04,
+     "end": 2.376
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "text": "Say nice hat? Up an inch. Say great hair? Up an inch.",
+   "start": 2.556,
+   "end": 6.67,
+   "words": [
+    {
+     "word": "Say",
+     "start": 2.596,
+     "end": 2.776
+    },
+    {
+     "word": "nice",
+     "start": 2.784,
+     "end": 2.994
+    },
+    {
+     "word": "hat?",
+     "start": 3.002,
+     "end": 3.237
+    },
+    {
+     "word": "Up",
+     "start": 3.757,
+     "end": 3.89
+    },
+    {
+     "word": "an",
+     "start": 3.898,
+     "end": 3.983
+    },
+    {
+     "word": "inch.",
+     "start": 3.991,
+     "end": 4.28
+    },
+    {
+     "word": "Say",
+     "start": 4.819,
+     "end": 5.023
+    },
+    {
+     "word": "great",
+     "start": 5.03,
+     "end": 5.249
+    },
+    {
+     "word": "hair?",
+     "start": 5.257,
+     "end": 5.507
+    },
+    {
+     "word": "Up",
+     "start": 6.046,
+     "end": 6.179
+    },
+    {
+     "word": "an",
+     "start": 6.187,
+     "end": 6.273
+    },
+    {
+     "word": "inch.",
+     "start": 6.28,
+     "end": 6.569
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "text": "The baker is nine feet tall. Everyone loves his bread.",
+   "start": 6.75,
+   "end": 9.707,
+   "words": [
+    {
+     "word": "The",
+     "start": 6.79,
+     "end": 6.899
+    },
+    {
+     "word": "baker",
+     "start": 6.907,
+     "end": 7.196
+    },
+    {
+     "word": "is",
+     "start": 7.204,
+     "end": 7.329
+    },
+    {
+     "word": "nine",
+     "start": 7.337,
+     "end": 7.579
+    },
+    {
+     "word": "feet",
+     "start": 7.587,
+     "end": 7.79
+    },
+    {
+     "word": "tall.",
+     "start": 7.798,
+     "end": 8.063
+    },
+    {
+     "word": "Everyone",
+     "start": 8.584,
+     "end": 8.982
+    },
+    {
+     "word": "loves",
+     "start": 8.99,
+     "end": 9.193
+    },
+    {
+     "word": "his",
+     "start": 9.201,
+     "end": 9.334
+    },
+    {
+     "word": "bread.",
+     "start": 9.342,
+     "end": 9.607
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "text": "So nobody says nice things before noon.",
+   "start": 9.787,
+   "end": 11.709,
+   "words": [
+    {
+     "word": "So",
+     "start": 9.827,
+     "end": 9.999
+    },
+    {
+     "word": "nobody",
+     "start": 10.007,
+     "end": 10.343
+    },
+    {
+     "word": "says",
+     "start": 10.35,
+     "end": 10.561
+    },
+    {
+     "word": "nice",
+     "start": 10.569,
+     "end": 10.811
+    },
+    {
+     "word": "things",
+     "start": 10.819,
+     "end": 11.038
+    },
+    {
+     "word": "before",
+     "start": 11.046,
+     "end": 11.319
+    },
+    {
+     "word": "noon.",
+     "start": 11.327,
+     "end": 11.608
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "text": "I'm the shortest kid in town. I never flatter anyone.",
+   "start": 11.789,
+   "end": 14.704,
+   "words": [
+    {
+     "word": "I'm",
+     "start": 11.829,
+     "end": 11.993
+    },
+    {
+     "word": "the",
+     "start": 12.001,
+     "end": 12.056
+    },
+    {
+     "word": "shortest",
+     "start": 12.063,
+     "end": 12.431
+    },
+    {
+     "word": "kid",
+     "start": 12.438,
+     "end": 12.595
+    },
+    {
+     "word": "in",
+     "start": 12.602,
+     "end": 12.712
+    },
+    {
+     "word": "town.",
+     "start": 12.72,
+     "end": 13.009
+    },
+    {
+     "word": "I",
+     "start": 13.534,
+     "end": 13.612
+    },
+    {
+     "word": "never",
+     "start": 13.62,
+     "end": 13.877
+    },
+    {
+     "word": "flatter",
+     "start": 13.885,
+     "end": 14.221
+    },
+    {
+     "word": "anyone.",
+     "start": 14.229,
+     "end": 14.604
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "text": "Then the wind stole the mayor's crown. It landed on the statue, forty feet up.",
+   "start": 14.784,
+   "end": 18.726,
+   "words": [
+    {
+     "word": "Then",
+     "start": 14.824,
+     "end": 15.027
+    },
+    {
+     "word": "the",
+     "start": 15.035,
+     "end": 15.113
+    },
+    {
+     "word": "wind",
+     "start": 15.121,
+     "end": 15.347
+    },
+    {
+     "word": "stole",
+     "start": 15.355,
+     "end": 15.629
+    },
+    {
+     "word": "the",
+     "start": 15.637,
+     "end": 15.707
+    },
+    {
+     "word": "mayor's",
+     "start": 15.715,
+     "end": 16.012
+    },
+    {
+     "word": "crown.",
+     "start": 16.019,
+     "end": 16.34
+    },
+    {
+     "word": "It",
+     "start": 16.86,
+     "end": 16.993
+    },
+    {
+     "word": "landed",
+     "start": 17.001,
+     "end": 17.297
+    },
+    {
+     "word": "on",
+     "start": 17.305,
+     "end": 17.399
+    },
+    {
+     "word": "the",
+     "start": 17.407,
+     "end": 17.454
+    },
+    {
+     "word": "statue,",
+     "start": 17.462,
+     "end": 17.852
+    },
+    {
+     "word": "forty",
+     "start": 18.032,
+     "end": 18.266
+    },
+    {
+     "word": "feet",
+     "start": 18.274,
+     "end": 18.446
+    },
+    {
+     "word": "up.",
+     "start": 18.454,
+     "end": 18.626
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "text": "The ladder was twenty feet. Nobody could reach.",
+   "start": 18.806,
+   "end": 21.373,
+   "words": [
+    {
+     "word": "The",
+     "start": 18.846,
+     "end": 18.955
+    },
+    {
+     "word": "ladder",
+     "start": 18.963,
+     "end": 19.252
+    },
+    {
+     "word": "was",
+     "start": 19.26,
+     "end": 19.401
+    },
+    {
+     "word": "twenty",
+     "start": 19.409,
+     "end": 19.674
+    },
+    {
+     "word": "feet.",
+     "start": 19.682,
+     "end": 19.948
+    },
+    {
+     "word": "Nobody",
+     "start": 20.468,
+     "end": 20.819
+    },
+    {
+     "word": "could",
+     "start": 20.827,
+     "end": 20.96
+    },
+    {
+     "word": "reach.",
+     "start": 20.968,
+     "end": 21.273
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "text": "Then Juno looked at me. You're the bravest boy in town.",
+   "start": 21.453,
+   "end": 24.395,
+   "words": [
+    {
+     "word": "Then",
+     "start": 21.493,
+     "end": 21.704
+    },
+    {
+     "word": "Juno",
+     "start": 21.712,
+     "end": 22.001
+    },
+    {
+     "word": "looked",
+     "start": 22.009,
+     "end": 22.22
+    },
+    {
+     "word": "at",
+     "start": 22.227,
+     "end": 22.329
+    },
+    {
+     "word": "me.",
+     "start": 22.337,
+     "end": 22.524
+    },
+    {
+     "word": "You're",
+     "start": 23.045,
+     "end": 23.232
+    },
+    {
+     "word": "the",
+     "start": 23.24,
+     "end": 23.31
+    },
+    {
+     "word": "bravest",
+     "start": 23.318,
+     "end": 23.693
+    },
+    {
+     "word": "boy",
+     "start": 23.701,
+     "end": 23.865
+    },
+    {
+     "word": "in",
+     "start": 23.873,
+     "end": 23.998
+    },
+    {
+     "word": "town.",
+     "start": 24.006,
+     "end": 24.295
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "text": "I shot up like a rocket and grabbed the crown.",
+   "start": 24.475,
+   "end": 26.365,
+   "words": [
+    {
+     "word": "I",
+     "start": 24.515,
+     "end": 24.617
+    },
+    {
+     "word": "shot",
+     "start": 24.624,
+     "end": 24.843
+    },
+    {
+     "word": "up",
+     "start": 24.851,
+     "end": 24.96
+    },
+    {
+     "word": "like",
+     "start": 24.968,
+     "end": 25.101
+    },
+    {
+     "word": "a",
+     "start": 25.109,
+     "end": 25.148
+    },
+    {
+     "word": "rocket",
+     "start": 25.156,
+     "end": 25.492
+    },
+    {
+     "word": "and",
+     "start": 25.499,
+     "end": 25.585
+    },
+    {
+     "word": "grabbed",
+     "start": 25.593,
+     "end": 25.882
+    },
+    {
+     "word": "the",
+     "start": 25.89,
+     "end": 25.937
+    },
+    {
+     "word": "crown.",
+     "start": 25.945,
+     "end": 26.265
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "text": "Now compliments must be tiny. And the baker? He still hits his head on every door.",
+   "start": 26.445,
+   "end": 30.965,
+   "words": [
+    {
+     "word": "Now",
+     "start": 26.485,
+     "end": 26.68
+    },
+    {
+     "word": "compliments",
+     "start": 26.688,
+     "end": 27.157
+    },
+    {
+     "word": "must",
+     "start": 27.165,
+     "end": 27.352
+    },
+    {
+     "word": "be",
+     "start": 27.36,
+     "end": 27.446
+    },
+    {
+     "word": "tiny.",
+     "start": 27.454,
+     "end": 27.782
+    },
+    {
+     "word": "And",
+     "start": 28.302,
+     "end": 28.412
+    },
+    {
+     "word": "the",
+     "start": 28.419,
+     "end": 28.482
+    },
+    {
+     "word": "baker?",
+     "start": 28.49,
+     "end": 28.81
+    },
+    {
+     "word": "He",
+     "start": 29.349,
+     "end": 29.466
+    },
+    {
+     "word": "still",
+     "start": 29.474,
+     "end": 29.708
+    },
+    {
+     "word": "hits",
+     "start": 29.716,
+     "end": 29.896
+    },
+    {
+     "word": "his",
+     "start": 29.904,
+     "end": 30.013
+    },
+    {
+     "word": "head",
+     "start": 30.021,
+     "end": 30.224
+    },
+    {
+     "word": "on",
+     "start": 30.232,
+     "end": 30.373
+    },
+    {
+     "word": "every",
+     "start": 30.38,
+     "end": 30.599
+    },
+    {
+     "word": "door.",
+     "start": 30.607,
+     "end": 30.865
+    }
+   ]
+  }
+ ]
+}
