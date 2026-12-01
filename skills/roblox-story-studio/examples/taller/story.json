@@ -1,0 +1,660 @@
+{
+ "title": "In This Town, Every Compliment Makes You TALLER",
+ "format": "vertical",
+ "fps": 30,
+ "kind": "town",
+ "captions": false,
+ "caption": {
+  "words": 2,
+  "keyColors": [
+   "#ffd21f",
+   "#3fd04b",
+   "#ff5fb0",
+   "#39a7ff"
+  ],
+  "keyCase": "lower",
+  "y": 0.66
+ },
+ "music": "audio/bg.mp3",
+ "musicVolume": 0.12,
+ "voice": {
+  "provider": "free"
+ },
+ "narrator": "me",
+ "keys": [
+  "compliment",
+  "taller",
+  "inch",
+  "nine",
+  "noon",
+  "forty",
+  "bravest",
+  "rocket",
+  "crown"
+ ],
+ "cast": [
+  {
+   "name": "me",
+   "preset": "kid",
+   "why": "the shortest kid in town, never flatters",
+   "look": {
+    "skin": "#f5d0a9",
+    "scale": 0.8,
+    "top": {
+     "kind": "hoodie",
+     "color": "#e63946"
+    },
+    "pants": {
+     "kind": "jeans"
+    },
+    "hair": {
+     "style": "swept",
+     "color": "#2a1d17"
+    }
+   }
+  },
+  {
+   "name": "me2",
+   "preset": "kid",
+   "why": "the same boy after the compliment, tall",
+   "look": {
+    "skin": "#f5d0a9",
+    "scale": 1.4,
+    "top": {
+     "kind": "hoodie",
+     "color": "#e63946"
+    },
+    "pants": {
+     "kind": "jeans"
+    },
+    "hair": {
+     "style": "swept",
+     "color": "#2a1d17"
+    }
+   }
+  },
+  {
+   "name": "baker",
+   "preset": "chef",
+   "why": "the nine-foot baker everyone loves",
+   "look": {
+    "skin": "#f2c9a1",
+    "body": "chubby",
+    "scale": 1.4,
+    "top": {
+     "kind": "chef",
+     "color": "#f6f6f6",
+     "tie": "#d8322c"
+    },
+    "pants": {
+     "kind": "stripe",
+     "color": "#22242c"
+    },
+    "hair": {
+     "style": "none"
+    },
+    "wear": [
+     "chefhat",
+     "moustache"
+    ]
+   }
+  },
+  {
+   "name": "juno",
+   "preset": "sister",
+   "why": "the narrator's little sister",
+   "look": {
+    "skin": "#f5d0a9",
+    "scale": 0.8,
+    "top": {
+     "kind": "tee",
+     "color": "#ff5fb0"
+    },
+    "pants": {
+     "kind": "skirt",
+     "color": "#7d5bd6"
+    },
+    "hair": {
+     "style": "long",
+     "color": "#6b4226"
+    }
+   }
+  },
+  {
+   "name": "mayor",
+   "preset": "businessman",
+   "why": "the mayor who compliments everyone",
+   "look": {
+    "skin": "#efc49c",
+    "scale": 1.1,
+    "top": {
+     "kind": "suit",
+     "color": "#1f2a44",
+     "tie": "#f2c230"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#1f2a44"
+    },
+    "hair": {
+     "style": "slick",
+     "color": "#9a9aa0"
+    },
+    "wear": [
+     "tophat"
+    ]
+   }
+  }
+ ],
+ "places": [
+  {
+   "name": "the street",
+   "lines": [
+    1,
+    2
+   ],
+   "build": "world:market",
+   "theme": "sunny"
+  },
+  {
+   "name": "the bakery",
+   "lines": [
+    3,
+    10
+   ],
+   "build": "city:store",
+   "theme": "sunny"
+  },
+  {
+   "name": "the square",
+   "lines": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "build": "world:park",
+   "theme": "sunny"
+  }
+ ],
+ "sound": {
+  "bed": "none",
+  "music": -14
+ },
+ "beats": [
+  {
+   "line": "In this town, every compliment makes you one inch taller.",
+   "place": "the street",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "medium",
+     "who": [
+      "baker",
+      "mayor"
+     ],
+     "does": "the mayor points at the baker's hat and the baker beams with his arms up",
+     "face": {
+      "baker": "happy",
+      "mayor": "grin"
+     }
+    },
+    {
+     "on": "compliment",
+     "frame": "medium",
+     "who": [
+      "baker"
+     ],
+     "face": "shine",
+     "does": "the baker beams and hearts and sparkles rise above him",
+     "has": [
+      {
+       "thing": "stat badge",
+       "label": "HEIGHT",
+       "value": "+1 INCH"
+      }
+     ]
+    },
+    {
+     "on": "taller",
+     "frame": "low",
+     "who": [
+      "baker"
+     ],
+     "face": "grin",
+     "does": "sparkles burst around the baker as he stands proud"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "Say nice hat? Up an inch. Say great hair? Up an inch.",
+   "place": "the street",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "medium",
+     "who": [
+      "mayor"
+     ],
+     "does": "the mayor points at Juno's hair and gives a thumbs up",
+     "face": "smirk"
+    },
+    {
+     "on": "great",
+     "frame": "medium",
+     "who": [
+      "juno"
+     ],
+     "does": "Juno beams and hops onto her tiptoes as sparkles burst",
+     "face": "shine"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "The baker is nine feet tall. Everyone loves his bread.",
+   "place": "the bakery",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "baker",
+      "me"
+     ],
+     "does": "the giant baker holds up a cake and waves at the camera",
+     "face": {
+      "baker": "grin",
+      "me": "oh"
+     },
+     "has": [
+      {
+       "thing": "stat badge",
+       "label": "BAKER",
+       "value": "9 FT"
+      }
+     ]
+    },
+    {
+     "on": "Everyone",
+     "frame": "medium",
+     "who": [
+      "me",
+      "juno"
+     ],
+     "does": "the kids cheer and point up at the baker",
+     "face": {
+      "me": "happy",
+      "juno": "love"
+     }
+    },
+    {
+     "on": "bread",
+     "frame": "insert",
+     "who": [
+      "thing"
+     ],
+     "does": "a cake on the baker's tray",
+     "thing": "cake",
+     "owner": "baker"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "So nobody says nice things before noon.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "mayor",
+      "juno"
+     ],
+     "does": "the mayor and Juno clamp their hands over their mouths",
+     "face": {
+      "mayor": "worried",
+      "juno": "worried"
+     }
+    },
+    {
+     "on": "nice",
+     "frame": "medium",
+     "who": [
+      "me"
+     ],
+     "does": "the boy crosses his arms and shakes his head",
+     "face": "cool"
+    },
+    {
+     "on": "noon",
+     "frame": "wide",
+     "who": [
+      "mayor",
+      "juno",
+      "me"
+     ],
+     "face": {
+      "mayor": "worried",
+      "juno": "shy",
+      "me": "cool"
+     },
+     "does": "the crowd shuffles away from the bakery with hands over mouths"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "I'm the shortest kid in town. I never flatter anyone.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "me",
+      "baker"
+     ],
+     "does": "the tiny boy stands on tiptoe next to the huge baker",
+     "face": {
+      "me": "smirk",
+      "baker": "oh"
+     }
+    },
+    {
+     "on": "never",
+     "frame": "medium",
+     "who": [
+      "me"
+     ],
+     "does": "the boy folds his arms and looks away",
+     "face": "cool"
+    },
+    {
+     "on": "anyone",
+     "frame": "low",
+     "who": [
+      "baker"
+     ],
+     "face": "smirk",
+     "does": "the baker looks down and shrugs"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "Then the wind stole the mayor's crown. It landed on the statue, forty feet up.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "mayor",
+      "me",
+      "juno"
+     ],
+     "does": "the wind blows and the mayor grabs for his crown as it flies away",
+     "face": {
+      "mayor": "oh",
+      "me": "oh",
+      "juno": "scared"
+     }
+    },
+    {
+     "on": "crown",
+     "frame": "medium",
+     "who": [
+      "mayor"
+     ],
+     "face": "oh",
+     "does": "the mayor holds his golden crown up proudly as the wind pulls at it",
+     "has": [
+      {
+       "thing": "crown",
+       "hold": true
+      }
+     ]
+    },
+    {
+     "on": "statue",
+     "frame": "medium",
+     "who": [
+      "mayor",
+      "me"
+     ],
+     "does": "the mayor and the boy point up and gasp at the statue",
+     "face": {
+      "mayor": "scream",
+      "me": "stare"
+     }
+    },
+    {
+     "on": "forty",
+     "frame": "face",
+     "who": [
+      "mayor"
+     ],
+     "does": "the mayor grabs his head and yells",
+     "face": "scream"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "The ladder was twenty feet. Nobody could reach.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "mayor"
+     ],
+     "does": "the mayor jumps up high and trips",
+     "face": "sweat"
+    },
+    {
+     "on": "Nobody",
+     "frame": "medium",
+     "who": [
+      "baker"
+     ],
+     "does": "the baker stretches both arms up and shakes his head",
+     "face": "worried"
+    },
+    {
+     "on": "reach",
+     "frame": "top",
+     "who": [
+      "mayor",
+      "baker",
+      "juno"
+     ],
+     "does": "the mayor lies flat while the baker and Juno stretch up and fail",
+     "face": {
+      "mayor": "sad",
+      "baker": "worried",
+      "juno": "worried"
+     }
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "Then Juno looked at me. You're the bravest boy in town.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "two",
+     "who": [
+      "juno",
+      "me"
+     ],
+     "does": "Juno walks up and points at the boy",
+     "face": {
+      "juno": "smile",
+      "me": "oh"
+     }
+    },
+    {
+     "on": "bravest",
+     "frame": "medium",
+     "who": [
+      "juno"
+     ],
+     "does": "Juno spreads her arms with a warm smile and hearts rise",
+     "face": "love"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "I shot up like a rocket and grabbed the crown.",
+   "place": "the square",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "medium",
+     "who": [
+      "me"
+     ],
+     "does": "sparkles burst and the boy vanishes in a poof",
+     "face": "shock"
+    },
+    {
+     "on": "rocket",
+     "frame": "low",
+     "who": [
+      "me2"
+     ],
+     "does": "the tall boy appears with a poof and jumps up to grab the crown",
+     "face": "grin",
+     "has": [
+      {
+       "thing": "crown",
+       "hold": true
+      },
+      {
+       "thing": "stat badge",
+       "label": "HEIGHT",
+       "value": "+9 FT"
+      }
+     ]
+    },
+    {
+     "on": "key",
+     "frame": "wide",
+     "who": [
+      "me2",
+      "baker",
+      "mayor",
+      "juno"
+     ],
+     "does": "the crowd cheers as the tall boy towers over them holding the golden crown up high",
+     "face": {
+      "me2": "epic",
+      "baker": "oh",
+      "mayor": "oh",
+      "juno": "happy"
+     },
+     "has": [
+      {
+       "thing": "crown",
+       "hold": true
+      }
+     ]
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  },
+  {
+   "line": "Now compliments must be tiny. And the baker? He still hits his head on every door.",
+   "place": "the bakery",
+   "shots": [
+    {
+     "on": 0,
+     "frame": "wide",
+     "who": [
+      "juno",
+      "me2"
+     ],
+     "does": "the kids whisper tiny compliments to each other and giggle",
+     "face": {
+      "juno": "shy",
+      "me2": "grin"
+     }
+    },
+    {
+     "on": "tiny",
+     "frame": "medium",
+     "who": [
+      "juno"
+     ],
+     "face": "love",
+     "does": "Juno whispers a tiny compliment and a small heart pops over her head",
+     "has": [
+      {
+       "thing": "heart"
+      }
+     ]
+    },
+    {
+     "on": "baker",
+     "frame": "wide",
+     "who": [
+      "baker"
+     ],
+     "does": "the baker stands at the shop door and looks up at its low frame",
+     "face": "grin"
+    },
+    {
+     "on": "hits",
+     "frame": "medium",
+     "who": [
+      "baker"
+     ],
+     "does": "the baker's head hits the door frame, he staggers back and stars spin",
+     "face": "dizzy"
+    },
+    {
+     "on": "door",
+     "frame": "medium",
+     "who": [
+      "baker"
+     ],
+     "does": "the baker rubs his head and shrugs",
+     "face": "grin"
+    }
+   ],
+   "style": "town",
+   "scene": "taller"
+  }
+ ],
+ "taste": {
+  "theme": "sunny",
+  "look": {
+   "saturation": 1.4,
+   "contrast": 1.12,
+   "warmth": 0.35,
+   "brightness": 1.05,
+   "bloom": 1.4,
+   "bounce": 1.3,
+   "sun": 1.2
+  }
+ }
+}

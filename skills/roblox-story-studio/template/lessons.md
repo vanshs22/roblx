@@ -7,11 +7,22 @@ engine, a profile or a check, move it to "Built in". Delete a lesson that turned
 
 ## Open
 
-- Test story "compliment makes you taller" (2026-12-01): a `building:school:classroom` place gave `SEAT: npc sits beside the seat` CLIP lines in the stills. Evidence: stills/beat03.jpg. Try `room:classroom` or `"pieces": [...]` with `"only": true`, and fewer extras, then re-run stills. Fix not yet verified.
-- Same story: a `does` of "the baker grows taller" did not show growth in the stills (baker stayed normal size, beat02.jpg). A visible size change needs a `moves` or `custom/` effect (v3.8 api.md "Extras"), not words alone. Build one `grow` custom thing and reuse it.
-- Headless browser in containers: set `HOME` to a writable folder and launch with `--no-sandbox` (tools/setup_workspace.sh does both); otherwise `node setup.mjs` fails with `mkdir /root/.faceless-kit` or a crashpad error.
+- **Rule must be visible on a person in shot 1, not in a wide of tiny people.** First storyboard opened on a wide street with a lamp post across the baker; the 720p strip showed the rule unreadable for 1.5 s. Open on a `medium` of the one person the rule acts on, with a `stat badge` (`+1 INCH`). (taller, 2026-12-01)
+- **Size change needs scale contrast built into the cast, not the words.** `scale` is clamped 0.4..1.4. A hero at 0.8 and 1.4 barely read as different in a low shot. Use 0.62 for the small version and keep the big one at 1.4, and show both in one wide shot. (taller)
+- **A `does` that says "grows" shows nothing.** Use two cast entries (`me`, `me2`) swapped with `vanishes` / `appears`, plus a `stat badge` on the effect (`HEIGHT +9 FT`). (taller, strip-line9.jpg)
+- **Insert shots on a person's prop need `has`, not `thing` alone.** `thing: "crown"` with `who: ["thing"]` gave "nobody is in this shot"; a `medium` shot of the owner with `has: [{ "thing": "crown", "hold": true }]` passed. (taller)
+- **A walk verb in a shot that never moves triggers `CLIP: walks on the spot`.** Say where the person ends up, or use a verb that stays (`stands at the door`, `looks up`). (taller line 10, line 9)
+- **Engine `STAB` lines in the render log**: 28 `POP: scenery Mesh vanished mid-shot`, 10 crowd `JUMP`/`POP` in a 32 s story. They did not show in the sheets or strips. Unverified whether visible at full size; re-check when a shot has extras near the camera.
+- **Classroom seats:** `building:school:classroom` gave `SEAT: npc sits beside the seat`. Not fixed; prefer outdoor places for town stories until verified. (test story 1)
 
 ## Built in
 
+- **The `"look": {...}` key in story.json is ignored by plan-scene.** The knobs live under `"taste": { "theme", "look": {...} }`. Evidence: chroma stayed 17.9 with `look` and rose to 24.1 with `taste`. Studio docs now say `taste`.
+- **Grey ground kills colour.** `world:plaza`, `world:city`, `world:suburb` rendered mean chroma 12-20 whatever the theme; `world:park` and `world:meadow` rendered 40-56, `world:market` 30+. Pick the place from `data/profiles.json` `look_targets`; check with `frame_metrics.py` (GREY flag).
+- **Story first, landmark second.** `world:park` seeds one landmark (statue, gazebo, clock tower). Do not plan a clock tower in a park; look at the stills and write what the place has (a statue). Re-voice after changing a line.
+- **Cast schema:** per-person looks go in `cast[].look` (Classic options: `skin`, `scale`, `top`, `pants`, `hair`, `wear`, `body`), not at the top level of the cast entry (silently ignored). Only `faces` from `node lists.mjs faces` are valid (`cheer` is not).
+- **Free voice speed:** `voice.mjs make --speed 1.1` made the free voice slower (146 wpm); the free voice already starts at 1.5. Use `--speed 1.6` for about 207 wpm.
 - Caption key colour follows meaning, one coloured word per caption (reference-videos.md, point 3).
 - The first frame shows the rule on a person (reference-videos.md, point 1).
+- Headless browser in containers: HOME must be writable and the browser needs `--no-sandbox` (setup_workspace.sh does both).
+- `taste.mjs learn` returned `pace.shot 0.5` for every reference (it read 0 seconds with the bundled ffmpeg build); ignore the learned pace, use `data/profiles.json`. The measured `look` values are correct and stored in `data/profiles.json` `taste_look`.

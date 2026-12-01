@@ -1,8 +1,74 @@
 {
   "_source": "Measured: comedy from the v3.8 playbook (15 top shorts); town_short and town_long from the 6 reference videos (references/reference-videos.md). Ranges, not laws.",
-  "comedy":     { "wpm": [270, 320], "shots_per_10s": [9, 13], "mean_shot": [0.8, 1.1], "max_shot": 2.7, "median_sentence": [3, 8], "seconds": [15, 57] },
-  "town_short": { "wpm": [175, 250], "shots_per_10s": [8, 10], "mean_shot": [1.0, 1.3], "max_shot": 2.8, "median_sentence": [4, 8], "seconds": [5, 45] },
-  "town_long":  { "wpm": [210, 250], "shots_per_10s": [5.5, 10], "mean_shot": [1.0, 1.9], "max_shot": 6.7, "median_sentence": [5, 8], "seconds": [46, 130] },
+  "comedy": {
+    "wpm": [
+      270,
+      320
+    ],
+    "shots_per_10s": [
+      9,
+      13
+    ],
+    "mean_shot": [
+      0.8,
+      1.1
+    ],
+    "max_shot": 2.7,
+    "median_sentence": [
+      3,
+      8
+    ],
+    "seconds": [
+      15,
+      57
+    ]
+  },
+  "town_short": {
+    "wpm": [
+      175,
+      250
+    ],
+    "shots_per_10s": [
+      8,
+      10
+    ],
+    "mean_shot": [
+      1.0,
+      1.3
+    ],
+    "max_shot": 2.8,
+    "median_sentence": [
+      4,
+      8
+    ],
+    "seconds": [
+      5,
+      45
+    ]
+  },
+  "town_long": {
+    "wpm": [
+      210,
+      250
+    ],
+    "shots_per_10s": [
+      5.5,
+      10
+    ],
+    "mean_shot": [
+      1.0,
+      1.9
+    ],
+    "max_shot": 6.7,
+    "median_sentence": [
+      5,
+      8
+    ],
+    "seconds": [
+      46,
+      130
+    ]
+  },
   "limits": {
     "close_up_share_max": 0.4,
     "neutral_face_share_max": 0.15,
@@ -10,9 +76,116 @@
     "insert_per_20s_min": 1,
     "first_sentence_words_max": 22,
     "last_sentence_words_max": 16,
-    "short_sentence_share": [0.2, 0.45],
+    "short_sentence_share": [
+      0.2,
+      0.45
+    ],
     "copy_ngram": 5
   },
-  "banned_phrases": ["little did i know", "that's when i learned", "in a world where", "the moral", "and the lesson", "suddenly,"],
-  "banned_brands": ["roblox", "minecraft", "fortnite", "brookhaven", "adopt me", "youtube", "tiktok", "mrbeast", "robux"]
+  "banned_phrases": [
+    "little did i know",
+    "that's when i learned",
+    "in a world where",
+    "the moral",
+    "and the lesson",
+    "suddenly,"
+  ],
+  "banned_brands": [
+    "roblox",
+    "minecraft",
+    "fortnite",
+    "brookhaven",
+    "adopt me",
+    "youtube",
+    "tiktok",
+    "mrbeast",
+    "robux"
+  ],
+  "look_targets": {
+    "_source": "frame_metrics.py on 2 s-interval frames of the 6 reference videos; our storyboards must land inside these",
+    "bright": {
+      "mean_chroma": [
+        26,
+        42
+      ],
+      "mean_L": [
+        45,
+        65
+      ]
+    },
+    "moody": {
+      "mean_chroma": [
+        18,
+        30
+      ],
+      "mean_L": [
+        35,
+        55
+      ]
+    },
+    "per_video": {
+      "TXag4Wr_0W4": [
+        25.4,
+        47.2
+      ],
+      "lMlI6zCaMnU": [
+        21.2,
+        40.2
+      ],
+      "jSGP4Py4srA": [
+        26.1,
+        39.2
+      ],
+      "VTJLSVSIfkQ": [
+        31.5,
+        53.2
+      ],
+      "G3Xsw7HOrxc": [
+        39.8,
+        60.0
+      ]
+    }
+  },
+  "taste_look": {
+    "_note": "values taste.mjs learn measured on the references; clamp ranges: saturation 0.6-1.4, contrast 0.85-1.3, brightness 0.8-1.2, warmth -1..1, bloom 0-2.2",
+    "vtjl_toy_bright": {
+      "brightness": 1.08,
+      "saturation": 1.09,
+      "contrast": 0.85,
+      "warmth": 0.65
+    },
+    "gold_fantasy": {
+      "brightness": 1.2,
+      "saturation": 1.4,
+      "contrast": 1.29,
+      "warmth": 1
+    },
+    "dusk_drama": {
+      "brightness": 0.91,
+      "saturation": 1.04,
+      "contrast": 1.08,
+      "warmth": 1
+    },
+    "neon_party": {
+      "brightness": 0.82,
+      "saturation": 1.12,
+      "contrast": 1.01,
+      "warmth": 0.91
+    },
+    "muted_horror": {
+      "brightness": 0.89,
+      "saturation": 0.97,
+      "contrast": 1.12,
+      "warmth": 1
+    },
+    "used_in_taller_story": {
+      "saturation": 1.4,
+      "contrast": 1.12,
+      "warmth": 0.35,
+      "brightness": 1.05,
+      "bloom": 1.4,
+      "bounce": 1.3,
+      "sun": 1.2
+    }
+  }
 }

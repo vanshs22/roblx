@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw
 
 
 def ffmpeg_exe():
-    for c in (os.environ.get("FFMPEG"), shutil.which("ffmpeg")):
+    ws = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "bin", "ffmpeg")   # workspace link made by setup_workspace.sh
+    for c in (os.environ.get("FFMPEG"), shutil.which("ffmpeg"), ws if os.path.exists(ws) else None):
         if c:
             return c
     try:

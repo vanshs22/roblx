@@ -38,6 +38,11 @@ if ! launches; then
   printf '#!/bin/sh\nexec "%s" --no-sandbox --disable-crash-reporter --disable-breakpad "$@"\n' "$BIN" > "$WS/chrome-wrap.sh"; chmod +x "$WS/chrome-wrap.sh"
   echo "export PUPPETEER_EXECUTABLE_PATH='$WS/chrome-wrap.sh'" >> "$ENVF"
 fi
+# taste.mjs and render.mjs look for tools/bin/ffmpeg or ffmpeg on PATH: link the bundled copy when there is none
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  FFB="$(node -e "import('ffmpeg-static').then(m=>console.log(m.default))" 2>/dev/null)"
+  [ -n "$FFB" ] && mkdir -p tools/bin && ln -sf "$FFB" tools/bin/ffmpeg
+fi
 # shellcheck disable=SC1090
 . "$ENVF"
 node setup.mjs | tail -6
