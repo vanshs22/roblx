@@ -328,6 +328,13 @@ passing (`engine/tests/golden/`).
 
 ## 11. Phases for the implementer
 
+**Status (2026-12-01):** P0-P4 done and pushed (engine in `../../engine/`, previews in `examples/engine-v2/`). P5-P8 not started.
+Known gaps carried forward: GTAO and the colour-grade LUT are not built (post stack is P6); feet are rotated shin blocks, no shoe plate;
+interior set is flat-lit; only park, street and bakery interior exist (classroom, living room, night forest come with the stories in P8);
+no wind, particles, crown spline or sound yet (P5, P6); C1, C2, C4-C7 not built; render speed is software WebGL, about 0.5-1 fps at 720p.
+Lessons from P4 (all now enforced by C3): a walk must hold its start and end positions outside its time range; a subject half hidden
+behind a bench or another character is as bad as one half out of frame; follow cameras must aim at a pose-independent envelope, not the limb box.
+
 Each phase ends with its acceptance test passing and a short report. Keep v1 working until P8 replaces it.
 
 **P0 Reference study and spike (first)**
