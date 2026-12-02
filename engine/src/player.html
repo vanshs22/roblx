@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { buildCharacter } from './rig.js';
+import { sampleCharacter, sampleCamera } from './timeline.js';
+import { Telemetry } from './telemetry.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
+const tl = await (await fetch(q.get('tl') || '/data/timeline.json')).json();
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9fd0ff); scene.fog = new THREE.Fog(0x9fd0ff, 30, 120);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7a8f5a, 1.0));
+const sun = new THREE.DirectionalLight(0xfff2d6, 2.4); sun.position.set(6, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 }); sun.shadow.bias = -0.0005; scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x6aa84f })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const chars = Object.entries(tl.characters).map(([id, spec]) => { const c = buildCharacter({ ...spec, id }); scene.add(c.root); return c; });
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
+window.frame = n => {
+  const t = n / tl.fps;
+  for (const c of chars) c.apply(sampleCharacter(tl, c.id, t));
+  const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); cam.updateMatrixWorld();
+  renderer.render(scene, cam);
+  return { n, t, characters: tel.measure(cam, chars) };
+};
+window.png = () => renderer.domElement.toDataURL('image/png');
+window.ready = true;
+</script>

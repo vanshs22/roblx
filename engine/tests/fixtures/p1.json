@@ -1,0 +1,197 @@
+{
+ "fps": 30,
+ "duration": 5,
+ "characters": {
+  "adult": {
+   "height_m": 1.75,
+   "palette": {
+    "skin": "#f1c27d",
+    "shirt": "#3a6ea5",
+    "pants": "#334455",
+    "hair": "#4a2f1b",
+    "eye": "#2b1d14"
+   }
+  },
+  "baker": {
+   "height_m": 2.74,
+   "palette": {
+    "skin": "#e0ac69",
+    "shirt": "#f4f4f4",
+    "pants": "#5b4636",
+    "hair": "#222222",
+    "eye": "#2b1d14"
+   }
+  }
+ },
+ "tracks": {
+  "adult.pos": [
+   {
+    "t": 0,
+    "v": [
+     -1.4,
+     0,
+     0
+    ]
+   }
+  ],
+  "adult.rotY": [
+   {
+    "t": 0,
+    "v": 0.35
+   }
+  ],
+  "baker.pos": [
+   {
+    "t": 0,
+    "v": [
+     1.2,
+     0,
+     0
+    ]
+   }
+  ],
+  "baker.rotY": [
+   {
+    "t": 0,
+    "v": -0.35
+   }
+  ],
+  "adult.face": [
+   {
+    "t": 0,
+    "expr": "smile"
+   },
+   {
+    "t": 2,
+    "expr": "shock",
+    "blend": 0.1333
+   }
+  ],
+  "adult.j.shoulderR": [
+   {
+    "t": 0,
+    "v": [
+     0,
+     0,
+     0.08
+    ],
+    "e": "outCubic"
+   },
+   {
+    "t": 0.8,
+    "v": [
+     0,
+     0,
+     2.7
+    ],
+    "e": "outBack"
+   },
+   {
+    "t": 1.4,
+    "v": [
+     0,
+     0,
+     2.5
+    ]
+   }
+  ],
+  "baker.face": [
+   {
+    "t": 0,
+    "expr": "proud"
+   }
+  ],
+  "cam.pos": [
+   {
+    "t": 0,
+    "v": [
+     0,
+     1.5,
+     14
+    ],
+    "e": "hold"
+   },
+   {
+    "t": 2.2,
+    "v": [
+     -1.3,
+     1.7,
+     3.0
+    ]
+   }
+  ],
+  "cam.target": [
+   {
+    "t": 0,
+    "v": [
+     0,
+     1.5,
+     0
+    ],
+    "e": "hold"
+   },
+   {
+    "t": 2.2,
+    "v": [
+     -1.3,
+     1.55,
+     0
+    ]
+   }
+  ],
+  "cam.fov": [
+   {
+    "t": 0,
+    "v": 50,
+    "e": "hold"
+   },
+   {
+    "t": 2.2,
+    "v": 30
+   }
+  ]
+ },
+ "speech": [
+  {
+   "who": "adult",
+   "mode": "dialogue",
+   "t0": 0.5,
+   "t1": 1.7,
+   "words": [
+    {
+     "t0": 0.5,
+     "t1": 0.9,
+     "text": "Hello"
+    },
+    {
+     "t0": 0.9,
+     "t1": 1.3,
+     "text": "there"
+    },
+    {
+     "t0": 1.3,
+     "t1": 1.7,
+     "text": "baker"
+    }
+   ]
+  },
+  {
+   "who": "baker",
+   "mode": "narration",
+   "t0": 2.2,
+   "t1": 3.4,
+   "words": [
+    {
+     "t0": 2.2,
+     "t1": 2.8,
+     "text": "Nine"
+    },
+    {
+     "t0": 2.8,
+     "t1": 3.4,
+     "text": "feet"
+    }
+   ]
+  }
+ ]
+}
