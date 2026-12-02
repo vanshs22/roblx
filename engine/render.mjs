@@ -7,7 +7,7 @@ export function serve(dirs = {}) {
   const s = http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split('?')[0]);
     const d = Object.keys(dirs).find(k => u.startsWith(k));
-    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : u.startsWith('/anim/') ? path.join(root, u) : path.join(root, 'src', u);
+    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : u.startsWith('/anim/') || u.startsWith('/assets/') || u.startsWith('/sets/') ? path.join(root, u) : path.join(root, 'src', u);
     const base = d ? path.resolve(dirs[d]) : root;
     if (!path.resolve(f).startsWith(base) || !fs.existsSync(f)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));
@@ -27,10 +27,11 @@ export async function open(page, w, h, { dirs = {}, query = '' } = {}) {
 }
 export const grab = async (p, n) => { const tel = await p.evaluate(n => window.frame(n), n); const url = await p.evaluate(() => window.png()); return { tel, png: Buffer.from(url.split(',')[1], 'base64') }; };
 export const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+export const stillArgs = (set, job) => `&set=${set}&job=${encodeURIComponent(JSON.stringify(job))}`;
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const [page, w, h, n0, n1, out] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
-  const { p, close } = await open(page, +w, +h, { dirs: process.env.DATA ? { '/data/': process.env.DATA } : {}, query: process.env.TL ? '&tl=' + process.env.TL : '' }); const tels = [];
+  const { p, close } = await open(page, +w, +h, { dirs: process.env.DATA ? { '/data/': process.env.DATA } : {}, query: process.env.TL ? '&tl=' + process.env.TL : process.env.SET ? stillArgs(process.env.SET, JSON.parse(process.env.JOB || '{}')) : '' }); const tels = [];
   for (let n = +n0; n < +n1; n++) { const { tel, png } = await grab(p, n); fs.writeFileSync(path.join(out, `f${String(n).padStart(5, '0')}.png`), png); tels.push(tel); }
   fs.writeFileSync(path.join(out, 'telemetry.json'), JSON.stringify(tels)); await close();
 }

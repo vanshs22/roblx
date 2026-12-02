@@ -1,0 +1,18 @@
+{
+  "_doc": "Every external file the engine may load. All Poly Haven assets are CC0 (https://polyhaven.com/license). `tools/fetch_assets.mjs` downloads them into assets/files/ (git-ignored) and verifies md5. The loader refuses any id not listed here.",
+  "source": "https://polyhaven.com",
+  "license": "CC0-1.0",
+  "assets": [
+    { "id": "sky_day",     "kind": "hdri",    "ph": "kloofendal_48d_partly_cloudy_puresky" },
+    { "id": "sky_clear",   "kind": "hdri",    "ph": "kloppenheim_06_puresky" },
+    { "id": "sky_sunset",  "kind": "hdri",    "ph": "venice_sunset" },
+    { "id": "sky_night",   "kind": "hdri",    "ph": "dikhololo_night" },
+    { "id": "sky_studio",  "kind": "hdri",    "ph": "studio_small_03" },
+    { "id": "tex_grass",   "kind": "texture", "ph": "aerial_grass_rock" },
+    { "id": "tex_asphalt", "kind": "texture", "ph": "asphalt_02" },
+    { "id": "tex_brick",   "kind": "texture", "ph": "brick_wall_02" },
+    { "id": "tex_wood",    "kind": "texture", "ph": "wood_planks" },
+    { "id": "tex_cobble",  "kind": "texture", "ph": "cobblestone_floor_01" },
+    { "id": "tex_concrete","kind": "texture", "ph": "concrete_floor_worn_001" }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { loadAssets, buildSet, applyMood, fitSun, MOODS, makeCrown } from './world.js';
+import { buildCharacter } from './rig.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
+const def = await (await fetch(`/sets/${q.get('set') || 'park'}.json`)).json(), job = JSON.parse(q.get('job') || '{}');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
+const mood = job.mood || def.mood, need = ['tex_grass', 'tex_asphalt', 'tex_concrete', 'tex_cobble', 'tex_wood', MOODS[mood].sky];
+const assets = await loadAssets(need), scene = new THREE.Scene();
+const set = buildSet(def, assets, { landmarks: job.landmarks || {} }); scene.add(set.root); applyMood(scene, renderer, set, mood, assets, job.sunBox || 16);
+const people = (job.people || []).map((p, i) => { const c = buildCharacter({ id: 'p' + i, height_m: p.h, palette: { skin: '#f1c27d', shirt: p.shirt || '#3a6ea5', pants: '#334455', hair: '#4a2f1b', eye: '#2b1d14' } }); c.root.position.set(p.at[0], 0, p.at[1]); c.root.rotation.y = p.rotY || 0; scene.add(c.root); return c; });
+const cam = new THREE.PerspectiveCamera(job.fov || 40, W / H, 0.1, 600); cam.position.set(...job.pos); cam.lookAt(...job.target); cam.updateMatrixWorld();
+if (job.focus) fitSun(set, job.focus, job.sunBox || 16);
+window.frame = () => { people.forEach(c => c.apply({ pos: c.root.position.toArray(), rotY: c.root.rotation.y, scale: 1, joints: {}, face: { browY: 0, browAng: 0, eyeOpen: 1, eyeW: 1, pupil: 1, mCurve: 0.5, mOpen: 0, mW: 1, mShift: 0, blush: 0, tear: 0, sweat: 0, gx: 0, gy: 0 }, breath: 1 })); renderer.render(scene, cam); return { statue: set.landmarks.statue && { top: set.landmarks.statue.topY, h: set.landmarks.statue.height_m }, colliders: set.colliders.length }; };
+window.png = () => renderer.domElement.toDataURL('image/png'); window.ready = true;
+</script>
