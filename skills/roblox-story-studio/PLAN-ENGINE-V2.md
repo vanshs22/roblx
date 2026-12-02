@@ -392,13 +392,26 @@ stories/<name>/  story.md bible.json beats.json scene.json timeline.json voice/ 
 
 ---
 
-## 13. Risks and open questions (ask the person before P1)
+## 13. Decisions (confirmed by the person, 2026-12-01)
 
-1. **Look**: the plan builds original blocky characters in the Roblox-like style, not Roblox's own avatars, faces or clothing
-   templates. Confirm that is what they want (it is also the safe choice for publishing).
-2. **Render speed**: software rendering here draws about 0.5-1 frame per second at 720p. A 60 s film is 1,800 frames, so 30-60
-   minutes. The GPU rented on Vast.ai (when they approve the spend) should cut this by 10x or more; Kaggle and Colab containers did
-   not expose the GPU to Chrome.
-3. **Voice**: the free Edge voice is clear but not the viral kid voice. Fish Audio or ElevenLabs need a key with credit.
-4. **Music**: their own track, or a generated score. No third-party music without a licence.
-5. **Time**: this is a multi-week build. P0-P4 first, then a review with the person before P5.
+1. **Look: confirmed.** Original blocky characters and faces in the Roblox-like style (our own designs, not Roblox assets).
+2. **GPU: later.** Build and test on software rendering here; rent a GPU (Vast.ai) once the pipeline passes P6. Keep 720x1280
+   drafts at 30 fps until then.
+3. **Voice: `en-US-AvaNeural` (free Edge voice), rate +15 to +20 %.** Chosen by measurement: the six reference narrators speak at a
+   median pitch of 176-229 Hz and 215-250 words a minute. Ava measures 198 Hz and about 217 words a minute at +15 % (the old
+   child voice, Ana, measured 296 Hz, far above every reference). Alternates in the same range: Aria 203 Hz, Jenny 182 Hz, Emma
+   178 Hz. Samples to listen to: `examples/voice-samples/`. The person has the final say by ear; the studio cannot hear.
+   The voice step must keep a `voice` field so ElevenLabs or Fish can replace it later with no other change.
+4. **Music: "Numbers" by TEMPOREX**, identified with Shazam (`tools/voice_match.py music`) in 4 of the 6 references (the original
+   and remixes/mashups at about 150 BPM). It is a commercial release (2017, all rights reserved), so the studio never downloads it.
+   Two ways to use it:
+   - the person adds it in the YouTube Shorts / TikTok sound picker after upload (licensed by the platform; the safe route), so the
+     studio exports a **music-free master** with voice and SFX mixed for a music bed to sit under; or
+   - the person supplies the file and accepts the copyright risk; the mixer loops and ducks it under the voice (-12 dB under speech).
+   Until a file is supplied, renders carry no music.
+
+## 14. Risks and open questions
+
+1. **Render speed**: software rendering here draws about 0.5-1 frame per second at 720p, so a 60 s film takes 30-60 minutes.
+2. **Shazam client**: `shazamio` is unofficial and may stop working; it is only used for reference study, never in the render path.
+3. **Time**: this is a multi-week build. P0-P4 first, then a review with the person before P5.
