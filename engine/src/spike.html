@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 540, H = +q.get('h') || 960, FPS = 30;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fd0ff); scene.fog = new THREE.Fog(0x9fd0ff, 25, 80);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7a8f5a, 0.9));
+const sun = new THREE.DirectionalLight(0xfff2d6, 2.2); sun.position.set(6, 12, 8);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 }); sun.shadow.bias = -0.0005;
+scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x6aa84f }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.name = 'ground'; scene.add(ground);
+
+// blocky character, metres (1.8 m tall)
+const mat = c => new THREE.MeshStandardMaterial({ color: c });
+const box = (w, h, d, c, y, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.castShadow = true; m.position.y = y; parent.add(m); return m; };
+function makeChar(color) {
+  const g = new THREE.Group();
+  const legs = box(0.5, 0.8, 0.3, 0x334455, 0.4, g);
+  const torso = box(0.6, 0.7, 0.3, color, 1.15, g);
+  const head = box(0.5, 0.5, 0.5, 0xf1c27d, 1.75, g);
+  const mkArm = x => { const p = new THREE.Group(); p.position.set(x, 1.45, 0); box(0.2, 0.7, 0.2, 0xf1c27d, -0.3, p); g.add(p); return p; };
+  g.userData = { armL: mkArm(-0.42), armR: mkArm(0.42), head };
+  return g;
+}
+const hero = makeChar(0xd0453a); hero.position.set(0, 0, 0); hero.name = 'hero'; scene.add(hero);
+const occ = new THREE.Mesh(new THREE.BoxGeometry(1, 3, 1), mat(0x888888)); // partial occluder
+occ.position.set(1.0, 1.5, 1.5); occ.castShadow = true; occ.name = 'occluder'; scene.add(occ);
+
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 200);
+// ---- ID pass: flat colour per top-level object, tiny render target
+const idRT = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { samples: 0 });
+const ids = { hero: [255, 0, 0], occluder: [0, 255, 0], ground: [0, 0, 255] };
+function idPass(hideOthers) {
+  const saved = [];
+  const old = { bg: scene.background, fog: scene.fog };
+  scene.background = new THREE.Color(0); scene.fog = null;
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    let top = o; while (top.parent && top.parent !== scene) top = top.parent;
+    const c = ids[top.name]; if (!c) return;
+    saved.push([o, o.material, o.visible]);
+    o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255) });
+    if (hideOthers && top.name !== hideOthers) o.visible = false;
+  });
+  renderer.setRenderTarget(idRT); renderer.render(scene, cam); renderer.setRenderTarget(null);
+  const buf = new Uint8Array(idRT.width * idRT.height * 4);
+  renderer.readRenderTargetPixels(idRT, 0, 0, idRT.width, idRT.height, buf);
+  saved.forEach(([o, m, v]) => { o.material.dispose(); o.material = m; o.visible = v; });
+  scene.background = old.bg; scene.fog = old.fog;
+  return buf;
+}
+const count = (buf, c) => { let n = 0; for (let i = 0; i < buf.length; i += 4) if (buf[i] > 200 === !!c[0] && buf[i + 1] > 200 === !!c[1] && buf[i + 2] > 200 === !!c[2] && (c[0] || c[1] || c[2])) n++; return n; };
+
+window.frame = n => {
+  const t = n / FPS;
+  const wave = Math.sin(t * 9) * 0.35;
+  hero.userData.armR.rotation.z = 2.6 + wave;         // raised, waving
+  hero.userData.armL.rotation.z = -0.08;
+  hero.userData.head.rotation.y = Math.sin(t * 1.3) * 0.25;
+  hero.position.y = Math.abs(Math.sin(t * 2)) * 0.02;
+  cam.position.set(1.2 + t * 0.1, 1.5, 6 - t * 0.2); cam.lookAt(0, 1.2, 0); cam.updateMatrixWorld();
+  renderer.render(scene, cam);
+  // telemetry
+  const hb = new THREE.Box3().setFromObject(hero), pts = [];
+  for (const x of [hb.min.x, hb.max.x]) for (const y of [hb.min.y, hb.max.y]) for (const z of [hb.min.z, hb.max.z]) pts.push(new THREE.Vector3(x, y, z).project(cam));
+  const bb = { x0: Math.min(...pts.map(p => p.x)), x1: Math.max(...pts.map(p => p.x)), y0: Math.min(...pts.map(p => p.y)), y1: Math.max(...pts.map(p => p.y)) };
+  const withAll = count(idPass(null), ids.hero), alone = count(idPass('hero'), ids.hero);
+  return { n, t, cam: cam.position.toArray(), bboxNDC: bb, headHeightM: hb.max.y, heroPx: alone, occludedFraction: alone ? 1 - withAll / alone : null,
+           inFrame: bb.x0 >= -1 && bb.x1 <= 1 && bb.y0 >= -1 && bb.y1 <= 1 };
+};
+window.png = () => renderer.domElement.toDataURL('image/png');
+window.ready = true;
+</script>
