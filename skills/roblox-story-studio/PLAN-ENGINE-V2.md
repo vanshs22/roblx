@@ -73,6 +73,8 @@ almost every shot.
 **The hook is the rule happening in shot 1**, said in under 3 seconds, and the last line is either a callback joke ("99 years to
 go"), a reversal ("the beast recognised him") or an open question.
 
+P0.2 done: all six references studied (annotated tables in `references/annotated/`, patterns in `references/grammar.md`). New patterns beyond the above: refrain frames, abstract nouns as legible props, scale by a small figure placed low in a huge frame, macro inserts.
+
 Measured ranges (from `video_audit.py` and `motion_audit.py`): 5.5-10 cuts per 10 s; mean shot 1.0-1.8 s; camera snap
 (fastest single-frame zoom) p90 2.8-11.7 %; picture roll near zero except deliberate moments; no jump cuts. Use these to sanity-check
 a finished film, never to decide a cut.
