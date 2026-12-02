@@ -7,7 +7,7 @@ export function serve(dirs = {}) {
   const s = http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split('?')[0]);
     const d = Object.keys(dirs).find(k => u.startsWith(k));
-    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : path.join(root, 'src', u);
+    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : u.startsWith('/anim/') ? path.join(root, u) : path.join(root, 'src', u);
     const base = d ? path.resolve(dirs[d]) : root;
     if (!path.resolve(f).startsWith(base) || !fs.existsSync(f)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));

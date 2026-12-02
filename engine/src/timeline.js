@@ -2,6 +2,7 @@
 // Track keys: {t, v, e}. The ease `e` on a key shapes the segment that STARTS at that key. v is a number or an array.
 import { ease, clamp01 } from './ease.js';
 import { faceParams, mouthAt, wordsToVisemes, blinkAt } from './face.js';
+import { walkFrame } from './anim.js';
 
 const lerp = (a, b, k) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * k) : a + (b - a) * k);
 
@@ -41,7 +42,19 @@ export function sampleCharacter(tl, id, t) {
   const blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
   const face = faceParams(w, { mouth, blink: blinkOff ? 0 : blinkAt(hash(id), t), gaze: get('gaze') || [0, 0] });
   const breath = 1 + 0.006 * Math.sin((2 * Math.PI * t) / 3.5);
-  return { pos: get('pos') || [0, 0, 0], rotY: get('rotY') || 0, scale: get('scale') ?? 1, joints, face, breath };
+  let pos = get('pos') || [0, 0, 0], rotY = get('rotY') ?? 0, pelvisY = get('pelvisY'), ik = {};
+  const u = tl.characters[id].height_m / 5.2;
+  for (const side of ['L', 'R']) {                               // IK: world targets win over local ones; weight track gates both
+    const w = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
+    if (w > 0.001 && (world || local)) ik['hand' + side] = { target: world || local, local: !world, w, pole: get(`ikpole.hand${side}`) };
+  }
+  const walk = (tl.walks || []).find(x => x.id === id && t >= x.t0 - 1e-9 && t <= x.t1 + 1e-9);
+  if (walk) {                                                      // a walk owns position, facing, hips, feet; arms swing unless a track drives them
+    const f = walkFrame(walk, t); pos = f.pos; rotY = f.rotY; pelvisY = f.pelvisY;
+    ik.footL = { target: f.feet.L.target, w: 1, pole: [0, 0, 1] }; ik.footR = { target: f.feet.R.target, w: 1, pole: [0, 0, 1] };
+    for (const side of ['L', 'R']) if (!joints['shoulder' + side] && !ik['hand' + side]) joints['shoulder' + side] = [f.armSwing[side], 0, side === 'L' ? 0.08 : -0.08];
+  }
+  return { pos, rotY, scale: get('scale') ?? 1, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : pelvisY * (walk ? 1 : u), joints, ik, face, breath };
 }
 
 export function sampleCamera(tl, t) {
