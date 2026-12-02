@@ -7,6 +7,9 @@ engine, a profile or a check, move it to "Built in". Delete a lesson that turned
 
 ## Open
 
+- **A `face` close-up of a big character (the 1.4x baker) fills the frame with a blank block** and a one-line mouth; it reads as a glitch, not as shock (final7.jpg, "THE BAKER"). Use `face` only on characters at scale 1 or less, or on `medium`/`low` for the baker. (taller story 3)
+- **Unfixed after 3 rounds:** `studio_check.py script` still warns that early words (compliment, shortest, customer) do not return late; the flaw check passes. Decide per story whether the words matter.
+- **Not verified by me:** audio. I measured loudness (-14 LUFS), loud-onset rate (2.3/s, references 0.6-2.3) and the SFX plan (32 events, 25 are quiet click-on-cut), but I cannot hear the voice, score or mix. The voice is the free Edge voice, not the viral kid voice.
 - **Lines over about 4 s get engine-made cutaways, and the engine picks the wrong subject.** Story 2's climax line ("I told the baker... And I meant it. Then I shot up like a rocket and grabbed the crown", 5.7 s) was shown as the baker's chest because plan-scene added its own shots and dropped mine ("too close to the cut"). Split every line over 4 s into two beats at a sentence break; the narration is unchanged. `studio_check.py timing story.json` now fails shots closer than 0.75 s to a neighbour or 0.6 s to the line end, using the real voice timings. (taller, 2026-12-01)
 - **Cast looks must pin `wear: []`.** The engine gave the tall boy a green hat his small version did not have; the hero must be identical in both cast entries (`me`, `me2`). Set `look.wear` explicitly on both.
 - **Do not tag an `ots` or `two` shot with a talking person unless both faces fit**: `FRAME: juno is talking but their face is out of the shot`. Use `medium` or `low` on the talker.
