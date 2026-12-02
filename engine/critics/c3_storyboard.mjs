@@ -1,0 +1,59 @@
+// C3 Storyboard critic: geometry only, runs on the compiled timeline before any pixel is rendered. Independent of the solver.
+import { makeBoxes } from '../src/boxes.js'; import { sampleCamera } from '../src/timeline.js';
+import { camFrame, screenBox, corners, requiredBox, SAFE, BAND, occluded, insideGeometry, faceLimit, overlapFraction, bodyClear } from '../src/camera.js';
+const R2D = 180 / Math.PI;
+export function c3(tl, set = {}) {
+  const B = makeBoxes(tl), errors = [], warns = [], E = (shot, f, rule, msg) => errors.push({ shot: shot.id, frame: f, rule, msg }), W = (shot, rule, msg) => warns.push({ shot: shot.id, rule, msg });
+  const sideOf = {}; let prev = null;
+  for (const shot of tl.shots) {
+    const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null;
+    for (let f = shot.f0; f <= shot.f1; f++) {
+      const k = sampleCamera(tl, f / tl.fps); if (!k.pos) { E(shot, f, 'camera', 'no camera key'); break; }
+      const c = camFrame(k.pos, k.target, k.fov), boxes = B.at(f);
+      if (Math.abs(c.r[1]) > 1e-6) E(shot, f, 'roll', `camera rolls (right vector y = ${c.r[1].toExponential(1)})`);
+      const pitch = Math.asin(c.f[1]) * R2D;
+      if (last) {   // speed and acceleration limits between consecutive frames
+        const dpos = Math.hypot(k.pos[0] - last.k.pos[0], k.pos[1] - last.k.pos[1], k.pos[2] - last.k.pos[2]) * tl.fps, dp = Math.abs(pitch - last.pitch) * tl.fps, dfov = Math.abs(k.fov - last.k.fov) * tl.fps;
+        if (dp > 20 + 1e-6 && I.move?.kind !== 'grow') E(shot, f, 'pitch_speed', `pitch changes ${dp.toFixed(0)} deg/s (limit 20)`);
+        if (dfov > 30) E(shot, f, 'zoom_snap', `fov changes ${dfov.toFixed(0)} deg/s`);
+        const dist = Math.hypot(k.pos[0] - k.target[0], k.pos[1] - k.target[1], k.pos[2] - k.target[2]) || 1;
+        if (last.dpos !== undefined && (Math.abs(dpos - last.dpos) * tl.fps) / dist > 8) E(shot, f, 'jerk', `camera acceleration ${((Math.abs(dpos - last.dpos) * tl.fps) / dist).toFixed(1)} per s (limit 8 x distance)`);
+        last = { k, pitch, dpos };
+      } else last = { k, pitch };
+      last.feet = Object.fromEntries(Object.entries(boxes).map(([i, e]) => [i, e.feet]));
+      const g = insideGeometry(set, k.pos); if (g) E(shot, f, 'inside_geometry', `camera is inside ${g.id}`);
+      if (last && last.feet) for (const [id, e] of Object.entries(boxes)) { const a = last.feet[id]; if (a && Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps > 7) E(shot, f, 'teleport', `${id} moves ${(Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps).toFixed(1)} m/s (more than a sprint): missing position key?`); }
+      for (const [id, e] of Object.entries(boxes)) {
+        const subject = I.subjects.includes(id);
+        if (subject) {
+          const need = screenBox(c, corners(requiredBox(e, size)));
+          if (!need.valid) { E(shot, f, 'behind_camera', `${id} is behind the camera`); continue; }
+          if (need.x0 < -SAFE.x - 1e-6 || need.x1 > SAFE.x + 1e-6 || need.y1 > SAFE.top + 1e-6) E(shot, f, 'subject_cut', `${id} ${size} box leaves the safe area (x ${need.x0.toFixed(2)}..${need.x1.toFixed(2)}, top ${need.y1.toFixed(2)})`);
+          if (size !== 'face' && size !== 'medium' && need.y0 < SAFE.bottom - 1e-6) E(shot, f, 'subject_cut', `${id} feet below the safe area (${need.y0.toFixed(2)})`);
+          const ovs = overlapFraction(c, boxes, id); if (ovs > 0.3 && !I.allowOverlap) E(shot, f, 'hidden_subject', `${id} is ${(ovs * 100).toFixed(0)} % hidden behind another character`);
+          const bc = bodyClear(set, k.pos, e, id); if (bc < 0.75) E(shot, f, 'hidden_by_set', `${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`);
+          const hb = screenBox(c, corners(e.head)); if (!I.band && hb.y1 > -0.52 && hb.y0 < -0.24 && size !== 'face') E(shot, f, 'caption_band', `${id}'s face is in the caption band`);
+          const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
+          const ang = Math.acos(Math.max(-1, Math.min(1, (e.facing[0] * v[0] + e.facing[1] * v[1]) / l))) * R2D;
+          if (!I.back && ang > faceLimit(I, id) + 1e-6) E(shot, f, 'face_angle', `${id} faces ${ang.toFixed(0)} deg away from the camera`);
+          const o = id === I.subjects[0] ? occluded(set, k.pos, hc, id, boxes) : occluded({ colliders: set.colliders }, k.pos, hc, id, {}); if (o) E(shot, f, 'occluded', `${o} is between the camera and ${id}'s face`);
+        } else if (!fg.has(id)) {   // bystanders: all-or-nothing
+          const sb = screenBox(c, corners(e.full)); if (!sb.valid && sb.zmin < -1) continue;
+          const ix0 = Math.max(sb.x0, -1), ix1 = Math.min(sb.x1, 1), iy0 = Math.max(sb.y0, -1), iy1 = Math.min(sb.y1, 1), vis = ix1 > ix0 && iy1 > iy0;
+          if (vis && sb.valid) { const whole = sb.x0 >= -SAFE.x && sb.x1 <= SAFE.x && sb.y0 >= SAFE.bottom && sb.y1 <= SAFE.top, area = (ix1 - ix0) * (iy1 - iy0) / Math.max(1e-9, (sb.x1 - sb.x0) * (sb.y1 - sb.y0));
+            const ov = overlapFraction(c, boxes, id); if (ov > 0.05 && ov < 0.9 && !I.allowOverlap) E(shot, f, 'sliver', `${id} is ${(ov * 100).toFixed(0)} % hidden behind another character: either clearly visible or gone`);
+            if (!whole && area > 0.002) E(shot, f, 'partly_in_frame', `${id} is ${(100 * (1 - area)).toFixed(0)} % outside the frame or the margin; keep them whole or fully out`); }
+        }
+      }
+    }
+    // continuity: 180 degree line for shots that declare one
+    if (I.line) { const key = I.line.slice().sort().join('|'), b = B.at(shot.f0), a = b[I.line[0]].feet, z = b[I.line[1]].feet, k = sampleCamera(tl, shot.f0 / tl.fps);
+      const s = Math.sign((z[0] - a[0]) * (k.pos[2] - a[2]) - (z[2] - a[2]) * (k.pos[0] - a[0])); if (sideOf[key] && sideOf[key].s !== s && sideOf[key].scene === (shot.scene || 0)) E(shot, shot.f0, 'line_180', `camera crosses the ${I.line.join('-')} line (shot ${sideOf[key].shot} was on the other side)`); else sideOf[key] ??= { s, shot: shot.id, scene: shot.scene || 0 }; }
+    // duration vs read time
+    const dur = (shot.f1 - shot.f0 + 1) / tl.fps, need = 0.5 + 0.35 * (I.elements ?? I.subjects.length) + (I.newPlace ? 1 : 0);
+    if (dur < Math.min(need, 6) - 0.3 && !I.reaction) W(shot, 'read_time', `${dur.toFixed(1)} s is short for ${I.elements ?? I.subjects.length} new element(s) (reading takes about ${need.toFixed(1)} s)`);
+    if (prev && I.line && prev.intent.line && prev.intent.size === size && I.subjects.join() === prev.intent.subjects.join() && I.angle === prev.intent.angle && !I.move) W(shot, 'jump_cut', 'same subjects, size and angle as the previous shot: change the size or angle, or merge');
+    prev = shot;
+  }
+  return { ok: errors.length === 0, errors, warns, shots: tl.shots.length, frames: tl.shots.reduce((n, s) => n + s.f1 - s.f0 + 1, 0) };
+}

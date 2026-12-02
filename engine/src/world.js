@@ -55,10 +55,10 @@ P.ground = (p, c) => {   // textured rectangle on the ground
 P.floor = P.ground;
 P.grass = (p, c) => {   // instanced blades, static
   const [x0, z0, x1, z1] = p.rect, r = rng(p.seed || 7), n = p.count || 3000, g = new THREE.Group();
-  const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.022, 0.2, 3), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), n), d = new THREE.Object3D(), col = new THREE.Color();
+  const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.012, 0.13, 3), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), n), d = new THREE.Object3D(), col = new THREE.Color();
   const av = p.avoid || [];
   for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (av.some(a => x > a[0] && x < a[2] && z > a[1] && z < a[3])) { d.position.set(0, -50, 0); d.scale.setScalar(0.001); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col.setRGB(0, 0, 0)); continue; }
-    d.position.set(x, 0.09, z); d.rotation.set((r() - 0.5) * 0.4, r() * 6, (r() - 0.5) * 0.4); d.scale.setScalar(0.6 + r() * 0.9); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col.setHSL(0.27 + r() * 0.05, 0.6, 0.22 + r() * 0.12)); }
+    d.position.set(x, 0.06, z); d.rotation.set((r() - 0.5) * 0.4, r() * 6, (r() - 0.5) * 0.4); d.scale.setScalar(0.6 + r() * 0.9); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col.setHSL(0.27 + r() * 0.05, 0.6, 0.22 + r() * 0.12)); }
   im.castShadow = false; im.receiveShadow = true; g.add(im); g.userData.absolute = true; return g;
 };
 P.house = (p, c) => {
@@ -112,6 +112,7 @@ P.fence = (p, c) => {   // from p.from to p.to (absolute x,z)
   const [a, b] = [p.from, p.to], g = new THREE.Group(), L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.2)), ang = Math.atan2(b[0] - a[0], b[1] - a[1]), m = M(p.color || 0xffffff);
   for (let i = 0; i <= n; i++) { const t = i / n; bx(0.12, 1.0, 0.12, m, g, a[0] + (b[0] - a[0]) * t, 0.5, a[1] + (b[1] - a[1]) * t); }
   for (const y of [0.35, 0.8]) { const r = bx(0.06, 0.08, L, m, g, (a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2); r.rotation.y = ang; }
+  c.colliders.push({ id: 'fence', x0: Math.min(a[0], b[0]) - 0.1, z0: Math.min(a[1], b[1]) - 0.1, x1: Math.max(a[0], b[0]) + 0.1, z1: Math.max(a[1], b[1]) + 0.1, h: 1.1 });
   g.userData.absolute = true; return g;
 };
 P.fountain = (p, c) => {

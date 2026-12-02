@@ -49,8 +49,15 @@ export function sampleCharacter(tl, id, t) {
     if (w > 0.001 && (world || local)) ik['hand' + side] = { target: world || local, local: !world, w, pole: get(`ikpole.hand${side}`) };
   }
   const walk = (tl.walks || []).find(x => x.id === id && t >= x.t0 - 1e-9 && t <= x.t1 + 1e-9);
+  const mine = (tl.walks || []).filter(x => x.id === id);
+  if (!walk && mine.length && !T[`${id}.pos`]) {   // a walk owns the character's position: before it, stand at its start; after it, stay at its end
+    const done = mine.filter(x => x.t1 < t).sort((a, b) => b.t1 - a.t1)[0], nxt = mine.filter(x => x.t0 > t).sort((a, b) => a.t0 - b.t0)[0];
+    if (done) { pos = [done.to[0], 0, done.to[1]]; rotY = done.dir; } else if (nxt) { pos = [nxt.from[0], 0, nxt.from[1]]; }
+  }
   if (walk) {                                                      // a walk owns position, facing, hips, feet; arms swing unless a track drives them
-    const f = walkFrame(walk, t); pos = f.pos; rotY = f.rotY; pelvisY = f.pelvisY;
+    const f = walkFrame(walk, t); pos = f.pos; pelvisY = f.pelvisY;
+    const r0 = sampleTrack(T[`${id}.rotY`], walk.t0) ?? 0, dr = Math.atan2(Math.sin(f.rotY - r0), Math.cos(f.rotY - r0)), k = Math.min(1, Math.max(0, (t - walk.t0) / Math.max(1e-6, walk.ta)));
+    rotY = r0 + dr * k * k * (3 - 2 * k);   // turn into the walk over the first ramp, never a snap
     ik.footL = { target: f.feet.L.target, w: 1, pole: [0, 0, 1] }; ik.footR = { target: f.feet.R.target, w: 1, pole: [0, 0, 1] };
     for (const side of ['L', 'R']) if (!joints['shoulder' + side] && !ik['hand' + side]) joints['shoulder' + side] = [f.armSwing[side], 0, side === 'L' ? 0.08 : -0.08];
   }
