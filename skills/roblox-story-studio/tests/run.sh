@@ -19,4 +19,15 @@ expect 1 python3 tools/studio_check.py script tests/fixtures/copied.txt
 expect 0 python3 tools/studio_check.py script tests/fixtures/original.txt
 expect 1 python3 tools/studio_check.py plan tests/fixtures/thin.plan.json
 expect 0 python3 tools/studio_check.py plan tests/fixtures/dense.plan.json
+python3 - <<'PY' || fail=1
+import sys, json; sys.path.insert(0, "tools"); import plan_timing as T
+w = lambda s, e, t: {"word": t, "start": s, "end": e}
+tim = {"lines": [{"start": 0, "end": 4.0, "words": [w(0, .3, "a"), w(.5, .8, "b"), w(1.0, 1.3, "c"), w(1.6, 1.9, "d"), w(2.2, 2.5, "e"), w(2.8, 3.1, "f"), w(3.3, 3.9, "g")]}]}
+st = {"beats": [{"shots": [{"face": {"x": "scream"}, "who": ["x"], "subject": "x"}, {"who": ["x"], "subject": "x"}, {"who": ["x"], "subject": "x"}]}]}
+T.place(st, tim)
+ons = [s["on"] for s in st["beats"][0]["shots"]]
+assert ons[0] == 0 and len(ons) == 3 and len(set(ons)) == 3, ons
+assert any("face" in it for sh in st["beats"][0]["shots"] for it in sh.get("act", {}).get("x", [])), "scream was not relaxed"
+print("pass: plan_timing places distinct cuts and relaxes a held face")
+PY
 exit $fail

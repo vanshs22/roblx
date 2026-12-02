@@ -3,6 +3,11 @@
   "format": "vertical",
   "fps": 30,
   "kind": "town",
+  "genre": "comedy",
+  "directed": true,
+  "narrator": "me",
+  "premise": "Every compliment you give makes you taller; the narrator never gives one, so he is the shortest, and his first true one is the biggest",
+  "device": "stat badge",
   "captions": false,
   "caption": {
     "words": 2,
@@ -15,12 +20,6 @@
     "keyCase": "lower",
     "y": 0.66
   },
-  "music": "score",
-  "musicVolume": 0.12,
-  "voice": {
-    "provider": "free"
-  },
-  "narrator": "me",
   "keys": [
     "compliment",
     "inch",
@@ -32,11 +31,48 @@
     "rocket",
     "crown"
   ],
+  "music": "score",
+  "sound": {
+    "mood": "playful",
+    "bed": "city",
+    "stop": 11,
+    "music": -11
+  },
+  "voice": {
+    "provider": "free"
+  },
+  "design": {
+    "flaw": [
+      "nice"
+    ],
+    "tool": "his first true compliment is the biggest",
+    "reframe": "never complimenting kept him small; one honest compliment makes him tall"
+  },
+  "taste": {
+    "theme": "sunny",
+    "look": {
+      "saturation": 1.4,
+      "contrast": 1.12,
+      "warmth": 0.35,
+      "brightness": 1.05,
+      "bloom": 1.4,
+      "bounce": 1.3,
+      "sun": 1.2
+    },
+    "camera": {
+      "shake": 0,
+      "push": 0.7,
+      "low": 0
+    }
+  },
   "cast": [
     {
       "name": "me",
-      "preset": "kid",
       "why": "the shortest kid in town, never flatters",
+      "personality": "shy",
+      "acting": {
+        "style": "normal"
+      },
       "look": {
         "skin": "#f5d0a9",
         "scale": 0.62,
@@ -55,34 +91,16 @@
       }
     },
     {
-      "name": "me2",
-      "preset": "kid",
-      "why": "the same boy after the compliment, tall",
-      "look": {
-        "skin": "#f5d0a9",
-        "scale": 1.4,
-        "top": {
-          "kind": "hoodie",
-          "color": "#e63946"
-        },
-        "pants": {
-          "kind": "jeans"
-        },
-        "hair": {
-          "style": "swept",
-          "color": "#2a1d17"
-        },
-        "wear": []
-      }
-    },
-    {
       "name": "baker",
-      "preset": "chef",
       "why": "the nine-foot baker everyone loves",
+      "personality": "kind",
+      "acting": {
+        "style": "tough"
+      },
       "look": {
         "skin": "#f2c9a1",
         "body": "chubby",
-        "scale": 1.4,
+        "scale": 1.2,
         "top": {
           "kind": "chef",
           "color": "#f6f6f6",
@@ -103,8 +121,11 @@
     },
     {
       "name": "juno",
-      "preset": "sister",
       "why": "the narrator's little sister",
+      "personality": "cheerful",
+      "acting": {
+        "style": "bouncy"
+      },
       "look": {
         "skin": "#f5d0a9",
         "scale": 0.8,
@@ -124,8 +145,11 @@
     },
     {
       "name": "mayor",
-      "preset": "businessman",
       "why": "the mayor who compliments everyone",
+      "personality": "smug",
+      "acting": {
+        "style": "proper"
+      },
       "look": {
         "skin": "#efc49c",
         "scale": 1.1,
@@ -162,8 +186,8 @@
       "name": "the bakery",
       "lines": [
         3,
-        12,
-        13
+        13,
+        14
       ],
       "build": "city:store",
       "theme": "sunny"
@@ -178,34 +202,107 @@
         8,
         9,
         10,
-        11
+        11,
+        12
       ],
       "build": "world:park",
       "theme": "sunny"
     }
   ],
-  "sound": {
-    "mood": "playful",
-    "bed": "city",
-    "stop": 10,
-    "music": -11
+  "sequences": {
+    "rocket": [
+      {
+        "t": 0,
+        "drop": 1.3,
+        "pose": {
+          "armL": [
+            150,
+            20
+          ],
+          "armR": [
+            150,
+            20
+          ]
+        },
+        "ease": "quick"
+      },
+      {
+        "t": 0.35,
+        "rise": 11,
+        "drop": 0,
+        "pose": {
+          "armL": [
+            172,
+            12
+          ],
+          "armR": [
+            172,
+            12
+          ]
+        },
+        "ease": "snap"
+      },
+      {
+        "t": 1.5,
+        "rise": 11
+      },
+      {
+        "t": 2.3,
+        "rise": 0,
+        "ease": "smooth"
+      }
+    ]
   },
   "beats": [
     {
       "line": "In this town, every compliment you give makes you one inch taller.",
       "place": "the street",
+      "how": [
+        "establish",
+        "action",
+        "reaction"
+      ],
+      "unseen": [
+        "give"
+      ],
+      "see": "The baker admires the mayor's hat and a heart pops up; a badge says +1 INCH; the mayor stands proud",
+      "blocking": {
+        "baker": {
+          "at": [
+            1.5,
+            0
+          ],
+          "facing": "camera"
+        },
+        "mayor": {
+          "at": [
+            -1.7,
+            1
+          ],
+          "facing": "baker"
+        }
+      },
       "shots": [
         {
           "on": 0,
+          "camera": "two",
           "frame": "medium",
+          "subject": "baker",
           "who": [
             "baker",
             "mayor"
           ],
-          "does": "the baker points at the mayor's hat and beams as he stretches taller",
           "face": {
-            "baker": "happy",
+            "baker": "love",
             "mayor": "smirk"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "adore_chin"
+              }
+            ]
           },
           "has": [
             {
@@ -217,83 +314,218 @@
         },
         {
           "on": "compliment",
-          "frame": "insert",
+          "camera": "low",
+          "frame": "medium",
+          "subject": "baker",
           "who": [
-            "thing"
+            "baker"
           ],
-          "does": "a heart pops up over the baker",
-          "thing": "heart",
-          "owner": "baker"
+          "face": {
+            "baker": "shine"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "tada"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "heart"
+            }
+          ],
+          "sfx": "pop"
         },
         {
           "on": "one",
-          "frame": "medium",
+          "camera": "front",
+          "frame": "face",
+          "subject": "mayor",
           "who": [
             "mayor"
           ],
-          "does": "Mayor recoils, shocked"
+          "face": {
+            "mayor": "happy"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "hands_on_hips"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "heart",
+              "gone": true
+            }
+          ]
         }
       ],
-      "style": "town",
-      "scene": "taller2"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "Say nice hat? Up an inch. Say something true? Up a foot.",
       "place": "the street",
+      "how": [
+        "action",
+        "result",
+        "whole"
+      ],
+      "unseen": [
+        "throws"
+      ],
+      "see": "The mayor tips his hat, then the baker throws his arms up and a badge says +1 FOOT; both cheer",
       "shots": [
         {
           "on": 0,
+          "camera": "front",
           "frame": "medium",
+          "subject": "mayor",
           "who": [
             "mayor"
           ],
-          "does": "the mayor tips his hat and sparkles burst around him",
-          "face": "smirk"
+          "face": {
+            "mayor": "smirk"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "salute"
+              }
+            ]
+          }
         },
         {
           "on": "inch",
-          "frame": "low",
-          "who": [
-            "mayor"
-          ],
-          "does": "Mayor points, sure of it"
-        },
-        {
-          "on": "true",
+          "camera": "front",
           "frame": "medium",
+          "subject": "baker",
           "who": [
             "baker"
           ],
-          "does": "the baker spreads his arms and shoots up a whole foot with sparkles",
-          "face": "epic",
+          "face": {
+            "baker": "grin"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "arms_up"
+              }
+            ]
+          },
           "has": [
             {
               "thing": "stat badge",
               "label": "HEIGHT",
               "value": "+1 FOOT"
             }
-          ]
+          ],
+          "sfx": "ting"
+        },
+        {
+          "on": "something",
+          "camera": "two",
+          "frame": "wide",
+          "subject": "baker",
+          "who": [
+            "baker",
+            "mayor"
+          ],
+          "face": {
+            "baker": "happy",
+            "mayor": "grin"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "hands_on_hips"
+              }
+            ],
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "arms_up"
+              }
+            ]
+          }
+        },
+        {
+          "on": "Up",
+          "camera": "front",
+          "frame": "face",
+          "subject": "mayor",
+          "who": [
+            "mayor"
+          ],
+          "face": {
+            "mayor": "wink"
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "holds": 3
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "The baker is nine feet tall. He compliments every customer.",
       "place": "the bakery",
+      "how": [
+        "establish",
+        "reaction",
+        "action"
+      ],
+      "see": "The giant baker offers a cake from his tray while a small customer looks up at him",
+      "blocking": {
+        "baker": {
+          "at": [
+            3,
+            -1
+          ],
+          "facing": "me"
+        },
+        "me": {
+          "at": [
+            -2.5,
+            2.5
+          ],
+          "facing": "baker"
+        },
+        "juno": {
+          "at": [
+            -7,
+            1.5
+          ],
+          "facing": "baker"
+        }
+      },
       "shots": [
         {
           "on": 0,
+          "camera": "wide",
           "frame": "wide",
+          "subject": "baker",
           "who": [
             "baker",
             "me"
           ],
-          "does": "the giant baker carries a cake on a tray at his chest and waves at the camera",
           "face": {
             "baker": "grin",
             "me": "oh"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "give"
+              }
+            ]
           },
           "has": [
             {
@@ -309,145 +541,306 @@
         },
         {
           "on": "tall",
+          "camera": "front",
           "frame": "medium",
+          "subject": "me",
+          "who": [
+            "me"
+          ],
+          "face": {
+            "me": "oh"
+          },
+          "act": {
+            "me": [
+              {
+                "on": "He",
+                "face": "stare"
+              }
+            ]
+          }
+        },
+        {
+          "on": "every",
+          "camera": "low",
+          "frame": "medium",
+          "subject": "baker",
           "who": [
             "baker"
           ],
-          "does": "Baker points, sure of it"
-        },
-        {
-          "on": "compliments",
-          "frame": "medium",
-          "who": [
-            "me",
-            "juno"
-          ],
-          "does": "the kids cheer and point up at the baker",
           "face": {
-            "me": "happy",
-            "juno": "love"
+            "baker": "smile"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "give"
+              }
+            ]
           }
         }
       ],
-      "style": "town",
-      "scene": "taller2"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "So nobody says nice things before noon.",
       "place": "the square",
+      "how": [
+        "establish",
+        "action"
+      ],
+      "see": "In the park everyone keeps quiet: the mayor thinks, Juno shrugs, the boy crosses his arms",
+      "blocking": {
+        "me": {
+          "at": [
+            -1,
+            2
+          ],
+          "facing": "camera"
+        },
+        "juno": {
+          "at": [
+            -6,
+            0
+          ],
+          "facing": "me"
+        },
+        "mayor": {
+          "at": [
+            5,
+            1
+          ],
+          "facing": "me"
+        },
+        "baker": {
+          "at": [
+            9,
+            -3
+          ],
+          "facing": "me"
+        }
+      },
       "shots": [
         {
           "on": 0,
+          "camera": "wide",
           "frame": "wide",
+          "subject": "me",
           "who": [
-            "mayor",
-            "juno"
+            "me",
+            "juno",
+            "mayor"
           ],
-          "does": "the mayor and Juno clamp their hands over their mouths",
           "face": {
-            "mayor": "worried",
-            "juno": "worried"
+            "me": "cool",
+            "juno": "worried",
+            "mayor": "worried"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "arms_crossed"
+              }
+            ],
+            "juno": [
+              {
+                "on": 0,
+                "pose": "shrug"
+              }
+            ],
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "think"
+              }
+            ]
           }
         },
         {
-          "on": "nice",
+          "on": "things",
+          "camera": "front",
           "frame": "medium",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy crosses his arms and shakes his head",
-          "face": "cool"
+          "face": {
+            "me": "bored"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "arms_crossed"
+              }
+            ]
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "And me? I'm the shortest kid in town.",
       "place": "the square",
+      "how": [
+        "whole",
+        "action"
+      ],
+      "see": "The small boy stands next to the huge baker and slumps",
+      "blocking": {
+        "me": {
+          "at": [
+            -1.5,
+            2
+          ],
+          "facing": "camera"
+        },
+        "baker": {
+          "at": [
+            1.3,
+            0
+          ],
+          "facing": "camera"
+        }
+      },
       "shots": [
         {
           "on": 0,
+          "camera": "two",
           "frame": "wide",
+          "subject": "me",
           "who": [
             "me",
             "baker"
           ],
-          "does": "the tiny boy stands on tiptoe next to the huge baker",
           "face": {
             "me": "smirk",
             "baker": "oh"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "hands_on_hips"
+              }
+            ]
           }
         },
         {
           "on": "shortest",
-          "frame": "low",
+          "camera": "low",
+          "frame": "medium",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy stands very small and looks up at the sky",
-          "face": "sad"
+          "face": {
+            "me": "sad"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "slump"
+              }
+            ]
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "I never say nice things. Not once.",
       "place": "the square",
+      "how": [
+        "action"
+      ],
+      "see": "The boy crosses his arms and looks away, then shrugs sadly",
       "shots": [
         {
           "on": 0,
+          "camera": "front",
           "frame": "medium",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy folds his arms and looks away",
-          "face": "cool"
+          "face": {
+            "me": "cool"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "arms_crossed"
+              }
+            ]
+          }
         },
         {
           "on": "Not",
-          "frame": "medium",
+          "camera": "front",
+          "frame": "face",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy shrugs and looks down at his shoes",
-          "face": "sad"
+          "face": {
+            "me": "sad"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "shrug"
+              }
+            ]
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "Then the wind stole the mayor's crown. It landed on the statue, forty feet up.",
       "place": "the square",
+      "how": [
+        "action",
+        "reaction",
+        "whole"
+      ],
+      "unseen": [
+        "wind",
+        "statue",
+        "feet",
+        "landed",
+        "stole"
+      ],
+      "see": "The mayor holds his crown, then it is gone and he clutches his head; everyone gasps",
       "shots": [
         {
           "on": 0,
-          "frame": "wide",
-          "who": [
-            "mayor",
-            "me",
-            "juno"
-          ],
-          "does": "the wind blows and the mayor grabs for his crown as it flies away",
-          "face": {
-            "mayor": "oh",
-            "me": "oh",
-            "juno": "scared"
-          }
-        },
-        {
-          "on": "crown",
+          "camera": "front",
           "frame": "medium",
+          "subject": "mayor",
           "who": [
             "mayor"
           ],
-          "face": "oh",
-          "does": "the mayor holds his golden crown up proudly as the wind pulls at it",
+          "face": {
+            "mayor": "happy"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "hands_on_hips"
+              }
+            ]
+          },
           "has": [
             {
               "thing": "crown",
@@ -456,156 +849,394 @@
           ]
         },
         {
-          "on": "statue",
+          "on": "crown",
+          "camera": "front",
           "frame": "medium",
+          "subject": "mayor",
           "who": [
-            "mayor",
+            "mayor"
+          ],
+          "face": {
+            "mayor": "scream"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "hands_on_head"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "crown",
+              "gone": true
+            }
+          ],
+          "sfx": "pop"
+        },
+        {
+          "on": "on",
+          "camera": "wide",
+          "frame": "wide",
+          "subject": "me",
+          "who": [
+            "me",
+            "juno",
+            "mayor"
+          ],
+          "face": {
+            "me": "oh",
+            "juno": "scared",
+            "mayor": "scream"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "shock"
+              }
+            ],
+            "juno": [
+              {
+                "on": 0,
+                "pose": "arms_up"
+              }
+            ],
+            "mayor": [
+              {
+                "on": "landed",
+                "face": "worried"
+              }
+            ]
+          }
+        },
+        {
+          "on": "forty",
+          "camera": "low",
+          "frame": "medium",
+          "subject": "me",
+          "who": [
             "me"
           ],
-          "does": "the mayor and the boy point up and gasp at the statue",
           "face": {
-            "mayor": "scream",
             "me": "stare"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "think"
+              }
+            ]
           }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature",
-      "holds": 3
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "The ladder was twenty feet. Nobody could reach.",
       "place": "the square",
+      "how": [
+        "action",
+        "result"
+      ],
+      "unseen": [
+        "ladder",
+        "feet"
+      ],
+      "see": "The mayor jumps and misses, then the baker stretches up and cannot reach",
       "shots": [
         {
           "on": 0,
+          "camera": "wide",
           "frame": "wide",
+          "subject": "mayor",
           "who": [
             "mayor"
           ],
-          "does": "the mayor jumps up high and trips",
-          "face": "sweat"
+          "face": {
+            "mayor": "sweat"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "seq": "jump"
+              }
+            ]
+          },
+          "sfx": "drop"
         },
         {
-          "on": "Nobody",
+          "on": "feet",
+          "camera": "front",
           "frame": "medium",
+          "subject": "baker",
           "who": [
             "baker"
           ],
-          "does": "the baker stretches both arms up and shakes his head",
-          "face": "worried"
-        }
-      ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
-    },
-    {
-      "line": "Then Juno said, you never say nice things, so your first true one will be huge.",
-      "place": "the square",
-      "shots": [
-        {
-          "on": 0,
-          "frame": "medium",
-          "who": [
-            "juno",
-            "me"
-          ],
           "face": {
-            "juno": "smile",
-            "me": "oh"
+            "baker": "worried"
           },
-          "does": "Juno points at the boy with a warm smile"
-        },
-        {
-          "on": "never",
-          "frame": "low",
-          "who": [
-            "me"
-          ],
-          "face": "shy",
-          "does": "the boy hides his face behind his hands"
-        },
-        {
-          "on": "your",
-          "frame": "wide",
-          "who": [
-            "juno",
-            "me"
-          ],
-          "does": "Juno smiles warmly at the boy with her hands together and hearts rise",
-          "face": {
-            "juno": "love",
-            "me": "shy"
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "arms_up"
+              }
+            ]
           }
         },
         {
-          "on": "will",
+          "on": "Nobody",
+          "camera": "front",
+          "frame": "face",
+          "subject": "mayor",
+          "who": [
+            "mayor"
+          ],
+          "face": {
+            "mayor": "sad"
+          },
+          "act": {
+            "mayor": [
+              {
+                "on": 0,
+                "pose": "facepalm"
+              }
+            ]
+          }
+        }
+      ],
+      "scene": "taller3",
+      "style": "town"
+    },
+    {
+      "line": "Then Juno said, you never say nice things,",
+      "place": "the square",
+      "how": [
+        "action",
+        "action"
+      ],
+      "unseen": [
+        "said",
+        "points"
+      ],
+      "see": "Juno speaks warmly to the boy and points at him",
+      "shots": [
+        {
+          "on": 0,
+          "camera": "low",
           "frame": "medium",
+          "subject": "juno",
           "who": [
             "juno"
           ],
-          "face": "love",
-          "does": "Juno smiles warmly with her hands together and hearts rise"
+          "face": {
+            "juno": "smile"
+          },
+          "act": {
+            "juno": [
+              {
+                "on": 0,
+                "pose": "cute_lean"
+              }
+            ]
+          },
+          "talk": "juno"
+        },
+        {
+          "on": "say",
+          "camera": "front",
+          "frame": "medium",
+          "subject": "me",
+          "who": [
+            "me"
+          ],
+          "face": {
+            "me": "shy"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "hug_self"
+              }
+            ]
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
+    },
+    {
+      "line": "so your first true one will be huge.",
+      "place": "the square",
+      "how": [
+        "action",
+        "reaction"
+      ],
+      "unseen": [
+        "smiles"
+      ],
+      "see": "Juno smiles and the boy looks up amazed",
+      "shots": [
+        {
+          "on": 0,
+          "camera": "front",
+          "frame": "face",
+          "subject": "juno",
+          "who": [
+            "juno"
+          ],
+          "face": {
+            "juno": "love"
+          },
+          "act": {
+            "juno": [
+              {
+                "on": 0,
+                "pose": "adore_chin"
+              }
+            ]
+          },
+          "talk": "juno"
+        },
+        {
+          "on": "one",
+          "camera": "low",
+          "frame": "medium",
+          "subject": "me",
+          "who": [
+            "me"
+          ],
+          "face": {
+            "me": "oh"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "think"
+              }
+            ]
+          }
+        }
+      ],
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "I told the baker, your bread is the best in town. And I meant it.",
       "place": "the square",
+      "how": [
+        "action",
+        "reaction",
+        "action"
+      ],
+      "see": "The boy honestly praises the baker, who glows; the boy hugs himself and a heart pops up",
       "shots": [
         {
           "on": 0,
-          "frame": "ots",
+          "camera": "front",
+          "frame": "medium",
+          "subject": "me",
           "who": [
-            "baker",
             "me"
           ],
-          "does": "the boy looks up at the baker and speaks warmly with his hands over his heart",
           "face": {
-            "me": "shine",
-            "baker": "oh"
-          }
+            "me": "happy"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "give"
+              }
+            ]
+          },
+          "talk": "me"
         },
         {
           "on": "best",
+          "camera": "front",
           "frame": "medium",
+          "subject": "baker",
           "who": [
-            "baker",
-            "me"
+            "baker"
           ],
-          "does": "Baker recoils, shocked"
+          "face": {
+            "baker": "shine"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "adore_chin"
+              }
+            ]
+          }
         },
         {
           "on": "And",
-          "frame": "medium",
+          "camera": "front",
+          "frame": "face",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy smiles honestly and nods",
-          "face": "love"
+          "face": {
+            "me": "love"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "hug_self"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "heart"
+            }
+          ],
+          "sfx": "pop"
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "Then I shot up like a rocket and grabbed the crown.",
       "place": "the square",
+      "how": [
+        "action",
+        "result"
+      ],
+      "see": "The boy shoots high into the air with arms up, grabs the golden crown; a badge says +9 FT; the crowd cheers",
       "shots": [
         {
           "on": 0,
+          "camera": "front",
           "frame": "medium",
+          "subject": "me",
           "who": [
             "me"
           ],
-          "does": "the boy stands still as sparkles burst around him and he vanishes in a poof",
-          "face": "shock",
+          "face": {
+            "me": "shock"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "pose": "shock"
+              }
+            ]
+          },
           "has": [
             {
               "thing": "heart",
@@ -614,110 +1245,200 @@
           ]
         },
         {
-          "on": "rocket",
-          "frame": "low",
+          "on": "a",
+          "camera": "front",
+          "frame": "medium",
+          "subject": "me",
           "who": [
-            "me2"
+            "me"
           ],
-          "does": "the tall boy appears with a poof and jumps up to grab the crown",
-          "face": "grin",
+          "face": {
+            "me": "grin"
+          },
+          "act": {
+            "me": [
+              {
+                "on": 0,
+                "seq": "rocket"
+              }
+            ]
+          },
           "has": [
             {
               "thing": "crown",
-              "hold": true
+              "hold": true,
+              "owner": "me"
             },
             {
               "thing": "stat badge",
               "label": "HEIGHT",
               "value": "+9 FT"
             }
-          ]
+          ],
+          "sfx": "whoosh"
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "bed": "nature"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "Now the town says one true thing a day.",
       "place": "the bakery",
+      "how": [
+        "establish",
+        "action"
+      ],
+      "see": "At the bakery the kids whisper kind words and a small heart floats up",
+      "blocking": {
+        "me": {
+          "at": [
+            -2.2,
+            1.5
+          ],
+          "facing": "camera"
+        },
+        "juno": {
+          "at": [
+            2,
+            1.5
+          ],
+          "facing": "camera"
+        }
+      },
       "shots": [
         {
           "on": 0,
+          "camera": "wide",
           "frame": "wide",
+          "subject": "me",
           "who": [
-            "juno",
-            "me2"
+            "me",
+            "juno"
           ],
-          "does": "the kids whisper tiny compliments to each other and giggle",
           "face": {
-            "juno": "shy",
-            "me2": "grin"
-          }
+            "me": "grin",
+            "juno": "shy"
+          },
+          "act": {
+            "juno": [
+              {
+                "on": 0,
+                "pose": "cute_lean"
+              }
+            ],
+            "me": [
+              {
+                "on": "the",
+                "face": "smile"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "heart",
+              "gone": true
+            }
+          ]
         },
         {
           "on": "true",
+          "camera": "front",
           "frame": "medium",
+          "subject": "juno",
           "who": [
             "juno"
           ],
-          "does": "Juno whispers a tiny compliment and a small heart pops over her head",
-          "face": "love",
+          "face": {
+            "juno": "love"
+          },
+          "act": {
+            "juno": [
+              {
+                "on": 0,
+                "pose": "hug_self"
+              }
+            ]
+          },
           "has": [
             {
               "thing": "heart"
             }
-          ]
+          ],
+          "sfx": "pop"
         }
       ],
-      "style": "town",
-      "scene": "taller2"
+      "scene": "taller3",
+      "style": "town"
     },
     {
       "line": "And the baker? He still hits his head on every door.",
       "place": "the bakery",
+      "how": [
+        "action",
+        "result"
+      ],
+      "unseen": [
+        "door",
+        "walks"
+      ],
+      "see": "The giant baker staggers back, dizzy, then shrugs with a grin",
       "shots": [
         {
           "on": 0,
+          "camera": "wide",
           "frame": "wide",
+          "subject": "baker",
           "who": [
             "baker"
           ],
-          "does": "the baker stands at the shop door and looks up at its low frame",
-          "face": "grin"
+          "face": {
+            "baker": "smile"
+          }
         },
         {
           "on": "hits",
+          "camera": "front",
           "frame": "medium",
+          "subject": "baker",
           "who": [
             "baker"
           ],
-          "does": "the baker's head hits the door frame, he staggers back and stars spin",
-          "face": "dizzy"
+          "face": {
+            "baker": "dizzy"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "seq": "knocked_back"
+              }
+            ]
+          },
+          "sfx": "hit"
+        },
+        {
+          "on": "every",
+          "camera": "front",
+          "frame": "medium",
+          "subject": "baker",
+          "who": [
+            "baker"
+          ],
+          "face": {
+            "baker": "grin"
+          },
+          "act": {
+            "baker": [
+              {
+                "on": 0,
+                "pose": "shrug"
+              }
+            ]
+          }
         }
       ],
-      "style": "town",
-      "scene": "taller2",
-      "holds": 2
+      "scene": "taller3",
+      "style": "town"
     }
-  ],
-  "taste": {
-    "theme": "sunny",
-    "look": {
-      "saturation": 1.4,
-      "contrast": 1.12,
-      "warmth": 0.35,
-      "brightness": 1.05,
-      "bloom": 1.4,
-      "bounce": 1.3,
-      "sun": 1.2
-    }
-  },
-  "design": {
-    "flaw": [
-      "nice"
-    ],
-    "tool": "his first true compliment is the biggest",
-    "reframe": "never complimenting made him small; one honest compliment makes him tall"
-  }
+  ]
 }

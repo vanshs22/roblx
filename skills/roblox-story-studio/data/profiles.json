@@ -231,5 +231,16 @@
       -12.5
     ],
     "lra_max": 4
+  },
+  "motion_gate": {
+    "_source": "motion_audit.py on the 6 references (30 fps): zoom_snap_p90 2.8-11.7, wobble 0-1.33, jerk_p90 1.2-3.8, char_jitter_p90 2.5-4.2, drift_p90 0.47-0.87. Ours must sit inside or below. A 15 fps --draft fails fps_min on purpose.",
+    "fps_min": 24,
+    "zoom_snap_p90": 12,
+    "wobble_x_p90": 1.4,
+    "wobble_y_p90": 1.4,
+    "jerk_p90": 3.8,
+    "char_jitter_p90": 4.5,
+    "drift_p90": 0.9,
+    "jump_cut_share_max": 0.1
   }
 }

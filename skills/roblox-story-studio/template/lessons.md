@@ -7,6 +7,13 @@ engine, a profile or a check, move it to "Built in". Delete a lesson that turned
 
 ## Open
 
+- **The shared draft looked "not smooth" mostly because it was 15 fps.** `--draft` halves the frame rate. Audit and share only full 30 fps renders (`--res 720`); `motion_audit.py` fails anything under 24 fps. (story 4, 2026-12-01)
+- **Words in the plan become poses unless the plan names the pose.** In guessing mode "hides his face" collapsed the hero to the floor and "walks" walked on the spot. Directed mode (`"directed": true`) with a named gesture per shot removed every one of those (motion drift p90 0.41 -> 0.31, character jitter 1.97 -> 2.56 only from the real rocket jump).
+- **A prop re-listed in a later shot returns to its last owner.** The crown came back "HELD by mayor"; `owner: "me"` hands it over. Read `ledger.txt` after every `plan-scene` run: it says who holds what after each line.
+- **Mouths move only on `talk`.** Narration over a face keeps the lips still; only Juno and the hero's own quoted lines have `talk`.
+- **1.4x characters fill medium shots with cloth.** Scale the giant to 1.2 and put both characters in a `two` shot at a fixed distance (blocking `[-1.5, 2]` and `[1.3, 0]`, both `facing: camera`) so both fit the 9:16 frame.
+- **The `shock` face has a big red round mouth that reads as a clown nose at phone size.** Use `oh` or `stare` for surprise unless it is the single punchline shot.
+- **A held crown floats above the head rather than sitting in the hand** at the end of the rocket (climax strip). Unfixed: a custom `thing` that parents to the hand would fix it.
 - **A `face` close-up of a big character (the 1.4x baker) fills the frame with a blank block** and a one-line mouth; it reads as a glitch, not as shock (final7.jpg, "THE BAKER"). Use `face` only on characters at scale 1 or less, or on `medium`/`low` for the baker. (taller story 3)
 - **Unfixed after 3 rounds:** `studio_check.py script` still warns that early words (compliment, shortest, customer) do not return late; the flaw check passes. Decide per story whether the words matter.
 - **Not verified by me:** audio. I measured loudness (-14 LUFS), loud-onset rate (2.3/s, references 0.6-2.3) and the SFX plan (32 events, 25 are quiet click-on-cut), but I cannot hear the voice, score or mix. The voice is the free Edge voice, not the viral kid voice.

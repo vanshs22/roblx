@@ -1,7 +1,7 @@
 {
  "provider": "free",
  "voice": "en-US-AnaNeural",
- "duration": 38.143,
+ "duration": 38.355,
  "lines": [
   {
    "index": 0,
@@ -464,351 +464,359 @@
   },
   {
    "index": 8,
-   "text": "Then Juno said, you never say nice things, so your first true one will be huge.",
+   "text": "Then Juno said, you never say nice things,",
    "start": 23.606,
-   "end": 27.387,
+   "end": 25.801,
    "words": [
     {
      "word": "Then",
      "start": 23.646,
-     "end": 23.849
+     "end": 23.857
     },
     {
      "word": "Juno",
-     "start": 23.857,
-     "end": 24.107
+     "start": 23.865,
+     "end": 24.13
     },
     {
      "word": "said,",
-     "start": 24.115,
-     "end": 24.357
+     "start": 24.138,
+     "end": 24.38
     },
     {
      "word": "you",
-     "start": 24.568,
-     "end": 24.662
+     "start": 24.591,
+     "end": 24.693
     },
     {
      "word": "never",
-     "start": 24.669,
-     "end": 24.904
+     "start": 24.701,
+     "end": 24.935
     },
     {
      "word": "say",
-     "start": 24.912,
-     "end": 25.076
+     "start": 24.943,
+     "end": 25.107
     },
     {
      "word": "nice",
-     "start": 25.084,
-     "end": 25.318
+     "start": 25.115,
+     "end": 25.357
     },
     {
      "word": "things,",
-     "start": 25.326,
-     "end": 25.583
-    },
-    {
-     "word": "so",
-     "start": 25.763,
-     "end": 25.865
-    },
-    {
-     "word": "your",
-     "start": 25.873,
-     "end": 25.99
-    },
-    {
-     "word": "first",
-     "start": 25.998,
-     "end": 26.294
-    },
-    {
-     "word": "true",
-     "start": 26.302,
-     "end": 26.498
-    },
-    {
-     "word": "one",
-     "start": 26.505,
-     "end": 26.716
-    },
-    {
-     "word": "will",
-     "start": 26.724,
-     "end": 26.818
-    },
-    {
-     "word": "be",
-     "start": 26.826,
-     "end": 26.927
-    },
-    {
-     "word": "huge.",
-     "start": 26.935,
-     "end": 27.287
+     "start": 25.365,
+     "end": 25.701
     }
    ]
   },
   {
    "index": 9,
-   "text": "I told the baker, your bread is the best in town. And I meant it.",
-   "start": 27.467,
-   "end": 30.745,
+   "text": "so your first true one will be huge.",
+   "start": 25.881,
+   "end": 27.599,
    "words": [
     {
-     "word": "I",
-     "start": 27.507,
-     "end": 27.601
-    },
-    {
-     "word": "told",
-     "start": 27.609,
-     "end": 27.827
-    },
-    {
-     "word": "the",
-     "start": 27.835,
-     "end": 27.89
-    },
-    {
-     "word": "baker,",
-     "start": 27.898,
-     "end": 28.187
+     "word": "so",
+     "start": 25.921,
+     "end": 26.077
     },
     {
      "word": "your",
-     "start": 28.366,
-     "end": 28.468
+     "start": 26.085,
+     "end": 26.218
     },
     {
-     "word": "bread",
-     "start": 28.476,
-     "end": 28.702
+     "word": "first",
+     "start": 26.226,
+     "end": 26.515
     },
     {
-     "word": "is",
-     "start": 28.71,
-     "end": 28.812
+     "word": "true",
+     "start": 26.523,
+     "end": 26.726
     },
     {
-     "word": "the",
-     "start": 28.82,
-     "end": 28.898
+     "word": "one",
+     "start": 26.734,
+     "end": 26.937
     },
     {
-     "word": "best",
-     "start": 28.905,
-     "end": 29.148
+     "word": "will",
+     "start": 26.944,
+     "end": 27.038
     },
     {
-     "word": "in",
-     "start": 29.155,
-     "end": 29.249
+     "word": "be",
+     "start": 27.046,
+     "end": 27.14
     },
     {
-     "word": "town.",
-     "start": 29.257,
-     "end": 29.546
-    },
-    {
-     "word": "And",
-     "start": 30.066,
-     "end": 30.199
-    },
-    {
-     "word": "I",
-     "start": 30.207,
-     "end": 30.254
-    },
-    {
-     "word": "meant",
-     "start": 30.262,
-     "end": 30.48
-    },
-    {
-     "word": "it.",
-     "start": 30.488,
-     "end": 30.645
+     "word": "huge.",
+     "start": 27.148,
+     "end": 27.499
     }
    ]
   },
   {
    "index": 10,
-   "text": "Then I shot up like a rocket and grabbed the crown.",
-   "start": 30.825,
-   "end": 32.895,
+   "text": "I told the baker, your bread is the best in town. And I meant it.",
+   "start": 27.679,
+   "end": 30.957,
    "words": [
     {
-     "word": "Then",
-     "start": 30.865,
-     "end": 31.037
-    },
-    {
      "word": "I",
-     "start": 31.045,
-     "end": 31.123
+     "start": 27.719,
+     "end": 27.813
     },
     {
-     "word": "shot",
-     "start": 31.131,
-     "end": 31.342
-    },
-    {
-     "word": "up",
-     "start": 31.349,
-     "end": 31.467
-    },
-    {
-     "word": "like",
-     "start": 31.474,
-     "end": 31.607
-    },
-    {
-     "word": "a",
-     "start": 31.615,
-     "end": 31.646
-    },
-    {
-     "word": "rocket",
-     "start": 31.654,
-     "end": 32.006
-    },
-    {
-     "word": "and",
-     "start": 32.013,
-     "end": 32.107
-    },
-    {
-     "word": "grabbed",
-     "start": 32.115,
-     "end": 32.412
+     "word": "told",
+     "start": 27.821,
+     "end": 28.039
     },
     {
      "word": "the",
-     "start": 32.42,
-     "end": 32.467
+     "start": 28.047,
+     "end": 28.102
     },
     {
-     "word": "crown.",
-     "start": 32.474,
-     "end": 32.795
+     "word": "baker,",
+     "start": 28.11,
+     "end": 28.399
+    },
+    {
+     "word": "your",
+     "start": 28.578,
+     "end": 28.68
+    },
+    {
+     "word": "bread",
+     "start": 28.688,
+     "end": 28.914
+    },
+    {
+     "word": "is",
+     "start": 28.922,
+     "end": 29.024
+    },
+    {
+     "word": "the",
+     "start": 29.032,
+     "end": 29.11
+    },
+    {
+     "word": "best",
+     "start": 29.117,
+     "end": 29.36
+    },
+    {
+     "word": "in",
+     "start": 29.367,
+     "end": 29.461
+    },
+    {
+     "word": "town.",
+     "start": 29.469,
+     "end": 29.758
+    },
+    {
+     "word": "And",
+     "start": 30.278,
+     "end": 30.411
+    },
+    {
+     "word": "I",
+     "start": 30.419,
+     "end": 30.466
+    },
+    {
+     "word": "meant",
+     "start": 30.474,
+     "end": 30.692
+    },
+    {
+     "word": "it.",
+     "start": 30.7,
+     "end": 30.857
     }
    ]
   },
   {
    "index": 11,
-   "text": "Now the town says one true thing a day.",
-   "start": 32.975,
-   "end": 34.779,
+   "text": "Then I shot up like a rocket and grabbed the crown.",
+   "start": 31.037,
+   "end": 33.107,
    "words": [
     {
-     "word": "Now",
-     "start": 33.015,
-     "end": 33.226
+     "word": "Then",
+     "start": 31.077,
+     "end": 31.249
     },
     {
-     "word": "the",
-     "start": 33.234,
-     "end": 33.32
+     "word": "I",
+     "start": 31.257,
+     "end": 31.335
     },
     {
-     "word": "town",
-     "start": 33.328,
-     "end": 33.593
+     "word": "shot",
+     "start": 31.343,
+     "end": 31.554
     },
     {
-     "word": "says",
-     "start": 33.601,
-     "end": 33.804
+     "word": "up",
+     "start": 31.561,
+     "end": 31.679
     },
     {
-     "word": "one",
-     "start": 33.812,
-     "end": 34.023
-    },
-    {
-     "word": "true",
-     "start": 34.031,
-     "end": 34.226
-    },
-    {
-     "word": "thing",
-     "start": 34.234,
-     "end": 34.39
+     "word": "like",
+     "start": 31.686,
+     "end": 31.819
     },
     {
      "word": "a",
-     "start": 34.398,
-     "end": 34.445
+     "start": 31.827,
+     "end": 31.858
     },
     {
-     "word": "day.",
-     "start": 34.453,
-     "end": 34.679
+     "word": "rocket",
+     "start": 31.866,
+     "end": 32.218
+    },
+    {
+     "word": "and",
+     "start": 32.225,
+     "end": 32.319
+    },
+    {
+     "word": "grabbed",
+     "start": 32.327,
+     "end": 32.624
+    },
+    {
+     "word": "the",
+     "start": 32.632,
+     "end": 32.679
+    },
+    {
+     "word": "crown.",
+     "start": 32.686,
+     "end": 33.007
     }
    ]
   },
   {
    "index": 12,
-   "text": "And the baker? He still hits his head on every door.",
-   "start": 34.859,
-   "end": 37.543,
+   "text": "Now the town says one true thing a day.",
+   "start": 33.187,
+   "end": 34.991,
    "words": [
     {
-     "word": "And",
-     "start": 34.899,
-     "end": 35.008
+     "word": "Now",
+     "start": 33.227,
+     "end": 33.438
     },
     {
      "word": "the",
-     "start": 35.016,
-     "end": 35.079
+     "start": 33.446,
+     "end": 33.532
+    },
+    {
+     "word": "town",
+     "start": 33.54,
+     "end": 33.805
+    },
+    {
+     "word": "says",
+     "start": 33.813,
+     "end": 34.016
+    },
+    {
+     "word": "one",
+     "start": 34.024,
+     "end": 34.235
+    },
+    {
+     "word": "true",
+     "start": 34.243,
+     "end": 34.438
+    },
+    {
+     "word": "thing",
+     "start": 34.446,
+     "end": 34.602
+    },
+    {
+     "word": "a",
+     "start": 34.61,
+     "end": 34.657
+    },
+    {
+     "word": "day.",
+     "start": 34.665,
+     "end": 34.891
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "text": "And the baker? He still hits his head on every door.",
+   "start": 35.071,
+   "end": 37.755,
+   "words": [
+    {
+     "word": "And",
+     "start": 35.111,
+     "end": 35.22
+    },
+    {
+     "word": "the",
+     "start": 35.228,
+     "end": 35.291
     },
     {
      "word": "baker?",
-     "start": 35.087,
-     "end": 35.407
+     "start": 35.299,
+     "end": 35.619
     },
     {
      "word": "He",
-     "start": 35.927,
-     "end": 36.044
+     "start": 36.139,
+     "end": 36.256
     },
     {
      "word": "still",
-     "start": 36.052,
-     "end": 36.287
+     "start": 36.264,
+     "end": 36.499
     },
     {
      "word": "hits",
-     "start": 36.294,
-     "end": 36.474
+     "start": 36.506,
+     "end": 36.686
     },
     {
      "word": "his",
-     "start": 36.482,
-     "end": 36.591
+     "start": 36.694,
+     "end": 36.803
     },
     {
      "word": "head",
-     "start": 36.599,
-     "end": 36.802
+     "start": 36.811,
+     "end": 37.014
     },
     {
      "word": "on",
-     "start": 36.81,
-     "end": 36.951
+     "start": 37.022,
+     "end": 37.163
     },
     {
      "word": "every",
-     "start": 36.958,
-     "end": 37.177
+     "start": 37.17,
+     "end": 37.389
     },
     {
      "word": "door.",
-     "start": 37.185,
-     "end": 37.443
+     "start": 37.397,
+     "end": 37.655
     }
    ]
   }

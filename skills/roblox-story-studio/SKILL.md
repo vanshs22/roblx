@@ -38,6 +38,14 @@ sh tools/fetch_upstream.sh        # optional: remotion + three.js skills for ref
 ```
 The engine is not bundled (its face pack and models carry their own licences): install the `roblox-shorts` skill, then point setup at its `template/` folder. Setup also fixes the two things that stop a headless browser in containers (read-only HOME, root without `--no-sandbox`). It prints `READY.` when a test picture renders.
 
+## How the engine is used: plan first, frames second, video last
+
+Every story is **directed** (`"directed": true`). The engine then adds nothing of its own: no guessed gestures, no extra
+cutaways, no mouth flaps on narration, no camera swings. You plan every shot (camera, frame, subject, one face per person, a named
+gesture, props, sounds), the engine draws exactly that, and the audits check the result. Build the plan with a script
+(`examples/taller/plan_taller.py` is the pattern) and let `tools/plan_timing.py` place each cut on a spoken word from the real
+voice timing. `references/emotion-and-gesture.md` says which face, gesture, frame and camera fit each feeling.
+
 ## The flow
 
 | # | Step | The person gets | Stop |
@@ -47,10 +55,11 @@ The engine is not bundled (its face pack and models carry their own licences): i
 | 3 | Script | script, word count, check results | yes |
 | 4 | Voice | one sample clip | yes |
 | 5 | Cast and world | character list with silhouettes, places | no |
-| 6 | Shot plan | plan table passes both checks | no |
-| 7 | Stills | contact sheet of every shot | yes |
-| 8 | Render | the MP4 | yes |
-| 9 | Review and post | notes, title, description, hashtags, 2 thumbnails | no |
+| 6 | Directed plan | one shot list per line, cuts placed on words | no |
+| 7 | Frames | storyboard stills, plan-sheet, frame checks | yes |
+| 8 | Video | 720p portrait at 30 fps | yes |
+| 9 | Audits | video, motion and frame audits, strips watched | no |
+| 10 | Post | title, description, hashtags, 2 thumbnails | no |
 
 ### 1. Brief
 Ask once, as a numbered list: **kind** (1 town rule, 2 family comedy, 3 horror or mystery, 4 reversal/ironic twist, 5 chant, 6 own script) and **length** (7 s loop-bait, 15, 30, 45, 60, 90, 120 s). The pair picks the pace profile in `data/profiles.json`: `comedy`, `town_short` (up to 45 s), `town_long`. Write `kind` to `story.json`. Look goes in `story.json` under **`taste`** (`{ "theme": "sunny", "look": { saturation, contrast, warmth, brightness, bloom, bounce, sun } }`), never a top-level `look` key: the engine ignores it. Measured values per reference style are in `data/profiles.json` `taste_look`.
@@ -71,25 +80,42 @@ Use v3.8's `voice.mjs` routes (`check`, `sample`, `make`; Fish "Roblox rant", El
 ### 5. Cast and world
 Read `references/character-bible.md`. Write `cast` (every person has `name`, `preset`, `why`, and a `look` object for the exact outfit: `skin`, `scale` 0.4-1.4, `top`, `pants`, `hair`, `wear`; the hero gets one signature silhouette and a colour nobody else wears) and `places` (a new place about every 10 to 12 seconds). **Pick builds that are colourful:** `world:park`, `world:meadow`, `world:market` measured chroma 30-56; `world:plaza`, `world:city`, `world:suburb` measured 12-20 (grey). Write the story to the place's landmark, not the other way round. A size change is two cast entries swapped with a poof plus a `stat badge`.
 
-### 6. Shot plan
-Every beat gets `place` and `shots` (`on`, `frame`, `who`, `face`, `does`). One visible verb per shot. Then:
+### 6. Directed plan
+Write the plan as a script (`S(camera, frame, subject, who, face, act, at, talk, has, sfx)` per shot; see `plan_taller.py`). Then:
 ```
-node plan-scene.mjs <scene>        # the engine plans camera, acting, light
-node render.mjs check              # engine PLAN: lines must be empty
-python3 studio/tools/studio_check.py plan story.json
+python3 plan_<story>.py story.json voice/timing.json     # places each cut on a word, relaxes faces held over 1.8 s
+node plan-scene.mjs <scene> --force                      # engine notes: read every line, fix what matters in one pass
+python3 studio/tools/studio_check.py plan story.json --seconds <voice seconds>
 ```
-Fix every `PLAN:` and `FAIL` line before stills. Open on a `medium` of the person the rule acts on.
+Lines over about 4 s are split into two beats (same narration). Change `story.json` only through the plan script.
 
-### 7. Stills (STOP)
-`node render.mjs stills` (about 3 per line, small). Look at the sheet: is the rule visible on a person in shot 1, is each face readable, is the place right, does each `does` show? Fix every `ISSUE` / `CLIP` line, then run `python3 studio/tools/frame_metrics.py stills --hero '<hero hex>'`: it must print no FAIL (mean chroma 26-42 for bright looks, hero colour in 30% of stills or more; `--look moody` for dusk and horror). Loop until the sheet, the engine lines and the metrics all pass. No graphics card means 60% size and about 1-2 minutes per sheet: say so.
+### 7. Frames (STOP)
+```
+node render.mjs stills                                   # about 3 minutes; no ISSUE / CLIP / PLAN lines allowed
+python3 studio/tools/frame_check.py story.json stills --sheet stills/plan-sheet.jpg
+python3 studio/tools/frame_metrics.py stills --hero '<hero hex>'
+```
+Look at `plan-sheet.jpg` (every still with its subject, camera, frame, face, gesture and cut word) as a viewer who never read the
+script: does each frame show its line? Is the subject readable, whole and facing us? Is a prop left over from an earlier shot?
+Fix the plan, not the video. Most fixes happen here.
 
-### 8. Render (STOP)
-`node render.mjs video > out/render.log 2>&1` in the background. Report the `ESTIMATE:` line and each `rendering N%`. Offer `--res 720` or `--draft` for stories over 60 s on a slow machine. Re-run the same command to resume after a timeout.
+### 8. Video (STOP)
+`node render.mjs video --res 720` (portrait 720x1280, 30 fps; about 20 minutes here). Never use `--draft` for a video you will audit:
+it halves the frame rate and looks choppy. After a plan edit only the changed lines are redrawn.
 
-### 8b. Review the video (loop until it passes)
+### 9. Audits
+```
+python3 studio/tools/video_audit.py out/video.mp4 --gate      # cuts, motion, captions, audio, loudness
+python3 studio/tools/motion_audit.py out/video.mp4 --gate      # camera smoothness, zoom snaps, wobble, drift, jump cuts, fps
+sh studio/tools/strip.sh out/video.mp4 <start> 1.6 out/strip.jpg   # watch every effect, climax and cut as 10 fps strips
+```
+The gates are calibrated on the six references. They cannot see a wrong prop, a wrong face or a blank close-up, so the strips
+are part of the audit: look at them.
+
+### Review loop (until it passes)
 Run `analyze_video.py out/video.mp4 out/review` and compare shots per 10 s, mean and longest shot with the profile. Make strips of the key moments (`sh studio/tools/strip.sh out/video.mp4 <start> <secs> out/strip.jpg`) and look at them: the opening 3 s, every effect, the climax. Check loudness (`ffmpeg -af ebur128`, target -14 LUFS, peak under -1 dBFS). Fix the story, re-run `node render.mjs line <n> --res 540` for one line (about 100 s), and only then the full render. Draft first (`--res 540 --draft`), full `--res 720` last.
 
-### 9. Review and post
+### 10. Post
 Open the final sheet of the finished video (`tools/analyze_video.py out/<file>.mp4 out/review`), compare shots per 10 s and mean shot with the profile, list what to change. Write `out/post_text.txt`: title, description, hashtags, and a one-word comment call tied to the open question. Make two thumbnail stills (a face at shock or smirk plus empty space for 2 to 4 big words). Then update `studio/lessons.md` (at most 5 lessons, each naming the field or number and the evidence).
 
 ## Analysing a reference video
@@ -106,6 +132,7 @@ It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `
 | `references/story-craft.md` | steps 2 and 3 |
 | `references/character-bible.md` | step 5 |
 | `references/shot-and-look.md` | steps 6 and 7 (shots, captions, light, sound) |
+| `references/emotion-and-gesture.md` | step 6: faces, gestures, lips, camera per feeling |
 | `references/reference-videos.md` | any step: what the viral videos do |
 | `references/upstream-index.md` | custom effects, captions in Remotion, three.js look work |
 | `data/profiles.json` | the numbers the checks use |
