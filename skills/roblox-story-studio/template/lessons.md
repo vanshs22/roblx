@@ -7,6 +7,12 @@ engine, a profile or a check, move it to "Built in". Delete a lesson that turned
 
 ## Open
 
+- **The stock engine moves and tilts the camera in every shot** (random 3-24% zoom, slide, lift, and a 4-8 degree Dutch tilt on 40% of shots): the video felt fast and hard to follow. `tools/patch_engine.py` (run by setup) removes the tilt and makes every move a planned `dolly`. Measured: median picture roll 3.7 degrees -> 0.1 degrees. (2026-12-01)
+- **Numeric pace gates produced a rushed film.** The first gates (about one cut a second, camera motion at least 4) came from the references and pushed every story toward constant motion. Now they are information: only a frozen film, a snapping or wobbling camera, tilt or low fps fail. Emotional beats get 2-4 s holds (`holds`, `dolly: push_slow`).
+- **Over-the-shoulder shots hide the face when the foreground hair is large** (`READ: me blocks juno's face`). Use `profile-left` / `profile-right` two-shots for the siblings.
+- **Use catalogue outfits, not hand-built looks.** Textured outfits plus pinned hair (`hair` id from `hair/index.json`) read as designed characters; flat hand-built tops read as placeholders. Pin the hero's outfit so his colour is the same in every shot.
+- **Golden hour blows out white clothes** (the chef coat). Keep `time` noon and get depth from `ambient` 1.6 and `blur` 1.6.
+- **A 1 s timeout on one tool call kills a long render.** Start renders with run_in_background and poll the log in a separate call; a killed render resumes from its last finished 10 s chunk.
 - **The shared draft looked "not smooth" mostly because it was 15 fps.** `--draft` halves the frame rate. Audit and share only full 30 fps renders (`--res 720`); `motion_audit.py` fails anything under 24 fps. (story 4, 2026-12-01)
 - **Words in the plan become poses unless the plan names the pose.** In guessing mode "hides his face" collapsed the hero to the floor and "walks" walked on the spot. Directed mode (`"directed": true`) with a named gesture per shot removed every one of those (motion drift p90 0.41 -> 0.31, character jitter 1.97 -> 2.56 only from the real rocket jump).
 - **A prop re-listed in a later shot returns to its last owner.** The crown came back "HELD by mayor"; `owner: "me"` hands it over. Read `ledger.txt` after every `plan-scene` run: it says who holds what after each line.

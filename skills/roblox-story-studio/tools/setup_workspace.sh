@@ -45,6 +45,7 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 # shellcheck disable=SC1090
 . "$ENVF"
+python3 "$STUDIO/tools/patch_engine.py" "$WS" || echo "WARN engine patch not applied: camera drift and tilt stay on"
 node setup.mjs | tail -6
 echo "Workspace ready: $WS"
 echo "Before any render command run:  . $ENVF"

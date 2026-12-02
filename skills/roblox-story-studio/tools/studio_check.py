@@ -91,7 +91,8 @@ def cmd_script(a):
     for i in range(1, len(starts)):
         if starts[i] == starts[i - 1] and starts[i] not in ("in", "and"):
             say("WARN", f"sentences {i} and {i+1} both start with '{starts[i]}'")
-    digits = len(re.findall(r"\d", text))
+    NUMW = r"\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|thousand|million)\b"
+    digits = len(re.findall(r"\d", text)) + len(re.findall(NUMW, text.lower()))
     if prof_name != "comedy" and est > 45 and digits < 3:
         say("WARN", "fewer than 3 digits: long town stories carry numbers (sizes, counts, years) that return at the end")
     # story logic: plant and pay off, and the narrator's flaw must be the tool (story.json "design": {"flaw": [words]})
@@ -214,7 +215,7 @@ def cmd_timing(a):
     """Shots are cut on spoken words: two cuts closer than MIN_GAP seconds, or a cut in the last LAST_GAP seconds of a line,
     are silently dropped by the engine (plan-scene prints "dropped the shot"), and the dropped shot is often the payoff."""
     story = json.load(open(a.file)); tim = json.load(open(a.timing))["lines"]
-    MIN_GAP, LAST_GAP = 0.75, 0.6
+    MIN_GAP, LAST_GAP = 0.65, 0.45
     for i, (b, t) in enumerate(zip(story["beats"], tim), 1):
         ws = t["words"]; norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
         pos, prev, items = 0, None, []

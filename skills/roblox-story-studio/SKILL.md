@@ -32,7 +32,7 @@ The person only makes choices. You run every command and write every file. Expla
 ## Setup (first time)
 
 ```
-sh tools/setup_workspace.sh <workspace> [path/to/roblox-shorts/template]
+sh tools/setup_workspace.sh <workspace> [path/to/roblox-shorts/template]   # also applies tools/patch_engine.py
 . <workspace>/studio.env          # before every render command (HOME, browser wrapper)
 sh tools/fetch_upstream.sh        # optional: remotion + three.js skills for reference
 ```
@@ -45,6 +45,15 @@ cutaways, no mouth flaps on narration, no camera swings. You plan every shot (ca
 gesture, props, sounds), the engine draws exactly that, and the audits check the result. Build the plan with a script
 (`examples/taller/plan_taller.py` is the pattern) and let `tools/plan_timing.py` place each cut on a spoken word from the real
 voice timing. `references/emotion-and-gesture.md` says which face, gesture, frame and camera fit each feeling.
+
+## The director's method (read `references/director-method.md` before step 2)
+
+A film, not a list of cuts. Write the story first (premise you can SEE, a hook on a person in the first seconds, a want and a flaw
+the ending turns into the tool, 12 beats, a callback gag and a follow-up hook; length follows the beats, about 55-80 s for a full
+town story). Then direct every line with an `intent`, a `see` and, for every shot, a `why`. Hold a feeling as long as it needs;
+cut when the viewer has understood. The reference videos are evidence of what works, not a rulebook: pace, camera movement and shot
+length follow the story. The camera moves only when the plan says so (`dolly`), and never tilts. Characters are picked from the 102
+textured outfits with pinned hair; the background gets depth from `taste.look` (`ambient`, `blur`).
 
 ## The flow
 
@@ -100,7 +109,7 @@ script: does each frame show its line? Is the subject readable, whole and facing
 Fix the plan, not the video. Most fixes happen here.
 
 ### 8. Video (STOP)
-`node render.mjs video --res 720` (portrait 720x1280, 30 fps; about 20 minutes here). Never use `--draft` for a video you will audit:
+`node render.mjs video --res 720` (portrait 720x1280, 30 fps; about 30 minutes for 60 s here, drawn in 10 s chunks so a killed render resumes). Run it in the background and poll the log; a single tool call is limited to 30 minutes. Never use `--draft` for a video you will audit:
 it halves the frame rate and looks choppy. After a plan edit only the changed lines are redrawn.
 
 ### 9. Audits
@@ -109,8 +118,9 @@ python3 studio/tools/video_audit.py out/video.mp4 --gate      # cuts, motion, ca
 python3 studio/tools/motion_audit.py out/video.mp4 --gate      # camera smoothness, zoom snaps, wobble, drift, jump cuts, fps
 sh studio/tools/strip.sh out/video.mp4 <start> 1.6 out/strip.jpg   # watch every effect, climax and cut as 10 fps strips
 ```
-The gates are calibrated on the six references. They cannot see a wrong prop, a wrong face or a blank close-up, so the strips
-are part of the audit: look at them.
+The gates are calibrated on the six references and are information, not law: a calm camera or a long hold is a choice, so only
+extremes fail (a frozen film, a camera that snaps or wobbles, roll over a few degrees, under 24 fps). They cannot see a wrong prop,
+a wrong face, a hidden character or a blank close-up, so the strips and the plan sheet are part of the audit: look at them.
 
 ### Review loop (until it passes)
 Run `analyze_video.py out/video.mp4 out/review` and compare shots per 10 s, mean and longest shot with the profile. Make strips of the key moments (`sh studio/tools/strip.sh out/video.mp4 <start> <secs> out/strip.jpg`) and look at them: the opening 3 s, every effect, the climax. Check loudness (`ffmpeg -af ebur128`, target -14 LUFS, peak under -1 dBFS). Fix the story, re-run `node render.mjs line <n> --res 540` for one line (about 100 s), and only then the full render. Draft first (`--res 540 --draft`), full `--res 720` last.
