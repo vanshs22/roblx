@@ -94,6 +94,27 @@ def cmd_script(a):
     digits = len(re.findall(r"\d", text))
     if prof_name != "comedy" and est > 45 and digits < 3:
         say("WARN", "fewer than 3 digits: long town stories carry numbers (sizes, counts, years) that return at the end")
+    # story logic: plant and pay off, and the narrator's flaw must be the tool (story.json "design": {"flaw": [words]})
+    STOP = set("about after again against always around because before being could every first from have into just like made make more most never nobody only other over said some still than that their them then there these they this those through under very want were what when where which while with without would your".split())
+    toks = words(text); cut1, cut2 = int(len(toks) * 0.40), int(len(toks) * 0.60)
+    early = {t for t in toks[:cut1] if len(t) >= 5 and t not in STOP and not t.isdigit()}
+    late = set(toks[cut2:])
+    orphans = sorted(e for e in early if e not in late and e + "s" not in late and e.rstrip("s") not in late)
+    if len(early) >= 6 and len(orphans) / len(early) > 0.75:
+        say("WARN", f"{len(orphans)} of {len(early)} words planted in the first 40% never return in the last 40% (e.g. {', '.join(orphans[:6])}): plant and pay off, or cut them")
+    else:
+        say("ok", f"{len(early) - len(orphans)} of {len(early)} early words return late")
+    last_words = {t for t in words(" ".join(sents[-2:])) if len(t) >= 4 and t not in STOP}
+    if not (last_words & set(toks[: len(toks) // 2])):
+        say("WARN", "the last two sentences share no word with the first half: end on a callback to an early picture")
+    flaw = [w.lower() for w in story.get("design", {}).get("flaw", [])]
+    if story.get("design"):
+        if not flaw: say("FAIL", "story.json design.flaw is empty: name the narrator's flaw words")
+        elif not any(w in toks[:cut1 + 20] for w in flaw): say("FAIL", f"design.flaw {flaw} is not stated in the first half of the script")
+        elif sum(toks[cut2:].count(w) for w in flaw) < 1: say("FAIL", f"design.flaw {flaw} never returns in the last 40%: the flaw must be the tool that solves the crisis")
+        else: say("ok", "the narrator's flaw is stated early and pays off late")
+    elif kind != "comedy" and est > 20:
+        say("WARN", "no story.json design.flaw: write the narrator's flaw and make it the tool (story-craft.md)")
     # copy guard against the reference videos
     n = LIM["copy_ngram"]
     ref = set(json.load(open(os.path.join(DATA, "ref_ngrams.json")))["hashes"])
@@ -124,7 +145,9 @@ def cmd_plan(a):
     mean = secs / len(shots)
     print(f"profile {prof_name}: {len(shots)} shots in ~{secs:.0f} s = {per10:.1f} shots per 10 s, mean {mean:.2f} s")
     lo, hi = prof["shots_per_10s"]
-    if per10 < lo:
+    if lo * 0.8 <= per10 < lo:
+        say("WARN", f"{per10:.1f} shots per 10 s is below {lo}: the engine will add its own cutaways (plan-scene prints 'added a shot'); plan them yourself so they show the right person")
+    elif per10 < lo:
         say("FAIL", f"{per10:.1f} shots per 10 s is below {lo}: add cuts (one per clause, each a visible action)")
     elif per10 > hi * 1.15:
         say("WARN", f"{per10:.1f} shots per 10 s is above {hi}: some shots will be too short to read")
@@ -166,9 +189,52 @@ def cmd_plan(a):
         say("WARN", "repeated 'does' text: every shot needs its own visible action")
     if len(story.get("keys", [])) < 3:
         say("WARN", "fewer than 3 'keys' (caption words in colour); add the rule's noun, names and numbers")
+    # sound: story moments need their own SFX, the music comes from the mood score, ambience follows the place
+    FX = re.compile(r"\b(appears?|vanish\w*|poofs?|trips?|falls?|crash\w*|bump\w*|hits?|bang|slam\w*|burst\w*|sparkl\w*|jump\w*|faints?|pops?|spin\w*|knock\w*|breaks?|throws?)\b", re.I)
+    nfx = sum(1 for _, x in shots if x.get("sfx") or FX.search(x.get("does", "")) or x.get("has"))
+    need = int(secs / 4)
+    if nfx < need:
+        say("WARN", f"{nfx} shots with a sound moment (sfx, an effect verb or a prop) in {secs:.0f} s; plan at least {need} (about one per 4 s)")
+    else:
+        say("ok", f"{nfx} sound moments")
+    snd = story.get("sound", {})
+    if story.get("music") not in (None, "score") and not snd.get("mood"):
+        say("FAIL", "music is a plain file and sound.mood is missing: use the made score (sound.mood: curious|upbeat|playful|tense|epic|warm|sad) so it follows the beats; add sound.stop on the climax beat")
+    if snd.get("bed") in (None, "none") and secs > 15:
+        say("WARN", "sound.bed is none: add ambience that fits the places (nature, city, room)")
+    if not snd.get("stop") and secs > 20:
+        say("WARN", "no sound.stop: drop the music to silence just before the climax beat, as the references do before the reveal")
     last = beats[-1].get("shots", [])
     if last and last[-1].get("frame") == "face" and (last[-1].get("face") or "") == "neutral":
         say("WARN", "ending on a neutral close-up; end on the callback proof (insert, wide, or the grin)")
+    return 1 if "FAIL" in out else 0
+
+
+def cmd_timing(a):
+    """Shots are cut on spoken words: two cuts closer than MIN_GAP seconds, or a cut in the last LAST_GAP seconds of a line,
+    are silently dropped by the engine (plan-scene prints "dropped the shot"), and the dropped shot is often the payoff."""
+    story = json.load(open(a.file)); tim = json.load(open(a.timing))["lines"]
+    MIN_GAP, LAST_GAP = 0.75, 0.6
+    for i, (b, t) in enumerate(zip(story["beats"], tim), 1):
+        ws = t["words"]; norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
+        pos, prev, items = 0, None, []
+        for k, sh in enumerate(b.get("shots", []), 1):
+            on = sh.get("on", 0)
+            if on == 0 or on is None:
+                at = t["start"]
+            else:
+                j = next((j for j in range(pos, len(ws)) if norm(ws[j]["word"]) == norm(str(on))), None)
+                if j is None: say("FAIL", f"line {i} shot {k}: on '{on}' is not a word of the spoken line"); continue
+                pos, at = j, ws[j]["start"]
+            items.append((k, on, at, sh))
+        for n, (k, on, at, sh) in enumerate(items):
+            if n and at - items[n - 1][2] < MIN_GAP:
+                say("FAIL", f"line {i} shot {k} on '{on}' starts {at - items[n-1][2]:.2f}s after shot {items[n-1][0]} (min {MIN_GAP}s): the engine will drop one. Move it to a later word or merge")
+            if t["end"] - at < LAST_GAP and n:
+                say("FAIL", f"line {i} shot {k} on '{on}' starts {t['end'] - at:.2f}s before the line ends (min {LAST_GAP}s): it will be dropped")
+        if items and sh.get("has") is None and not any(x[3].get("frame") in ("wide","low","medium","face","two","ots","top","insert") for x in items):
+            say("WARN", f"line {i} has no valid frames")
+    if "FAIL" not in out: say("ok", "every planned shot is far enough from its neighbours to survive")
     return 1 if "FAIL" in out else 0
 
 
@@ -177,5 +243,6 @@ if __name__ == "__main__":
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("script"); s.add_argument("file"); s.add_argument("--profile", choices=["comedy", "town_short", "town_long"])
     p = sub.add_parser("plan"); p.add_argument("file"); p.add_argument("--profile", choices=["comedy", "town_short", "town_long"]); p.add_argument("--seconds", type=float)
+    t = sub.add_parser("timing"); t.add_argument("file"); t.add_argument("--timing", default="voice/timing.json")
     a = ap.parse_args()
-    sys.exit(cmd_script(a) if a.cmd == "script" else cmd_plan(a))
+    sys.exit({"script": cmd_script, "plan": cmd_plan, "timing": cmd_timing}[a.cmd](a))

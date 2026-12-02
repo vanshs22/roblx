@@ -3,7 +3,7 @@
 Needs: the v3.8 engine unzipped under /content/in (the notebook does it), this repo cloned at /content/repo.
 Stops early (exit 1) if Chrome does not report the NVIDIA card, so a software render never burns an hour.
 """
-import glob, os, subprocess, sys, time
+import glob, json, os, subprocess, sys, time
 T0 = time.time()
 W = '/content/work'; NV = W + '/nv'
 def sh(c, check=False, quiet=False):
@@ -64,7 +64,8 @@ args = win[0].split('|', 1)[1].split()
 wrap(' '.join(a for a in args if not a.startswith('--use-angle')))
 os.environ['FK_GL'] = 'vulkan' if 'vulkan' in win[0].split('|', 1)[1] else 'gl-egl'
 print('GPU GATE passed:', win[0][:120], flush=True)
-sh('node plan-scene.mjs taller --force 2>&1 | tail -2')
+scene = json.load(open('story.json'))['beats'][0]['scene']
+sh(f'node plan-scene.mjs {scene} --force 2>&1 | tail -2')
 print(f'ready after {time.time()-T0:.0f}s, rendering 1080x1920', flush=True)
 sh(f'node render.mjs video > {W}/render.log 2>&1; grep -E "drawing with|ESTIMATE|The video is here|REFUSED|FAIL" {W}/render.log | tail -5')
 sh(f'cp out/video.mp4 {W}/video.mp4 && ls -la {W}/video.mp4', check=True)
