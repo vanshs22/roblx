@@ -32,7 +32,7 @@ export class Telemetry {
       const bb = { x0: Math.min(...pts.map(p => p.x)), x1: Math.max(...pts.map(p => p.x)), y0: Math.min(...pts.map(p => p.y)), y1: Math.max(...pts.map(p => p.y)) };
       const behind = pts.some(p => p.z > 1);
       out[c.id] = { bboxNDC: bb, inFrame: !behind && bb.x0 >= -1 && bb.x1 <= 1 && bb.y0 >= -1 && bb.y1 <= 1, offFrameFraction: offFrac(bb),
-        visibleFraction: alone ? all[c.id] / alone : 0, headTopM: c.topOfHead(), heightM: c.topOfHead() - c.root.position.y };
+        visibleFraction: alone ? all[c.id] / alone : 0, alonePx: alone, headTopM: c.topOfHead(), heightM: c.topOfHead() - c.root.position.y };
     }
     return out;
   }

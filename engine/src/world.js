@@ -53,6 +53,8 @@ P.ground = (p, c) => {   // textured rectangle on the ground
   m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, p.y || 0, (z0 + z1) / 2); m.receiveShadow = true; const g = new THREE.Group(); g.add(m); g.userData.absolute = true; return g;
 };
 P.floor = P.ground;
+P.curb = (p, c) => { const [x0, z0, x1, z1] = p.rect, g = new THREE.Group(), h = p.h || 0.15; bx(x1 - x0, h, z1 - z0, M(p.color || 0xcfcac0), g, (x0 + x1) / 2, h / 2, (z0 + z1) / 2, 0.02); g.userData.absolute = true; return g; };   // raised kerb: the road and pavement meet in an edge, not a texture seam
+P.dashes = (p, c) => { const g = new THREE.Group(), [x0, x1] = p.x, len = p.len || 2, gap = p.gap || 2.5; for (let x = x0; x < x1; x += len + gap) bx(len, 0.02, p.w || 0.16, M(p.color || 0xf2d34a), g, x + len / 2, 0.035, p.z, 0.005); g.userData.absolute = true; return g; };
 P.grass = (p, c) => {   // instanced blades, static
   const [x0, z0, x1, z1] = p.rect, r = rng(p.seed || 7), n = p.count || 3000, g = new THREE.Group();
   const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.012, 0.13, 3), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), n), d = new THREE.Object3D(), col = new THREE.Color();
