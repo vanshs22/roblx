@@ -14,8 +14,9 @@ const V = () => new THREE.Vector3();
 
 export function buildCharacter(spec) {
   const { height_m } = spec; if (!(height_m > 0.3 && height_m < 30)) throw new Error(`height_m out of range: ${height_m}`);
-  const u = height_m / STUD_TOP, look = spec.look || {};
+  const look = spec.look || {};
   const C = Classic({ name: spec.id, ...look, scale: 1 });
+  C.root.updateMatrixWorld(true); const studs = new THREE.Box3().setFromObject(C.parts.head).max.y, u = height_m / studs;   // calibrate: head top is exactly height_m
   if (look.hairModel) attachHair(C, look.hairModel);
   const root = new THREE.Group(), inner = C.root; inner.scale.setScalar(u); root.add(inner);
   const { sh, hip, neck, body } = C.joints, BD = BODIES[look.body ?? 'normal'] ?? BODIES.normal, HUNCH = ((BD.hunch ?? 0) * Math.PI) / 180;

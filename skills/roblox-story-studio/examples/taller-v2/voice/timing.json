@@ -1,0 +1,1200 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+32",
+ "duration": 62.7,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "In this town, every compliment you give makes you one inch taller.",
+   "start": 0,
+   "end": 3.31,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.1,
+     "end": 0.242
+    },
+    {
+     "word": "this",
+     "start": 0.252,
+     "end": 0.412
+    },
+    {
+     "word": "town",
+     "start": 0.422,
+     "end": 0.772
+    },
+    {
+     "word": "every",
+     "start": 1.047,
+     "end": 1.265
+    },
+    {
+     "word": "compliment",
+     "start": 1.274,
+     "end": 1.691
+    },
+    {
+     "word": "you",
+     "start": 1.7,
+     "end": 1.776
+    },
+    {
+     "word": "give",
+     "start": 1.786,
+     "end": 1.984
+    },
+    {
+     "word": "makes",
+     "start": 1.994,
+     "end": 2.231
+    },
+    {
+     "word": "you",
+     "start": 2.24,
+     "end": 2.335
+    },
+    {
+     "word": "one",
+     "start": 2.344,
+     "end": 2.505
+    },
+    {
+     "word": "inch",
+     "start": 2.515,
+     "end": 2.666
+    },
+    {
+     "word": "taller",
+     "start": 2.676,
+     "end": 3.045
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "Say nice hat? One inch. Say something true? One inch for every day you held it back.",
+   "start": 3.47,
+   "end": 8.37,
+   "words": [
+    {
+     "word": "Say",
+     "start": 3.57,
+     "end": 3.75
+    },
+    {
+     "word": "nice",
+     "start": 3.759,
+     "end": 3.911
+    },
+    {
+     "word": "hat",
+     "start": 3.92,
+     "end": 4.167
+    },
+    {
+     "word": "One",
+     "start": 4.429,
+     "end": 4.647
+    },
+    {
+     "word": "inch",
+     "start": 4.656,
+     "end": 4.997
+    },
+    {
+     "word": "Say",
+     "start": 5.272,
+     "end": 5.509
+    },
+    {
+     "word": "something",
+     "start": 5.518,
+     "end": 5.793
+    },
+    {
+     "word": "true",
+     "start": 5.802,
+     "end": 6.086
+    },
+    {
+     "word": "One",
+     "start": 6.361,
+     "end": 6.56
+    },
+    {
+     "word": "inch",
+     "start": 6.569,
+     "end": 6.711
+    },
+    {
+     "word": "for",
+     "start": 6.721,
+     "end": 6.872
+    },
+    {
+     "word": "every",
+     "start": 6.929,
+     "end": 7.128
+    },
+    {
+     "word": "day",
+     "start": 7.137,
+     "end": 7.393
+    },
+    {
+     "word": "you",
+     "start": 7.44,
+     "end": 7.535
+    },
+    {
+     "word": "held",
+     "start": 7.545,
+     "end": 7.706
+    },
+    {
+     "word": "it",
+     "start": 7.715,
+     "end": 7.781
+    },
+    {
+     "word": "back",
+     "start": 7.791,
+     "end": 8.094
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "baker",
+   "text": "The baker is nine feet tall. He compliments every customer.",
+   "start": 8.53,
+   "end": 11.91,
+   "words": [
+    {
+     "word": "The",
+     "start": 8.63,
+     "end": 8.753
+    },
+    {
+     "word": "baker",
+     "start": 8.763,
+     "end": 9.037
+    },
+    {
+     "word": "is",
+     "start": 9.047,
+     "end": 9.198
+    },
+    {
+     "word": "nine",
+     "start": 9.208,
+     "end": 9.473
+    },
+    {
+     "word": "feet",
+     "start": 9.482,
+     "end": 9.615
+    },
+    {
+     "word": "tall",
+     "start": 9.624,
+     "end": 9.908
+    },
+    {
+     "word": "He",
+     "start": 10.171,
+     "end": 10.322
+    },
+    {
+     "word": "compliments",
+     "start": 10.332,
+     "end": 10.834
+    },
+    {
+     "word": "every",
+     "start": 10.957,
+     "end": 11.156
+    },
+    {
+     "word": "customer",
+     "start": 11.165,
+     "end": 11.629
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "quiet",
+   "text": "So everyone keeps quiet. Nobody wants to outgrow their own front door.",
+   "start": 12.07,
+   "end": 15.79,
+   "words": [
+    {
+     "word": "So",
+     "start": 12.17,
+     "end": 12.435
+    },
+    {
+     "word": "everyone",
+     "start": 12.464,
+     "end": 12.852
+    },
+    {
+     "word": "keeps",
+     "start": 12.861,
+     "end": 13.041
+    },
+    {
+     "word": "quiet",
+     "start": 13.051,
+     "end": 13.42
+    },
+    {
+     "word": "Nobody",
+     "start": 13.683,
+     "end": 14.023
+    },
+    {
+     "word": "wants",
+     "start": 14.033,
+     "end": 14.194
+    },
+    {
+     "word": "to",
+     "start": 14.203,
+     "end": 14.298
+    },
+    {
+     "word": "outgrow",
+     "start": 14.308,
+     "end": 14.629
+    },
+    {
+     "word": "their",
+     "start": 14.639,
+     "end": 14.809
+    },
+    {
+     "word": "own",
+     "start": 14.819,
+     "end": 14.961
+    },
+    {
+     "word": "front",
+     "start": 14.97,
+     "end": 15.188
+    },
+    {
+     "word": "door",
+     "start": 15.198,
+     "end": 15.501
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "shortest",
+   "text": "And me? I'm the shortest kid in town.",
+   "start": 15.95,
+   "end": 18.16,
+   "words": [
+    {
+     "word": "And",
+     "start": 16.05,
+     "end": 16.23
+    },
+    {
+     "word": "me",
+     "start": 16.239,
+     "end": 16.41
+    },
+    {
+     "word": "I'm",
+     "start": 16.672,
+     "end": 16.89
+    },
+    {
+     "word": "the",
+     "start": 16.9,
+     "end": 16.956
+    },
+    {
+     "word": "shortest",
+     "start": 16.966,
+     "end": 17.307
+    },
+    {
+     "word": "kid",
+     "start": 17.316,
+     "end": 17.449
+    },
+    {
+     "word": "in",
+     "start": 17.458,
+     "end": 17.534
+    },
+    {
+     "word": "town",
+     "start": 17.544,
+     "end": 17.875
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "juno",
+   "text": "Even my little sister Juno is taller than me. She says nice things all day.",
+   "start": 18.32,
+   "end": 22.23,
+   "words": [
+    {
+     "word": "Even",
+     "start": 18.42,
+     "end": 18.657
+    },
+    {
+     "word": "my",
+     "start": 18.666,
+     "end": 18.77
+    },
+    {
+     "word": "little",
+     "start": 18.78,
+     "end": 18.988
+    },
+    {
+     "word": "sister",
+     "start": 18.998,
+     "end": 19.263
+    },
+    {
+     "word": "Juno",
+     "start": 19.272,
+     "end": 19.594
+    },
+    {
+     "word": "is",
+     "start": 19.604,
+     "end": 19.774
+    },
+    {
+     "word": "taller",
+     "start": 19.784,
+     "end": 20.115
+    },
+    {
+     "word": "than",
+     "start": 20.125,
+     "end": 20.238
+    },
+    {
+     "word": "me",
+     "start": 20.248,
+     "end": 20.437
+    },
+    {
+     "word": "She",
+     "start": 20.7,
+     "end": 20.889
+    },
+    {
+     "word": "says",
+     "start": 20.898,
+     "end": 21.069
+    },
+    {
+     "word": "nice",
+     "start": 21.078,
+     "end": 21.325
+    },
+    {
+     "word": "things",
+     "start": 21.334,
+     "end": 21.523
+    },
+    {
+     "word": "all",
+     "start": 21.533,
+     "end": 21.656
+    },
+    {
+     "word": "day",
+     "start": 21.665,
+     "end": 21.959
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "days",
+   "text": "I haven't said one nice thing in six hundred days.",
+   "start": 22.39,
+   "end": 24.74,
+   "words": [
+    {
+     "word": "I",
+     "start": 22.49,
+     "end": 22.679
+    },
+    {
+     "word": "haven't",
+     "start": 22.689,
+     "end": 22.888
+    },
+    {
+     "word": "said",
+     "start": 22.897,
+     "end": 23.049
+    },
+    {
+     "word": "one",
+     "start": 23.058,
+     "end": 23.181
+    },
+    {
+     "word": "nice",
+     "start": 23.191,
+     "end": 23.38
+    },
+    {
+     "word": "thing",
+     "start": 23.39,
+     "end": 23.532
+    },
+    {
+     "word": "in",
+     "start": 23.541,
+     "end": 23.636
+    },
+    {
+     "word": "six",
+     "start": 23.645,
+     "end": 23.873
+    },
+    {
+     "word": "hundred",
+     "start": 23.882,
+     "end": 24.119
+    },
+    {
+     "word": "days",
+     "start": 24.128,
+     "end": 24.479
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "wind",
+   "text": "Then, on Saturday, the wind stole the mayor's golden crown.",
+   "start": 24.9,
+   "end": 28.19,
+   "words": [
+    {
+     "word": "Then",
+     "start": 25,
+     "end": 25.313
+    },
+    {
+     "word": "on",
+     "start": 25.36,
+     "end": 25.511
+    },
+    {
+     "word": "Saturday",
+     "start": 25.521,
+     "end": 26.013
+    },
+    {
+     "word": "the",
+     "start": 26.061,
+     "end": 26.174
+    },
+    {
+     "word": "wind",
+     "start": 26.184,
+     "end": 26.401
+    },
+    {
+     "word": "stole",
+     "start": 26.411,
+     "end": 26.724
+    },
+    {
+     "word": "the",
+     "start": 26.733,
+     "end": 26.818
+    },
+    {
+     "word": "mayor's",
+     "start": 26.828,
+     "end": 27.235
+    },
+    {
+     "word": "golden",
+     "start": 27.244,
+     "end": 27.509
+    },
+    {
+     "word": "crown",
+     "start": 27.519,
+     "end": 27.907
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "statue",
+   "text": "It landed on the head of the forty-foot statue.",
+   "start": 28.35,
+   "end": 30.53,
+   "words": [
+    {
+     "word": "It",
+     "start": 28.45,
+     "end": 28.62
+    },
+    {
+     "word": "landed",
+     "start": 28.63,
+     "end": 28.886
+    },
+    {
+     "word": "on",
+     "start": 28.895,
+     "end": 28.971
+    },
+    {
+     "word": "the",
+     "start": 28.98,
+     "end": 29.037
+    },
+    {
+     "word": "head",
+     "start": 29.047,
+     "end": 29.236
+    },
+    {
+     "word": "of",
+     "start": 29.245,
+     "end": 29.312
+    },
+    {
+     "word": "the",
+     "start": 29.321,
+     "end": 29.387
+    },
+    {
+     "word": "forty-foot",
+     "start": 29.397,
+     "end": 29.795
+    },
+    {
+     "word": "statue",
+     "start": 29.804,
+     "end": 30.259
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "reach",
+   "text": "The mayor jumped. The baker reached. Nobody even came close.",
+   "start": 30.69,
+   "end": 34.53,
+   "words": [
+    {
+     "word": "The",
+     "start": 30.79,
+     "end": 30.894
+    },
+    {
+     "word": "mayor",
+     "start": 30.904,
+     "end": 31.169
+    },
+    {
+     "word": "jumped",
+     "start": 31.178,
+     "end": 31.548
+    },
+    {
+     "word": "The",
+     "start": 31.81,
+     "end": 31.943
+    },
+    {
+     "word": "baker",
+     "start": 31.952,
+     "end": 32.255
+    },
+    {
+     "word": "reached",
+     "start": 32.265,
+     "end": 32.662
+    },
+    {
+     "word": "Nobody",
+     "start": 32.937,
+     "end": 33.401
+    },
+    {
+     "word": "even",
+     "start": 33.42,
+     "end": 33.628
+    },
+    {
+     "word": "came",
+     "start": 33.638,
+     "end": 33.837
+    },
+    {
+     "word": "close",
+     "start": 33.846,
+     "end": 34.253
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "town",
+   "text": "The whole town jumped together. Nothing.",
+   "start": 34.69,
+   "end": 37.16,
+   "words": [
+    {
+     "word": "The",
+     "start": 34.79,
+     "end": 34.923
+    },
+    {
+     "word": "whole",
+     "start": 34.932,
+     "end": 35.159
+    },
+    {
+     "word": "town",
+     "start": 35.169,
+     "end": 35.472
+    },
+    {
+     "word": "jumped",
+     "start": 35.481,
+     "end": 35.718
+    },
+    {
+     "word": "together",
+     "start": 35.727,
+     "end": 36.116
+    },
+    {
+     "word": "Nothing",
+     "start": 36.378,
+     "end": 36.871
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "hand",
+   "text": "Then Juno took my hand. Say something true, she whispered.",
+   "start": 37.32,
+   "end": 40.58,
+   "words": [
+    {
+     "word": "Then",
+     "start": 37.42,
+     "end": 37.609
+    },
+    {
+     "word": "Juno",
+     "start": 37.619,
+     "end": 37.875
+    },
+    {
+     "word": "took",
+     "start": 37.884,
+     "end": 38.035
+    },
+    {
+     "word": "my",
+     "start": 38.045,
+     "end": 38.14
+    },
+    {
+     "word": "hand",
+     "start": 38.149,
+     "end": 38.528
+    },
+    {
+     "word": "Say",
+     "start": 38.79,
+     "end": 39.037
+    },
+    {
+     "word": "something",
+     "start": 39.046,
+     "end": 39.321
+    },
+    {
+     "word": "true",
+     "start": 39.33,
+     "end": 39.614
+    },
+    {
+     "word": "she",
+     "start": 39.747,
+     "end": 39.861
+    },
+    {
+     "word": "whispered",
+     "start": 39.87,
+     "end": 40.315
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "true",
+   "text": "I took a breath. Juno, you're the bravest sister in the world. And I meant it.",
+   "start": 40.74,
+   "end": 45.08,
+   "words": [
+    {
+     "word": "I",
+     "start": 40.84,
+     "end": 40.992
+    },
+    {
+     "word": "took",
+     "start": 41.001,
+     "end": 41.19
+    },
+    {
+     "word": "a",
+     "start": 41.2,
+     "end": 41.266
+    },
+    {
+     "word": "breath",
+     "start": 41.276,
+     "end": 41.645
+    },
+    {
+     "word": "Juno",
+     "start": 41.907,
+     "end": 42.315
+    },
+    {
+     "word": "you're",
+     "start": 42.523,
+     "end": 42.608
+    },
+    {
+     "word": "the",
+     "start": 42.618,
+     "end": 42.693
+    },
+    {
+     "word": "bravest",
+     "start": 42.703,
+     "end": 43.082
+    },
+    {
+     "word": "sister",
+     "start": 43.091,
+     "end": 43.375
+    },
+    {
+     "word": "in",
+     "start": 43.385,
+     "end": 43.442
+    },
+    {
+     "word": "the",
+     "start": 43.451,
+     "end": 43.517
+    },
+    {
+     "word": "world",
+     "start": 43.527,
+     "end": 43.887
+    },
+    {
+     "word": "And",
+     "start": 44.161,
+     "end": 44.398
+    },
+    {
+     "word": "I",
+     "start": 44.407,
+     "end": 44.464
+    },
+    {
+     "word": "meant",
+     "start": 44.474,
+     "end": 44.654
+    },
+    {
+     "word": "it",
+     "start": 44.663,
+     "end": 44.815
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "rocket",
+   "text": "Six hundred inches. I shot up like a rocket and grabbed the crown.",
+   "start": 45.24,
+   "end": 48.72,
+   "words": [
+    {
+     "word": "Six",
+     "start": 45.34,
+     "end": 45.643
+    },
+    {
+     "word": "hundred",
+     "start": 45.653,
+     "end": 45.899
+    },
+    {
+     "word": "inches",
+     "start": 45.908,
+     "end": 46.306
+    },
+    {
+     "word": "I",
+     "start": 46.568,
+     "end": 46.71
+    },
+    {
+     "word": "shot",
+     "start": 46.72,
+     "end": 46.9
+    },
+    {
+     "word": "up",
+     "start": 46.909,
+     "end": 47.023
+    },
+    {
+     "word": "like",
+     "start": 47.032,
+     "end": 47.174
+    },
+    {
+     "word": "a",
+     "start": 47.212,
+     "end": 47.25
+    },
+    {
+     "word": "rocket",
+     "start": 47.26,
+     "end": 47.61
+    },
+    {
+     "word": "and",
+     "start": 47.648,
+     "end": 47.724
+    },
+    {
+     "word": "grabbed",
+     "start": 47.733,
+     "end": 47.998
+    },
+    {
+     "word": "the",
+     "start": 48.008,
+     "end": 48.065
+    },
+    {
+     "word": "crown",
+     "start": 48.074,
+     "end": 48.434
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "id": "nice",
+   "text": "The baker looked up and said, nice crown. That's one more inch.",
+   "start": 48.88,
+   "end": 52.19,
+   "words": [
+    {
+     "word": "The",
+     "start": 48.98,
+     "end": 49.122
+    },
+    {
+     "word": "baker",
+     "start": 49.132,
+     "end": 49.397
+    },
+    {
+     "word": "looked",
+     "start": 49.406,
+     "end": 49.558
+    },
+    {
+     "word": "up",
+     "start": 49.567,
+     "end": 49.69
+    },
+    {
+     "word": "and",
+     "start": 49.7,
+     "end": 49.794
+    },
+    {
+     "word": "said",
+     "start": 49.804,
+     "end": 50.079
+    },
+    {
+     "word": "nice",
+     "start": 50.164,
+     "end": 50.419
+    },
+    {
+     "word": "crown",
+     "start": 50.429,
+     "end": 50.779
+    },
+    {
+     "word": "That's",
+     "start": 51.042,
+     "end": 51.297
+    },
+    {
+     "word": "one",
+     "start": 51.307,
+     "end": 51.439
+    },
+    {
+     "word": "more",
+     "start": 51.449,
+     "end": 51.591
+    },
+    {
+     "word": "inch",
+     "start": 51.6,
+     "end": 51.913
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "id": "after",
+   "text": "Now the town says one true thing a day. The baker still hits his head on every door.",
+   "start": 52.35,
+   "end": 56.6,
+   "words": [
+    {
+     "word": "Now",
+     "start": 52.45,
+     "end": 52.677
+    },
+    {
+     "word": "the",
+     "start": 52.687,
+     "end": 52.763
+    },
+    {
+     "word": "town",
+     "start": 52.772,
+     "end": 53.056
+    },
+    {
+     "word": "says",
+     "start": 53.066,
+     "end": 53.302
+    },
+    {
+     "word": "one",
+     "start": 53.312,
+     "end": 53.52
+    },
+    {
+     "word": "true",
+     "start": 53.53,
+     "end": 53.691
+    },
+    {
+     "word": "thing",
+     "start": 53.7,
+     "end": 53.823
+    },
+    {
+     "word": "a",
+     "start": 53.833,
+     "end": 53.87
+    },
+    {
+     "word": "day",
+     "start": 53.88,
+     "end": 54.164
+    },
+    {
+     "word": "The",
+     "start": 54.427,
+     "end": 54.569
+    },
+    {
+     "word": "baker",
+     "start": 54.578,
+     "end": 54.862
+    },
+    {
+     "word": "still",
+     "start": 54.872,
+     "end": 55.118
+    },
+    {
+     "word": "hits",
+     "start": 55.127,
+     "end": 55.288
+    },
+    {
+     "word": "his",
+     "start": 55.298,
+     "end": 55.402
+    },
+    {
+     "word": "head",
+     "start": 55.411,
+     "end": 55.62
+    },
+    {
+     "word": "on",
+     "start": 55.629,
+     "end": 55.771
+    },
+    {
+     "word": "every",
+     "start": 55.809,
+     "end": 55.989
+    },
+    {
+     "word": "door",
+     "start": 55.998,
+     "end": 56.311
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "id": "end",
+   "text": "And me? I'm fifty-four feet tall, taller than the statue, and the mayor wants his crown back. He's not smiling.",
+   "start": 56.76,
+   "end": 62.54,
+   "words": [
+    {
+     "word": "And",
+     "start": 56.86,
+     "end": 57.04
+    },
+    {
+     "word": "me",
+     "start": 57.049,
+     "end": 57.22
+    },
+    {
+     "word": "I'm",
+     "start": 57.482,
+     "end": 57.7
+    },
+    {
+     "word": "fifty-four",
+     "start": 57.71,
+     "end": 58.088
+    },
+    {
+     "word": "feet",
+     "start": 58.098,
+     "end": 58.249
+    },
+    {
+     "word": "tall",
+     "start": 58.259,
+     "end": 58.562
+    },
+    {
+     "word": "taller",
+     "start": 58.742,
+     "end": 59.026
+    },
+    {
+     "word": "than",
+     "start": 59.035,
+     "end": 59.121
+    },
+    {
+     "word": "the",
+     "start": 59.13,
+     "end": 59.187
+    },
+    {
+     "word": "statue",
+     "start": 59.196,
+     "end": 59.651
+    },
+    {
+     "word": "and",
+     "start": 59.717,
+     "end": 59.85
+    },
+    {
+     "word": "the",
+     "start": 59.859,
+     "end": 59.907
+    },
+    {
+     "word": "mayor",
+     "start": 59.916,
+     "end": 60.181
+    },
+    {
+     "word": "wants",
+     "start": 60.191,
+     "end": 60.342
+    },
+    {
+     "word": "his",
+     "start": 60.352,
+     "end": 60.456
+    },
+    {
+     "word": "crown",
+     "start": 60.465,
+     "end": 60.693
+    },
+    {
+     "word": "back",
+     "start": 60.702,
+     "end": 61.015
+    },
+    {
+     "word": "He's",
+     "start": 61.289,
+     "end": 61.554
+    },
+    {
+     "word": "not",
+     "start": 61.564,
+     "end": 61.772
+    },
+    {
+     "word": "smiling",
+     "start": 61.782,
+     "end": 62.255
+    }
+   ]
+  }
+ ]
+}

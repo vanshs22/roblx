@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8>
-<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<style>@font-face{font-family:Montserrat;src:url(/assets/fonts/Montserrat-Bold.ttf)}@font-face{font-family:Lilita;src:url(/assets/fonts/LilitaOne-Regular.ttf)}html,body{margin:0;background:#000}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -7,6 +7,7 @@ import { buildCharacter } from './rig.js';
 import { prepareCast } from './chars_load.js';
 import { sampleCharacter, sampleCamera } from './timeline.js';
 import { Telemetry } from './telemetry.js';
+import { FxRenderer } from './fxrender.js';
 import { loadAssets, buildSet, applyMood, fitSun, MOODS } from './world.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
 const tl = await (await fetch(q.get('tl') || '/data/timeline.json')).json();
@@ -14,27 +15,35 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
-const scene = new THREE.Scene(); let set = null;
-if (tl.world) {
-  const def = await (await fetch(`/sets/${tl.world.set}.json`)).json(), mood = tl.world.mood || def.mood;
-  const assets = await loadAssets(['tex_grass', 'tex_asphalt', 'tex_concrete', 'tex_cobble', 'tex_wood', MOODS[mood].sky]);
-  set = buildSet(def, assets, { landmarks: tl.world.landmarks || {} }); scene.add(set.root); applyMood(scene, renderer, set, mood, assets, 16);
+const scene = new THREE.Scene(); const sets = {}; let activeWorld = null;
+if (tl.worlds?.length) {
+  const defs = {}, need = new Set(['tex_grass', 'tex_asphalt', 'tex_concrete', 'tex_cobble', 'tex_wood']);
+  for (const w of tl.worlds) { defs[w.set] ??= await (await fetch(`/sets/${w.set}.json`)).json(); need.add(MOODS[w.mood || defs[w.set].mood].sky); }
+  var assets = await loadAssets([...need]);
+  for (const w of tl.worlds) if (!sets[w.id]) { const s = buildSet(defs[w.set], assets, { landmarks: w.landmarks || {} }); s.root.position.set(...w.origin); scene.add(s.root); sets[w.id] = s; }
 } else {
   scene.background = new THREE.Color(0x9fd0ff); scene.fog = new THREE.Fog(0x9fd0ff, 30, 120); scene.add(new THREE.HemisphereLight(0xffffff, 0x7a8f5a, 1.0));
   const sun = new THREE.DirectionalLight(0xfff2d6, 2.4); sun.position.set(6, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 }); sun.shadow.bias = -0.0005; scene.add(sun);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x6aa84f })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 }
+const set = Object.values(sets)[0] || null, landmarksAll = Object.assign({}, ...Object.values(sets).map(s => s.landmarks));
 const cast = await prepareCast(tl.characters);
 const chars = Object.entries(cast).map(([id, spec]) => { const c = buildCharacter({ ...spec, id }); scene.add(c.root); return c; });
+await Promise.all([document.fonts.load('40px Montserrat'), document.fonts.load('40px Lilita')]);
+const fx = new FxRenderer(scene, renderer, tl, W, H, { root: scene, landmarks: landmarksAll });
 const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
+const TELN = +q.get('tel') || 1;
 window.frame = n => {
   const t = n / tl.fps;
   for (const c of chars) c.apply(sampleCharacter(tl, c.id, t));
   const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); cam.updateMatrixWorld();
-  if (set) { const p = chars.map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(set, [cx, 0, cz], Math.min(30, r * 1.3)); }
-  renderer.render(scene, cam);
-  return { n, t, characters: tel.measure(cam, chars) };
+  const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
+  if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
+  if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
+  const props = fx.update(t, cam, chars); fx.drawHud(t);
+  renderer.render(scene, cam); fx.renderHud();
+  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
 };
 window.png = () => renderer.domElement.toDataURL('image/png');
 window.ready = true;

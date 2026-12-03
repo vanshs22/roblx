@@ -1,0 +1,25 @@
+// Build a story package into a timeline and run the pre-render critics.
+// Usage: node tools/build_story.mjs <storyDir> [--voice-rate +32] [--voice en-US-AvaNeural]
+// storyDir has bible.json, beats.json, scene.json. Writes voice/ (if missing), timeline.json, critique/{c2,c3}.json and critique/summary.md.
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
+import { compile, solveCameras, loadSets, placeCaptions } from '../src/compile.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { c2 } from '../critics/c2_logic.mjs';
+const dir = path.resolve(process.argv[2]), arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
+const rd = f => JSON.parse(fs.readFileSync(path.join(dir, f))), root = new URL('..', import.meta.url).pathname;
+const bible = rd('bible.json'), beats = rd('beats.json'), scene = rd('scene.json');
+if (!fs.existsSync(path.join(dir, 'voice/timing.json')) || arg('--revoice')) execFileSync('node', [path.join(root, 'tools/voice.mjs'), path.join(dir, 'beats.json'), path.join(dir, 'voice'), arg('--voice') || 'en-US-AvaNeural', arg('--voice-rate') || '+32'], { stdio: 'inherit', env: process.env });
+const timing = rd('voice/timing.json'), defs = {}; for (const f of fs.readdirSync(path.join(root, 'sets'))) defs[f.replace('.json', '')] = JSON.parse(fs.readFileSync(path.join(root, 'sets', f)));
+const worldSets = loadSets(defs, scene.worlds);
+let tl; try { tl = compile({ bible, beats, scene, timing }, worldSets); } catch (e) { console.error('\n' + e.message); process.exit(2); }
+const cams = solveCameras(tl, worldSets), bad = cams.filter(c => !c.ok); if (!bad.length) placeCaptions(tl, worldSets);
+fs.mkdirSync(path.join(dir, 'critique'), { recursive: true });
+const notes = cams.filter(c => c.notes?.length).map(c => `${c.id}: ${c.notes.join('; ')}`);
+bible.__lines = timing.lines;
+const r3 = bad.length ? { ok: false, errors: bad.map(c => ({ shot: c.id, rule: 'solver', msg: (c.failed || []).slice(0, +(process.env.NFAIL || 3)).join(' // ') })), warns: [] } : c3(tl, { lanes: [], colliders: Object.values(worldSets).flatMap(w => w.colliders) });
+const r2 = bad.length ? { ok: false, facts: [], failed: [], note: 'skipped: cameras failed' } : c2(tl, bible, worldSets);
+fs.writeFileSync(path.join(dir, 'critique/c3.json'), JSON.stringify(r3, null, 1)); fs.writeFileSync(path.join(dir, 'critique/c2.json'), JSON.stringify(r2, null, 1));
+const L = ['# Pre-render critique', '', `Duration ${tl.duration.toFixed(1)} s, ${tl.shots.length} shots, ${tl.shots.at(-1).f1 + 1} frames.`, '', `## C3 storyboard (geometry): ${r3.ok ? 'PASS' : 'FAIL'}`, ...(r3.errors || []).slice(0, 25).map(e => `- ${e.shot}${e.frame !== undefined ? '@' + e.frame : ''} ${e.rule}: ${e.msg}`), ...(r3.warns || []).map(w => `- warn ${w.shot} ${w.rule}: ${w.msg}`), '', `## C2 logic (facts measured and shown): ${r2.ok ? 'PASS' : 'FAIL'}`];
+for (const f of r2.facts || []) L.push(`- ${f.id} ${f.measured?.ok && (!f.shown || f.shown.ok) ? 'OK  ' : 'FAIL'} ${f.claim}`, `    measured: ${f.measured?.ok ? f.measured.evidence : 'FAIL ' + f.measured?.why}`, ...(f.shown ? [`    shown: ${f.shown.ok ? f.shown.evidence : 'FAIL ' + f.shown.why}`] : []));
+if (notes.length) L.push('', '## Solver notes', ...notes.map(n => '- ' + n));
+fs.writeFileSync(path.join(dir, 'critique/summary.md'), L.join('\n')); console.log(L.join('\n'));
+delete bible.__lines; for (const s of tl.shots) s.intent = s.intent; delete tl.__B;
+fs.writeFileSync(path.join(dir, 'timeline.json'), JSON.stringify(tl)); process.exit(r3.ok && r2.ok ? 0 : 1);

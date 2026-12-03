@@ -89,6 +89,7 @@ P.tree = (p, c) => {
   const greens = [0x4f9d3a, 0x5fb347, 0x3e8a32];
   if (pine) for (let i = 0; i < 4; i++) { const k = 1 - i * 0.18; mesh(new THREE.ConeGeometry(2.1 * k * h / 7, h * 0.34, 8), M(greens[2], { flatShading: true }), g, 0, h * (0.4 + i * 0.17), 0); }
   else for (let i = 0; i < 4; i++) { const s = (1.6 + r() * 0.8) * h / 7; mesh(new THREE.IcosahedronGeometry(s, 1), M(greens[i % 3], { flatShading: true }), g, (r() - 0.5) * 2 * h / 7, h * 0.62 + (i === 0 ? 0.8 : r() * 1.4) * h / 7, (r() - 0.5) * 2 * h / 7); }
+  g.userData.sway = true;
   c.colliders.push({ id: 'tree', x0: p.at[0] - 0.5, z0: p.at[1] - 0.5, x1: p.at[0] + 0.5, z1: p.at[1] + 0.5, h }); return g;
 };
 P.lamp = (p, c) => {
@@ -131,7 +132,7 @@ P.crate = (p, c) => { const g = new THREE.Group(), s = p.s || 0.8; bx(s, s, s, M
 P.mailbox = (p, c) => { const g = new THREE.Group(); bx(0.1, 1.1, 0.1, M(0x6b4a2b), g, 0, 0.55, 0); bx(0.45, 0.35, 0.3, M(0x2b5fb3), g, 0, 1.2, 0); return g; };
 P.sign = (p, c) => { const g = new THREE.Group(), t = textTexture(p.text || 'SIGN', { w: 256, h: 256, bg: p.bg || '#c1272d', font: 'bold 60px Arial' }); bx(0.1, 2.4, 0.1, M(0x555a60), g, 0, 1.2, 0); bx(1.0, 1.0, 0.08, new THREE.MeshStandardMaterial({ map: t, color: t ? 0xffffff : 0xc1272d }), g, 0, 2.3, 0.06); return g; };
 P.statue = (p, c) => {   // gold blocky hero on a stepped plinth; height_m is the FIGURE's height (feet to top of head)
-  const h = p.height_m, u = h / 5.2, plinth = p.plinth_m || 2.2, g = new THREE.Group(), gold = new THREE.MeshStandardMaterial({ color: 0xffd24a, metalness: 0.55, roughness: 0.35, emissive: 0x3a2a00, emissiveIntensity: 0.35 });
+  const h = p.height_m, u = h / 5.2, plinth = p.plinth_m || 2.2, g = new THREE.Group(), gold = new THREE.MeshStandardMaterial({ color: 0xf2b72a, metalness: 0.95, roughness: 0.26, emissive: 0x2a1c00, emissiveIntensity: 0.12, envMapIntensity: 1.6 });
   const base = M(0xbfbfc6, { roughness: 0.85 });
   bx(8, plinth * 0.3, 8, base, g, 0, plinth * 0.15, 0); bx(6.4, plinth * 0.35, 6.4, base, g, 0, plinth * 0.475, 0); bx(4.6, plinth * 0.35, 4.6, M(0xd6d6dc, { roughness: 0.8 }), g, 0, plinth * 0.825, 0);
   const fig = new THREE.Group(); fig.position.y = plinth; g.add(fig);
@@ -139,6 +140,12 @@ P.statue = (p, c) => {   // gold blocky hero on a stepped plinth; height_m is th
   bx(0.9 * u, 2 * u, u, gold, fig, -1.45 * u, 2.9 * u, 0); const arm = new THREE.Group(); arm.position.set(1.45 * u, 3.9 * u, 0); arm.rotation.z = 2.75; fig.add(arm); bx(0.9 * u, 2 * u, u, gold, arm, 0, -u, 0);
   bx(1.2 * u, 1.2 * u, 1.2 * u, gold, fig, 0, 4.6 * u, 0); bx(2 * u, 2.2 * u, 0.25 * u, new THREE.MeshStandardMaterial({ color: 0xb02a2a, roughness: 0.6 }), fig, 0, 2.9 * u, -0.65 * u);   // cape
   { const dk = new THREE.MeshStandardMaterial({ color: 0x4a3200, roughness: 0.6 }); for (const x of [-0.25, 0.25]) bx(0.14 * u, 0.2 * u, 0.04 * u, dk, fig, x * u, 4.75 * u, 0.61 * u); bx(0.5 * u, 0.07 * u, 0.04 * u, dk, fig, 0, 4.35 * u, 0.61 * u); }
+  { const dark = new THREE.MeshStandardMaterial({ color: 0xb98318, metalness: 0.9, roughness: 0.4 }), light = new THREE.MeshStandardMaterial({ color: 0xffe27a, metalness: 0.95, roughness: 0.18 });
+    bx(2.1 * u, 0.3 * u, 1.1 * u, dark, fig, 0, 2.05 * u, 0); bx(0.5 * u, 0.4 * u, 0.12 * u, light, fig, 0, 2.05 * u, 0.56 * u);                  // belt + buckle
+    for (const x of [-0.5, 0.5]) { bx(1.0 * u, 0.5 * u, 1.1 * u, dark, fig, x * u, 0.25 * u, 0.05 * u); bx(1.0 * u, 0.2 * u, 1.05 * u, light, fig, x * u, 1.9 * u, 0); }   // boots + knee bands
+    bx(2.1 * u, 0.3 * u, 1.1 * u, light, fig, 0, 3.85 * u, 0); bx(1.4 * u, 0.28 * u, 1.3 * u, dark, fig, 0, 5.05 * u, 0);                     // collar + headband
+    for (const sd of [-1, 1]) bx(0.95 * u, 0.3 * u, 1.05 * u, light, sd < 0 ? fig : arm, sd * 1.45 * u * (sd < 0 ? 1 : 0), sd < 0 ? 2.1 * u : -1.8 * u, 0);   // wrist cuffs
+    bx(0.9 * u, 0.5 * u, 0.12 * u, dark, fig, 0, 3.4 * u, 0.56 * u); }                                                                      // chest emblem
   const crownSocket = new THREE.Group(); crownSocket.position.set(0, 5.2 * u, 0); fig.add(crownSocket);
   const text = textTexture(p.plaque || 'VICTOR', { w: 512, h: 128, bg: '#2a2f36', fg: '#f3d67a', font: 'bold 64px Arial' }); bx(3.0, 0.7, 0.1, new THREE.MeshStandardMaterial({ map: text, color: text ? 0xffffff : 0x2a2f36 }), g, 0, 0.9, 2.35);
   c.colliders.push({ id: p.id || 'statue', x0: p.at[0] - 4, z0: p.at[1] - 4, x1: p.at[0] + 4, z1: p.at[1] + 4, h: plinth + h });
@@ -191,7 +198,7 @@ export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
 // ---------- lighting + mood applied to a scene (call again to switch)
 export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   const m = MOODS[moodName]; if (!m) throw new Error(`unknown mood "${moodName}"`);
-  const old = set.lights; ['sun', 'hemi'].forEach(k => old[k] && scene.remove(old[k]));
+  const old = scene.userData.lights || {}; ['sun', 'hemi'].forEach(k => old[k] && scene.remove(old[k]));
   const sky = assets[m.sky]; if (!sky) throw new Error(`mood ${moodName} needs asset ${m.sky}`);
   const rot = (m.az) - hdriSunAzimuth(sky);
   scene.environment = sky; scene.environmentIntensity = m.env; scene.environmentRotation.y = -rot;
@@ -202,15 +209,15 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   const sun = new THREE.DirectionalLight(m.sun, m.sunI), az = m.az, el = (m.el * Math.PI) / 180;
   sun.userData.dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.camera.near = 1; sun.shadow.camera.far = 300; scene.add(sun); scene.add(sun.target);
-  set.lights = { sun, hemi, mood: m }; fitSun(set, [0, 0, 0], sunBox);
+  set.lights = scene.userData.lights = { sun, hemi, mood: m, set }; fitSun(scene, [set.root.position.x, 0, set.root.position.z], sunBox);
   for (const g of set.ctx.glow) g.material.emissiveIntensity = (g.material.emissive.getHex() === 0xaad4ff ? 0.6 : 1.6) * m.glow;
   for (const L of set.ctx.lamps) L.intensity = 40 * m.lamps;
   set.root.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() === 0xff6a00) o.material.emissiveIntensity = 1.2; });
   return m;
 }
 // Point the sun's shadow box at a world position with a radius (metres). Call per frame with the focus of the shot.
-export function fitSun(set, centre, radius) {
-  const { sun } = set.lights, d = sun.userData.dir, c = new THREE.Vector3(...centre);
+export function fitSun(scene, centre, radius) {
+  const { sun } = scene.userData.lights, d = sun.userData.dir, c = new THREE.Vector3(...centre);
   sun.position.copy(c).addScaledVector(d, 120); sun.target.position.copy(c); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius }); sun.shadow.camera.updateProjectionMatrix();
 }

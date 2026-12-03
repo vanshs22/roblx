@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b3s1",
+   "rule": "read_time",
+   "msg": "1.2 s is short for 6 new element(s) (reading takes about 2.6 s)"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "read_time",
+   "msg": "0.9 s is short for 3 new element(s) (reading takes about 2.5 s)"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "read_time",
+   "msg": "1.2 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "read_time",
+   "msg": "0.2 s is short for 2 new element(s) (reading takes about 1.2 s)"
+  },
+  {
+   "shot": "b10s0",
+   "rule": "read_time",
+   "msg": "1.6 s is short for 6 new element(s) (reading takes about 2.6 s)"
+  },
+  {
+   "shot": "b14s0",
+   "rule": "read_time",
+   "msg": "1.2 s is short for 3 new element(s) (reading takes about 1.5 s)"
+  }
+ ],
+ "shots": 37,
+ "frames": 1903
+}

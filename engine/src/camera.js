@@ -9,7 +9,7 @@ export const SAFE = { x: 0.88, top: 0.84, bottom: -0.88 };           // 6 % side
 export const BAND = [0.62, 0.76];                                    // caption band, fraction of frame height from the top
 export const LENS = { face: 50, medium: 40, full: 35, wide: 28, landmark: 28 };
 export const faceLimit = (intent, id) => (intent.profile ? 100 : id === intent.subjects[0] ? 60 : 95);
-export const SIZE_TARGET = { face: 0.26, medium: 0.62, full: 0.70, wide: 0.72, landmark: 0.74 };   // face: head height; medium/full: required box height; wide/landmark: union width fraction of frame
+export const SIZE_TARGET = { face: 0.26, medium: 0.62, full: 0.70, wide: 0.80, landmark: 0.74 };   // face: head height; medium/full: required box height; wide/landmark: union width fraction of frame
 export const vfovOf = mm => (2 * Math.atan(18 / mm) * 180) / Math.PI;          // 36 mm sensor height in portrait
 const D2R = Math.PI / 180, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -35,7 +35,7 @@ export function requiredBox(entry, size) {
   if (size === 'face') return entry.head; if (size === 'medium') return entry.upper || entry.full; return entry.full;
 }
 const cr = (p0, p1, p2, p3, t) => p1.map((_, i) => 0.5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t * t + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t ** 3));   // Catmull-Rom: C1 through the knots
-const sampleFrames = fr => fr.filter((f, i) => i % 3 === 0 || i === fr.length - 1);
+const sampleFrames = fr => fr.filter((f, i) => fr.length <= 150 || i % 2 === 0 || i === fr.length - 1);
 
 // ---------- core: fit camera for a fixed horizontal direction, camera height and lens
 function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
@@ -48,13 +48,13 @@ function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
     const target = SIZE_TARGET[size], measure = o => (size === 'wide' || size === 'landmark' ? o.w : o.hh);
     // bisect for the distance where the measure equals the target; and for the distance where everything fits the safe size
     const solveFor = (fn) => { let lo = 0.3, hi = 600; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, o = sizeAt(m); if (!o.valid || fn(o)) lo = m; else hi = m; } return hi; };
-    const dT = solveFor(o => measure(o) > target), dF = solveFor(o => o.w > SAFE.x - 0.03 || o.sb.y1 - o.sb.y0 > (SAFE.top - SAFE.bottom) - 0.06);
+    const dT = solveFor(o => measure(o) > target), dF = solveFor(o => o.w > SAFE.x - 0.05 || o.sb.y1 - o.sb.y0 > (SAFE.top - SAFE.bottom) - 0.06);
     d = Math.max(dT, dF);
     const sb = screenBox(mk(d), pts);
     // desired placement: horizontally centred (plus bias); vertically: top of the required box at the top margin (face: eyes at ~38 %)
     const wantTop = size === 'face' ? 0.30 : size === 'wide' || size === 'landmark' ? null : 0.78;
     const hb = size === 'face' ? screenBox(mk(d), headPts) : sb;
-    const dx = bias - (sb.x0 + sb.x1) / 2, dy = wantTop === null ? 0.05 - (hb.y1 + hb.y0) / 2 : size === 'face' ? wantTop - (hb.y1 + hb.y0) / 2 : wantTop - hb.y1;
+    const dx = bias - (sb.x0 + sb.x1) / 2, dy = wantTop === null ? -0.06 - (hb.y1 + hb.y0) / 2 : size === 'face' ? wantTop - (hb.y1 + hb.y0) / 2 : wantTop - hb.y1;
     if (Math.abs(dx) < 0.004 && Math.abs(dy) < 0.004) break;
     const c = mk(d), depth = (sb.zmin + (sb.zmin * 1.0)) / 1;
     const zc = dot(sub(A, c.pos), c.f);
@@ -80,8 +80,8 @@ export function occluded(ctx, camPos, headC, skipId, boxes) {
 export function bodyClear(ctx, camPos, e, id) {
   const b = e.full, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, h = b.max.y - b.min.y, pts = [];
   for (const f of [0.92, 0.75, 0.55, 0.35, 0.15]) for (const dx of [-0.25, 0.25]) pts.push([cx + dx * (b.max.x - b.min.x), b.min.y + h * f, cz]);
-  let clear = 0; for (const p of pts) if (!occluded({ colliders: ctx.colliders }, camPos, p, id, {})) clear++;
-  return clear / pts.length;
+  let clear = 0; const by = {}; for (const p of pts) { const o = occluded({ colliders: ctx.colliders }, camPos, p, id, {}); if (!o) clear++; else by[o] = (by[o] || 0) + 1; }
+  bodyClear.by = Object.keys(by).sort((a, b) => by[b] - by[a])[0]; return clear / pts.length;
 }
 export const insideGeometry = (ctx, p, pad = 0.25) => (ctx.colliders || []).find(c => p[0] > c.x0 - pad && p[0] < c.x1 + pad && p[2] > c.z0 - pad && p[2] < c.z1 + pad && p[1] < c.h + pad) || null;
 const inLane = (ctx, p) => !ctx.lanes || !ctx.lanes.length || ctx.lanes.some(l => p[0] >= l.box[0] && p[0] <= l.box[2] && p[2] >= l.box[1] && p[2] <= l.box[3] && p[1] >= l.y[0] - 0.01 && p[1] <= l.y[1] + 0.01);
@@ -90,14 +90,14 @@ const inLane = (ctx, p) => !ctx.lanes || !ctx.lanes.length || ctx.lanes.some(l =
 export function overlapFraction(c, boxes, id) {
   const me = screenBox(c, corners(boxes[id].full)); if (!me.valid) return 0;
   const area = (me.x1 - me.x0) * (me.y1 - me.y0), depth = o => { const b = boxes[o].full; return proj(c, [(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2])[2]; }, dm = depth(id);
-  let cov = 0; for (const o of Object.keys(boxes)) { if (o === id || depth(o) >= dm) continue; const b = screenBox(c, corners(boxes[o].full)); if (!b.valid) continue;
+  let cov = 0; for (const o of Object.keys(boxes)) { if (o === id || boxes[o].landmark || depth(o) >= dm) continue; const b = screenBox(c, corners(boxes[o].full)); if (!b.valid) continue;
     const sh = (b.x1 - b.x0) * 0.15, w = Math.min(me.x1, b.x1 - sh) - Math.max(me.x0, b.x0 + sh), h = Math.min(me.y1, b.y1) - Math.max(me.y0, b.y0); if (w > 0 && h > 0) cov = Math.max(cov, (w * h) / area); }
   return cov;
 }
 // A bystander is whole (inside the safe area) or fully out of frame; anything between is an error. Returns the first offender.
 export function partlyIn(c, boxes, skip) {
   for (const [id, e] of Object.entries(boxes)) {
-    if (skip.has(id)) continue; const sb = screenBox(c, corners(e.full)); if (!sb.valid) { if (sb.zmin < -1) continue; }
+    if (skip.has(id) || e.landmark) continue; const sb = screenBox(c, corners(e.full)); if (!sb.valid) { if (sb.zmin < -1) continue; }
     const ix0 = Math.max(sb.x0, -1), ix1 = Math.min(sb.x1, 1), iy0 = Math.max(sb.y0, -1), iy1 = Math.min(sb.y1, 1); if (!(ix1 > ix0 && iy1 > iy0) || !sb.valid) continue;
     const area = ((ix1 - ix0) * (iy1 - iy0)) / Math.max(1e-9, (sb.x1 - sb.x0) * (sb.y1 - sb.y0)), whole = sb.x0 >= -SAFE.x && sb.x1 <= SAFE.x && sb.y0 >= SAFE.bottom && sb.y1 <= SAFE.top;
     if (!whole && area > 0.002) return id;
@@ -132,7 +132,7 @@ function solveOnce(intent, ctx) {
   const base = Math.atan2(facing[0], facing[1]);
   const offsets = [25, -25, 40, -40, 12, -12, 0, 55, -55, 70, -70, 90, -90, 120, -120, 150, -150, 180].map(o => o * (intent.side || 1));
   if (intent.profile) offsets.splice(0, offsets.length, ...[75, -75, 60, -60, 90, -90, 45, -45, 110, -110]);
-  if (intent.back) offsets.splice(0, offsets.length, ...[180, 155, 205, 130, 230]);
+  if (intent.back) offsets.splice(0, offsets.length, ...[180, 168, 192, 156, 204, 144, 216, 132, 228, 120, 240]);
   const tried = [];
   for (const mm of lenses) {
     const fov = vfovOf(mm);
@@ -153,7 +153,7 @@ function solveOnce(intent, ctx) {
     }
   }
   const top = Object.entries(bys).sort((a, b) => b[1] - a[1])[0];
-  return { ok: false, failed: tried.slice(0, 8), notes, bystander: top && top[1] >= tried.length * 0.5 ? top[0] : null };
+  return { ok: false, failed: tried.slice(0, process.env.ALLTRIES ? 99 : 8), notes, bystander: top && top[1] >= tried.length * 0.5 ? top[0] : null };
 }
 // Follow / grow: refit every 4th frame with the same lens and side, dilate the distance so we never frame tighter than needed,
 // then low-pass the path. Retry with a wider window (slower camera) until pitch speed is 18 deg/s or less, then inflate until everything fits.
@@ -223,7 +223,7 @@ function validatePose(pose, intent, ctx, all, S, fg, size) {
     for (const id of intent.subjects) {
       const e = boxes[id], hc = e.head ? [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2] : null;
       if (hc && e.facing && !intent.back) { const lim2 = faceLimit(intent, id), a = faceAngleDeg(e.facing, hc, pose.pos); if (a > lim2) { why.push(`${id} face is ${a.toFixed(0)} deg off the camera (limit ${lim2})`); break; } }
-      const bc = bodyClear(ctx, pose.pos, e, id); if (bc < 0.75) { why.push(`${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`); break; }
+      const bc = bodyClear(ctx, pose.pos, e, id); if (bc < 0.75) { why.push(`${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind ${bodyClear.by}`); break; }
       if (hc) { const o = id === intent.subjects[0] ? occluded(ctx, pose.pos, hc, id, boxes) : occluded({ colliders: ctx.colliders }, pose.pos, hc, id, {}); if (o) { why.push(`${o} blocks the view of ${id}`); break; } }
     }
     if (why.length) break;

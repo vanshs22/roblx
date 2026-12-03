@@ -3,6 +3,12 @@
   "private": true,
   "type": "module",
   "description": "Deterministic blocky-character story engine: three.js + headless Chrome + ffmpeg (see ../skills/roblox-story-studio/PLAN-ENGINE-V2.md)",
-  "scripts": { "test": "node tests/run.mjs" },
-  "dependencies": { "three": "^0.170.0", "puppeteer-core": "^24.0.0" }
+  "scripts": {
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.1.1",
+    "puppeteer-core": "^24.0.0",
+    "three": "^0.170.0"
+  }
 }

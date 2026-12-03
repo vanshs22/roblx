@@ -43,7 +43,7 @@ export function sampleCharacter(tl, id, t) {
   const line = (tl.speech || []).find(l => l.who === id && l.mode === 'dialogue' && t >= l.t0 && t <= l.t1);
   const mouth = line ? mouthAt(segsFor(tl, line), t) : null, blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
   const breath = 1 + 0.006 * Math.sin((2 * Math.PI * t) / 3.5);
-  let pos = get('pos') || [0, 0, 0], ry = get('rotY') ?? 0, pelvisY = get('pelvisY'), ik = {};
+  let pos = get('pos') || [0, 0, 0], lift = get('lift') ?? 0, ry = get('rotY') ?? 0, pelvisY = get('pelvisY'), ik = {};
   const scale = get('scale') ?? 1, mine = (tl.walks || []).filter(x => x.id === id), walk = mine.find(x => t >= x.t0 - 1e-9 && t <= x.t1 + 1e-9);
   if (!walk && mine.length && !T[`${id}.pos`]) {   // a walk owns the character's position: before it, stand at its start; after it, stay at its end
     const done = mine.filter(x => x.t1 < t).sort((a, b) => b.t1 - a.t1)[0], nxt = mine.filter(x => x.t0 > t).sort((a, b) => a.t0 - b.t0)[0];
@@ -59,6 +59,7 @@ export function sampleCharacter(tl, id, t) {
     const wt = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
     if (wt > 0.001 && (world || local)) { const loc = local && !world ? rotY(local.map(c => c * u * scale), ry) : null; ik['hand' + side] = { target: world || [pos[0] + loc[0], pos[1] + loc[1], pos[2] + loc[2]], w: wt }; }
   }
+  pos = [pos[0], pos[1] + lift, pos[2]];
   return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
 }
 

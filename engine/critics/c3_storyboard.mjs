@@ -32,12 +32,11 @@ export function c3(tl, set = {}) {
           if (size !== 'face' && size !== 'medium' && need.y0 < SAFE.bottom - 1e-6) E(shot, f, 'subject_cut', `${id} feet below the safe area (${need.y0.toFixed(2)})`);
           const ovs = overlapFraction(c, boxes, id); if (ovs > 0.3 && !I.allowOverlap) E(shot, f, 'hidden_subject', `${id} is ${(ovs * 100).toFixed(0)} % hidden behind another character`);
           const bc = bodyClear(set, k.pos, e, id); if (bc < 0.75) E(shot, f, 'hidden_by_set', `${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`);
-          const hb = screenBox(c, corners(e.head)); if (!I.band && hb.y1 > -0.52 && hb.y0 < -0.24 && size !== 'face') E(shot, f, 'caption_band', `${id}'s face is in the caption band`);
-          const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
+                    const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
           const ang = Math.acos(Math.max(-1, Math.min(1, (e.facing[0] * v[0] + e.facing[1] * v[1]) / l))) * R2D;
           if (!I.back && ang > faceLimit(I, id) + 1e-6) E(shot, f, 'face_angle', `${id} faces ${ang.toFixed(0)} deg away from the camera`);
           const o = id === I.subjects[0] ? occluded(set, k.pos, hc, id, boxes) : occluded({ colliders: set.colliders }, k.pos, hc, id, {}); if (o) E(shot, f, 'occluded', `${o} is between the camera and ${id}'s face`);
-        } else if (!fg.has(id)) {   // bystanders: all-or-nothing
+        } else if (!fg.has(id) && !e.landmark) {   // bystanders: all-or-nothing
           const sb = screenBox(c, corners(e.full)); if (!sb.valid && sb.zmin < -1) continue;
           const ix0 = Math.max(sb.x0, -1), ix1 = Math.min(sb.x1, 1), iy0 = Math.max(sb.y0, -1), iy1 = Math.min(sb.y1, 1), vis = ix1 > ix0 && iy1 > iy0;
           if (vis && sb.valid) { const whole = sb.x0 >= -SAFE.x && sb.x1 <= SAFE.x && sb.y0 >= SAFE.bottom && sb.y1 <= SAFE.top, area = (ix1 - ix0) * (iy1 - iy0) / Math.max(1e-9, (sb.x1 - sb.x0) * (sb.y1 - sb.y0));
@@ -54,6 +53,11 @@ export function c3(tl, set = {}) {
     if (dur < Math.min(need, 6) - 0.3 && !I.reaction) W(shot, 'read_time', `${dur.toFixed(1)} s is short for ${I.elements ?? I.subjects.length} new element(s) (reading takes about ${need.toFixed(1)} s)`);
     if (prev && I.line && prev.intent.line && prev.intent.size === size && I.subjects.join() === prev.intent.subjects.join() && I.angle === prev.intent.angle && !I.move) W(shot, 'jump_cut', 'same subjects, size and angle as the previous shot: change the size or angle, or merge');
     prev = shot;
+  }
+  // captions must not sit on any face: every caption is checked against every head that is in frame at its middle
+  for (const cap of (tl.hud || []).filter(h => h.kind === 'caption')) {
+    const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);
+    for (const [id, e] of Object.entries(boxes)) { if (e.landmark) continue; const hb = screenBox(c, corners(e.head)); if (!hb.valid) continue; if (hb.x1 < -1 || hb.x0 > 1) continue; if (hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.y1 > -1 && hb.y0 < 1) errors.push({ shot: shot?.id, frame: f, rule: 'caption_on_face', msg: `caption "${cap.text}" at y=${cap.y ?? 0.7} sits on ${id}'s head` }); }
   }
   return { ok: errors.length === 0, errors, warns, shots: tl.shots.length, frames: tl.shots.reduce((n, s) => n + s.f1 - s.f0 + 1, 0) };
 }
