@@ -23,6 +23,9 @@ export function c3(tl, set = {}) {
       last.feet = Object.fromEntries(Object.entries(boxes).map(([i, e]) => [i, e.feet]));
       const g = insideGeometry(set, k.pos); if (g) E(shot, f, 'inside_geometry', `camera is inside ${g.id}`);
       if (last && last.feet) for (const [id, e] of Object.entries(boxes)) { const a = last.feet[id]; if (a && Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps > 7) E(shot, f, 'teleport', `${id} moves ${(Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps).toFixed(1)} m/s (more than a sprint): missing position key?`); }
+      if (!I.subjects.some(id => !boxes[id] || boxes[id].landmark || id === "statue") && I.move?.kind !== 'grow') {   // the biggest person in the shot must read: 30 % of the frame height, wide shots 12 % (a portrait frame is narrow: two people side by side need to stand under 1 m apart)
+        const minH = size === 'wide' ? 0.1 : 0.25, hs = I.subjects.filter(id => boxes[id]).map(id => { const q = screenBox(c, corners(boxes[id].full)); return (q.y1 - q.y0) / 2; }), best = Math.max(...hs);
+        if (hs.length && best < minH) E(shot, f, 'too_small', `the biggest character is only ${(best * 100).toFixed(0)} % of the frame height (minimum ${minH * 100} %): put the characters closer together or use fewer`); }
       for (const [id, e] of Object.entries(boxes)) {
         const subject = I.subjects.includes(id);
         if (subject) {
@@ -30,6 +33,7 @@ export function c3(tl, set = {}) {
           if (!need.valid) { E(shot, f, 'behind_camera', `${id} is behind the camera`); continue; }
           if (need.x0 < -SAFE.x - 1e-6 || need.x1 > SAFE.x + 1e-6 || need.y1 > SAFE.top + 1e-6) E(shot, f, 'subject_cut', `${id} ${size} box leaves the safe area (x ${need.x0.toFixed(2)}..${need.x1.toFixed(2)}, top ${need.y1.toFixed(2)})`);
           if (size !== 'face' && size !== 'medium' && need.y0 < SAFE.bottom - 1e-6) E(shot, f, 'subject_cut', `${id} feet below the safe area (${need.y0.toFixed(2)})`);
+          if (!I.crop && (size === 'face' || size === 'medium')) E(shot, f, 'cropped_subject', `${id} is cropped by the frame edge; set crop:true only for a deliberate close-up`);
           const ovs = overlapFraction(c, boxes, id); if (ovs > 0.3 && !I.allowOverlap) E(shot, f, 'hidden_subject', `${id} is ${(ovs * 100).toFixed(0)} % hidden behind another character`);
           const bc = bodyClear(set, k.pos, e, id); if (bc < 0.75) E(shot, f, 'hidden_by_set', `${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`);
                     const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
@@ -54,6 +58,10 @@ export function c3(tl, set = {}) {
     if (prev && I.line && prev.intent.line && prev.intent.size === size && I.subjects.join() === prev.intent.subjects.join() && I.angle === prev.intent.angle && !I.move) W(shot, 'jump_cut', 'same subjects, size and angle as the previous shot: change the size or angle, or merge');
     prev = shot;
   }
+  for (const g of tl.growths || []) { const sh = tl.shots.find(s => g.t0 * tl.fps >= s.f0 && g.t0 * tl.fps <= s.f1); if (sh && sh.intent.move?.kind === 'grow' && g.t1 * tl.fps > sh.f1 + 2) errors.push({ shot: sh.id, frame: sh.f1, rule: 'growth_crosses_cut', msg: `${g.id}'s growth runs until ${g.t1.toFixed(2)} s but the shot ends at ${((sh.f1 + 1) / tl.fps).toFixed(2)} s: the camera would frame the small version. Shorten the growth or start the next shot later.` }); }
+  // drift lint: a long eased segment (> 1.5 s) between two different values is a slow unplanned move (a spin, a slide) nobody asked for
+  for (const [name, keys] of Object.entries(tl.tracks)) { if (name.startsWith('cam.') || name.includes('.ikworld') || name.includes('.ik.')) continue;
+    for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1]; if (b.t - a.t < 1.5 || a.e === 'hold') continue; const d = Array.isArray(a.v) ? Math.hypot(...a.v.map((x, k) => x - b.v[k])) : Math.abs(a.v - b.v); if (d > (name.endsWith('.scale') ? 0.2 : 0.35) && !name.endsWith('.lift')) errors.push({ shot: 'timeline', frame: Math.round(a.t * tl.fps), rule: 'slow_drift', msg: `${name} changes by ${d.toFixed(2)} over ${(b.t - a.t).toFixed(1)} s with a smooth ease (t=${a.t.toFixed(1)}..${b.t.toFixed(1)}): make it a planned gesture or hold the value` }); } }
   // captions must not sit on any face: every caption is checked against every head that is in frame at its middle
   for (const cap of (tl.hud || []).filter(h => h.kind === 'caption')) {
     const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);

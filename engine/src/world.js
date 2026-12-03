@@ -107,6 +107,7 @@ P.bush = (p, c) => { const g = new THREE.Group(), r = p.r || 0.8; mesh(new THREE
 P.flowers = (p, c) => {
   const g = new THREE.Group(), r = rng(p.seed || 3), [w, d] = p.size || [3, 1]; bx(w, 0.25, d, M(0x6b4a2b), g, 0, 0.125, 0);
   const cols = p.colors || [0xff5e7a, 0xffd23f, 0xffffff, 0xb36bff]; for (let i = 0; i < 28; i++) { const x = (r() - 0.5) * (w - 0.2), z = (r() - 0.5) * (d - 0.2); cyl(0.015, 0.015, 0.3, M(0x3a7d2a), g, x, 0.4, z, 4); mesh(new THREE.IcosahedronGeometry(0.09, 0), M(cols[i % cols.length]), g, x, 0.58, z); }
+  c.colliders.push({ id: 'flowers', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2, h: 0.75 });   // a flowerbed in front of the lens hides legs
   return g;
 };
 P.fence = (p, c) => {   // from p.from to p.to (absolute x,z)

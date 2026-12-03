@@ -8,11 +8,6 @@
    "msg": "1.2 s is short for 6 new element(s) (reading takes about 2.6 s)"
   },
   {
-   "shot": "b4s0",
-   "rule": "read_time",
-   "msg": "0.9 s is short for 3 new element(s) (reading takes about 2.5 s)"
-  },
-  {
    "shot": "b7s0",
    "rule": "read_time",
    "msg": "1.2 s is short for 1 new element(s) (reading takes about 1.9 s)"
@@ -28,11 +23,16 @@
    "msg": "1.6 s is short for 6 new element(s) (reading takes about 2.6 s)"
   },
   {
+   "shot": "b13s0",
+   "rule": "read_time",
+   "msg": "0.6 s is short for 2 new element(s) (reading takes about 1.2 s)"
+  },
+  {
    "shot": "b14s0",
    "rule": "read_time",
    "msg": "1.2 s is short for 3 new element(s) (reading takes about 1.5 s)"
   }
  ],
- "shots": 37,
+ "shots": 34,
  "frames": 1903
 }

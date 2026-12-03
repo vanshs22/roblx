@@ -196,7 +196,7 @@ function followPath(intent, ctx, k, notes) {
 function bystanderFrames(frames, intent, ctx, fg) {
   const skip = new Set([...intent.subjects, ...fg]);
   for (let i = 0; i < frames.length; i += 2) { const k = frames[i], c = camFrame(k.pos, k.target, k.fov), boxes = ctx.boxesAt(k.f), by = partlyIn(c, boxes, skip); if (by) return by;
-    for (const id of intent.subjects) if (overlapFraction(c, boxes, id) > 0.3 || bodyClear(ctx, k.pos, boxes[id], id) < 0.75) return id; }   // a subject hidden behind another character or a set piece
+    for (const id of intent.subjects) { const ov = overlapFraction(c, boxes, id), bc = bodyClear(ctx, k.pos, boxes[id], id); if (ov > 0.3 || bc < 0.75) { if (process.env.DBG) console.log('DBG', id, 'frame', k.f, 'overlap', ov.toFixed(2), 'clear', bc.toFixed(2), bodyClear.by); return id; } } }   // a subject hidden behind another character or a set piece
   return null;
 }
 function validateFrames(frames, intent, ctx, fov) {

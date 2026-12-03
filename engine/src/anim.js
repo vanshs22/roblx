@@ -49,7 +49,7 @@ export function oscillate(tracks, name, axis, amp, hz, t, cycles) {
 export function faceTo(tracks, id, expr, t, blend = 4 / FPS) { push(tracks, `${id}.face`, [{ t, expr, blend }]); }
 export function turnTo(tracks, id, rotY, t, dur = 0.4) {
   const n = `${id}.rotY`, from = cur(tracks, n, t, 0), d = Math.atan2(Math.sin(rotY - from), Math.cos(rotY - from));
-  push(tracks, n, [{ t, v: from, e: 'inOutCubic' }, { t: t + dur, v: from + d }]); return t + dur;
+  push(tracks, n, [{ t, v: from, e: 'inOutCubic' }, { t: t + dur, v: from + d, e: 'hold' }]); return t + dur;
 }
 // Size change with squash and stretch (anticipation squash 5 %, stretch 8 % at peak speed, overshoot 3 %); the root is at the feet so they stay planted.
 export function grow(tracks, id, toScale, t, dur) {

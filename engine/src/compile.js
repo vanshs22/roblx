@@ -13,6 +13,8 @@ import './classic/dom-shim.js';
 const FPS = 30, GAP = 0.16, LEAD = 2 / FPS;
 const strip = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const fail = (m) => { throw new Error('compile: ' + m); };
+// A step (teleport between scenes, facing change at a cut) must not be eased into: the previous key holds its value until the new key.
+const step = (tr, ...keys) => { if (tr.length) tr[tr.length - 1] = { ...tr[tr.length - 1], e: 'hold' }; tr.push(...keys); };
 
 // ---- world sets for node-side geometry (no textures needed)
 const fake = () => Object.fromEntries(['tex_grass', 'tex_asphalt', 'tex_concrete', 'tex_cobble', 'tex_wood', 'tex_brick'].map(k => [k, new THREE.Texture()]));
@@ -27,7 +29,7 @@ export function loadSets(defs, worlds, landmarksByWorld = {}) {
 export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacter(tl, id, t); return [st.pos[0], st.pos[1] + yfrac * tl.characters[id].height_m * st.scale * st.stretch, st.pos[2]]; };
 
 export function compile({ bible, beats, scene, timing }, worldSets) {
-  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [] };
+  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [] };
   const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
   for (const [id, c] of Object.entries(bible.cast)) { tl.characters[id] = { height_m: c.height_m, look: c.look }; (T0[`${id}.pos`] ||= []).push({ t: -1, v: [-5000, 0, -5000], e: 'hold' }); }   // unplaced characters wait far away, never in someone's shot
   tl.tracks = T0; const T = tl.tracks, keysOf = bible.keys || [];
@@ -56,11 +58,11 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       const [x, z, mrot] = mark(world, pl.at), prev = pos[id];
       if (prev && prev.world === world && Math.hypot(prev.p[0] - x, prev.p[1] - z) > 0.05) fail(`beat ${i}: ${id} would teleport from ${prev.p.map(v => v.toFixed(1))} to ${[x, z].map(v => v.toFixed(1))} inside the same place. Add a walk, or change the place.`);
       pos[id] = { world, p: [x, z], rotY: pl.rotY ?? mrot ?? 0, face: pl.face };
-      (T[`${id}.pos`] ||= []).push({ t: t0, v: [x, 0, z], e: 'hold' });
+      step((T[`${id}.pos`] ||= []), { t: t0, v: [x, 0, z], e: 'hold' });
     }
     for (const [id, pl] of Object.entries(b.place || {})) {   // facing (needs everyone's position)
       let ry = pos[id].rotY; if (pl.face && typeof pl.face === 'string' && pl.face.startsWith('toward:')) { const o = pos[pl.face.slice(7)]; if (!o) fail(`beat ${i}: ${id} faces unknown/unplaced ${pl.face}`); ry = Math.atan2(o.p[0] - pos[id].p[0], o.p[1] - pos[id].p[1]); }
-      pos[id].rotY = ry; (T[`${id}.rotY`] ||= []).push({ t: t0, v: ry, e: 'hold' });
+      pos[id].rotY = ry; step((T[`${id}.rotY`] ||= []), { t: t0, v: ry, e: 'hold' });
       if (pl.face_expr) faceTo(T, id, pl.face_expr, t0, 0.01);
       if (pl.pose) for (const [k, v] of Object.entries(pl.pose)) { if (k === 'armL' || k === 'armR') armPose(T, id, k.slice(3), v, t0 - 0.2); else if (k === 'body') bodyPose(T, id, v, t0 - 0.2); }
     }
@@ -70,7 +72,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     for (const a of acts) act(a, i, world);
     // shots
     const shots = b.shots; if (!shots?.length) fail(`beat ${i}: no shots`);
-    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: s.size, angle: s.angle || 'eye', move: s.move, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [] }); });
+    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [] }); });
   }
   tl.worlds.at(-1).t1 = tl.duration;
   // shot end frames
@@ -96,13 +98,13 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
         const [x, z] = mark(world, a.to), from = pos[id].p, u = studM(ch.height_m), w = planWalk({ id, from, to: [x, z], t0: t, u, speed: a.speed });
         if (w.t1 > beatT1(i) + (a.spill ?? 0.0)) fail(`beat ${i}: ${id}'s walk takes ${(w.t1 - t).toFixed(1)} s and ends at ${w.t1.toFixed(1)} s, after the beat ends (${beatT1(i).toFixed(1)} s). Start earlier, shorten it, or raise speed.`);
         const tr = (T[`${id}.rotY`] ||= []), tp = (T[`${id}.pos`] ||= []), r0 = sampleTrack(tr, t) ?? pos[id].rotY;
-        tr.push({ t: Math.max(t - 0.35, tr.length ? tr.at(-1).t + 1e-3 : 0), v: r0, e: 'inOutCubic' }, { t, v: w.dir }); tr.push({ t: w.t1 + 1e-3, v: w.dir, e: 'hold' });
-        tp.push({ t, v: [from[0], 0, from[1]], e: 'hold' }, { t: w.t1 + 1e-3, v: [x, 0, z], e: 'hold' }); tl.walks.push(w); pos[id].p = [x, z]; pos[id].rotY = w.dir; break; }
+        step(tr, { t: Math.max(t - 0.35, tr.length ? tr.at(-1).t + 1e-3 : 0), v: r0, e: 'inOutCubic' }, { t, v: w.dir }); tr.push({ t: w.t1 + 1e-3, v: w.dir, e: 'hold' });
+        step(tp, { t, v: [from[0], 0, from[1]], e: 'hold' }, { t: w.t1 + 1e-3, v: [x, 0, z], e: 'hold' }); tl.walks.push(w); pos[id].p = [x, z]; pos[id].rotY = w.dir; break; }
       case 'jump': {   // crouch, spring, hang, land; apex_m is the rise of the feet
         const d = a.dur || 0.7, lift = (T[`${id}.lift`] ||= []), n = Math.round(d * FPS); bodyPose(T, id, 'crouch', t - 0.2, 0.2);
         for (let k = 0; k <= n; k++) lift.push({ t: t + (k / n) * d, v: 4 * a.apex_m * (k / n) * (1 - k / n), e: 'linear' }); armPose(T, id, 'L', 'up', t); armPose(T, id, 'R', 'up', t + 0.01);
         bodyPose(T, id, 'stand', t + d, 0.15); armPose(T, id, 'L', 'down', t + d + 0.1); armPose(T, id, 'R', 'down', t + d + 0.11); tl.sfx.push({ t: t + d, kind: 'thud', gain: 0.6 }); break; }
-      case 'grow': { const s = a.to_m / ch.height_m; grow(T, id, s, t, a.dur); tl.sfx.push({ t, kind: 'rise', gain: 0.8 }); break; }
+      case 'grow': { const s = a.to_m / ch.height_m; if (a.gentle) { const tr = (T[`${id}.scale`] ||= []), from = sampleTrack(tr, t) ?? 1; tr.push({ t, v: from, e: 'inOutSine' }, { t: t + a.dur, v: s }); tl.growths.push({ id, t0: t, t1: t + a.dur, to: a.to_m }); } else { const end = grow(T, id, s, t, a.dur); tl.growths.push({ id, t0: t, t1: end, to: a.to_m }); tl.sfx.push({ t, kind: 'rise', gain: 0.8 }); } break; }
       case 'reach': { const tgt = a.target === 'crown' ? propPoint('crown', t + (a.lead ?? 0)) : a.target; armReach(T, id, a.side, tgt, t); if (a.release) armRelease(T, id, a.side, t + a.release); break; }
       case 'speak': { const w0 = wordT(i, a.from, 'start'), w1 = wordT(i, a.to, 'end'), W = L[i].words.filter(w => w.start >= w0 - 1e-6 && w.end <= w1 + 1e-6); tl.speech.push({ who: id, mode: 'dialogue', t0: w0, t1: w1, words: W.map(w => ({ t0: w.start, t1: w.end, text: w.word })) }); break; }
       case 'fx': fx(a, i, world); break;

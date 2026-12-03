@@ -19,6 +19,21 @@ One idea in, one finished 9:16 Short out. It combines the best parts of nine ref
 
 The person only makes choices. You run every command and write every file. Explain in plain words; show code only if asked. Never ask for a key in chat.
 
+## Blockcine pipeline (engine v2, supersedes the v3.8 renderer rules below)
+
+Pipeline: `bible.json` (facts ledger, cast with `height_m`, landmarks) → `beats.json` (lines) → voice → `scene.json` (blocking, actions, shots) → `node engine/tools/build_story.mjs <dir>` (compiles; runs the C2 logic and C3 storyboard critics; refuses to continue on failure) → stills review → `engine/tools/render_film.mjs` → `engine/tools/audio.mjs` → ffmpeg encode → motion audit + loudness + contact-sheet review. A worked example is `examples/taller-v2/`.
+
+Logic rules (the critics enforce them; do not work around them):
+1. **Every claim is a measured fact.** Each stated height, speed, number or event is a fact `F#` in the bible with a check, and at least one shot lists it in `shows`. C2 measures it in the compiled timeline and confirms a shot shows it whole. A stated height is a `height_m`, never a guess.
+2. **Landmarks come from the bible** (`height_m`, `plinth_m`). Never random. If the text says a statue, wind, crown or door, it is on screen.
+3. **Wind** mentioned in the text must be visible (particles on at least 10 per frame) for the whole event. **Cause and effect** (wind carries the crown) is checked by direction and time.
+4. **No teleports.** Someone who is somewhere else gets a walk. Nobody changes place inside a shot.
+5. **Growth** (a compliment adds inches) goes through the growth rule, runs fast, and ends inside its own shot.
+6. **Nobody is cut by the frame.** Close-ups crop people, so `face` and `medium` are turned into full-body shots unless the shot sets `crop: true`. Bystanders are whole or fully out of frame; a person hidden behind a set piece or another character is rejected.
+7. **People must be readable.** The biggest person in a shot is at least 25 % of the frame height (wide shots 10 %). A portrait frame is narrow: two people side by side must stand under about 1 m apart, or the shot is `wide`. Single shots need neighbours at least 2 m away, or list the neighbour in `subjects`.
+8. **Captions** are placed away from heads automatically; a caption on a face fails C3.
+9. Read the contact sheets yourself (C4/C7) after the render: heights readable, wind visible, whole bodies, faces right, badges legible. You cannot hear audio; say so and give the loudness numbers and where the sounds are.
+
 ## Hard rules
 
 1. **The engine makes every picture.** Only the v3.8 `render.mjs` draws frames. If it fails, report the exact error; never substitute another tool for a preview.

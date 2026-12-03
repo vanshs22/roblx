@@ -22,7 +22,7 @@
    },
    "shown": {
     "ok": true,
-    "evidence": "me + k2 whole in frame for 43 frames in b4s1"
+    "evidence": "me + k2 whole in frame for 71 frames in b4s0"
    }
   },
   {
@@ -34,7 +34,7 @@
    },
    "shown": {
     "ok": true,
-    "evidence": "me + juno whole in frame for 80 frames in b5s1"
+    "evidence": "me + juno whole in frame for 122 frames in b5s0"
    }
   },
   {
@@ -91,7 +91,7 @@
    },
    "shown": {
     "ok": true,
-    "evidence": "me whole in frame for 30 frames in b13s1"
+    "evidence": "me whole in frame for 54 frames in b13s1"
    }
   },
   {
@@ -99,7 +99,7 @@
    "claim": "He grabs the crown off the statue's head with his hand",
    "measured": {
     "ok": true,
-    "evidence": "me's handR is 0.00 m from the crown at t=48.42 s (height 16.7 m)"
+    "evidence": "me's handR is 0.00 m from the crown at t=48.42 s (height 16.3 m)"
    },
    "shown": {
     "ok": true,
