@@ -1,6 +1,6 @@
 import assert from 'node:assert'; import { compileCameras } from '../src/compile_camera.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { grow, planWalk, faceTo } from '../src/anim.js';
-const pal = { skin: '#f1c27d', shirt: '#3a6ea5', pants: '#334455', hair: '#4a2f1b', eye: '#2b1d14' };
-const cast = { a: { height_m: 1.75, palette: pal }, b: { height_m: 1.3, palette: pal }, c: { height_m: 1.8, palette: pal }, baker: { height_m: 2.74, palette: pal } };
+const lk = c => ({ top: { kind: 'tee', color: c }, hair: { style: 'swept', color: '#3a2620' } });
+const cast = { a: { height_m: 1.75, look: lk('#3a6ea5') }, b: { height_m: 1.3, look: lk('#d0453a') }, c: { height_m: 1.8, look: lk('#2e9c6a') }, baker: { height_m: 2.74, look: lk('#f4f4f4') } };
 const mk = (chars, shots, extra = {}) => ({ fps: 30, duration: 10, characters: Object.fromEntries(chars.map(k => [k, cast[k]])), tracks: {}, walks: [], speech: [], shots, ...extra });
 const set = { lanes: [{ box: [-40, -5, 40, 60], y: [0.3, 40] }], colliders: [] };
 const show = r => r.errors.slice(0, 4).map(e => `${e.shot}@${e.frame} ${e.rule}: ${e.msg}`).join('\n');

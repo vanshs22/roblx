@@ -4,6 +4,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { buildCharacter } from './rig.js';
+import { prepareCast } from './chars_load.js';
 import { sampleCharacter, sampleCamera } from './timeline.js';
 import { Telemetry } from './telemetry.js';
 import { loadAssets, buildSet, applyMood, fitSun, MOODS } from './world.js';
@@ -24,7 +25,8 @@ if (tl.world) {
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 50 }); sun.shadow.bias = -0.0005; scene.add(sun);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x6aa84f })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 }
-const chars = Object.entries(tl.characters).map(([id, spec]) => { const c = buildCharacter({ ...spec, id }); scene.add(c.root); return c; });
+const cast = await prepareCast(tl.characters);
+const chars = Object.entries(cast).map(([id, spec]) => { const c = buildCharacter({ ...spec, id }); scene.add(c.root); return c; });
 const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
 window.frame = n => {
   const t = n / tl.fps;

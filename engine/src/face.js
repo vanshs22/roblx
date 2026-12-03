@@ -29,6 +29,11 @@ export const EXPR = {
   love: { mCurve: 0.8, eyeOpen: 0.7, blush: 0.9, browY: 0.3, pupil: 1.2 },
 };
 export const EXPRESSIONS = Object.keys(EXPR);
+// Our 24 expression names -> the vendored face pack's names (decal faces: they swap on the beat, like the reference shorts)
+export const FACE_OF = { neutral: 'neutral', happy: 'happy', smile: 'smile', grin: 'grin', laugh: 'laugh', sad: 'sad', cry: 'cry', worried: 'worried', scared: 'scared', shock: 'shock', surprise: 'oh',
+  angry: 'angry', annoyed: 'determined', smug: 'smirk', proud: 'cool', embarrassed: 'shy', confused: 'worried', thinking: 'neutral', sleepy: 'sleep', bored: 'bored', disgust: 'frown', sly: 'smirk', determined: 'determined', love: 'love' };
+// speech mouth -> the avatar's speak({open, wide, round})
+export const talkShape = m => (m ? { open: m.mOpen, wide: m.mW > 1.15 ? 1 : 0, round: m.mW < 0.7 ? 1 : 0 } : null);
 export const VIS = { rest: { mOpen: 0 }, A: { mOpen: 0.85, mW: 1, mCurve: 0 }, E: { mOpen: 0.35, mW: 1.35, mCurve: 0.2 }, O: { mOpen: 0.7, mW: 0.55, mCurve: 0 }, M: { mOpen: 0, mW: 0.9, mCurve: -0.05 } };
 const MOUTH = ['mOpen', 'mW', 'mCurve'];
 
@@ -80,29 +85,3 @@ export function blinkAt(seed, t) {
   return 0;
 }
 
-// ---- drawing (browser only). Transparent canvas: only features are drawn, skin shows through from the head material.
-export function drawFace(ctx, p, eye = '#2b1d14') {
-  const S = ctx.canvas.width, c = S / 2; ctx.clearRect(0, 0, S, S);
-  const line = (w, col) => { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
-  for (const sx of [-1, 1]) {
-    const ex = c + sx * S * 0.22, ey = c - S * 0.05, rw = S * 0.125 * p.eyeW, rh = S * 0.14 * Math.max(0.04, p.eyeOpen);
-    // brows
-    ctx.save(); ctx.translate(ex, ey - S * 0.2 - p.browY * S * 0.05); ctx.rotate(-sx * p.browAng * 0.45); line(S * 0.05, '#3a2a20'); ctx.beginPath(); ctx.moveTo(-rw * 0.9, 0); ctx.lineTo(rw * 0.9, 0); ctx.stroke(); ctx.restore();
-    // eye
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, rw, rh, 0, 0, 7); ctx.fill(); line(S * 0.012, '#1a1a1a'); ctx.stroke();
-    ctx.save(); ctx.beginPath(); ctx.ellipse(ex, ey, rw, rh, 0, 0, 7); ctx.clip();
-    const pr = rw * 0.62 * p.pupil, px = ex + p.gx * rw * 0.35, py = ey + p.gy * rh * 0.35;
-    ctx.fillStyle = eye; ctx.beginPath(); ctx.ellipse(px, py, pr, pr * Math.min(1.2, 0.5 + p.eyeOpen), 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px - pr * 0.3, py - pr * 0.35, pr * 0.28, 0, 7); ctx.fill(); ctx.restore();
-    if (p.blush > 0.01) { ctx.fillStyle = `rgba(255,105,120,${0.55 * p.blush})`; ctx.beginPath(); ctx.ellipse(ex + sx * S * 0.03, ey + S * 0.2, S * 0.07, S * 0.04, 0, 0, 7); ctx.fill(); }
-    if (p.tear > 0.01) { ctx.fillStyle = `rgba(110,180,255,${0.85 * p.tear})`; ctx.beginPath(); ctx.ellipse(ex, ey + rh + S * 0.07, S * 0.025, S * 0.05, 0, 0, 7); ctx.fill(); }
-  }
-  // mouth
-  const my = c + S * 0.22, mw = S * 0.2 * p.mW, mx = c + p.mShift * S * 0.04, cu = p.mCurve * S * 0.07, op = p.mOpen * S * 0.24;
-  if (op > 2) {
-    ctx.fillStyle = '#4a1c1c'; ctx.beginPath(); ctx.moveTo(mx - mw, my - cu * 0.3);
-    ctx.quadraticCurveTo(mx, my - cu * 0.3 - op * 0.55 + cu * 0.6, mx + mw, my - cu * 0.3); ctx.quadraticCurveTo(mx, my + op * 1.5 + cu * 0.4, mx - mw, my - cu * 0.3); ctx.fill();
-    line(S * 0.014, '#1a1a1a'); ctx.stroke();
-  } else { line(S * 0.025, '#2a1a1a'); ctx.beginPath(); ctx.moveTo(mx - mw, my - cu * 0.4 + p.mShift * S * 0.01); ctx.quadraticCurveTo(mx, my + cu * 1.3, mx + mw, my - cu * 0.4 - p.mShift * S * 0.01); ctx.stroke(); }
-  if (p.sweat > 0.01) { ctx.fillStyle = `rgba(150,210,255,${0.9 * p.sweat})`; ctx.beginPath(); ctx.moveTo(c + S * 0.32, c - S * 0.28); ctx.quadraticCurveTo(c + S * 0.37, c - S * 0.2, c + S * 0.32, c - S * 0.15); ctx.quadraticCurveTo(c + S * 0.27, c - S * 0.2, c + S * 0.32, c - S * 0.28); ctx.fill(); }
-}

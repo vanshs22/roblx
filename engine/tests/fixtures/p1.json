@@ -4,22 +4,37 @@
  "characters": {
   "adult": {
    "height_m": 1.75,
-   "palette": {
-    "skin": "#f1c27d",
-    "shirt": "#3a6ea5",
-    "pants": "#334455",
-    "hair": "#4a2f1b",
-    "eye": "#2b1d14"
+   "look": {
+    "top": {
+     "kind": "tee",
+     "color": "#3a6ea5"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#334455"
+    },
+    "hair": {
+     "style": "swept",
+     "color": "#4a2f1b"
+    }
    }
   },
   "baker": {
    "height_m": 2.74,
-   "palette": {
-    "skin": "#e0ac69",
-    "shirt": "#f4f4f4",
-    "pants": "#5b4636",
-    "hair": "#222222",
-    "eye": "#2b1d14"
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "chef",
+     "color": "#f4f4f4"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#5b4636"
+    },
+    "hair": {
+     "style": "short",
+     "color": "#222222"
+    }
    }
   }
  },
@@ -73,7 +88,7 @@
     "v": [
      0,
      0,
-     0.08
+     -0.08
     ],
     "e": "outCubic"
    },
@@ -82,7 +97,7 @@
     "v": [
      0,
      0,
-     2.7
+     -2.7
     ],
     "e": "outBack"
    },
@@ -91,7 +106,7 @@
     "v": [
      0,
      0,
-     2.5
+     -2.5
     ]
    }
   ],

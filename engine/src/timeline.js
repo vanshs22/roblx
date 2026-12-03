@@ -1,8 +1,9 @@
 // Pure timeline sampler: timeline.json + time -> state. No three.js, no DOM, deterministic.
 // Track keys: {t, v, e}. The ease `e` on a key shapes the segment that STARTS at that key. v is a number or an array.
 import { ease, clamp01 } from './ease.js';
-import { faceParams, mouthAt, wordsToVisemes, blinkAt } from './face.js';
+import { mouthAt, wordsToVisemes, blinkAt, FACE_OF, talkShape } from './face.js';
 import { walkFrame } from './anim.js';
+import { studM } from './units.js';
 
 const lerp = (a, b, k) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * k) : a + (b - a) * k);
 
@@ -31,37 +32,34 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 const cache = new WeakMap();
 const segsFor = (tl, line) => { let m = cache.get(tl); if (!m) cache.set(tl, m = new Map()); if (!m.has(line)) m.set(line, wordsToVisemes(line.words)); return m.get(line); };
 
+const rotY = (v, a) => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
 export function sampleCharacter(tl, id, t) {
-  const T = tl.tracks, get = n => sampleTrack(T[`${id}.${n}`], t);
+  const T = tl.tracks, get = n => sampleTrack(T[`${id}.${n}`], t), u = studM(tl.characters[id].height_m);
   const joints = {};
   for (const k of Object.keys(T)) if (k.startsWith(`${id}.j.`)) joints[k.slice(id.length + 3)] = sampleTrack(T[k], t);
-  const w = exprWeights(T[`${id}.face`], t);
+  const w = exprWeights(T[`${id}.face`], t), top = w.reduce((a, b) => (b[1] > a[1] ? b : a))[0];   // decal faces swap at the middle of a blend
+  if (!FACE_OF[top]) throw new Error(`unknown expression "${top}"`);
   // only the speaker's own dialogue moves the mouth; narration never does
   const line = (tl.speech || []).find(l => l.who === id && l.mode === 'dialogue' && t >= l.t0 && t <= l.t1);
-  const mouth = line ? mouthAt(segsFor(tl, line), t) : null;
-  const blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
-  const face = faceParams(w, { mouth, blink: blinkOff ? 0 : blinkAt(hash(id), t), gaze: get('gaze') || [0, 0] });
+  const mouth = line ? mouthAt(segsFor(tl, line), t) : null, blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
   const breath = 1 + 0.006 * Math.sin((2 * Math.PI * t) / 3.5);
-  let pos = get('pos') || [0, 0, 0], rotY = get('rotY') ?? 0, pelvisY = get('pelvisY'), ik = {};
-  const u = tl.characters[id].height_m / 5.2;
-  for (const side of ['L', 'R']) {                               // IK: world targets win over local ones; weight track gates both
-    const w = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
-    if (w > 0.001 && (world || local)) ik['hand' + side] = { target: world || local, local: !world, w, pole: get(`ikpole.hand${side}`) };
-  }
-  const walk = (tl.walks || []).find(x => x.id === id && t >= x.t0 - 1e-9 && t <= x.t1 + 1e-9);
-  const mine = (tl.walks || []).filter(x => x.id === id);
+  let pos = get('pos') || [0, 0, 0], ry = get('rotY') ?? 0, pelvisY = get('pelvisY'), ik = {};
+  const scale = get('scale') ?? 1, mine = (tl.walks || []).filter(x => x.id === id), walk = mine.find(x => t >= x.t0 - 1e-9 && t <= x.t1 + 1e-9);
   if (!walk && mine.length && !T[`${id}.pos`]) {   // a walk owns the character's position: before it, stand at its start; after it, stay at its end
     const done = mine.filter(x => x.t1 < t).sort((a, b) => b.t1 - a.t1)[0], nxt = mine.filter(x => x.t0 > t).sort((a, b) => a.t0 - b.t0)[0];
-    if (done) { pos = [done.to[0], 0, done.to[1]]; rotY = done.dir; } else if (nxt) { pos = [nxt.from[0], 0, nxt.from[1]]; }
+    if (done) { pos = [done.to[0], 0, done.to[1]]; ry = done.dir; } else if (nxt) { pos = [nxt.from[0], 0, nxt.from[1]]; const k = Math.min(1, Math.max(0, 1 - (nxt.t0 - t) / 0.35)), dr = Math.atan2(Math.sin(nxt.dir - ry), Math.cos(nxt.dir - ry)); ry += dr * k * k * (3 - 2 * k); }   // face the path in the 0.35 s before a walk starts
   }
-  if (walk) {                                                      // a walk owns position, facing, hips, feet; arms swing unless a track drives them
-    const f = walkFrame(walk, t); pos = f.pos; pelvisY = f.pelvisY;
-    const r0 = sampleTrack(T[`${id}.rotY`], walk.t0) ?? 0, dr = Math.atan2(Math.sin(f.rotY - r0), Math.cos(f.rotY - r0)), k = Math.min(1, Math.max(0, (t - walk.t0) / Math.max(1e-6, walk.ta)));
-    rotY = r0 + dr * k * k * (3 - 2 * k);   // turn into the walk over the first ramp, never a snap
-    ik.footL = { target: f.feet.L.target, w: 1, pole: [0, 0, 1] }; ik.footR = { target: f.feet.R.target, w: 1, pole: [0, 0, 1] };
-    for (const side of ['L', 'R']) if (!joints['shoulder' + side] && !ik['hand' + side]) joints['shoulder' + side] = [f.armSwing[side], 0, side === 'L' ? 0.08 : -0.08];
+  if (walk) {
+    const f = walkFrame(walk, t); pos = f.pos; ry = f.rotY; pelvisY = f.pelvisY;   // heading is held during the walk so planted feet cannot be swept sideways
+    joints.hipL = [-f.hip.L, 0, 0]; joints.hipR = [-f.hip.R, 0, 0];
+    if (!joints.shoulderL) joints.shoulderL = [f.arm.L, 0, 0.06]; if (!joints.shoulderR) joints.shoulderR = [f.arm.R, 0, -0.06];
+    if (!joints.chest) joints.chest = [0.04, f.twist, 0]; if (!joints.neck) joints.neck = [0, -f.twist * 0.6, 0];
   }
-  return { pos, rotY, scale: get('scale') ?? 1, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : pelvisY * (walk ? 1 : u), joints, ik, face, breath };
+  for (const side of ['L', 'R']) {                               // hands: a world target wins over a character-local one (studs)
+    const wt = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
+    if (wt > 0.001 && (world || local)) { const loc = local && !world ? rotY(local.map(c => c * u * scale), ry) : null; ik['hand' + side] = { target: world || [pos[0] + loc[0], pos[1] + loc[1], pos[2] + loc[2]], w: wt }; }
+  }
+  return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
 }
 
 export function sampleCamera(tl, t) {
