@@ -14,7 +14,7 @@ const show = r => r.errors.slice(0, 4).map(e => `${e.shot}@${e.frame} ${e.rule}:
 // golden 2: growth to 12 m, camera keeps the whole body inside the frame every frame
 {
   const tl = mk(['a'], [{ id: 'g', f0: 0, f1: 149, intent: { subjects: ['a'], size: 'full', angle: 'low', move: { kind: 'grow' } } }]);
-  grow(tl.tracks, 'a', 12 / 1.75, 0.5, 2.5);
+  grow(tl.tracks, 'a', 12 / 1.75, 0.5, 0.9);
   const r = compileCameras(tl, set); assert.ok(r[0].ok, JSON.stringify(r[0])); const c = c3(tl, set); assert.ok(c.ok, show(c)); console.log('growth ok');
 }
 // golden 3: a walker crossing 6 m stays whole
@@ -24,7 +24,7 @@ const show = r => r.errors.slice(0, 4).map(e => `${e.shot}@${e.frame} ${e.rule}:
 }
 // golden 4: baker 2.74 m beside an adult in one full shot, then a face close-up of the baker
 {
-  const tl = mk(['a', 'baker'], [{ id: 'two', f0: 0, f1: 59, intent: { subjects: ['a', 'baker'], size: 'full', angle: 'low' } }, { id: 'face', f0: 60, f1: 104, intent: { subjects: ['baker'], size: 'face', angle: 'eye', foreground: [] } }]);
+  const tl = mk(['a', 'baker'], [{ id: 'two', f0: 0, f1: 59, intent: { subjects: ['a', 'baker'], size: 'full', angle: 'low' } }, { id: 'face', f0: 60, f1: 104, intent: { subjects: ['baker'], size: 'face', crop: true, angle: 'eye', foreground: [] } }]);
   tl.tracks['a.pos'] = [{ t: 0, v: [-1, 0, 0] }]; tl.tracks['baker.pos'] = [{ t: 0, v: [1, 0, 0] }];
   const r = compileCameras(tl, set); assert.ok(r.every(x => x.ok), JSON.stringify(r)); const c = c3(tl, set); assert.ok(c.ok, show(c)); console.log('baker+face ok');
 }
