@@ -3,7 +3,7 @@ import { makeBoxes } from '../src/boxes.js'; import { sampleCamera } from '../sr
 import { camFrame, screenBox, corners, requiredBox, SAFE, BAND, occluded, insideGeometry, faceLimit, overlapFraction, bodyClear } from '../src/camera.js';
 const R2D = 180 / Math.PI;
 export function c3(tl, set = {}) {
-  const B = makeBoxes(tl), errors = [], warns = [], E = (shot, f, rule, msg) => errors.push({ shot: shot.id, frame: f, rule, msg }), W = (shot, rule, msg) => warns.push({ shot: shot.id, rule, msg });
+  const B = makeBoxes(tl, undefined, true), errors = [], warns = [], E = (shot, f, rule, msg) => errors.push({ shot: shot.id, frame: f, rule, msg }), W = (shot, rule, msg) => warns.push({ shot: shot.id, rule, msg });
   const sideOf = {}; let prev = null;
   for (const shot of tl.shots) {
     const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null;
@@ -17,7 +17,7 @@ export function c3(tl, set = {}) {
         if (dp > 20 + 1e-6 && I.move?.kind !== 'grow') E(shot, f, 'pitch_speed', `pitch changes ${dp.toFixed(0)} deg/s (limit 20)`);
         if (dfov > 30) E(shot, f, 'zoom_snap', `fov changes ${dfov.toFixed(0)} deg/s`);
         const dist = Math.hypot(k.pos[0] - k.target[0], k.pos[1] - k.target[1], k.pos[2] - k.target[2]) || 1;
-        if (last.dpos !== undefined && (Math.abs(dpos - last.dpos) * tl.fps) / dist > 8) E(shot, f, 'jerk', `camera acceleration ${((Math.abs(dpos - last.dpos) * tl.fps) / dist).toFixed(1)} per s (limit 8 x distance)`);
+        if (last.dpos !== undefined && (Math.abs(dpos - last.dpos) * tl.fps) / dist > (I.move?.kind === 'snap' ? 60 : 8)) E(shot, f, 'jerk', `camera acceleration ${((Math.abs(dpos - last.dpos) * tl.fps) / dist).toFixed(1)} per s (limit 8 x distance)`);
         last = { k, pitch, dpos };
       } else last = { k, pitch };
       last.feet = Object.fromEntries(Object.entries(boxes).map(([i, e]) => [i, e.feet]));

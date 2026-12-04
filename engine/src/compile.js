@@ -2,7 +2,7 @@
 // It refuses plans that cannot be true (teleports, unknown names, an action before its beat). Facts are checked by critics/c2_logic.mjs.
 import * as THREE from 'three';
 import { buildSet } from './world.js';
-import { planWalk, armPose, armReach, armRelease, bodyPose, faceTo, grow, turnTo, POSES } from './anim.js';
+import { planWalk, armPose, armReach, armRelease, bodyPose, faceTo, grow, turnTo, oscillate, POSES } from './anim.js';
 import { sampleTrack, sampleCharacter } from './timeline.js';
 import { studM } from './units.js';
 import { EXPRESSIONS } from './face.js';
@@ -29,7 +29,7 @@ export function loadSets(defs, worlds, landmarksByWorld = {}) {
 export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacter(tl, id, t); return [st.pos[0], st.pos[1] + yfrac * tl.characters[id].height_m * st.scale * st.stretch, st.pos[2]]; };
 
 export function compile({ bible, beats, scene, timing }, worldSets) {
-  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [] };
+  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [] };
   const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
   for (const [id, c] of Object.entries(bible.cast)) { tl.characters[id] = { height_m: c.height_m, look: c.look }; (T0[`${id}.pos`] ||= []).push({ t: -1, v: [-5000, 0, -5000], e: 'hold' }); }   // unplaced characters wait far away, never in someone's shot
   tl.tracks = T0; const T = tl.tracks, keysOf = bible.keys || [];
@@ -50,7 +50,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
 
   for (let i = 0; i < beats.length; i++) {
     const b = scene.beats.find(x => x.beat === i); if (!b) fail(`scene has no entry for beat ${i}`);
-    const t0 = beatT0(i), t1 = beatT1(i), world = b.world; if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
+    const t0 = beatT0(i), t1 = beatT1(i), world = b.world; tl.beats.push({ i, t0, t1, peak: !!b.peak, job: beats[i].job }); if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
     if (world !== curWorld || b.newWorld) { if (curWorld) tl.worlds.at(-1).t1 = t0; tl.worlds.push({ id: world, set: scene.worlds[world].set, mood: b.mood || scene.worlds[world].mood, origin: origin[world], t0, t1: tl.duration, landmarks: scene.worlds[world].landmarks || {} }); curWorld = world; }
     // blocking at the beat start: allowed to move only across a world change; otherwise it must match where they already are
     for (const [id, pl] of Object.entries(b.place || {})) {
@@ -72,12 +72,15 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     for (const a of acts) act(a, i, world);
     // shots
     const shots = b.shots; if (!shots?.length) fail(`beat ${i}: no shots`);
-    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [] }); });
+    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
+      if (s.move?.kind === 'snap') tl.sfx.push({ t: ts + (s.move.delay || 0), kind: 'whoosh', gain: 0.7 });
+      for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
   tl.worlds.at(-1).t1 = tl.duration;
   // shot end frames
   tl.shots.forEach((s, k) => { s.f1 = (k + 1 < tl.shots.length ? tl.shots[k + 1].f0 : Math.round(tl.duration * FPS)) - 1; if (s.f1 < s.f0 + 3) fail(`shot ${s.id} is only ${s.f1 - s.f0 + 1} frames long`); });
   tl.shots[0].f0 = 0;
+  for (const s of tl.shots) if (s.intent.solo !== false) s.hide = Object.keys(tl.characters).filter(x => !s.intent.subjects.includes(x) && !(s.intent.foreground || []).includes(x));   // a shot shows exactly the characters it names; solo:false keeps real bystanders
 
   // ---- captions: 1-3 word chunks from the voice; key words coloured
   const KEYC = bible.captionColors || ['#ffd21f', '#3fd04b', '#ff5fb0', '#39a7ff']; let kc = 0;
@@ -110,8 +113,33 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       case 'fx': fx(a, i, world); break;
       case 'prop': stage(a.id, { t0: t, parent: a.parent }); break;
       case 'crown_fly': crownFly(a, i, world); break;
+      case 'release': armRelease(T, id, a.side || 'R', t); break;
+      case 'flash': tl.hud.push({ kind: 'flash', t0: t, t1: t + (a.dur ?? 0.2), color: a.color, alpha: a.alpha }); tl.sfx.push({ t, kind: 'hit', gain: 0.6 }); break;
+      case 'shake': tl.shakes.push({ t0: t, t1: t + (a.dur ?? 0.4), amp: a.amp ?? 0.012 }); tl.sfx.push({ t, kind: 'hit', gain: 0.8 }); break;
+      case 'speedlines': tl.hud.push({ kind: 'speedlines', t0: t, t1: t + (a.dur ?? 0.7) }); tl.sfx.push({ t, kind: 'whoosh', gain: 0.6 }); break;
+      case 'vignette': tl.hud.push({ kind: 'vignette', t0: t, t1: t + (a.dur ?? 1.2), alpha: a.alpha, color: a.color }); break;
+      case 'emote': emote(a, i, world); break;
       case 'badge': tl.hud.push({ kind: 'badge', t0: t, t1: t + (a.dur ?? 1.6), label: a.label, value: a.value, x: a.x ?? 0.5, y: a.y ?? 0.16 }); tl.sfx.push({ t, kind: 'pop', gain: 0.7 }); break;
       default: fail(`beat ${i}: unknown action "${a.act}"`);
+    }
+  }
+  // Emotes: one word in the scene file becomes a whole-body reaction (face + body + arms + hop), in time order, and returns to standing after `dur`.
+  function emote(a, i, world) {
+    const { t, who: id } = a, d = a.dur ?? 0.9, rest = (sides = ['L', 'R']) => { bodyPose(T, id, 'stand', t + d, 0.2); for (const sd of sides) armPose(T, id, sd, 'down', t + d); };   // return only the limbs the emote used
+    switch (a.kind) {
+      case 'shock': faceTo(T, id, 'shock', t); bodyPose(T, id, 'stagger', t, 0.12); armPose(T, id, 'L', 'up', t); armPose(T, id, 'R', 'up', t); tl.sfx.push({ t, kind: 'pop', gain: 0.6 }); rest(); break;
+      case 'recoil': faceTo(T, id, 'scared', t); bodyPose(T, id, 'lean_back', t, 0.1); armPose(T, id, 'L', 'stop', t); armPose(T, id, 'R', 'stop', t); rest(); break;
+      case 'cheer': faceTo(T, id, 'grin', t); act({ act: 'jump', who: id, t, apex_m: a.apex_m ?? 0.35, dur: Math.max(0.6, d - 0.2) }, i, world); break;
+      case 'hop': act({ act: 'jump', who: id, t, apex_m: a.apex_m ?? 0.2, dur: d }, i, world); break;
+      case 'laugh': faceTo(T, id, 'laugh', t); bodyPose(T, id, 'lean_back', t, 0.15); oscillate(T, id + '.j.chest', 0, 0.1, 4, t + 0.15, Math.max(1, Math.round(d * 4 - 1))); bodyPose(T, id, 'stand', t + d + 0.1, 0.2); break;
+      case 'nod': oscillate(T, id + '.j.neck', 0, 0.28, 3, t, 2); break;
+      case 'shake_head': oscillate(T, id + '.j.neck', 1, 0.5, 3, t, 2); break;
+      case 'point': faceTo(T, id, a.face || 'determined', t); bodyPose(T, id, 'lean_fwd', t, 0.15); armPose(T, id, a.side || 'R', 'point', t); rest([a.side || 'R']); break;
+      case 'think': faceTo(T, id, 'thinking', t); armPose(T, id, a.side || 'R', 'on_chin', t); bodyPose(T, id, 'tilt', t, 0.2); rest([a.side || 'R']); break;
+      case 'proud': faceTo(T, id, 'proud', t); bodyPose(T, id, 'proud', t, 0.2); armPose(T, id, a.side || 'R', 'hand_on_chest', t); rest([a.side || 'R']); break;
+      case 'facepalm': faceTo(T, id, 'annoyed', t); armPose(T, id, a.side || 'R', 'cover_face', t); bodyPose(T, id, 'slouch', t, 0.2); rest([a.side || 'R']); break;
+      case 'wave': faceTo(T, id, 'happy', t); armPose(T, id, a.side || 'R', 'wave_up', t); oscillate(T, id + '.j.shoulder' + (a.side || 'R'), 2, 0.3, 3, t + 0.5, 3); armPose(T, id, a.side || 'R', 'down', t + Math.max(d, 1.7)); break;
+      default: fail(`beat ${i}: unknown emote "${a.kind}"`);
     }
   }
   function fx(a, i, world) {
@@ -144,7 +172,7 @@ export const solveCameras = (tl, worldSets) => compileCameras(tl, s => ({ lanes:
 
 // Put every caption where no head is: tries lower third first, then the bottom edge, then the top; written into hud items as `y` (fraction of frame height from the top).
 export function placeCaptions(tl, worldSets) {
-  const B = makeBoxes(tl, worldSets), cands = [0.70, 0.78, 0.62, 0.86, 0.24, 0.16];
+  const B = makeBoxes(tl, worldSets, true), cands = [0.70, 0.78, 0.62, 0.86, 0.24, 0.16];
   for (const cap of tl.hud.filter(h => h.kind === 'caption')) {
     let best = null, bestScore = 1e9;
     for (const y of cands) { let hits = 0, n = 0; for (let t = cap.t0; t <= cap.t1 + 1e-6; t += 1 / 6) { const f = Math.min(Math.round(t * tl.fps), tl.shots.at(-1).f1), k = tl.tracks['cam.pos'] && sampleCamFor(tl, f); if (!k) continue; n++;

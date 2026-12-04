@@ -1,0 +1,304 @@
+{
+ "title": "In this town, every compliment makes you taller (v3)",
+ "unit_note": "all heights in metres; 1 inch = 0.0254 m; 1 ft = 0.3048 m",
+ "rule": "A compliment: +1 inch. A TRUE compliment: +1 inch for every day you held it back. 600 days -> +600 inches = +15.24 m.",
+ "cast": {
+  "me": {
+   "height_m": 1.1,
+   "look": {
+    "outfit": "2m4pqtf8fr",
+    "hairModel": "11268431947"
+   },
+   "name": "me (narrator)",
+   "role": "shortest kid, never says nice things"
+  },
+  "juno": {
+   "height_m": 1.22,
+   "look": {
+    "outfit": "5f3276g7xc",
+    "hairModel": "8273742858"
+   },
+   "name": "Juno",
+   "role": "his little sister, eight, compliments everyone"
+  },
+  "baker": {
+   "height_m": 2.74,
+   "look": {
+    "outfit": "bk6hbfjth5"
+   },
+   "name": "the baker",
+   "role": "nine feet tall, compliments every customer"
+  },
+  "mayor": {
+   "height_m": 1.85,
+   "look": {
+    "outfit": "kx89xp9gtb",
+    "hairModel": "15828334167"
+   },
+   "name": "the mayor",
+   "role": "loves his golden crown"
+  },
+  "e1": {
+   "height_m": 1.7,
+   "look": {
+    "outfit": "6trw8pkwvc"
+   },
+   "name": "townsperson 1"
+  },
+  "e2": {
+   "height_m": 1.78,
+   "look": {
+    "outfit": "xv2sj2qfbn"
+   },
+   "name": "townsperson 2"
+  },
+  "e3": {
+   "height_m": 1.65,
+   "look": {
+    "outfit": "844ksb22zs"
+   },
+   "name": "townsperson 3"
+  },
+  "e4": {
+   "height_m": 1.8,
+   "look": {
+    "outfit": "8vhcscvh2k"
+   },
+   "name": "townsperson 4"
+  },
+  "k1": {
+   "height_m": 1.4,
+   "look": {
+    "outfit": "fx88mpvt28"
+   },
+   "name": "kid 1"
+  },
+  "k2": {
+   "height_m": 1.28,
+   "look": {
+    "outfit": "qjvjp5q37q"
+   },
+   "name": "kid 2"
+  }
+ },
+ "props": {
+  "crown": {
+   "size_m": 0.55,
+   "start": {
+    "char": "mayor",
+    "socket": "head"
+   }
+  }
+ },
+ "keys": [
+  "compliment",
+  "inch",
+  "nine",
+  "quiet",
+  "shortest",
+  "taller",
+  "days",
+  "wind",
+  "crown",
+  "statue",
+  "forty-foot",
+  "jumped",
+  "reached",
+  "true",
+  "rocket",
+  "hundred",
+  "door"
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "The baker is nine feet tall (2.74 m)",
+   "check": "height",
+   "args": {
+    "who": "baker",
+    "m": 2.743,
+    "tol": 0.03,
+    "beats": [
+     2,
+     3
+    ]
+   },
+   "show": {
+    "subjects": [
+     "baker",
+     "e2"
+    ],
+    "min_frames": 15
+   }
+  },
+  {
+   "id": "F2",
+   "claim": "The narrator is the shortest kid in town (1.10 m, shorter than everyone) until he speaks his true compliment",
+   "check": "shortest",
+   "args": {
+    "who": "me",
+    "until": 14,
+    "margin": 0.02
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "k2"
+    ],
+    "min_frames": 15
+   }
+  },
+  {
+   "id": "F3",
+   "claim": "Juno is taller than her older brother (1.22 m vs 1.10 m)",
+   "check": "taller",
+   "args": {
+    "a": "juno",
+    "b": "me",
+    "beats": [
+     5
+    ],
+    "margin": 0.08
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "juno"
+    ],
+    "min_frames": 15
+   }
+  },
+  {
+   "id": "F4",
+   "claim": "The wind blows through the plaza and carries the crown off the mayor's head",
+   "check": "wind",
+   "args": {
+    "window": [
+     6,
+     6
+    ],
+    "from_s": 1.5,
+    "min_particles": 10
+   },
+   "show": {
+    "subjects": [
+     "mayor"
+    ],
+    "min_frames": 10
+   }
+  },
+  {
+   "id": "F5",
+   "claim": "The statue is forty feet tall (12.19 m)",
+   "check": "landmark_height",
+   "args": {
+    "id": "statue",
+    "m": 12.19,
+    "tol": 0.01
+   },
+   "show": {
+    "subjects": [
+     "statue"
+    ],
+    "min_frames": 20
+   }
+  },
+  {
+   "id": "F6",
+   "claim": "The crown flies from the mayor's head on the wind and lands on the statue's head",
+   "check": "flight",
+   "args": {
+    "prop": "crown",
+    "from_char": "mayor",
+    "to_landmark": "statue"
+   },
+   "skip_show": true
+  },
+  {
+   "id": "F7",
+   "claim": "Nobody (mayor, baker, townsfolk) comes close to the crown, even jumping and reaching",
+   "check": "nobody_reaches",
+   "args": {
+    "beats": [
+     9,
+     12
+    ],
+    "who": [
+     "mayor",
+     "baker",
+     "e1",
+     "e2",
+     "e3",
+     "e4"
+    ],
+    "prop": "crown",
+    "margin_m": 8
+   },
+   "show": {
+    "subjects": [
+     "mayor",
+     "statue"
+    ],
+    "min_frames": 10
+   }
+  },
+  {
+   "id": "F8",
+   "claim": "A true compliment held back 600 days adds 600 inches: 1.10 m + 15.24 m = 16.34 m",
+   "check": "growth_rule",
+   "args": {
+    "who": "me",
+    "before_beat": 14,
+    "amount": 600,
+    "tol": 0.02,
+    "extra_m": 0.0254
+   },
+   "show": {
+    "subjects": [
+     "me"
+    ],
+    "min_frames": 10
+   }
+  },
+  {
+   "id": "F9",
+   "claim": "He grabs the crown off the statue's head with his hand",
+   "check": "grab",
+   "args": {
+    "who": "me",
+    "socket": "handR",
+    "prop": "crown",
+    "beat": 15,
+    "tol_m": 0.5,
+    "at_word": "w:crown"
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "statue"
+    ],
+    "min_frames": 10
+   }
+  },
+  {
+   "id": "F10",
+   "claim": "He is fifty-four feet tall (16.37 m) and taller than the forty-foot statue",
+   "check": "height",
+   "args": {
+    "who": "me",
+    "m": 16.365,
+    "tol": 0.03,
+    "beats": [
+     17
+    ]
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "statue"
+    ],
+    "min_frames": 15
+   }
+  }
+ ]
+}

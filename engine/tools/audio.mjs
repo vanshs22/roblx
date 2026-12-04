@@ -16,7 +16,9 @@ const KIND = {
   ding: (t) => (Math.sin(2 * Math.PI * 1568 * t) + 0.5 * Math.sin(2 * Math.PI * 2349 * t)) * env(t, 0.004, 0.45) * 0.5,
   rise: (t) => Math.sin(2 * Math.PI * (180 * t + 220 * t * t)) * Math.min(1, t / 0.08) * Math.max(0, 1 - t / 1.8) * 0.5 + rnd() * 0.12 * Math.min(1, t * 3) * Math.max(0, 1 - t / 1.8),
 };
-const FN = { pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
+KIND.whoosh = (t) => rnd() * Math.sin(Math.PI * Math.min(1, t / 0.4)) ** 2 * 0.9;   // air swell under a snap zoom or a whip
+KIND.hit = (t) => Math.sin(2 * Math.PI * (75 - 35 * t) * t) * env(t, 0.002, 0.12) * 1.5 + rnd() * env(t, 0.001, 0.05) * 0.9;   // under a flash or a shake
+const FN = { whoosh: KIND.whoosh, hit: KIND.hit, pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { whoosh: 0.45, hit: 0.45, pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
 sfx.fill(0); const events = [];
 for (const e of tl.sfx) if (FN[e.kind]) { add(sfx, e.t, FN[e.kind], LEN[e.kind], 0.6 * (e.gain ?? 1)); events.push({ t: e.t, kind: e.kind }); }
 // wind bed: low-passed noise swelling with each wind effect (the gust is the sound of the wind we show)

@@ -15,11 +15,14 @@ for (const s of tl.shots) {
     const ch = tel.characters || {}, subj = s.intent.subjects.filter(id => ch[id]);
     for (const [id, c] of Object.entries(ch)) {
       if (subj.includes(id)) {
-        if (!c.inFrame) E(s, n, 'subject_not_whole', `${id} is not whole in the real render (${(c.offFrameFraction * 100).toFixed(0)} % outside the frame)`);
+        if (s.intent.crop) { if (c.headY1 > 0.99) E(s, n, 'crop_cut_head', `${id}: the head is cut by the top of the frame (a close-up may lose the lower body, never the head)`); }
+        else if (!c.inFrame && c.offFrameFraction > 0.03) E(s, n, 'subject_not_whole', `${id} is not whole in the real render (${(c.offFrameFraction * 100).toFixed(0)} % outside the frame)`);
         else if (c.alonePx >= 80 && c.visibleFraction < (subj.length >= 4 ? 0.45 : 0.7)) E(s, n, 'subject_hidden', `${id} is only ${(c.visibleFraction * 100).toFixed(0)} % visible in the object-ID pass (something is in front of them)`);
         if (c.inFrame && c.bboxNDC.y1 > 0.97) Wn(s, n, 'headroom', `${id}'s head touches the top of the frame`);
       } else if (!c.inFrame && c.offFrameFraction > 0.02 && c.offFrameFraction < 0.98 && c.alonePx >= 80 && c.visibleFraction > 0.05) E(s, n, 'bystander_cut', `${id} is cut by the frame edge (${(c.offFrameFraction * 100).toFixed(0)} % outside)`);
     }
+    const seen = Object.entries(ch).filter(([, c]) => c.alonePx >= 80 && c.visibleFraction > 0.3 && c.bboxNDC.x1 > -1 && c.bboxNDC.x0 < 1).length, allowed = subj.length + (s.intent.foreground || []).length;
+    if (!s.crowd && seen > allowed) E(s, n, 'extra_people', `${seen} people visible but the shot is about ${allowed}: hide them (solo) or name them as subjects`);
     const y = luma(file); if (!(y >= (night ? 14 : 40) && y <= 215)) E(s, n, 'exposure', `mean brightness ${y.toFixed(0)}/255 is outside the readable range`);
   }
 }

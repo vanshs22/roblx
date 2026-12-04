@@ -241,6 +241,11 @@ function finish(intent, ctx, pose, lens_mm, notes, move) {
     const far = { ...pose, pos: [A[0] + dirv[0] * dist / (1 - a), A[1] + dirv[1] * dist / (1 - a), A[2] + dirv[2] * dist / (1 - a)] };
     start = kind === 'push' ? far : pose; return poses(kind === 'push' ? far : pose, kind === 'push' ? pose : far);
   }
+  if (kind === 'snap') {   // a planned punch-in (or punch-out): starts wider, lands on the solved pose in `dur` s (fast out, soft landing). Not subject to the 6 %/s limit.
+    const am = Math.min(move.amount ?? 0.22, 0.4), T = move.dur ?? 0.35, d0 = move.delay ?? 0, far = { ...pose, pos: A.map((x, i) => x + dirv[i] * dist / (1 - am)) }, p0 = move.out ? pose : far, p1 = move.out ? far : pose;
+    const frames = fr.map((f, i) => { const u = Math.min(1, Math.max(0, (i / ctx.fps - d0) / T)), k = 1 - (1 - u) ** 3; return { f, pos: lerp(p0.pos, p1.pos, k), target: lerp(p0.target, p1.target, k), fov: pose.fov }; });
+    return { ok: true, lens_mm, frames, notes, kind };
+  }
   if (kind === 'slide') { const s = Math.min(Math.abs(move.amount ?? 0.05), 0.03 * dur) * Math.sign(move.amount || 1), cf = camFrame(pose.pos, pose.target, pose.fov), sh = s * dist; const to = k => ({ ...pose, pos: pose.pos.map((v, i) => v + cf.r[i] * sh * k), target: pose.target.map((v, i) => v + cf.r[i] * sh * k) }); return poses(to(-0.5), to(0.5)); }
   return poses(pose, end);
   function poses(p0, p1) {

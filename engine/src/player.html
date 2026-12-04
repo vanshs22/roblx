@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { buildCharacter } from './rig.js';
 import { prepareCast } from './chars_load.js';
-import { sampleCharacter, sampleCamera } from './timeline.js';
+import { sampleCharacter, sampleCamera, shakeAt } from './timeline.js';
 import { Telemetry } from './telemetry.js';
 import { FxRenderer } from './fxrender.js';
 import { loadAssets, buildSet, applyMood, fitSun, MOODS } from './world.js';
@@ -36,8 +36,9 @@ const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetr
 const TELN = +q.get('tel') || 1;
 window.frame = n => {
   const t = n / tl.fps;
-  for (const c of chars) c.apply(sampleCharacter(tl, c.id, t));
-  const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); cam.updateMatrixWorld();
+  const shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
+  for (const c of chars) { c.apply(sampleCharacter(tl, c.id, t)); c.root.visible = !(shot?.hide || []).includes(c.id); }   // a solo shot shows only its subject
+  const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); const [sx, sy] = shakeAt(tl, t); if (sx || sy) { const d = cam.position.distanceTo(new THREE.Vector3(...k.target)); cam.translateX(sx * d); cam.translateY(sy * d); } cam.updateMatrixWorld();
   const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
   if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }

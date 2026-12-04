@@ -30,9 +30,10 @@ export class Telemetry {
       const alone = this.passAlone(cam, chars, c.id), b = c.bodyBox(), pts = [];
       for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z).project(cam));
       const bb = { x0: Math.min(...pts.map(p => p.x)), x1: Math.max(...pts.map(p => p.x)), y0: Math.min(...pts.map(p => p.y)), y1: Math.max(...pts.map(p => p.y)) };
+      const hb = new THREE.Box3().setFromObject(c.head), headY1 = Math.max(...[hb.min, hb.max].flatMap(a => [hb.min.x, hb.max.x].flatMap(x => [hb.min.z, hb.max.z].map(z => new THREE.Vector3(x, a === hb.max ? hb.max.y : hb.min.y, z).project(cam).y))));
       const behind = pts.some(p => p.z > 1);
       out[c.id] = { bboxNDC: bb, inFrame: !behind && bb.x0 >= -1 && bb.x1 <= 1 && bb.y0 >= -1 && bb.y1 <= 1, offFrameFraction: offFrac(bb),
-        visibleFraction: alone ? all[c.id] / alone : 0, alonePx: alone, headTopM: c.topOfHead(), heightM: c.topOfHead() - c.root.position.y };
+        visibleFraction: alone ? all[c.id] / alone : 0, alonePx: alone, headY1, headTopM: c.topOfHead(), heightM: c.topOfHead() - c.root.position.y };
     }
     return out;
   }

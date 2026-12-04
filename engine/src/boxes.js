@@ -4,7 +4,7 @@ import { buildCharacter } from './rig.js';
 import { sampleCharacter } from './timeline.js';
 const o3 = b => ({ min: { x: b.min.x, y: b.min.y, z: b.min.z }, max: { x: b.max.x, y: b.max.y, z: b.max.z } });
 import { propState } from './props.js';
-export function makeBoxes(tl, worldSets = {}) {
+export function makeBoxes(tl, worldSets = {}, visibleOnly = false) {   // visibleOnly: drop characters a solo shot hides (solver, C3, captions); C2 facts see everyone
   const chars = Object.fromEntries(Object.entries(tl.characters).map(([id, spec]) => [id, buildCharacter({ ...spec, id })])), cache = new Map();
   const worldAt = t => tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
   const at = f => {
@@ -24,6 +24,7 @@ export function makeBoxes(tl, worldSets = {}) {
       const stable = { min: { x: px - r, y: 0, z: pz - r }, max: { x: px + r, y: hh, z: pz + r } };   // pose-independent envelope: root +/- arm span, feet to head top
       out[id] = { stand: c.height_m * st.scale * st.stretch, stable, full: o3(full), head: o3(head), upper: o3(upper), facing: [Math.sin(st.rotY), Math.cos(st.rotY)], feet: st.pos };
     }
+    if (visibleOnly) { const sh = tl.shots?.find(s => f >= s.f0 && f <= s.f1); for (const id of sh?.hide || []) delete out[id]; }
     cache.set(f, out); return out;
   };
   // where a prop is at time t: evaluates the rigs at t so a hand or a head is where it really is

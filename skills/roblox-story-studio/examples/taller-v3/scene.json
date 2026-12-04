@@ -1,0 +1,2290 @@
+{
+ "worlds": {
+  "street": {
+   "set": "street",
+   "mood": "day",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lineup": {
+   "set": "park",
+   "mood": "day",
+   "origin": [
+    1000,
+    0,
+    0
+   ],
+   "landmarks": {
+    "statue": {
+     "height_m": 12.19,
+     "plinth_m": 2.2
+    }
+   }
+  },
+  "plaza": {
+   "set": "park",
+   "mood": "day",
+   "origin": [
+    500,
+    0,
+    0
+   ],
+   "landmarks": {
+    "statue": {
+     "height_m": 12.19,
+     "plinth_m": 2.2
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "street",
+   "place": {
+    "baker": {
+     "at": [
+      -1,
+      -9.6
+     ],
+     "rotY": 0.55
+    },
+    "e1": {
+     "at": [
+      -6,
+      -8.3
+     ],
+     "rotY": 0.5
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "proud",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "baker",
+     "at": "start",
+     "dur": 0.8,
+     "side": "L"
+    },
+    {
+     "act": "face",
+     "who": "e1",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "baker",
+     "at": "w:compliment",
+     "side": "R",
+     "face": "happy",
+     "dur": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "e1",
+     "at": "w:compliment",
+     "dur": 0.5,
+     "apex_m": 0.15
+    },
+    {
+     "act": "face",
+     "who": "e1",
+     "v": "love",
+     "at": "w:compliment"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "e1",
+      "y": 1.5
+     },
+     "at_t": "w:compliment",
+     "who": null,
+     "dur": 1,
+     "count": 8,
+     "size": 0.17
+    },
+    {
+     "act": "badge",
+     "label": "Compliment",
+     "value": "+1 inch",
+     "at": "w:inch",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "grow",
+     "who": "baker",
+     "to_m": 2.7686,
+     "at": "w:inch",
+     "dur": 0.5,
+     "gentle": true
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "baker",
+      "y": 2.95
+     },
+     "at_t": "w:inch",
+     "who": null,
+     "dur": 0.9,
+     "count": 14,
+     "size": 0.16
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "open on the nine-foot baker; a snap-in says: this man has power",
+     "move": {
+      "kind": "snap",
+      "amount": 0.25,
+      "dur": 0.35
+     },
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "e1"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:every",
+     "purpose": "the customer gets complimented and pops with joy: the rule happening on a person"
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:one",
+     "purpose": "the compliment lands: one inch, shown by the badge and sparkle"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "street",
+   "place": {
+    "e2": {
+     "at": [
+      -3.4,
+      -9
+     ],
+     "rotY": 1
+    },
+    "e4": {
+     "at": [
+      4.8,
+      -9
+     ],
+     "rotY": -0.5
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "e1",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "e1",
+     "at": "w:nice",
+     "dur": 0.8,
+     "apex_m": 0.2
+    },
+    {
+     "act": "badge",
+     "label": "Nice hat",
+     "value": "+1 inch",
+     "at": "w:One",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "e1",
+      "y": 1.9
+     },
+     "at_t": "w:inch",
+     "who": null,
+     "dur": 0.8,
+     "count": 10,
+     "size": 0.12
+    },
+    {
+     "act": "face",
+     "who": "e2",
+     "v": "thinking",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "e2",
+     "at": "start",
+     "side": "R",
+     "dur": 1.2
+    },
+    {
+     "act": "face",
+     "who": "e2",
+     "v": "love",
+     "at": "w:true"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "e2",
+     "at": "w:true",
+     "side": "L",
+     "dur": 1
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "e2",
+      "y": 1.4
+     },
+     "at_t": "w:One#2",
+     "who": null,
+     "dur": 1.2,
+     "count": 8,
+     "size": 0.17
+    },
+    {
+     "act": "badge",
+     "label": "Held back",
+     "value": "1 day = 1 inch",
+     "at": "w:held",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "e4",
+     "v": "worried",
+     "at": "w:held"
+    },
+    {
+     "act": "arm",
+     "who": "e4",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "w:held"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "e4",
+     "at": "w:back"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "e1"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "say nice hat: the first half of the rule, on a person"
+    },
+    {
+     "subjects": [
+      "e1"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:One",
+     "purpose": "one inch: punch in on the happy face",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "e2"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Say#2",
+     "purpose": "say something true: a different person, a bigger feeling",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "e2"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:One#2",
+     "purpose": "one inch for EVERY day: the delight of holding it back",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "e4"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:held",
+     "purpose": "the people who held it back: biting their lip"
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "street",
+   "place": {
+    "e3": {
+     "at": [
+      2.6,
+      -8.2
+     ],
+     "rotY": -0.3
+    }
+   },
+   "do": [
+    {
+     "act": "badge",
+     "label": "Baker",
+     "value": "9 ft",
+     "at": "w:nine",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "e2",
+     "v": "surprise",
+     "at": "w:nine"
+    },
+    {
+     "act": "body",
+     "who": "e2",
+     "pose": "look_up",
+     "at": "w:nine"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "baker",
+     "at": "start",
+     "side": "R",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "happy",
+     "at": "w:compliments"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "baker",
+     "at": "w:compliments",
+     "side": "L",
+     "face": "happy",
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "e3",
+     "at": "w:everyone",
+     "dur": 0.8
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "e3",
+      "y": 1.5
+     },
+     "at_t": "w:everyone",
+     "who": null,
+     "dur": 1,
+     "count": 8,
+     "size": 0.17
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker",
+      "e2"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "nine feet next to a normal person: the height, shown not told",
+     "shows": [
+      "F1"
+     ]
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:He",
+     "purpose": "he compliments everyone: the baker gives it away"
+    },
+    {
+     "subjects": [
+      "e3"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:everyone",
+     "purpose": "everyone: here is one who got it"
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "street",
+   "place": {},
+   "do": [
+    {
+     "act": "face",
+     "who": "e1",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "e1",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "e1",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "e2",
+     "v": "worried",
+     "at": "w:keeps"
+    },
+    {
+     "act": "arm",
+     "who": "e2",
+     "side": "L",
+     "pose": "on_mouth",
+     "at": "w:keeps"
+    },
+    {
+     "act": "body",
+     "who": "e2",
+     "pose": "cower",
+     "at": "w:keeps"
+    },
+    {
+     "act": "face",
+     "who": "e4",
+     "v": "scared",
+     "at": "w:Nobody"
+    },
+    {
+     "act": "arm",
+     "who": "e4",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "w:Nobody"
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "e4",
+     "at": "w:outgrow",
+     "dur": 0.7
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "sad",
+     "at": "w:front"
+    },
+    {
+     "act": "body",
+     "who": "baker",
+     "pose": "bow",
+     "at": "w:front",
+     "dur": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "e1"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "mouth shut: he bites his lip"
+    },
+    {
+     "subjects": [
+      "e2"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:0.98",
+     "purpose": "mouth shut again: it is the whole town, one by one",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "e4"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Nobody",
+     "purpose": "nobody wants to outgrow their door: fear",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:front",
+     "purpose": "the baker ducks under his own door: the cost of compliments"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "lineup",
+   "place": {
+    "k2": {
+     "at": [
+      -0.95,
+      2.5
+     ],
+     "rotY": 0
+    },
+    "me": {
+     "at": [
+      -0.1,
+      2.5
+     ],
+     "rotY": 0
+    }
+   },
+   "newWorld": true,
+   "do": [
+    {
+     "act": "face",
+     "who": "k2",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "k2",
+     "at": "start",
+     "side": "L"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "sad",
+     "at": "w:Shortest"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "slouch",
+     "at": "w:Shortest",
+     "dur": 0.3
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "relaxed",
+     "at": "w:Shortest"
+    },
+    {
+     "act": "badge",
+     "label": "Me",
+     "value": "3 ft 7",
+     "at": "w:Shortest",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "annoyed",
+     "at": "w:haven't"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "behind_back",
+     "at": "w:haven't"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "lean_back",
+     "at": "w:haven't",
+     "dur": 0.3
+    },
+    {
+     "act": "badge",
+     "label": "Nice things said",
+     "value": "0 in 600 days",
+     "at": "w:six",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "facepalm",
+     "who": "me",
+     "at": "w:six",
+     "side": "R",
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "k2",
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "and me? the shortest kid in town, next to a taller kid",
+     "newPlace": true,
+     "shows": [
+      "F2"
+     ]
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Shortest",
+     "purpose": "the shortest kid: alone, small, a little sad",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:haven't",
+     "purpose": "the flaw: he is stubborn about it",
+     "device": "recut"
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:six",
+     "purpose": "six hundred days: snap in on the number",
+     "move": {
+      "kind": "snap",
+      "amount": 0.22,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "lineup",
+   "place": {
+    "juno": {
+     "at": [
+      0.75,
+      2.5
+     ],
+     "rotY": 0
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "juno",
+     "at": "start",
+     "side": "R"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "bored",
+     "at": "w:taller"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "hand_on_hip",
+     "at": "w:taller"
+    },
+    {
+     "act": "badge",
+     "label": "Juno",
+     "value": "4 ft",
+     "at": "w:taller",
+     "x": 0.3,
+     "y": 0.058
+    },
+    {
+     "act": "badge",
+     "label": "Me",
+     "value": "3 ft 7",
+     "at": "w:taller",
+     "x": 0.7,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "juno",
+     "at": "w:She",
+     "side": "R",
+     "face": "smile",
+     "dur": 0.7
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "juno",
+      "y": 1.45
+     },
+     "at_t": "w:compliments",
+     "who": null,
+     "dur": 1.2,
+     "count": 8,
+     "size": 0.17
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno arrives: sunny, taller"
+    },
+    {
+     "subjects": [
+      "juno",
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Juno",
+     "purpose": "side by side: the little sister is taller",
+     "shows": [
+      "F3"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:She",
+     "purpose": "she compliments everything: hearts",
+     "device": "recut"
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "plaza",
+   "place": {
+    "mayor": {
+     "at": [
+      -3,
+      -7
+     ],
+     "rotY": 0
+    }
+   },
+   "newWorld": true,
+   "do": [
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "proud",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mayor",
+     "at": "start",
+     "side": "R",
+     "dur": 0.7
+    },
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at_t": "w:wind",
+     "dur": 4.6,
+     "strength": 0.9,
+     "dir": [
+      0.39391929857916763,
+      -0.9191450300180578
+     ],
+     "centre": [
+      0,
+      4,
+      -8
+     ],
+     "half": [
+      16,
+      6,
+      16
+     ],
+     "who": null
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "shock",
+     "at": "w:stole"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "mayor",
+     "at": "w:stole",
+     "dur": 0.8
+    },
+    {
+     "act": "crown_fly",
+     "at": "w:stole",
+     "from_char": "mayor",
+     "to_landmark": "statue",
+     "dur": 2.5,
+     "wind_dir": [
+      0.39391929857916763,
+      -0.9191450300180578
+     ],
+     "arc": 5,
+     "spin": 2.2
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mayor",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "a calm plaza, a proud mayor, a very tall statue: the place and the setup",
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:wind",
+     "purpose": "the wind: leaves, streaks, a hat blown off",
+     "shows": [
+      "F4"
+     ]
+    },
+    {
+     "subjects": [
+      "mayor",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:golden",
+     "purpose": "the golden crown flies toward the statue",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "plaza",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "badge",
+     "label": "Statue",
+     "value": "40 ft",
+     "at": "w:forty-foot",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": [
+      0,
+      14.6,
+      -14
+     ],
+     "at_t": "w:head",
+     "who": null,
+     "dur": 1.2,
+     "count": 18,
+     "size": 0.5
+    },
+    {
+     "act": "flash",
+     "at": "w:head",
+     "dur": 0.16,
+     "alpha": 0.5
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "shock",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "mayor",
+     "at": "w:forty-foot",
+     "dur": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "statue"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "start",
+     "purpose": "it lands on the statue's head: the problem is now 40 feet up",
+     "shows": [
+      "F5"
+     ]
+    },
+    {
+     "subjects": [
+      "mayor",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:forty-foot",
+     "purpose": "a tiny mayor under a giant statue: scale"
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "plaza",
+   "place": {
+    "baker": {
+     "at": [
+      3,
+      -7
+     ],
+     "rotY": 0
+    },
+    "e2": {
+     "at": [
+      -5.4,
+      -8.5
+     ],
+     "rotY": 0
+    }
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "mayor",
+     "at": "start",
+     "side": "R",
+     "face": "proud",
+     "dur": 0.8
+    },
+    {
+     "act": "badge",
+     "label": "Reward",
+     "value": "100 coins",
+     "at": "w:gold",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "love",
+     "at": "w:a"
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "baker",
+     "at": "w:a",
+     "side": "R",
+     "dur": 0.8
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "baker",
+      "y": 3.2
+     },
+     "at_t": "w:gold",
+     "who": null,
+     "dur": 0.8,
+     "count": 10,
+     "size": 0.14
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "e2",
+     "at": "w:whoever",
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the mayor makes an offer: a pointing arm, a big promise",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:a",
+     "purpose": "the baker hears gold: greed",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "e2"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:whoever",
+     "purpose": "the town looks up at the crown: everyone wants it"
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "plaza",
+   "place": {},
+   "do": [
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "mayor",
+     "at": "w:jumped",
+     "dur": 0.7,
+     "apex_m": 0.7
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "sad",
+     "at": "w:Nothing"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the mayor jumps: the whole attempt, whole body"
+    },
+    {
+     "subjects": [
+      "mayor",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:Nothing",
+     "purpose": "nothing: the crown is still miles above him",
+     "shows": [
+      "F7"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "plaza",
+   "place": {},
+   "do": [
+    {
+     "act": "arm",
+     "who": "baker",
+     "side": "L",
+     "pose": "reach_up",
+     "at": "w:reached"
+    },
+    {
+     "act": "arm",
+     "who": "baker",
+     "side": "R",
+     "pose": "reach_up",
+     "at": "w:reached"
+    },
+    {
+     "act": "body",
+     "who": "baker",
+     "pose": "lean_back",
+     "at": "w:reached"
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "determined",
+     "at": "w:reached"
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "sad",
+     "at": "w:Nothing"
+    },
+    {
+     "act": "body",
+     "who": "baker",
+     "pose": "slouch",
+     "at": "w:Nothing",
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the baker reaches up: nine feet and still short",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "baker",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:Nothing",
+     "purpose": "his hand is nowhere near the crown: shown whole"
+    }
+   ]
+  },
+  {
+   "beat": 11,
+   "world": "plaza",
+   "place": {
+    "e1": {
+     "at": [
+      -8,
+      -5.5
+     ],
+     "rotY": 0
+    },
+    "e3": {
+     "at": [
+      -11.2,
+      -8.2
+     ],
+     "rotY": 0
+    },
+    "e4": {
+     "at": [
+      -13.6,
+      -5.6
+     ],
+     "rotY": 0
+    }
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "e1",
+     "at": "w:jumped",
+     "apex_m": 0.5,
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "e2",
+     "at": "w:jumped",
+     "apex_m": 0.55,
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "e3",
+     "at": "w:jumped",
+     "apex_m": 0.5,
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "e4",
+     "at": "w:jumped",
+     "apex_m": 0.45,
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "mayor",
+     "at": "w:jumped",
+     "apex_m": 0.7,
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "baker",
+     "at": "w:jumped",
+     "apex_m": 0.5,
+     "dur": 0.7
+    },
+    {
+     "act": "turn",
+     "who": "mayor",
+     "to": 0,
+     "at": "w:Still",
+     "dur": 0.4
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "sad",
+     "at": "w:Still"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "mayor",
+     "at": "w:nothing"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mayor",
+      "baker",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the whole town jumps together: a funny, hopeless crowd",
+     "crowd": true
+    },
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Still",
+     "purpose": "still nothing: the mayor gives up"
+    }
+   ]
+  },
+  {
+   "beat": 12,
+   "world": "plaza",
+   "place": {},
+   "do": [
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "baker",
+     "at": "w:complimented",
+     "side": "R",
+     "face": "happy",
+     "dur": 0.7
+    },
+    {
+     "act": "badge",
+     "label": "Nice statue",
+     "value": "+1 inch",
+     "at": "w:One",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "grow",
+     "who": "baker",
+     "to_m": 2.794,
+     "at": "w:One",
+     "dur": 0.4,
+     "gentle": true
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "baker",
+      "y": 3
+     },
+     "at_t": "w:One",
+     "who": null,
+     "dur": 0.8,
+     "count": 10,
+     "size": 0.14
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "baker",
+     "at": "w:One",
+     "dur": 0.5,
+     "apex_m": 0.12
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "sad",
+     "at": "w:Still"
+    },
+    {
+     "act": "body",
+     "who": "baker",
+     "pose": "slouch",
+     "at": "w:Still",
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the baker tries a compliment on the statue",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "statue"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:statue",
+     "purpose": "the statue does not react: a flat gag"
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:One",
+     "purpose": "one inch: he grew, the crown did not move"
+    },
+    {
+     "subjects": [
+      "baker",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:Still",
+     "purpose": "still nothing: the crown stays put"
+    }
+   ]
+  },
+  {
+   "beat": 13,
+   "world": "plaza",
+   "place": {
+    "me": {
+     "at": [
+      11.5,
+      -13
+     ],
+     "rotY": 0
+    },
+    "juno": {
+     "at": [
+      12.3,
+      -13
+     ],
+     "rotY": 0
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "relaxed",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "reach",
+     "who": "juno",
+     "side": "R",
+     "target": [
+      511.9,
+      0.5,
+      -13
+     ],
+     "at": "w:took"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "determined",
+     "at": "w:Say"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "juno",
+     "at": "w:something",
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "me",
+     "at": "w:whispered",
+     "dur": 0.7
+    },
+    {
+     "act": "turn",
+     "who": "mayor",
+     "to": -0.7,
+     "at": "start",
+     "dur": 0.5
+    },
+    {
+     "act": "turn",
+     "who": "baker",
+     "to": 0.6,
+     "at": "start",
+     "dur": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno takes his hand: the two of them, apart from the crowd",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Say",
+     "purpose": "she whispers it: close on her face",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:whispered",
+     "purpose": "he is surprised: close on his face",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 14,
+   "world": "plaza",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "release",
+     "who": "juno"
+    },
+    {
+     "act": "turn",
+     "who": "me",
+     "to": 0.45,
+     "at": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "determined",
+     "at": "w:breath"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "proud",
+     "at": "w:breath"
+    },
+    {
+     "act": "speak",
+     "who": "me",
+     "from": "w:Juno",
+     "to": "w:world"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "love",
+     "at": "w:Juno"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "juno",
+      "y": 1.2
+     },
+     "at_t": "w:meant",
+     "who": null,
+     "dur": 1.6,
+     "count": 10,
+     "size": 0.2
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "cry",
+     "at": "w:meant"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "w:meant"
+    },
+    {
+     "act": "vignette",
+     "at": "w:Juno",
+     "dur": 2.2,
+     "alpha": 0.55
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "juno",
+     "at": "w:sister",
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he takes a breath: the held-back moment",
+     "device": "cut"
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Juno",
+     "purpose": "the true line: snap onto his face as he says it",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.4
+     },
+     "hold": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sister",
+     "purpose": "her reaction: tears and love",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:And",
+     "purpose": "and I meant it: the two of them together",
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 15,
+   "world": "plaza",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "release",
+     "who": "juno"
+    },
+    {
+     "act": "badge",
+     "label": "True compliment",
+     "value": "+600 inches",
+     "at": "w:Six",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "turn",
+     "who": "me",
+     "to": 0,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "me",
+      "y": 0.05
+     },
+     "at_t": "w:inches",
+     "who": null,
+     "dur": 1.4,
+     "count": 22,
+     "size": 0.9,
+     "spread": 2
+    },
+    {
+     "act": "grow",
+     "who": "me",
+     "to_m": 16.34,
+     "at": "w:inches",
+     "dur": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "w:inches",
+     "dur": 0.22,
+     "alpha": 0.7
+    },
+    {
+     "act": "shake",
+     "at": "w:inches",
+     "dur": 0.7,
+     "amp": 0.02,
+     "after": 0.25
+    },
+    {
+     "act": "speedlines",
+     "at": "w:shot",
+     "dur": 0.7
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "grin",
+     "at": "w:rocket"
+    },
+    {
+     "act": "reach",
+     "who": "me",
+     "side": "R",
+     "target": "crown",
+     "at": "w:grabbed",
+     "lead": 0.6
+    },
+    {
+     "act": "prop",
+     "id": "crown",
+     "at": "w:crown",
+     "after": 0.15,
+     "parent": {
+      "char": "me",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": [
+      0,
+      14.6,
+      -14
+     ],
+     "at_t": "w:crown",
+     "who": null,
+     "dur": 1,
+     "count": 16,
+     "size": 0.7
+    },
+    {
+     "act": "flash",
+     "at": "w:crown",
+     "dur": 0.2,
+     "alpha": 0.45
+    },
+    {
+     "act": "shake",
+     "at": "w:crown",
+     "dur": 0.35,
+     "amp": 0.012
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "me",
+     "at": "w:crown",
+     "dur": 0.9,
+     "apex_m": 1.2,
+     "after": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "six hundred inches: tight on his face before the growth",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:inches",
+     "purpose": "he shoots up past his little sister: the scale reveal",
+     "move": {
+      "kind": "grow"
+     },
+     "shows": [
+      "F8"
+     ]
+    },
+    {
+     "subjects": [
+      "me",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:and",
+     "purpose": "he grabs the crown off the statue's head",
+     "shows": [
+      "F9"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 16,
+   "world": "plaza",
+   "place": {},
+   "do": [
+    {
+     "act": "body",
+     "who": "baker",
+     "pose": "look_up",
+     "at": "w:looked"
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "shock",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "happy",
+     "at": "w:nice"
+    },
+    {
+     "act": "speak",
+     "who": "baker",
+     "from": "w:nice",
+     "to": "w:crown"
+    },
+    {
+     "act": "badge",
+     "label": "Nice crown",
+     "value": "+1 inch",
+     "at": "w:That's",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "grow",
+     "who": "baker",
+     "to_m": 2.8194,
+     "at": "w:That's",
+     "dur": 0.4,
+     "gentle": true
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "baker",
+      "y": 3.1
+     },
+     "at_t": "w:That's",
+     "who": null,
+     "dur": 0.8,
+     "count": 12,
+     "size": 0.14
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "baker",
+     "at": "w:one",
+     "dur": 0.5,
+     "apex_m": 0.15
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the baker looks way up at the giant kid",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:nice",
+     "purpose": "nice crown: his compliment, close up",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:That's",
+     "purpose": "that is one more inch: the rule pays the baker too"
+    }
+   ]
+  },
+  {
+   "beat": 17,
+   "world": "plaza",
+   "peak": true,
+   "mood": "golden",
+   "newWorld": true,
+   "place": {},
+   "do": [
+    {
+     "act": "badge",
+     "label": "Height",
+     "value": "54 ft",
+     "at": "w:fifty-four",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "me",
+     "at": "start",
+     "side": "R",
+     "dur": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "me",
+     "at": "w:taller",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "angry",
+     "at": "w:mayor"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "mayor",
+     "at": "w:wants",
+     "side": "R",
+     "face": "angry",
+     "dur": 1.2
+    },
+    {
+     "act": "arm",
+     "who": "mayor",
+     "side": "L",
+     "pose": "hand_on_hip",
+     "at": "w:wants"
+    },
+    {
+     "act": "vignette",
+     "at": "w:He",
+     "dur": 1.4,
+     "alpha": 0.5
+    },
+    {
+     "act": "body",
+     "who": "mayor",
+     "pose": "lean_fwd",
+     "at": "w:smiling",
+     "dur": 0.2
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "fifty-four feet: snap in on the giant with the crown",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.4
+     },
+     "newPlace": true,
+     "shows": [
+      "F10"
+     ]
+    },
+    {
+     "subjects": [
+      "me",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "w:taller",
+     "purpose": "taller than the statue: the comparison from a different angle"
+    },
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:mayor",
+     "purpose": "the mayor wants it back: a small angry man",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:He",
+     "purpose": "he is not smiling: hold on the face",
+     "crop": true,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 18,
+   "world": "plaza",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "sly",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "lean_fwd",
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "mayor",
+     "v": "shock",
+     "at": "w:nice"
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "mayor",
+     "at": "w:nice",
+     "dur": 0.7
+    },
+    {
+     "act": "badge",
+     "label": "Nice crown",
+     "value": "+1 inch",
+     "at": "w:One",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "grow",
+     "who": "me",
+     "to_m": 16.3654,
+     "at": "w:inch",
+     "dur": 0.6,
+     "gentle": true
+    },
+    {
+     "act": "flash",
+     "at": "w:inch",
+     "dur": 0.18,
+     "alpha": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:inch",
+     "dur": 0.4,
+     "amp": 0.012
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "me",
+     "at": "w:inch",
+     "dur": 0.9,
+     "apex_m": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the giant leans in and says it"
+    },
+    {
+     "subjects": [
+      "mayor"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:nice",
+     "purpose": "the mayor hears a compliment: recoil"
+    },
+    {
+     "subjects": [
+      "me",
+      "statue"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:One",
+     "purpose": "one more inch: final button, held",
+     "move": {
+      "kind": "snap",
+      "amount": 0.15,
+      "dur": 0.3
+     },
+     "hold": true
+    }
+   ]
+  }
+ ]
+}

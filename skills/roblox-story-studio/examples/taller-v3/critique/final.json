@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "file": "../skills/roblox-story-studio/examples/taller-v3/output/taller-v3.mp4",
+ "duration_s": 68.4,
+ "audio": {
+  "integrated_lufs": -14.9,
+  "lra": 1.7,
+  "true_peak_dbfs": -1.2
+ },
+ "silent_gaps": [],
+ "black_at": [],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "taller-v3.mp4 | 30.0 | 68.4 | 53 | 0.0 | 2.87 | 0.56 | 1.05 | 0.11 | 1.36 | 3.42 | 0.43 | 1.132 | 0 | 53 | MOTION GATE PASS"
+ },
+ "fails": []
+}

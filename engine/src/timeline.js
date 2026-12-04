@@ -33,7 +33,7 @@ const cache = new WeakMap();
 const segsFor = (tl, line) => { let m = cache.get(tl); if (!m) cache.set(tl, m = new Map()); if (!m.has(line)) m.set(line, wordsToVisemes(line.words)); return m.get(line); };
 
 const rotY = (v, a) => [v[0] * Math.cos(a) + v[2] * Math.sin(a), v[1], -v[0] * Math.sin(a) + v[2] * Math.cos(a)];
-export function sampleCharacter(tl, id, t) {
+export function sampleCharacter(tl, id, t, { idle = true } = {}) {
   const T = tl.tracks, get = n => sampleTrack(T[`${id}.${n}`], t), u = studM(tl.characters[id].height_m);
   const joints = {};
   for (const k of Object.keys(T)) if (k.startsWith(`${id}.j.`)) joints[k.slice(id.length + 3)] = sampleTrack(T[k], t);
@@ -59,10 +59,20 @@ export function sampleCharacter(tl, id, t) {
     const wt = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
     if (wt > 0.001 && (world || local)) { const loc = local && !world ? rotY(local.map(c => c * u * scale), ry) : null; ik['hand' + side] = { target: world || [pos[0] + loc[0], pos[1] + loc[1], pos[2] + loc[2]], w: wt }; }
   }
+  if (idle) {   // idle life: weight shift, head drift, arm sway. Additive, tiny, so keyed gestures sit on top and nobody is a statue.
+    const ph = (hash(id) % 628) / 100, s = Math.sin, k = 1 - Math.min(1, Math.max(get('ikwt.handL') ?? 0, get('ikwt.handR') ?? 0)), add = (j, v) => { joints[j] = (joints[j] || [0, 0, 0]).map((x, i) => x + k * v[i]); };   // k: a hand aimed at a world point must land exactly, so idle fades out
+    add('chest', [0.03 * s(t * 1.9 + ph), 0.06 * s(t * 0.9 + ph * 2), 0.025 * s(t * 1.3 + ph)]); add('neck', [0.035 * s(t * 1.5 + ph * 3), 0.14 * s(t * 0.7 + ph), 0.03 * s(t * 1.1 + ph)]);
+    if (!walk) { add('shoulderL', [0.06 * s(t * 1.7 + ph), 0, 0.03 * (1 + s(t * 1.1 + ph))]); add('shoulderR', [0.06 * s(t * 1.7 + ph + 1), 0, -0.03 * (1 + s(t * 1.1 + ph + 2))]); }
+  }
   pos = [pos[0], pos[1] + lift, pos[2]];
   return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
 }
 
+// Camera shake as a pure translation (no roll, no rotation): fraction of the camera-to-target distance, decaying. Applied by the player only, so critics see the clean camera.
+export function shakeAt(tl, t) {
+  let x = 0, y = 0; for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
+  return [x, y];
+}
 export function sampleCamera(tl, t) {
   const g = n => sampleTrack(tl.tracks[`cam.${n}`], t);
   return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35 };   // no roll channel exists on purpose

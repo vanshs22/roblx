@@ -4,11 +4,20 @@ const pop = (t, t0, d = 0.14) => { const x = Math.min(1, Math.max(0, (t - t0) / 
 export const CAPTION_Y = 0.70;
 export function drawHud(g, W, H, items, t) {
   g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  for (const it of items) {   // screen effects first, so captions stay readable on top
+    if (t < it.t0 || t > it.t1) continue; const u = (t - it.t0) / (it.t1 - it.t0 || 1);
+    if (it.kind === 'flash') { g.save(); g.globalAlpha = (1 - u) ** 2 * (it.alpha ?? 0.85); g.fillStyle = it.color || '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
+    else if (it.kind === 'vignette') { const r = g.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(${it.color || '0,0,0'},${(it.alpha ?? 0.65) * Math.sin(Math.PI * u)})`); g.fillStyle = r; g.fillRect(0, 0, W, H); }
+    else if (it.kind === 'speedlines') {   // radial streaks that re-roll at 15 fps (hand-drawn look), seeded so every render is identical
+      const n = 56, step = Math.floor(t * 15), cx = W / 2, cy = H * 0.45, R = Math.hypot(W, H) / 2; g.save(); g.fillStyle = `rgba(255,255,255,${0.55 * Math.sin(Math.PI * Math.min(1, u * 1.2))})`;
+      for (let i = 0; i < n; i++) { const h = Math.abs(Math.sin((i + 1) * 12.9898 + step * 78.233) * 43758.5453) % 1, a = (i / n) * 2 * Math.PI + h * 0.08, r0 = R * (0.35 + 0.25 * h), w = 0.018 + 0.02 * h; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - w) * R, cy + Math.sin(a - w) * R); g.lineTo(cx + Math.cos(a + w) * R, cy + Math.sin(a + w) * R); g.fill(); }
+      g.restore(); }
+  }
   for (const it of items) {
     if (t < it.t0 || t > it.t1) continue;
     if (it.kind === 'caption') {
       const words = it.text.toUpperCase().split(' '), size = Math.round(W * 0.085), s = pop(t, it.t0); g.save(); g.translate(W / 2, H * (it.y ?? CAPTION_Y)); g.scale(s, s);
-      g.font = `${size}px Montserrat`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2;
+      g.font = `${size}px Montserrat`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2; const fit = Math.min(1, (W * 0.9) / total); g.scale(fit, fit); x = -total / 2;   // a long chunk shrinks to fit instead of running off the frame
       words.forEach((w, i) => { g.textAlign = 'left'; g.lineWidth = size * 0.2; g.strokeStyle = '#111'; g.strokeText(w, x, 0); g.fillStyle = i === it.key ? (it.color || '#ffd21f') : '#fff'; g.fillText(w, x, 0); x += widths[i]; });
       g.restore();
     } else if (it.kind === 'badge') {

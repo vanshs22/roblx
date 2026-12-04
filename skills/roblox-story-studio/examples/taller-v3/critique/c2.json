@@ -1,0 +1,123 @@
+{
+ "ok": true,
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "The baker is nine feet tall (2.74 m)",
+   "measured": {
+    "ok": true,
+    "evidence": "baker measured within 0.9 % of 2.743 m on 100 frames"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "baker + e2 whole in frame for 47 frames in b2s0"
+   }
+  },
+  {
+   "id": "F2",
+   "claim": "The narrator is the shortest kid in town (1.10 m, shorter than everyone) until he speaks his true compliment",
+   "measured": {
+    "ok": true,
+    "evidence": "me is shorter than all (closest: juno, 12 cm)"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + k2 whole in frame for 20 frames in b4s0"
+   }
+  },
+  {
+   "id": "F3",
+   "claim": "Juno is taller than her older brother (1.22 m vs 1.10 m)",
+   "measured": {
+    "ok": true,
+    "evidence": "juno is taller than me by at least 12 cm"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + juno whole in frame for 43 frames in b5s1"
+   }
+  },
+  {
+   "id": "F4",
+   "claim": "The wind blows through the plaza and carries the crown off the mayor's head",
+   "measured": {
+    "ok": true,
+    "evidence": "wind on 53 frames; at least 10 particles on screen in 100 % of sampled frames"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "mayor whole in frame for 32 frames in b6s1"
+   }
+  },
+  {
+   "id": "F5",
+   "claim": "The statue is forty feet tall (12.19 m)",
+   "measured": {
+    "ok": true,
+    "evidence": "statue figure measured 12.19 m (stated 12.19 m)"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "statue whole in frame for 29 frames in b7s0"
+   }
+  },
+  {
+   "id": "F6",
+   "claim": "The crown flies from the mayor's head on the wind and lands on the statue's head",
+   "measured": {
+    "ok": true,
+    "evidence": "crown leaves mayor's head (0.03 m), lands on the statue (0.00 m), wind on during 100 % of the 2.5 s flight, direction cos 1.00"
+   },
+   "shown": null
+  },
+  {
+   "id": "F7",
+   "claim": "Nobody (mayor, baker, townsfolk) comes close to the crown, even jumping and reaching",
+   "measured": {
+    "ok": true,
+    "evidence": "highest reach in the span: baker at 2.98 m; the crown is at 14.39 m"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "mayor + statue whole in frame for 30 frames in b9s1"
+   }
+  },
+  {
+   "id": "F8",
+   "claim": "A true compliment held back 600 days adds 600 inches: 1.10 m + 15.24 m = 16.34 m",
+   "measured": {
+    "ok": true,
+    "evidence": "me: 1.10 m + 600 x 0.0254 m = 16.37 m; measured 16.37 m"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me whole in frame for 55 frames in b15s1"
+   }
+  },
+  {
+   "id": "F9",
+   "claim": "He grabs the crown off the statue's head with his hand",
+   "measured": {
+    "ok": true,
+    "evidence": "me's handR is 0.00 m from the crown at t=55.24 s (height 16.3 m)"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + statue whole in frame for 39 frames in b15s2"
+   }
+  },
+  {
+   "id": "F10",
+   "claim": "He is fifty-four feet tall (16.37 m) and taller than the forty-foot statue",
+   "measured": {
+    "ok": true,
+    "evidence": "me measured within 0.2 % of 16.365 m on 85 frames"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + statue whole in frame for 45 frames in b17s0"
+   }
+  }
+ ],
+ "failed": []
+}

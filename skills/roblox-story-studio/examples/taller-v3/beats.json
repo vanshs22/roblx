@@ -1,0 +1,21 @@
+[
+ {"id":"hook","job":"hook","line":"In this town, every compliment makes you one inch taller."},
+ {"id":"rule","job":"rule","line":"Say nice hat? One inch. Say something true? One inch for every day you held it back."},
+ {"id":"baker","job":"cost","line":"The baker is nine feet tall. He compliments everyone."},
+ {"id":"quiet","job":"cost","line":"So everybody else keeps their mouth shut. Nobody wants to outgrow their front door."},
+ {"id":"me","job":"want","line":"And me? Shortest kid in town. I haven't said one nice thing in six hundred days."},
+ {"id":"juno","job":"love","line":"Even my little sister Juno is taller than me. She compliments everything."},
+ {"id":"wind","job":"crisis","line":"Then on Saturday, the wind stole the mayor's golden crown."},
+ {"id":"land","job":"crisis","line":"It landed on the head of the forty-foot statue."},
+ {"id":"prize","job":"stakes","line":"The mayor promised a hundred gold coins to whoever got it back."},
+ {"id":"try1","job":"try","line":"The mayor jumped. Nothing."},
+ {"id":"try2","job":"try","line":"The baker reached. Nothing."},
+ {"id":"try3","job":"try","line":"The whole town jumped together. Still nothing."},
+ {"id":"try4","job":"try","line":"The baker even complimented the statue. One inch taller. Still nothing."},
+ {"id":"hand","job":"push","line":"Then Juno took my hand. Say something true, she whispered."},
+ {"id":"true","job":"turn","line":"I took a breath. Juno, you're the bravest sister in the world. And I meant it."},
+ {"id":"rocket","job":"payoff","line":"Six hundred inches. I shot up like a rocket, and grabbed the crown."},
+ {"id":"nice","job":"answer","line":"The baker looked up and said, nice crown. That's one more inch."},
+ {"id":"tall","job":"answer","line":"Now I'm fifty-four feet tall, taller than the statue. The mayor wants his crown back. He is not smiling."},
+ {"id":"button","job":"button","line":"So I said, nice crown. One more inch."}
+]
