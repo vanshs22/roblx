@@ -8,7 +8,7 @@ const { p, close } = await open('player.html', W, H, { dirs: { '/data/': path.re
 const errors = [], warns = [], mids = [], E = (s, n, rule, msg) => errors.push({ shot: s.id, frame: n, rule, msg }), Wn = (s, n, rule, msg) => warns.push({ shot: s.id, frame: n, rule, msg });
 const luma = f => { const r = spawnSync(FF, ['-v', 'info', '-i', f, '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.match(/YAVG=([\d.]+)/); return r ? +r[1] : NaN; };
 for (const s of tl.shots) {
-  const world = tl.worlds.find(w => s.f0 / tl.fps >= w.t0 - 1e-6 && s.f0 / tl.fps < w.t1) || tl.worlds.at(-1), night = (world?.mood || '') === 'night';
+  const world = tl.worlds.find(w => s.f0 / tl.fps >= w.t0 - 1e-6 && s.f0 / tl.fps < w.t1) || tl.worlds.at(-1), night = ['night', 'horror'].includes(world?.mood || '');
   const frames = [s.f0 + 3, Math.round((s.f0 + s.f1) / 2), s.f1 - 3].filter((v, i, a) => v >= s.f0 && v <= s.f1 && a.indexOf(v) === i);
   for (const n of frames) {
     const { tel, png } = await grab(p, n), file = path.join(outDir, `${s.id}_f${n}.png`); fs.writeFileSync(file, png); if (n === frames[Math.floor(frames.length / 2)]) mids.push(file);

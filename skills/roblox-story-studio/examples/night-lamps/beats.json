@@ -1,0 +1,77 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "In this town, the streetlights go out one at a time, and you must be inside before yours does."
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "At nine o'clock, the first lamp goes dark. Then the next. Then the next."
+ },
+ {
+  "id": "cost",
+  "job": "cost",
+  "line": "So every door in town locks at five to nine. Nobody has ever seen what walks in the dark."
+ },
+ {
+  "id": "juno",
+  "job": "love",
+  "line": "My little sister Juno is seven. She counts everything out loud."
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "Tonight I said, five more minutes at the park. That was my mistake."
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "The first lamp went out. We were four streets from home."
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "I ran. Another lamp died ahead of us."
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "I knocked on every door. Every door stayed locked."
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "I hid us behind the bakery. Then I heard footsteps. Slow ones."
+ },
+ {
+  "id": "push",
+  "job": "push",
+  "line": "Juno squeezed my hand. Don't run, she whispered. Count the lamps."
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "So I counted. Four lamps out. One still glowing. Right above us."
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "A tall man stood under it. Hat low. A lantern in his hand."
+ },
+ {
+  "id": "answer",
+  "job": "answer",
+  "line": "The lamps weren't going out. He was carrying them, so nobody walks home in the dark."
+ },
+ {
+  "id": "door",
+  "job": "answer",
+  "line": "He walked us to our door. He tipped his hat. And the lamp above us went out."
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "Tonight it's my turn to carry the lantern. The first streetlight just went out."
+ }
+]

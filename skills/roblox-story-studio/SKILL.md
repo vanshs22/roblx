@@ -19,6 +19,13 @@ One idea in, one finished 9:16 Short out. It combines the best parts of nine ref
 
 The person only makes choices. You run every command and write every file. Explain in plain words; show code only if asked. Never ask for a key in chat.
 
+## Start here: producer playbook
+Read `references/producer-playbook.md` first. It holds the stage table with stops (including the pre-render "start" stop), story rules,
+camera grammar by story function, acting and sound numbers, look numbers, the independent-critic loop and a message-to-fix table.
+Check a script with `python3 tools/script_check.py beats.json`. Worked examples: `examples/taller-v3/` (comedy profile) and
+`examples/night-lamps/` (horror profile: `bible.profile:'horror'`, lamps as story objects, dark score, rim light). Everything below
+from "How the engine is used" to "Post" is the older v3.8 flow: use it only when the blockcine engine cannot do the job.
+
 ## Blockcine pipeline (engine v2, supersedes the v3.8 renderer rules below)
 
 Pipeline: `bible.json` (facts ledger, cast with `height_m`, landmarks) → `beats.json` (lines) → voice → `scene.json` (blocking, actions, shots) → `node engine/tools/build_story.mjs <dir>` (compiles; runs the C2 logic and C3 storyboard critics; refuses to continue on failure) → stills review → `engine/tools/render_film.mjs` → `engine/tools/audio.mjs` → ffmpeg encode → motion audit + loudness + contact-sheet review. A worked example is `examples/taller-v2/`.

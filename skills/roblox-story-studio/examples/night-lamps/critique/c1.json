@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "plain_cuts",
+   "msg": "8 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "streetlight"
+  ],
+  "payoff_at": 0.72,
+  "peaks": 4,
+  "shots": 47,
+  "cuts_per_10s": 6.5,
+  "mean_shot": 1.54,
+  "devices": {
+   "snap": 5,
+   "cut": 35,
+   "push": 7
+  },
+  "fx": 5,
+  "snap_punch": 5,
+  "plain_run": 8,
+  "solo_share": 0.57,
+  "unflagged_crowd": 0,
+  "moving_share": 1
+ }
+}

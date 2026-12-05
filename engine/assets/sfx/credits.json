@@ -1,0 +1,35 @@
+{
+ "drip": {
+  "title": "Water_drop_9.wav",
+  "creator": "deleted_user_2104797",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_2104797/sounds/166325",
+  "source": "freesound",
+  "query": "water drip single",
+  "kind": "oneshot",
+  "seconds": 0.47,
+  "check": "event stands 78 dB above the quiet parts, at 0.22 s"
+ },
+ "thunder": {
+  "title": "Thunder Clap",
+  "creator": "DaniloSFX",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/DaniloSFX/sounds/672776",
+  "source": "freesound",
+  "query": "thunder clap",
+  "kind": "oneshot",
+  "seconds": 4.0,
+  "check": "event stands 47 dB above the quiet parts, at 0.15 s"
+ },
+ "hiss": {
+  "title": "Steam.wav",
+  "creator": "SukritSen",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SukritSen/sounds/398077",
+  "source": "freesound",
+  "query": "steam hiss",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 48 dB above the quiet parts, at 0.53 s"
+ }
+}

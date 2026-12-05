@@ -7,6 +7,7 @@ export function drawHud(g, W, H, items, t) {
   for (const it of items) {   // screen effects first, so captions stay readable on top
     if (t < it.t0 || t > it.t1) continue; const u = (t - it.t0) / (it.t1 - it.t0 || 1);
     if (it.kind === 'flash') { g.save(); g.globalAlpha = (1 - u) ** 2 * (it.alpha ?? 0.85); g.fillStyle = it.color || '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
+    else if (it.kind === 'fade') { g.save(); g.globalAlpha = Math.min(1, u * 1.15) ** 1.4; g.fillStyle = it.color || '#000'; g.fillRect(0, 0, W, H); g.restore(); }
     else if (it.kind === 'vignette') { const r = g.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(${it.color || '0,0,0'},${(it.alpha ?? 0.65) * Math.sin(Math.PI * u)})`); g.fillStyle = r; g.fillRect(0, 0, W, H); }
     else if (it.kind === 'speedlines') {   // radial streaks that re-roll at 15 fps (hand-drawn look), seeded so every render is identical
       const n = 56, step = Math.floor(t * 15), cx = W / 2, cy = H * 0.45, R = Math.hypot(W, H) / 2; g.save(); g.fillStyle = `rgba(255,255,255,${0.55 * Math.sin(Math.PI * Math.min(1, u * 1.2))})`;
@@ -16,15 +17,15 @@ export function drawHud(g, W, H, items, t) {
   for (const it of items) {
     if (t < it.t0 || t > it.t1) continue;
     if (it.kind === 'caption') {
-      const words = it.text.toUpperCase().split(' '), size = Math.round(W * 0.085), s = pop(t, it.t0); g.save(); g.translate(W / 2, H * (it.y ?? CAPTION_Y)); g.scale(s, s);
-      g.font = `${size}px Montserrat`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2; const fit = Math.min(1, (W * 0.9) / total); g.scale(fit, fit); x = -total / 2;   // a long chunk shrinks to fit instead of running off the frame
-      words.forEach((w, i) => { g.textAlign = 'left'; g.lineWidth = size * 0.2; g.strokeStyle = '#111'; g.strokeText(w, x, 0); g.fillStyle = i === it.key ? (it.color || '#ffd21f') : '#fff'; g.fillText(w, x, 0); x += widths[i]; });
+      const words = it.text.toUpperCase().split(' '), size = Math.round(W * 0.105), s = pop(t, it.t0); g.save(); g.translate(W / 2, H * (it.y ?? CAPTION_Y)); g.scale(s, s);
+      g.font = `${size}px Lilita`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2; const fit = Math.min(1, (W * 0.9) / total); g.scale(fit, fit); x = -total / 2;   // a long chunk shrinks to fit instead of running off the frame
+      words.forEach((w, i) => { g.textAlign = 'left'; g.lineWidth = size * 0.24; g.strokeStyle = '#111'; g.strokeText(w, x, 0); g.fillStyle = i === it.key ? (it.color || '#ffd21f') : '#fff'; g.fillText(w, x, 0); x += widths[i]; });
       g.restore();
     } else if (it.kind === 'badge') {
-      const s = pop(t, it.t0, 0.2), fade = Math.min(1, (it.t1 - t) / 0.2), w = W * 0.34, h = W * 0.14, x = W * (it.x ?? 0.2), y = H * (it.y ?? 0.12); g.save(); g.globalAlpha = fade; g.translate(x, y); g.scale(s, s);
+      const s = pop(t, it.t0, 0.2), fade = Math.min(1, (it.t1 - t) / 0.2), w = W * 0.44, h = W * 0.19, x = W * (it.x ?? 0.2), y = H * (it.y ?? 0.12); g.save(); g.globalAlpha = fade; g.translate(x, y); g.scale(s, s);
       g.fillStyle = '#16171c'; g.strokeStyle = '#ffcf33'; g.lineWidth = W * 0.008; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, W * 0.02); g.fill(); g.stroke();
-      g.textAlign = 'center'; g.fillStyle = '#ffcf33'; g.font = `${Math.round(W * 0.028)}px Montserrat`; g.fillText(it.label.toUpperCase(), 0, -h * 0.26);
-      let fs = Math.round(W * 0.06); g.font = `${fs}px Lilita`; const tw = g.measureText(it.value.toUpperCase()).width; if (tw > w * 0.9) { fs = Math.floor(fs * w * 0.9 / tw); g.font = `${fs}px Lilita`; } g.fillStyle = '#fff'; g.fillText(it.value.toUpperCase(), 0, h * 0.14); g.restore();
+      g.textAlign = 'center'; g.fillStyle = '#ffcf33'; g.font = `${Math.round(W * 0.04)}px Montserrat`; g.fillText(it.label.toUpperCase(), 0, -h * 0.26);
+      let fs = Math.round(W * 0.085); g.font = `${fs}px Lilita`; const tw = g.measureText(it.value.toUpperCase()).width; if (tw > w * 0.9) { fs = Math.floor(fs * w * 0.9 / tw); g.font = `${fs}px Lilita`; } g.fillStyle = '#fff'; g.fillText(it.value.toUpperCase(), 0, h * 0.14); g.restore();
     }
   }
 }

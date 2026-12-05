@@ -18,17 +18,30 @@ const KIND = {
 };
 KIND.whoosh = (t) => rnd() * Math.sin(Math.PI * Math.min(1, t / 0.4)) ** 2 * 0.9;   // air swell under a snap zoom or a whip
 KIND.hit = (t) => Math.sin(2 * Math.PI * (75 - 35 * t) * t) * env(t, 0.002, 0.12) * 1.5 + rnd() * env(t, 0.001, 0.05) * 0.9;   // under a flash or a shake
-const FN = { whoosh: KIND.whoosh, hit: KIND.hit, pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { whoosh: 0.45, hit: 0.45, pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
+KIND.thump = t => Math.sin(2 * Math.PI * (58 - 14 * t) * t) * env(t, 0.004, 0.09);
+KIND.heartbeat = t => KIND.thump(t) * 1.3 + (t > 0.2 ? KIND.thump(t - 0.2) * 0.9 : 0);   // lub-dub
+KIND.stinger = t => ([220, 233, 311, 466, 659].reduce((s, f, k) => s + Math.sin(2 * Math.PI * f * (1 + 0.003 * k) * t), 0) * 0.16 + rnd() * 0.25) * env(t, 0.003, 0.7);   // dissonant cluster: the scare
+KIND.creak = t => (Math.sin(2 * Math.PI * (170 + 70 * Math.sin(2 * Math.PI * 6 * t) + 40 * t) * t) * 0.35 + rnd() * 0.18) * Math.sin(Math.PI * Math.min(1, t / 0.9)) ** 1.5;
+// real CC0 recordings (assets/sfx/credits.json): drip, thunder, hiss
+const WAV = {}; for (const n of ['drip', 'thunder', 'hiss']) { const f = new URL(`../assets/sfx/${n}.wav`, import.meta.url).pathname; if (fs.existsSync(f)) WAV[n] = decode(f); }
+const FN = { thump: KIND.thump, heartbeat: KIND.heartbeat, stinger: KIND.stinger, creak: KIND.creak, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, (t, i) => a[i] ?? 0])), whoosh: KIND.whoosh, hit: KIND.hit, pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { thump: 0.3, heartbeat: 0.6, stinger: 1.4, creak: 1.0, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, a.length / SR])), whoosh: 0.45, hit: 0.45, pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
 sfx.fill(0); const events = [];
 for (const e of tl.sfx) if (FN[e.kind]) { add(sfx, e.t, FN[e.kind], LEN[e.kind], 0.6 * (e.gain ?? 1)); events.push({ t: e.t, kind: e.kind }); }
+// beds: a low drone, and a heartbeat that speeds up (60 -> 110 bpm) across its length
+for (const b of tl.beds || []) { const i0 = Math.round(b.t0 * SR), i1 = Math.min(N, Math.round(b.t1 * SR));
+  if (b.kind === 'drone') for (let i = i0; i < i1; i++) { const t = i / SR, x = (i - i0) / (i1 - i0), a = Math.min(1, x * 6) * Math.min(1, (1 - x) * 6) * (0.7 + 0.3 * Math.sin(t * 0.9)); sfx[i] += (Math.sin(2 * Math.PI * 55 * t) + 0.6 * Math.sin(2 * Math.PI * 82.4 * t + 1) + 0.4 * Math.sin(2 * Math.PI * 110.5 * t)) * 0.16 * a * b.gain; }
+  if (b.kind === 'heartbeat') { let t = b.t0, k = 0; while (t < b.t1) { const x = (t - b.t0) / (b.t1 - b.t0); add(sfx, t, KIND.heartbeat, 0.6, 0.9 * b.gain * (0.6 + 0.4 * x)); events.push({ t, kind: 'heartbeat' }); t += 60 / (60 + 50 * x); k++; } } }
 // wind bed: low-passed noise swelling with each wind effect (the gust is the sound of the wind we show)
 for (const w of tl.effects.filter(e => e.kind === 'wind')) { let lp = 0, lp2 = 0; const i0 = Math.round(w.t0 * SR), i1 = Math.round(w.t1 * SR);
   for (let i = i0; i < Math.min(i1, N); i++) { const x = (i - i0) / (i1 - i0), a = Math.sin(Math.PI * Math.min(1, x * 1.0)) ** 1.5 * (0.7 + 0.3 * Math.sin(i / SR * 3)); lp += (rnd() - lp) * 0.04; lp2 += (lp - lp2) * 0.08; sfx[i] += lp2 * a * 1.6 * (w.strength ?? 0.8); } events.push({ t: w.t0, kind: 'gust' }); }
 // score: original, quiet. Warm pad + plucked arpeggio, 100 bpm, C - Am - F - G. (A licensed track replaces this: --music)
-const bed = new Float32Array(N), beat = 60 / 100, prog = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]];
+const dark = tl.music?.mood === 'dark', bed = new Float32Array(N), beat = 60 / (dark ? 64 : 100), prog = dark ? [[-3, 0, 4], [-7, -3, 0], [-10, -7, -3], [-8, -4, -1]] : [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]];   // dark: Am F Dm E, slower
 for (let bar = 0; bar * 4 * beat < tl.duration + 1; bar++) { const ch = prog[bar % 4]; const t0 = bar * 4 * beat;
   for (const n of ch) add(bed, t0, (t) => (Math.sin(2 * Math.PI * 261.63 * 2 ** ((n - 12) / 12) * t) + 0.3 * Math.sin(2 * Math.PI * 523.25 * 2 ** ((n - 12) / 12) * t)) * Math.min(1, t / 0.6) * Math.min(1, (4 * beat - t) / 0.6) * 0.07, 4 * beat);
-  for (let k = 0; k < 8; k++) { const n = ch[[0, 1, 2, 1, 0, 2, 1, 2][k] % 3] + 12; add(bed, t0 + k * beat / 2, (t) => Math.sin(2 * Math.PI * 261.63 * 2 ** (n / 12) * t) * env(t, 0.004, 0.18) * 0.09, 0.7); } }
+  for (let k = 0; k < 8; k++) { if (dark && k % 2) continue; const n = ch[[0, 1, 2, 1, 0, 2, 1, 2][k] % 3] + (dark ? 0 : 12); add(bed, t0 + k * beat / 2, (t) => Math.sin(2 * Math.PI * 261.63 * 2 ** (n / 12) * t) * env(t, 0.004, 0.18) * 0.09, 0.7); } }
+// quiet before the scare: the score drops out ~1 s ahead of every stinger/thunder and swells back after (the references and v3.8 both say: silence sells the hit)
+const scares = tl.sfx.filter(e => ['stinger', 'thunder'].includes(e.kind) && e.gain >= 0.6).map(e => e.t);
+for (let i = 0; i < N; i++) { const t = i / SR; let k = 1; for (const s of scares) { const d = t - s; k = Math.min(k, d < -1.0 ? 1 : d < -0.15 ? 1 - 0.96 * (d + 1.0) / 0.85 : d < 0.1 ? 0.04 : d < 1.6 ? 0.04 + 0.96 * (d - 0.1) / 1.5 : 1); } bed[i] *= k; }
 let userMusic = arg('music'); if (userMusic) { const m = decode(userMusic), g = 10 ** (+arg('music-db', -26) / 20); for (let i = 0; i < N; i++) bed[i] = m[i % m.length] * g * 3; }
 // ducking: voice envelope -> bed gain (12 dB under speech, 50 ms attack, 400 ms release)
 const win = Math.round(SR * 0.025); const duck = new Float32Array(N); let e = 0, g = 1;

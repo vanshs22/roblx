@@ -11,14 +11,14 @@
    "msg": "me's head touches the top of the frame"
   },
   {
-   "shot": "b4s2",
-   "frame": 533,
+   "shot": "b14s0",
+   "frame": 1453,
    "rule": "headroom",
    "msg": "me's head touches the top of the frame"
   },
   {
-   "shot": "b14s0",
-   "frame": 1453,
+   "shot": "b18s0",
+   "frame": 1958,
    "rule": "headroom",
    "msg": "me's head touches the top of the frame"
   }

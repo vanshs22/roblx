@@ -2,7 +2,7 @@
 // fact must be SHOWN: some shot tagged `shows: [factId]` frames the things that prove it, whole, long enough to read.
 // Fact types: height, shortest, taller, growth_rule, landmark_height, wind, flight, nobody_reaches, grab, rule_text. Each returns {ok, evidence|why}.
 import * as THREE from 'three';
-import { makeBoxes } from '../src/boxes.js'; import { sampleCamera, sampleCharacter } from '../src/timeline.js';
+import { makeBoxes } from '../src/boxes.js'; import { sampleCamera, sampleCharacter, lampLevel } from '../src/timeline.js';
 import { camFrame, screenBox, corners, SAFE } from '../src/camera.js'; import { wind, windStrength } from '../src/effects.js';
 const IN = 0.0254;
 
@@ -28,6 +28,11 @@ export function c2(tl, bible, worldSets) {
     growth_rule(f) {   // the story's growth law: height after = height before + amount * unit
       const t0 = beatT(f.before_beat, 'start') + 0.2, t1 = tl.duration - 0.3, hb = H(f.who, Math.round(t0 * F)), ha = H(f.who, Math.round(t1 * F)), want = hb + f.amount * (f.unit_m ?? IN) + (f.extra_m ?? 0);
       return Math.abs(ha / want - 1) <= f.tol ? { ok: true, evidence: `${f.who}: ${hb.toFixed(2)} m + ${f.amount} x ${(f.unit_m ?? IN).toFixed(4)} m = ${want.toFixed(2)} m; measured ${ha.toFixed(2)} m` } : { ok: false, why: `${f.who} ends ${ha.toFixed(2)} m, the rule says ${want.toFixed(2)} m` };
+    },
+    lamp_state(f) {   // at the end of beat f.beat the lamps in f.off are dark and f.on are lit; f.order lists lamps in the order they go out
+      const t = beatT(f.beat, 'end') - 0.05, bad = [...(f.off || []).filter(i => lampLevel(tl, i, t) > 0.05).map(i => `lamp ${i} is still lit`), ...(f.on || []).filter(i => lampLevel(tl, i, t) < 0.95).map(i => `lamp ${i} is dark`)];
+      if (f.order) { const when = i => { for (let x = 0; x < tl.duration; x += 1 / F) if (lampLevel(tl, i, x) < 0.5) return x; return Infinity; }, ts = f.order.map(when); ts.forEach((x, k) => { if (!isFinite(x)) bad.push(`lamp ${f.order[k]} never goes out`); else if (k && x <= ts[k - 1]) bad.push(`lamp ${f.order[k]} goes out before lamp ${f.order[k - 1]}`); }); }
+      return bad.length ? { ok: false, why: bad.join('; ') } : { ok: true, evidence: `at ${t.toFixed(1)} s lamps ${(f.off || []).join(',')} are dark, ${(f.on || []).join(',')} lit${f.order ? '; they go out in order ' + f.order.join(' > ') : ''}` };
     },
     landmark_height(f) {
       const w = tl.worlds.find(x => worldSets[x.id]?.landmarks[f.id] && f.world ? x.id === f.world : worldSets[x.id]?.landmarks[f.id]), L = worldSets[w.id].landmarks[f.id]; L.group.parent?.updateMatrixWorld(true); const top = L.crownSocket.getWorldPosition(new THREE.Vector3()).y, h = top - L.plinth_m;

@@ -26,11 +26,12 @@ export const rng = seed => { let s = seed >>> 0 || 1; return () => ((s = (Math.i
 
 // ---------- moods
 export const MOODS = {
-  day:      { sky: 'sky_day',    az: 0.6, el: 52, sun: 0xfff1dc, sunI: 2.8, hemi: [0xbfd8ff, 0x7a8f5a, 0.7], env: 0.9, fog: [0xbcd6f0, 45, 170], exposure: 1.0, glow: 0, lamps: 0 },
-  golden:   { sky: 'sky_sunset', az: 0.9, el: 14, sun: 0xffb060, sunI: 3.4, hemi: [0xffd9a8, 0x6b6a45, 0.55], env: 0.9, fog: [0xf0c8a0, 35, 150], exposure: 0.95, glow: 0.2, lamps: 0.1 },
-  dusk:     { sky: 'sky_sunset', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.45], env: 0.55, fog: [0x7d6a8a, 25, 110], exposure: 0.9, glow: 0.8, lamps: 0.6 },
-  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 0.95], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.1, glow: 1, lamps: 1 },
-  interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true },
+  day:      { sky: 'sky_day',    az: 0.6, el: 52, sun: 0xfff1dc, sunI: 2.8, hemi: [0xbfd8ff, 0x7a8f5a, 0.7], env: 0.9, fog: [0xbcd6f0, 45, 170], exposure: 1.0, glow: 0, lamps: 0, rim: [0xfff0d0, 1.3] },
+  golden:   { sky: 'sky_sunset', az: 0.9, el: 14, sun: 0xffb060, sunI: 3.4, hemi: [0xffd9a8, 0x6b6a45, 0.55], env: 0.9, fog: [0xf0c8a0, 35, 150], exposure: 0.95, glow: 0.2, lamps: 0.1, rim: [0xffc890, 1.8] },
+  dusk:     { sky: 'sky_sunset', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.45], env: 0.55, fog: [0x7d6a8a, 25, 110], exposure: 0.9, glow: 0.8, lamps: 0.6, rim: [0xb8a0ff, 1.8] },
+  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 0.95], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.1, glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2] },
+  horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x2c3c70, 0x0c1020, 0.55], env: 0.35, fog: [0x060a18, 9, 60], exposure: 0.95, glow: 0.5, lamps: 0.5, bg: 0.28, dim: 0.55, rim: [0x6f9bff, 2.8] },   // cold, dark, lamps are islands of warm light
+  interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6] },
 };
 
 // ---------- material helpers
@@ -97,7 +98,8 @@ P.tree = (p, c) => {
 P.lamp = (p, c) => {
   const g = new THREE.Group(), h = p.h || 4.2; cyl(0.09, 0.07, h, M(0x2a2f36), g, 0, h / 2, 0, 8); cyl(0.2, 0.2, 0.15, M(0x2a2f36), g, 0, 0.08, 0, 8);
   const head = bx(0.5, 0.5, 0.5, new THREE.MeshStandardMaterial({ color: 0xfff3c8, emissive: 0xffd27a, emissiveIntensity: 0, roughness: 0.4 }), g, 0, h + 0.2, 0); c.glow.push(head); bx(0.62, 0.1, 0.62, M(0x2a2f36), g, 0, h + 0.5, 0);
-  if (p.lit !== false && c.lamps.length < 6) { const L = new THREE.PointLight(0xffd08a, 0, 14, 1.6); L.position.set(0, h + 0.2, 0); g.add(L); c.lamps.push(L); }
+  if (p.lit !== false && c.lamps.length < 6) { head.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffd08a, 0, 14, 1.6); L.position.set(0, h + 0.2, 0); g.add(L); c.lamps.push(L); }
+  c.landmarks['lamp' + (c.lampCount = (c.lampCount ?? -1) + 1)] = { group: g, height_m: h + 0.55, plinth_m: 0, topY: h + 0.55, at: p.at, hw: 1.5 };   // each lamp can be framed as its own subject: lamp0, lamp1, ... in piece order
   c.colliders.push({ id: 'lamp', x0: p.at[0] - 0.2, z0: p.at[1] - 0.2, x1: p.at[0] + 0.2, z1: p.at[1] + 0.2, h }); return g;
 };
 P.bench = (p, c) => {
@@ -162,6 +164,19 @@ export function makeCrown(size_m = 0.5) {
   for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; mesh(new THREE.ConeGeometry(s * 0.09, s * 0.3, 4), gold, g, Math.cos(a) * s * 0.42, s * 0.45, Math.sin(a) * s * 0.42); }
   g.userData.size_m = s; return g;
 }
+// A lantern prop of height `size_m`: dark frame, glowing core, a small warm light so it lights the face holding it.
+export function makeHat(size_m = 0.5) {   // a top hat that sits on a head socket: wide brim, tall crown, pale band so it reads against a dark sky
+  const g = new THREE.Group(), s = size_m, felt = new THREE.MeshStandardMaterial({ color: 0x2b2d38, roughness: 0.8 }), band = new THREE.MeshStandardMaterial({ color: 0xb89a5a, roughness: 0.6 });
+  mesh(new THREE.BoxGeometry(s * 1.0, s * 0.06, s * 1.0), felt, g, 0, s * 0.03, 0); mesh(new THREE.BoxGeometry(s * 0.62, s * 0.5, s * 0.62), felt, g, 0, s * 0.31, 0); mesh(new THREE.BoxGeometry(s * 0.64, s * 0.1, s * 0.64), band, g, 0, s * 0.14, 0);
+  g.children.forEach(m => { m.position.y -= s * 0.18; });   // the head socket sits above the hair; sink the brim onto it
+  g.userData.size_m = s; return g;
+}
+export function makeLantern(size_m = 0.4) {
+  const g = new THREE.Group(), s = size_m, iron = new THREE.MeshStandardMaterial({ color: 0x1d1a18, roughness: 0.6, metalness: 0.5 }), glow = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 2.4 });
+  mesh(new THREE.BoxGeometry(s * 0.5, s * 0.1, s * 0.5), iron, g, 0, s * 0.05, 0); mesh(new THREE.BoxGeometry(s * 0.34, s * 0.62, s * 0.34), glow, g, 0, s * 0.41, 0); mesh(new THREE.BoxGeometry(s * 0.5, s * 0.08, s * 0.5), iron, g, 0, s * 0.76, 0);
+  mesh(new THREE.TorusGeometry(s * 0.18, s * 0.025, 6, 12, Math.PI), iron, g, 0, s * 0.8, 0);
+  const L = new THREE.PointLight(0xffb84a, 16, 12, 1.4); L.position.set(0, s * 0.45, 0); g.add(L); g.userData.size_m = s; return g;
+}
 // --- interior pieces
 P.room = (p, c) => {   // floor, back/left/right walls, ceiling-less so a camera can see in. [w,d,h]
   const [w, d, h] = p.size, g = new THREE.Group(), wall = M(p.wall || 0xe2cba3), wain = M(p.wain || 0x8a5a3a);
@@ -205,7 +220,7 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   const sky = assets[m.sky]; if (!sky) throw new Error(`mood ${moodName} needs asset ${m.sky}`);
   const rot = (m.az) - hdriSunAzimuth(sky);
   scene.environment = sky; scene.environmentIntensity = m.env; scene.environmentRotation.y = -rot;
-  if (m.hideBackground) { scene.background = new THREE.Color(0x2a1d14); } else { scene.background = sky; scene.backgroundRotation.y = -rot; scene.backgroundIntensity = Math.min(1, m.env + 0.2); }
+  if (m.hideBackground) { scene.background = new THREE.Color(0x2a1d14); } else { scene.background = sky; scene.backgroundRotation.y = -rot; scene.backgroundIntensity = m.bg ?? Math.min(1, m.env + 0.2); }
   scene.fog = m.fog ? new THREE.Fog(m.fog[0], m.fog[1], m.fog[2]) : null;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = m.exposure;
   const hemi = new THREE.HemisphereLight(m.hemi[0], m.hemi[1], m.hemi[2]); scene.add(hemi);
@@ -217,6 +232,14 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   for (const L of set.ctx.lamps) L.intensity = 40 * m.lamps;
   set.root.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() === 0xff6a00) o.material.emissiveIntensity = 1.2; });
   return m;
+}
+// Per-frame lamp state: lampLevel(i, t) in 0..1 comes from the timeline ("the streetlights go out one by one"). Emissive heads follow their light.
+export function applyLamps(set, level) {
+  const m = set.lights?.mood; if (!m) return;
+  set.ctx.lamps.forEach((L, i) => { L.intensity = 40 * m.lamps * level(i); });
+  for (const g of set.ctx.glow) if (g.userData.lamp !== undefined) g.material.emissiveIntensity = 1.6 * m.glow * level(g.userData.lamp);
+  const n = set.ctx.lamps.length, mean = n ? set.ctx.lamps.reduce((s, _, i) => s + level(i), 0) / n : 1, k = m.dim ?? 0;   // the world gets darker as its lamps die (moods that set `dim`)
+  if (k && set.lights.hemi) { set.lights.hemi.intensity = m.hemi[2] * (1 - k * (1 - mean)); set.lights.sun.intensity = m.sunI * (1 - k * (1 - mean)); }
 }
 // Point the sun's shadow box at a world position with a radius (metres). Call per frame with the focus of the shot.
 export function fitSun(scene, centre, radius) {

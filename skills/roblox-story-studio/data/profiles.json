@@ -74,7 +74,7 @@
   "neutral_face_share_max": 0.15,
   "same_face_run_max": 2,
   "insert_per_20s_min": 1,
-  "first_sentence_words_max": 22,
+  "first_sentence_words_max": 20,
   "last_sentence_words_max": 16,
   "short_sentence_share": [
    0.2,
@@ -272,6 +272,24 @@
   "moving_share_min": 0.85,
   "energy_min": 0.35,
   "early_event_s": 1.5,
-  "peaks_min": 2
+  "peaks_min": 2,
+  "profiles": {
+   "comedy": {},
+   "horror": {
+    "_source": "Rule Town horror reference (5.6 cuts/10 s, mean 1.8 s, max 3.3 s, muted look) plus the Shadow Tag / Full Moon style: dread is held, the scare is sudden",
+    "cuts_per_10s": [
+     5,
+     10
+    ],
+    "mean_shot_max": 1.9,
+    "max_shot": 3.4,
+    "hold_max": 6.0,
+    "fx_min": 2,
+    "solo_share_min": 0.5,
+    "moving_share_min": 0.75,
+    "energy_min": 0.3,
+    "snap_punch_per_12s": 0.6
+   }
+  }
  }
 }

@@ -29,8 +29,8 @@ export function loadSets(defs, worlds, landmarksByWorld = {}) {
 export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacter(tl, id, t); return [st.pos[0], st.pos[1] + yfrac * tl.characters[id].height_m * st.scale * st.stretch, st.pos[2]]; };
 
 export function compile({ bible, beats, scene, timing }, worldSets) {
-  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [] };
-  const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
+  const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [], lamps: [], beds: [], music: scene.music || { mood: 'warm' } };
+  tl.profile = bible.profile || 'comedy'; const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
   for (const [id, c] of Object.entries(bible.cast)) { tl.characters[id] = { height_m: c.height_m, look: c.look }; (T0[`${id}.pos`] ||= []).push({ t: -1, v: [-5000, 0, -5000], e: 'hold' }); }   // unplaced characters wait far away, never in someone's shot
   tl.tracks = T0; const T = tl.tracks, keysOf = bible.keys || [];
   const beatT0 = i => L[i].start, beatT1 = i => (i + 1 < L.length ? L[i + 1].start : L[i].end + 0.9);
@@ -72,7 +72,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     for (const a of acts) act(a, i, world);
     // shots
     const shots = b.shots; if (!shots?.length) fail(`beat ${i}: no shots`);
-    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
+    shots.forEach((s, k) => { const ts = k === 0 ? t0 : Math.max(t0, wordT(i, s.at, 'start') - LEAD); tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
       if (s.move?.kind === 'snap') tl.sfx.push({ t: ts + (s.move.delay || 0), kind: 'whoosh', gain: 0.7 });
       for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
@@ -84,9 +84,15 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
 
   // ---- captions: 1-3 word chunks from the voice; key words coloured
   const KEYC = bible.captionColors || ['#ffd21f', '#3fd04b', '#ff5fb0', '#39a7ff']; let kc = 0;
-  for (const ln of L) { const W = ln.words; let k = 0; while (k < W.length) { let n = Math.min(2, W.length - k); if (/[.,?!]$/.test(W[k].word) === false && W[k + n - 1] && /[.,?!]$/.test(W[k + n - 1].word) === false && k + n < W.length && strip(W[k + n].word).length <= 2) n = Math.min(3, W.length - k);
-    const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : ln.end + 0.1, key = grp.findIndex(w => keysOf.includes(strip(w.word)));
-    tl.hud.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"]/g, '')).join(' '), key: key < 0 ? 0 : key, color: key < 0 ? KEYC[0] : KEYC[kc++ % KEYC.length] }); k += n; } }
+  const FW = new Set("the a an and or but to of in on at for with from by as is was it its his her their my our your you i he she they we that this then so not no".split(' '));   // a chunk never ends on one of these: "AND YOU / INSIDE BEFORE" reads badly
+  // the voice timing carries bare words: copy the script's trailing punctuation back on so a chunk can end at a clause
+  for (const ln of L) { const toks = (ln.text || '').split(/\s+/).filter(Boolean), norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, ''); let j = 0;
+    for (const w of ln.words) { for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:]+$/); if (m && !/[.,?!;:]$/.test(w.word)) w.word += m[0]; j = q + 1; break; } } }
+  for (const ln of L) { const W = ln.words; let k = 0; while (k < W.length) { let n = Math.min(2, W.length - k); const endsClause = x => /[.,?!;:]$/.test(x.word), last = () => W[k + n - 1];
+      while (k + n < W.length && n < 3 && !endsClause(last()) && FW.has(strip(last().word))) n++;   // extend over trailing function words (up to 3 words)
+      if (n === 1 && k + 1 < W.length && !endsClause(W[k]) && W[k].word.length <= 3 && !FW.has(strip(W[k].word))) n = 2;
+      const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : ln.end + 0.1, key = grp.findIndex(w => keysOf.includes(strip(w.word)));
+      tl.hud.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"]/g, '')).join(' '), key: key < 0 ? 0 : key, color: key < 0 ? KEYC[0] : KEYC[kc++ % KEYC.length] }); k += n; } }
 
   // ---------------- actions ----------------
   function act(a, i, world) {
@@ -113,7 +119,11 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       case 'fx': fx(a, i, world); break;
       case 'prop': stage(a.id, { t0: t, parent: a.parent }); break;
       case 'crown_fly': crownFly(a, i, world); break;
+      case 'lamp': tl.lamps.push({ i: a.i ?? 'all', t0: t, t1: t + (a.dur ?? 0.25), to: a.to ?? 0 }); if (a.sfx !== false) tl.sfx.push({ t, kind: a.to === 1 ? 'pop' : 'thud', gain: 0.5 }); break;
+      case 'sfx': tl.sfx.push({ t, kind: a.kind, gain: a.gain ?? 1 }); break;
+      case 'bed': tl.beds.push({ kind: a.kind, t0: t, t1: t + (a.dur ?? 4), gain: a.gain ?? 1 }); break;
       case 'release': armRelease(T, id, a.side || 'R', t); break;
+      case 'fade': tl.hud.push({ kind: 'fade', t0: t, t1: t + (a.dur ?? 0.6), color: a.color }); break;
       case 'flash': tl.hud.push({ kind: 'flash', t0: t, t1: t + (a.dur ?? 0.2), color: a.color, alpha: a.alpha }); tl.sfx.push({ t, kind: 'hit', gain: 0.6 }); break;
       case 'shake': tl.shakes.push({ t0: t, t1: t + (a.dur ?? 0.4), amp: a.amp ?? 0.012 }); tl.sfx.push({ t, kind: 'hit', gain: 0.8 }); break;
       case 'speedlines': tl.hud.push({ kind: 'speedlines', t0: t, t1: t + (a.dur ?? 0.7) }); tl.sfx.push({ t, kind: 'whoosh', gain: 0.6 }); break;
@@ -132,6 +142,12 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       case 'cheer': faceTo(T, id, 'grin', t); act({ act: 'jump', who: id, t, apex_m: a.apex_m ?? 0.35, dur: Math.max(0.6, d - 0.2) }, i, world); break;
       case 'hop': act({ act: 'jump', who: id, t, apex_m: a.apex_m ?? 0.2, dur: d }, i, world); break;
       case 'laugh': faceTo(T, id, 'laugh', t); bodyPose(T, id, 'lean_back', t, 0.15); oscillate(T, id + '.j.chest', 0, 0.1, 4, t + 0.15, Math.max(1, Math.round(d * 4 - 1))); bodyPose(T, id, 'stand', t + d + 0.1, 0.2); break;
+      case 'knock': faceTo(T, id, 'worried', t); bodyPose(T, id, 'lean_fwd', t, 0.15); armPose(T, id, a.side || 'R', 'hold_out', t); oscillate(T, id + '.j.shoulder' + (a.side || 'R'), 0, 0.3, 4, t + 0.5, Math.max(2, Math.round(d * 4 - 2))); bodyPose(T, id, 'stand', t + d + 0.5, 0.2); armPose(T, id, a.side || 'R', 'down', t + d + 0.5); break;
+      case 'tremble': faceTo(T, id, 'scared', t); bodyPose(T, id, 'cower', t, 0.2); oscillate(T, id + '.j.chest', 2, 0.04, 7, t + 0.2, Math.max(2, Math.round(d * 7 - 1))); bodyPose(T, id, 'stand', t + d + 0.3, 0.3); break;
+      case 'cower': faceTo(T, id, 'scared', t); bodyPose(T, id, 'cower', t, 0.25); armPose(T, id, 'L', 'cover_face', t); armPose(T, id, 'R', 'cover_face', t); rest(); break;
+      case 'freeze': faceTo(T, id, a.face || 'scared', t); bodyPose(T, id, 'lean_back', t, 0.1); armPose(T, id, 'L', 'stop', t); armPose(T, id, 'R', 'stop', t); rest(); break;
+      case 'gulp': faceTo(T, id, 'worried', t); oscillate(T, id + '.j.neck', 0, 0.2, 4, t, 1); break;
+      case 'sob': faceTo(T, id, 'cry', t); bodyPose(T, id, 'slouch', t, 0.25); oscillate(T, id + '.j.chest', 0, 0.06, 3.5, t + 0.25, Math.max(2, Math.round(d * 3.5 - 1))); bodyPose(T, id, 'stand', t + d + 0.3, 0.3); break;
       case 'nod': oscillate(T, id + '.j.neck', 0, 0.28, 3, t, 2); break;
       case 'shake_head': oscillate(T, id + '.j.neck', 1, 0.5, 3, t, 2); break;
       case 'point': faceTo(T, id, a.face || 'determined', t); bodyPose(T, id, 'lean_fwd', t, 0.15); armPose(T, id, a.side || 'R', 'point', t); rest([a.side || 'R']); break;

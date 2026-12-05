@@ -73,7 +73,8 @@ function segBoxHit(a, b, mn, mx) {   // segment a->b against AABB (slab test)
 }
 export function occluded(ctx, camPos, headC, skipId, boxes) {
   for (const c of ctx.colliders || []) { if (c.id === 'wall_back' || c.id === skipId) continue; if (segBoxHit(camPos, headC, [c.x0, 0, c.z0], [c.x1, c.h, c.z1])) return c.id; }
-  for (const [id, e] of Object.entries(boxes)) { if (id === skipId || !e.full) continue; const b = e.full; if (segBoxHit(camPos, headC, [b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z])) return id; }
+  // lamp landmarks are framing boxes only: the thin 'lamp' collider already blocks
+  for (const [id, e] of Object.entries(boxes)) { if (id === skipId || !e.full || /^lamp\d+$/.test(id)) continue; const b = e.full; if (segBoxHit(camPos, headC, [b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z])) return id; }
   return null;
 }
 // Fraction of a character's body (head, shoulders, chest, waist, knees) not blocked by set pieces, from a camera position

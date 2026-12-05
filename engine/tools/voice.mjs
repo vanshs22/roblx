@@ -3,7 +3,7 @@
 // { voice, rate, duration, lines:[{index, id, text, start, end, words:[{word,start,end}]}] }  (times in seconds on the joined track)
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
-const [beatsFile, out, voice = 'en-US-AvaNeural', rateArg = '+18'] = process.argv.slice(2), FF = process.env.FFMPEG || 'ffmpeg', GAP = +(process.env.GAP || 0.16);
+const [beatsFile, out, voice = 'en-US-AvaNeural', rateArg = '+18', pitchArg = '+0Hz'] = process.argv.slice(2), FF = process.env.FFMPEG || 'ffmpeg', GAP = +(process.env.GAP || 0.16);
 const beats = JSON.parse(fs.readFileSync(beatsFile)); fs.mkdirSync(out, { recursive: true });
 const dur = f => +execFileSync(FF, ['-i', f, '-f', 'null', '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).toString() || 0;
 const probe = f => { try { execFileSync(FF, ['-i', f], { stdio: 'pipe' }); } catch (e) { const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(String(e.stderr)); return +m[1] * 3600 + +m[2] * 60 + +m[3]; } };
@@ -11,7 +11,7 @@ const lines = []; let clock = 0;
 for (let i = 0; i < beats.length; i++) {
   const text = beats[i].line, file = path.join(out, `line-${String(i).padStart(2, '0')}.mp3`), tts = new MsEdgeTTS();
   await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, { wordBoundaryEnabled: true });
-  const { audioStream, metadataStream } = await tts.toStream(text, { rate: `${rateArg.startsWith('-') ? '' : '+'}${rateArg.replace('+', '')}%` });
+  const { audioStream, metadataStream } = await tts.toStream(text, { rate: `${rateArg.startsWith('-') ? '' : '+'}${rateArg.replace('+', '')}%`, pitch: pitchArg });
   const chunks = [], meta = []; audioStream.on('data', d => chunks.push(d)); metadataStream?.on('data', d => meta.push(d.toString()));
   await new Promise((ok, no) => { audioStream.on('end', ok); audioStream.on('error', no); });
   fs.writeFileSync(file, Buffer.concat(chunks)); tts.close?.();

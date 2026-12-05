@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "shots": 47,
+ "frames_checked": 141,
+ "errors": [],
+ "warns": [],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png"
+ ]
+}

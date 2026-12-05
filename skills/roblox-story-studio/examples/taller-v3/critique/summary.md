@@ -43,4 +43,5 @@ Duration 68.4 s, 60 shots, 2052 frames.
 
 ## Solver notes
 - b8s0: push amount reduced to 4.6 % to stay at or under 6 %/s
+- b15s0: push amount reduced to 3.4 % to stay at or under 6 %/s
 - b15s1: follow: window 6, inflate 1.48, max pitch 17.6 deg/s

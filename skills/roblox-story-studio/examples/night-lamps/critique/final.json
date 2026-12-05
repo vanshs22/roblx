@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "file": "../skills/roblox-story-studio/examples/night-lamps/output/night-lamps.mp4",
+ "duration_s": 72.27,
+ "audio": {
+  "integrated_lufs": -14.8,
+  "lra": 1.6,
+  "true_peak_dbfs": -1.4
+ },
+ "silent_gaps": [],
+ "black_at": [
+  72
+ ],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "night-lamps.mp4 | 30.0 | 72.3 | 40 | 1.6 | 3.68 | 0.7 | 0.7 | 0.18 | 1.24 | 2.82 | 0.47 | 0.946 | 0 | 40 | MOTION GATE PASS"
+ },
+ "fails": []
+}

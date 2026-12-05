@@ -1,0 +1,156 @@
+{
+ "title": "In this town, the streetlights go out one at a time",
+ "profile": "horror",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "-6Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "At nine the street lamps go out one at a time. Doors lock at five to nine. Be inside before your lamp goes out.",
+ "keys": [
+  "lamp",
+  "lamps",
+  "nine",
+  "dark",
+  "counts",
+  "locked",
+  "footsteps",
+  "lantern",
+  "glowing",
+  "out"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff5f5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "me": {
+   "height_m": 1.45,
+   "look": {
+    "outfit": "3xnp5p8svd",
+    "hairModel": "11268431947"
+   },
+   "name": "me (narrator)",
+   "role": "big brother, careless tonight"
+  },
+  "juno": {
+   "height_m": 1.15,
+   "look": {
+    "outfit": "qd84s3gh36"
+   },
+   "name": "Juno",
+   "role": "his little sister, seven, counts everything"
+  },
+  "lamplighter": {
+   "height_m": 2.3,
+   "look": {
+    "outfit": "mkb74v6bbw"
+   },
+   "name": "the lamplighter",
+   "role": "tall figure under the last lamp"
+  }
+ },
+ "props": {
+  "lantern": {
+   "size_m": 0.45,
+   "start": {
+    "char": "lamplighter",
+    "socket": "handR"
+   }
+  },
+  "hat": {
+   "size_m": 0.5,
+   "start": {
+    "char": "lamplighter",
+    "socket": "head"
+   }
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Juno is seven and smaller than her big brother (1.15 m vs 1.45 m)",
+   "check": "taller",
+   "args": {
+    "a": "me",
+    "b": "juno",
+    "beats": [
+     3,
+     4
+    ],
+    "margin": 0.15
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "juno"
+    ],
+    "min_frames": 15
+   }
+  },
+  {
+   "id": "F2",
+   "claim": "The tall man is 2.3 m, taller than anyone in town",
+   "check": "height",
+   "args": {
+    "who": "lamplighter",
+    "m": 2.3,
+    "tol": 0.03,
+    "beats": [
+     11,
+     12
+    ]
+   },
+   "show": {
+    "subjects": [
+     "lamplighter"
+    ],
+    "min_frames": 15
+   }
+  },
+  {
+   "id": "F3",
+   "claim": "The lamps go out left to right (0, 1, 2, then 4) and by the turn only lamp 3, above the kids, is lit",
+   "check": "lamp_state",
+   "args": {
+    "beat": 10,
+    "off": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "on": [
+     3
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     4
+    ]
+   },
+   "skip_show": true
+  },
+  {
+   "id": "F4",
+   "claim": "At the end the lamp above their door goes out (the rule reaches them)",
+   "check": "lamp_state",
+   "args": {
+    "beat": 13,
+    "off": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "on": []
+   },
+   "skip_show": true
+  }
+ ]
+}

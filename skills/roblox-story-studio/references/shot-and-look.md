@@ -24,7 +24,7 @@ First 3 seconds: 2-3 changes and the rule on a person. The ending slows on purpo
 
 ## Camera
 
-Almost every shot creeps in 4-10% and eases out; about 1 in 10 punches in hard on the payoff, 1 in 10 pulls out; a third sit on a 2-9 degree roll; pans are small and flip direction. A push on a close-up is 8% at most: check the last frame still holds the whole head. Close-up: head about half the frame width, camera 7.2 studs away, 38-40 degree lens, aimed a little below the face. Low angle for power or fear, top-down for games, crowds and small lost things. While someone falls, hold wide and still.
+Almost every shot creeps in 4-10% and eases out; about 1 in 10 punches in hard on the payoff, 1 in 10 pulls out; (the v3.8 reference notes a 2-9 degree roll on a third of shots, but v3.8 itself caps roll at 5 and we never roll: see producer-playbook.md section 3); pans are small and flip direction. A push on a close-up is 8% at most: check the last frame still holds the whole head. Close-up: head about half the frame width, camera 7.2 studs away, 38-40 degree lens, aimed a little below the face. Low angle for power or fear, top-down for games, crowds and small lost things. While someone falls, hold wide and still.
 
 ## Captions
 

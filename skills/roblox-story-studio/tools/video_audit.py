@@ -58,7 +58,7 @@ def audit(path):
     motion = [float(np.mean([d[i] for i in range(x, min(y - 1, len(d))) if i not in cutidx] or [0])) for x, y in shots]
     band = f[:, int(H * 0.58):int(H * 0.74)]
     lum = band.mean(axis=3)
-    cap = ((lum > 215).mean(axis=(1, 2)) > 0.006) & ((lum < 60).mean(axis=(1, 2)) > 0.02)
+    cap = ((lum > 200).mean(axis=(1, 2)) > 0.006) & ((lum < 60).mean(axis=(1, 2)) > 0.02)
     a = audio(path)
     win = 800                                                   # 50 ms at 16 kHz
     rms = np.sqrt((a[: len(a) // win * win].reshape(-1, win) ** 2).mean(axis=1) + 1e-12)

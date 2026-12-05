@@ -12,9 +12,9 @@ export function makeBoxes(tl, worldSets = {}, visibleOnly = false) {   // visibl
     const out = {};
     const w = worldAt(f / tl.fps);   // landmarks of the current world act as static pseudo-characters ("statue")
     if (w && worldSets[w.id]) for (const [lid, L] of Object.entries(worldSets[w.id].landmarks)) {
-      const o = w.origin, cx = L.at[0] + o[0], cz = L.at[1] + o[2], hw = 4, top = L.topY + 0.8;
+      const o = w.origin, cx = L.at[0] + o[0], cz = L.at[1] + o[2], hw = L.hw ?? 4, top = L.topY + (L.hw ? 0.1 : 0.8);
       const bx = (y0, y1, hx = hw) => ({ min: { x: cx - hx, y: y0, z: cz - hx }, max: { x: cx + hx, y: y1, z: cz + hx } });
-      out[lid] = { full: bx(0, top), head: bx(L.topY - L.height_m * 0.24, L.topY + 0.3, 1.5), upper: bx(L.plinth_m + L.height_m * 0.4, top), stable: bx(0, top), facing: [0, 1], feet: [cx, 0, cz], landmark: true };
+      out[lid] = { full: bx(0, top), head: bx(L.topY - L.height_m * 0.24, L.topY + 0.3, Math.min(1.5, hw)), upper: bx(L.plinth_m + L.height_m * 0.4, top), stable: bx(0, top), facing: [0, 1], feet: [cx, 0, cz], landmark: true };
     }
     for (const [id, c] of Object.entries(chars)) {
       const st = sampleCharacter(tl, id, f / tl.fps); c.apply(st);

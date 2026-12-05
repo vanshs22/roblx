@@ -2,7 +2,7 @@
 // Errors block the render. Thresholds live in skills/roblox-story-studio/data/profiles.json (plan_gate, limits, banned_phrases).
 import { sampleCharacter } from '../src/timeline.js';
 const SZ = { wide: 0, landmark: 0, full: 1, medium: 2, face: 3 };
-export const deviceOf = (s, p) => s.device || (s.intent.move?.kind === 'snap' ? 'snap' : s.intent.move?.kind === 'push' ? 'push' : s.intent.move?.kind === 'pull' ? 'pull' : s.intent.move?.kind === 'grow' ? 'rise'
+export const deviceOf = (s, p) => s.device || (s.intent.move?.auto ? 'cut' : s.intent.move?.kind === 'snap' ? 'snap' : s.intent.move?.kind === 'push' ? 'push' : s.intent.move?.kind === 'pull' ? 'pull' : s.intent.move?.kind === 'grow' ? 'rise'
   : p && p.intent.subjects.join() === s.intent.subjects.join() ? (SZ[s.intent.size] > SZ[p.intent.size] ? 'punch' : 'recut') : 'cut');
 
 // How much the subject DOES in a shot (idle sway excluded): joint, root and scale travel, plus a small credit for a face swap.
@@ -23,6 +23,10 @@ export function c1(tl, beats, G, banned = [], limits = {}) {
   if (words(first) > limits.first_sentence_words_max) E('story_hook', `first sentence has ${words(first)} words (max ${limits.first_sentence_words_max}): a stranger must be able to repeat it`);
   if (words(last) > limits.last_sentence_words_max) E('story_ending', `last sentence has ${words(last)} words (max ${limits.last_sentence_words_max})`);
   for (const b of beats) for (const p of banned) if (b.line.toLowerCase().includes(p)) E('story_cliche', `"${p}" in "${b.line.slice(0, 40)}"`);
+  const stop = new Set('this that with from have they them then there their what when your into over just only even every each about would could should were been being than also very much more some such like make made'.split(' ')), content = l => new Set((l.toLowerCase().match(/[a-z']{4,}/g) || []).map(w => w.replace(/s$/, '')).filter(w => !stop.has(w)));
+  const a = content(beats[0].line), b = content(beats.at(-1).line); m.loop_words = [...a].filter(w => b.has(w));
+  if (!m.loop_words.length) W('no_loop', 'the last line shares no content word with the hook: a callback or a loop makes people replay and comment');
+  const pj = jobs.indexOf('payoff'); if (pj >= 0) { m.payoff_at = +(tl.beats[pj].t0 / D).toFixed(2); if (m.payoff_at < 0.55 || m.payoff_at > 0.92) W('arc', `the payoff starts at ${(m.payoff_at * 100).toFixed(0)} % of the film; twists that work land at 55-90 % (the references: about 70 %)`); }
   const peaks = tl.beats.filter(b => b.peak); m.peaks = peaks.length; if (peaks.length < G.peaks_min) E('story_peaks', `${peaks.length} beats flagged peak (min ${G.peaks_min}): mark the emotional high points so the edit can punch them`);
   for (const j of ['turn', 'payoff']) { const i = jobs.indexOf(j); if (i >= 0 && !tl.beats[i].peak) E('story_peaks', `the "${j}" beat (${i}) must be a peak`); }
   if (!tl.sfx.some(e => e.t <= G.early_event_s) && !S[0].intent.move?.kind?.startsWith('snap')) E('hook_event', `nothing happens in the first ${G.early_event_s} s (no sound effect, snap or effect): open on an event`);

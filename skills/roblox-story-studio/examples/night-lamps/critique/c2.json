@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Juno is seven and smaller than her big brother (1.15 m vs 1.45 m)",
+   "measured": {
+    "ok": true,
+    "evidence": "me is taller than juno by at least 30 cm"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + juno whole in frame for 57 frames in b4s1"
+   }
+  },
+  {
+   "id": "F2",
+   "claim": "The tall man is 2.3 m, taller than anyone in town",
+   "measured": {
+    "ok": true,
+    "evidence": "lamplighter measured within 0.0 % of 2.3 m on 232 frames"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "lamplighter whole in frame for 54 frames in b11s0"
+   }
+  },
+  {
+   "id": "F3",
+   "claim": "The lamps go out left to right (0, 1, 2, then 4) and by the turn only lamp 3, above the kids, is lit",
+   "measured": {
+    "ok": true,
+    "evidence": "at 51.8 s lamps 0,1,2,4 are dark, 3 lit; they go out in order 0 > 1 > 2 > 4"
+   },
+   "shown": null
+  },
+  {
+   "id": "F4",
+   "claim": "At the end the lamp above their door goes out (the rule reaches them)",
+   "measured": {
+    "ok": true,
+    "evidence": "at 66.7 s lamps 0,1,2,3,4 are dark,  lit"
+   },
+   "shown": null
+  }
+ ],
+ "failed": []
+}

@@ -48,7 +48,7 @@ who cannot say what just happened is the failure; a shot that is longer than nee
 - **Slide**: following a walk; never as decoration.
 - **Rise**: for a person who rises (the rocket).
 - **Low angle**: power, size, triumph. **Eye level**: honesty. **Wide**: place, groups, size comparison. **Two-shot**: a relationship.
-- **Never tilt (roll).** Never change camera side inside a line unless the line is cut there. Never move the camera in every shot:
+- **Never tilt (roll).** Never change camera side inside a line unless the line is cut there. (Superseded for the blockcine engine: the references move on nearly every shot, so every shot gets at least a 3.5 % push and still holds are the exception; see producer-playbook.md.) Older advice: never move the camera in every shot:
   a film where everything moves has no emphasis. The plan's `dolly` field sets each shot's move (`still`, `hold`, `push_slow`, `push`,
   `push_fast`, `pull_slow`, `pull`, `slide_left`, `slide_right`, `rise`); the studio patch removes the engine's random drift and roll.
 

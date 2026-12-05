@@ -73,6 +73,11 @@ export function shakeAt(tl, t) {
   let x = 0, y = 0; for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
   return [x, y];
 }
+// Level 0..1 of street lamp i at time t from tl.lamps [{i:number|'all', t0, t1, to}] (linear fade to `to`, later events build on earlier ones).
+export function lampLevel(tl, i, t) {
+  let lv = 1; for (const e of (tl.lamps || []).filter(e => e.i === 'all' || e.i === i).sort((a, b) => a.t0 - b.t0)) { if (t >= e.t1) lv = e.to; else if (t > e.t0) lv += (e.to - lv) * ((t - e.t0) / (e.t1 - e.t0)); }
+  return lv;
+}
 export function sampleCamera(tl, t) {
   const g = n => sampleTrack(tl.tracks[`cam.${n}`], t);
   return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35 };   // no roll channel exists on purpose
