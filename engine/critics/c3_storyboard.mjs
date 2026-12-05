@@ -35,7 +35,7 @@ export function c3(tl, set = {}) {
           if (size !== 'face' && size !== 'medium' && need.y0 < SAFE.bottom - 1e-6) E(shot, f, 'subject_cut', `${id} feet below the safe area (${need.y0.toFixed(2)})`);
           if (!I.crop && (size === 'face' || size === 'medium')) E(shot, f, 'cropped_subject', `${id} is cropped by the frame edge; set crop:true only for a deliberate close-up`);
           const ovs = overlapFraction(c, boxes, id); if (ovs > 0.3 && !I.allowOverlap) E(shot, f, 'hidden_subject', `${id} is ${(ovs * 100).toFixed(0)} % hidden behind another character`);
-          const bc = bodyClear(set, k.pos, e, id); if (bc < 0.75) E(shot, f, 'hidden_by_set', `${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`);
+          const bc = bodyClear(set, k.pos, e, id); if (bc < (I.cover ? 0.15 : 0.75)) E(shot, f, 'hidden_by_set', `${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind set pieces`);
                     const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
           const ang = Math.acos(Math.max(-1, Math.min(1, (e.facing[0] * v[0] + e.facing[1] * v[1]) / l))) * R2D;
           if (!I.back && ang > faceLimit(I, id) + 1e-6) E(shot, f, 'face_angle', `${id} faces ${ang.toFixed(0)} deg away from the camera`);

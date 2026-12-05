@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "read_time",
+   "msg": "1.1 s is short for 2 new element(s) (reading takes about 2.2 s)"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "read_time",
+   "msg": "1.8 s is short for 2 new element(s) (reading takes about 2.2 s)"
+  }
+ ],
+ "shots": 48,
+ "frames": 2230
+}

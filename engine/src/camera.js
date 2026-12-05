@@ -197,7 +197,7 @@ function followPath(intent, ctx, k, notes) {
 function bystanderFrames(frames, intent, ctx, fg) {
   const skip = new Set([...intent.subjects, ...fg]);
   for (let i = 0; i < frames.length; i += 2) { const k = frames[i], c = camFrame(k.pos, k.target, k.fov), boxes = ctx.boxesAt(k.f), by = partlyIn(c, boxes, skip); if (by) return by;
-    for (const id of intent.subjects) { const ov = overlapFraction(c, boxes, id), bc = bodyClear(ctx, k.pos, boxes[id], id); if (ov > 0.3 || bc < 0.75) { if (process.env.DBG) console.log('DBG', id, 'frame', k.f, 'overlap', ov.toFixed(2), 'clear', bc.toFixed(2), bodyClear.by); return id; } } }   // a subject hidden behind another character or a set piece
+    for (const id of intent.subjects) { const ov = overlapFraction(c, boxes, id), bc = bodyClear(ctx, k.pos, boxes[id], id); if (ov > 0.3 || bc < (intent.cover ? 0.15 : 0.75)) { if (process.env.DBG) console.log('DBG', id, 'frame', k.f, 'overlap', ov.toFixed(2), 'clear', bc.toFixed(2), bodyClear.by); return id; } } }   // a subject hidden behind another character or a set piece
   return null;
 }
 function validateFrames(frames, intent, ctx, fov) {
@@ -208,7 +208,7 @@ function validateFrames(frames, intent, ctx, fov) {
     for (const id of intent.subjects) { const e = boxes[id]; if (!e.head) continue;
       const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2];
       if (e.facing && !intent.back) { const a = faceAngleDeg(e.facing, hc, pos), lim = faceLimit(intent, id); if (a > lim) return [`${id} face is ${a.toFixed(0)} deg off the camera at frame ${frames[i].f} (limit ${lim})`]; }
-      const o = id === intent.subjects[0] ? occluded(ctx, pos, hc, id, boxes) : occluded({ colliders: ctx.colliders }, pos, hc, id, {}); if (o) return [`${o} blocks the view of ${id} at frame ${frames[i].f}`]; }
+      const o = id === intent.subjects[0] ? occluded(ctx, pos, hc, id, boxes) : occluded({ colliders: ctx.colliders }, pos, hc, id, {}); if (o && !intent.cover) return [`${o} blocks the view of ${id} at frame ${frames[i].f}`]; }
   }
   return why;
 }
@@ -224,8 +224,8 @@ function validatePose(pose, intent, ctx, all, S, fg, size) {
     for (const id of intent.subjects) {
       const e = boxes[id], hc = e.head ? [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2] : null;
       if (hc && e.facing && !intent.back) { const lim2 = faceLimit(intent, id), a = faceAngleDeg(e.facing, hc, pose.pos); if (a > lim2) { why.push(`${id} face is ${a.toFixed(0)} deg off the camera (limit ${lim2})`); break; } }
-      const bc = bodyClear(ctx, pose.pos, e, id); if (bc < 0.75) { why.push(`${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind ${bodyClear.by}`); break; }
-      if (hc) { const o = id === intent.subjects[0] ? occluded(ctx, pose.pos, hc, id, boxes) : occluded({ colliders: ctx.colliders }, pose.pos, hc, id, {}); if (o) { why.push(`${o} blocks the view of ${id}`); break; } }
+      const bc = bodyClear(ctx, pose.pos, e, id); if (bc < (intent.cover ? 0.15 : 0.75)) { why.push(`${id} is ${(100 - bc * 100).toFixed(0)} % hidden behind ${bodyClear.by}`); break; }
+      if (hc) { const o = id === intent.subjects[0] ? occluded(ctx, pose.pos, hc, id, boxes) : occluded({ colliders: ctx.colliders }, pose.pos, hc, id, {}); if (o && !intent.cover) { why.push(`${o} blocks the view of ${id}`); break; } }
     }
     if (why.length) break;
   }

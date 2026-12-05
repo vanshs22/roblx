@@ -1,0 +1,1157 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 73.6,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "In this town, the streetlights go out one at a time, and you must be inside before yours does.",
+   "start": 0,
+   "end": 5.45,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.1,
+     "end": 0.274
+    },
+    {
+     "word": "this",
+     "start": 0.285,
+     "end": 0.47
+    },
+    {
+     "word": "town",
+     "start": 0.482,
+     "end": 0.875
+    },
+    {
+     "word": "the",
+     "start": 1.072,
+     "end": 1.153
+    },
+    {
+     "word": "streetlights",
+     "start": 1.165,
+     "end": 1.755
+    },
+    {
+     "word": "go",
+     "start": 1.767,
+     "end": 1.917
+    },
+    {
+     "word": "out",
+     "start": 1.929,
+     "end": 2.079
+    },
+    {
+     "word": "one",
+     "start": 2.091,
+     "end": 2.218
+    },
+    {
+     "word": "at",
+     "start": 2.23,
+     "end": 2.311
+    },
+    {
+     "word": "a",
+     "start": 2.322,
+     "end": 2.38
+    },
+    {
+     "word": "time",
+     "start": 2.392,
+     "end": 2.808
+    },
+    {
+     "word": "and",
+     "start": 3.156,
+     "end": 3.248
+    },
+    {
+     "word": "you",
+     "start": 3.271,
+     "end": 3.329
+    },
+    {
+     "word": "must",
+     "start": 3.341,
+     "end": 3.549
+    },
+    {
+     "word": "be",
+     "start": 3.561,
+     "end": 3.642
+    },
+    {
+     "word": "inside",
+     "start": 3.653,
+     "end": 4.151
+    },
+    {
+     "word": "before",
+     "start": 4.162,
+     "end": 4.463
+    },
+    {
+     "word": "yours",
+     "start": 4.475,
+     "end": 4.707
+    },
+    {
+     "word": "does",
+     "start": 4.718,
+     "end": 5.1
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "At nine o'clock, the first lamp goes dark. Then the next. Then the next.",
+   "start": 5.61,
+   "end": 10.94,
+   "words": [
+    {
+     "word": "At",
+     "start": 5.71,
+     "end": 5.907
+    },
+    {
+     "word": "nine",
+     "start": 5.918,
+     "end": 6.15
+    },
+    {
+     "word": "o'clock",
+     "start": 6.161,
+     "end": 6.636
+    },
+    {
+     "word": "the",
+     "start": 6.867,
+     "end": 6.983
+    },
+    {
+     "word": "first",
+     "start": 6.995,
+     "end": 7.423
+    },
+    {
+     "word": "lamp",
+     "start": 7.435,
+     "end": 7.759
+    },
+    {
+     "word": "goes",
+     "start": 7.77,
+     "end": 8.059
+    },
+    {
+     "word": "dark",
+     "start": 8.071,
+     "end": 8.523
+    },
+    {
+     "word": "Then",
+     "start": 8.854,
+     "end": 9.063
+    },
+    {
+     "word": "the",
+     "start": 9.074,
+     "end": 9.132
+    },
+    {
+     "word": "next",
+     "start": 9.144,
+     "end": 9.56
+    },
+    {
+     "word": "Then",
+     "start": 9.896,
+     "end": 10.104
+    },
+    {
+     "word": "the",
+     "start": 10.116,
+     "end": 10.174
+    },
+    {
+     "word": "next",
+     "start": 10.185,
+     "end": 10.602
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "cost",
+   "text": "So every door in town locks at five to nine. Nobody has ever seen what walks in the dark.",
+   "start": 11.1,
+   "end": 16.69,
+   "words": [
+    {
+     "word": "So",
+     "start": 11.2,
+     "end": 11.513
+    },
+    {
+     "word": "every",
+     "start": 11.547,
+     "end": 11.848
+    },
+    {
+     "word": "door",
+     "start": 11.86,
+     "end": 12.149
+    },
+    {
+     "word": "in",
+     "start": 12.161,
+     "end": 12.265
+    },
+    {
+     "word": "town",
+     "start": 12.276,
+     "end": 12.577
+    },
+    {
+     "word": "locks",
+     "start": 12.589,
+     "end": 12.867
+    },
+    {
+     "word": "at",
+     "start": 12.878,
+     "end": 12.994
+    },
+    {
+     "word": "five",
+     "start": 13.006,
+     "end": 13.249
+    },
+    {
+     "word": "to",
+     "start": 13.26,
+     "end": 13.341
+    },
+    {
+     "word": "nine",
+     "start": 13.353,
+     "end": 13.723
+    },
+    {
+     "word": "Nobody",
+     "start": 14.055,
+     "end": 14.495
+    },
+    {
+     "word": "has",
+     "start": 14.507,
+     "end": 14.692
+    },
+    {
+     "word": "ever",
+     "start": 14.726,
+     "end": 14.958
+    },
+    {
+     "word": "seen",
+     "start": 14.969,
+     "end": 15.282
+    },
+    {
+     "word": "what",
+     "start": 15.294,
+     "end": 15.467
+    },
+    {
+     "word": "walks",
+     "start": 15.479,
+     "end": 15.745
+    },
+    {
+     "word": "in",
+     "start": 15.757,
+     "end": 15.814
+    },
+    {
+     "word": "the",
+     "start": 15.826,
+     "end": 15.895
+    },
+    {
+     "word": "dark",
+     "start": 15.907,
+     "end": 16.347
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "juno",
+   "text": "My little sister Juno is seven. She counts everything out loud.",
+   "start": 16.85,
+   "end": 20.98,
+   "words": [
+    {
+     "word": "My",
+     "start": 16.95,
+     "end": 17.158
+    },
+    {
+     "word": "little",
+     "start": 17.17,
+     "end": 17.413
+    },
+    {
+     "word": "sister",
+     "start": 17.425,
+     "end": 17.725
+    },
+    {
+     "word": "Juno",
+     "start": 17.737,
+     "end": 18.073
+    },
+    {
+     "word": "is",
+     "start": 18.084,
+     "end": 18.223
+    },
+    {
+     "word": "seven",
+     "start": 18.235,
+     "end": 18.698
+    },
+    {
+     "word": "She",
+     "start": 19.03,
+     "end": 19.25
+    },
+    {
+     "word": "counts",
+     "start": 19.261,
+     "end": 19.55
+    },
+    {
+     "word": "everything",
+     "start": 19.678,
+     "end": 20.094
+    },
+    {
+     "word": "out",
+     "start": 20.106,
+     "end": 20.233
+    },
+    {
+     "word": "loud",
+     "start": 20.245,
+     "end": 20.638
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "want",
+   "text": "Tonight I said, five more minutes at the park. That was my mistake.",
+   "start": 21.14,
+   "end": 25.63,
+   "words": [
+    {
+     "word": "Tonight",
+     "start": 21.24,
+     "end": 21.645
+    },
+    {
+     "word": "I",
+     "start": 21.657,
+     "end": 21.738
+    },
+    {
+     "word": "said",
+     "start": 21.749,
+     "end": 22.143
+    },
+    {
+     "word": "five",
+     "start": 22.316,
+     "end": 22.687
+    },
+    {
+     "word": "more",
+     "start": 22.698,
+     "end": 22.918
+    },
+    {
+     "word": "minutes",
+     "start": 22.93,
+     "end": 23.242
+    },
+    {
+     "word": "at",
+     "start": 23.254,
+     "end": 23.323
+    },
+    {
+     "word": "the",
+     "start": 23.335,
+     "end": 23.416
+    },
+    {
+     "word": "park",
+     "start": 23.428,
+     "end": 23.879
+    },
+    {
+     "word": "That",
+     "start": 24.211,
+     "end": 24.431
+    },
+    {
+     "word": "was",
+     "start": 24.442,
+     "end": 24.581
+    },
+    {
+     "word": "my",
+     "start": 24.593,
+     "end": 24.709
+    },
+    {
+     "word": "mistake",
+     "start": 24.72,
+     "end": 25.276
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "crisis",
+   "text": "The first lamp went out. We were four streets from home.",
+   "start": 25.79,
+   "end": 29.44,
+   "words": [
+    {
+     "word": "The",
+     "start": 25.89,
+     "end": 26.075
+    },
+    {
+     "word": "first",
+     "start": 26.087,
+     "end": 26.457
+    },
+    {
+     "word": "lamp",
+     "start": 26.469,
+     "end": 26.781
+    },
+    {
+     "word": "went",
+     "start": 26.793,
+     "end": 26.955
+    },
+    {
+     "word": "out",
+     "start": 26.966,
+     "end": 27.267
+    },
+    {
+     "word": "We",
+     "start": 27.599,
+     "end": 27.808
+    },
+    {
+     "word": "were",
+     "start": 27.819,
+     "end": 27.958
+    },
+    {
+     "word": "four",
+     "start": 27.97,
+     "end": 28.236
+    },
+    {
+     "word": "streets",
+     "start": 28.247,
+     "end": 28.595
+    },
+    {
+     "word": "from",
+     "start": 28.606,
+     "end": 28.734
+    },
+    {
+     "word": "home",
+     "start": 28.745,
+     "end": 29.092
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "try1",
+   "text": "I ran. Another lamp died ahead of us.",
+   "start": 29.6,
+   "end": 32.65,
+   "words": [
+    {
+     "word": "I",
+     "start": 29.7,
+     "end": 29.908
+    },
+    {
+     "word": "ran",
+     "start": 29.92,
+     "end": 30.337
+    },
+    {
+     "word": "Another",
+     "start": 30.668,
+     "end": 31.074
+    },
+    {
+     "word": "lamp",
+     "start": 31.085,
+     "end": 31.398
+    },
+    {
+     "word": "died",
+     "start": 31.409,
+     "end": 31.641
+    },
+    {
+     "word": "ahead",
+     "start": 31.664,
+     "end": 31.872
+    },
+    {
+     "word": "of",
+     "start": 31.884,
+     "end": 31.965
+    },
+    {
+     "word": "us",
+     "start": 31.976,
+     "end": 32.3
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "try2",
+   "text": "I knocked on every door. Every door stayed locked.",
+   "start": 32.81,
+   "end": 36.48,
+   "words": [
+    {
+     "word": "I",
+     "start": 32.91,
+     "end": 33.084
+    },
+    {
+     "word": "knocked",
+     "start": 33.095,
+     "end": 33.442
+    },
+    {
+     "word": "on",
+     "start": 33.454,
+     "end": 33.604
+    },
+    {
+     "word": "every",
+     "start": 33.709,
+     "end": 33.929
+    },
+    {
+     "word": "door",
+     "start": 33.94,
+     "end": 34.334
+    },
+    {
+     "word": "Every",
+     "start": 34.666,
+     "end": 35.013
+    },
+    {
+     "word": "door",
+     "start": 35.024,
+     "end": 35.395
+    },
+    {
+     "word": "stayed",
+     "start": 35.406,
+     "end": 35.73
+    },
+    {
+     "word": "locked",
+     "start": 35.742,
+     "end": 36.135
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "try3",
+   "text": "I dragged Juno behind the flower crates. We crouched low. Then I heard footsteps. Slow ones.",
+   "start": 36.64,
+   "end": 43.41,
+   "words": [
+    {
+     "word": "I",
+     "start": 36.74,
+     "end": 36.914
+    },
+    {
+     "word": "dragged",
+     "start": 36.925,
+     "end": 37.33
+    },
+    {
+     "word": "Juno",
+     "start": 37.342,
+     "end": 37.712
+    },
+    {
+     "word": "behind",
+     "start": 37.724,
+     "end": 38.071
+    },
+    {
+     "word": "the",
+     "start": 38.083,
+     "end": 38.152
+    },
+    {
+     "word": "flower",
+     "start": 38.164,
+     "end": 38.499
+    },
+    {
+     "word": "crates",
+     "start": 38.511,
+     "end": 39.02
+    },
+    {
+     "word": "We",
+     "start": 39.352,
+     "end": 39.549
+    },
+    {
+     "word": "crouched",
+     "start": 39.56,
+     "end": 40
+    },
+    {
+     "word": "low",
+     "start": 40.012,
+     "end": 40.336
+    },
+    {
+     "word": "Then",
+     "start": 40.671,
+     "end": 40.891
+    },
+    {
+     "word": "I",
+     "start": 40.903,
+     "end": 40.984
+    },
+    {
+     "word": "heard",
+     "start": 40.996,
+     "end": 41.227
+    },
+    {
+     "word": "footsteps",
+     "start": 41.239,
+     "end": 41.852
+    },
+    {
+     "word": "Slow",
+     "start": 42.188,
+     "end": 42.604
+    },
+    {
+     "word": "ones",
+     "start": 42.616,
+     "end": 43.079
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "push",
+   "text": "Juno squeezed my hand. Don't run, she whispered. Count the lamps.",
+   "start": 43.57,
+   "end": 48.49,
+   "words": [
+    {
+     "word": "Juno",
+     "start": 43.67,
+     "end": 44.098
+    },
+    {
+     "word": "squeezed",
+     "start": 44.121,
+     "end": 44.584
+    },
+    {
+     "word": "my",
+     "start": 44.596,
+     "end": 44.7
+    },
+    {
+     "word": "hand",
+     "start": 44.712,
+     "end": 45.209
+    },
+    {
+     "word": "Don't",
+     "start": 45.541,
+     "end": 45.819
+    },
+    {
+     "word": "run",
+     "start": 45.831,
+     "end": 46.166
+    },
+    {
+     "word": "she",
+     "start": 46.213,
+     "end": 46.386
+    },
+    {
+     "word": "whispered",
+     "start": 46.398,
+     "end": 46.953
+    },
+    {
+     "word": "Count",
+     "start": 47.289,
+     "end": 47.544
+    },
+    {
+     "word": "the",
+     "start": 47.555,
+     "end": 47.648
+    },
+    {
+     "word": "lamps",
+     "start": 47.659,
+     "end": 48.134
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "turn",
+   "text": "So I counted. Four lamps out. One still glowing. Right above us.",
+   "start": 48.65,
+   "end": 53.74,
+   "words": [
+    {
+     "word": "So",
+     "start": 48.75,
+     "end": 49.016
+    },
+    {
+     "word": "I",
+     "start": 49.028,
+     "end": 49.097
+    },
+    {
+     "word": "counted",
+     "start": 49.109,
+     "end": 49.56
+    },
+    {
+     "word": "Four",
+     "start": 49.892,
+     "end": 50.124
+    },
+    {
+     "word": "lamps",
+     "start": 50.135,
+     "end": 50.436
+    },
+    {
+     "word": "out",
+     "start": 50.448,
+     "end": 50.725
+    },
+    {
+     "word": "One",
+     "start": 51.061,
+     "end": 51.408
+    },
+    {
+     "word": "still",
+     "start": 51.42,
+     "end": 51.709
+    },
+    {
+     "word": "glowing",
+     "start": 51.721,
+     "end": 52.207
+    },
+    {
+     "word": "Right",
+     "start": 52.543,
+     "end": 52.786
+    },
+    {
+     "word": "above",
+     "start": 52.797,
+     "end": 53.04
+    },
+    {
+     "word": "us",
+     "start": 53.052,
+     "end": 53.387
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "payoff",
+   "text": "A tall man stood under it. Hat low. A lantern in his hand.",
+   "start": 53.9,
+   "end": 58.44,
+   "words": [
+    {
+     "word": "A",
+     "start": 54,
+     "end": 54.174
+    },
+    {
+     "word": "tall",
+     "start": 54.185,
+     "end": 54.509
+    },
+    {
+     "word": "man",
+     "start": 54.521,
+     "end": 54.822
+    },
+    {
+     "word": "stood",
+     "start": 54.833,
+     "end": 55.065
+    },
+    {
+     "word": "under",
+     "start": 55.076,
+     "end": 55.273
+    },
+    {
+     "word": "it",
+     "start": 55.285,
+     "end": 55.458
+    },
+    {
+     "word": "Hat",
+     "start": 55.79,
+     "end": 56.056
+    },
+    {
+     "word": "low",
+     "start": 56.068,
+     "end": 56.392
+    },
+    {
+     "word": "A",
+     "start": 56.728,
+     "end": 56.901
+    },
+    {
+     "word": "lantern",
+     "start": 56.913,
+     "end": 57.364
+    },
+    {
+     "word": "in",
+     "start": 57.376,
+     "end": 57.445
+    },
+    {
+     "word": "his",
+     "start": 57.457,
+     "end": 57.561
+    },
+    {
+     "word": "hand",
+     "start": 57.573,
+     "end": 58.093
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "answer",
+   "text": "The lamps weren't going out. He was carrying them, so nobody walks home in the dark.",
+   "start": 58.6,
+   "end": 63.64,
+   "words": [
+    {
+     "word": "The",
+     "start": 58.7,
+     "end": 58.908
+    },
+    {
+     "word": "lamps",
+     "start": 58.92,
+     "end": 59.313
+    },
+    {
+     "word": "weren't",
+     "start": 59.325,
+     "end": 59.522
+    },
+    {
+     "word": "going",
+     "start": 59.533,
+     "end": 59.788
+    },
+    {
+     "word": "out",
+     "start": 59.8,
+     "end": 60.124
+    },
+    {
+     "word": "He",
+     "start": 60.456,
+     "end": 60.652
+    },
+    {
+     "word": "was",
+     "start": 60.664,
+     "end": 60.814
+    },
+    {
+     "word": "carrying",
+     "start": 60.826,
+     "end": 61.254
+    },
+    {
+     "word": "them",
+     "start": 61.266,
+     "end": 61.52
+    },
+    {
+     "word": "so",
+     "start": 61.601,
+     "end": 61.752
+    },
+    {
+     "word": "nobody",
+     "start": 61.763,
+     "end": 62.168
+    },
+    {
+     "word": "walks",
+     "start": 62.18,
+     "end": 62.458
+    },
+    {
+     "word": "home",
+     "start": 62.469,
+     "end": 62.689
+    },
+    {
+     "word": "in",
+     "start": 62.701,
+     "end": 62.77
+    },
+    {
+     "word": "the",
+     "start": 62.782,
+     "end": 62.851
+    },
+    {
+     "word": "dark",
+     "start": 62.863,
+     "end": 63.303
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "door",
+   "text": "He walked us to our door. He tipped his hat. And the lamp above us went out.",
+   "start": 63.8,
+   "end": 68.72,
+   "words": [
+    {
+     "word": "He",
+     "start": 63.9,
+     "end": 64.097
+    },
+    {
+     "word": "walked",
+     "start": 64.108,
+     "end": 64.386
+    },
+    {
+     "word": "us",
+     "start": 64.398,
+     "end": 64.537
+    },
+    {
+     "word": "to",
+     "start": 64.548,
+     "end": 64.664
+    },
+    {
+     "word": "our",
+     "start": 64.675,
+     "end": 64.803
+    },
+    {
+     "word": "door",
+     "start": 64.814,
+     "end": 65.208
+    },
+    {
+     "word": "He",
+     "start": 65.54,
+     "end": 65.725
+    },
+    {
+     "word": "tipped",
+     "start": 65.737,
+     "end": 65.991
+    },
+    {
+     "word": "his",
+     "start": 66.003,
+     "end": 66.13
+    },
+    {
+     "word": "hat",
+     "start": 66.142,
+     "end": 66.512
+    },
+    {
+     "word": "And",
+     "start": 66.848,
+     "end": 67.033
+    },
+    {
+     "word": "the",
+     "start": 67.044,
+     "end": 67.149
+    },
+    {
+     "word": "lamp",
+     "start": 67.16,
+     "end": 67.392
+    },
+    {
+     "word": "above",
+     "start": 67.403,
+     "end": 67.681
+    },
+    {
+     "word": "us",
+     "start": 67.693,
+     "end": 67.878
+    },
+    {
+     "word": "went",
+     "start": 67.889,
+     "end": 68.028
+    },
+    {
+     "word": "out",
+     "start": 68.04,
+     "end": 68.364
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "id": "button",
+   "text": "Tonight it's my turn to carry the lantern. The first streetlight just went out.",
+   "start": 68.88,
+   "end": 73.44,
+   "words": [
+    {
+     "word": "Tonight",
+     "start": 68.98,
+     "end": 69.455
+    },
+    {
+     "word": "it's",
+     "start": 69.478,
+     "end": 69.605
+    },
+    {
+     "word": "my",
+     "start": 69.617,
+     "end": 69.732
+    },
+    {
+     "word": "turn",
+     "start": 69.744,
+     "end": 70.056
+    },
+    {
+     "word": "to",
+     "start": 70.068,
+     "end": 70.137
+    },
+    {
+     "word": "carry",
+     "start": 70.149,
+     "end": 70.438
+    },
+    {
+     "word": "the",
+     "start": 70.45,
+     "end": 70.554
+    },
+    {
+     "word": "lantern",
+     "start": 70.566,
+     "end": 71.098
+    },
+    {
+     "word": "The",
+     "start": 71.43,
+     "end": 71.604
+    },
+    {
+     "word": "first",
+     "start": 71.615,
+     "end": 71.916
+    },
+    {
+     "word": "streetlight",
+     "start": 71.928,
+     "end": 72.379
+    },
+    {
+     "word": "just",
+     "start": 72.391,
+     "end": 72.645
+    },
+    {
+     "word": "went",
+     "start": 72.657,
+     "end": 72.784
+    },
+    {
+     "word": "out",
+     "start": 72.796,
+     "end": 73.085
+    }
+   ]
+  }
+ ]
+}

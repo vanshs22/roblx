@@ -36,7 +36,7 @@ export function armReach(tracks, id, side, point, t) {
 }
 export function armRelease(tracks, id, side, t, dur = 0.3) { const w = `${id}.ikwt.hand${side}`; push(tracks, w, [{ t, v: cur(tracks, w, t, 1), e: 'inOutSine' }, { t: t + dur, v: 0 }]); }
 export function bodyPose(tracks, id, name, t, dur = ANT + ACT) {
-  const p = poses.body[name]; if (!p) throw new Error(`unknown body pose "${name}"`);
+  const p = typeof name === 'string' ? poses.body[name] : name; if (!p) throw new Error(`unknown body pose "${name}"`);   // a pose object is a stance-merged pose from the compiler
   for (const j of ['chest', 'neck', 'hipL', 'hipR']) { const n = `${id}.j.${j}`; push(tracks, n, [{ t, v: cur(tracks, n, t, [0, 0, 0]), e: 'inOutCubic' }, { t: t + dur, v: p[j] || [0, 0, 0] }]); }
   const py = `${id}.pelvisY`; push(tracks, py, [{ t, v: cur(tracks, py, t, LEG), e: 'inOutCubic' }, { t: t + dur, v: p.pelvisY }]);
   return t + dur;
@@ -61,17 +61,17 @@ export function grow(tracks, id, toScale, t, dur) {
 
 // ---------------- walking: rigid legs as pendulums; each foot lands, stays exactly where it landed, and lifts a stride later ----------------
 // d = distance the body has travelled along the path. A foot landing at F is planted while the body is within q/2 of F.
-export function planWalk({ id, from, to, t0, speed = 1.4, u }) {
-  const dx = to[0] - from[0], dz = to[1] - from[1], D = Math.hypot(dx, dz), L = LEG * u, qn = 1.9 * u;
+export function planWalk({ id, from, to, t0, speed = 1.4, u, run = false }) {
+  const dx = to[0] - from[0], dz = to[1] - from[1], D = Math.hypot(dx, dz), L = LEG * u, qn = (run ? 2.3 : 1.9) * u;
   if (D < 1.2 * qn) throw new Error(`walk of ${D.toFixed(2)} m is shorter than ${(1.2 * qn).toFixed(2)} m: use a shuffle or a turn instead`);
-  const n = Math.max(2, Math.round(D / qn) + 1), q = D / (n - 1), m = q / 2;
-  if (m / L > 0.62) throw new Error('stride too long for the leg');
+  const n = run ? Math.max(2, Math.ceil(D / (1.05 * qn)) + 1) : Math.max(2, Math.round(D / qn) + 1), q = D / (n - 1), m = q / 2;   // a run never needs a stride longer than the leg
+  if (m / L > 0.62) throw new Error(`stride too long for the leg: ${id} walks ${D.toFixed(2)} m with a ${q.toFixed(2)} m stride (leg ${L.toFixed(2)} m)`);
   const F = [], land = [], lift = [], prev = [];
   for (let j = 1; j <= n; j++) {
     F[j] = j < n ? j * q : D; land[j] = j < n ? F[j] - m : D; lift[j] = j === 1 ? 0 : j === 2 ? m : F[j - 2] + m; prev[j] = j <= 2 ? 0 : F[j - 2];
   }
   const ta = Math.min(0.4, D / speed / 3), T = D / speed + ta;
-  return { id, from, to, t0, t1: t0 + T, D, dir: Math.atan2(dx, dz), q, m, n, F, land, lift, prev, ta, T, speed, u, L };
+  return { id, run, from, to, t0, t1: t0 + T, D, dir: Math.atan2(dx, dz), q, m, n, F, land, lift, prev, ta, T, speed, u, L };
 }
 export function walkDist(w, t) {   // trapezoid velocity profile
   const x = Math.min(Math.max(t - w.t0, 0), w.T), { ta, T, speed: v } = w;

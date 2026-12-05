@@ -52,8 +52,10 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
   if (walk) {
     const f = walkFrame(walk, t); pos = f.pos; ry = f.rotY; pelvisY = f.pelvisY;   // heading is held during the walk so planted feet cannot be swept sideways
     joints.hipL = [-f.hip.L, 0, 0]; joints.hipR = [-f.hip.R, 0, 0];
-    if (!joints.shoulderL) joints.shoulderL = [f.arm.L, 0, 0.06]; if (!joints.shoulderR) joints.shoulderR = [f.arm.R, 0, -0.06];
-    if (!joints.chest) joints.chest = [0.04, f.twist, 0]; if (!joints.neck) joints.neck = [0, -f.twist * 0.6, 0];
+    const rk = walk.run ? 1.8 : 1;   // a run pumps the arms harder and leans the chest into it
+    if (!joints.shoulderL) joints.shoulderL = [f.arm.L * rk, 0, 0.06]; if (!joints.shoulderR) joints.shoulderR = [f.arm.R * rk, 0, -0.06];
+    if (walk.run) { joints.chest = [0.3, f.twist, 0]; joints.neck = [-0.15, -f.twist * 0.6, 0]; joints.shoulderL = [f.arm.L * rk, 0, 0.06]; joints.shoulderR = [f.arm.R * rk, 0, -0.06]; }
+    else { if (!joints.chest) joints.chest = [0.04, f.twist, 0]; if (!joints.neck) joints.neck = [0, -f.twist * 0.6, 0]; }
   }
   for (const side of ['L', 'R']) {                               // hands: a world target wins over a character-local one (studs)
     const wt = get(`ikwt.hand${side}`) ?? 0, world = get(`ikworld.hand${side}`), local = get(`ik.hand${side}`);
@@ -62,6 +64,7 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
   if (idle) {   // idle life: weight shift, head drift, arm sway. Additive, tiny, so keyed gestures sit on top and nobody is a statue.
     const ph = (hash(id) % 628) / 100, s = Math.sin, k = 1 - Math.min(1, Math.max(get('ikwt.handL') ?? 0, get('ikwt.handR') ?? 0)), add = (j, v) => { joints[j] = (joints[j] || [0, 0, 0]).map((x, i) => x + k * v[i]); };   // k: a hand aimed at a world point must land exactly, so idle fades out
     add('chest', [0.03 * s(t * 1.9 + ph), 0.06 * s(t * 0.9 + ph * 2), 0.025 * s(t * 1.3 + ph)]); add('neck', [0.035 * s(t * 1.5 + ph * 3), 0.14 * s(t * 0.7 + ph), 0.03 * s(t * 1.1 + ph)]);
+    const fear = get('fear') ?? 0; if (fear > 0.01) { add('neck', [0.04 * fear * s(t * 1.6 + ph), 0.32 * fear * s(t * 0.9 + ph * 3), 0]); }   // a hiding character trembles and scans
     if (!walk) { add('shoulderL', [0.06 * s(t * 1.7 + ph), 0, 0.03 * (1 + s(t * 1.1 + ph))]); add('shoulderR', [0.06 * s(t * 1.7 + ph + 1), 0, -0.03 * (1 + s(t * 1.1 + ph + 2))]); }
   }
   pos = [pos[0], pos[1] + lift, pos[2]];

@@ -1,0 +1,27 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "facts": [
+  {
+   "who": "me",
+   "behind": "flower_crates",
+   "span": [
+    38.762029094250835,
+    58.4
+   ],
+   "hidden": 0.6,
+   "crouched": 1
+  },
+  {
+   "who": "juno",
+   "behind": "flower_crates",
+   "span": [
+    38.0982703499395,
+    58.4
+   ],
+   "hidden": 0.64,
+   "crouched": 1
+  }
+ ]
+}

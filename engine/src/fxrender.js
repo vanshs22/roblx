@@ -43,7 +43,7 @@ export class FxRenderer {
     this.leaves.instanceMatrix.needsUpdate = true; if (this.leaves.instanceColor) this.leaves.instanceColor.needsUpdate = true;
     // props
     const landmarks = this.set?.landmarks || {}, res = this.resolver(chars, landmarks), propPos = {};
-    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; m.visible = true; m.position.set(...s.pos); m.rotation.y = s.spin; m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }
+    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; m.visible = !(this.hidden || []).includes(s.stage.parent?.char); m.position.set(...s.pos); m.rotation.y = s.spin; m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }
     const at = (e) => e.follow ? (tt) => propState(tl, e.follow, tt, res).pos : null;
     // bursts, trails -> sprite pool
     let n = 0; const put = (p, tex, size, color, alpha) => { const sp = this.sprites[n++]; if (!sp) return; sp.visible = true; sp.position.set(...p.p ?? p); sp.scale.setScalar(size); sp.material.map = tex; sp.material.color.setHex(color); sp.material.opacity = alpha; sp.material.needsUpdate = false; };

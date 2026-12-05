@@ -17,6 +17,7 @@ const KIND = {
   rise: (t) => Math.sin(2 * Math.PI * (180 * t + 220 * t * t)) * Math.min(1, t / 0.08) * Math.max(0, 1 - t / 1.8) * 0.5 + rnd() * 0.12 * Math.min(1, t * 3) * Math.max(0, 1 - t / 1.8),
 };
 KIND.whoosh = (t) => rnd() * Math.sin(Math.PI * Math.min(1, t / 0.4)) ** 2 * 0.9;   // air swell under a snap zoom or a whip
+KIND.rustle = (t) => rnd() * Math.sin(Math.PI * Math.min(1, t / 0.3)) ** 2 * 0.35;   // cloth and gravel when someone drops behind cover
 KIND.hit = (t) => Math.sin(2 * Math.PI * (75 - 35 * t) * t) * env(t, 0.002, 0.12) * 1.5 + rnd() * env(t, 0.001, 0.05) * 0.9;   // under a flash or a shake
 KIND.thump = t => Math.sin(2 * Math.PI * (58 - 14 * t) * t) * env(t, 0.004, 0.09);
 KIND.heartbeat = t => KIND.thump(t) * 1.3 + (t > 0.2 ? KIND.thump(t - 0.2) * 0.9 : 0);   // lub-dub
@@ -24,7 +25,7 @@ KIND.stinger = t => ([220, 233, 311, 466, 659].reduce((s, f, k) => s + Math.sin(
 KIND.creak = t => (Math.sin(2 * Math.PI * (170 + 70 * Math.sin(2 * Math.PI * 6 * t) + 40 * t) * t) * 0.35 + rnd() * 0.18) * Math.sin(Math.PI * Math.min(1, t / 0.9)) ** 1.5;
 // real CC0 recordings (assets/sfx/credits.json): drip, thunder, hiss
 const WAV = {}; for (const n of ['drip', 'thunder', 'hiss']) { const f = new URL(`../assets/sfx/${n}.wav`, import.meta.url).pathname; if (fs.existsSync(f)) WAV[n] = decode(f); }
-const FN = { thump: KIND.thump, heartbeat: KIND.heartbeat, stinger: KIND.stinger, creak: KIND.creak, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, (t, i) => a[i] ?? 0])), whoosh: KIND.whoosh, hit: KIND.hit, pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { thump: 0.3, heartbeat: 0.6, stinger: 1.4, creak: 1.0, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, a.length / SR])), whoosh: 0.45, hit: 0.45, pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
+const FN = { thump: KIND.thump, heartbeat: KIND.heartbeat, stinger: KIND.stinger, creak: KIND.creak, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, (t, i) => a[i] ?? 0])), whoosh: KIND.whoosh, rustle: KIND.rustle, hit: KIND.hit, pop: KIND.pop, sparkle: KIND.sparkle, poof: KIND.poof, thud: KIND.thud, ding: KIND.ding, rise: KIND.rise }, LEN = { rustle: 0.3, thump: 0.3, heartbeat: 0.6, stinger: 1.4, creak: 1.0, ...Object.fromEntries(Object.entries(WAV).map(([n, a]) => [n, a.length / SR])), whoosh: 0.45, hit: 0.45, pop: 0.25, sparkle: 0.9, poof: 0.6, thud: 0.35, ding: 1.4, rise: 1.9 };
 sfx.fill(0); const events = [];
 for (const e of tl.sfx) if (FN[e.kind]) { add(sfx, e.t, FN[e.kind], LEN[e.kind], 0.6 * (e.gain ?? 1)); events.push({ t: e.t, kind: e.kind }); }
 // beds: a low drone, and a heartbeat that speeds up (60 -> 110 bpm) across its length

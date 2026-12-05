@@ -7,6 +7,8 @@ const outDir = path.join(dir, 'critique/preview'); fs.mkdirSync(outDir, { recurs
 const { p, close } = await open('player.html', W, H, { dirs: { '/data/': path.resolve(dir) }, query: '&tl=/data/timeline.json' });
 const errors = [], warns = [], mids = [], E = (s, n, rule, msg) => errors.push({ shot: s.id, frame: n, rule, msg }), Wn = (s, n, rule, msg) => warns.push({ shot: s.id, frame: n, rule, msg });
 const luma = f => { const r = spawnSync(FF, ['-v', 'info', '-i', f, '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG', '-f', 'null', '-'], { encoding: 'utf8' }).stderr.match(/YAVG=([\d.]+)/); return r ? +r[1] : NaN; };
+// a planned hide (tl.hides) is meant to be partly covered; C0 measures how much
+const isHiding = (id, t) => (tl.hides || []).some(h => h.who === id && t >= h.t0 - 0.6 && !(tl.posture[id] || []).some(e => e.pose === 'stand' && e.t > h.t0 && e.t <= t - 1.6));   // arriving and standing up are part of the hide
 for (const s of tl.shots) {
   const world = tl.worlds.find(w => s.f0 / tl.fps >= w.t0 - 1e-6 && s.f0 / tl.fps < w.t1) || tl.worlds.at(-1), night = ['night', 'horror'].includes(world?.mood || '');
   const frames = [s.f0 + 3, Math.round((s.f0 + s.f1) / 2), s.f1 - 3].filter((v, i, a) => v >= s.f0 && v <= s.f1 && a.indexOf(v) === i);
@@ -17,7 +19,7 @@ for (const s of tl.shots) {
       if (subj.includes(id)) {
         if (s.intent.crop) { if (c.headY1 > 0.99) E(s, n, 'crop_cut_head', `${id}: the head is cut by the top of the frame (a close-up may lose the lower body, never the head)`); }
         else if (!c.inFrame && c.offFrameFraction > 0.03) E(s, n, 'subject_not_whole', `${id} is not whole in the real render (${(c.offFrameFraction * 100).toFixed(0)} % outside the frame)`);
-        else if (c.alonePx >= 80 && c.visibleFraction < (subj.length >= 4 ? 0.45 : 0.7)) E(s, n, 'subject_hidden', `${id} is only ${(c.visibleFraction * 100).toFixed(0)} % visible in the object-ID pass (something is in front of them)`);
+        else if (c.alonePx >= 80 && c.visibleFraction < (subj.length >= 4 ? 0.45 : 0.7) && !isHiding(id, n / tl.fps) && !s.intent.cover) E(s, n, 'subject_hidden', `${id} is only ${(c.visibleFraction * 100).toFixed(0)} % visible in the object-ID pass (something is in front of them)`);
         if (c.inFrame && c.bboxNDC.y1 > 0.97) Wn(s, n, 'headroom', `${id}'s head touches the top of the frame`);
       } else if (!c.inFrame && c.offFrameFraction > 0.02 && c.offFrameFraction < 0.98 && c.alonePx >= 80 && c.visibleFraction > 0.05) E(s, n, 'bystander_cut', `${id} is cut by the frame edge (${(c.offFrameFraction * 100).toFixed(0)} % outside)`);
     }

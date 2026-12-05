@@ -75,7 +75,7 @@ P.house = (p, c) => {
     bx(1.5, 1.6, 0.12, M(trim), g, wx, h * 0.6, z); const gl = bx(1.2, 1.3, 0.1, new THREE.MeshStandardMaterial({ color: 0x9fd0f0, roughness: 0.15, metalness: 0.1, emissive: 0xffc870, emissiveIntensity: 0 }), g, wx, h * 0.6, z + Math.sign(z) * 0.04); c.glow.push(gl); }
   c.colliders.push({ id: p.id || 'house', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2, h: h + rh }); return g;
 };
-P.shop = (p, c) => {   // a flat-front shop with a striped awning and a sign
+P.shop = (p, c) => {   // p.awning: how far the collider reaches in front of the wall (default 1.8); a small value lets people stand at the door   // a flat-front shop with a striped awning and a sign
   const { w = 8, d = 8, h = 4.6, wall = 0xf4d9a6, sign = 'SHOP', stripe = [0xd0453a, 0xffffff] } = p, g = new THREE.Group();
   bx(w, h, d, M(wall), g, 0, h / 2, 0); bx(w + 0.4, 0.4, d + 0.4, M(0x6b4a33), g, 0, h + 0.2, 0);
   const t = textTexture(sign), sm = new THREE.MeshStandardMaterial({ map: t, color: t ? 0xffffff : 0x7b3f1e, roughness: 0.6 }); bx(w * 0.6, 0.9, 0.2, sm, g, 0, h - 0.7, d / 2 + 0.15);
@@ -84,7 +84,7 @@ P.shop = (p, c) => {   // a flat-front shop with a striped awning and a sign
   bx(w * 0.5 + 0.3, 0.9, 0.7, M(0x8a5a3a), g, -w * 0.12, 0.45, d / 2 + 0.35);   // display counter
   for (let i = 0; i < 5; i++) bx(0.5, 0.25, 0.3, M([0xd9a05b, 0xc27a3a, 0xe8c27a][i % 3]), g, -w * 0.12 - 1.2 + i * 0.6, 1.02, d / 2 + 0.35);   // loaves
   bx(1.3, 2.4, 0.15, M(0x4a2f1b), g, w * 0.32, 1.2, d / 2 + 0.03);
-  c.colliders.push({ id: p.id || 'shop', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2 + 1.8, h: h }); return g;
+  c.colliders.push({ id: p.id || 'shop', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2 + (p.awning ?? 1.8), h: h }); return g;
 };
 P.tree = (p, c) => {
   const { h = 7, pine = false } = p, g = new THREE.Group(), r = rng(Math.floor(p.at[0] * 31 + p.at[1] * 17));
@@ -133,7 +133,8 @@ P.stall = (p, c) => {
   bx(2.6, 0.9, 0.9, M(0x9a6b3f), g, 0, 0.45, 0.5); for (let i = 0; i < 6; i++) mesh(new THREE.IcosahedronGeometry(0.14, 1), M([0xe63946, 0xffb703, 0x80b918][i % 3]), g, -0.9 + i * 0.36, 1.05, 0.5);
   c.colliders.push({ id: 'stall', x0: p.at[0] - 1.5, z0: p.at[1] - 1, x1: p.at[0] + 1.5, z1: p.at[1] + 1, h: 2.6 }); return g;
 };
-P.crate = (p, c) => { const g = new THREE.Group(), s = p.s || 0.8; bx(s, s, s, M(0xb78a55), g, 0, s / 2, 0); c.colliders.push({ id: 'crate', x0: p.at[0] - s / 2, z0: p.at[1] - s / 2, x1: p.at[0] + s / 2, z1: p.at[1] + s / 2, h: s }); return g; };
+// crate: p.glow adds a faint emissive so cover reads in a dark scene; p.id names the collider
+P.crate = (p, c) => { const g = new THREE.Group(), s = p.s || 0.8; bx(s, s, s, p.glow ? new THREE.MeshStandardMaterial({ color: p.color ?? 0xd9a05b, emissive: 0x6a4420, emissiveIntensity: p.glow, roughness: 0.8 }) : M(p.color ?? 0xb78a55), g, 0, s / 2, 0); c.colliders.push({ id: p.id || 'crate', x0: p.at[0] - s / 2, z0: p.at[1] - s / 2, x1: p.at[0] + s / 2, z1: p.at[1] + s / 2, h: s }); return g; };
 P.mailbox = (p, c) => { const g = new THREE.Group(); bx(0.1, 1.1, 0.1, M(0x6b4a2b), g, 0, 0.55, 0); bx(0.45, 0.35, 0.3, M(0x2b5fb3), g, 0, 1.2, 0); return g; };
 P.sign = (p, c) => { const g = new THREE.Group(), t = textTexture(p.text || 'SIGN', { w: 256, h: 256, bg: p.bg || '#c1272d', font: 'bold 60px Arial' }); bx(0.1, 2.4, 0.1, M(0x555a60), g, 0, 1.2, 0); bx(1.0, 1.0, 0.08, new THREE.MeshStandardMaterial({ map: t, color: t ? 0xffffff : 0xc1272d }), g, 0, 2.3, 0.06); return g; };
 P.statue = (p, c) => {   // gold blocky hero on a stepped plinth; height_m is the FIGURE's height (feet to top of head)
@@ -168,7 +169,7 @@ export function makeCrown(size_m = 0.5) {
 export function makeHat(size_m = 0.5) {   // a top hat that sits on a head socket: wide brim, tall crown, pale band so it reads against a dark sky
   const g = new THREE.Group(), s = size_m, felt = new THREE.MeshStandardMaterial({ color: 0x2b2d38, roughness: 0.8 }), band = new THREE.MeshStandardMaterial({ color: 0xb89a5a, roughness: 0.6 });
   mesh(new THREE.BoxGeometry(s * 1.0, s * 0.06, s * 1.0), felt, g, 0, s * 0.03, 0); mesh(new THREE.BoxGeometry(s * 0.62, s * 0.5, s * 0.62), felt, g, 0, s * 0.31, 0); mesh(new THREE.BoxGeometry(s * 0.64, s * 0.1, s * 0.64), band, g, 0, s * 0.14, 0);
-  g.children.forEach(m => { m.position.y -= s * 0.18; });   // the head socket sits above the hair; sink the brim onto it
+  g.children.forEach(m => { m.position.y -= s * 0.3; });   // the head socket sits above the hair; sink the brim onto it
   g.userData.size_m = s; return g;
 }
 export function makeLantern(size_m = 0.4) {

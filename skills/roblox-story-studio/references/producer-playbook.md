@@ -87,6 +87,8 @@ empty bottom third by lowering the camera, not by cutting wider.
 ## 9. Message to fix (build and review output)
 | Message | Meaning | Fix |
 |---|---|---|
+| `C0 narration_unshown` | a visible verb in the line has no action | add the action or `ir.not_literal` (see story-director.md) |
+| `C0 posture_reset` / `hide_not_concealed` / `teleport` / `through_geometry` | a character state error | see story-director.md section 7 |
 | `C1 plain_cuts: N plain cuts in a row` | no size change, push or effect | vary size, add `snap`, `push` or an `fx` |
 | `C1 first_sentence_words` | hook too long | cut to 20 words |
 | `C1 unflagged_crowd` | 3+ people in a shot | `crowd:true` or fewer `subjects` |

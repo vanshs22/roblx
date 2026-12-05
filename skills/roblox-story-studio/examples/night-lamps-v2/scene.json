@@ -1,0 +1,1740 @@
+{
+ "music": {
+  "mood": "dark"
+ },
+ "worlds": {
+  "street": {
+   "set": "street_night",
+   "mood": "horror",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "street2": {
+   "set": "street_night",
+   "mood": "horror",
+   "origin": [
+    2000,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "street",
+   "place": {
+    "me": {
+     "at": [
+      7,
+      -6.6
+     ],
+     "rotY": 0
+    },
+    "juno": {
+     "at": [
+      8.3,
+      -6.6
+     ],
+     "rotY": 0
+    },
+    "lamplighter": {
+     "at": [
+      22.6,
+      -6
+     ],
+     "rotY": -1.57
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "lamplighter",
+     "v": "sleepy",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.6,
+     "at": "t:0.5",
+     "dur": 0.12,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "t:0.9",
+     "dur": 0.15,
+     "sfx": false
+    },
+    {
+     "act": "sfx",
+     "kind": "drip",
+     "at": "t:0.5",
+     "gain": 0.8
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "juno",
+     "pose": "look_up",
+     "at": "w:and"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "juno",
+     "at": "w:inside"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "me",
+     "at": "w:before",
+     "dur": 0.8,
+     "face": "scared"
+    },
+    {
+     "act": "vignette",
+     "at": "w:yours",
+     "dur": 1.2,
+     "alpha": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4",
+      "lamplighter"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "frame 1: a tall dark figure under the far lamp, which flickers: the threat is on screen at once",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.4
+     },
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "lamp3"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:streetlights",
+     "purpose": "the streetlights: a row of glowing heads, tilting toward night"
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "you must be inside: a child looks up at the lamp, afraid"
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:before",
+     "purpose": "before yours does: the older brother realises he is outside",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ],
+   "ir": {
+    "loc": "street at 9 pm",
+    "purpose": "hook: the tall figure under a flickering lamp",
+    "chars": "lamplighter: still, ominous",
+    "transition": "rule"
+   }
+  },
+  {
+   "beat": 1,
+   "world": "street",
+   "place": {},
+   "do": [
+    {
+     "act": "badge",
+     "label": "Time",
+     "value": "9:00 PM",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "me",
+     "at": "start",
+     "side": "R",
+     "dur": 1.2
+    },
+    {
+     "act": "lamp",
+     "i": 0,
+     "to": 0,
+     "at": "w:dark"
+    },
+    {
+     "act": "lamp",
+     "i": 1,
+     "to": 0,
+     "at": "w:next"
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 0,
+     "at": "w:next#2"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "nine o'clock: two small kids on an empty night street",
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "lamp0"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:lamp",
+     "purpose": "the first lamp goes dark"
+    },
+    {
+     "subjects": [
+      "lamp1"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:Then",
+     "purpose": "then the next"
+    },
+    {
+     "subjects": [
+      "lamp2"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:Then#2",
+     "purpose": "and the next: the dark is walking toward us"
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "the rule: lamps die one by one",
+    "chars": "me, juno: small under the lamps"
+   }
+  },
+  {
+   "beat": 2,
+   "world": "street",
+   "place": {},
+   "do": [
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 1,
+     "at": "start",
+     "dur": 0.05,
+     "sfx": false
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "juno",
+     "at": "start",
+     "dur": 0.9,
+     "face": "worried"
+    },
+    {
+     "act": "badge",
+     "label": "Doors lock",
+     "value": "8:55 PM",
+     "at": "w:five",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "me",
+     "at": "w:locks",
+     "dur": 0.9
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "juno",
+     "at": "w:Nobody",
+     "dur": 0.8
+    },
+    {
+     "act": "lamp",
+     "i": 1,
+     "to": 0.25,
+     "at": "w:dark",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "every door locks: she looks at the doors around them",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:locks",
+     "purpose": "five to nine: the brother realises how late it is",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Nobody",
+     "purpose": "nobody has ever seen: she scans the empty street",
+     "hold": true
+    },
+    {
+     "subjects": [
+      "lamp1"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:walks",
+     "purpose": "what walks in the dark: a lamp flickers"
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "the cost: doors lock at 8:55",
+    "chars": "juno: looks at doors",
+    "not_literal": [
+     "walking"
+    ]
+   }
+  },
+  {
+   "beat": 3,
+   "world": "street",
+   "place": {},
+   "do": [
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "juno",
+     "at": "start",
+     "dur": 0.8,
+     "apex_m": 0.2
+    },
+    {
+     "act": "badge",
+     "label": "Juno",
+     "value": "age 7",
+     "at": "w:seven",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "juno",
+     "at": "w:seven"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "juno",
+     "at": "w:counts",
+     "side": "R",
+     "face": "grin",
+     "dur": 1.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno is little and bright: she hops"
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:seven",
+     "purpose": "seven: close on the small face",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:She",
+     "purpose": "she counts everything out loud (the plant that pays off later)"
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "love: Juno counts out loud",
+    "chars": "juno: counting"
+   }
+  },
+  {
+   "beat": 4,
+   "world": "street",
+   "place": {},
+   "do": [
+    {
+     "act": "bed",
+     "kind": "drone",
+     "at": "start",
+     "dur": 30.9,
+     "gain": 1
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "shrug",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "shrug",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "annoyed",
+     "at": "w:minutes"
+    },
+    {
+     "act": "emote",
+     "kind": "facepalm",
+     "who": "juno",
+     "at": "w:minutes",
+     "side": "R",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "sad",
+     "at": "w:That"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "slouch",
+     "at": "w:That",
+     "dur": 0.3
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:mistake"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "five more minutes: the careless brother, shrugging"
+    },
+    {
+     "subjects": [
+      "juno",
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:five",
+     "purpose": "she is not happy about the park: a two-shot of the argument",
+     "shows": [
+      "F1"
+     ]
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:That",
+     "purpose": "that was my mistake: close on the guilt",
+     "crop": true,
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "want and flaw: five more minutes",
+    "chars": "me: careless then guilty",
+    "transition": "first lamp dies"
+   }
+  },
+  {
+   "beat": 5,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "lamp",
+     "i": 0,
+     "to": 0,
+     "at": "w:out"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:out",
+     "gain": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:out",
+     "dur": 0.35,
+     "amp": 0.01
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "me",
+     "at": "w:We",
+     "dur": 1,
+     "face": "scared"
+    },
+    {
+     "act": "turn",
+     "who": "me",
+     "to": 2.73,
+     "at": "w:We",
+     "after": 0.9,
+     "dur": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp0"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the first lamp goes out: tonight it is real",
+     "move": {
+      "kind": "snap",
+      "amount": 0.18,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:We",
+     "purpose": "four streets from home: him alone, small on the long street",
+     "hold": true,
+     "back": true
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "crisis: four streets from home",
+    "chars": "me: freezes"
+   }
+  },
+  {
+   "beat": 6,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "street, outside the flower shop",
+    "purpose": "they run for the nearest door",
+    "chars": "me: panic; juno: keeping up",
+    "transition": "arrive at the locked door"
+   },
+   "expect": {
+    "me": {
+     "pose": "stand",
+     "near": [
+      9,
+      -11.2,
+      1.2
+     ]
+    }
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      9,
+      -11.2
+     ],
+     "at": "start",
+     "speed": 2.8,
+     "run": true
+    },
+    {
+     "act": "walk",
+     "who": "juno",
+     "to": [
+      10.2,
+      -11.2
+     ],
+     "at": "start",
+     "speed": 2.8,
+     "run": true
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 1,
+     "to": 0,
+     "at": "w:died"
+    },
+    {
+     "act": "speedlines",
+     "at": "start",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "we ran: the two of them sprint toward the flower shop door",
+     "back": true
+    },
+    {
+     "subjects": [
+      "lamp1"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:Another",
+     "purpose": "another lamp dies behind us"
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the flower shop door",
+    "purpose": "try the door: locked",
+    "chars": "me: knocking, desperate; juno: swallowing",
+    "transition": "a sound behind them"
+   },
+   "expect": {
+    "me": {
+     "pose": "stand",
+     "near": [
+      9,
+      -11.2,
+      1.2
+     ]
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "knock",
+     "who": "me",
+     "at": "w:knocked",
+     "side": "R",
+     "dur": 0.8
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:0.5",
+     "gain": 0.7
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:0.8",
+     "gain": 0.7
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:1.1",
+     "gain": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "juno",
+     "at": "w:Every#2"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "w:Every#2"
+    },
+    {
+     "act": "turn",
+     "who": "juno",
+     "to": 0.2,
+     "at": "w:Every#2",
+     "after": -0.4,
+     "dur": 0.4
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 0,
+     "at": "w:locked"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "knocking on a locked door: three knocks, nobody answers",
+     "back": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Every#2",
+     "purpose": "every door stayed locked: she swallows",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lamp2"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:locked",
+     "purpose": "locked: and the lamp behind us goes out"
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "beside the flower crates",
+    "purpose": "hide from the footsteps",
+    "chars": "me: scared, peeking; juno: frozen",
+    "transition": "they stay low"
+   },
+   "expect": {
+    "me": {
+     "pose": "crouch",
+     "near": [
+      12.4,
+      -9.3,
+      1.2
+     ]
+    },
+    "juno": {
+     "pose": "crouch",
+     "near": [
+      11.5,
+      -9.3,
+      1.2
+     ]
+    }
+   },
+   "do": [
+    {
+     "act": "hide",
+     "who": "me",
+     "behind": "flower_crates",
+     "from": [
+      12,
+      -3
+     ],
+     "at": "start",
+     "offset": 0.4,
+     "facing": 0
+    },
+    {
+     "act": "hide",
+     "who": "juno",
+     "behind": "flower_crates",
+     "from": [
+      12,
+      -3
+     ],
+     "at": "start",
+     "offset": -0.5,
+     "facing": 0
+    },
+    {
+     "act": "bed",
+     "kind": "heartbeat",
+     "at": "w:crouched",
+     "dur": 12.5,
+     "gain": 1
+    },
+    {
+     "act": "peek",
+     "who": "me",
+     "side": "R",
+     "at": "w:heard",
+     "dur": 1.3,
+     "face": "scared"
+    },
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      18.5,
+      -6
+     ],
+     "at": "w:Then",
+     "speed": 1.8
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:3.4",
+     "gain": 0.2
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:4.0",
+     "gain": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:4.55",
+     "gain": 0.45
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:5.05",
+     "gain": 0.6
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0,
+     "at": "w:Slow"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he runs for the crates: a side-on view of the dash, arms pumping",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:1.0",
+     "purpose": "Juno crouched beside him behind the crates: only her head over the top",
+     "hold": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:heard",
+     "purpose": "he peeks over the crates: eyes wide",
+     "crop": true,
+     "hold": true,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:Slow",
+     "purpose": "slow ones: the far lamp dies, the footsteps are heard but the walker is not shown"
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "not_literal": [
+     "running"
+    ],
+    "loc": "beside the flower crates",
+    "purpose": "hold on and stay quiet",
+    "chars": "juno: brave whisper; me: understanding",
+    "transition": "count the lamps"
+   },
+   "expect": {
+    "me": {
+     "pose": "crouch"
+    },
+    "juno": {
+     "pose": "crouch"
+    }
+   },
+   "do": [
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:squeezed"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:squeezed"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "w:Don't"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "juno",
+     "at": "w:Don't"
+    },
+    {
+     "act": "speak",
+     "who": "juno",
+     "from": "w:Don't",
+     "to": "w:run"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "w:Count"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "me",
+     "at": "w:Count"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno",
+      "me"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she squeezes his hand: the two of them crouched behind the crates, holding on",
+     "cover": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Don't",
+     "purpose": "don't run, she whispered: her face",
+     "crop": true,
+     "hold": true,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Count",
+     "purpose": "count the lamps: he understands",
+     "crop": true,
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      14.9,
+      -6
+     ],
+     "at": "start",
+     "speed": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "me",
+     "at": "start",
+     "side": "R",
+     "face": "determined",
+     "dur": 1.2
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "look_up",
+     "at": "w:Right",
+     "dur": 0.4
+    },
+    {
+     "act": "badge",
+     "label": "Lamps",
+     "value": "4 out, 1 lit",
+     "at": "w:Four",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0.55,
+     "at": "w:One",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 1,
+     "at": "w:One",
+     "dur": 0.12,
+     "after": 0.2,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0.7,
+     "at": "w:glowing",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 1,
+     "at": "w:glowing",
+     "dur": 0.12,
+     "after": 0.18,
+     "sfx": false
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "juno",
+     "at": "w:above",
+     "side": "R",
+     "face": "scared",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "so I counted: he counts on his fingers like his sister",
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "lamp2"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:Four",
+     "purpose": "four lamps out: the dark one behind us"
+    },
+    {
+     "subjects": [
+      "lamp3"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:One",
+     "purpose": "one still glowing: snap onto the only light",
+     "move": {
+      "kind": "snap",
+      "amount": 0.22,
+      "dur": 0.35
+     }
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:Right",
+     "purpose": "right above us: Juno looks up, eyes wide",
+     "hold": true,
+     "crop": true,
+     "cover": true
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "turn: count the lamps, one lit",
+    "chars": "me, juno: crouched, looking up",
+    "transition": "the man arrives"
+   }
+  },
+  {
+   "beat": 11,
+   "world": "street",
+   "peak": true,
+   "place": {
+    "lamplighter": {
+     "at": [
+      14.9,
+      -6
+     ],
+     "rotY": 0.3
+    }
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "lamplighter",
+     "v": "sleepy",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:tall"
+    },
+    {
+     "act": "body",
+     "who": "lamplighter",
+     "pose": "lean_fwd",
+     "at": "w:tall",
+     "dur": 0.5
+    },
+    {
+     "act": "sfx",
+     "kind": "thunder",
+     "at": "w:tall",
+     "gain": 0.9
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:tall",
+     "gain": 0.7
+    },
+    {
+     "act": "flash",
+     "at": "w:tall",
+     "dur": 0.25,
+     "alpha": 0.85
+    },
+    {
+     "act": "shake",
+     "at": "w:tall",
+     "dur": 0.4,
+     "amp": 0.014
+    },
+    {
+     "act": "body",
+     "who": "lamplighter",
+     "pose": "bow",
+     "at": "w:Hat",
+     "dur": 0.4
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "R",
+     "pose": "up",
+     "at": "w:lantern"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "a tall man looms over the lens: the reveal (thunder, flash, stinger after a heartbeat that just stopped), filling the frame",
+     "shows": [
+      "F2"
+     ],
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Hat",
+     "purpose": "hat low: snap onto the hidden face",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.25
+     }
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:lantern",
+     "purpose": "a lantern in his hand: the thing that glows"
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "payoff reveal: a tall man with a lantern",
+    "chars": "lamplighter: looming"
+   }
+  },
+  {
+   "beat": 12,
+   "world": "street",
+   "place": {},
+   "expect": {
+    "me": {
+     "pose": "stand"
+    },
+    "juno": {
+     "pose": "stand"
+    }
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "me",
+     "pose": "stand",
+     "at": "start",
+     "dur": 0.6,
+     "face": "worried"
+    },
+    {
+     "act": "stance",
+     "who": "juno",
+     "pose": "stand",
+     "at": "start",
+     "dur": 0.6,
+     "face": "scared"
+    },
+    {
+     "act": "walk",
+     "who": "juno",
+     "to": [
+      10,
+      -9.3
+     ],
+     "at": "t:0.8",
+     "speed": 1.5
+    },
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      9.6,
+      -9.3
+     ],
+     "at": "t:1.0",
+     "speed": 2
+    },
+    {
+     "act": "walk",
+     "who": "juno",
+     "to": [
+      10.2,
+      -7.4
+     ],
+     "at": "t:2.2",
+     "speed": 1.5
+    },
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      9.4,
+      -7.4
+     ],
+     "at": "t:2.9",
+     "speed": 1.6
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "juno",
+     "at": "w:weren't",
+     "dur": 0.8
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:lamps"
+    },
+    {
+     "act": "face",
+     "who": "lamplighter",
+     "v": "smile",
+     "at": "w:carrying"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "lamplighter",
+     "at": "w:carrying"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "me",
+     "at": "w:so",
+     "side": "R",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "juno",
+     "at": "w:nobody",
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the lamps were not going out: Juno stands up from behind the crates and stares up",
+     "cover": true,
+     "profile": true
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:carrying",
+     "purpose": "he was carrying them: a small, kind smile",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lamp3",
+      "lamplighter"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:so",
+     "purpose": "so nobody walks home in the dark: the lantern beside the one lit lamp, from eye level this time",
+     "hold": true
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "answer: he carries the lamps; the kids stand",
+    "chars": "me, juno: relief",
+    "not_literal": [
+     "walking"
+    ]
+   }
+  },
+  {
+   "beat": 13,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "do": [
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      11.6,
+      -6
+     ],
+     "at": "start",
+     "speed": 1.5
+    },
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      8.6,
+      -6.6
+     ],
+     "at": "start",
+     "speed": 1.4
+    },
+    {
+     "act": "walk",
+     "who": "juno",
+     "to": [
+      9.9,
+      -6.6
+     ],
+     "at": "start",
+     "speed": 1.4
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "R",
+     "pose": "salute",
+     "at": "t:2.1"
+    },
+    {
+     "act": "face",
+     "who": "lamplighter",
+     "v": "smile",
+     "at": "t:2.1"
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0,
+     "at": "w:out"
+    },
+    {
+     "act": "vignette",
+     "at": "w:And",
+     "dur": 2,
+     "alpha": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he walked us to our door: the boy walks home, relieved, the tall man out of frame behind him",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:tipped",
+     "purpose": "he tipped his hat: the smile under the brim",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lamp3"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:And",
+     "purpose": "and the lamp above us went out: the rule reaches the last light",
+     "hold": true
+    }
+   ],
+   "ir": {
+    "loc": "street",
+    "purpose": "he walks them home and the rule reaches their lamp",
+    "chars": "all: calm then dread"
+   }
+  },
+  {
+   "beat": 14,
+   "world": "street2",
+   "place": {
+    "me": {
+     "at": [
+      7,
+      -6.6
+     ],
+     "rotY": 0
+    }
+   },
+   "newWorld": true,
+   "do": [
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 1,
+     "at": "start",
+     "dur": 0.05,
+     "sfx": false
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "me",
+     "pose": "look_up",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:lantern"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "scared",
+     "at": "w:first"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "me",
+     "at": "w:first",
+     "dur": 1,
+     "face": "scared"
+    },
+    {
+     "act": "lamp",
+     "i": 0,
+     "to": 0,
+     "at": "w:out"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:out",
+     "gain": 0.4
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "my turn tonight: the same place, the same boy, older",
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:first",
+     "purpose": "the first lamp: he knows",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lamp0"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:went",
+     "purpose": "the first lamp just went out: the loop closes on a dark lamp",
+     "hold": true
+    }
+   ],
+   "ir": {
+    "loc": "street, one night later",
+    "purpose": "button: my turn tonight",
+    "chars": "me: afraid"
+   }
+  }
+ ]
+}

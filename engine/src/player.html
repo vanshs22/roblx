@@ -37,7 +37,8 @@ const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0); 
 window.frame = n => {
   const t = n / tl.fps;
   const shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
-  for (const c of chars) { c.apply(sampleCharacter(tl, c.id, t)); c.root.visible = !(shot?.hide || []).includes(c.id); }   // a solo shot shows only its subject
+  for (const c of chars) { c.apply(sampleCharacter(tl, c.id, t)); c.root.visible = !(shot?.hide || []).includes(c.id); }
+  fx.hidden = shot?.hide || [];   // a solo shot shows only its subject
   const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); const [sx, sy] = shakeAt(tl, t); if (sx || sy) { const d = cam.position.distanceTo(new THREE.Vector3(...k.target)); cam.translateX(sx * d); cam.translateY(sy * d); } cam.updateMatrixWorld();
   const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
   if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
