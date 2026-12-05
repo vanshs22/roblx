@@ -1,0 +1,69 @@
+{
+ "title": "Director tests",
+ "profile": "comedy",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "At nine the street lamps go out one at a time. Doors lock at five to nine. Be inside before your lamp goes out.",
+ "keys": [
+  "lamp",
+  "lamps",
+  "nine",
+  "dark",
+  "counts",
+  "locked",
+  "footsteps",
+  "lantern",
+  "glowing",
+  "out"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff5f5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "me": {
+   "height_m": 1.45,
+   "look": {
+    "outfit": "3xnp5p8svd",
+    "hairModel": "11268431947"
+   },
+   "name": "me (narrator)",
+   "role": "big brother, careless tonight"
+  },
+  "juno": {
+   "height_m": 1.15,
+   "look": {
+    "outfit": "qd84s3gh36"
+   },
+   "name": "Juno",
+   "role": "his little sister, seven, counts everything"
+  },
+  "lamplighter": {
+   "height_m": 2.3,
+   "look": {
+    "outfit": "mkb74v6bbw"
+   },
+   "name": "the lamplighter",
+   "role": "tall figure under the last lamp"
+  }
+ },
+ "props": {
+  "lantern": {
+   "size_m": 0.45,
+   "start": {
+    "world": [
+     2015.9,
+     0.74,
+     -14.3
+    ]
+   }
+  }
+ },
+ "facts": []
+}

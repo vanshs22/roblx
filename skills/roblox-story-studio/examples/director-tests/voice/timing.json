@@ -1,0 +1,512 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 63.46,
+ "lines": [
+  {
+   "index": 0,
+   "id": "park",
+   "text": "They walked through the park, past the pond and the benches.",
+   "start": 0,
+   "end": 3.74,
+   "words": [
+    {
+     "word": "They",
+     "start": 0.1,
+     "end": 0.32
+    },
+    {
+     "word": "walked",
+     "start": 0.332,
+     "end": 0.656
+    },
+    {
+     "word": "through",
+     "start": 0.667,
+     "end": 0.783
+    },
+    {
+     "word": "the",
+     "start": 0.794,
+     "end": 0.899
+    },
+    {
+     "word": "park",
+     "start": 0.91,
+     "end": 1.281
+    },
+    {
+     "word": "past",
+     "start": 1.547,
+     "end": 1.882
+    },
+    {
+     "word": "the",
+     "start": 1.894,
+     "end": 1.975
+    },
+    {
+     "word": "pond",
+     "start": 1.987,
+     "end": 2.484
+    },
+    {
+     "word": "and",
+     "start": 2.507,
+     "end": 2.693
+    },
+    {
+     "word": "the",
+     "start": 2.704,
+     "end": 2.797
+    },
+    {
+     "word": "benches",
+     "start": 2.808,
+     "end": 3.399
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "knock",
+   "text": "He walked up to the front door and knocked three times.",
+   "start": 9.5,
+   "end": 12.67,
+   "words": [
+    {
+     "word": "He",
+     "start": 9.6,
+     "end": 9.808
+    },
+    {
+     "word": "walked",
+     "start": 9.82,
+     "end": 10.075
+    },
+    {
+     "word": "up",
+     "start": 10.086,
+     "end": 10.202
+    },
+    {
+     "word": "to",
+     "start": 10.213,
+     "end": 10.294
+    },
+    {
+     "word": "the",
+     "start": 10.306,
+     "end": 10.41
+    },
+    {
+     "word": "front",
+     "start": 10.422,
+     "end": 10.688
+    },
+    {
+     "word": "door",
+     "start": 10.7,
+     "end": 11.081
+    },
+    {
+     "word": "and",
+     "start": 11.105,
+     "end": 11.255
+    },
+    {
+     "word": "knocked",
+     "start": 11.278,
+     "end": 11.614
+    },
+    {
+     "word": "three",
+     "start": 11.625,
+     "end": 11.822
+    },
+    {
+     "word": "times",
+     "start": 11.834,
+     "end": 12.32
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "open",
+   "text": "The light came on, and the door swung open.",
+   "start": 16.83,
+   "end": 19.64,
+   "words": [
+    {
+     "word": "The",
+     "start": 16.93,
+     "end": 17.092
+    },
+    {
+     "word": "light",
+     "start": 17.104,
+     "end": 17.312
+    },
+    {
+     "word": "came",
+     "start": 17.323,
+     "end": 17.532
+    },
+    {
+     "word": "on",
+     "start": 17.543,
+     "end": 17.844
+    },
+    {
+     "word": "and",
+     "start": 17.914,
+     "end": 18.053
+    },
+    {
+     "word": "the",
+     "start": 18.122,
+     "end": 18.226
+    },
+    {
+     "word": "door",
+     "start": 18.238,
+     "end": 18.504
+    },
+    {
+     "word": "swung",
+     "start": 18.516,
+     "end": 18.874
+    },
+    {
+     "word": "open",
+     "start": 18.886,
+     "end": 19.291
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "meet",
+   "text": "She waved at him, and he waved back.",
+   "start": 21.3,
+   "end": 24.06,
+   "words": [
+    {
+     "word": "She",
+     "start": 21.4,
+     "end": 21.666
+    },
+    {
+     "word": "waved",
+     "start": 21.678,
+     "end": 21.979
+    },
+    {
+     "word": "at",
+     "start": 21.99,
+     "end": 22.071
+    },
+    {
+     "word": "him",
+     "start": 22.083,
+     "end": 22.337
+    },
+    {
+     "word": "and",
+     "start": 22.673,
+     "end": 22.812
+    },
+    {
+     "word": "he",
+     "start": 22.824,
+     "end": 22.997
+    },
+    {
+     "word": "waved",
+     "start": 23.009,
+     "end": 23.321
+    },
+    {
+     "word": "back",
+     "start": 23.333,
+     "end": 23.715
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "run",
+   "text": "Then they ran down the street.",
+   "start": 25.02,
+   "end": 26.89,
+   "words": [
+    {
+     "word": "Then",
+     "start": 25.12,
+     "end": 25.351
+    },
+    {
+     "word": "they",
+     "start": 25.363,
+     "end": 25.467
+    },
+    {
+     "word": "ran",
+     "start": 25.479,
+     "end": 25.699
+    },
+    {
+     "word": "down",
+     "start": 25.71,
+     "end": 25.884
+    },
+    {
+     "word": "the",
+     "start": 25.895,
+     "end": 25.953
+    },
+    {
+     "word": "street",
+     "start": 25.965,
+     "end": 26.428
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "hide",
+   "text": "They ducked behind the crates in the alley.",
+   "start": 31.25,
+   "end": 33.58,
+   "words": [
+    {
+     "word": "They",
+     "start": 31.35,
+     "end": 31.57
+    },
+    {
+     "word": "ducked",
+     "start": 31.593,
+     "end": 31.917
+    },
+    {
+     "word": "behind",
+     "start": 31.929,
+     "end": 32.253
+    },
+    {
+     "word": "the",
+     "start": 32.264,
+     "end": 32.322
+    },
+    {
+     "word": "crates",
+     "start": 32.334,
+     "end": 32.693
+    },
+    {
+     "word": "in",
+     "start": 32.704,
+     "end": 32.774
+    },
+    {
+     "word": "the",
+     "start": 32.785,
+     "end": 32.855
+    },
+    {
+     "word": "alley",
+     "start": 32.866,
+     "end": 33.248
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "pick",
+   "text": "He picked up the lantern.",
+   "start": 40.04,
+   "end": 41.91,
+   "words": [
+    {
+     "word": "He",
+     "start": 40.14,
+     "end": 40.337
+    },
+    {
+     "word": "picked",
+     "start": 40.348,
+     "end": 40.603
+    },
+    {
+     "word": "up",
+     "start": 40.615,
+     "end": 40.719
+    },
+    {
+     "word": "the",
+     "start": 40.73,
+     "end": 40.811
+    },
+    {
+     "word": "lantern",
+     "start": 40.823,
+     "end": 41.367
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "hear",
+   "text": "Suddenly he heard a sound behind him.",
+   "start": 45.27,
+   "end": 47.77,
+   "words": [
+    {
+     "word": "Suddenly",
+     "start": 45.37,
+     "end": 45.937
+    },
+    {
+     "word": "he",
+     "start": 45.949,
+     "end": 46.088
+    },
+    {
+     "word": "heard",
+     "start": 46.099,
+     "end": 46.307
+    },
+    {
+     "word": "a",
+     "start": 46.319,
+     "end": 46.377
+    },
+    {
+     "word": "sound",
+     "start": 46.388,
+     "end": 46.759
+    },
+    {
+     "word": "behind",
+     "start": 46.77,
+     "end": 47.129
+    },
+    {
+     "word": "him",
+     "start": 47.141,
+     "end": 47.43
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "search",
+   "text": "He looked around, searching every corner.",
+   "start": 49.53,
+   "end": 52.51,
+   "words": [
+    {
+     "word": "He",
+     "start": 49.63,
+     "end": 49.838
+    },
+    {
+     "word": "looked",
+     "start": 49.85,
+     "end": 50.058
+    },
+    {
+     "word": "around",
+     "start": 50.07,
+     "end": 50.475
+    },
+    {
+     "word": "searching",
+     "start": 50.764,
+     "end": 51.285
+    },
+    {
+     "word": "every",
+     "start": 51.343,
+     "end": 51.632
+    },
+    {
+     "word": "corner",
+     "start": 51.644,
+     "end": 52.153
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "move",
+   "text": "They left the park and walked slowly into the quiet little town.",
+   "start": 56.27,
+   "end": 60.3,
+   "words": [
+    {
+     "word": "They",
+     "start": 56.37,
+     "end": 56.59
+    },
+    {
+     "word": "left",
+     "start": 56.601,
+     "end": 56.902
+    },
+    {
+     "word": "the",
+     "start": 56.914,
+     "end": 56.995
+    },
+    {
+     "word": "park",
+     "start": 57.007,
+     "end": 57.331
+    },
+    {
+     "word": "and",
+     "start": 57.435,
+     "end": 57.597
+    },
+    {
+     "word": "walked",
+     "start": 57.62,
+     "end": 57.944
+    },
+    {
+     "word": "slowly",
+     "start": 57.956,
+     "end": 58.523
+    },
+    {
+     "word": "into",
+     "start": 58.534,
+     "end": 58.696
+    },
+    {
+     "word": "the",
+     "start": 58.708,
+     "end": 58.812
+    },
+    {
+     "word": "quiet",
+     "start": 58.824,
+     "end": 59.287
+    },
+    {
+     "word": "little",
+     "start": 59.298,
+     "end": 59.495
+    },
+    {
+     "word": "town",
+     "start": 59.507,
+     "end": 59.97
+    }
+   ]
+  }
+ ]
+}

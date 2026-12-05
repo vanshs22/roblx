@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "narration_unshown",
+   "msg": "beat 10 says \"counted\" (pointing) but no action in the beat shows it. Add the action, or set ir.not_literal:[\"pointing\"] if the line is figurative",
+   "beat": 10
+  }
+ ],
+ "facts": [
+  {
+   "who": "me",
+   "behind": "alley_crates",
+   "span": [
+    60.629024137294394,
+    81.81
+   ],
+   "hidden": 0.6,
+   "crouched": 1
+  },
+  {
+   "who": "juno",
+   "behind": "alley_crates",
+   "span": [
+    58.394463200894435,
+    81.81
+   ],
+   "hidden": 0.62,
+   "crouched": 1
+  }
+ ]
+}

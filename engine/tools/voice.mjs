@@ -17,12 +17,14 @@ for (let i = 0; i < beats.length; i++) {
   fs.writeFileSync(file, Buffer.concat(chunks)); tts.close?.();
   const words = []; for (const m of meta) { try { for (const x of JSON.parse(m).Metadata || []) if (x.Type === 'WordBoundary') words.push({ word: x.Data.text.Text, start: x.Data.Offset / 1e7, end: (x.Data.Offset + x.Data.Duration) / 1e7 }); } catch {} }
   const d = probe(file); if (!d || !words.length) throw new Error(`line ${i}: no audio or no word timings`);
-  lines.push({ index: i, id: beats[i].id, text, start: +clock.toFixed(3), end: +(clock + d).toFixed(3), words: words.map(w => ({ word: w.word, start: +(clock + w.start).toFixed(3), end: +(clock + w.end).toFixed(3) })) });
-  clock += d + GAP; console.log(i, d.toFixed(2), text.slice(0, 50));
+  const lead = beats[i].lead || 0;   // lead: silence BEFORE the words, inside the beat, so the picture can act first
+  lines.push({ index: i, id: beats[i].id, text, start: +clock.toFixed(3), end: +(clock + lead + d).toFixed(3), words: words.map(w => ({ word: w.word, start: +(clock + lead + w.start).toFixed(3), end: +(clock + lead + w.end).toFixed(3) })) });
+  clock += lead + d + GAP + (beats[i].pad || 0); console.log(i, d.toFixed(2), text.slice(0, 50));
 }
 // join: concat with silence between lines
 const list = path.join(out, 'concat.txt'), sil = path.join(out, 'gap.mp3');
 execFileSync(FF, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', String(GAP), '-c:a', 'libmp3lame', '-b:a', '96k', sil]);
-fs.writeFileSync(list, lines.map((l, i) => `file '${path.resolve(out, `line-${String(i).padStart(2, '0')}.mp3`)}'\nfile '${path.resolve(sil)}'`).join('\n'));
+const padFile = secs => { const f = path.join(out, `pad-${secs}.mp3`); if (!fs.existsSync(f)) execFileSync(FF, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', String(secs), '-c:a', 'libmp3lame', '-b:a', '96k', f]); return path.resolve(f); };
+fs.writeFileSync(list, lines.map((l, i) => (beats[i].lead ? `file '${padFile(beats[i].lead)}'\n` : '') + `file '${path.resolve(out, `line-${String(i).padStart(2, '0')}.mp3`)}'\nfile '${path.resolve(sil)}'` + (beats[i].pad ? `\nfile '${padFile(beats[i].pad)}'` : '')).join('\n'));
 execFileSync(FF, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c:a', 'libmp3lame', '-b:a', '96k', path.join(out, 'voice.mp3')]);
 fs.writeFileSync(path.join(out, 'timing.json'), JSON.stringify({ voice, rate: rateArg, duration: +clock.toFixed(3), lines }, null, 1)); console.log('total', clock.toFixed(2), 's');

@@ -1,0 +1,1182 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "b4s1",
+   "frame": 829,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 830,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 831,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 832,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 833,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 834,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 835,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 836,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 837,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 838,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 839,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 840,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 841,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 842,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 843,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 844,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 845,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 846,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 847,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 848,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 849,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 850,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 851,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 852,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 853,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 854,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 855,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 856,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 857,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 858,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 859,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 860,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 861,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 862,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 863,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 864,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 865,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 866,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 867,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 868,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 869,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 870,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 871,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 872,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 873,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 874,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 875,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 876,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 877,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 878,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 879,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 880,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 881,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 882,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 883,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 884,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 938,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 939,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 940,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 941,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 942,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 943,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 944,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 945,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 946,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 947,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 948,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 949,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 950,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 951,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 952,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 953,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 954,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 955,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 956,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 957,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 958,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 959,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 960,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 961,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 962,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 963,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 964,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 965,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 966,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 967,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 968,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 969,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 970,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 971,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 972,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 973,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 974,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 975,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 976,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 977,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 978,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 979,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 980,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 981,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 982,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 983,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 984,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 985,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 986,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 987,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 988,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 989,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 990,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 991,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 992,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 993,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 994,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 995,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 996,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 997,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 998,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 999,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1000,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1001,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1002,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1003,
+   "rule": "too_small",
+   "msg": "the biggest character is only 8 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1004,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1005,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1006,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1007,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1008,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1009,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1010,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1011,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1012,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1013,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1014,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1015,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1016,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1017,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1018,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1019,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1020,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1021,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1022,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1023,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1024,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1025,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 1026,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1689,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1690,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1691,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1692,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1693,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1694,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1695,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1696,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1697,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1698,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1699,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1700,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1701,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1702,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1703,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1704,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1705,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1706,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1707,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1708,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1709,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1710,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1711,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1712,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1713,
+   "rule": "too_small",
+   "msg": "the biggest character is only 9 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1714,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1715,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1716,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1717,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1718,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1719,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1720,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1721,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1722,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1723,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1724,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1725,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1726,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1727,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1728,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1729,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1730,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1731,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1732,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1733,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1734,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1735,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1736,
+   "rule": "too_small",
+   "msg": "the biggest character is only 10 % of the frame height (minimum 10 %): put the characters closer together or use fewer"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b1s4",
+   "rule": "read_time",
+   "msg": "0.2 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 2 new element(s) (reading takes about 1.2 s)"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  }
+ ],
+ "shots": 24,
+ "frames": 1836
+}

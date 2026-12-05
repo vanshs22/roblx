@@ -1,0 +1,17 @@
+{
+ "ok": false,
+ "shots": 24,
+ "frames_checked": 72,
+ "errors": [
+  {
+   "shot": "b4s0",
+   "frame": 754,
+   "rule": "subject_hidden",
+   "msg": "me is only 63 % visible in the object-ID pass (something is in front of them)"
+  }
+ ],
+ "warns": [],
+ "sheets": [
+  "critique/preview00.png"
+ ]
+}

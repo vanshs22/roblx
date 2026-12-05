@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { installEnvKit } from './envkit.js';
 
 // ---------- assets (only ids listed in assets/manifest.json can load)
 export async function loadAssets(ids) {
@@ -199,9 +200,11 @@ P.table = (p, c) => { const [w, d] = p.size || [1.2, 1.2], g = new THREE.Group()
   c.colliders.push({ id: 'table', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2, h: 0.8 }); return g; };
 P.window = (p, c) => { const [w, h] = p.size || [1.6, 1.6], g = new THREE.Group(); bx(w + 0.2, h + 0.2, 0.12, M(0xffffff), g, 0, p.y || 1.8, 0); const gl = bx(w, h, 0.1, new THREE.MeshStandardMaterial({ color: 0xbfe2f5, emissive: 0xaad4ff, emissiveIntensity: 0.6, roughness: 0.1 }), g, 0, p.y || 1.8, 0.03); return g; };
 
+installEnvKit(P, { THREE, bx, cyl, mesh, M, textTexture });   // story-specific architecture: homes, bakery, alley, park path, doors
+
 // ---------- the builder
 export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
-  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], colliders: [], landmarks: {} };
+  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], colliders: [], landmarks: {}, points: {}, doors: {} };
   for (const piece of def.pieces) {
     const p = { ...piece }, ov = landmarks[p.id]; if (ov) Object.assign(p, ov);                 // landmark sizes come from the bible, never random
     if (!P[p.kind]) throw new Error(`unknown piece kind "${p.kind}"`);
@@ -209,7 +212,8 @@ export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
     if (!g.userData.absolute) { g.position.set(p.at[0], p.y || 0, p.at[1]); g.rotation.y = p.rotY || 0; }
     root.add(g);
   }
-  const set = { def, root, ctx, colliders: ctx.colliders, marks: def.marks || {}, lanes: def.lanes || [], landmarks: ctx.landmarks, lights: {} };
+  const marks = { ...(def.marks || {}) }; for (const [pid, pt] of Object.entries(ctx.points)) marks[pid] = [pt.stand[0], pt.stand[1], pt.face];   // every door is a place a character can walk to
+  const set = { def, root, ctx, colliders: ctx.colliders, points: ctx.points, doors: ctx.doors, marks, lanes: def.lanes || [], landmarks: ctx.landmarks, lights: {} };
   const moodName = mood || def.mood || 'day';
   return set;
 }
@@ -248,3 +252,7 @@ export function fitSun(scene, centre, radius) {
   sun.position.copy(c).addScaledVector(d, 120); sun.target.position.copy(c); sun.target.updateMatrixWorld();
   Object.assign(sun.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius }); sun.shadow.camera.updateProjectionMatrix();
 }
+
+// Per-frame door state: angle(id) in radians (0 closed, positive swings the door into the building). Doors are hinged groups registered by the kit.
+// doors swing OUTWARD (toward +z, the street side): rotation is negative about y
+export function applyDoors(set, angle) { for (const [id, d] of Object.entries(set.doors || {})) d.group.rotation.y = -angle(id); }

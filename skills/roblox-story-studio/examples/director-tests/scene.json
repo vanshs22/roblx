@@ -1,0 +1,502 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "park": {
+   "set": "park_day",
+   "mood": "day",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "town": {
+   "set": "town_night",
+   "mood": "dusk",
+   "origin": [
+    2000,
+    0,
+    0
+   ]
+  },
+  "park2": {
+   "set": "park_day",
+   "mood": "day",
+   "origin": [
+    4000,
+    0,
+    0
+   ]
+  },
+  "town2": {
+   "set": "town_night",
+   "mood": "dusk",
+   "origin": [
+    6000,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "park",
+   "newWorld": true,
+   "mood": "day",
+   "place": {
+    "me": {
+     "at": [
+      -15,
+      5.4
+     ],
+     "rotY": 1.2
+    },
+    "juno": {
+     "at": [
+      -16.3,
+      6
+     ],
+     "rotY": 1.2
+    }
+   },
+   "do": [
+    {
+     "act": "event",
+     "ev": "run_to",
+     "at": "start",
+     "who": "me",
+     "to": [
+      -3,
+      1.4
+     ],
+     "run": false,
+     "speed": 2,
+     "shots": false
+    },
+    {
+     "act": "event",
+     "ev": "run_to",
+     "at": "start",
+     "who": "juno",
+     "to": [
+      -4.3,
+      1.8
+     ],
+     "run": false,
+     "speed": 2,
+     "shots": false
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he walks the park path: pond, trees and benches around him"
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:3.6",
+     "purpose": "she follows along the path"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "newWorld": true,
+   "mood": "dusk",
+   "place": {
+    "me": {
+     "at": [
+      3,
+      -9.6
+     ],
+     "rotY": 3.14
+    },
+    "juno": {
+     "at": [
+      4.9,
+      -12.6
+     ],
+     "rotY": 3.14
+    }
+   },
+   "do": [
+    {
+     "act": "event",
+     "ev": "knock_door",
+     "at": "start",
+     "who": "me",
+     "door": "home_a_door",
+     "speed": 1.7,
+     "n": 3
+    }
+   ],
+   "shots": []
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "place": {},
+   "do": [
+    {
+     "act": "door",
+     "door": "home_a_door",
+     "to": 1.5,
+     "dur": 1,
+     "at": "t:0.6"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "happy",
+     "at": "t:1.2"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "home_a_door"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the light comes on and the door swings open"
+    },
+    {
+     "subjects": [
+      "me",
+      "home_a_door"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:1.4",
+     "purpose": "he steps back, smiling",
+     "hold": true,
+     "back": true
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "town",
+   "place": {},
+   "do": [
+    {
+     "act": "turn",
+     "who": "juno",
+     "to": "toward:me",
+     "at": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "turn",
+     "who": "me",
+     "to": "toward:juno",
+     "at": "start",
+     "dur": 0.5
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "juno",
+     "at": "w:waved",
+     "dur": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "me",
+     "at": "w:waved",
+     "after": 0.55,
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "happy",
+     "at": "w:back"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she waves"
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:back",
+     "purpose": "he waves back",
+     "profile": true
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "town",
+   "place": {},
+   "do": [
+    {
+     "act": "event",
+     "ev": "run_to",
+     "at": "start",
+     "who": [
+      "me",
+      "juno"
+     ],
+     "to": [
+      9,
+      -6.6
+     ],
+     "via": [
+      [
+       3,
+       -9
+      ]
+     ],
+     "run": true,
+     "view": "front",
+     "dest": "bakery"
+    }
+   ],
+   "shots": []
+  },
+  {
+   "beat": 5,
+   "world": "town",
+   "place": {},
+   "do": [
+    {
+     "act": "event",
+     "ev": "hide_behind",
+     "at": "start",
+     "who": [
+      "me",
+      "juno"
+     ],
+     "cover": "alley_crates",
+     "from": [
+      15.8,
+      -8.8
+     ],
+     "via": [
+      [
+       15.8,
+       -9
+      ],
+      [
+       17,
+       -12.6
+      ],
+      [
+       17,
+       -15.3
+      ]
+     ],
+     "facing": 0,
+     "peek": {
+      "who": "me",
+      "side": "R",
+      "after": 0
+     }
+    }
+   ],
+   "shots": []
+  },
+  {
+   "beat": 6,
+   "world": "park2",
+   "newWorld": true,
+   "mood": "day",
+   "place": {
+    "me": {
+     "at": [
+      -4,
+      -1.8
+     ],
+     "rotY": 3.14
+    },
+    "juno": {
+     "at": [
+      -5.5,
+      -1.6
+     ],
+     "rotY": 3.14
+    }
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "me",
+     "pose": "stand",
+     "at": "start",
+     "dur": 0.2
+    },
+    {
+     "act": "stance",
+     "who": "juno",
+     "pose": "stand",
+     "at": "start",
+     "dur": 0.2
+    },
+    {
+     "act": "prop",
+     "id": "lantern",
+     "world": [
+      3996,
+      0.84,
+      -5.3
+     ],
+     "at": "start"
+    },
+    {
+     "act": "event",
+     "ev": "pickup",
+     "at": "t:0.7",
+     "who": "me",
+     "prop": "lantern"
+    }
+   ],
+   "shots": []
+  },
+  {
+   "beat": 7,
+   "world": "park2",
+   "place": {},
+   "do": [
+    {
+     "act": "event",
+     "ev": "hear",
+     "at": "start",
+     "who": "me",
+     "from": [
+      8,
+      -14
+     ],
+     "cover": true
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "wide first, then the reaction",
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "park2",
+   "place": {},
+   "do": [
+    {
+     "act": "event",
+     "ev": "search",
+     "at": "start",
+     "who": "me",
+     "spots": [
+      [
+       2,
+       -14
+      ],
+      [
+       12,
+       -8
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       -8,
+       -10
+      ]
+     ],
+     "pause": 0.35,
+     "cover": true
+    }
+   ],
+   "shots": []
+  },
+  {
+   "beat": 9,
+   "world": "town2",
+   "newWorld": true,
+   "mood": "dusk",
+   "place": {
+    "me": {
+     "at": "sidewalk_start",
+     "rotY": 1.57
+    },
+    "juno": {
+     "at": [
+      -4.4,
+      -6.6
+     ],
+     "rotY": 1.57
+    }
+   },
+   "do": [
+    {
+     "act": "event",
+     "ev": "run_to",
+     "at": "start",
+     "who": [
+      "me",
+      "juno"
+     ],
+     "to": [
+      3,
+      -6.6
+     ],
+     "run": false,
+     "speed": 2.2,
+     "shots": false
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "they leave the park and walk into the town",
+     "profile": true
+    }
+   ]
+  }
+ ]
+}

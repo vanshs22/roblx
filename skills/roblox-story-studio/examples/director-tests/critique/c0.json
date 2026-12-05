@@ -1,0 +1,78 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "ir_missing",
+   "msg": "beat 0 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 0
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 1 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 1
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 2 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 2
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 3 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 3
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 4 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 4
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 5 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 5
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 6 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 6
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 7 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 7
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 8 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 8
+  },
+  {
+   "rule": "ir_missing",
+   "msg": "beat 9 has no \"ir\" block (location, purpose, characters, emotion, transition)",
+   "beat": 9
+  }
+ ],
+ "facts": [
+  {
+   "who": "me",
+   "behind": "alley_crates",
+   "span": [
+    38.113960874834504,
+    39.839999999999996
+   ],
+   "hidden": 0.6,
+   "crouched": 1
+  },
+  {
+   "who": "juno",
+   "behind": "alley_crates",
+   "span": [
+    38.61903886854055,
+    39.839999999999996
+   ],
+   "hidden": 0.6,
+   "crouched": 1
+  }
+ ]
+}

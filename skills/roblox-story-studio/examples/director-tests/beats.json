@@ -1,0 +1,62 @@
+[
+ {
+  "id": "park",
+  "job": "try",
+  "line": "They walked through the park, past the pond and the benches.",
+  "pad": 5.6
+ },
+ {
+  "id": "knock",
+  "job": "try",
+  "line": "He walked up to the front door and knocked three times.",
+  "pad": 4
+ },
+ {
+  "id": "open",
+  "job": "try",
+  "line": "The light came on, and the door swung open.",
+  "pad": 1.5
+ },
+ {
+  "id": "meet",
+  "job": "try",
+  "line": "She waved at him, and he waved back.",
+  "pad": 0.8
+ },
+ {
+  "id": "run",
+  "job": "try",
+  "line": "Then they ran down the street.",
+  "pad": 4.2
+ },
+ {
+  "id": "hide",
+  "job": "try",
+  "line": "They ducked behind the crates in the alley.",
+  "pad": 6.3
+ },
+ {
+  "id": "pick",
+  "job": "try",
+  "line": "He picked up the lantern.",
+  "pad": 3.2
+ },
+ {
+  "id": "hear",
+  "job": "try",
+  "line": "Suddenly he heard a sound behind him.",
+  "pad": 1.6
+ },
+ {
+  "id": "search",
+  "job": "try",
+  "line": "He looked around, searching every corner.",
+  "pad": 3.6
+ },
+ {
+  "id": "move",
+  "job": "try",
+  "line": "They left the park and walked slowly into the quiet little town.",
+  "pad": 3
+ }
+]

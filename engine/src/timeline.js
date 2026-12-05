@@ -85,3 +85,9 @@ export function sampleCamera(tl, t) {
   const g = n => sampleTrack(tl.tracks[`cam.${n}`], t);
   return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35 };   // no roll channel exists on purpose
 }
+
+// Door angle (radians) of door `id` at time t from tl.doors [{id,t0,t1,to}]: eased swing from the previous angle to `to` (positive = into the building).
+export function doorAngle(tl, id, t) {
+  let a = 0; for (const e of (tl.doors || []).filter(e => e.id === id).sort((x, y) => x.t0 - y.t0)) { if (t >= e.t1) a = e.to; else if (t > e.t0) { const k = (t - e.t0) / (e.t1 - e.t0), s = k * k * (3 - 2 * k); a += (e.to - a) * s; } }
+  return a + (tl.doorShake || []).reduce((z, s) => (s.id === id && t >= s.t0 && t < s.t1 ? z + s.amp * Math.sin((t - s.t0) * 60) * (1 - (t - s.t0) / (s.t1 - s.t0)) : z), 0);
+}

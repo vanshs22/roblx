@@ -1,0 +1,62 @@
+{
+ "ok": false,
+ "shots": 54,
+ "frames_checked": 162,
+ "errors": [
+  {
+   "shot": "b5s1",
+   "frame": 1012,
+   "rule": "subject_hidden",
+   "msg": "me is only 65 % visible in the object-ID pass (something is in front of them)"
+  },
+  {
+   "shot": "b5s1",
+   "frame": 1052,
+   "rule": "subject_hidden",
+   "msg": "me is only 64 % visible in the object-ID pass (something is in front of them)"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 1602,
+   "rule": "subject_hidden",
+   "msg": "me is only 57 % visible in the object-ID pass (something is in front of them)"
+  },
+  {
+   "shot": "b15s0",
+   "frame": 3065,
+   "rule": "subject_hidden",
+   "msg": "me is only 61 % visible in the object-ID pass (something is in front of them)"
+  },
+  {
+   "shot": "b15s0",
+   "frame": 3102,
+   "rule": "subject_hidden",
+   "msg": "me is only 53 % visible in the object-ID pass (something is in front of them)"
+  },
+  {
+   "shot": "b15s0",
+   "frame": 3138,
+   "rule": "subject_hidden",
+   "msg": "me is only 53 % visible in the object-ID pass (something is in front of them)"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b10s0",
+   "frame": 2114,
+   "rule": "headroom",
+   "msg": "me's head touches the top of the frame"
+  },
+  {
+   "shot": "b10s0",
+   "frame": 2128,
+   "rule": "headroom",
+   "msg": "me's head touches the top of the frame"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/preview20.png"
+ ]
+}

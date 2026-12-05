@@ -1,0 +1,99 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "In this town, the streetlights go out one at a time, and you must be inside before yours does.",
+  "pad": 0.6
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "At nine o'clock, the first lamp goes dark. Then the next. Then the next.",
+  "pad": 0.5
+ },
+ {
+  "id": "cost",
+  "job": "cost",
+  "line": "So every door in town locks at five to nine. Nobody has ever seen what walks in the dark.",
+  "pad": 1.2
+ },
+ {
+  "id": "juno",
+  "job": "love",
+  "line": "My little sister Juno is seven. She counts everything out loud.",
+  "pad": 0.8
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "Tonight I said, five more minutes at the park. That was my mistake.",
+  "pad": 3
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "The first lamp went out. We were four streets from home.",
+  "pad": 0.8
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "I ran. Another lamp died ahead of us.",
+  "pad": 3
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "I knocked on every door. Every door stayed locked.",
+  "pad": 5.4
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "I hid us behind the bakery. Then I heard footsteps. Slow ones.",
+  "pad": 1,
+  "lead": 6.4
+ },
+ {
+  "id": "push",
+  "job": "push",
+  "line": "Juno squeezed my hand. Don't run, she whispered. Count the lamps.",
+  "pad": 0.6
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "So I counted. Four lamps out. One still glowing. Right above us.",
+  "pad": 1.4
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "A tall man stood under it. Hat low. A lantern in his hand.",
+  "pad": 0.8
+ },
+ {
+  "id": "answer",
+  "job": "answer",
+  "line": "The lamps weren't going out. He was carrying them, so nobody walks home in the dark.",
+  "pad": 1.6
+ },
+ {
+  "id": "door1",
+  "job": "answer",
+  "line": "He walked us to our door.",
+  "pad": 6.6
+ },
+ {
+  "id": "door2",
+  "job": "answer",
+  "line": "He tipped his hat. And the lamp above us went out.",
+  "pad": 1.2
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "Tonight it's my turn to carry the lantern. The first streetlight just went out.",
+  "pad": 0.5
+ }
+]

@@ -8,7 +8,7 @@ export const POSES = poses;
 const FPS = 30, ANT = 4 / FPS, ACT = 8 / FPS, OVER = 3 / FPS;
 const mirror = (v, side) => (side === 'R' ? [v[0], -v[1], -v[2]] : v), add = (a, b, k = 1) => a.map((x, i) => x + k * b[i]);
 
-function push(tracks, name, keys) {
+export function push(tracks, name, keys) {
   const tr = (tracks[name] ||= []);
   for (const k of keys) { if (tr.length && k.t < tr[tr.length - 1].t - 1e-9) throw new Error(`${name}: key at ${k.t} is before last key ${tr[tr.length - 1].t}; add gestures in time order`); if (tr.length && Math.abs(k.t - tr[tr.length - 1].t) < 1e-9) tr.pop(); tr.push(k); }
 }

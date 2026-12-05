@@ -11,13 +11,13 @@ const RATIO = { stand: 1, crouch: 0.725, deep_crouch: 0.54, kneel: 0.455, sit: 0
 const nearest = r => Object.entries(RATIO).reduce((a, b) => (Math.abs(b[1] - r) < Math.abs(a[1] - r) ? b : a))[0];
 // narration verb -> an action in the same beat that shows it. A line that says it without showing it is the "narration and visuals disconnected" failure.
 const VERBS = [
-  [/\b(hid|hide|hiding|ducked|crouch\w*)\b/i, 'hiding', a => ['hide', 'stance'].includes(a.act)],
-  [/\b(ran|run|running|raced|sprint\w*|fled)\b/i, 'running', a => a.act === 'walk' && a.run],
-  [/\b(knock\w*)\b/i, 'knocking', a => a.act === 'emote' && a.kind === 'knock'],
-  [/\b(squeez\w*|held|holding|grabbed)\b/i, 'holding', a => a.act === 'arm' || (a.act === 'emote' && ['hold', 'grab'].includes(a.kind))],
+  [/\b(hid|hide|hiding|ducked|crouch\w*)\b/i, 'hiding', a => ['hide', 'stance', '__hide'].includes(a.act)],
+  [/\b(ran|run|running|raced|sprint\w*|fled)\b/i, 'running', a => (a.act === 'walk' && a.run) || a.act === '__run'],
+  [/\b(knock\w*)\b/i, 'knocking', a => (a.act === 'emote' && a.kind === 'knock') || a.act === '__knock'],
+  [/\b(squeez\w*|held|holding|grabbed)\b/i, 'holding', a => a.act === 'arm' || a.act === '__hold' || (a.act === 'emote' && ['hold', 'grab'].includes(a.kind))],
   [/\b(counted|counting|pointed|point)\b/i, 'pointing', a => a.act === 'emote' && ['point', 'nod'].includes(a.kind)],
-  [/\b(heard|listen\w*|footsteps)\b/i, 'listening', a => (a.act === 'emote' && ['freeze', 'listen', 'flinch'].includes(a.kind)) || a.act === 'peek' || (a.act === 'body' && ['listen', 'look_back'].includes(a.pose))],
-  [/\b(walked|walks|walking)\b/i, 'walking', a => a.act === 'walk'],
+  [/\b(heard|listen\w*|footsteps)\b/i, 'listening', a => (a.act === 'emote' && ['freeze', 'listen', 'flinch'].includes(a.kind)) || a.act === '__listen' || a.act === 'hear' || a.act === 'peek' || (a.act === 'body' && ['listen', 'look_back'].includes(a.pose))],
+  [/\b(walked|walks|walking)\b/i, 'walking', a => a.act === 'walk' || a.act === '__walk'],
   [/\b(stood|standing)\b/i, 'standing', a => a.act === 'walk' || a.act === 'stance' || a.act === 'turn' || a.act === 'body' || a.act === 'emote' || a.act === 'arm'],
   [/\b(tipped|waved|wave|salut\w*)\b/i, 'gesture', a => (a.act === 'arm' && ['salute', 'wave_up'].includes(a.pose)) || (a.act === 'emote' && a.kind === 'wave')],
 ];
@@ -72,7 +72,10 @@ export function c0(tl, worldSets, { beats = [], sceneBeats = [] } = {}) {
 
   // 4. every beat that says a visible verb shows it
   beats.forEach((b, i) => {
-    const sb = sceneBeats.find(x => x.beat === i); if (!sb) return; const acts = [...(sb.do || []), ...(sb.shots || []).flatMap(s => s.fx || [])];
+    const sb = sceneBeats.find(x => x.beat === i); if (!sb) return;
+    // an event stands for the acting it expands to (director.js): which narration verbs it shows
+    const EV = { run_to: e => ['walk', ...(e.run !== false ? ['run'] : [])], knock_door: () => ['walk', 'knock'], hide_behind: e => ['run', 'walk', 'hide', ...(e.peek ? ['listen'] : [])], hear: () => ['listen'], search: () => ['listen', 'look'], pickup: () => ['hold', 'walk'], open_door: () => ['walk', 'hold'] };
+    const acts = [...(sb.do || []), ...(sb.shots || []).flatMap(s => s.fx || [])].flatMap(a => a.act === 'event' ? (EV[a.ev]?.(a) || []).map(k => ({ act: '__' + k })) .concat([a]) : [a]);
     for (const [re, label, ok] of VERBS) if (re.test(b.line) && !acts.some(ok) && !(sb.ir?.not_literal || []).includes(label)) {
       const m = `beat ${i} says "${b.line.match(re)[0]}" (${label}) but no action in the beat shows it. Add the action, or set ir.not_literal:["${label}"] if the line is figurative`;
       (['hiding', 'running', 'knocking', 'listening', 'walking'].includes(label) ? E : W)('narration_unshown', m, { beat: i });
