@@ -8,7 +8,7 @@ export const ASPECT = 9 / 16;
 export const SAFE = { x: 0.88, top: 0.84, bottom: -0.88 };           // 6 % side margins, 8 % top margin
 export const BAND = [0.62, 0.76];                                    // caption band, fraction of frame height from the top
 export const LENS = { face: 50, medium: 40, full: 35, wide: 28, landmark: 28 };
-export const faceLimit = (intent, id) => (intent.profile ? 100 : id === intent.subjects[0] ? 60 : 95);
+export const faceLimit = (intent, id) => (intent.anchored?.includes(id) ? 180 : intent.profile ? 100 : id === intent.subjects[0] ? 60 : 95);
 export const SIZE_TARGET = { face: 0.26, medium: 0.62, full: 0.70, wide: 0.80, landmark: 0.74 };   // face: head height; medium/full: required box height; wide/landmark: union width fraction of frame
 export const vfovOf = mm => (2 * Math.atan(18 / mm) * 180) / Math.PI;          // 36 mm sensor height in portrait
 const D2R = Math.PI / 180, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -248,6 +248,16 @@ function finish(intent, ctx, pose, lens_mm, notes, move) {
     return { ok: true, lens_mm, frames, notes, kind };
   }
   if (kind === 'slide') { const s = Math.min(Math.abs(move.amount ?? 0.05), 0.03 * dur) * Math.sign(move.amount || 1), cf = camFrame(pose.pos, pose.target, pose.fov), sh = s * dist; const to = k => ({ ...pose, pos: pose.pos.map((v, i) => v + cf.r[i] * sh * k), target: pose.target.map((v, i) => v + cf.r[i] * sh * k) }); return poses(to(-0.5), to(0.5)); }
+  if (kind === 'arc') {   // a slow orbit around the subject (at most 5 deg/s, 12 deg total): the background slides, so a held shot has parallax and never reads as a slideshow. Yaw stays inside the face-angle limit because the solved pose is the middle.
+    const deg = Math.min(Math.abs(move.amount ?? 8), 5 * dur, 12) * Math.sign(move.amount || 1) * Math.PI / 180, rot = (p, th) => [A[0] + (p[0] - A[0]) * Math.cos(th) + (p[2] - A[2]) * Math.sin(th), p[1], A[2] - (p[0] - A[0]) * Math.sin(th) + (p[2] - A[2]) * Math.cos(th)];
+    const p0 = { ...pose, pos: rot(pose.pos, -deg / 2) }, p1 = { ...pose, pos: rot(pose.pos, deg / 2) }, clear = p => !insideGeometry(ctx, p.pos) && inLane(ctx, p.pos) && !occluded(ctx, p.pos, pose.target, intent.subjects[0], {});
+    if (!clear(p0) || !clear(p1)) { notes.push('arc dropped: the orbit would leave the camera lanes or hit a wall, so the shot holds'); return poses(pose, pose); }
+    return poses(p0, p1);
+  }
+  if (kind === 'rise') {   // a pedestal move: the camera and its aim lift together (no tilt): for a peek over cover or a character standing up
+    const h = Math.min(Math.abs(move.amount ?? 0.25), 0.15 * dur) * Math.sign(move.amount || 1), up = k => ({ ...pose, pos: [pose.pos[0], pose.pos[1] + h * k, pose.pos[2]], target: [pose.target[0], pose.target[1] + h * k, pose.target[2]] });
+    return poses(up(-0.5), up(0.5));
+  }
   return poses(pose, end);
   function poses(p0, p1) {
     const frames = fr.map((f, i) => { const k = n > 1 ? smoother(i / (n - 1)) : 0; return { f, pos: lerp(p0.pos, p1.pos, k), target: lerp(p0.target, p1.target, k), fov: lerp(p0.fov, p1.fov, k) }; });

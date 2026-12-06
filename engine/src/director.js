@@ -43,7 +43,8 @@ export const EVENTS = {
     const legs = io.legEnds(who[0], t0);   // one shot per stretch of the path: head-on while he leaves, side-on along the street, from behind into the alley
     io.shot(t0, S(who[0], 'wide', `${who[0]} runs for the cover: he leaves the doorstep toward the street`, { ...VIEW[ev.view || 'front'] }));
     if (legs.length > 1) io.shot(legs[0], S(who[0], 'wide', `${who[0]} sprints along the pavement toward the alley`, { profile: true }));
-    if (legs.length > 2) io.shot(legs[1], S(ev.coverLandmark || who[0], ev.coverLandmark ? 'landmark' : 'wide', `${who[0]} turns into the alley: the dark gap beside the bakery`, ev.coverLandmark ? { angle: 'eye' } : { back: true, cover: true }));
+    if (legs.length > 2) { io.shot(legs[1], S(ev.coverLandmark || who[0], ev.coverLandmark ? 'landmark' : 'wide', `${who[0]} turns into the alley: the dark gap beside the bakery`, { angle: 'eye', insert: !!ev.coverLandmark, anchor: false }));   // short cutaway on the place
+      io.shot(Math.min(legs[1] + 1.3, end - 1.0), S(who[0], 'wide', `${who[0]} slips down the alley toward the cover`, { cover: true, back: true })); }
     io.shot(end - 0.1, S(who, who.length > 1 ? 'wide' : 'full', `${who.join(' and ')} drop behind the cover: only heads show`, { cover: true, hold: true }));
     return end;
   },

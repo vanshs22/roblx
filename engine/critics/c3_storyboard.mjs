@@ -6,10 +6,11 @@ export function c3(tl, set = {}) {
   const B = makeBoxes(tl, undefined, true), errors = [], warns = [], E = (shot, f, rule, msg) => errors.push({ shot: shot.id, frame: f, rule, msg }), W = (shot, rule, msg) => warns.push({ shot: shot.id, rule, msg });
   const sideOf = {}; let prev = null;
   for (const shot of tl.shots) {
-    const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null;
+    const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null, nChar = 0;
     for (let f = shot.f0; f <= shot.f1; f++) {
       const k = sampleCamera(tl, f / tl.fps); if (!k.pos) { E(shot, f, 'camera', 'no camera key'); break; }
       const c = camFrame(k.pos, k.target, k.fov), boxes = B.at(f);
+      if (Object.values(boxes).some(e => !e.landmark && (q => q.valid && q.x1 > -1 && q.x0 < 1 && q.y1 > -1 && q.y0 < 1)(screenBox(c, corners(e.full))))) nChar++;
       if (Math.abs(c.r[1]) > 1e-6) E(shot, f, 'roll', `camera rolls (right vector y = ${c.r[1].toExponential(1)})`);
       const pitch = Math.asin(c.f[1]) * R2D;
       if (last) {   // speed and acceleration limits between consecutive frames
@@ -39,7 +40,7 @@ export function c3(tl, set = {}) {
                     const hc = [(e.head.min.x + e.head.max.x) / 2, (e.head.min.y + e.head.max.y) / 2, (e.head.min.z + e.head.max.z) / 2], v = [k.pos[0] - hc[0], k.pos[2] - hc[2]], l = Math.hypot(...v) || 1;
           const ang = Math.acos(Math.max(-1, Math.min(1, (e.facing[0] * v[0] + e.facing[1] * v[1]) / l))) * R2D;
           if (!I.back && ang > faceLimit(I, id) + 1e-6) E(shot, f, 'face_angle', `${id} faces ${ang.toFixed(0)} deg away from the camera`);
-          const o = id === I.subjects[0] ? occluded(set, k.pos, hc, id, boxes) : occluded({ colliders: set.colliders }, k.pos, hc, id, {}); if (o) E(shot, f, 'occluded', `${o} is between the camera and ${id}'s face`);
+          const o = id === I.subjects[0] ? occluded(set, k.pos, hc, id, boxes) : occluded({ colliders: set.colliders }, k.pos, hc, id, {}); if (o && !(I.cover && size !== 'face')) E(shot, f, 'occluded', `${o} is between the camera and ${id}'s face`);
         } else if (!fg.has(id) && !e.landmark) {   // bystanders: all-or-nothing
           const sb = screenBox(c, corners(e.full)); if (!sb.valid && sb.zmin < -1) continue;
           const ix0 = Math.max(sb.x0, -1), ix1 = Math.min(sb.x1, 1), iy0 = Math.max(sb.y0, -1), iy1 = Math.min(sb.y1, 1), vis = ix1 > ix0 && iy1 > iy0;
@@ -49,6 +50,8 @@ export function c3(tl, set = {}) {
         }
       }
     }
+    // a shot of more than a second shows at least one person for most of its length (a place-only shot is an insert: flag insert:true and keep it under a second)
+    { const n = shot.f1 - shot.f0 + 1, d = n / tl.fps; if (I.insert && d > 1.8) E(shot, shot.f0, 'long_insert', `an insert (a place-only cutaway) lasts ${d.toFixed(1)} s: keep it under 1.8 s`); if (d > 1.0 && nChar / n < 0.6 && !I.insert) E(shot, shot.f0, 'no_character', `no character in frame for ${(100 - 100 * nChar / n).toFixed(0)} % of this ${d.toFixed(1)} s shot: anchor the place with the people in it, or shorten it under 1 s and flag insert:true`); }
     // continuity: 180 degree line for shots that declare one
     if (I.line) { const key = I.line.slice().sort().join('|'), b = B.at(shot.f0), a = b[I.line[0]].feet, z = b[I.line[1]].feet, k = sampleCamera(tl, shot.f0 / tl.fps);
       const s = Math.sign((z[0] - a[0]) * (k.pos[2] - a[2]) - (z[2] - a[2]) * (k.pos[0] - a[0])); if (sideOf[key] && sideOf[key].s !== s && sideOf[key].scene === (shot.scene || 0)) E(shot, shot.f0, 'line_180', `camera crosses the ${I.line.join('-')} line (shot ${sideOf[key].shot} was on the other side)`); else sideOf[key] ??= { s, shot: shot.id, scene: shot.scene || 0 }; }

@@ -33,7 +33,8 @@ const chars = Object.entries(cast).map(([id, spec]) => { const c = buildCharacte
 await Promise.all([document.fonts.load('40px Montserrat'), document.fonts.load('40px Lilita')]);
 const fx = new FxRenderer(scene, renderer, tl, W, H, { root: scene, landmarks: landmarksAll });
 const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
-const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0); scene.add(rim, rim.target);   // rim light: behind the subject, opposite the lens, so figures separate from the world
+const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0), key = new THREE.DirectionalLight(0xffe2c4, 0); scene.add(rim, rim.target, key, key.target);   // key: a soft warm light from the lens side, so faces always read (no shadows)
+   // rim light: behind the subject, opposite the lens, so figures separate from the world
 window.frame = n => {
   const t = n / tl.fps;
   const shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
@@ -43,7 +44,7 @@ window.frame = n => {
   const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
   if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
-  if (wnow) { const m = MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
+  if (wnow) { const m = MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = m.key?.[1] ?? 0.6; key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
   for (const w of Object.values(sets)) applyDoors(w, id => doorAngle(tl, id, t));
   const props = fx.update(t, cam, chars); fx.drawHud(t);
   renderer.render(scene, cam); fx.renderHud();

@@ -90,7 +90,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     const own = (b.shots || []).map((s, k) => ({ s, ts: Math.max(t0, wordT(i, s.at, 'start') - LEAD), own: true })), gen = evShots.splice(0).map(e => ({ s: e.s, ts: Math.max(t0, e.t) }));
     const list = [...own, ...gen].sort((x, y) => x.ts - y.ts); if (!list.length) fail(`beat ${i}: no shots (give the beat shots or an event that makes them)`);
     list[0].ts = t0; for (let q = 1; q < list.length; q++) if (list[q].ts < list[q - 1].ts + 0.45) list[q].ts = list[q - 1].ts + 0.45;   // a shot is at least 0.45 s long
-    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
+    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || (s.size === 'wide' || s.size === 'landmark' ? { kind: 'arc', amount: k % 2 ? 7 : -7, auto: true } : { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }), insert: s.insert, anchor: s.anchor, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
       if (s.move?.kind === 'snap') tl.sfx.push({ t: ts + (s.move.delay || 0), kind: 'whoosh', gain: 0.7 });
       for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
@@ -106,10 +106,11 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   // the voice timing carries bare words: copy the script's trailing punctuation back on so a chunk can end at a clause
   for (const ln of L) { const toks = (ln.text || '').split(/\s+/).filter(Boolean), norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, ''); let j = 0;
     for (const w of ln.words) { for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:]+$/); if (m && !/[.,?!;:]$/.test(w.word)) w.word += m[0]; j = q + 1; break; } } }
-  for (const ln of L) { const W = ln.words; let k = 0; while (k < W.length) { let n = Math.min(2, W.length - k); const endsClause = x => /[.,?!;:]$/.test(x.word), last = () => W[k + n - 1];
+  for (const [li, ln] of L.entries()) { const W = ln.words; let k = 0; while (k < W.length) { let n = Math.min(2, W.length - k); const endsClause = x => /[.,?!;:]$/.test(x.word), last = () => W[k + n - 1];
       while (k + n < W.length && n < 3 && !endsClause(last()) && FW.has(strip(last().word))) n++;   // extend over trailing function words (up to 3 words)
       if (n === 1 && k + 1 < W.length && !endsClause(W[k]) && W[k].word.length <= 3 && !FW.has(strip(W[k].word))) n = 2;
-      const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : ln.end + 0.1, key = grp.findIndex(w => keysOf.includes(strip(w.word)));
+      const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : Math.min(ln.end + 1.0, L[li + 1]?.words?.[0] ? L[li + 1].words[0].start : 1e9),   // the last chunk of a line stays up through the pause that follows (up to 1 s), so a silent action never looks like a missing caption
+         key = grp.findIndex(w => keysOf.includes(strip(w.word)));
       tl.hud.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"]/g, '')).join(' '), key: key < 0 ? 0 : key, color: key < 0 ? KEYC[0] : KEYC[kc++ % KEYC.length] }); k += n; } }
 
   // ---------------- actions ----------------
@@ -306,6 +307,12 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     tl.effects.push({ kind: 'trail', t0, t1, count: 24, life: 0.5, size: 0.35, follow: 'crown' }); tl.sfx.push({ t: t1, kind: 'ding', gain: 0.6 });
   }
   // starting stage for props declared in the bible
+  // sound captions: what a silent action sounds like, shown only where no word is on screen, so picture and text still agree with the sound off
+  { const spoken = tl.hud.filter(h => h.kind === 'caption'), free = (a, b) => !spoken.some(h => h.t0 < b && h.t1 > a), grp = (rows, text, color) => { let cur = null; for (const r of rows.sort((x, y) => x.t - y.t)) { if (cur && r.t - cur.t1 < 0.9 && r.door === cur.door && r.who === cur.who) { cur.t1 = r.t + 0.35; cur.n++; } else { if (cur) out(cur); cur = { t0: r.t - 0.05, t1: r.t + 0.35, n: 1, door: r.door, who: r.who }; } } if (cur) out(cur);
+      function out(c) { if (free(c.t0, c.t1 + 0.3)) tl.hud.push({ kind: 'caption', sound: true, t0: c.t0, t1: c.t1 + 0.3, text: Array(Math.min(3, Math.max(2, c.n))).fill(text).join(' '), key: 0, color }); } };
+    grp((tl.contacts || []).filter(c => c.kind === 'knock'), 'KNOCK', '#ffd21f'); grp((tl.contacts || []).filter(c => c.kind === 'rattle'), 'RATTLE', '#ff8a5f');
+    for (const d of tl.doors || []) if (d.to > 0.3 && free(d.t0, d.t1)) tl.hud.push({ kind: 'caption', sound: true, t0: d.t0, t1: d.t1 + 0.4, text: 'CREAAK', key: 0, color: '#ffd21f' }); }
+
   return tl;
 }
 

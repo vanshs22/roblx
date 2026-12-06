@@ -27,11 +27,11 @@ export const rng = seed => { let s = seed >>> 0 || 1; return () => ((s = (Math.i
 
 // ---------- moods
 export const MOODS = {
-  day:      { sky: 'sky_day',    az: 0.6, el: 52, sun: 0xfff1dc, sunI: 2.8, hemi: [0xbfd8ff, 0x7a8f5a, 0.7], env: 0.9, fog: [0xbcd6f0, 45, 170], exposure: 1.0, glow: 0, lamps: 0, rim: [0xfff0d0, 1.3] },
+  day:      { key: [0xfff0dc, 0.35], sky: 'sky_day',    az: 0.6, el: 52, sun: 0xfff1dc, sunI: 2.8, hemi: [0xbfd8ff, 0x7a8f5a, 0.7], env: 0.9, fog: [0xbcd6f0, 45, 170], exposure: 1.0, glow: 0, lamps: 0, rim: [0xfff0d0, 1.3] },
   golden:   { sky: 'sky_sunset', az: 0.9, el: 14, sun: 0xffb060, sunI: 3.4, hemi: [0xffd9a8, 0x6b6a45, 0.55], env: 0.9, fog: [0xf0c8a0, 35, 150], exposure: 0.95, glow: 0.2, lamps: 0.1, rim: [0xffc890, 1.8] },
-  dusk:     { sky: 'sky_sunset', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.45], env: 0.55, fog: [0x7d6a8a, 25, 110], exposure: 0.9, glow: 0.8, lamps: 0.6, rim: [0xb8a0ff, 1.8] },
-  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 0.95], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.1, glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2] },
-  horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x2c3c70, 0x0c1020, 0.55], env: 0.35, fog: [0x060a18, 9, 60], exposure: 0.95, glow: 0.5, lamps: 0.5, bg: 0.28, dim: 0.55, rim: [0x6f9bff, 2.8] },   // cold, dark, lamps are islands of warm light
+  dusk:     { sky: 'sky_sunset', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.6], env: 0.6, fog: [0x7d6a8a, 25, 110], exposure: 1.0, key: [0xffe2c4, 0.8], glow: 0.8, lamps: 0.6, rim: [0xb8a0ff, 1.8] },
+  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 1.0], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.15, key: [0xffe2c4, 0.9], glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2] },
+  horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x3c4f8a, 0x141a30, 0.85], env: 0.5, fog: [0x0a1022, 12, 70], exposure: 1.2, key: [0xffe2c4, 1.0], glow: 0.5, lamps: 0.5, bg: 0.28, dim: 0.55, rim: [0x6f9bff, 2.8] },   // cold, dark, lamps are islands of warm light
   interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6] },
 };
 

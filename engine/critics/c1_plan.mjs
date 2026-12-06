@@ -37,6 +37,10 @@ export function c1(tl, beats, G, banned = [], limits = {}) {
   if (m.mean_shot > G.mean_shot_max) E('mean_shot', `mean shot ${m.mean_shot} s (max ${G.mean_shot_max})`);
   const dev = S.map((s, i) => deviceOf(s, S[i - 1])); m.devices = dev.reduce((a, d) => ((a[d] = (a[d] || 0) + 1), a), {});
   S.forEach((s, i) => { const d = dur(s); if (d > (s.hold ? G.hold_max : G.max_shot)) E('long_shot', `${d.toFixed(1)} s (max ${s.hold ? G.hold_max : G.max_shot}${s.hold ? '' : '; flag hold:true with a purpose for an emotional hold'})`, s.id); if (!s.purpose || s.purpose.length < 8) E('no_why', 'every shot needs a purpose (what the viewer learns or feels)', s.id); });
+  // camera grammar (from the cinematic-skills review): geography first, and no run of same-size shots
+  { const sz = s => s.intent.size === 'landmark' ? 'wide' : s.intent.size; let run = 1;
+    S.forEach((s, i) => { run = i && sz(s) === sz(S[i - 1]) && sz(s) !== 'wide' ? run + 1 : 1; if (run === 3) W('size_run', `three ${sz(s)} shots in a row ending at ${s.id}: vary the size (wide, medium, close) so the cut means something`, s.id); });
+    tl.worlds.forEach((w, wi) => { const f = S.find(s => s.world === w.id && s.t0 >= w.t0 - 1e-6); if (f && wi > 0 && !['wide', 'landmark'].includes(f.intent.size) && !f.intent.newPlace) W('no_establish', `${f.id} opens a new place (${w.id}) on a ${f.intent.size} shot: open on a wide so the viewer knows where we are`, f.id); }); }
   const fxs = [...tl.hud.filter(h => ['flash', 'speedlines', 'vignette'].includes(h.kind)).map(h => h.t0), ...(tl.shakes || []).map(s => s.t0)].sort((a, b) => a - b); m.fx = fxs.length;
   const punches = dev.filter(d => d === 'snap' || d === 'punch').length; m.snap_punch = punches;
   if (punches < Math.floor(D / 12) * G.snap_punch_per_12s) E('no_punch', `${punches} snap/punch-in shots in ${D.toFixed(0)} s (min ${Math.floor(D / 12) * G.snap_punch_per_12s}): emphasis needs a closer cut or a snap zoom`);
