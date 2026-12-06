@@ -1,0 +1,87 @@
+{
+ "title": "The Warm Loaf",
+ "profile": "warm",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+6",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "The baker leaves one warm loaf on the park bench. It belongs to whoever sits down first. The bell rings at six.",
+ "keys": [
+  "loaf",
+  "bench",
+  "bell",
+  "first",
+  "warm",
+  "sits",
+  "grandma",
+  "knocked",
+  "six"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "me": {
+   "height_m": 1.45,
+   "look": {
+    "outfit": "3xnp5p8svd",
+    "hairModel": "11268431947"
+   },
+   "name": "me (narrator)",
+   "role": "big brother, quietly kind"
+  },
+  "juno": {
+   "height_m": 1.15,
+   "look": {
+    "outfit": "qd84s3gh36"
+   },
+   "name": "Juno",
+   "role": "his little sister, seven, never first"
+  },
+  "baker": {
+   "height_m": 1.8,
+   "look": {
+    "outfit": "bk6hbfjth5"
+   },
+   "name": "the baker",
+   "role": "leaves one warm loaf on the bench"
+  }
+ },
+ "props": {
+  "loaf": {
+   "size_m": 0.5,
+   "start": {
+    "char": "baker",
+    "socket": "handR"
+   }
+  }
+ },
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Juno is seven and smaller than her big brother (1.15 m vs 1.45 m)",
+   "check": "taller",
+   "args": {
+    "a": "me",
+    "b": "juno",
+    "beats": [
+     3,
+     4
+    ],
+    "margin": 0.15
+   },
+   "show": {
+    "subjects": [
+     "me",
+     "juno"
+    ],
+    "min_frames": 15
+   }
+  }
+ ]
+}

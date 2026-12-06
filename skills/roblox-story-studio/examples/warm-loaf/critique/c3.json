@@ -1,0 +1,36 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "b0s2",
+   "rule": "solver",
+   "msg": "50mm yaw75: baker is 30 % hidden behind bench // 50mm yaw-75: baker face is 152 deg off the camera (limit 100) // 50mm yaw60: baker is 40 % hidden behind bench"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "solver",
+   "msg": "28mm yaw75: juno is 40 % hidden behind hedge // 28mm yaw-75: juno is 30 % hidden behind flowers // 28mm yaw60: juno is 40 % hidden behind bench"
+  },
+  {
+   "shot": "b7s2",
+   "rule": "solver",
+   "msg": "28mm yaw180: me is 80 % hidden behind bench // 28mm yaw168: me is 80 % hidden behind bench // 28mm yaw192: me is 40 % hidden behind bench"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "solver",
+   "msg": "28mm yaw180: me is 60 % hidden behind bench // 28mm yaw168: me is 60 % hidden behind bench // 28mm yaw192: me is 30 % hidden behind bench"
+  },
+  {
+   "shot": "b10s0",
+   "rule": "solver",
+   "msg": "50mm yaw75: me is 60 % hidden behind bench // 50mm yaw-75: me is 30 % hidden behind bench // 50mm yaw60: me is 60 % hidden behind bench"
+  },
+  {
+   "shot": "b10s1",
+   "rule": "solver",
+   "msg": "28mm yaw180: me is 30 % hidden behind bench // 28mm yaw168: me is 60 % hidden behind bench // 28mm yaw192: me is 30 % hidden behind bench"
+  }
+ ],
+ "warns": []
+}

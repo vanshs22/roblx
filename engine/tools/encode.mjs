@@ -7,7 +7,7 @@ const run = (args, o = {}) => spawnSync(FF, ['-hide_banner', '-nostats', ...args
 const mix = path.join(dir, 'audio/mix.wav'), LN = 'I=-14:TP=-1.5:LRA=9';
 const m = run(['-i', mix, '-af', `loudnorm=${LN}:print_format=json`, '-f', 'null', '-']).stderr, j = JSON.parse(m.slice(m.lastIndexOf('{'), m.lastIndexOf('}') + 1));
 const af = `loudnorm=${LN}:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true,aresample=44100,alimiter=limit=0.8:level=0`;   // the limiter catches peaks the effects add after loudnorm
-const profile = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'))).profile || 'comedy', vf = profile === 'horror' ? 'vignette=PI/5,eq=contrast=1.1:saturation=1.05:gamma=0.97' : 'vignette=PI/6,eq=contrast=1.06:saturation=1.2';   // grade by genre: bright toy look for comedy, heavier and cooler for horror
+const profile = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'))).profile || 'comedy', vf = profile === 'horror' ? 'vignette=PI/6,eq=contrast=1.08:saturation=1.05:gamma=1.08' : 'vignette=PI/6,eq=contrast=1.06:saturation=1.2';   // grade by genre: bright toy look for comedy, heavier and cooler for horror
 const e = run(['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, 'frames/f%05d.png'), '-i', mix, '-vf', vf, '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-af', af, '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
 if (e.status) { console.error(e.stderr); process.exit(1); }
 // ---- measure the file we are going to hand over

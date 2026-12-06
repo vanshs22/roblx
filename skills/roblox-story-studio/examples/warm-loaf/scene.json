@@ -1,0 +1,1302 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "park": {
+   "set": "park_day",
+   "mood": "golden",
+   "origin": [
+    2000,
+    0,
+    0
+   ]
+  },
+  "park2": {
+   "set": "park_day",
+   "mood": "golden",
+   "origin": [
+    6000,
+    0,
+    0
+   ]
+  },
+  "park3": {
+   "set": "park_day",
+   "mood": "golden",
+   "origin": [
+    8000,
+    0,
+    0
+   ]
+  },
+  "park4": {
+   "set": "park_day",
+   "mood": "golden",
+   "origin": [
+    10000,
+    0,
+    0
+   ]
+  },
+  "town": {
+   "set": "town_night",
+   "mood": "golden",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "park",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "baker": {
+     "at": [
+      -5.4,
+      3.9
+     ],
+     "rotY": 1.57
+    },
+    "me": {
+     "at": [
+      -40,
+      20
+     ],
+     "rotY": 0
+    },
+    "juno": {
+     "at": [
+      -41,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the park at sunrise",
+    "purpose": "hook: the baker leaves one warm loaf on a bench",
+    "chars": "baker carries a loaf, sets it down, walks off"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.6
+    },
+    {
+     "act": "face",
+     "who": "baker",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "baker",
+     "to": [
+      -2.6,
+      3.4
+     ],
+     "at": "start",
+     "speed": 1.5
+    },
+    {
+     "act": "turn",
+     "who": "baker",
+     "to": 3.14,
+     "at": "w:loaf",
+     "dur": 0.5
+    },
+    {
+     "act": "arm",
+     "who": "baker",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:loaf"
+    },
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "w:bench",
+     "world": [
+      1999,
+      0.5,
+      2.4
+     ]
+    },
+    {
+     "act": "arm",
+     "who": "baker",
+     "side": "R",
+     "pose": "down",
+     "at": "w:whoever"
+    },
+    {
+     "act": "walk",
+     "who": "baker",
+     "to": [
+      1.5,
+      3.6
+     ],
+     "at": "w:whoever",
+     "speed": 1.5
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": [
+      -1,
+      0.9,
+      2.4
+     ],
+     "at_t": "w:bench",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: a baker carries a warm loaf through a sunny park",
+     "profile": true,
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:loaf",
+     "purpose": "he sets the loaf down on the bench",
+     "back": true
+    },
+    {
+     "subjects": [
+      "baker"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:belongs",
+     "purpose": "he smiles: it belongs to whoever sits first",
+     "crop": true,
+     "profile": true
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "park2",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "me": {
+     "at": [
+      -20,
+      8.6
+     ],
+     "rotY": 1.2
+    },
+    "juno": {
+     "at": [
+      -18.8,
+      9.4
+     ],
+     "rotY": 1.2
+    },
+    "baker": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the park gate",
+    "purpose": "the rule: the bell rings at six",
+    "chars": "two kids wait, tense"
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "start",
+     "world": [
+      5999,
+      0.5,
+      2.4
+     ]
+    },
+    {
+     "act": "badge",
+     "label": "Bell",
+     "value": "5:59 AM",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "juno",
+     "at": "w:rings"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:six",
+     "gain": 1
+    },
+    {
+     "act": "lookat",
+     "who": "juno",
+     "at": "bench_a",
+     "at_t": "start"
+    },
+    {
+     "act": "lookat",
+     "who": "me",
+     "at": "bench_a",
+     "at_t": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "two kids wait at the park gate for the bell",
+     "crowd": true,
+     "newPlace": true,
+     "back": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:rings",
+     "purpose": "Juno stares at the bench, tense",
+     "crop": true,
+     "profile": true
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:second",
+     "purpose": "not one second before",
+     "back": true
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "park2",
+   "place": {},
+   "ir": {
+    "loc": "the park gate",
+    "purpose": "the cost: the baker takes the loaf back from cheaters",
+    "chars": "kids wait honestly"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "me",
+     "at": "w:waits"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "juno",
+     "at": "w:cheats",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "w:cheats"
+    },
+    {
+     "act": "lookat",
+     "who": "me",
+     "at": "bench_a",
+     "at_t": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "everyone waits at the gate, honestly",
+     "back": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:cheats",
+     "purpose": "she shakes her head: no cheating",
+     "crop": true,
+     "profile": true
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "park2",
+   "place": {},
+   "ir": {
+    "loc": "the park gate",
+    "purpose": "love: Juno, who has never been first",
+    "chars": "Juno small, hopeful and a little sad"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "juno",
+     "at": "w:seven"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "sad",
+     "at": "w:never"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "shrug",
+     "at": "w:never"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "shrug",
+     "at": "w:never"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno is seven and small next to her brother",
+     "shows": [
+      "F1"
+     ],
+     "crowd": false
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:never",
+     "purpose": "she has never once been first",
+     "crop": true,
+     "profile": true
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "park2",
+   "place": {},
+   "ir": {
+    "loc": "the park gate",
+    "purpose": "want: Grandma's birthday loaf",
+    "chars": "Juno determined, points at the bench"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "juno",
+     "at": "w:wanted",
+     "side": "R",
+     "face": "happy",
+     "dur": 1.4
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "me",
+     "at": "w:anything",
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno stands tall for Grandma's birthday",
+     "back": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:wanted",
+     "purpose": "she wants that loaf more than anything",
+     "crop": true,
+     "profile": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "park3",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "me": {
+     "at": [
+      -9,
+      4.6
+     ],
+     "rotY": 1.4
+    },
+    "juno": {
+     "at": [
+      -40,
+      20
+     ],
+     "rotY": 0
+    },
+    "baker": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the park, early",
+    "purpose": "crisis: he goes alone to the bench",
+    "chars": "me walks to the bench, takes the loaf, sits"
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "start",
+     "world": [
+      7999,
+      0.5,
+      2.4
+     ]
+    },
+    {
+     "act": "badge",
+     "label": "Time",
+     "value": "5:00 AM",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      -2,
+      3.4
+     ],
+     "at": "start",
+     "speed": 1.5
+    },
+    {
+     "act": "event",
+     "ev": "pickup",
+     "at": "t:5.2",
+     "who": "me",
+     "prop": "loaf",
+     "side": "R",
+     "shots": false
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "five in the morning: a boy walks across the empty park",
+     "profile": true,
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:walked",
+     "purpose": "he reaches the bench and takes the loaf",
+     "back": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:alone",
+     "purpose": "he sits alone with the warm loaf, calm",
+     "crop": true,
+     "profile": true,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "park4",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "me": {
+     "at": [
+      -1.6,
+      2.55
+     ],
+     "rotY": 0
+    },
+    "juno": {
+     "at": [
+      -14.5,
+      9.2
+     ],
+     "rotY": 1
+    },
+    "baker": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the park, six o'clock",
+    "purpose": "try: the bell rings and Juno runs",
+    "chars": "me sits holding the loaf; Juno sprints"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "me",
+     "pose": "sit",
+     "at": "start",
+     "dur": 0.01
+    },
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "start",
+     "parent": {
+      "char": "me",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "badge",
+     "label": "Time",
+     "value": "6:00 AM",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:bell",
+     "gain": 1
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "speedlines",
+     "at": "w:ran",
+     "dur": 0.9
+    },
+    {
+     "act": "event",
+     "ev": "run_to",
+     "at": "start",
+     "who": "juno",
+     "to": [
+      -5,
+      5.6
+     ],
+     "run": true,
+     "speed": 3.6,
+     "view": "profile"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "six o'clock: he sits on the bench with the loaf on his knees",
+     "cover": true,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "park4",
+   "place": {},
+   "ir": {
+    "loc": "beside the bench",
+    "purpose": "try: she arrives and sees him sitting there",
+    "chars": "Juno stops, shocked"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "juno",
+     "to": [
+      -2.6,
+      4.4
+     ],
+     "at": "start",
+     "speed": 1.8
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "shock",
+     "at": "w:saw"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "juno",
+     "at": "w:saw",
+     "dur": 1,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she comes around the hedge, panting",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:saw",
+     "purpose": "she sees him on the bench",
+     "crop": true,
+     "profile": true,
+     "hold": true
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:sitting",
+     "purpose": "he sits on the bench, she stands in front of him",
+     "back": true,
+     "allowOverlap": true
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "park4",
+   "place": {},
+   "ir": {
+    "loc": "in front of the bench",
+    "purpose": "push: her whole face falls",
+    "chars": "Juno heartbroken, me worried"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "sad",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "L",
+     "pose": "down",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "R",
+     "pose": "down",
+     "at": "start"
+    },
+    {
+     "act": "vignette",
+     "at": "start",
+     "dur": 1.6,
+     "alpha": 0.55
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "start",
+     "gain": 0.35
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "her whole face falls",
+     "crop": true,
+     "profile": true,
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:fell",
+     "purpose": "he looks at her, worried",
+     "crop": true,
+     "profile": true,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "park4",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "in front of the bench",
+    "purpose": "turn: he stands and holds out the loaf",
+    "chars": "me stands, extends the loaf"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "me",
+     "pose": "stand",
+     "at": "w:stood",
+     "dur": 0.7,
+     "face": "smile"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:held"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:held"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "shock",
+     "at": "w:held"
+    },
+    {
+     "act": "flash",
+     "at": "w:held",
+     "dur": 0.3,
+     "alpha": 0.5,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "shake",
+     "at": "w:held",
+     "dur": 0.3,
+     "amp": 0.008
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "he stands up from the bench",
+     "cover": true,
+     "move": {
+      "kind": "rise",
+      "amount": 0.2
+     }
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:held",
+     "purpose": "he holds the loaf out to her",
+     "back": true,
+     "allowOverlap": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:out",
+     "purpose": "her eyes go wide",
+     "crop": true,
+     "profile": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "park4",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "in front of the bench",
+    "purpose": "payoff: he sat first only to keep it warm for her",
+    "chars": "Juno takes the loaf, hearts"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "w:keep",
+     "parent": {
+      "char": "juno",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:keep"
+    },
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:keep"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "w:keep"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "juno",
+      "y": 1.35
+     },
+     "at_t": "w:warm",
+     "dur": 1.6
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "juno",
+      "y": 1
+     },
+     "at_t": "w:warm",
+     "dur": 1
+    },
+    {
+     "act": "flash",
+     "at": "w:warm",
+     "dur": 0.3,
+     "alpha": 0.4,
+     "color": "#ffe9a8"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he explains softly: the seat was for her",
+     "crop": true,
+     "profile": true
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:keep",
+     "purpose": "she takes the warm loaf",
+     "back": true,
+     "allowOverlap": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:warm",
+     "purpose": "her face lights up",
+     "crop": true,
+     "profile": true,
+     "hold": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 11,
+   "world": "town",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "me": {
+     "at": [
+      -4.9,
+      -8.6
+     ],
+     "rotY": 1.57
+    },
+    "juno": {
+     "at": [
+      -4.2,
+      -8.9
+     ],
+     "rotY": 1.57
+    },
+    "baker": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "Grandma's front door",
+    "purpose": "answer: Juno knocks three times",
+    "chars": "Juno with the loaf knocks; the door opens"
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "loaf",
+     "at": "start",
+     "parent": {
+      "char": "juno",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "event",
+     "ev": "knock_door",
+     "at": "start",
+     "who": "juno",
+     "door": "home_a_door",
+     "then": "open",
+     "n": 3,
+     "side": "L",
+     "lateral": -0.35,
+     "shots": false
+    },
+    {
+     "act": "walk",
+     "who": "me",
+     "to": [
+      -3.4,
+      -8.8
+     ],
+     "at": "w:three",
+     "speed": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "home_a"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Grandma's house on a sunny morning",
+     "newPlace": true,
+     "anchor": false,
+     "insert": true
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Juno",
+     "purpose": "Juno walks up to the door with the loaf",
+     "back": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "juno",
+      "home_a_door"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:three",
+     "purpose": "she knocks three times",
+     "back": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "home_a"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "w:times",
+     "purpose": "the door swings open on a warm lit hall",
+     "hold": true
+    }
+   ]
+  },
+  {
+   "beat": 12,
+   "world": "town",
+   "place": {},
+   "ir": {
+    "loc": "Grandma's front door",
+    "purpose": "button: whoever sits first saves the seat",
+    "chars": "the kids at the open door, happy"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "me",
+     "at": "w:town",
+     "dur": 1
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "juno",
+      "y": 1.35
+     },
+     "at_t": "w:seat",
+     "dur": 1.6
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the kids at Grandma's open door, glowing",
+     "back": true,
+     "allowOverlap": true,
+     "hold": true
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:saves",
+     "purpose": "he smiles: saving the seat",
+     "crop": true,
+     "profile": true,
+     "hold": true
+    }
+   ]
+  }
+ ]
+}

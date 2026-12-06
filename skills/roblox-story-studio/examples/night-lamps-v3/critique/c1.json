@@ -11,9 +11,19 @@
    "msg": "3.6 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
   },
   {
-   "shot": "b8s3",
+   "shot": "b8s4",
    "rule": "long_shot",
-   "msg": "5.1 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
+   "msg": "3.8 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b13s0",
+   "rule": "long_shot",
+   "msg": "5.9 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b11s1",
+   "rule": "static_subject",
+   "msg": "lamplighter does nothing for 1.1 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
   },
   {
    "shot": "b15s1",
@@ -24,7 +34,7 @@
  "warns": [
   {
    "rule": "plain_cuts",
-   "msg": "13 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+   "msg": "14 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
   }
  ],
  "metrics": {
@@ -44,9 +54,9 @@
   },
   "fx": 6,
   "snap_punch": 5,
-  "plain_run": 13,
-  "solo_share": 0.52,
+  "plain_run": 14,
+  "solo_share": 0.57,
   "unflagged_crowd": 0,
-  "moving_share": 0.91
+  "moving_share": 0.89
  }
 }

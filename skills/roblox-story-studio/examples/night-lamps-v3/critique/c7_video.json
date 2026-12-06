@@ -1,0 +1,22 @@
+{
+ "frames": 3226,
+ "mean_luma": 49.9,
+ "p10_luma": 32.8,
+ "dark_frame_share": 0.024,
+ "dark_shots": [
+  "b13s0 (3.1 s, luma 32)",
+  "b14s2 (2.1 s, luma 28)",
+  "b15s2 (1.7 s, luma 27)"
+ ],
+ "caption_coverage": 0.642,
+ "longest_caption_gap_s": 11.97,
+ "gap_at_s": 46.5,
+ "fails": [
+  "mean luma 49.9 < 60 (the film is too dark to read muted)",
+  "shot b13s0 is dark (luma 32) for 3.1 s",
+  "shot b14s2 is dark (luma 28) for 2.1 s",
+  "shot b15s2 is dark (luma 27) for 1.7 s",
+  "no caption for 12.0 s at 46.5 s"
+ ],
+ "pass": false
+}

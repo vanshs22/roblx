@@ -691,7 +691,8 @@
      "size": "landmark",
      "angle": "low",
      "at": "w:Another",
-     "purpose": "another lamp dies ahead of us"
+     "purpose": "another lamp dies ahead of us",
+     "insert": true
     }
    ],
    "mood": "horror"
@@ -773,7 +774,8 @@
      "size": "landmark",
      "angle": "low",
      "at": "t:8.0",
-     "purpose": "and the lamp behind us goes out"
+     "purpose": "and the lamp behind us goes out",
+     "insert": true
     }
    ],
    "mood": "horror"
@@ -883,17 +885,18 @@
      "size": "landmark",
      "angle": "eye",
      "at": "t:3.2",
-     "purpose": "the bakery and the dark alley beside it: where they are heading"
+     "purpose": "the bakery and the dark alley beside it: where they are heading",
+     "insert": true
     },
     {
      "subjects": [
-      "lamp4"
+      "lamp4",
+      "lamplighter"
      ],
-     "size": "landmark",
+     "size": "wide",
      "angle": "low",
      "at": "w:Slow",
-     "purpose": "slow ones: the far lamp dies, the footsteps come closer",
-     "move": false
+     "purpose": "slow ones: the far lamp dies and a tall shape walks toward us under it"
     }
    ],
    "mood": "horror"
@@ -1079,7 +1082,8 @@
      "size": "landmark",
      "angle": "low",
      "at": "w:Four",
-     "purpose": "four lamps out: the dark ones"
+     "purpose": "four lamps out: the dark ones",
+     "insert": true
     },
     {
      "subjects": [
@@ -1089,6 +1093,7 @@
      "angle": "low",
      "at": "w:One",
      "purpose": "one still glowing: snap onto the only light",
+     "insert": true,
      "move": {
       "kind": "snap",
       "amount": 0.22,
@@ -1171,13 +1176,6 @@
      "at": "w:tall",
      "dur": 0.4,
      "amp": 0.014
-    },
-    {
-     "act": "body",
-     "who": "lamplighter",
-     "pose": "bow",
-     "at": "w:Hat",
-     "dur": 0.4
     },
     {
      "act": "arm",
@@ -1413,30 +1411,25 @@
    "shots": [
     {
      "subjects": [
-      "bakery"
+      "lamplighter"
      ],
-     "size": "landmark",
+     "size": "wide",
      "angle": "eye",
      "at": "start",
-     "purpose": "the alley behind them: they leave it"
+     "purpose": "he steps out of the alley, the tall man leads",
+     "profile": true,
+     "cover": true
     },
     {
      "subjects": [
-      "lamp3"
+      "me"
      ],
-     "size": "landmark",
-     "angle": "low",
-     "at": "t:3.2",
-     "purpose": "the lit lamp above them as they walk"
-    },
-    {
-     "subjects": [
-      "home_b"
-     ],
-     "size": "landmark",
+     "size": "wide",
      "angle": "eye",
-     "at": "t:5.6",
-     "purpose": "our house, its porch light and front door"
+     "at": "t:6.0",
+     "purpose": "the boy reaches his own front door",
+     "back": true,
+     "cover": true
     }
    ],
    "mood": "horror"
@@ -1453,6 +1446,13 @@
    },
    "do": [
     {
+     "act": "turn",
+     "who": "lamplighter",
+     "to": 3.14,
+     "at": "start",
+     "dur": 0.5
+    },
+    {
      "act": "arm",
      "who": "lamplighter",
      "side": "R",
@@ -1464,6 +1464,13 @@
      "who": "lamplighter",
      "v": "smile",
      "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "lamplighter",
+     "pose": "bow",
+     "at": "w:hat",
+     "dur": 0.5
     },
     {
      "act": "emote",
@@ -1501,14 +1508,19 @@
    "shots": [
     {
      "subjects": [
-      "lamplighter"
+      "lamplighter",
+      "me",
+      "juno"
      ],
-     "size": "face",
+     "size": "wide",
      "angle": "eye",
      "at": "start",
-     "purpose": "he tipped his hat",
-     "crop": true,
-     "profile": true
+     "purpose": "he tips his hat to the two kids at their door",
+     "crowd": true,
+     "profile": true,
+     "back": true,
+     "cover": true,
+     "allowOverlap": true
     },
     {
      "subjects": [
@@ -1643,7 +1655,8 @@
      "angle": "low",
      "at": "w:went",
      "purpose": "the first lamp just went out: the loop closes on a dark lamp",
-     "hold": true
+     "hold": true,
+     "insert": true
     }
    ]
   }

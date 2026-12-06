@@ -173,6 +173,12 @@ export function makeHat(size_m = 0.5) {   // a top hat that sits on a head socke
   g.children.forEach(m => { m.position.y -= s * 0.3; });   // the head socket sits above the hair; sink the brim onto it
   g.userData.size_m = s; return g;
 }
+export function makeLoaf(size_m = 0.4) {   // a warm bread loaf: rounded body, three pale score marks, a steam-pale glow so it reads from across a park
+  const g = new THREE.Group(), crust = new THREE.MeshStandardMaterial({ color: 0xc98536, roughness: 0.85, emissive: 0x4a2a08, emissiveIntensity: 0.55 }), score = new THREE.MeshStandardMaterial({ color: 0xf0d9a0, roughness: 0.9, emissive: 0x6a5020, emissiveIntensity: 0.4 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 6, 14), crust); body.rotation.z = Math.PI / 2; body.scale.set(1, 0.9, 1.15); body.castShadow = true; g.add(body);
+  for (const x of [-0.22, 0, 0.22]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.2), score); m.position.set(x, 0.27, 0); m.rotation.y = 0.6; g.add(m); }
+  g.scale.setScalar(size_m / 1.1); return g;
+}
 export function makeLantern(size_m = 0.4) {
   const g = new THREE.Group(), s = size_m, iron = new THREE.MeshStandardMaterial({ color: 0x1d1a18, roughness: 0.6, metalness: 0.5 }), glow = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 2.4 });
   mesh(new THREE.BoxGeometry(s * 0.5, s * 0.1, s * 0.5), iron, g, 0, s * 0.05, 0); mesh(new THREE.BoxGeometry(s * 0.34, s * 0.62, s * 0.34), glow, g, 0, s * 0.41, 0); mesh(new THREE.BoxGeometry(s * 0.5, s * 0.08, s * 0.5), iron, g, 0, s * 0.76, 0);

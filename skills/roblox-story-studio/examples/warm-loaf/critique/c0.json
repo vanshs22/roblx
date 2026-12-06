@@ -1,0 +1,11 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "rule": "through_geometry",
+   "msg": "me stands inside bench at 39.33 s"
+  }
+ ],
+ "warns": [],
+ "facts": []
+}

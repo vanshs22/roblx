@@ -1,0 +1,120 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "rule": "cut_rate",
+   "msg": "4.4 cuts per 10 s (min 5; the references run 5.6-10.1): cut more, or shorten the long shots"
+  },
+  {
+   "rule": "mean_shot",
+   "msg": "mean shot 2.28 s (max 1.95)"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "long_shot",
+   "msg": "3.9 s (max 3.6; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "long_shot",
+   "msg": "4.3 s (max 3.6; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "long_shot",
+   "msg": "3.8 s (max 3.6; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "long_shot",
+   "msg": "5.6 s (max 3.6; flag hold:true with a purpose for an emotional hold)"
+  },
+  {
+   "shot": "b11s3",
+   "rule": "long_shot",
+   "msg": "5.3 s (max 5)"
+  },
+  {
+   "rule": "no_punch",
+   "msg": "3 snap/punch-in shots in 78 s (min 3.5999999999999996): emphasis needs a closer cut or a snap zoom"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "static_subject",
+   "msg": "me does nothing for 2.6 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "static_subject",
+   "msg": "me does nothing for 3.8 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b3s1",
+   "rule": "static_subject",
+   "msg": "juno does nothing for 2.7 s (action energy 0.20 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "static_subject",
+   "msg": "juno does nothing for 2.4 s (action energy 0.20 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b7s2",
+   "rule": "static_subject",
+   "msg": "me does nothing for 2.7 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b9s2",
+   "rule": "static_subject",
+   "msg": "juno does nothing for 2.0 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "shot": "b10s0",
+   "rule": "static_subject",
+   "msg": "me does nothing for 3.2 s (action energy 0.20 < 0.3): give them an emote, gesture, walk or hop"
+  },
+  {
+   "rule": "moving_share",
+   "msg": "65 % of shots have the subject doing something (min 70 %)"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b6s0",
+   "rule": "no_establish",
+   "msg": "b6s0 opens a new place (park4) on a full shot: open on a wide so the viewer knows where we are"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "11 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 2,
+  "loop_words": [
+   "thi",
+   "town",
+   "whoever",
+   "sit",
+   "down",
+   "first"
+  ],
+  "payoff_at": 0.74,
+  "peaks": 2,
+  "shots": 34,
+  "cuts_per_10s": 4.4,
+  "mean_shot": 2.28,
+  "devices": {
+   "cut": 29,
+   "snap": 3,
+   "push": 1,
+   "recut": 1
+  },
+  "fx": 5,
+  "snap_punch": 3,
+  "plain_run": 11,
+  "solo_share": 0.74,
+  "unflagged_crowd": 0,
+  "moving_share": 0.65
+ }
+}
