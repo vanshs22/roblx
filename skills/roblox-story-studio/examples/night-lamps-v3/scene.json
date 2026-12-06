@@ -5,7 +5,7 @@
  "worlds": {
   "town": {
    "set": "town_night",
-   "mood": "dusk",
+   "mood": "horror",
    "origin": [
     0,
     0,
@@ -162,7 +162,7 @@
      "purpose": "a child looks up at the lamp, afraid"
     }
    ],
-   "mood": "dusk"
+   "mood": "horror"
   },
   {
    "beat": 1,
@@ -251,7 +251,7 @@
      "purpose": "then the next"
     }
    ],
-   "mood": "dusk"
+   "mood": "horror"
   },
   {
    "beat": 2,
@@ -310,6 +310,12 @@
     },
     {
      "act": "emote",
+     "kind": "gulp",
+     "who": "juno",
+     "at": "w:Nobody"
+    },
+    {
+     "act": "emote",
      "kind": "shock",
      "who": "juno",
      "at": "w:walks",
@@ -345,7 +351,7 @@
      "purpose": "what walks in the dark: a lamp flickers"
     }
    ],
-   "mood": "dusk"
+   "mood": "horror"
   },
   {
    "beat": 3,
@@ -364,18 +370,17 @@
      "at": "start"
     },
     {
+     "act": "emote",
+     "kind": "nod",
+     "who": "juno",
+     "at": "start"
+    },
+    {
      "act": "arm",
      "who": "juno",
      "side": "R",
      "pose": "point",
      "at": "w:counts"
-    },
-    {
-     "act": "arm",
-     "who": "juno",
-     "side": "L",
-     "pose": "hold_out",
-     "at": "w:out"
     },
     {
      "act": "face",
@@ -414,7 +419,7 @@
      "purpose": "the lamps she counts"
     }
    ],
-   "mood": "dusk"
+   "mood": "horror"
   },
   {
    "beat": 4,
@@ -475,6 +480,12 @@
      "who": "juno",
      "v": "annoyed",
      "at": "w:minutes"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "me",
+     "at": "w:five"
     },
     {
      "act": "emote",
@@ -730,7 +741,7 @@
      "act": "lamp",
      "i": 2,
      "to": 0,
-     "at": "w:locked"
+     "at": "t:8.1"
     }
    ],
    "shots": [
@@ -745,12 +756,24 @@
     },
     {
      "subjects": [
+      "me",
+      "home_a_door"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:locked",
+     "purpose": "locked: he slumps at the door that will not open",
+     "hold": true,
+     "back": true
+    },
+    {
+     "subjects": [
       "lamp2"
      ],
      "size": "landmark",
      "angle": "low",
-     "at": "w:locked",
-     "purpose": "locked: and the lamp behind us goes out"
+     "at": "t:8.0",
+     "purpose": "and the lamp behind us goes out"
     }
    ],
    "mood": "horror"
@@ -1390,13 +1413,21 @@
    "shots": [
     {
      "subjects": [
-      "lamplighter"
+      "bakery"
      ],
-     "size": "wide",
+     "size": "landmark",
      "angle": "eye",
      "at": "start",
-     "purpose": "he walked us to our door: the tall man walks along the pavement toward the lit houses",
-     "profile": true
+     "purpose": "the alley behind them: they leave it"
+    },
+    {
+     "subjects": [
+      "lamp3"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "t:3.2",
+     "purpose": "the lit lamp above them as they walk"
     },
     {
      "subjects": [
@@ -1404,7 +1435,7 @@
      ],
      "size": "landmark",
      "angle": "eye",
-     "at": "t:5.4",
+     "at": "t:5.6",
      "purpose": "our house, its porch light and front door"
     }
    ],
@@ -1435,11 +1466,24 @@
      "at": "start"
     },
     {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:hat"
+    },
+    {
+     "act": "shake",
+     "at": "w:out",
+     "dur": 0.3,
+     "amp": 0.012
+    },
+    {
      "act": "door",
      "door": "home_b_door",
-     "to": 1.3,
+     "to": 1,
      "at": "w:hat",
-     "dur": 0.9
+     "dur": 0.9,
+     "after": 0.3
     },
     {
      "act": "lamp",
@@ -1473,8 +1517,8 @@
      ],
      "size": "full",
      "angle": "eye",
-     "at": "w:And",
-     "purpose": "we stand at our door, the hall light spilling out",
+     "at": "w:hat",
+     "purpose": "we stand at our closed door, then it opens on the lit hall",
      "back": true
     },
     {
@@ -1510,6 +1554,13 @@
     "chars": "me: older, afraid, holding the lantern"
    },
    "do": [
+    {
+     "act": "door",
+     "door": "home_b_door",
+     "to": 0,
+     "at": "start",
+     "dur": 0.01
+    },
     {
      "act": "lamp",
      "i": "all",

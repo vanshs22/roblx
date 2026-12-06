@@ -19,7 +19,7 @@ export const EVENTS = {
     io.shot(t0, S(house(door), 'landmark', `establish the house and its front door before ${who} arrives`, { angle: 'eye', newPlace: ev.newPlace, move: { kind: 'push', amount: 0.05 } }));
     if (dur > 1.3) io.shot(t0 + est, S([who, door], 'wide', `${who} walks up to the door: seen over his shoulder, so the viewer sees where he is going`, { back: true, move: { kind: 'push', amount: 0.04 } }));
     io.shot(Math.max(t0 + est + 0.5, k0 - 0.35), S([who, door], 'full', `${who} stops at the door, raises his fist and knocks (over the shoulder)`, { back: true, hold: false }));
-    io.shot(k0 + 0.55, S(door, 'landmark', `insert: the fist hits the door, it shudders`, { angle: 'eye', move: false }));
+    io.shot(k0 - 0.1, S([who, door], 'medium', `insert: the fist hits the door, it shudders`, { angle: 'eye', move: false, back: true }));
     io.shot(K + 0.2, S(who, 'face', ev.then === 'locked' ? `${who} rattles the handle: locked` : `${who} waits, listening`, { crop: true, hold: true, profile: true }));
     if (ev.then === 'open') io.shot(K + 0.55, S([who, door], 'wide', 'the door swings open', { back: true, hold: true }));
     return end;

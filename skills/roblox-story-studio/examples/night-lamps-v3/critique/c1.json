@@ -3,7 +3,7 @@
  "errors": [
   {
    "rule": "mean_shot",
-   "msg": "mean shot 1.99 s (max 1.9)"
+   "msg": "mean shot 1.92 s (max 1.9)"
   },
   {
    "shot": "b6s2",
@@ -11,43 +11,9 @@
    "msg": "3.6 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
   },
   {
-   "shot": "b7s5",
-   "rule": "long_shot",
-   "msg": "6.0 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
-  },
-  {
    "shot": "b8s3",
    "rule": "long_shot",
    "msg": "5.1 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
-  },
-  {
-   "shot": "b13s0",
-   "rule": "long_shot",
-   "msg": "5.3 s (max 3.4; flag hold:true with a purpose for an emotional hold)"
-  },
-  {
-   "rule": "peak_unmarked",
-   "msg": "peak beat 14 has no snap, flash, shake or speed lines"
-  },
-  {
-   "shot": "b2s1",
-   "rule": "static_subject",
-   "msg": "juno does nothing for 1.4 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
-  },
-  {
-   "shot": "b3s0",
-   "rule": "static_subject",
-   "msg": "juno does nothing for 2.3 s (action energy 0.20 < 0.3): give them an emote, gesture, walk or hop"
-  },
-  {
-   "shot": "b4s1",
-   "rule": "static_subject",
-   "msg": "me does nothing for 1.9 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
-  },
-  {
-   "shot": "b14s1",
-   "rule": "static_subject",
-   "msg": "me does nothing for 1.2 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop"
   },
   {
    "shot": "b15s1",
@@ -68,19 +34,19 @@
   ],
   "payoff_at": 0.71,
   "peaks": 3,
-  "shots": 54,
-  "cuts_per_10s": 5,
-  "mean_shot": 1.99,
+  "shots": 56,
+  "cuts_per_10s": 5.2,
+  "mean_shot": 1.92,
   "devices": {
    "snap": 5,
-   "cut": 47,
+   "cut": 49,
    "push": 2
   },
-  "fx": 5,
+  "fx": 6,
   "snap_punch": 5,
   "plain_run": 13,
   "solo_share": 0.52,
   "unflagged_crowd": 0,
-  "moving_share": 0.85
+  "moving_share": 0.91
  }
 }
