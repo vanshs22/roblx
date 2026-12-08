@@ -8,7 +8,8 @@ import { prepareCast } from './chars_load.js';
 import { doorAngle, sampleCharacter, sampleCamera, shakeAt, lampLevel } from './timeline.js';
 import { Telemetry } from './telemetry.js';
 import { FxRenderer } from './fxrender.js';
-import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, fitSun, MOODS } from './world.js';
+import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, applySignals, fitSun, MOODS } from './world.js';
+import { subTime, shutterFor, halton, disc, jitter, shear, LENS, SUN_JITTER } from './subframe.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
 const tl = await (await fetch(q.get('tl') || '/data/timeline.json')).json();
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -33,9 +34,10 @@ const chars = Object.entries(cast).map(([id, spec]) => { const c = buildCharacte
 await Promise.all([document.fonts.load('40px Montserrat'), document.fonts.load('40px Lilita')]);
 const fx = new FxRenderer(scene, renderer, tl, W, H, { root: scene, landmarks: landmarksAll });
 const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
-const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0), key = new THREE.DirectionalLight(0xffe2c4, 0); scene.add(rim, rim.target, key, key.target);   // key: a soft warm light from the lens side, so faces always read (no shadows)
+const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0), key = new THREE.DirectionalLight(0xffe2c4, 0); scene.add(rim, rim.target, key, key.target); const kspot = new THREE.SpotLight(0xffe2c4, 0, 0, 0.32, 1, 0); scene.add(kspot, kspot.target);   // night interiors: the face key is a narrow soft spot, so it lights the subject and not the walls   // key: a soft warm light from the lens side, so faces always read (no shadows)
    // rim light: behind the subject, opposite the lens, so figures separate from the world
-window.frame = n => {
+const Q = Math.max(1, Math.round(+q.get('q') || 1)), LENS_R = q.has('lens') ? +q.get('lens') : LENS;   // q=N sub-frames per frame (1 = the plain path below)
+window.frame = Q > 1 ? n => accumulate(n) : n => {
   const t = n / tl.fps;
   const shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
   for (const c of chars) { c.apply(sampleCharacter(tl, c.id, t)); c.root.visible = !(shot?.hide || []).includes(c.id); }
@@ -44,12 +46,58 @@ window.frame = n => {
   const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
   if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
-  if (wnow) { const m = MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = m.key?.[1] ?? 0.6; key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
-  for (const w of Object.values(sets)) applyDoors(w, id => doorAngle(tl, id, t));
+  if (wnow) { const m = sets[wnow.id].lights?.mood || MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; const spot = m.key?.[2] === 'spot'; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = spot ? 0 : (m.key?.[1] ?? 0.6); key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); kspot.color.setHex(m.key?.[0] ?? 0xffe2c4); kspot.intensity = spot ? m.key[1] : 0; kspot.target.position.copy(tg); kspot.position.copy(key.position); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
+  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, t)); applySignals(w, t); }
   const props = fx.update(t, cam, chars); fx.drawHud(t);
   renderer.render(scene, cam); fx.renderHud();
   return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
 };
+// Sub-frame accumulation (?q=N): N poses across a 180-degree shutter, thin-lens DOF, sub-pixel AA and a jittered sun, summed linear in a
+// HalfFloat target; one blit then applies ACES + exposure + sRGB (three tone-maps only when drawing to the canvas). HUD and telemetry stay at t.
+const rtOpt = { type: THREE.HalfFloatType, depthBuffer: true }, rtSub = new THREE.WebGLRenderTarget(W, H, rtOpt), rtAcc = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: false });
+const quad = (map, o) => new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map, depthTest: false, depthWrite: false, ...o }));
+const addQ = quad(rtSub.texture, { transparent: true, blending: THREE.AdditiveBlending, opacity: 1 / Q, toneMapped: false }), blitQ = quad(rtAcc.texture, {}), qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const pose = (shot, ts, wnow) => {   // everything that moves, at time ts (wnow and the hidden set come from the frame's own t)
+  for (const c of chars) { c.apply(sampleCharacter(tl, c.id, ts)); c.root.visible = !(shot?.hide || []).includes(c.id); }
+  fx.hidden = shot?.hide || [];
+  const k = sampleCamera(tl, ts); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); const [sx, sy] = shakeAt(tl, ts); if (sx || sy) { const d = cam.position.distanceTo(new THREE.Vector3(...k.target)); cam.translateX(sx * d); cam.translateY(sy * d); } cam.updateMatrixWorld();
+  if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
+  if (wnow) { const m = sets[wnow.id].lights?.mood || MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; const spot = m.key?.[2] === 'spot'; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = spot ? 0 : (m.key?.[1] ?? 0.6); key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); kspot.color.setHex(m.key?.[0] ?? 0xffe2c4); kspot.intensity = spot ? m.key[1] : 0; kspot.target.position.copy(tg); kspot.position.copy(key.position); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, ts)); }
+  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, ts)); applySignals(w, ts); }
+  return { k, props: fx.update(ts, cam, chars) };
+};
+// Fastest screen motion in pixels across a 180-degree shutter: pose at t -/+ half a frame (clamped to the shot), project the hand/foot
+// sockets and heads of visible characters plus the camera's look-at point (fixed in the world, so it carries pans) in both poses; the largest
+// displacement over the actual interval (tb - ta) is scaled to 0.5 / fps. Zero when the shot is one frame long.
+const motionPx = (shot, wnow, t, lo, hi) => {
+  const ta = Math.max(lo, t - 0.5 / tl.fps), tb = Math.min(hi, t + 0.5 / tl.fps); if (!(tb > ta)) return 0;
+  const P = new THREE.Vector3(...pose(shot, ta, wnow).k.target), v = new THREE.Vector3();
+  const px = () => [P, ...chars.filter(c => c.root.visible).flatMap(c => [...Object.values(c.sockets), c.head])].map(o => (o.isVector3 ? v.copy(o) : o.getWorldPosition(v)).project(cam)).map(p => Math.abs(p.z) <= 1 ? [(p.x + 1) * W / 2, (1 - p.y) * H / 2] : null);
+  const a = px(); pose(shot, tb, wnow); const b = px();
+  return Math.max(0, ...a.map((p, i) => p && b[i] ? Math.hypot(p[0] - b[i][0], p[1] - b[i][1]) : 0)) * (0.5 / tl.fps) / (tb - ta);
+};
+function accumulate(n) {
+  const t = n / tl.fps, shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
+  const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
+  if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
+  const lo = Math.max(shot ? shot.f0 / tl.fps : -Infinity, wnow ? wnow.t0 : -Infinity), hi = shot ? shot.f1 / tl.fps : Infinity;   // the shutter never crosses a cut
+  const sun = scene.userData.lights?.sun, ac = renderer.autoClear;
+  const shut = shutterFor(motionPx(shot, wnow, t, lo, hi), Q);
+  renderer.setRenderTarget(rtAcc); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.autoClear = false;
+  for (let i = 0; i < Q; i++) {
+    const { k } = pose(shot, subTime(t, i, Q, tl.fps, lo, hi, shut, halton(n * Q + i + 1, 17)), wnow), F = Math.max(0.1, cam.position.distanceTo(new THREE.Vector3(...k.target))), [lx, ly] = disc(i, LENS_R), [jx, jy] = jitter(i);
+    cam.translateX(lx); cam.translateY(ly); cam.updateMatrixWorld();
+    shear(cam.projectionMatrix.elements, lx, ly, F, jx, jy, W, H); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    if (sun) { const [ox, oz] = disc(i, SUN_JITTER * sun.position.distanceTo(sun.target.position), 11, 13); sun.position.x += ox; sun.position.z += oz; }
+    renderer.setRenderTarget(rtSub); renderer.clear(); renderer.render(scene, cam);
+    renderer.setRenderTarget(rtAcc); renderer.render(addQ, qcam);
+  }
+  renderer.autoClear = ac; renderer.setRenderTarget(null);
+  const { props } = pose(shot, t, wnow);   // back to the exact pose at t for props + telemetry
+  fx.drawHud(t); renderer.render(blitQ, qcam); fx.renderHud();
+  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
+}
 window.png = () => renderer.domElement.toDataURL('image/png');
+window.ids = () => tel.idMap();   // review.mjs: which character owns each pixel of the last measured frame
 window.ready = true;
 </script>

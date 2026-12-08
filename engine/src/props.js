@@ -2,6 +2,7 @@
 // props: { crown: { kind:'crown', size_m, stages:[ {t0, parent:{char, socket:'head'|'handL'|'handR'}} | {t0, parent:{landmark, socket:'crown'}} | {t0, world:[x,y,z]} | {t0, t1, path:[{t,p}], spin} ] } }
 // resolve(parent) is supplied by the caller (browser: from live rigs; node: from the same rigs after apply) and returns a world position.
 import { pathSampler } from './effects.js';
+import { sampleTrack } from './timeline.js';
 const cache = new WeakMap();
 export function propState(tl, id, t, resolve) {
   const pr = tl.props[id], S = pr.stages; let st = S[0]; for (const s of S) if (s.t0 <= t) st = s;
@@ -9,3 +10,5 @@ export function propState(tl, id, t, resolve) {
   if (st.world) return { pos: st.world, spin: 0, size_m: pr.size_m, stage: st };
   const p = resolve(st.parent); return { pos: p, spin: 0, size_m: pr.size_m, stage: st };
 }
+// Practical light level of a prop at time t (0..1) from tl.props[id].lit keys; undefined when the story never set one (legacy always-on look).
+export const propLit = (tl, id, t) => sampleTrack(tl.props[id].lit, t);

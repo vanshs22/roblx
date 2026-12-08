@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "In this town, every window keeps a lantern lit until the whole family is home.",
+  "pad": 0.6
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "The lamp keeper fills one lantern for each family, and only before dark.",
+  "pad": 0.5
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "Ours was the last one, and our house is at the far end of the street.",
+  "pad": 0.4
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "The sun was going down.",
+  "pad": 0.3
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "So I ran, and I did not stop once.",
+  "pad": 0.6
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "When I got home, Ottie was sitting by the window in the dark.",
+  "pad": 0.6
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "I thought my little brother was scared.",
+  "pad": 0.6
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "I set the lantern on the counter, and the room lit up.",
+  "pad": 0.6
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "He said, I was never scared of the dark. I was scared you would not come home.",
+  "pad": 1.2
+ },
+ {
+  "id": "answer",
+  "job": "answer",
+  "line": "That night, our window was the last one to glow.",
+  "pad": 0.6
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "In this town, a lantern is not for the dark. It is for the walk home.",
+  "pad": 1
+ }
+]

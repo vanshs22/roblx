@@ -35,6 +35,7 @@ export function c1(tl, beats, G, banned = [], limits = {}) {
   if (m.cuts_per_10s < G.cuts_per_10s[0]) E('cut_rate', `${m.cuts_per_10s} cuts per 10 s (min ${G.cuts_per_10s[0]}; the references run 5.6-10.1): cut more, or shorten the long shots`);
   else if (m.cuts_per_10s > G.cuts_per_10s[1]) W('cut_rate', `${m.cuts_per_10s} cuts per 10 s is above ${G.cuts_per_10s[1]}: the viewer may not read it`);
   if (m.mean_shot > G.mean_shot_max) E('mean_shot', `mean shot ${m.mean_shot} s (max ${G.mean_shot_max})`);
+  if (G.length_s && (D < G.length_s[0] || D > G.length_s[1])) W('length', `${D.toFixed(0)} s is outside this profile's ${G.length_s[0]}-${G.length_s[1]} s`);   // profile hint (cinematic profiles), not a block
   const dev = S.map((s, i) => deviceOf(s, S[i - 1])); m.devices = dev.reduce((a, d) => ((a[d] = (a[d] || 0) + 1), a), {});
   S.forEach((s, i) => { const d = dur(s); if (d > (s.hold ? G.hold_max : G.max_shot)) E('long_shot', `${d.toFixed(1)} s (max ${s.hold ? G.hold_max : G.max_shot}${s.hold ? '' : '; flag hold:true with a purpose for an emotional hold'})`, s.id); if (!s.purpose || s.purpose.length < 8) E('no_why', 'every shot needs a purpose (what the viewer learns or feels)', s.id); });
   // camera grammar (from the cinematic-skills review): geography first, and no run of same-size shots

@@ -1,0 +1,68 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "hue violet (276 deg) has no meaning in bible.palette"
+  },
+  {
+   "id": "town_dusk",
+   "rule": "SET_LAYOUT",
+   "msg": "town_dusk: lamp blocks door at [17.5, -9.33] (keep 0.75 m clear)"
+  },
+  {
+   "id": "town_dusk",
+   "rule": "SET_LAYOUT",
+   "msg": "town_dusk: tree blocks door at [30.5, -11.13] (keep 0.75 m clear)"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "PALETTE: tess look has no colour (outfit id)",
+   "PALETTE: ottie look has no colour (outfit id)",
+   "PALETTE: keeper look has no colour (outfit id)"
+  ],
+  "scale": 0,
+  "studs": {
+   "tess": 5,
+   "ottie": 3.9,
+   "keeper": 6.4
+  },
+  "hues": [
+   {
+    "name": "blue",
+    "deg": 230,
+    "n": 4
+   },
+   {
+    "name": "violet",
+    "deg": 276,
+    "n": 1
+   },
+   {
+    "name": "orange",
+    "deg": 16,
+    "n": 1
+   }
+  ],
+  "sets": {
+   "town_dusk": {
+    "place": "street",
+    "props": 59,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   },
+   "bakery_in": {
+    "place": "bakery",
+    "props": 12,
+    "engine_gaps": [
+     "register",
+     "pastry_case",
+     "door"
+    ]
+   }
+  }
+ }
+}

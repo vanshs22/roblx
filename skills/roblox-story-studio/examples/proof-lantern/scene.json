@@ -1,0 +1,1305 @@
+{
+ "music": {
+  "mood": "mystery"
+ },
+ "worlds": {
+  "street": {
+   "set": "town_dusk",
+   "mood": "dusk_town",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "room": {
+   "set": "bakery_in",
+   "mood": "night",
+   "origin": [
+    3000,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "street",
+   "newWorld": true,
+   "mood": "dusk_town",
+   "place": {
+    "tess": {
+     "at": [
+      -9.2,
+      -6.6
+     ],
+     "rotY": 0
+    },
+    "keeper": {
+     "at": [
+      -11,
+      -7.4
+     ],
+     "rotY": 1.2
+    },
+    "ottie": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the long street, late afternoon",
+    "purpose": "hook: a girl carries a lit lantern down a sunny street",
+    "chars": "Tess walks east holding the lantern"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.7
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "tess",
+     "at": "w:this",
+     "dur": 1.2
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:lantern"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "relaxed",
+     "at": "w:family"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "tess",
+     "at": "w:lit",
+     "dur": 0.6
+    },
+    {
+     "act": "walk",
+     "who": "tess",
+     "to": [
+      -7.6,
+      -6.6
+     ],
+     "at": "w:home",
+     "speed": 1.5
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "tess",
+      "y": 0.9
+     },
+     "at_t": "w:lantern",
+     "dur": 0.9
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "keeper",
+     "at": "w:home",
+     "dur": 1
+    },
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at_t": "start",
+     "dur": 22,
+     "strength": 0.6,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: a girl holds a lit lantern in broad daylight (the odd thing)",
+     "crop": true,
+     "solo": false,
+     "foreground": [
+      "lantern"
+     ],
+     "newPlace": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap onto the odd detail: a lantern burning in daylight"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:lantern",
+     "purpose": "detail insert: she lifts the small glass lantern up by her face",
+     "foreground": [
+      "lantern"
+     ],
+     "insert": true,
+     "crop": true,
+     "solo": false,
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:family",
+     "purpose": "she glances at the sky: the whole family must be home",
+     "crop": true,
+     "foreground": [
+      "lantern"
+     ],
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "keeper",
+      "tess"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:home",
+     "purpose": "behind her the lamp keeper waves her on",
+     "foreground": [
+      "lantern"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the long street",
+    "purpose": "rule: one lantern per house, filled before dark",
+    "chars": "the lamp keeper nods and points at the sun"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "keeper",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "keeper",
+     "at": "w:fills"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "keeper",
+     "at": "w:family",
+     "side": "R",
+     "dur": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "tess",
+     "at": "w:dark"
+    },
+    {
+     "act": "turn",
+     "who": "tess",
+     "to": -1.69,
+     "at": "w:fills",
+     "dur": 0.4
+    },
+    {
+     "act": "turn",
+     "who": "tess",
+     "to": 1.57,
+     "at": "w:family",
+     "dur": 0.4
+    },
+    {
+     "act": "lookat",
+     "who": "tess",
+     "at": "keeper",
+     "at_t": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "w:fills",
+     "dur": 0.8,
+     "count": 8,
+     "size": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "keeper"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the lamp keeper, an old man with a tin can, nods down at her",
+     "solo": false,
+     "foreground": [
+      "tess",
+      "lantern"
+     ],
+     "side": -1,
+     "why": "low angle: he is the one who sets the rule"
+    },
+    {
+     "subjects": [
+      "keeper"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:family",
+     "purpose": "he holds up one finger: one per family",
+     "crop": true,
+     "side": -1,
+     "solo": false,
+     "foreground": [
+      "tess",
+      "lantern"
+     ]
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:dark",
+     "purpose": "Tess looks where he points: the sun is low",
+     "crop": true,
+     "solo": false,
+     "foreground": [
+      "lantern"
+     ],
+     "side": -1
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the long street",
+    "purpose": "want: her house is the far one",
+    "chars": "Tess walks on, the street is long"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "tess",
+     "to": [
+      -4,
+      -6.6
+     ],
+     "at": "w:last",
+     "speed": 1.9
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "w:far"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "start",
+     "purpose": "scale: one small girl and a long row of tall houses",
+     "scale": true,
+     "lens": 50,
+     "cover": true,
+     "solo": false,
+     "why": "high and far: the street is long and she is small"
+    },
+    {
+     "subjects": [
+      "home_c"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "w:house",
+     "purpose": "her house, the last one at the far end",
+     "insert": true,
+     "anchor": false
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:far",
+     "purpose": "she bites her lip: that is a long way",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "slow push: the distance sinks in"
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the long street",
+    "purpose": "crisis: the sun is going down",
+    "chars": "Tess sees the low sun, the keeper squints"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "shock",
+     "at": "w:going"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "tess",
+     "at": "w:going",
+     "dur": 0.6,
+     "face": "shock"
+    },
+    {
+     "act": "body",
+     "who": "keeper",
+     "pose": "look_up",
+     "at": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "w:down",
+     "dur": 0.7,
+     "count": 6,
+     "size": 0.08
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "keeper"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the keeper squints at the setting sun",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:down",
+     "purpose": "her eyes go wide: the light is going",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the moment she decides to run"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the long street",
+    "purpose": "try: she runs the whole street with the lantern",
+    "chars": "Tess runs, lantern held tight"
+   },
+   "do": [
+    {
+     "act": "speedlines",
+     "at": "w:ran",
+     "dur": 0.9
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "tess",
+      "y": 0.1
+     },
+     "at_t": "w:ran",
+     "dur": 0.6,
+     "count": 8,
+     "size": 0.12,
+     "color": 13154458
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "tess",
+      "y": 0.1
+     },
+     "at_t": "w:stop",
+     "dur": 0.6,
+     "count": 8,
+     "size": 0.12,
+     "color": 13154458
+    },
+    {
+     "act": "sfx",
+     "kind": "whoosh",
+     "at": "w:ran",
+     "gain": 0.6
+    },
+    {
+     "act": "walk",
+     "who": "tess",
+     "to": [
+      1.5,
+      -6.6
+     ],
+     "at": "start",
+     "run": true,
+     "speed": 3
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "angry",
+     "at": "w:stop"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she runs the whole street with the lantern: a small girl, a long street",
+     "scale": true,
+     "solo": false,
+     "move": {
+      "kind": "follow"
+     },
+     "why": "the camera runs with her"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:stop",
+     "purpose": "she does not stop, lantern up",
+     "crop": true,
+     "foreground": [
+      "lantern"
+     ],
+     "move": {
+      "kind": "follow"
+     },
+     "why": "tracking beside her as she runs"
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "room",
+   "newWorld": true,
+   "mood": "night",
+   "place": {
+    "tess": {
+     "at": [
+      3.4,
+      -0.3
+     ],
+     "rotY": -1.57
+    },
+    "ottie": {
+     "at": [
+      -2.4,
+      1
+     ],
+     "rotY": 0
+    },
+    "keeper": {
+     "at": [
+      40,
+      20
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "home, a dark room at night",
+    "purpose": "try: she gets home, her brother sits by the window in the dark",
+    "chars": "Ottie sits on a crate by the window; Tess comes in"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "ottie",
+     "pose": "sit",
+     "at": "start",
+     "dur": 0.01,
+     "on": "crate"
+    },
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 0.08,
+     "at": "start",
+     "dur": 0.01,
+     "sfx": false
+    },
+    {
+     "act": "prop",
+     "id": "lantern",
+     "at": "start",
+     "lit": 0.15,
+     "dur": 0.01
+    },
+    {
+     "act": "sfx",
+     "kind": "creak",
+     "at": "start",
+     "gain": 0.6
+    },
+    {
+     "act": "face",
+     "who": "ottie",
+     "v": "sad",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "ottie",
+     "at": "w:got",
+     "dur": 0.8
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      2,
+      0.2,
+      3.6
+     ],
+     "at_t": "start",
+     "dur": 0.8,
+     "count": 6,
+     "size": 0.12,
+     "color": 9076848
+    },
+    {
+     "act": "body",
+     "who": "ottie",
+     "pose": "look_down",
+     "at": "w:window"
+    },
+    {
+     "act": "walk",
+     "who": "tess",
+     "to": [
+      -0.5,
+      1
+     ],
+     "at": "start",
+     "speed": 3
+    },
+    {
+     "act": "turn",
+     "who": "tess",
+     "to": 0,
+     "at": "start",
+     "after": 1.8,
+     "dur": 0.25
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "start",
+     "purpose": "new place: a dark room, one small boy on a crate by the window",
+     "newPlace": true,
+     "lens": 50,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     },
+     "why": "high and slow: the small boy alone in the dark room, we look down on him"
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "w:Ottie",
+     "purpose": "Ottie, small and still in the dark",
+     "crop": true,
+     "lens": 60,
+     "cover": true,
+     "why": "high: Tess looks down at her seated little brother"
+    },
+    {
+     "subjects": [
+      "tess",
+      "ottie"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:window",
+     "purpose": "Tess comes in, out of breath, the lantern lighting her face, Ottie on his crate",
+     "lens": 30,
+     "foreground": [
+      "lantern"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "room",
+   "place": {},
+   "ir": {
+    "loc": "the dark room",
+    "purpose": "push: she thinks he is scared",
+    "chars": "Tess walks to him, worried"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "tess",
+     "to": [
+      3.55,
+      -0.75
+     ],
+     "at": "start",
+     "speed": 2.3
+    },
+    {
+     "act": "turn",
+     "who": "tess",
+     "to": 0,
+     "at": "start",
+     "after": 2.4,
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "ottie",
+     "at": "w:scared"
+    },
+    {
+     "act": "body",
+     "who": "ottie",
+     "pose": "look_up",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "start",
+     "purpose": "he looks up as she crosses past him to the counter",
+     "solo": false,
+     "allowOverlap": true,
+     "lens": 50,
+     "cover": true,
+     "why": "high and wide: the dark room around the small boy"
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:scared",
+     "purpose": "he swallows, eyes on the window",
+     "crop": true,
+     "lens": 50,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "high slow push: what she believes about him, seen from her height"
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "room",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the dark room",
+    "purpose": "turn: she lights the lantern and sets it on the counter",
+    "chars": "Tess sets the lantern down; warm light fills the room"
+   },
+   "do": [
+    {
+     "act": "reach",
+     "who": "tess",
+     "side": "R",
+     "target": [
+      3002.9,
+      1.14,
+      -0.85
+     ],
+     "at": "w:set",
+     "release": 0.7
+    },
+    {
+     "act": "prop",
+     "id": "lantern",
+     "at": "w:set",
+     "world": [
+      3002.9,
+      1.14,
+      -0.85
+     ],
+     "after": 0.45,
+     "dur": 0.4
+    },
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 1,
+     "at": "w:lit",
+     "dur": 0.4
+    },
+    {
+     "act": "prop",
+     "id": "lantern",
+     "at": "w:lit",
+     "lit": 1,
+     "dur": 0.4
+    },
+    {
+     "act": "flash",
+     "at": "w:lit",
+     "dur": 0.3,
+     "alpha": 0.45,
+     "color": "#ffd9a0"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "w:lit",
+     "dur": 1,
+     "count": 10,
+     "size": 0.1
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      4.2,
+      1.3,
+      -3.9
+     ],
+     "at_t": "w:lit",
+     "dur": 1.2,
+     "count": 6,
+     "size": 0.15,
+     "color": 14540253,
+     "up": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "tess",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "tess",
+     "at": "w:counter",
+     "side": "L",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "smile",
+     "at": "w:lit"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "ottie",
+     "at": "w:lit"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she lifts the lantern toward the counter",
+     "crop": true,
+     "lens": 85,
+     "cover": true,
+     "foreground": [
+      "lantern"
+     ],
+     "solo": false
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:counter",
+     "purpose": "detail insert: the lantern set down on the counter",
+     "crop": true,
+     "lens": 70,
+     "cover": true,
+     "foreground": [
+      "lantern"
+     ],
+     "insert": true,
+     "solo": false
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:lit",
+     "purpose": "the room fills with warm light on his face",
+     "crop": true,
+     "lens": 50,
+     "cover": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "high snap: the light comes on over his upturned face"
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "room",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the warm room",
+    "purpose": "payoff: he was scared for her, not of the dark",
+    "chars": "Ottie speaks; Tess understands"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "ottie",
+     "v": "sad",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "ottie",
+     "at": "w:never",
+     "dur": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "tess",
+     "at": "w:dark"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "shock",
+     "at": "w:you"
+    },
+    {
+     "act": "vignette",
+     "at": "w:scared",
+     "dur": 1.6,
+     "alpha": 0.5
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "start",
+     "dur": 0.9,
+     "count": 6,
+     "size": 0.08
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "start",
+     "purpose": "he shakes his head: not the dark",
+     "crop": true,
+     "lens": 50,
+     "cover": true,
+     "why": "high: her view of him on the bench"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:dark",
+     "purpose": "she waits for the rest, the lantern beside her",
+     "crop": true,
+     "lens": 55,
+     "foreground": [
+      "lantern"
+     ]
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:you",
+     "purpose": "she freezes: he was scared for her",
+     "crop": true,
+     "lens": 100,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the reframe lands on her"
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:home",
+     "purpose": "he looks up at her",
+     "crop": true,
+     "hold": true,
+     "lens": 60,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "high slow push: he looks up at her, the true line held"
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "room",
+   "place": {},
+   "ir": {
+    "loc": "the warm room",
+    "purpose": "answer: the lantern burns; their window glows",
+    "chars": "Tess smiles at him across the warm room; hearts"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "ottie",
+     "v": "happy",
+     "at": "w:glow"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "ottie",
+     "at": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "ottie",
+      "y": 1.2
+     },
+     "at_t": "w:glow",
+     "dur": 1.6
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "ottie",
+     "at": "w:glow",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "tess",
+     "at": "w:last",
+     "dur": 0.9
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      4.2,
+      1.3,
+      -3.9
+     ],
+     "at_t": "start",
+     "dur": 1.2,
+     "count": 6,
+     "size": 0.15,
+     "color": 14540253,
+     "up": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "start",
+     "purpose": "Ottie by the lit window, the room warm now",
+     "lens": 50,
+     "cover": true,
+     "why": "high and wide: the same room as the dark opening, now warm"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:last",
+     "purpose": "she smiles by the lantern: last again, and that is fine",
+     "crop": true,
+     "lens": 55,
+     "foreground": [
+      "lantern"
+     ]
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "w:glow",
+     "purpose": "Ottie laughs in the lantern light",
+     "crop": true,
+     "lens": 50,
+     "cover": true,
+     "why": "high: from her height, his face in the lantern light"
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "room",
+   "place": {},
+   "ir": {
+    "loc": "the warm room",
+    "purpose": "button: the lantern is for the walk home",
+    "chars": "Tess proud, Ottie happy",
+    "not_literal": [
+     "walk"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "tess",
+     "at": "w:lantern",
+     "dur": 0.8
+    },
+    {
+     "act": "face",
+     "who": "ottie",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "ottie",
+     "at": "w:dark"
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "start",
+     "dur": 0.9,
+     "count": 6,
+     "size": 0.08
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she smiles, the lit lantern glowing on the counter beside her",
+     "lens": 50,
+     "cover": true,
+     "foreground": [
+      "lantern"
+     ]
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "w:dark",
+     "purpose": "Ottie nods: not for the dark",
+     "crop": true,
+     "lens": 50,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "high push: the new rule, said quietly to the small boy"
+    },
+    {
+     "subjects": [
+      "ottie"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "w:walk",
+     "purpose": "the lit window: everyone is home",
+     "hold": true,
+     "lens": 50,
+     "cover": true,
+     "why": "high closing two-shot: the lit room holds them both"
+    }
+   ]
+  }
+ ]
+}

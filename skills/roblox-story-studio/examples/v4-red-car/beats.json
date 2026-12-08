@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "Dad's red car was about to leave. With my lunchbox in it.",
+  "pad": 0.4
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "Dad has one rule. When that light turns green, he drives.",
+  "pad": 0.4
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "So I ran for it, as fast as I could.",
+  "pad": 0.3
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "Then Pru from next door stepped out to say hello.",
+  "pad": 0.3
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "I tried to get past her. She stepped right in front of me.",
+  "pad": 0.3
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "The light turned amber.",
+  "pad": 0.3
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "I yelled, Dad! He shut his door.",
+  "pad": 0.3
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "So I ducked under Pru's arm and ran for the car.",
+  "pad": 0.4
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "Dad opened the door and held out my lunchbox.",
+  "pad": 0.6
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "Got it, just as the light turned green. My lunchbox made it.",
+  "pad": 1
+ }
+]

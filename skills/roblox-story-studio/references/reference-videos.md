@@ -49,3 +49,12 @@ callback joke (VTJL, G3Xs), chant repeated (jSGP), dark one-line twist (Ffb), re
 - Floating number/label particles ("+$1", counters, `stat badge`, `comment counter` ship in v3.8 `custom/`).
 - Light pillars, halo rings, sparkles on "magic" words (v3.8 `d.burst('sparkle')`).
 - Face close-up uses an enlarged face decal so the expression reads at phone size.
+
+## Ref 7: @itsshauryablox "Bro Was Finally Ready to Confess His Feelings" (reel DgpMA9LI8mf, 2026-12-07)
+Only the cover frame was readable (Instagram blocks the video without login), so this is a look reference, not a pacing one.
+- Boy: tall spiky green hair, green and black horizontal-striped sweater (chunky stripes, 4-5 bands), plain black pants, downturned frown face with a flat mouth. Holds a red-rose bouquet in wrapping.
+- Girl: long black hair with bangs over one eye, black crop top, short black ruffle skirt, grey-white striped leg warmers, warm tan skin, small closed smile.
+- Set: school hallway, beige walls and ceiling, white pillar, red lockers on the right, soft grey floor, upper-floor balcony window. Warm daylight, low contrast.
+- Frame: 9:16, two-shot at medium, boy front-left, girl right, both facing the camera at 3/4. Heads in the upper-middle.
+- Caption: huge white sans, two lines, ONE key word in colour (FAT in green, matching the boy's sweater) plus a single emoji (broken heart) under it. Caption sits above the heads, centre.
+- Lessons: pick one hero colour for the outfit and reuse it for the caption key word; stripes and a spiky hair silhouette make a face-less rig readable; props (bouquet) carry the story.

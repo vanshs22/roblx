@@ -1,0 +1,147 @@
+{
+ "ok": false,
+ "shots": 32,
+ "frames_checked": 96,
+ "errors": [
+  {
+   "shot": "b4s0",
+   "frame": 559,
+   "rule": "extra_people",
+   "msg": "2 people visible but the shot is about 1: hide them (solo) or name them as subjects"
+  },
+  {
+   "shot": "b4s0",
+   "frame": 580,
+   "rule": "extra_people",
+   "msg": "2 people visible but the shot is about 1: hide them (solo) or name them as subjects"
+  },
+  {
+   "shot": "b4s0",
+   "frame": 601,
+   "rule": "extra_people",
+   "msg": "2 people visible but the shot is about 1: hide them (solo) or name them as subjects"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b5s1",
+   "frame": 713,
+   "rule": "exposure_band",
+   "msg": "night: mean L* 36 (band 25-35), p95 61 (max 80): too bright for the mood"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 758,
+   "rule": "FACE_LIGHT",
+   "msg": "tess: face L* 23 is under 30: the face does not read"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 892,
+   "rule": "exposure_band",
+   "msg": "night: mean L* 49 (band 25-35), p95 74 (max 80): too bright for the mood"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 926,
+   "rule": "exposure_band",
+   "msg": "night: mean L* 48 (band 25-35), p95 73 (max 80): too bright for the mood"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1245,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 65 (band 35-65), p95 88: too bright for the mood"
+  },
+  {
+   "shot": "b10s0",
+   "frame": 1337,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 68 (band 35-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1441,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 31 (band 35-65), p95 73: too dark for the mood"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1441,
+   "rule": "FACE_LIGHT",
+   "msg": "ottie: face L* 30 is under 30: the face does not read"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1245,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +19 from b9s0 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b10s0",
+   "frame": 1337,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +20 from b9s2 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b10s1",
+   "frame": 1392,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -19 from b10s0 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b1s1",
+   "frame": 274,
+   "rule": "COLOR_DRIFT",
+   "msg": "keeper's face changes colour from b1s0: L* 79->80, chroma 26->21 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b1s2",
+   "frame": 322,
+   "rule": "COLOR_DRIFT",
+   "msg": "tess's face changes colour from b0s3: L* 79->63, chroma 34->31 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 758,
+   "rule": "COLOR_DRIFT",
+   "msg": "ottie's face changes colour from b5s1: L* 35->21, chroma 14->16 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b6s0",
+   "frame": 809,
+   "rule": "COLOR_DRIFT",
+   "msg": "ottie's face changes colour from b5s2: L* 21->39, chroma 16->13 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 892,
+   "rule": "COLOR_DRIFT",
+   "msg": "tess's face changes colour from b5s2: L* 23->54, chroma 25->49 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1441,
+   "rule": "COLOR_DRIFT",
+   "msg": "ottie's face changes colour from b10s1: L* 42->30, chroma 17->11 (max 15 %) with no lamp event between"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/cuts05.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png",
+  "critique/shots3-07.png"
+ ]
+}

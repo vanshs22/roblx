@@ -1,0 +1,1045 @@
+{
+ "music": {
+  "mood": "comedy"
+ },
+ "worlds": {
+  "street": {
+   "set": "street_day",
+   "mood": "day",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "street",
+   "newWorld": true,
+   "mood": "day",
+   "place": {
+    "rae": {
+     "at": [
+      -14,
+      -6.2
+     ],
+     "rotY": 1.57
+    },
+    "sam": {
+     "at": [
+      5.75,
+      -1.38
+     ],
+     "rotY": -1.57
+    },
+    "pru": {
+     "at": [
+      -1.5,
+      -8.6
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "a sunny street, morning",
+    "purpose": "hook: a kid sees her dad about to drive off with her lunchbox",
+    "chars": "Rae gasps and starts walking fast; Dad at his red car"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "rae",
+     "at": "start",
+     "dur": 0.6
+    },
+    {
+     "act": "shake",
+     "at": "w:leave",
+     "dur": 0.3,
+     "amp": 0.008
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "worried",
+     "at": "w:lunchbox"
+    },
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      -12.4,
+      -6.2
+     ],
+     "at": "w:about",
+     "speed": 1.6
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "sam",
+     "at": "w:car"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "sam",
+     "at": "w:leave",
+     "dur": 1.4
+    },
+    {
+     "act": "face",
+     "who": "sam",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "rae",
+     "at": "w:about",
+     "side": "R",
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "purpose": "frame 1: a kid gasps on a sunny street",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap onto her gasp: the problem in the first second",
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "she points down the street at Dad",
+     "crop": true,
+     "move": {
+      "kind": "follow"
+     },
+     "at": "t:1.44"
+    },
+    {
+     "subjects": [
+      "sam"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Dad waves by his red car, her lunchbox in his hand",
+     "crop": true,
+     "insert": true,
+     "foreground": [
+      "lunchbox"
+     ],
+     "solo": false,
+     "at": "t:2.89"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the street",
+    "purpose": "rule: green light means Dad drives",
+    "chars": "Dad opens his car door; the traffic light is red"
+   },
+   "do": [
+    {
+     "act": "opendoor",
+     "who": "sam",
+     "door": "car_door",
+     "at": "start",
+     "side": "R"
+    },
+    {
+     "act": "face",
+     "who": "sam",
+     "v": "smile",
+     "at": "w:rule"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "sam",
+     "at": "w:drives"
+    },
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      -11.2,
+      -6.2
+     ],
+     "at": "start",
+     "speed": 1.5
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "worried",
+     "at": "w:green"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "sam"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Dad opens the red car door",
+     "crop": true,
+     "why": "the door opening: he is leaving",
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "lamp5"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "purpose": "insert: the traffic light, red for now",
+     "insert": true,
+     "anchor": false,
+     "cover": true,
+     "at": "t:1.59"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Rae walks faster, eyes on the light",
+     "crop": true,
+     "move": {
+      "kind": "follow"
+     },
+     "at": "t:3.17"
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the sidewalk",
+    "purpose": "want: she runs for the car",
+    "chars": "Rae breaks into a run"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      -3.4,
+      -6.2
+     ],
+     "at": "start",
+     "run": true,
+     "speed": 3.2
+    },
+    {
+     "act": "speedlines",
+     "at": "w:ran",
+     "dur": 0.8
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "rae",
+      "y": 0.1
+     },
+     "at_t": "w:ran",
+     "dur": 0.6,
+     "count": 8,
+     "size": 0.12,
+     "color": 13154458
+    },
+    {
+     "act": "sfx",
+     "kind": "whoosh",
+     "at": "w:ran",
+     "gain": 0.6
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "determined",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "purpose": "she runs down the sunny sidewalk",
+     "cover": true,
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "purpose": "arms pumping, as fast as she can",
+     "crop": true,
+     "move": {
+      "kind": "follow"
+     },
+     "at": "t:1.49"
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the sidewalk by the bakery",
+    "purpose": "try 1: the neighbour steps out",
+    "chars": "Pru steps into her path and waves; Rae skids to a stop"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "pru",
+     "to": [
+      -2,
+      -6.4
+     ],
+     "at": "start",
+     "speed": 1.6
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "pru",
+     "at": "w:hello",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "pru",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "rae",
+     "at": "w:Pru",
+     "dur": 0.5
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "rae",
+      "y": 0.1
+     },
+     "at_t": "w:Pru",
+     "dur": 0.6,
+     "count": 8,
+     "size": 0.12,
+     "color": 13154458
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "rae",
+     "at": "w:hello"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pru"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "purpose": "Pru steps out of the bakery, all smiles",
+     "crop": true,
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "purpose": "Rae skids: not now",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the obstacle",
+     "at": "t:1.07"
+    },
+    {
+     "subjects": [
+      "pru",
+      "rae"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "purpose": "Pru waves hello, right in her way",
+     "cover": true,
+     "at": "t:2.15"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the sidewalk",
+    "purpose": "try 2: she sidesteps, Pru steps with her",
+    "chars": "Rae steps toward the curb; Pru steps the same way, talking"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      -3,
+      -5
+     ],
+     "at": "start",
+     "speed": 1.6
+    },
+    {
+     "act": "walk",
+     "who": "pru",
+     "to": [
+      -1.9,
+      -5.2
+     ],
+     "at": "w:stepped",
+     "speed": 1.6
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "pru",
+     "at": "w:front",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "angry",
+     "at": "w:front"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "rae",
+     "at": "w:front",
+     "dur": 0.9
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "rae",
+     "at": "w:past",
+     "side": "R",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Rae ducks left to get past",
+     "crop": true,
+     "move": {
+      "kind": "follow"
+     },
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "pru"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Pru steps left too, chatting away",
+     "crop": true,
+     "at": "t:1.37"
+    },
+    {
+     "subjects": [
+      "rae",
+      "pru"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "purpose": "blocked again",
+     "allowOverlap": true,
+     "at": "t:2.74"
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the corner",
+    "purpose": "crisis: the light turns amber",
+    "chars": "the light turns amber; Rae freezes, Dad looks at the light"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "rae",
+     "at": "start",
+     "dur": 0.5,
+     "face": "shock"
+    },
+    {
+     "act": "sfx",
+     "kind": "heartbeat",
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "rae",
+     "at": "w:amber",
+     "dur": 1
+    },
+    {
+     "act": "lookat",
+     "who": "sam",
+     "at": [
+      10,
+      -4.7
+     ],
+     "at_t": "w:amber"
+    },
+    {
+     "act": "face",
+     "who": "sam",
+     "v": "thinking",
+     "at": "w:amber"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp5"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "purpose": "insert: the traffic light flips to amber",
+     "insert": true,
+     "anchor": false,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "push on the light: the clock is running",
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "purpose": "her eyes go wide",
+     "crop": true,
+     "at": "t:1.17"
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the street",
+    "purpose": "try 3: she yells, he shuts his door",
+    "chars": "Rae yells and waves both arms; Dad does not hear and shuts his door"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "rae",
+     "at": "start",
+     "dur": 1.2
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "shock",
+     "at": "w:Dad"
+    },
+    {
+     "act": "closedoor",
+     "who": "sam",
+     "door": "car_door",
+     "at": "w:shut"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "sam",
+     "at": "w:He"
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "pru",
+     "at": "w:yelled",
+     "dur": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "pru",
+     "at": "w:He",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "she yells and waves",
+     "crop": true,
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "sam"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Dad shuts the car door: he did not hear",
+     "crop": true,
+     "why": "the door closes on her",
+     "at": "t:1.07"
+    },
+    {
+     "subjects": [
+      "pru"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Pru keeps chatting",
+     "crop": true,
+     "at": "t:2.13"
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the street",
+    "purpose": "turn: she ducks under Pru and sprints for the car",
+    "chars": "Rae ducks and runs around the car"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "rae",
+     "pose": "crouch",
+     "at": "start",
+     "dur": 0.25
+    },
+    {
+     "act": "stance",
+     "who": "rae",
+     "pose": "stand",
+     "at": "w:under",
+     "dur": 0.2
+    },
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      3,
+      -2.2
+     ],
+     "at": "w:under",
+     "run": true,
+     "speed": 3.6
+    },
+    {
+     "act": "speedlines",
+     "at": "w:ran",
+     "dur": 0.9
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": {
+      "char": "rae",
+      "y": 0.1
+     },
+     "at_t": "start",
+     "dur": 0.6,
+     "count": 8,
+     "size": 0.12,
+     "color": 13154458
+    },
+    {
+     "act": "sfx",
+     "kind": "whoosh",
+     "at": "w:ducked",
+     "gain": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "pru",
+     "at": "w:ducked",
+     "dur": 0.6
+    },
+    {
+     "act": "turn",
+     "who": "pru",
+     "to": 1.57,
+     "at": "w:arm",
+     "dur": 0.3
+    },
+    {
+     "act": "walk",
+     "who": "pru",
+     "to": [
+      -1.2,
+      -4.9
+     ],
+     "at": "w:ran",
+     "speed": 1.4
+    },
+    {
+     "act": "shake",
+     "at": "w:ran",
+     "dur": 0.3,
+     "amp": 0.01
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "purpose": "she ducks under Pru's arm",
+     "crop": true,
+     "move": {
+      "kind": "follow"
+     },
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "pru"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Pru spins round: where did she go?",
+     "crop": true,
+     "at": "t:1.17"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "purpose": "Rae sprints for the red car",
+     "move": {
+      "kind": "follow"
+     },
+     "why": "the camera races with her",
+     "at": "t:2.34"
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "street",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the car door",
+    "purpose": "payoff: Dad opens the door and hands over the lunchbox",
+    "chars": "Rae reaches the car; Dad opens the door and hands her the lunchbox"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      4.65,
+      -1
+     ],
+     "at": "start",
+     "speed": 2
+    },
+    {
+     "act": "opendoor",
+     "who": "sam",
+     "door": "car_door",
+     "at": "w:opened",
+     "side": "R"
+    },
+    {
+     "act": "flash",
+     "at": "w:lunchbox",
+     "dur": 0.25,
+     "alpha": 0.4,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "reach",
+     "who": "sam",
+     "side": "L",
+     "target": [
+      5.2,
+      0.95,
+      -1.12
+     ],
+     "at": "w:held",
+     "release": 1.6
+    },
+    {
+     "act": "reach",
+     "who": "rae",
+     "side": "R",
+     "target": [
+      5.2,
+      0.95,
+      -1.12
+     ],
+     "at": "w:held",
+     "release": 1.4
+    },
+    {
+     "act": "prop",
+     "id": "lunchbox",
+     "at": "w:lunchbox",
+     "parent": {
+      "char": "rae",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "face",
+     "who": "rae",
+     "v": "happy",
+     "at": "w:lunchbox"
+    },
+    {
+     "act": "face",
+     "who": "sam",
+     "v": "smile",
+     "at": "w:held"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "sam"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "Dad opens the door again",
+     "crop": true,
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "sam",
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "insert: the lunchbox passes from his hand to hers",
+     "insert": true,
+     "foreground": [
+      "lunchbox"
+     ],
+     "solo": false,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap on the hand-over: the prize",
+     "at": "t:1.21"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "purpose": "she has it",
+     "crop": true,
+     "at": "t:2.43"
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "street",
+   "place": {},
+   "ir": {
+    "loc": "the car door",
+    "purpose": "button: the light turns green, she made it",
+    "chars": "Rae holds up the lunchbox; Dad laughs; closing two-shot"
+   },
+   "do": [
+    {
+     "act": "turn",
+     "who": "rae",
+     "to": 0.6,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "turn",
+     "who": "sam",
+     "to": -0.6,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "rae",
+     "at": "w:Got",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "sam",
+     "at": "w:green",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "rae",
+     "at": "w:green",
+     "dur": 1.4
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "char": "rae",
+      "y": 1
+     },
+     "at_t": "w:made",
+     "dur": 0.9
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp5"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "purpose": "insert: green",
+     "insert": true,
+     "anchor": false,
+     "cover": true,
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "rae"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "purpose": "she holds up the lunchbox",
+     "crop": true,
+     "foreground": [
+      "lunchbox"
+     ],
+     "solo": false,
+     "at": "t:1.74"
+    },
+    {
+     "subjects": [
+      "rae",
+      "sam"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "purpose": "closing two-shot: Rae and Dad by the red car, lunchbox safe",
+     "hold": true,
+     "allowOverlap": true,
+     "foreground": [
+      "lunchbox"
+     ],
+     "solo": false,
+     "at": "t:3.48"
+    }
+   ]
+  }
+ ]
+}

@@ -177,6 +177,9 @@ It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `
 | `references/emotion-and-gesture.md` | step 6: faces, gestures, lips, camera per feeling |
 | `references/reference-videos.md` | any step: what the viral videos do |
 | `references/upstream-index.md` | custom effects, captions in Remotion, three.js look work |
+| `references/3d-craft.md` | steps 6 and 7: why frames look flat, light, lens, weight, sub-frame quality |
+| `references/scroll-test.md` | before render and after: ten simulated viewers, drop-off, fixes (`engine/tools/scroll_timeline.mjs`, `scroll_moderator.mjs`) |
+| `references/set-realism.md` | step 5 and any set you build or edit: real parts, sizes and layout per place type, engine gaps (C9 SET_COMPLETE, SET_LAYOUT) |
 | `data/profiles.json` | the numbers the checks use |
 | `template/lessons.md` | copied into every workspace; holds what the first test story taught |
 | `examples/taller/story.json` | a complete original story that passes every check |

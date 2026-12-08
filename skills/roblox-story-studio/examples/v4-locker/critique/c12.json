@@ -1,0 +1,77 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 8.93
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 10.97
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.83 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 13.4
+  },
+  {
+   "shot": "b4s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.60 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 14.93
+  },
+  {
+   "shot": "b8s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 29.67
+  },
+  {
+   "shot": "b9s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.43 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 35.2
+  },
+  {
+   "shot": "b9s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.63 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 35.63
+  },
+  {
+   "shot": "b10s0",
+   "rule": "NO_NEXT",
+   "msg": "zoe's act list ends at 39.08 s, before the shot ends at 39.63 s, and no hold is declared: give zoe a next act or write \"hold\"",
+   "t": 39.08
+  },
+  {
+   "shot": "b10s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 39.63
+  },
+  {
+   "shot": "b1s1",
+   "rule": "FACE_UNDIRECTED",
+   "msg": "kai keeps the face worried for 4.3 s from 4.75 s in face/medium shots (limit 4 s): add a face change on a word",
+   "t": 4.75
+  },
+  {
+   "shot": "b5s1",
+   "rule": "HOLD_ACTION",
+   "msg": "\"I said hi. She stopped. Then she kept walking.\" says kept walking but zoe stands still for 0.5 s or more from 18.00 s in this shot: says kept walking but stands still. Keep the body moving (walk, run) under the word",
+   "t": 19.17
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 32,
+  "acts": 49
+ }
+}

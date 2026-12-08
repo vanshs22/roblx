@@ -710,7 +710,7 @@ export function Classic(o) {
   const faces = {}, headMat = new T.MeshStandardMaterial({ roughness: o.hair?.style === 'bald' ? 0.5 : 0.95, metalness: 0 })   // matte like the body: a sheen on the flat face plate washed the skin out (a bald head keeps a little shine)
   let talkKey = '', blinkOn = false
   const show = () => {
-    const talk = talkKey && (LIPSYNC.has(C.face) || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
+    const talk = talkKey && (LIPSYNC.has(C.face) || globalThis.FK_FACEPACK?.pack?.faces?.[C.face] || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
     faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn }); headMat.map = faces[k]; headMat.needsUpdate = true
   }
   const head = new T.Mesh(headGeometry(), headMat); head.rotation.y = Math.PI; head.position.y = 0.56; head.castShadow = true; neck.add(head); parts.head = head
@@ -824,7 +824,8 @@ export function Classic(o) {
       if (ON_BODY.includes(kind)) { g.scale.set(TW / 2, 1, TD); body.add(g) } else if (kind === 'bracelet') parts.armL.add(g); else if (IN_HAND.includes(kind)) { g.scale.setScalar(1.5); g.position.set(0, -0.9, 0.5); g.rotation.x = Math.PI / 2; parts.armR.add(g) } else { g.position.y = 0.56; neck.add(g) }
       return g },
     root, parts, name: o.name ?? 'someone', standing: true, airborne: false, allow: [], face: null,
-    setFace(name) { const n = faceFor(C.identity ?? 'classic', name); if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
+    // an identity pair needs faces/catalog.json; without it (make_chars.py's pack) the pair drew the fallback two-dot face, so draw the named face
+    setFace(name) { const FP = globalThis.FK_FACEPACK, id = faceFor(C.identity ?? 'classic', name), n = id === name || (FP?.cat && isPair(id, FP.cat)) ? id : name; if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
     /** eyes shut for a moment (the acting layer blinks everyone on their own rhythm) */
     blink(on) { if (on !== blinkOn) { blinkOn = on; show() } },
     /**

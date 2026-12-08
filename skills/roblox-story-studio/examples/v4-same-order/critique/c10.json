@@ -1,0 +1,200 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 2.2 cm in one frame (1 frames from 1.57 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 1.57,
+   "cm": 2.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 8.2 cm in one frame (6 frames from 5.73 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 5.73,
+   "cm": 8.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 11.2 cm in one frame (6 frames from 7.53 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 7.53,
+   "cm": 11.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 16.8 cm in one frame (4 frames from 8.90 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 8.9,
+   "cm": 16.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 17.6 cm in one frame (4 frames from 9.47 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 9.47,
+   "cm": 17.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 6.9 cm in one frame (2 frames from 17.67 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 17.67,
+   "cm": 6.9
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 4.3 cm in one frame (2 frames from 18.60 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 18.6,
+   "cm": 4.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 12.1 cm in one frame (6 frames from 20.27 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 20.27,
+   "cm": 12.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 13.0 cm in one frame (5 frames from 20.77 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 20.77,
+   "cm": 13
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 14.6 cm in one frame (4 frames from 22.87 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 22.87,
+   "cm": 14.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 10.2 cm in one frame (5 frames from 24.00 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 24,
+   "cm": 10.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 29.2 cm in one frame (6 frames from 24.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 24.43,
+   "cm": 29.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 36.1 cm in one frame (6 frames from 25.40 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 25.4,
+   "cm": 36.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 12.3 cm in one frame (5 frames from 30.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 30.07,
+   "cm": 12.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 13.6 cm in one frame (4 frames from 30.77 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 30.77,
+   "cm": 13.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 7.0 cm in one frame (2 frames from 31.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 31.43,
+   "cm": 7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 4.5 cm in one frame (2 frames from 31.97 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 31.97,
+   "cm": 4.5
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 3.9 cm in one frame (4 frames from 39.83 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 39.83,
+   "cm": 3.9
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 4.7 cm in one frame (3 frames from 42.47 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 42.47,
+   "cm": 4.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "dev's planted foot slides 5.4 cm in one frame (5 frames from 1.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "dev",
+   "t": 1.07,
+   "cm": 5.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "dev's planted foot slides 5.1 cm in one frame (4 frames from 5.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "dev",
+   "t": 5.43,
+   "cm": 5.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "dev's planted foot slides 11.2 cm in one frame (3 frames from 41.13 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "dev",
+   "t": 41.13,
+   "cm": 11.2
+  },
+  {
+   "rule": "CONTACT",
+   "msg": "mina's handR is 0.19 m from the pickup point during the hold at 6.50 s (max 0.15 m)",
+   "who": "mina",
+   "t": 6.5,
+   "miss_m": 0.19
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "mina": {
+    "episodes": 19,
+    "worst": {
+     "t": 25.47,
+     "cm": 36.1
+    }
+   },
+   "dev": {
+    "episodes": 3,
+    "worst": {
+     "t": 41.2,
+     "cm": 11.2
+    }
+   }
+  },
+  "pace": [
+   1.24,
+   1.02,
+   1.77,
+   1.61
+  ],
+  "gait": {
+   "dev:walk": 1.18,
+   "mina:walk": 1.11
+  },
+  "contact": {
+   "n": 1,
+   "worst_m": 0.19
+  }
+ }
+}

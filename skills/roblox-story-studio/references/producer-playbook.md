@@ -19,6 +19,9 @@ a defended exception is fine, an undefended one is a bug.
 | 9 | Independent critic | report with scores and MAJOR list | fresh sub-agent, pixels only | no |
 | 10 | Fix loop | repeat 5 to 9 until zero verified MAJOR | | |
 
+Set building (part of stage 5): pick or build each place's set with `references/set-realism.md` (real parts, sizes, layout, blocky
+style). C9 SET_COMPLETE and SET_LAYOUT check it on build; tag `scene.worlds.<id>.place` when the set name does not say the place.
+
 The old order put the only video stop after a 30 minute render. Stop 6 is the new gate: the person and a critic see the storyboard
 before any frame is drawn.
 
@@ -84,6 +87,9 @@ empty bottom third by lowering the camera, not by cutting wider.
    look/light, captions, sound, ending, 0 to 10; MAJOR/MINOR with timestamp and file to fix). Reviewer noise is about 4 points.
 3. Verify each MAJOR on full frames before fixing. Stop when none is left. A high measured score with a low visual score is gaming.
 
+## 8b. Scroll test (required, twice)
+Run `references/scroll-test.md`: ten simulated viewers on the timeline before the render and on the frames after it. Gate: `scroll_gate` in profiles.json. The panel is a rehearsal, not a forecast; say so.
+
 ## 9. Message to fix (build and review output)
 | Message | Meaning | Fix |
 |---|---|---|
@@ -92,6 +98,7 @@ empty bottom third by lowering the camera, not by cutting wider.
 | `C1 plain_cuts: N plain cuts in a row` | no size change, push or effect | vary size, add `snap`, `push` or an `fx` |
 | `C1 first_sentence_words` | hook too long | cut to 20 words |
 | `C1 unflagged_crowd` | 3+ people in a shot | `crowd:true` or fewer `subjects` |
+| `C9 SET_COMPLETE` / `SET_LAYOUT` | the set misses a part a real place has, or props overlap, block a door or leave the room | add or move pieces (set-realism.md); `--strict-world` makes them errors |
 | `C3 solver: X blocks the view of Y` | a set piece is between camera and subject | move the subject, or change shot size or angle |
 | `C3 bystander Z partly in frame` | a shot's `full` frames only `subjects[0]` | use `wide` for two, or a single subject |
 | `C3 outside every camera lane` | camera would leave the street | shorten walks, keep movers close, drop `follow` |

@@ -1,0 +1,22 @@
+{
+ "ok": false,
+ "file": "../skills/roblox-story-studio/examples/proof-lantern/output/lantern.mp4",
+ "duration_s": 49,
+ "audio": {
+  "integrated_lufs": -14.8,
+  "lra": 1.9,
+  "true_peak_dbfs": -1.4
+ },
+ "silent_gaps": [],
+ "black_at": [
+  48.7667
+ ],
+ "frozen_at": [],
+ "motion": {
+  "pass": false,
+  "line": ""
+ },
+ "fails": [
+  "motion gate failed: "
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b3s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.13 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 14.17
+  },
+  {
+   "shot": "b9s1",
+   "rule": "NO_NEXT",
+   "msg": "rae's act list ends at 35.17 s, before the shot ends at 35.50 s, and no hold is declared: give rae a next act or write \"hold\"",
+   "t": 35.17
+  },
+  {
+   "shot": "b7s1",
+   "rule": "HOLD_ACTION",
+   "msg": "\"So I ducked under Pru's arm and ran for the car.\" says ran but pru stands still for 0.5 s or more from 26.03 s in this shot: says ran but stands still. Keep the body moving (walk, run) under the word",
+   "t": 26.74
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 28,
+  "acts": 52
+ }
+}

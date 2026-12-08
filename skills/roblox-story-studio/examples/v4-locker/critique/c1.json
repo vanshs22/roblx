@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b10s0",
+   "rule": "size_run",
+   "msg": "three medium shots in a row ending at b10s0: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "7 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "school",
+   "locker"
+  ],
+  "payoff_at": 0.7,
+  "peaks": 3,
+  "shots": 32,
+  "cuts_per_10s": 7.6,
+  "mean_shot": 1.32,
+  "devices": {
+   "snap": 3,
+   "cut": 24,
+   "push": 5
+  },
+  "fx": 4,
+  "snap_punch": 3,
+  "plain_run": 7,
+  "solo_share": 0.94,
+  "unflagged_crowd": 0,
+  "moving_share": 0.94
+ }
+}

@@ -1,311 +1,456 @@
 {
-  "_source": "Measured: comedy from the v3.8 playbook (15 top shorts); town_short and town_long from the 6 reference videos (references/reference-videos.md). Ranges, not laws.",
-  "comedy": {
-    "wpm": [
-      270,
-      320
-    ],
-    "shots_per_10s": [
-      9,
-      13
-    ],
-    "mean_shot": [
-      0.8,
-      1.1
-    ],
-    "max_shot": 2.7,
-    "median_sentence": [
-      3,
-      8
-    ],
-    "seconds": [
-      15,
-      57
-    ]
-  },
-  "town_short": {
-    "wpm": [
-      175,
-      250
-    ],
-    "shots_per_10s": [
-      8,
-      10
-    ],
-    "mean_shot": [
-      1,
-      1.3
-    ],
-    "max_shot": 2.8,
-    "median_sentence": [
-      4,
-      8
-    ],
-    "seconds": [
-      5,
-      45
-    ]
-  },
-  "town_long": {
-    "wpm": [
-      210,
-      250
-    ],
-    "shots_per_10s": [
-      5.5,
-      10
-    ],
-    "mean_shot": [
-      1,
-      1.9
-    ],
-    "max_shot": 6.7,
-    "median_sentence": [
-      5,
-      8
-    ],
-    "seconds": [
-      46,
-      130
-    ]
-  },
-  "limits": {
-    "close_up_share_max": 0.4,
-    "neutral_face_share_max": 0.15,
-    "same_face_run_max": 2,
-    "insert_per_20s_min": 1,
-    "first_sentence_words_max": 20,
-    "last_sentence_words_max": 16,
-    "short_sentence_share": [
-      0.2,
-      0.45
-    ],
-    "copy_ngram": 5
-  },
-  "banned_phrases": [
-    "little did i know",
-    "that's when i learned",
-    "in a world where",
-    "the moral",
-    "and the lesson",
-    "suddenly,"
+ "_source": "Measured: comedy from the v3.8 playbook (15 top shorts); town_short and town_long from the 6 reference videos (references/reference-videos.md). Ranges, not laws.",
+ "comedy": {
+  "wpm": [
+   270,
+   320
   ],
-  "banned_brands": [
-    "roblox",
-    "minecraft",
-    "fortnite",
-    "brookhaven",
-    "adopt me",
-    "youtube",
-    "tiktok",
-    "mrbeast",
-    "robux"
+  "shots_per_10s": [
+   9,
+   13
   ],
-  "look_targets": {
-    "_source": "frame_metrics.py on 2 s-interval frames of the 6 reference videos; our storyboards must land inside these",
-    "bright": {
-      "mean_chroma": [
-        26,
-        42
-      ],
-      "mean_L": [
-        45,
-        65
-      ]
-    },
-    "moody": {
-      "mean_chroma": [
-        18,
-        30
-      ],
-      "mean_L": [
-        35,
-        55
-      ]
-    },
-    "per_video": {
-      "TXag4Wr_0W4": [
-        25.4,
-        47.2
-      ],
-      "lMlI6zCaMnU": [
-        21.2,
-        40.2
-      ],
-      "jSGP4Py4srA": [
-        26.1,
-        39.2
-      ],
-      "VTJLSVSIfkQ": [
-        31.5,
-        53.2
-      ],
-      "G3Xsw7HOrxc": [
-        39.8,
-        60
-      ]
+  "mean_shot": [
+   0.8,
+   1.1
+  ],
+  "max_shot": 2.7,
+  "median_sentence": [
+   3,
+   8
+  ],
+  "seconds": [
+   15,
+   57
+  ]
+ },
+ "town_short": {
+  "wpm": [
+   175,
+   250
+  ],
+  "shots_per_10s": [
+   8,
+   10
+  ],
+  "mean_shot": [
+   1,
+   1.3
+  ],
+  "max_shot": 2.8,
+  "median_sentence": [
+   4,
+   8
+  ],
+  "seconds": [
+   5,
+   45
+  ]
+ },
+ "town_long": {
+  "wpm": [
+   210,
+   250
+  ],
+  "shots_per_10s": [
+   5.5,
+   10
+  ],
+  "mean_shot": [
+   1,
+   1.9
+  ],
+  "max_shot": 6.7,
+  "median_sentence": [
+   5,
+   8
+  ],
+  "seconds": [
+   46,
+   130
+  ]
+ },
+ "limits": {
+  "close_up_share_max": 0.4,
+  "neutral_face_share_max": 0.15,
+  "same_face_run_max": 2,
+  "insert_per_20s_min": 1,
+  "first_sentence_words_max": 20,
+  "last_sentence_words_max": 16,
+  "short_sentence_share": [
+   0.2,
+   0.45
+  ],
+  "copy_ngram": 5
+ },
+ "banned_phrases": [
+  "little did i know",
+  "that's when i learned",
+  "in a world where",
+  "the moral",
+  "and the lesson",
+  "suddenly,"
+ ],
+ "banned_brands": [
+  "roblox",
+  "minecraft",
+  "fortnite",
+  "brookhaven",
+  "adopt me",
+  "youtube",
+  "tiktok",
+  "mrbeast",
+  "robux"
+ ],
+ "look_targets": {
+  "_source": "frame_metrics.py on 2 s-interval frames of the 6 reference videos; our storyboards must land inside these",
+  "mood_bands": {
+   "_note": "C4 exposure gate (engine/tools/review.mjs): mean L* of a shot's 3 preview frames per world mood, p95 ceiling where set. Outside = warn; error with --strict-look. lit: an interior set (set mood interior) whose lamp level (src/timeline.js lampLevel at the shot's middle frame) is at least at_lamp is judged by the lit band instead: the floor is the night ceiling, the ceiling the lit room's (interior) ceiling, no p95 cap (CLIP covers blown light).",
+   "night": {
+    "mean_L": [
+     25,
+     35
+    ],
+    "p95_max": 80,
+    "lit": {
+     "at_lamp": 0.5,
+     "mean_L": [
+      35,
+      65
+     ]
     }
-  },
-  "taste_look": {
-    "_note": "values taste.mjs learn measured on the references; clamp ranges: saturation 0.6-1.4, contrast 0.85-1.3, brightness 0.8-1.2, warmth -1..1, bloom 0-2.2",
-    "vtjl_toy_bright": {
-      "brightness": 1.08,
-      "saturation": 1.09,
-      "contrast": 0.85,
-      "warmth": 0.65
-    },
-    "gold_fantasy": {
-      "brightness": 1.2,
-      "saturation": 1.4,
-      "contrast": 1.29,
-      "warmth": 1
-    },
-    "dusk_drama": {
-      "brightness": 0.91,
-      "saturation": 1.04,
-      "contrast": 1.08,
-      "warmth": 1
-    },
-    "neon_party": {
-      "brightness": 0.82,
-      "saturation": 1.12,
-      "contrast": 1.01,
-      "warmth": 0.91
-    },
-    "muted_horror": {
-      "brightness": 0.89,
-      "saturation": 0.97,
-      "contrast": 1.12,
-      "warmth": 1
-    },
-    "used_in_taller_story": {
-      "saturation": 1.4,
-      "contrast": 1.12,
-      "warmth": 0.35,
-      "brightness": 1.05,
-      "bloom": 1.4,
-      "bounce": 1.3,
-      "sun": 1.2
+   },
+   "horror": {
+    "mean_L": [
+     20,
+     35
+    ],
+    "p95_max": 80,
+    "lit": {
+     "at_lamp": 0.5,
+     "mean_L": [
+      35,
+      65
+     ]
     }
+   },
+   "dusk": {
+    "mean_L": [
+     32,
+     55
+    ]
+   },
+   "golden": {
+    "mean_L": [
+     45,
+     65
+    ]
+   },
+   "day": {
+    "mean_L": [
+     45,
+     65
+    ]
+   },
+   "interior": {
+    "mean_L": [
+     45,
+     65
+    ]
+   }
   },
-  "sound_defaults": {
-    "town": {
-      "mood": "curious",
-      "bed": "city",
-      "music": -11
-    },
-    "comedy": {
-      "mood": "playful",
-      "bed": "room",
-      "music": -10
-    },
-    "horror": {
-      "mood": "tense",
-      "bed": "night",
-      "music": -10
-    },
-    "reversal": {
-      "mood": "epic",
-      "bed": "nature",
-      "music": -10
-    },
-    "chant": {
-      "mood": "upbeat",
-      "bed": "city",
-      "music": -9
-    },
-    "note": "set sound.stop to the index of the climax beat; bed can be overridden per beat"
+  "face_light": {
+   "_note": "C4 FACE_LIGHT: mean L* of the first subject's face pixels (object-ID pass, lower two thirds of the head box) over the shot's 3 frames; skipped under min_px face pixels at 180x320",
+   "min_L": 30,
+   "interior_ratio": 0.5,
+   "min_px": 40
   },
-  "audit_gate": {
-    "_source": "video_audit.py on the 6 references: cuts 5.6-10.1/10s, motion 4.7-22, captions 77-94% (VTJL 4% uses another style), onsets 0.6-2.3/s, LUFS -15..-6",
-    "cuts_per_10s_min": 3,
-    "motion_median_min": 1.5,
-    "static_shots_pct_max": 40,
-    "captions_pct_min": 60,
-    "onsets_per_s": [
-      0.8,
-      3.2
-    ],
-    "lufs": [
-      -16,
-      -12.5
-    ],
-    "lra_max": 4,
-    "_note": "Informational: the references move more, but camera movement follows the story. Only a nearly frozen film (motion < 1.5) fails."
+  "clip": {
+   "_note": "C4 CLIP: a pixel is blown when its smallest sRGB channel is at least near_white; share of the frame, or of a subject's own pixels (subjects with at least min_px)",
+   "near_white": 245,
+   "frame_max": 0.04,
+   "subject_max": 0.12,
+   "min_px": 80
   },
-  "motion_gate": {
-    "_source": "motion_audit.py on the 6 references (30 fps): zoom_snap_p90 2.8-11.7, wobble 0-1.33, jerk_p90 1.2-3.8, char_jitter_p90 2.5-4.2, drift_p90 0.47-0.87. Ours must sit inside or below. A 15 fps --draft fails fps_min on purpose.",
-    "fps_min": 24,
-    "zoom_snap_p90": 12,
-    "wobble_x_p90": 1.4,
-    "wobble_y_p90": 1.4,
-    "jerk_p90": 3.8,
-    "char_jitter_p90": 4.5,
-    "drift_p90": 0.9,
-    "jump_cut_share_max": 0.1
+  "light_jump": {
+   "_note": "C4 LIGHT_JUMP: mean L* change between consecutive shots of one world with no lamp event or hud flash from the first shot's start to the second's end",
+   "max_dL": 18
   },
-  "plan_gate": {
-    "_source": "C1 plan critic (engine/critics/c1_plan.mjs). Cut rate comes from the 6 references (5.6-10.1 cuts/10 s); the rest are the director's rules from the Taller v2 post-mortem (5.4 cuts/10 s, no zooms or effects, 41 % of shots with 2+ people, 0.7 body actions/s). Errors block the render.",
-    "required_jobs": [
-      "hook",
-      "rule",
-      "want",
-      "crisis",
-      "turn",
-      "payoff",
-      "button"
-    ],
-    "tries_min": 3,
-    "cuts_per_10s": [
-      7,
-      12
-    ],
-    "mean_shot_max": 1.5,
-    "max_shot": 2.6,
-    "hold_max": 4,
-    "snap_punch_per_12s": 1,
-    "fx_min": 3,
-    "fx_per_s_max": 0.5,
-    "plain_cut_run_max": 3,
-    "solo_share_min": 0.55,
-    "crowd_shots_max": 0,
-    "moving_share_min": 0.85,
-    "energy_min": 0.35,
-    "early_event_s": 1.5,
-    "peaks_min": 2,
-    "profiles": {
-      "comedy": {},
-      "horror": {
-        "_source": "Rule Town horror reference (5.6 cuts/10 s, mean 1.8 s, max 3.3 s, muted look) plus the Shadow Tag / Full Moon style: dread is held, the scare is sudden",
-        "cuts_per_10s": [
-          5,
-          10
-        ],
-        "mean_shot_max": 1.9,
-        "max_shot": 3.4,
-        "hold_max": 6,
-        "fx_min": 2,
-        "solo_share_min": 0.5,
-        "moving_share_min": 0.75,
-        "energy_min": 0.3,
-        "snap_punch_per_12s": 0.6
-      },
-      "warm": {
-        "_source": "Warm town story (daylight, calm): between comedy and horror pacing; the camera moves slower, shots hold for faces",
-        "cuts_per_10s": [
-          5,
-          10
-        ],
-        "mean_shot_max": 1.95,
-        "max_shot": 3.6,
-        "hold_max": 5,
-        "fx_min": 2,
-        "solo_share_min": 0.4,
-        "moving_share_min": 0.7,
-        "energy_min": 0.3,
-        "snap_punch_per_12s": 0.6,
-        "tries_min": 2
-      }
-    }
+  "skin_drift": {
+   "_note": "C4 COLOR_DRIFT: a character's face L* or ab-chroma against their previous appearance in the same world, relative change |x-y|/max(x,y), no lamp event or flash between",
+   "max_rel": 0.15
+  },
+  "bright": {
+   "mean_chroma": [
+    26,
+    42
+   ],
+   "mean_L": [
+    45,
+    65
+   ]
+  },
+  "moody": {
+   "mean_chroma": [
+    18,
+    30
+   ],
+   "mean_L": [
+    35,
+    55
+   ]
+  },
+  "per_video": {
+   "TXag4Wr_0W4": [
+    25.4,
+    47.2
+   ],
+   "lMlI6zCaMnU": [
+    21.2,
+    40.2
+   ],
+   "jSGP4Py4srA": [
+    26.1,
+    39.2
+   ],
+   "VTJLSVSIfkQ": [
+    31.5,
+    53.2
+   ],
+   "G3Xsw7HOrxc": [
+    39.8,
+    60
+   ]
   }
+ },
+ "taste_look": {
+  "_note": "values taste.mjs learn measured on the references; clamp ranges: saturation 0.6-1.4, contrast 0.85-1.3, brightness 0.8-1.2, warmth -1..1, bloom 0-2.2",
+  "vtjl_toy_bright": {
+   "brightness": 1.08,
+   "saturation": 1.09,
+   "contrast": 0.85,
+   "warmth": 0.65
+  },
+  "gold_fantasy": {
+   "brightness": 1.2,
+   "saturation": 1.4,
+   "contrast": 1.29,
+   "warmth": 1
+  },
+  "dusk_drama": {
+   "brightness": 0.91,
+   "saturation": 1.04,
+   "contrast": 1.08,
+   "warmth": 1
+  },
+  "neon_party": {
+   "brightness": 0.82,
+   "saturation": 1.12,
+   "contrast": 1.01,
+   "warmth": 0.91
+  },
+  "muted_horror": {
+   "brightness": 0.89,
+   "saturation": 0.97,
+   "contrast": 1.12,
+   "warmth": 1
+  },
+  "used_in_taller_story": {
+   "saturation": 1.4,
+   "contrast": 1.12,
+   "warmth": 0.35,
+   "brightness": 1.05,
+   "bloom": 1.4,
+   "bounce": 1.3,
+   "sun": 1.2
+  }
+ },
+ "sound_defaults": {
+  "town": {
+   "mood": "curious",
+   "bed": "city",
+   "music": -11
+  },
+  "comedy": {
+   "mood": "playful",
+   "bed": "room",
+   "music": -10
+  },
+  "horror": {
+   "mood": "tense",
+   "bed": "night",
+   "music": -10
+  },
+  "reversal": {
+   "mood": "epic",
+   "bed": "nature",
+   "music": -10
+  },
+  "chant": {
+   "mood": "upbeat",
+   "bed": "city",
+   "music": -9
+  },
+  "note": "set sound.stop to the index of the climax beat; bed can be overridden per beat"
+ },
+ "audit_gate": {
+  "_source": "video_audit.py on the 6 references: cuts 5.6-10.1/10s, motion 4.7-22, captions 77-94% (VTJL 4% uses another style), onsets 0.6-2.3/s, LUFS -15..-6",
+  "cuts_per_10s_min": 3,
+  "motion_median_min": 1.5,
+  "static_shots_pct_max": 40,
+  "captions_pct_min": 60,
+  "onsets_per_s": [
+   0.8,
+   3.2
+  ],
+  "lufs": [
+   -16,
+   -12.5
+  ],
+  "lra_max": 4,
+  "_note": "Informational: the references move more, but camera movement follows the story. Only a nearly frozen film (motion < 1.5) fails."
+ },
+ "motion_gate": {
+  "_source": "motion_audit.py on the 6 references (30 fps): zoom_snap_p90 2.8-11.7, wobble 0-1.33, jerk_p90 1.2-3.8, char_jitter_p90 2.5-4.2, drift_p90 0.47-0.87. Ours must sit inside or below. A 15 fps --draft fails fps_min on purpose.",
+  "fps_min": 24,
+  "zoom_snap_p90": 12,
+  "wobble_x_p90": 1.4,
+  "wobble_y_p90": 1.4,
+  "jerk_p90": 3.8,
+  "char_jitter_p90": 4.5,
+  "drift_p90": 0.9,
+  "jump_cut_share_max": 0.1
+ },
+ "plan_gate": {
+  "min_shot_s": 0.8,
+  "_source": "C1 plan critic (engine/critics/c1_plan.mjs). Cut rate comes from the 6 references (5.6-10.1 cuts/10 s); the rest are the director's rules from the Taller v2 post-mortem (5.4 cuts/10 s, no zooms or effects, 41 % of shots with 2+ people, 0.7 body actions/s). Errors block the render.",
+  "required_jobs": [
+   "hook",
+   "rule",
+   "want",
+   "crisis",
+   "turn",
+   "payoff",
+   "button"
+  ],
+  "tries_min": 3,
+  "cuts_per_10s": [
+   7,
+   12
+  ],
+  "mean_shot_max": 1.5,
+  "max_shot": 2.6,
+  "hold_max": 4,
+  "snap_punch_per_12s": 1,
+  "fx_min": 3,
+  "fx_per_s_max": 0.5,
+  "plain_cut_run_max": 3,
+  "solo_share_min": 0.55,
+  "crowd_shots_max": 0,
+  "moving_share_min": 0.85,
+  "energy_min": 0.35,
+  "early_event_s": 1.5,
+  "peaks_min": 2,
+  "profiles": {
+   "comedy": {
+    "min_shot_s": 0.6
+   },
+   "horror": {
+    "_source": "Rule Town horror reference (5.6 cuts/10 s, mean 1.8 s, max 3.3 s, muted look) plus the Shadow Tag / Full Moon style: dread is held, the scare is sudden",
+    "cuts_per_10s": [
+     5,
+     10
+    ],
+    "mean_shot_max": 1.9,
+    "max_shot": 3.4,
+    "hold_max": 6,
+    "fx_min": 2,
+    "solo_share_min": 0.5,
+    "moving_share_min": 0.75,
+    "energy_min": 0.3,
+    "snap_punch_per_12s": 0.6
+   },
+   "warm": {
+    "_source": "Warm town story (daylight, calm): between comedy and horror pacing; the camera moves slower, shots hold for faces",
+    "cuts_per_10s": [
+     5,
+     10
+    ],
+    "mean_shot_max": 1.95,
+    "max_shot": 3.6,
+    "hold_max": 5,
+    "fx_min": 2,
+    "solo_share_min": 0.4,
+    "moving_share_min": 0.7,
+    "energy_min": 0.3,
+    "snap_punch_per_12s": 0.6,
+    "tries_min": 2
+   },
+   "mystery_night": {
+    "_source": "R1 town mystery (references/cinematic-refs.md): 7.2 cuts/10 s, mean 1.37 s, max 4.0 s, place-detail-person rhythm, ends faster. length_s, size_budget, ending, caption_preset are read by C1 (length) and C8 (taste warnings).",
+    "cuts_per_10s": [
+     5,
+     10
+    ],
+    "mean_shot_max": 1.6,
+    "max_shot": 4,
+    "hold_max": 6,
+    "length_s": [
+     30,
+     180
+    ],
+    "size_budget": {
+     "face_max": 0.25,
+     "wide_min": 0.3
+    },
+    "ending": "accelerate",
+    "caption_preset": "punch"
+   },
+   "epic_calm": {
+    "_source": "R2 ocean narrator: 5.8 cuts/10 s, mean 1.71 s, max 7.3 s, scale and place do the work, holds the ending",
+    "cuts_per_10s": [
+     4,
+     8
+    ],
+    "mean_shot_max": 2.0,
+    "max_shot": 4,
+    "hold_max": 7.5,
+    "length_s": [
+     30,
+     180
+    ],
+    "size_budget": {
+     "face_max": 0.3,
+     "wide_min": 0.35
+    },
+    "ending": "hold",
+    "caption_preset": "soft"
+   },
+   "dialogue": {
+    "_source": "R3 dialogue sketch: 5.6 cuts/10 s, mean 1.72 s, max 4.2 s, mostly faces, reaction shots, holds the ending",
+    "cuts_per_10s": [
+     4,
+     9
+    ],
+    "mean_shot_max": 1.9,
+    "max_shot": 4.4,
+    "solo_share_min": 0.3,
+    "length_s": [
+     20,
+     90
+    ],
+    "size_budget": {
+     "face_max": 0.7,
+     "wide_min": 0
+    },
+    "ending": "hold",
+    "caption_preset": "sketch"
+   }
+  }
+ },
+ "scroll_gate": {
+  "max_gone_by_3": 3,
+  "min_median_frac": 0.6,
+  "min_stayed": 3,
+  "_note": "scroll test (references/scroll-test.md): 10 simulated viewers; gone by second 3 at most 3 of 10, median scroll at least 60 % of the video, at least 3 stay to the end. Override per profile under profiles.<name>.scroll_gate"
+ }
 }

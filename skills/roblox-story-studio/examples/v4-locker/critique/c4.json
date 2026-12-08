@@ -1,0 +1,279 @@
+{
+ "ok": false,
+ "shots": 32,
+ "frames_checked": 96,
+ "errors": [
+  {
+   "shot": "b10s2",
+   "frame": 1262,
+   "rule": "exposure",
+   "msg": "mean brightness 16/255 is outside the readable range"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "frame": 22,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 80 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b0s1",
+   "frame": 76,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 98: too bright for the mood"
+  },
+  {
+   "shot": "b1s0",
+   "frame": 124,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 81 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b1s1",
+   "frame": 170,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 77 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b1s2",
+   "frame": 218,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 77 (band 45-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b2s0",
+   "frame": 252,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 73 (band 45-65), p95 93: too bright for the mood"
+  },
+  {
+   "shot": "b2s1",
+   "frame": 280,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 74 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b2s2",
+   "frame": 310,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b3s0",
+   "frame": 341,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b3s1",
+   "frame": 377,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b4s0",
+   "frame": 414,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 78 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 437,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 76 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b4s2",
+   "frame": 457,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 78 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b4s3",
+   "frame": 483,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 82 (band 45-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 520,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 80 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b5s1",
+   "frame": 560,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 77 (band 45-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 602,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b6s0",
+   "frame": 640,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b6s1",
+   "frame": 683,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 83 (band 45-65), p95 98: too bright for the mood"
+  },
+  {
+   "shot": "b6s2",
+   "frame": 729,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 76 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 781,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 781,
+   "rule": "FACE_LIGHT",
+   "msg": "zoe: face L* 35 is 0.44 of the room's 79 (min 0.5): the face is darker than the room"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 852,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 81 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 903,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 82 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b8s1",
+   "frame": 936,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 74 (band 45-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b8s2",
+   "frame": 977,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 80 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b8s3",
+   "frame": 1028,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 81 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1062,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 81 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1078,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 73 (band 45-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1117,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b10s0",
+   "frame": 1167,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 76 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b10s1",
+   "frame": 1202,
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 79 (band 45-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1241,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -23 from b10s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b1s2",
+   "frame": 218,
+   "rule": "COLOR_DRIFT",
+   "msg": "kai's face changes colour from b1s1: L* 84->84, chroma 35->44 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 437,
+   "rule": "COLOR_DRIFT",
+   "msg": "kai's face changes colour from b4s0: L* 85->81, chroma 38->24 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b4s3",
+   "frame": 483,
+   "rule": "COLOR_DRIFT",
+   "msg": "zoe's face changes colour from b4s2: L* 67->52, chroma 14->17 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 781,
+   "rule": "COLOR_DRIFT",
+   "msg": "zoe's face changes colour from b5s1: L* 56->35, chroma 14->14 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 852,
+   "rule": "COLOR_DRIFT",
+   "msg": "zoe's face changes colour from b7s0: L* 35->56, chroma 14->14 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1078,
+   "rule": "COLOR_DRIFT",
+   "msg": "zoe's face changes colour from b8s2: L* 57->55, chroma 14->19 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1241,
+   "rule": "COLOR_DRIFT",
+   "msg": "kai's face changes colour from b10s1: L* 85->61, chroma 30->20 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1241,
+   "rule": "COLOR_DRIFT",
+   "msg": "zoe's face changes colour from b10s0: L* 53->30, chroma 17->11 (max 15 %) with no lamp event between"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/cuts05.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png",
+  "critique/shots3-07.png"
+ ]
+}

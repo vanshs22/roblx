@@ -1,9 +1,9 @@
 // Browser: draws effects, props and the HUD for frame time t onto the scene. Everything comes from pure functions of t (effects.js, props.js, hud.js).
 import * as THREE from 'three';
 import { wind, burst, trail, sway } from './effects.js';
-import { propState } from './props.js';
+import { propState, propLit } from './props.js';
 import { drawHud } from './hud.js';
-import { makeCrown, makeLantern, makeHat, makeLoaf } from './world.js';
+import { makeProp } from './world.js';
 
 const tex = (draw, s = 64) => { const c = document.createElement('canvas'); c.width = c.height = s; draw(c.getContext('2d'), s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const TEX = {
@@ -11,13 +11,16 @@ const TEX = {
   sparkle: tex((g, s) => { g.fillStyle = '#fff6b0'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = i % 2 ? s * 0.12 : s * 0.46; g.lineTo(s / 2 + Math.cos(a) * r, s / 2 + Math.sin(a) * r); } g.closePath(); g.fill(); }),
   puff: tex((g, s) => { const r = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2); r.addColorStop(0, 'rgba(255,255,255,0.95)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s); }),
 };
+const _v = new THREE.Vector3(), _h = new THREE.Vector3();
+const nearestHead = (chars, L) => { L.parent.updateMatrixWorld(true); L.getWorldPosition(_v); let d = Infinity; for (const c of chars) if (c.root.visible !== false) d = Math.min(d, c.head.getWorldPosition(_h).distanceTo(_v)); return d; };   // light-to-face distance for a carried practical's irradiance cap (one set down keeps its full room-filling power)
+const NEAR_CULL = 0.8;   // metres from the camera inside which translucent effects are not drawn
 export class FxRenderer {
   constructor(scene, renderer, tl, W, H, set) {
     this.scene = scene; this.tl = tl; this.set = set; this.W = W; this.H = H;
     this.sprites = Array.from({ length: 260 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.puff, transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; });
     this.streaks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false }), 600); this.streaks.frustumCulled = false; this.streaks.count = 0; scene.add(this.streaks);
     this.leaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 0.6), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, depthWrite: false }), 120); this.leaves.frustumCulled = false; this.leaves.count = 0; scene.add(this.leaves);
-    this.crowns = {}; for (const [id, p] of Object.entries(tl.props || {})) { const m = id === 'lantern' ? makeLantern(p.size_m) : id === 'hat' ? makeHat(p.size_m) : id === 'loaf' ? makeLoaf(p.size_m) : makeCrown(p.size_m); m.visible = false; m.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(m); this.crowns[id] = m; }
+    this.crowns = {}; for (const [id, p] of Object.entries(tl.props || {})) { const m = makeProp(id, p.size_m, p); m.visible = false; m.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(m); this.crowns[id] = m; }
     this.trees = []; set?.root.traverse(o => { if (o.userData.sway) this.trees.push(o); });
     // HUD: a 2D canvas on an orthographic quad rendered after the scene
     this.hc = document.createElement('canvas'); this.hc.width = W; this.hc.height = H; this.hg = this.hc.getContext('2d'); this.ht = new THREE.CanvasTexture(this.hc); this.ht.colorSpace = THREE.SRGBColorSpace;
@@ -37,16 +40,19 @@ export class FxRenderer {
     const w = ef.find(e => e.kind === 'wind' && t >= e.t0 && t <= e.t1) || ef.find(e => e.kind === 'wind');
     this.trees.forEach((o, i) => { o.rotation.z = w ? -sway(w, t, i * 1.7) * Math.sign(w.dir[0] || 1) : 0; o.rotation.x = w ? sway(w, t + 1, i) * 0.4 * Math.sign(w.dir[1] || 1) : 0; });
     // wind streaks + leaves
-    const st = [], lv = []; for (const e of ef) if (e.kind === 'wind') { const r = wind(e, t); st.push(...r.streaks); lv.push(...r.leaves); }
+    let st = [], lv = []; for (const e of ef) if (e.kind === 'wind') { const r = wind(e, t); st.push(...r.streaks); lv.push(...r.leaves); }
+    // a streak, leaf or puff closer than 0.8 m to the lens filled the frame as a white slab (proof-lantern 11.55-12.15 s): drop it
+    const C = cam.position, far = p => Math.hypot(p[0] - C.x, p[1] - C.y, p[2] - C.z) >= NEAR_CULL;
+    st = st.filter(q => { const k = Math.max(0, Math.min(q.len, (C.x - q.p[0]) * q.dir[0] + (C.z - q.p[2]) * q.dir[2])); return far([q.p[0] + q.dir[0] * k, q.p[1], q.p[2] + q.dir[2] * k]); }); lv = lv.filter(l => far(l.p));
     this.streaks.count = Math.min(600, st.length); st.slice(0, 600).forEach((q, i) => { this.o.position.set(q.p[0] + q.dir[0] * q.len / 2, q.p[1], q.p[2] + q.dir[2] * q.len / 2); this.o.rotation.set(0, Math.atan2(q.dir[0], q.dir[2]), 0); this.o.scale.set(1, 1, q.len); this.o.updateMatrix(); this.streaks.setMatrixAt(i, this.o.matrix); }); this.streaks.instanceMatrix.needsUpdate = true;
     this.leaves.count = lv.length; lv.forEach((l, i) => { this.o.position.set(...l.p); this.o.rotation.set(...l.rot); this.o.scale.setScalar(l.size * 2.2); this.o.updateMatrix(); this.leaves.setMatrixAt(i, this.o.matrix); this.leaves.setColorAt(i, this.col.setHex(l.color)); });
     this.leaves.instanceMatrix.needsUpdate = true; if (this.leaves.instanceColor) this.leaves.instanceColor.needsUpdate = true;
     // props
     const landmarks = this.set?.landmarks || {}, res = this.resolver(chars, landmarks), propPos = {};
-    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; m.visible = !(this.hidden || []).includes(s.stage.parent?.char); m.position.set(...s.pos); m.rotation.y = s.spin; m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }
+    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; const vis = !(this.hidden || []).includes(s.stage.parent?.char); m.visible = true; m.traverse(o => { if (o.isMesh) o.visible = vis; }); m.position.set(...s.pos); m.userData.setLit?.(propLit(tl, id, t), m.userData.light && s.stage.parent?.char ? nearestHead(chars, m.userData.light) : undefined); m.position.set(...s.pos); m.rotation.y = s.spin; m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }   // a hidden holder hides the prop's meshes, never its light (the room stays lit across a solo cut)
     const at = (e) => e.follow ? (tt) => propState(tl, e.follow, tt, res).pos : null;
     // bursts, trails -> sprite pool
-    let n = 0; const put = (p, tex, size, color, alpha) => { const sp = this.sprites[n++]; if (!sp) return; sp.visible = true; sp.position.set(...p.p ?? p); sp.scale.setScalar(size); sp.material.map = tex; sp.material.color.setHex(color); sp.material.opacity = alpha; sp.material.needsUpdate = false; };
+    let n = 0; const put = (p, tex, size, color, alpha) => { if (!far(p.p ?? p)) return; const sp = this.sprites[n++]; if (!sp) return; sp.visible = true; sp.position.set(...p.p ?? p); sp.scale.setScalar(size); sp.material.map = tex; sp.material.color.setHex(color); sp.material.opacity = alpha; sp.material.needsUpdate = false; };
     for (const e of ef) {
       if (e.kind === 'wind') continue;
       const origin = e.follow ? at(e) : null;
@@ -56,6 +62,6 @@ export class FxRenderer {
     for (; n < this.sprites.length; n++) this.sprites[n].visible = false;
     return propPos;
   }
-  drawHud(t) { drawHud(this.hg, this.W, this.H, this.tl.hud || [], t); this.ht.needsUpdate = true; }
+  drawHud(t) { drawHud(this.hg, this.W, this.H, this.tl.hud || [], t, this.tl.duration); this.ht.needsUpdate = true; }
   renderHud() { const r = this.renderer, ac = r.autoClear; r.autoClear = false; r.render(this.hs, this.hcam); r.autoClear = ac; }
 }

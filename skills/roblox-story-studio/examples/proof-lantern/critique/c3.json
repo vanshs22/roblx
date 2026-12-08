@@ -1,0 +1,11 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "b5s2",
+   "rule": "solver",
+   "msg": "30mm yaw25: camera 3001.6,1.2,5.5 outside every camera lane // 30mm yaw-25: camera 2996.7,1.2,6.7 outside every camera lane // 30mm yaw40: tess face is 70 deg off the camera (limit 60)"
+  }
+ ],
+ "warns": []
+}

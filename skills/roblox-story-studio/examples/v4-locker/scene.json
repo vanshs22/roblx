@@ -1,0 +1,1128 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "hall": {
+   "set": "school_hall",
+   "mood": "interior",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "hall",
+   "newWorld": true,
+   "mood": "interior",
+   "place": {
+    "kai": {
+     "at": [
+      -1,
+      -2
+     ],
+     "rotY": 3.14
+    },
+    "zoe": {
+     "at": [
+      4,
+      3.6
+     ],
+     "rotY": 3.14
+    }
+   },
+   "ir": {
+    "loc": "a school hallway, first period",
+    "purpose": "hook: the new kid yanks a locker that will not open",
+    "chars": "Kai pulls his locker handle, book under his arm"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "rattle",
+     "at": "start",
+     "gain": 0.8
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "angry",
+     "at": "start"
+    },
+    {
+     "act": "reach",
+     "who": "kai",
+     "side": "R",
+     "target": [
+      -0.85,
+      1,
+      -2.48
+     ],
+     "at": "start",
+     "release": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:locker",
+     "gain": 0.7
+    },
+    {
+     "act": "shake",
+     "at": "w:locker",
+     "dur": 0.3,
+     "amp": 0.006
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "kai",
+     "at": "w:open",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: a boy in a striped sweater yanks a red locker that will not budge",
+     "profile": true,
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap onto the fight with the locker"
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:locker",
+     "purpose": "new place: a bright school hallway, a wall of red lockers",
+     "back": true,
+     "newPlace": true,
+     "lens": 30,
+     "cover": true,
+     "why": "wide: the long row of red lockers and one new kid"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "rule: every locker sticks and nobody tells the new kid",
+    "chars": "Kai looks down the row of red lockers"
+   },
+   "do": [
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": [
+      -4.5,
+      -2
+     ],
+     "at_t": "start"
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "kai",
+     "at": "w:sticks",
+     "dur": 0.7
+    },
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": [
+      -1,
+      -2.6
+     ],
+     "at_t": "w:new"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "kai",
+     "at": "w:hit"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the long row of red lockers, every one the same",
+     "back": true,
+     "lens": 30,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "slow push: the wall of lockers he does not know"
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sticks",
+     "purpose": "he shakes his head",
+     "profile": true,
+     "crop": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:hit",
+     "purpose": "he swallows: where do you hit it?",
+     "profile": true,
+     "crop": true,
+     "foreground": [
+      "book"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "want: get the book in before the bell",
+    "chars": "Kai lifts his book, the clock badge reads two minutes"
+   },
+   "do": [
+    {
+     "act": "badge",
+     "label": "Bell",
+     "value": "2 MIN",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "arm",
+     "who": "kai",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "determined",
+     "at": "w:book"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "kai",
+     "at": "w:inside",
+     "dur": 0.6
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "kai",
+     "at": "w:bell",
+     "dur": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "tick",
+     "at": "start",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "detail insert: his math book, held up",
+     "profile": true,
+     "crop": true,
+     "insert": true,
+     "foreground": [
+      "book"
+     ],
+     "lens": 60
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:inside",
+     "purpose": "he sets his jaw",
+     "profile": true,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:bell",
+     "purpose": "two minutes to the bell",
+     "profile": true,
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "try: he pulls with both hands",
+    "chars": "Kai pulls again with both hands"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "reach",
+     "who": "kai",
+     "side": "R",
+     "target": [
+      -0.85,
+      1,
+      -2.48
+     ],
+     "at": "start",
+     "release": 1.5
+    },
+    {
+     "act": "sfx",
+     "kind": "rattle",
+     "at": "w:pulled",
+     "gain": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "kai",
+     "at": "w:hands",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he grips the handle and pulls",
+     "profile": true,
+     "cover": true,
+     "foreground": [
+      "book"
+     ]
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:hands",
+     "purpose": "he strains: nothing",
+     "profile": true,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "hall",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "crisis: his book hits the floor in front of the girl walking past",
+    "chars": "the book drops; Zoe walks in from the door"
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "book",
+     "at": "w:book",
+     "world": [
+      -0.6,
+      0.06,
+      -1.75
+     ],
+     "dur": 0.35
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:floor",
+     "gain": 0.9
+    },
+    {
+     "act": "shake",
+     "at": "w:floor",
+     "dur": 0.3,
+     "amp": 0.008
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "kai",
+     "at": "w:floor"
+    },
+    {
+     "act": "walk",
+     "who": "zoe",
+     "to": [
+      1.2,
+      -1.4
+     ],
+     "at": "start",
+     "speed": 2.2
+    },
+    {
+     "act": "face",
+     "who": "zoe",
+     "v": "neutral",
+     "at": "start"
+    },
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": "zoe",
+     "at_t": "w:her"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the book slips out of his arm",
+     "profile": true,
+     "crop": true,
+     "foreground": [
+      "book"
+     ]
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:floor",
+     "purpose": "it slaps the floor: his eyes go wide",
+     "profile": true,
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the drop"
+    },
+    {
+     "subjects": [
+      "kai",
+      "zoe"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:right",
+     "purpose": "right as a girl in black walks up",
+     "profile": true,
+     "allowOverlap": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:her",
+     "purpose": "she stops and looks down at the book",
+     "profile": true,
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "try: he says hi; she hesitates, then walks on",
+    "chars": "Kai waves; Zoe glances back, then keeps walking"
+   },
+   "do": [
+    {
+     "act": "lookat",
+     "who": "zoe",
+     "at": "kai",
+     "at_t": "w:stopped"
+    },
+    {
+     "act": "face",
+     "who": "zoe",
+     "v": "worried",
+     "at": "w:stopped"
+    },
+    {
+     "act": "walk",
+     "who": "zoe",
+     "to": [
+      -2.6,
+      -1.2
+     ],
+     "at": "w:Then",
+     "speed": 2.6
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "kai",
+     "at": "start",
+     "dur": 0.8
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "sad",
+     "at": "w:walking"
+    },
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": "zoe",
+     "at_t": "w:walking"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he waves: hi",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:stopped",
+     "purpose": "she hesitates",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:walking",
+     "purpose": "he watches her walk away",
+     "profile": true,
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the bench by the door",
+    "purpose": "try: he bangs on it high, then gives up and sits, one minute to the bell",
+    "chars": "Kai bangs the locker high, then sits on the bench"
+   },
+   "do": [
+    {
+     "act": "reach",
+     "who": "kai",
+     "side": "R",
+     "target": [
+      -0.85,
+      1,
+      -2.48
+     ],
+     "at": "start",
+     "release": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:banged",
+     "gain": 0.9
+    },
+    {
+     "act": "walk",
+     "who": "kai",
+     "to": [
+      2.2,
+      -2.25
+     ],
+     "at": "w:Then",
+     "speed": 2.6
+    },
+    {
+     "act": "stance",
+     "who": "kai",
+     "pose": "sit",
+     "at": "w:bell",
+     "on": "bench",
+     "rotY": 0,
+     "dur": 0.01
+    },
+    {
+     "act": "badge",
+     "label": "Bell",
+     "value": "8:59",
+     "at": "w:minute",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "sad",
+     "at": "w:sat"
+    },
+    {
+     "act": "sfx",
+     "kind": "tick",
+     "at": "w:minute",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he bangs the locker high with his fist: nothing",
+     "profile": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Then",
+     "purpose": "he walks to the bench under the clock",
+     "profile": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:bell",
+     "purpose": "he sits, head down: one minute left",
+     "profile": true,
+     "cover": true,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "hall",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "turn: she comes back, picks up his book and hits the locker low",
+    "chars": "Zoe walks back, lifts the book, knocks the locker low"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "zoe",
+     "to": [
+      -0.3,
+      -1.6
+     ],
+     "at": "start",
+     "speed": 2.6
+    },
+    {
+     "act": "event",
+     "ev": "pickup",
+     "who": "zoe",
+     "prop": "book",
+     "side": "L",
+     "at": "w:book",
+     "shots": false
+    },
+    {
+     "act": "reach",
+     "who": "zoe",
+     "side": "R",
+     "target": [
+      -0.95,
+      0.45,
+      -2.48
+     ],
+     "at": "w:hit",
+     "release": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:hit",
+     "gain": 1
+    },
+    {
+     "act": "shake",
+     "at": "w:hit",
+     "dur": 0.25,
+     "amp": 0.008
+    },
+    {
+     "act": "face",
+     "who": "zoe",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": "zoe",
+     "at_t": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she walks back and picks the book up",
+     "back": true,
+     "cover": true,
+     "foreground": [
+      "book"
+     ]
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:hit",
+     "purpose": "she hits the locker once, low",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the hit"
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "hall",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "payoff: it opens; they all stick",
+    "chars": "the locker creaks open; Kai looks up from the bench, amazed"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "creak",
+     "at": "start",
+     "gain": 0.9
+    },
+    {
+     "act": "flash",
+     "at": "start",
+     "dur": 0.25,
+     "alpha": 0.35,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": [
+      -1,
+      1.2,
+      -2.4
+     ],
+     "at_t": "start",
+     "dur": 0.9,
+     "count": 8,
+     "size": 0.08
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "kai",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "zoe",
+     "at": "w:Zoe",
+     "dur": 0.6
+    },
+    {
+     "act": "face",
+     "who": "zoe",
+     "v": "smile",
+     "at": "w:stick"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "zoe",
+     "at": "w:stick",
+     "side": "R",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "happy",
+     "at": "w:where"
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "kai",
+     "at": "w:where",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he looks up: the locker is open",
+     "cover": true,
+     "crop": true
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Zoe",
+     "purpose": "she says it plainly",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:stick",
+     "purpose": "she smiles: they all stick",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:where",
+     "purpose": "he grins: now he knows where",
+     "cover": true,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "answer: the bell rings and she hands him the book",
+    "chars": "bell; Zoe walks to the bench and hands Kai the book"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:bell",
+     "gain": 1
+    },
+    {
+     "act": "badge",
+     "label": "Bell",
+     "value": "9:00",
+     "at": "w:bell",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "walk",
+     "who": "zoe",
+     "to": [
+      1,
+      -1.9
+     ],
+     "at": "start",
+     "speed": 2.4
+    },
+    {
+     "act": "arm",
+     "who": "zoe",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:handed"
+    },
+    {
+     "act": "prop",
+     "id": "book",
+     "at": "w:handed",
+     "parent": {
+      "char": "kai",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "happy",
+     "at": "w:handed"
+    },
+    {
+     "act": "lookat",
+     "who": "kai",
+     "at": "zoe",
+     "at_t": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "kai",
+     "at": "w:rang",
+     "dur": 0.6
+    },
+    {
+     "act": "arm",
+     "who": "kai",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:handed"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she brings the book to him on the bench as the bell rings",
+     "allowOverlap": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:bell",
+     "purpose": "the bell rings: she holds the book out",
+     "crop": true,
+     "foreground": [
+      "book"
+     ]
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:handed",
+     "purpose": "he takes his book back",
+     "cover": true,
+     "crop": true,
+     "foreground": [
+      "book"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "hall",
+   "place": {},
+   "ir": {
+    "loc": "the hallway",
+    "purpose": "button: one locker, one person",
+    "chars": "closing two-shot at the open locker",
+    "not_literal": [
+     "school"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "zoe",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "kai",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "kai",
+     "at": "w:locker",
+     "dur": 0.9
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "kai",
+      "y": 1.2
+     },
+     "at_t": "w:person",
+     "dur": 1.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zoe"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she nods and turns to go",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "kai"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:locker",
+     "purpose": "he grins: one locker",
+     "cover": true,
+     "crop": true
+    },
+    {
+     "subjects": [
+      "kai",
+      "zoe"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:person",
+     "purpose": "closing two-shot: Kai on the bench, Zoe beside him, the red lockers behind",
+     "hold": true,
+     "allowOverlap": true,
+     "cover": true
+    }
+   ]
+  }
+ ]
+}

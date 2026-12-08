@@ -24,7 +24,7 @@ export function c3(tl, set = {}) {
       last.feet = Object.fromEntries(Object.entries(boxes).map(([i, e]) => [i, e.feet]));
       const g = insideGeometry(set, k.pos); if (g) E(shot, f, 'inside_geometry', `camera is inside ${g.id}`);
       if (last && last.feet) for (const [id, e] of Object.entries(boxes)) { const a = last.feet[id]; if (a && Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps > 7) E(shot, f, 'teleport', `${id} moves ${(Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps).toFixed(1)} m/s (more than a sprint): missing position key?`); }
-      if (!I.subjects.some(id => !boxes[id] || boxes[id].landmark || id === "statue") && I.move?.kind !== 'grow') {   // the biggest person in the shot must read: 30 % of the frame height, wide shots 12 % (a portrait frame is narrow: two people side by side need to stand under 1 m apart)
+      if (!I.subjects.some(id => !boxes[id] || boxes[id].landmark || id === "statue") && I.move?.kind !== 'grow' && !I.scale) {   // scale:true (a scale-reference shot: a whale in an empty sea) is exempt. The biggest person in the shot must read: 30 % of the frame height, wide shots 12 % (a portrait frame is narrow: two people side by side need to stand under 1 m apart)
         const minH = size === 'wide' ? 0.1 : 0.25, hs = I.subjects.filter(id => boxes[id]).map(id => { const q = screenBox(c, corners(boxes[id].full)); return (q.y1 - q.y0) / 2; }), best = Math.max(...hs);
         if (hs.length && best < minH) E(shot, f, 'too_small', `the biggest character is only ${(best * 100).toFixed(0)} % of the frame height (minimum ${minH * 100} %): put the characters closer together or use fewer`); }
       for (const [id, e] of Object.entries(boxes)) {

@@ -1,0 +1,82 @@
+{
+ "title": "The Same Order",
+ "profile": "comedy",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "Dev orders the same thing every day at four, and Mina has it ready before the door closes.",
+ "keys": [
+  "cocoa",
+  "tea",
+  "lemon",
+  "five",
+  "seconds",
+  "cold",
+  "sneezed",
+  "door",
+  "window"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "mina": {
+   "height_m": 1.5,
+   "look": {
+    "outfit": "3xnp5p8svd"
+   },
+   "name": "Mina (narrator)",
+   "role": "shy teen barista"
+  },
+  "dev": {
+   "height_m": 1.6,
+   "look": {
+    "outfit": "bk6hbfjth5"
+   },
+   "name": "Dev",
+   "role": "the regular, always the same order"
+  }
+ },
+ "props": {
+  "cup": {
+   "kind": "cup",
+   "size_m": 0.12,
+   "height_m": 0.12,
+   "start": {
+    "world": [
+     0.9,
+     1.1,
+     -3.25
+    ]
+   }
+  },
+  "chair": {
+   "kind": "chair",
+   "seat": 0.47,
+   "height_m": 0.92,
+   "note": "the cafe_in set chair at table1: drawn by the set, never placed as a prop"
+  }
+ },
+ "nouns": [
+  {
+   "noun": "cocoa",
+   "id": "cup"
+  },
+  {
+   "noun": "Dev",
+   "id": "dev"
+  }
+ ],
+ "palette": {
+  "orange": "pendant lamps: the warm cafe",
+  "yellow": "cocoa and lemon: the two orders",
+  "blue": "rain light at the window"
+ },
+ "facts": []
+}

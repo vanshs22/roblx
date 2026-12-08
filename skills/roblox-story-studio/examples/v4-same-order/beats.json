@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "Every day at four, Dev walks in and orders the same thing. Except today.",
+  "pad": 0.5
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "One hot cocoa, extra marshmallows, ready before the door even closes.",
+  "pad": 0.4
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "I had a cold, but I was so proud. Five seconds, ready.",
+  "pad": 0.4
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "Then he said, can I get a lemon tea?",
+  "pad": 0.4
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "Lemon tea. We have tea. Do we have lemons?",
+  "pad": 0.3
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "Three seconds. I checked under the counter. No lemons.",
+  "pad": 0.3
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "Two seconds. I tried to say sorry, and sneezed.",
+  "pad": 0.3
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "So I panicked and handed him the cocoa anyway.",
+  "pad": 0.4
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "He laughed and said, the tea was for you. You sound like you have a cold.",
+  "pad": 0.8
+ },
+ {
+  "id": "answer",
+  "job": "answer",
+  "line": "He sat down by the window, and we had both.",
+  "pad": 0.4
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "Tomorrow, I will have both his orders ready before the door closes.",
+  "pad": 1
+ }
+]

@@ -1,0 +1,706 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 48.38,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "Every day at four, Dev walks in and orders the same thing. Except today.",
+   "start": 0,
+   "end": 4.99,
+   "words": [
+    {
+     "word": "Every",
+     "start": 0.1,
+     "end": 0.412
+    },
+    {
+     "word": "day",
+     "start": 0.424,
+     "end": 0.563
+    },
+    {
+     "word": "at",
+     "start": 0.575,
+     "end": 0.679
+    },
+    {
+     "word": "four",
+     "start": 0.69,
+     "end": 1.072
+    },
+    {
+     "word": "Dev",
+     "start": 1.292,
+     "end": 1.524
+    },
+    {
+     "word": "walks",
+     "start": 1.535,
+     "end": 1.824
+    },
+    {
+     "word": "in",
+     "start": 1.836,
+     "end": 2.091
+    },
+    {
+     "word": "and",
+     "start": 2.125,
+     "end": 2.311
+    },
+    {
+     "word": "orders",
+     "start": 2.345,
+     "end": 2.646
+    },
+    {
+     "word": "the",
+     "start": 2.658,
+     "end": 2.75
+    },
+    {
+     "word": "same",
+     "start": 2.762,
+     "end": 3.098
+    },
+    {
+     "word": "thing",
+     "start": 3.109,
+     "end": 3.456
+    },
+    {
+     "word": "Except",
+     "start": 3.788,
+     "end": 4.251
+    },
+    {
+     "word": "today",
+     "start": 4.263,
+     "end": 4.656
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "One hot cocoa, extra marshmallows, ready before the door even closes.",
+   "start": 5.65,
+   "end": 10.59,
+   "words": [
+    {
+     "word": "One",
+     "start": 5.75,
+     "end": 6.028
+    },
+    {
+     "word": "hot",
+     "start": 6.039,
+     "end": 6.248
+    },
+    {
+     "word": "cocoa",
+     "start": 6.259,
+     "end": 6.699
+    },
+    {
+     "word": "extra",
+     "start": 6.78,
+     "end": 7.174
+    },
+    {
+     "word": "marshmallows",
+     "start": 7.185,
+     "end": 7.891
+    },
+    {
+     "word": "ready",
+     "start": 8.262,
+     "end": 8.516
+    },
+    {
+     "word": "before",
+     "start": 8.528,
+     "end": 8.887
+    },
+    {
+     "word": "the",
+     "start": 8.898,
+     "end": 9.014
+    },
+    {
+     "word": "door",
+     "start": 9.025,
+     "end": 9.315
+    },
+    {
+     "word": "even",
+     "start": 9.431,
+     "end": 9.65
+    },
+    {
+     "word": "closes",
+     "start": 9.662,
+     "end": 10.252
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "want",
+   "text": "I had a cold, but I was so proud. Five seconds, ready.",
+   "start": 11.15,
+   "end": 15.57,
+   "words": [
+    {
+     "word": "I",
+     "start": 11.25,
+     "end": 11.47
+    },
+    {
+     "word": "had",
+     "start": 11.482,
+     "end": 11.655
+    },
+    {
+     "word": "a",
+     "start": 11.667,
+     "end": 11.713
+    },
+    {
+     "word": "cold",
+     "start": 11.725,
+     "end": 12.153
+    },
+    {
+     "word": "but",
+     "start": 12.292,
+     "end": 12.512
+    },
+    {
+     "word": "I",
+     "start": 12.523,
+     "end": 12.616
+    },
+    {
+     "word": "was",
+     "start": 12.627,
+     "end": 12.812
+    },
+    {
+     "word": "so",
+     "start": 12.824,
+     "end": 13.183
+    },
+    {
+     "word": "proud",
+     "start": 13.194,
+     "end": 13.681
+    },
+    {
+     "word": "Five",
+     "start": 14.013,
+     "end": 14.371
+    },
+    {
+     "word": "seconds",
+     "start": 14.383,
+     "end": 14.834
+    },
+    {
+     "word": "ready",
+     "start": 14.857,
+     "end": 15.228
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "crisis",
+   "text": "Then he said, can I get a lemon tea?",
+   "start": 16.13,
+   "end": 18.46,
+   "words": [
+    {
+     "word": "Then",
+     "start": 16.23,
+     "end": 16.438
+    },
+    {
+     "word": "he",
+     "start": 16.45,
+     "end": 16.542
+    },
+    {
+     "word": "said",
+     "start": 16.554,
+     "end": 16.913
+    },
+    {
+     "word": "can",
+     "start": 17.144,
+     "end": 17.272
+    },
+    {
+     "word": "I",
+     "start": 17.283,
+     "end": 17.376
+    },
+    {
+     "word": "get",
+     "start": 17.387,
+     "end": 17.526
+    },
+    {
+     "word": "a",
+     "start": 17.538,
+     "end": 17.584
+    },
+    {
+     "word": "lemon",
+     "start": 17.596,
+     "end": 17.839
+    },
+    {
+     "word": "tea",
+     "start": 17.85,
+     "end": 18.105
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "try1",
+   "text": "Lemon tea. We have tea. Do we have lemons?",
+   "start": 19.02,
+   "end": 22.33,
+   "words": [
+    {
+     "word": "Lemon",
+     "start": 19.12,
+     "end": 19.502
+    },
+    {
+     "word": "tea",
+     "start": 19.514,
+     "end": 19.849
+    },
+    {
+     "word": "We",
+     "start": 20.181,
+     "end": 20.355
+    },
+    {
+     "word": "have",
+     "start": 20.366,
+     "end": 20.517
+    },
+    {
+     "word": "tea",
+     "start": 20.528,
+     "end": 20.829
+    },
+    {
+     "word": "Do",
+     "start": 21.165,
+     "end": 21.304
+    },
+    {
+     "word": "we",
+     "start": 21.315,
+     "end": 21.373
+    },
+    {
+     "word": "have",
+     "start": 21.385,
+     "end": 21.512
+    },
+    {
+     "word": "lemons",
+     "start": 21.524,
+     "end": 21.975
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "try2",
+   "text": "Three seconds. I checked under the counter. No lemons.",
+   "start": 22.79,
+   "end": 26.89,
+   "words": [
+    {
+     "word": "Three",
+     "start": 22.89,
+     "end": 23.179
+    },
+    {
+     "word": "seconds",
+     "start": 23.191,
+     "end": 23.804
+    },
+    {
+     "word": "I",
+     "start": 24.136,
+     "end": 24.356
+    },
+    {
+     "word": "checked",
+     "start": 24.368,
+     "end": 24.622
+    },
+    {
+     "word": "under",
+     "start": 24.634,
+     "end": 24.819
+    },
+    {
+     "word": "the",
+     "start": 24.831,
+     "end": 24.9
+    },
+    {
+     "word": "counter",
+     "start": 24.912,
+     "end": 25.352
+    },
+    {
+     "word": "No",
+     "start": 25.687,
+     "end": 25.965
+    },
+    {
+     "word": "lemons",
+     "start": 25.977,
+     "end": 26.544
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "try3",
+   "text": "Two seconds. I tried to say sorry, and sneezed.",
+   "start": 27.35,
+   "end": 30.9,
+   "words": [
+    {
+     "word": "Two",
+     "start": 27.45,
+     "end": 27.658
+    },
+    {
+     "word": "seconds",
+     "start": 27.67,
+     "end": 28.26
+    },
+    {
+     "word": "I",
+     "start": 28.592,
+     "end": 28.766
+    },
+    {
+     "word": "tried",
+     "start": 28.777,
+     "end": 29.044
+    },
+    {
+     "word": "to",
+     "start": 29.055,
+     "end": 29.113
+    },
+    {
+     "word": "say",
+     "start": 29.125,
+     "end": 29.298
+    },
+    {
+     "word": "sorry",
+     "start": 29.31,
+     "end": 29.796
+    },
+    {
+     "word": "and",
+     "start": 29.831,
+     "end": 29.981
+    },
+    {
+     "word": "sneezed",
+     "start": 29.993,
+     "end": 30.56
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "turn",
+   "text": "So I panicked and handed him the cocoa anyway.",
+   "start": 31.36,
+   "end": 34.34,
+   "words": [
+    {
+     "word": "So",
+     "start": 31.46,
+     "end": 31.749
+    },
+    {
+     "word": "I",
+     "start": 31.761,
+     "end": 31.853
+    },
+    {
+     "word": "panicked",
+     "start": 31.865,
+     "end": 32.374
+    },
+    {
+     "word": "and",
+     "start": 32.386,
+     "end": 32.513
+    },
+    {
+     "word": "handed",
+     "start": 32.525,
+     "end": 32.849
+    },
+    {
+     "word": "him",
+     "start": 32.86,
+     "end": 33.022
+    },
+    {
+     "word": "the",
+     "start": 33.034,
+     "end": 33.115
+    },
+    {
+     "word": "cocoa",
+     "start": 33.127,
+     "end": 33.497
+    },
+    {
+     "word": "anyway",
+     "start": 33.509,
+     "end": 33.995
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "payoff",
+   "text": "He laughed and said, the tea was for you. You sound like you have a cold.",
+   "start": 34.9,
+   "end": 39.08,
+   "words": [
+    {
+     "word": "He",
+     "start": 35,
+     "end": 35.197
+    },
+    {
+     "word": "laughed",
+     "start": 35.208,
+     "end": 35.567
+    },
+    {
+     "word": "and",
+     "start": 35.579,
+     "end": 35.694
+    },
+    {
+     "word": "said",
+     "start": 35.706,
+     "end": 36.018
+    },
+    {
+     "word": "the",
+     "start": 36.227,
+     "end": 36.319
+    },
+    {
+     "word": "tea",
+     "start": 36.331,
+     "end": 36.516
+    },
+    {
+     "word": "was",
+     "start": 36.528,
+     "end": 36.667
+    },
+    {
+     "word": "for",
+     "start": 36.678,
+     "end": 36.806
+    },
+    {
+     "word": "you",
+     "start": 36.817,
+     "end": 37.118
+    },
+    {
+     "word": "You",
+     "start": 37.45,
+     "end": 37.624
+    },
+    {
+     "word": "sound",
+     "start": 37.635,
+     "end": 37.867
+    },
+    {
+     "word": "like",
+     "start": 37.878,
+     "end": 38.017
+    },
+    {
+     "word": "you",
+     "start": 38.029,
+     "end": 38.11
+    },
+    {
+     "word": "have",
+     "start": 38.121,
+     "end": 38.214
+    },
+    {
+     "word": "a",
+     "start": 38.225,
+     "end": 38.283
+    },
+    {
+     "word": "cold",
+     "start": 38.295,
+     "end": 38.723
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "answer",
+   "text": "He sat down by the window, and we had both.",
+   "start": 40.04,
+   "end": 42.8,
+   "words": [
+    {
+     "word": "He",
+     "start": 40.14,
+     "end": 40.325
+    },
+    {
+     "word": "sat",
+     "start": 40.337,
+     "end": 40.557
+    },
+    {
+     "word": "down",
+     "start": 40.568,
+     "end": 40.788
+    },
+    {
+     "word": "by",
+     "start": 40.8,
+     "end": 40.915
+    },
+    {
+     "word": "the",
+     "start": 40.927,
+     "end": 41.02
+    },
+    {
+     "word": "window",
+     "start": 41.031,
+     "end": 41.448
+    },
+    {
+     "word": "and",
+     "start": 41.483,
+     "end": 41.691
+    },
+    {
+     "word": "we",
+     "start": 41.795,
+     "end": 41.888
+    },
+    {
+     "word": "had",
+     "start": 41.899,
+     "end": 42.038
+    },
+    {
+     "word": "both",
+     "start": 42.05,
+     "end": 42.466
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "button",
+   "text": "Tomorrow, I will have both his orders ready before the door closes.",
+   "start": 43.36,
+   "end": 47.22,
+   "words": [
+    {
+     "word": "Tomorrow",
+     "start": 43.46,
+     "end": 44.05
+    },
+    {
+     "word": "I",
+     "start": 44.166,
+     "end": 44.282
+    },
+    {
+     "word": "will",
+     "start": 44.293,
+     "end": 44.397
+    },
+    {
+     "word": "have",
+     "start": 44.409,
+     "end": 44.536
+    },
+    {
+     "word": "both",
+     "start": 44.548,
+     "end": 44.745
+    },
+    {
+     "word": "his",
+     "start": 44.756,
+     "end": 44.93
+    },
+    {
+     "word": "orders",
+     "start": 44.941,
+     "end": 45.289
+    },
+    {
+     "word": "ready",
+     "start": 45.3,
+     "end": 45.59
+    },
+    {
+     "word": "before",
+     "start": 45.601,
+     "end": 45.925
+    },
+    {
+     "word": "the",
+     "start": 45.937,
+     "end": 46.041
+    },
+    {
+     "word": "door",
+     "start": 46.053,
+     "end": 46.272
+    },
+    {
+     "word": "closes",
+     "start": 46.284,
+     "end": 46.886
+    }
+   ]
+  }
+ ]
+}

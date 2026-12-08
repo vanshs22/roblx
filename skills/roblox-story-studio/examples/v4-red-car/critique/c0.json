@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "narration_unshown",
+   "msg": "beat 8 says \"held\" (holding) but no action in the beat shows it. Add the action, or set ir.not_literal:[\"holding\"] if the line is figurative",
+   "beat": 8
+  }
+ ],
+ "facts": []
+}

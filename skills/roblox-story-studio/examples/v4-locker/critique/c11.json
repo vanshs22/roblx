@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b4s3",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 466-500): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 466
+  },
+  {
+   "shot": "b5s0",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 501-539): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 501
+  },
+  {
+   "shot": "b5s1",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 540-580): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 540
+  },
+  {
+   "shot": "b5s2",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 581-623): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 581
+  },
+  {
+   "shot": "b6s0",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 624-656): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 624
+  },
+  {
+   "shot": "b6s1",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 657-708): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 657
+  },
+  {
+   "shot": "b7s0",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 749-813): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 749
+  },
+  {
+   "shot": "b7s1",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 814-889): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 814
+  },
+  {
+   "shot": "b8s1",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 917-954): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 917
+  },
+  {
+   "shot": "b8s2",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 955-999): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 955
+  },
+  {
+   "shot": "b9s1",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 1069-1087): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1069
+  },
+  {
+   "shot": "b9s2",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 1088-1145): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1088
+  },
+  {
+   "shot": "b9s2",
+   "rule": "PRESENCE",
+   "msg": "book (held by zoe) is hidden in this shot but stands inside the frame (frames 1088-1088): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1088
+  },
+  {
+   "shot": "b10s0",
+   "rule": "PRESENCE",
+   "msg": "kai is hidden in this shot but stands inside the frame (frames 1146-1188): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1146
+  },
+  {
+   "shot": "b10s0",
+   "rule": "PRESENCE",
+   "msg": "book (held by kai) is hidden in this shot but stands inside the frame (frames 1146-1188): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1146
+  },
+  {
+   "shot": "b10s1",
+   "rule": "PRESENCE",
+   "msg": "zoe is hidden in this shot but stands inside the frame (frames 1189-1207): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1189
+  },
+  {
+   "shot": "b4s0",
+   "rule": "PROP_TELEPORT",
+   "msg": "book jumps 1.52 m in one frame (frames 415-416, kai.handL -> none; limit 0.8 m, hand reach): show the hand carry it (pickup, place) or cut away first",
+   "frame": 416
+  },
+  {
+   "shot": "b7s1",
+   "rule": "PROP_TOUCH",
+   "msg": "book moves 0.52 m (none -> zoe.handL) at 27.4 s with no hand within 0.35 m of it in the 0.5 s before: prop moved with no hand on it. Stage a reach (pickup, place) or cut away",
+   "frame": 822
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "presence": 16,
+  "prop_teleport": 1,
+  "prop_touch": 1,
+  "prop_state": 0,
+  "size_downgrade": 0
+ }
+}

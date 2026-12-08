@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [
+   "PALETTE: mina look has no colour (outfit id)",
+   "PALETTE: dev look has no colour (outfit id)"
+  ],
+  "scale": 1,
+  "studs": {
+   "mina": 5.4,
+   "dev": 5.7
+  },
+  "hues": [
+   {
+    "name": "blue",
+    "deg": 226,
+    "n": 3
+   }
+  ],
+  "sets": {
+   "cafe_in": {
+    "place": "cafe",
+    "props": 38,
+    "engine_gaps": []
+   }
+  }
+ }
+}

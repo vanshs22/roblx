@@ -1,0 +1,119 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 5.1 cm in one frame (2 frames from 0.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 0.07,
+   "cm": 5.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 3.2 cm in one frame (2 frames from 0.70 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 0.7,
+   "cm": 3.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 10.7 cm in one frame (6 frames from 9.27 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 9.27,
+   "cm": 10.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 3.1 cm in one frame (2 frames from 13.20 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 13.2,
+   "cm": 3.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 5.4 cm in one frame (5 frames from 20.47 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 20.47,
+   "cm": 5.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 11.4 cm in one frame (4 frames from 26.70 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 26.7,
+   "cm": 11.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 7.8 cm in one frame (4 frames from 28.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 28.07,
+   "cm": 7.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 7.4 cm in one frame (6 frames from 29.53 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 29.53,
+   "cm": 7.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "ben's planted foot slides 7.5 cm in one frame (5 frames from 33.97 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "ben",
+   "t": 33.97,
+   "cm": 7.5
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "lia's planted foot slides 13.6 cm in one frame (4 frames from 24.23 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "lia",
+   "t": 24.23,
+   "cm": 13.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "lia's planted foot slides 29.3 cm in one frame (9 frames from 25.63 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "lia",
+   "t": 25.63,
+   "cm": 29.3
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "ben": {
+    "episodes": 9,
+    "worst": {
+     "t": 26.77,
+     "cm": 11.4
+    }
+   },
+   "lia": {
+    "episodes": 2,
+    "worst": {
+     "t": 25.73,
+     "cm": 29.3
+    }
+   },
+   "gus": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   1.46,
+   1.74
+  ],
+  "gait": {
+   "ben:walk": 0.87
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

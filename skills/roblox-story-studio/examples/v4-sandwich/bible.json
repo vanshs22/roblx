@@ -1,0 +1,101 @@
+{
+ "title": "The Sandwich Case",
+ "profile": "comedy",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "Ben, park detective, solves every case before the park lamps come on.",
+ "keys": [
+  "sandwich",
+  "crumbs",
+  "wrapper",
+  "crust",
+  "dog",
+  "sun",
+  "lamps",
+  "thief"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "ben": {
+   "height_m": 1.2,
+   "look": {
+    "outfit": "qd84s3gh36",
+    "template": {},
+    "top": {
+     "kind": "puffer",
+     "color": "#ffd21f"
+    },
+    "pants": {
+     "color": "#2b3a5a"
+    }
+   },
+   "name": "Ben (narrator)",
+   "role": "kid detective in a big yellow raincoat"
+  },
+  "lia": {
+   "height_m": 1.4,
+   "look": {
+    "outfit": "3xnp5p8svd"
+   },
+   "name": "Lia",
+   "role": "walks her dog in the park"
+  },
+  "gus": {
+   "height_m": 1.75,
+   "look": {
+    "outfit": "bk6hbfjth5"
+   },
+   "name": "Grandpa Gus",
+   "role": "sits on the bench with his tea"
+  }
+ },
+ "props": {
+  "loaf": {
+   "kind": "loaf",
+   "size_m": 0.16,
+   "height_m": 0.08,
+   "start": {
+    "world": [
+     2.85,
+     0.05,
+     4.3
+    ]
+   }
+  },
+  "bench": {
+   "kind": "bench",
+   "height_m": 0.52,
+   "why": "the engine park bench (world.js) is built with its seat plank top at 0.52 m; Gus sits on that real top",
+   "note": "the park_golden bench Gus sits on: drawn by the set, never placed as a prop"
+  }
+ },
+ "nouns": [
+  {
+   "noun": "crust",
+   "id": "loaf"
+  },
+  {
+   "noun": "Gus",
+   "id": "gus"
+  },
+  {
+   "noun": "Lia",
+   "id": "lia"
+  }
+ ],
+ "palette": {
+  "orange": "the setting sun: time running out",
+  "yellow": "the raincoat and the lamps: the detective",
+  "blue": "dusk coming"
+ },
+ "facts": []
+}

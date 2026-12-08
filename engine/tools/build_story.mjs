@@ -1,8 +1,8 @@
 // Build a story package into a timeline and run the pre-render critics.
-// Usage: node tools/build_story.mjs <storyDir> [--voice-rate +32] [--voice en-US-AvaNeural]
+// Usage: node tools/build_story.mjs <storyDir> [--voice-rate +32] [--voice en-US-AvaNeural] [--strict-direct (C8 findings become errors)]
 // storyDir has bible.json, beats.json, scene.json. Writes voice/ (if missing), timeline.json, critique/{c2,c3}.json and critique/summary.md.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { compile, solveCameras, loadSets, placeCaptions } from '../src/compile.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { c2 } from '../critics/c2_logic.mjs'; import { c1, storyboardMd } from '../critics/c1_plan.mjs'; import { c0 } from '../critics/c0_state.mjs';
+import { compile, solveCameras, loadSets, placeCaptions } from '../src/compile.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { c2 } from '../critics/c2_logic.mjs'; import { c1, storyboardMd } from '../critics/c1_plan.mjs'; import { c0 } from '../critics/c0_state.mjs'; import { c8 } from '../critics/c8_direct.mjs';
 const dir = path.resolve(process.argv[2]), arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
 const rd = f => JSON.parse(fs.readFileSync(path.join(dir, f))), root = new URL('..', import.meta.url).pathname;
 const bible = rd('bible.json'), beats = rd('beats.json'), scene = rd('scene.json');
@@ -19,16 +19,32 @@ const prof = JSON.parse(fs.readFileSync(path.join(root, '../skills/roblox-story-
 fs.mkdirSync(path.join(dir, 'critique'), { recursive: true }); fs.writeFileSync(path.join(dir, 'critique/c1.json'), JSON.stringify({ ...r1, rows: undefined }, null, 1)); fs.writeFileSync(path.join(dir, 'critique/storyboard.md'), storyboardMd(r1, bible.title) + `\n## C1 findings\n${[...r1.errors.map(e => `- ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`), ...r1.warns.map(e => `- warn ${e.shot || ''} ${e.rule}: ${e.msg}`)].join('\n') || 'none'}\n`);
 console.log(`C1 plan: ${r1.ok ? 'PASS' : 'FAIL'}`, JSON.stringify(r1.metrics)); for (const e of r1.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`); for (const e of r1.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
 if (!r1.ok && !process.argv.includes('--skip-plan')) { console.log('\nC1 failed: nothing was solved or rendered. Fix the plan (see critique/storyboard.md).'); process.exit(1); }
-const cams = solveCameras(tl, worldSets), bad = cams.filter(c => !c.ok); if (!bad.length) placeCaptions(tl, worldSets);
+const cams = solveCameras(tl, worldSets), bad = cams.filter(c => !c.ok); if (!bad.length) for (const w of placeCaptions(tl, worldSets)) console.log(`  warn ${w.rule}: ${w.msg}`);
 fs.mkdirSync(path.join(dir, 'critique'), { recursive: true });
 const notes = cams.filter(c => c.notes?.length).map(c => `${c.id}: ${c.notes.join('; ')}`);
 bible.__lines = timing.lines;
 const r3 = bad.length ? { ok: false, errors: bad.map(c => ({ shot: c.id, rule: 'solver', msg: (c.failed || []).slice(0, +(process.env.NFAIL || 3)).join(' // ') })), warns: [] } : c3(tl, { lanes: [], colliders: Object.values(worldSets).flatMap(w => w.colliders) });
-const r2 = bad.length ? { ok: false, facts: [], failed: [], note: 'skipped: cameras failed' } : c2(tl, bible, worldSets);
+// C8: film grammar (motive, axis, screen direction, size budget, rhythm, layers, life, detail inserts). Taste, not physics: warnings unless --strict-direct.
+const strictDirect = process.argv.includes('--strict-direct'), r8 = bad.length ? { ok: true, errors: [], warns: [], metrics: { skipped: ['all: cameras failed'] } } : c8(tl, { ...prof.plan_gate, ...(prof.plan_gate.profiles?.[bible.profile] || {}) }, { worldSets, timing, strict: strictDirect });
+fs.writeFileSync(path.join(dir, 'critique/c8.json'), JSON.stringify(r8, null, 1));
+console.log(`C8 direction: ${r8.ok ? 'PASS' : 'FAIL'}${r8.warns.length ? ` (${r8.warns.length} warnings)` : ''}`, JSON.stringify(r8.metrics)); for (const e of r8.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`); for (const e of r8.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
+// C10: motion (foot slide, gait pace, hand contact) through the rig FK, every frame. Warnings unless --strict-motion (then a finding fails the build at exit).
+const { c10 } = await import('../critics/c10_motion.mjs'), r10 = c10(tl, {}, { strict: process.argv.includes('--strict-motion') }); fs.writeFileSync(path.join(dir, 'critique/c10.json'), JSON.stringify(r10, null, 1)); if (!r10.ok) process.on('exit', c => { if (!c) process.exitCode = 1; });
+console.log(`C10 motion: ${r10.ok ? 'PASS' : 'FAIL'}${r10.warns.length ? ` (${r10.warns.length} warnings)` : ''}`, JSON.stringify(r10.metrics)); for (const e of [...r10.errors.map(e => ['ERROR', e]), ...r10.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].rule}: ${e[1].msg}`);
+const r2 =bad.length ? { ok: false, facts: [], failed: [], note: 'skipped: cameras failed' } : c2(tl, bible, worldSets);
 fs.writeFileSync(path.join(dir, 'critique/c3.json'), JSON.stringify(r3, null, 1)); fs.writeFileSync(path.join(dir, 'critique/c2.json'), JSON.stringify(r2, null, 1));
 const L = ['# Pre-render critique', '', `Duration ${tl.duration.toFixed(1)} s, ${tl.shots.length} shots, ${tl.shots.at(-1).f1 + 1} frames.`, '', `## C3 storyboard (geometry): ${r3.ok ? 'PASS' : 'FAIL'}`, ...(r3.errors || []).slice(0, 25).map(e => `- ${e.shot}${e.frame !== undefined ? '@' + e.frame : ''} ${e.rule}: ${e.msg}`), ...(r3.warns || []).map(w => `- warn ${w.shot} ${w.rule}: ${w.msg}`), '', `## C2 logic (facts measured and shown): ${r2.ok ? 'PASS' : 'FAIL'}`];
 for (const f of r2.facts || []) L.push(`- ${f.id} ${f.measured?.ok && (!f.shown || f.shown.ok) ? 'OK  ' : 'FAIL'} ${f.claim}`, `    measured: ${f.measured?.ok ? f.measured.evidence : 'FAIL ' + f.measured?.why}`, ...(f.shown ? [`    shown: ${f.shown.ok ? f.shown.evidence : 'FAIL ' + f.shown.why}`] : []));
 if (notes.length) L.push('', '## Solver notes', ...notes.map(n => '- ' + n));
 fs.writeFileSync(path.join(dir, 'critique/summary.md'), L.join('\n')); console.log(L.join('\n'));
 delete bible.__lines; for (const s of tl.shots) s.intent = s.intent; delete tl.__B;
-fs.writeFileSync(path.join(dir, 'timeline.json'), JSON.stringify(tl)); process.exit(r3.ok && r2.ok ? 0 : 1);
+// C9: world (real-world scale, seats, palette, spoken nouns framed on their word; set completeness and layout, warnings unless --strict-world). Errors fail the build unless --skip-world.
+const { c9 } = await import('../critics/c9_world.mjs'), r9 = c9(tl, bible, scene, {}, { timing, defs, strict: process.argv.includes('--strict-world') }); fs.writeFileSync(path.join(dir, 'critique/c9.json'), JSON.stringify(r9, null, 1));
+console.log(`C9 world: ${r9.ok ? 'PASS' : 'FAIL'}${r9.warns.length ? ` (${r9.warns.length} warnings)` : ''}`, JSON.stringify(r9.metrics)); for (const e of [...r9.errors.map(e => ['ERROR', e]), ...r9.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].id || ''} ${e[1].rule}: ${e[1].msg}`);
+// C11: continuity (a hidden figure inside the frame, prop jumps, prop owner/light with no act, written size not compiled) + critique/ledger.md. Warnings unless --strict-continuity.
+const { c11, ledgerMd } = await import('../critics/c11_continuity.mjs'), r11 = c11(tl, worldSets, {}, { strict: process.argv.includes('--strict-continuity'), camera: !bad.length }); fs.writeFileSync(path.join(dir, 'critique/c11.json'), JSON.stringify(r11, null, 1)); fs.writeFileSync(path.join(dir, 'critique/ledger.md'), ledgerMd(tl, r11, worldSets, bible.title));
+console.log(`C11 continuity: ${r11.ok ? 'PASS' : 'FAIL'}${r11.warns.length ? ` (${r11.warns.length} warnings)` : ''}`, JSON.stringify(r11.metrics)); for (const e of [...r11.errors.map(e => ['ERROR', e]), ...r11.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].shot || ''} ${e[1].rule}: ${e[1].msg}`); if (!r11.ok) process.on('exit', c => { if (!c) process.exitCode = 1; });
+// C12: direction (decided moves, move lengths vs data/camera_moves.json, motivated snap zooms, bodies/hands/faces that change, a next act) + critique/direction.md. Warnings unless --strict-direction.
+const { c12 } = await import('../critics/c12_direction.mjs'), { resolveActs, directionMd } = await import('./direction_sheet.mjs'), acts12 = resolveActs(tl, scene, timing), r12 = c12(tl, { acts: acts12, timing, strict: process.argv.includes('--strict-direction') }); fs.writeFileSync(path.join(dir, 'critique/c12.json'), JSON.stringify(r12, null, 1)); fs.writeFileSync(path.join(dir, 'critique/direction.md'), directionMd(tl, acts12, [...r12.errors, ...r12.warns], bible.title));
+console.log(`C12 direction: ${r12.ok ? 'PASS' : 'FAIL'}${r12.warns.length ? ` (${r12.warns.length} warnings)` : ''}`, JSON.stringify(r12.metrics)); for (const e of [...r12.errors.map(e => ['ERROR', e]), ...r12.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].shot || ''} ${e[1].rule}: ${e[1].msg}`); if (!r12.ok) process.on('exit', c => { if (!c) process.exitCode = 1; });
+fs.writeFileSync(path.join(dir, 'timeline.json'), JSON.stringify(tl)); process.exit(r3.ok && r2.ok && (r8.ok || !strictDirect) && (r9.ok || process.argv.includes('--skip-world')) ? 0 : 1);

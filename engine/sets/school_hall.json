@@ -1,0 +1,376 @@
+{
+ "seed": 7,
+ "mood": "interior",
+ "place": "classroom",
+ "note": "school hallway: red locker bank (wall slabs: the engine has no locker kind), door, two windows, bench, clock board, notice board, trophy shelf, sign-in table and chair",
+ "pieces": [
+  {
+   "kind": "room",
+   "size": [
+    12,
+    6,
+    3.2
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "wall": 15392712,
+   "wain": 9411235
+  },
+  {
+   "kind": "wall",
+   "id": "locker0",
+   "at": [
+    -3.5,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 13121838
+  },
+  {
+   "kind": "wall",
+   "id": "locker1",
+   "at": [
+    -3,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 12071466
+  },
+  {
+   "kind": "wall",
+   "id": "locker2",
+   "at": [
+    -2.5,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 13121838
+  },
+  {
+   "kind": "wall",
+   "id": "locker3",
+   "at": [
+    -2,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 12071466
+  },
+  {
+   "kind": "wall",
+   "id": "locker4",
+   "at": [
+    -1.5,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 13121838
+  },
+  {
+   "kind": "wall",
+   "id": "locker5",
+   "at": [
+    -1,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 12071466
+  },
+  {
+   "kind": "wall",
+   "id": "locker6",
+   "at": [
+    -0.5,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 13121838
+  },
+  {
+   "kind": "wall",
+   "id": "locker7",
+   "at": [
+    0,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 12071466
+  },
+  {
+   "kind": "wall",
+   "id": "locker8",
+   "at": [
+    0.5,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 13121838
+  },
+  {
+   "kind": "wall",
+   "id": "locker9",
+   "at": [
+    1,
+    -2.75
+   ],
+   "rotY": 1.5708,
+   "len": 0.46,
+   "hgt": 1.9,
+   "th": 0.5,
+   "color": 12071466
+  },
+  {
+   "kind": "door",
+   "at": [
+    3.8,
+    -2.92
+   ],
+   "color": 3103338,
+   "mat": false
+  },
+  {
+   "kind": "window",
+   "at": [
+    -5.88,
+    -1.2
+   ],
+   "rotY": 1.5708,
+   "size": [
+    1.8,
+    1.3
+   ],
+   "y": 1.65
+  },
+  {
+   "kind": "window",
+   "at": [
+    -5.88,
+    1.4
+   ],
+   "rotY": 1.5708,
+   "size": [
+    1.8,
+    1.3
+   ],
+   "y": 1.65
+  },
+  {
+   "kind": "bench",
+   "id": "bench",
+   "at": [
+    2.2,
+    -2.6
+   ]
+  },
+  {
+   "kind": "menu_board",
+   "at": [
+    2.2,
+    -2.96
+   ],
+   "y": 2.2,
+   "size": [
+    0.8,
+    0.5
+   ],
+   "text": "8:59",
+   "color": 15921906
+  },
+  {
+   "kind": "menu_board",
+   "at": [
+    -5,
+    -2.96
+   ],
+   "y": 1,
+   "size": [
+    1.4,
+    0.8
+   ],
+   "text": "WELCOME",
+   "color": 3103290
+  },
+  {
+   "kind": "shelf",
+   "at": [
+    5.5,
+    -1.2
+   ],
+   "rotY": -1.5708,
+   "size": [
+    1.6
+   ]
+  },
+  {
+   "kind": "table",
+   "id": "signin",
+   "at": [
+    5.5,
+    1.3
+   ],
+   "size": [
+    0.7,
+    1.2
+   ]
+  },
+  {
+   "kind": "chair",
+   "at": [
+    4.95,
+    1.3
+   ],
+   "rotY": 1.5708,
+   "color": 3103338
+  },
+  {
+   "kind": "pendant_lamp",
+   "at": [
+    -3,
+    -0.8
+   ],
+   "hang": 2.3,
+   "ceil": 3.2,
+   "color": 15921906
+  },
+  {
+   "kind": "pendant_lamp",
+   "at": [
+    0,
+    -0.8
+   ],
+   "hang": 2.3,
+   "ceil": 3.2,
+   "color": 15921906
+  },
+  {
+   "kind": "pendant_lamp",
+   "at": [
+    3,
+    -0.8
+   ],
+   "hang": 2.3,
+   "ceil": 3.2,
+   "color": 15921906
+  },
+  {
+   "kind": "plant_pot",
+   "at": [
+    5.4,
+    -2.55
+   ],
+   "s": 0.9
+  },
+  {
+   "kind": "bin",
+   "at": [
+    -4.2,
+    -2.6
+   ]
+  }
+ ],
+ "marks": {
+  "kai_locker": [
+   -1,
+   -2,
+   3.14
+  ],
+  "bench": [
+   2.2,
+   -2.2,
+   0
+  ],
+  "door": [
+   3.8,
+   -2.2,
+   0
+  ],
+  "window": [
+   -5.2,
+   -1.2,
+   -1.5708
+  ]
+ },
+ "lanes": [
+  {
+   "name": "front",
+   "box": [
+    -5,
+    1.8,
+    4.5,
+    2.8
+   ],
+   "y": [
+    0.9,
+    2.4
+   ]
+  },
+  {
+   "name": "left",
+   "box": [
+    -5.4,
+    -1.6,
+    -4.4,
+    1.6
+   ],
+   "y": [
+    0.9,
+    2.2
+   ]
+  },
+  {
+   "name": "right",
+   "box": [
+    3.2,
+    -0.4,
+    4.4,
+    0.8
+   ],
+   "y": [
+    0.9,
+    2.2
+   ]
+  },
+  {
+   "name": "floor",
+   "box": [
+    -5.4,
+    -2.2,
+    4.4,
+    1.8
+   ],
+   "y": [
+    0.9,
+    2.2
+   ]
+  }
+ ]
+}

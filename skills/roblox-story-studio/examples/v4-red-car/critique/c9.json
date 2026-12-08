@@ -1,0 +1,58 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "id": "lunchbox",
+   "rule": "NOUNS",
+   "msg": "\"lunchbox\" is spoken at frame 77 but no shot frames lunchbox within 3 frames"
+  }
+ ],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "hue azure (213 deg) has no meaning in bible.palette"
+  },
+  {
+   "id": "street_day",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day: bench and stall overlap 0.40 x 0.60 m: props pass through each other"
+  },
+  {
+   "id": "street_day",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day: car blocks door at [5.749995966544394, -1.3800006634028] (keep 0.75 m clear)"
+  },
+  {
+   "id": "street_day",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day: car blocks car_door at [5.75, -1.38] (keep 0.75 m clear)"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "PALETTE: rae look has no colour (outfit id)",
+   "PALETTE: sam look has no colour (outfit id)",
+   "PALETTE: pru look has no colour (outfit id)"
+  ],
+  "scale": 0,
+  "studs": {
+   "rae": 4.3,
+   "sam": 6.4,
+   "pru": 5.7
+  },
+  "hues": [
+   {
+    "name": "azure",
+    "deg": 213,
+    "n": 2
+   }
+  ],
+  "sets": {
+   "street_day": {
+    "place": "street",
+    "props": 28,
+    "engine_gaps": []
+   }
+  }
+ }
+}

@@ -1,6 +1,11 @@
 {
  "_doc": "Rigid Roblox-style limbs. Arm poses are for the character's LEFT arm as shoulder [x, y, z] radians (x < 0 swings forward, z > 0 swings outward); the right arm mirrors them (z negated). Body poses set chest/neck leans, hip angles and pelvisY (studs above the feet; 2 = standing, legs 2 studs long).",
  "arm": {
+  "lap": [
+   -0.8,
+   0,
+   -0.08
+  ],
   "down": [
    0,
    0,

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "First day at a new school, and my locker would not open.",
+  "pad": 0.5
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "Here, every locker sticks, and nobody tells the new kid where to hit it.",
+  "pad": 0.4
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "I just needed my book inside before the bell.",
+  "pad": 0.4
+ },
+ {
+  "id": "try1",
+  "job": "try",
+  "line": "I pulled with both hands.",
+  "pad": 0.4
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "Then my book hit the floor, right in front of her.",
+  "pad": 0.4
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "I said hi. She stopped. Then she kept walking.",
+  "pad": 0.5
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "I banged on it. Then I sat down, one minute to the bell.",
+  "pad": 0.5
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "She came back, picked up my book, and hit the locker once, low.",
+  "pad": 0.5
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "It opened. Zoe said, they all stick. You just have to know where.",
+  "pad": 1
+ },
+ {
+  "id": "answer",
+  "job": "answer",
+  "line": "The bell rang, and she handed me my book.",
+  "pad": 0.5
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "New school. I knew one locker, and one person.",
+  "pad": 1.4
+ }
+]

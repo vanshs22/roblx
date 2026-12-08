@@ -1,7 +1,7 @@
 // Compiler: story package (bible + beats + scene + voice timing) -> timeline.json, with cuts on words and every gesture, effect and shot placed.
 // It refuses plans that cannot be true (teleports, unknown names, an action before its beat). Facts are checked by critics/c2_logic.mjs.
 import * as THREE from 'three';
-import { buildSet } from './world.js';
+import { buildSet, CAR_DOOR } from './world.js';
 import { planWalk, armPose, armReach, armRelease, bodyPose, faceTo, grow, turnTo, oscillate, push, POSES } from './anim.js';
 import { ARM } from './units.js';
 import { expandEvents } from './director.js';
@@ -11,6 +11,7 @@ import { EXPRESSIONS } from './face.js';
 import { compileCameras } from './compile_camera.js';
 import { makeBoxes } from './boxes.js';
 import './classic/dom-shim.js';
+import { BODIES } from './classic/classic.js';
 
 const FPS = 30, GAP = 0.16, LEAD = 2 / FPS;
 const strip = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
@@ -30,9 +31,10 @@ export function loadSets(defs, worlds, landmarksByWorld = {}) {
 }
 export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacter(tl, id, t); return [st.pos[0], st.pos[1] + yfrac * tl.characters[id].height_m * st.scale * st.stretch, st.pos[2]]; };
 
+const ANGLES = ['eye', 'low', 'high', 'ots', 'top'], LENSES = ['wide', 'normal', 'long', 'macro'];   // shot words; a numeric lens stays a focal length for the solver, a lens word is carried for the critics only
 export function compile({ bible, beats, scene, timing }, worldSets) {
   const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [], lamps: [], beds: [], music: scene.music || { mood: 'warm' } };
-  tl.posture = {}; tl.hides = []; tl.doors = []; tl.doorShake = []; tl.contacts = []; tl.events = []; tl.ir = scene.beats.map(b => ({ beat: b.beat, ir: b.ir, expect: b.expect }));
+  tl.posture = {}; tl.propActs = []; tl.hides = []; tl.doors = []; tl.doorShake = []; tl.contacts = []; tl.events = []; tl.ir = scene.beats.map(b => ({ beat: b.beat, ir: b.ir, expect: b.expect }));
   tl.profile = bible.profile || 'comedy'; const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
   for (const [id, c] of Object.entries(bible.cast)) { tl.characters[id] = { height_m: c.height_m, look: c.look }; (T0[`${id}.pos`] ||= []).push({ t: -1, v: [-5000, 0, -5000], e: 'hold' }); }   // unplaced characters wait far away, never in someone's shot
   tl.tracks = T0; const T = tl.tracks, keysOf = bible.keys || [];
@@ -53,17 +55,19 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   const speakers = [], evShots = []; let curWorld = null, worldStart = 0;
   // ---- posture state: a stance (stand, crouch, deep_crouch, kneel, sit) lasts until an explicit stance change. Every later pose, emote and gesture is merged
   // with it, so nothing can silently stand a crouching character up. Walks and jumps need a standing character.
-  const STANCES = ['stand', 'crouch', 'deep_crouch', 'kneel', 'sit'], stance = {}, stOf = id => stance[id] || 'stand';
-  const setStance = (id, name, t, dur = 0.35) => { stance[id] = name; (tl.posture[id] ||= []).push({ t, pose: name }); return bodyPose(T, id, name, t, dur); };
+  const STANCES = ['stand', 'crouch', 'deep_crouch', 'kneel', 'sit'], stance = {}, seated = {}, stOf = id => stance[id] || 'stand';
+  const stPose = {};   // a stance's pose as set (a seated sit carries its own pelvis height), so later poses merge with it
+  const setStance = (id, name, t, dur = 0.35, p = POSES.body[name]) => { stance[id] = name; stPose[id] = p; (tl.posture[id] ||= []).push({ t, pose: name }); return bodyPose(T, id, p, t, dur); };
   const bp = (id, name, t, dur) => {
     const s0 = stOf(id); if (s0 === 'stand') return bodyPose(T, id, name, t, dur);
-    const sp = POSES.body[s0], b0 = POSES.body[name]; if (!b0) fail(`unknown body pose "${name}"`);
+    const sp = stPose[id] || POSES.body[s0], b0 = POSES.body[name]; if (!b0) fail(`unknown body pose "${name}"`);
     const add = (u, v) => (u || v ? [0, 1, 2].map(k => (u?.[k] || 0) + (v?.[k] || 0)) : undefined);
     return bodyPose(T, id, { ...b0, pelvisY: sp.pelvisY, hipL: sp.hipL, hipR: sp.hipR, chest: add(sp.chest, b0.chest), neck: b0.neck }, t, dur);
   };
 
   // props start where the bible says: on a character's socket, or lying at a world position [x, y, z]
   for (const [id, p] of Object.entries(bible.props || {})) if (p.start) stage(id, p.start.world ? { t0: 0, world: p.start.world } : { t0: 0, parent: p.start });
+  for (const [id, p] of Object.entries(bible.props || {})) if (p.lit !== undefined && p.start) litKey(id, 0, p.lit, 0);   // bible lit: true | 0..1, a practical light from frame 0
   for (let i = 0; i < beats.length; i++) {
     const b = scene.beats.find(x => x.beat === i); if (!b) fail(`scene has no entry for beat ${i}`);
     const t0 = beatT0(i), t1 = beatT1(i), world = b.world; tl.beats.push({ i, t0, t1, peak: !!b.peak, job: beats[i].job }); if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
@@ -90,7 +94,8 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     const own = (b.shots || []).map((s, k) => ({ s, ts: Math.max(t0, wordT(i, s.at, 'start') - LEAD), own: true })), gen = evShots.splice(0).map(e => ({ s: e.s, ts: Math.max(t0, e.t) }));
     const list = [...own, ...gen].sort((x, y) => x.ts - y.ts); if (!list.length) fail(`beat ${i}: no shots (give the beat shots or an event that makes them)`);
     list[0].ts = t0; for (let q = 1; q < list.length; q++) if (list[q].ts < list[q - 1].ts + 0.45) list[q].ts = list[q - 1].ts + 0.45;   // a shot is at least 0.45 s long
-    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || (s.size === 'wide' || s.size === 'landmark' ? { kind: 'arc', amount: k % 2 ? 7 : -7, auto: true } : { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }), insert: s.insert, anchor: s.anchor, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: s.lens, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
+    for (const { s } of list) { if (s.angle && !ANGLES.includes(s.angle)) fail(`beat ${i}: shot angle "${s.angle}" (use ${ANGLES.join('|')})`); if (typeof s.lens === 'string' && !LENSES.includes(s.lens)) fail(`beat ${i}: shot lens "${s.lens}" (use ${LENSES.join('|')} or a focal length in mm)`); }
+    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, sizeWritten: s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || (s.size === 'wide' || s.size === 'landmark' ? { kind: 'arc', amount: k % 2 ? 7 : -7, auto: true } : { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }), insert: s.insert, anchor: s.anchor, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: typeof s.lens === 'number' ? s.lens : undefined, lensKind: typeof s.lens === 'string' ? s.lens : 'normal', land: s.land, why: s.why, scale: !!s.scale, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
       if (s.move?.kind === 'snap') tl.sfx.push({ t: ts + (s.move.delay || 0), kind: 'whoosh', gain: 0.7 });
       for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
@@ -101,22 +106,13 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   for (const s of tl.shots) if (s.intent.solo !== false) s.hide = Object.keys(tl.characters).filter(x => !s.intent.subjects.includes(x) && !(s.intent.foreground || []).includes(x));   // a shot shows exactly the characters it names; solo:false keeps real bystanders
 
   // ---- captions: 1-3 word chunks from the voice; key words coloured
-  const KEYC = bible.captionColors || ['#ffd21f', '#3fd04b', '#ff5fb0', '#39a7ff']; let kc = 0;
-  const FW = new Set("the a an and or but to of in on at for with from by as is was it its his her their my our your you i he she they we that this then so not no".split(' '));   // a chunk never ends on one of these: "AND YOU / INSIDE BEFORE" reads badly
-  // the voice timing carries bare words: copy the script's trailing punctuation back on so a chunk can end at a clause
-  for (const ln of L) { const toks = (ln.text || '').split(/\s+/).filter(Boolean), norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, ''); let j = 0;
-    for (const w of ln.words) { for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:]+$/); if (m && !/[.,?!;:]$/.test(w.word)) w.word += m[0]; j = q + 1; break; } } }
-  for (const [li, ln] of L.entries()) { const W = ln.words; let k = 0; while (k < W.length) { let n = Math.min(2, W.length - k); const endsClause = x => /[.,?!;:]$/.test(x.word), last = () => W[k + n - 1];
-      while (k + n < W.length && n < 3 && !endsClause(last()) && FW.has(strip(last().word))) n++;   // extend over trailing function words (up to 3 words)
-      if (n === 1 && k + 1 < W.length && !endsClause(W[k]) && W[k].word.length <= 3 && !FW.has(strip(W[k].word))) n = 2;
-      const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : Math.min(ln.end + 1.0, L[li + 1]?.words?.[0] ? L[li + 1].words[0].start : 1e9),   // the last chunk of a line stays up through the pause that follows (up to 1 s), so a silent action never looks like a missing caption
-         key = grp.findIndex(w => keysOf.includes(strip(w.word)));
-      tl.hud.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"]/g, '')).join(' '), key: key < 0 ? 0 : key, color: key < 0 ? KEYC[0] : KEYC[kc++ % KEYC.length] }); k += n; } }
+  tl.hud.push(...captionChunks(L, keysOf, bible.captionColors));
 
   // ---------------- actions ----------------
   function act(a, i, world) {
     const { t } = a, id = Array.isArray(a.who) ? undefined : a.who, ch = id && tl.characters[id]; if (id && !ch) fail(`beat ${i}: action ${a.act} on unknown character "${id}"`);
     if (t < beatT0(i) - 1e-6 || t > beatT1(i) + 1e-6) fail(`beat ${i}: action ${a.act} at ${t.toFixed(2)} s is outside the beat (${beatT0(i).toFixed(2)}-${beatT1(i).toFixed(2)})`);
+    if (['prop', 'pickup', 'crown_fly'].includes(a.act)) tl.propActs.push({ id: a.id || a.prop || 'crown', act: a.act, t0: t, t1: t + (a.act === 'pickup' ? 1.3 : a.dur ?? 0.3) });   // C11 PROP_STATE: a prop's owner or light changes only inside one of these
     switch (a.act) {
       case 'face': if (!EXPRESSIONS.includes(a.v)) fail(`unknown expression "${a.v}"`); faceTo(T, id, a.v, t); break;
       case 'arm': for (const side of a.side === 'both' ? ['L', 'R'] : [a.side]) armPose(T, id, side, a.pose, t); break;
@@ -127,10 +123,13 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       case 'knock': { prim.knock(a, i, world); break; }
       case 'rattle': { prim.rattle(a, i, world); break; }
       case 'door': { prim.door(a, i, world); break; }
+      case 'closedoor': { const x = { ...a, to: 0 }; prim.door(x, i, world); a.__end = x.__end; break; }
       case 'lookat': { prim.lookat(a, i, world); break; }
       case 'hear': { prim.hear(a, i, world); break; }
       case 'pickup': { prim.pickup(a, i, world); break; }
-      case 'stance': { if (!STANCES.includes(a.pose)) fail(`beat ${i}: unknown stance "${a.pose}" (${STANCES.join(', ')})`); setStance(id, a.pose, t, a.dur ?? 0.4); if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t, T[`${id}.fear`].at(-1).t + 1e-3), v: 1, e: 'inOutSine' }, { t: Math.max(t, T[`${id}.fear`].at(-1).t + 1e-3) + 0.5, v: 0, e: 'hold' }); if (a.face) faceTo(T, id, a.face, t); break; }
+      case 'stance': { if (!STANCES.includes(a.pose)) fail(`beat ${i}: unknown stance "${a.pose}" (${STANCES.join(', ')})`);
+        if (a.pose === 'sit' && a.on) sitOn(a, i, world); else { if (seated[id]) standUp(id, t); setStance(id, a.pose, t, a.dur ?? 0.4); }
+if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t, T[`${id}.fear`].at(-1).t + 1e-3), v: 1, e: 'inOutSine' }, { t: Math.max(t, T[`${id}.fear`].at(-1).t + 1e-3) + 0.5, v: 0, e: 'hold' }); if (a.face) faceTo(T, id, a.face, t); break; }
       case 'peek': {   // lean out past the cover and look, then settle back into the stance
         const d = a.dur ?? 1.0; bp(id, 'peek_' + (a.side || 'R'), t, 0.3); if (a.face) faceTo(T, id, a.face, t); bp(id, 'stand', t + d, 0.3); tl.sfx.push({ t, kind: 'rustle', gain: 0.25 }); a.__end = t + d + 0.35; break; }
       case 'hide': hide(a, i, world); break;
@@ -151,7 +150,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       case 'reach': { const tgt = a.target === 'crown' ? propPoint('crown', t + (a.lead ?? 0)) : a.target; armReach(T, id, a.side, tgt, t); if (a.release) armRelease(T, id, a.side, t + a.release); break; }
       case 'speak': { const w0 = wordT(i, a.from, 'start'), w1 = wordT(i, a.to, 'end'), W = L[i].words.filter(w => w.start >= w0 - 1e-6 && w.end <= w1 + 1e-6); tl.speech.push({ who: id, mode: 'dialogue', t0: w0, t1: w1, words: W.map(w => ({ t0: w.start, t1: w.end, text: w.word })) }); break; }
       case 'fx': fx(a, i, world); break;
-      case 'prop': stage(a.id, a.world ? { t0: t, world: a.world } : { t0: t, parent: a.parent }); break;
+      case 'prop': if (a.world || a.parent) stage(a.id, a.world ? { t0: t, world: a.world } : { t0: t, parent: a.parent }); if (a.lit !== undefined) litKey(a.id, t, a.lit, a.dur ?? 0.3); break;   // lit: true|false|0..1 ramps the prop's light over dur
       case 'crown_fly': crownFly(a, i, world); break;
       case 'lamp': tl.lamps.push({ i: a.i ?? 'all', t0: t, t1: t + (a.dur ?? 0.25), to: a.to ?? 0 }); if (a.sfx !== false) tl.sfx.push({ t, kind: a.to === 1 ? 'pop' : 'thud', gain: 0.5 }); break;
       case 'sfx': tl.sfx.push({ t, kind: a.kind, gain: a.gain ?? 1 }); break;
@@ -198,7 +197,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       tl.events.push({ kind: 'knock', who: id, door: a.door, t0: t, t1: tt, world });
     },
     opendoor(a, i, world) {   // take the handle, pull the door inward; the hand rides the handle along its arc
-      const { t, who: id } = a, side = a.side || 'R', { f, pt } = this.reachDoorPoint(a, i, world, 'handle'), P = f.P, to = a.to ?? 1.5, dur = a.dur ?? 0.9, tn = `${id}.ikworld.hand${side}`, t1 = t + 0.5, tg = [P.door[0] + 0, 0], dw = P.w;
+      const { t, who: id } = a, side = a.side || 'R', { f, pt } = this.reachDoorPoint(a, i, world, 'handle'), P = f.P, car = P.kind === 'car_door', to = a.to ?? (car ? CAR_DOOR.to : 1.5), dur = a.dur ?? (car ? CAR_DOOR.dur : 0.9), tn = `${id}.ikworld.hand${side}`, t1 = t + 0.5, tg = [P.door[0] + 0, 0], dw = P.w;
       const tang = [P.normal[1], -P.normal[0]], hinge = [P.door[0] - tang[0] * dw / 2, P.door[1] - tang[1] * dw / 2], r = dw - 0.2;
       const hp = th => { const along = r * Math.cos(th) + 0.16 * Math.sin(th), nrm = r * Math.sin(th) + 0.16 * Math.cos(th); return [hinge[0] + tang[0] * along + P.normal[0] * nrm, pt[1], hinge[1] + tang[1] * along + P.normal[1] * nrm]; };
       faceTo(T, id, a.face || 'determined', t); armReach(T, id, side, hp(0), t); tl.contacts.push({ kind: 'grip', who: id, door: a.door, t: t1, point: hp(0), hand: 'hand' + side, world });
@@ -213,7 +212,8 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       armRelease(T, id, side, tt + 0.05, 0.3); armPose(T, id, side, 'down', tt + 0.4); a.__end = tt + 0.45; tl.events.push({ kind: 'rattle', who: id, door: a.door, t0: t, t1: tt, world });
     },
     door(a, i, world) {   // swing a door: to = radians (about 1.5 open, 0 closed)
-      const { t } = a, d = a.dur ?? 0.9; this.pt(world, a.door); tl.doors.push({ id: a.door, t0: t, t1: t + d, to: a.to ?? 1.5, world }); tl.sfx.push({ t, kind: 'creak', gain: 0.6 }); if ((a.to ?? 1.5) === 0) tl.sfx.push({ t: t + d, kind: 'thud', gain: 0.6 });
+      const { t } = a, car = this.pt(world, a.door).kind === 'car_door', d = a.dur ?? (car ? CAR_DOOR.dur : 0.9); if (car && a.to === undefined) a.to = tl.doors.filter(e => e.id === a.door && e.t0 <= t).at(-1)?.to > 0 ? 0 : CAR_DOOR.to;   // a car door toggles: a second 'door' closes it
+      tl.doors.push({ id: a.door, t0: t, t1: t + d, to: a.to ?? 1.5, world }); tl.sfx.push({ t, kind: 'creak', gain: 0.6 }); if ((a.to ?? 1.5) === 0) tl.sfx.push({ t: t + d, kind: 'thud', gain: 0.6 });
       tl.events.push({ kind: a.to === 0 ? 'close_door' : 'open_door', door: a.door, t0: t, t1: t + d, world }); a.__end = t + d;
     },
     lookat(a, i, world) {   // turn the head (and the body if the target is far to the side) toward a world point, a character, or a door
@@ -239,6 +239,23 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   }; }
   // hide: run to the far side of cover (a collider id, e.g. 'crate'), face the threat point, drop into a deep crouch and stay there until a stance:'stand'.
   // The spot is on the line from the threat through the cover, one body clear of it, so the cover really stands between them (C0 measures this).
+  // sit on a seat (a collider or landmark id): hips over the seat centre, thighs level on the seat top (the rigid leg's underside rests on it), hands on the lap
+  function sitOn(a, i, world) {
+    const { t, who: id } = a, d = a.dur ?? 0.4, W = worldSets[world], col = W.colliders.find(c => c.id === a.on), lm = W.landmarks?.[a.on];
+    const c = col ? [(col.x0 + col.x1) / 2, (col.z0 + col.z1) / 2] : lm?.at ? [lm.at[0] + origin[world][0], lm.at[1] + origin[world][2]] : fail(`beat ${i}: sit on "${a.on}": no collider or landmark of that id in ${world}`);
+    const top = bible.props?.[a.on]?.seat ?? lm?.seat ?? bible.props?.[a.on]?.height_m ?? col?.h ?? fail(`beat ${i}: sit on "${a.on}": no seat height`);
+    const ch = tl.characters[id], u = studM(ch.height_m), lw = (BODIES[ch.look?.body] ?? BODIES.normal).lw;   // shortcut: an outfit's body is only known in the browser, so it sits as 'normal' (thigh off by <= 1.5 cm); give look.body to be exact
+    const p = { ...POSES.body.sit, pelvisY: top / u + 0.495 * lw }, from = pos[id].p, ry = a.rotY ?? pos[id].rotY, tp = (T[`${id}.pos`] ||= []);
+    seated[id] = { from, rotY: pos[id].rotY };
+    step(tp, { t, v: [from[0], 0, from[1]], e: 'inOutCubic' }, { t: t + d, v: [c[0], 0, c[1]], e: 'hold' }); pos[id].p = c;
+    if (ry !== pos[id].rotY) { turnTo(T, id, ry, t, d); pos[id].rotY = ry; }
+    setStance(id, 'sit', t, d, p); armPose(T, id, 'L', 'lap', t); armPose(T, id, 'R', 'lap', t);
+  }
+  function standUp(id, t) {   // back to where they stood before sitting
+    const s = seated[id], tp = T[`${id}.pos`]; delete seated[id];
+    step(tp, { t, v: [pos[id].p[0], 0, pos[id].p[1]], e: 'inOutCubic' }, { t: t + 0.4, v: [s.from[0], 0, s.from[1]], e: 'hold' }); pos[id].p = s.from;
+    armPose(T, id, 'L', 'down', t); armPose(T, id, 'R', 'down', t);
+  }
   function hide(a, i, world) {
     const { t, who: id } = a, ch = tl.characters[id], cols = worldSets[world].colliders.filter(c => c.id === a.behind); if (!cols.length) fail(`beat ${i}: hide: no cover "${a.behind}" in world ${world}`);
     const x0 = Math.min(...cols.map(c => c.x0)), x1 = Math.max(...cols.map(c => c.x1)), z0 = Math.min(...cols.map(c => c.z0)), z1 = Math.max(...cols.map(c => c.z1)), h = Math.min(...cols.map(c => c.h));
@@ -294,6 +311,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     if (a.follow) e.follow = a.follow;
     tl.effects.push(e); if (a.kind === 'sparkle') tl.sfx.push({ t: a.t, kind: 'sparkle', gain: 0.5 }); if (a.kind === 'hearts') tl.sfx.push({ t: a.t, kind: 'pop', gain: 0.5 }); if (a.kind === 'poof') tl.sfx.push({ t: a.t, kind: 'poof', gain: 0.6 });
   }
+  function litKey(id, t, v, dur) { const k = ((tl.props[id] ||= { kind: id, size_m: bible.props[id].size_m, stages: [] }).lit ||= []), to = Math.max(0, Math.min(1, +v)), from = sampleTrack(k, t) ?? to; k.push(...(dur > 0 ? [{ t, v: from }, { t: t + dur, v: to }] : [{ t, v: to }])); k.sort((x, y) => x.t - y.t); }
   function stage(id, st) { const p = (tl.props[id] ||= { kind: id, size_m: bible.props[id].size_m, stages: [] }); p.stages.push(st); p.stages.sort((x, y) => x.t0 - y.t0); }
   function propPoint(id, t) {   // where the prop is at time t (resolved through rigs in node)
     const B = makeBoxes(tl, worldSets); return B.propAt(id, t);
@@ -317,18 +335,44 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
 }
 
 // ---- build per-world sets once, then solve cameras shot by shot
+// Caption chunks from voice lines [{text, end, words:[{word,start,end}]}]: 1-3 words; a keyword is coloured, the same colour every time it is said; a chunk with no keyword has key null (no accent).
+export function captionChunks(L, keysOf = [], palette) {
+  const KEYC = palette || ['#ffd21f', '#3fd04b', '#ff5fb0', '#39a7ff'], out = [];
+  const FW = new Set("the a an and or but to of in on at for with from by as is was it its his her their my our your you i he she they we that this then so not no".split(' '));   // a chunk never ends on one of these: "AND YOU / INSIDE BEFORE" reads badly
+  const KEYS = [...new Set(L.flatMap(ln => (ln.words || []).map(w => strip(w.word))).filter(w => keysOf.includes(w)))];   // story order: a keyword keeps one colour for the whole film
+  // the voice timing carries bare words: copy the script's trailing punctuation onto copies of the words so a chunk can end at a clause (timing stays untouched)
+  const punct = ln => { const toks = (ln.text || '').split(/\s+/).filter(Boolean), norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, ''); let j = 0;
+    return ln.words.map(w => { let word = w.word; for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:\u2026]+$/); if (m && !/[.,?!;:\u2026]$/.test(word)) word += m[0]; j = q + 1; break; } return { ...w, word }; }); };
+  for (const [li, ln] of L.entries()) { const W = punct(ln); let k = 0;
+    const brk = j => j + 1 >= W.length || /[.,?!;:\u2026]$/.test(W[j].word) || W[j + 1].start - W[j].end > 0.35;   // a chunk ends after punctuation or before a pause over 0.35 s
+    while (k < W.length) { let n = 1; if (!brk(k)) n = 2;
+      while (n < 3 && !brk(k + n - 1) && FW.has(strip(W[k + n - 1].word))) n++;   // extend over trailing function words (up to 3 words)
+      const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : Math.min(ln.end + 1.0, L[li + 1]?.words?.[0] ? L[li + 1].words[0].start : 1e9),   // the last chunk of a line stays up through the pause that follows (up to 1 s), so a silent action never looks like a missing caption
+         key = grp.findIndex(w => keysOf.includes(strip(w.word)));
+      out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: KEYC[KEYS.indexOf(strip(grp[key].word)) % KEYC.length] }) }); k += n; } }
+  return out;
+}
 export const solveCameras = (tl, worldSets) => compileCameras(tl, s => ({ lanes: worldSets[s.world].lanes, colliders: worldSets[s.world].colliders }), worldSets);
 
-// Put every caption where no head is: tries lower third first, then the bottom edge, then the top; written into hud items as `y` (fraction of frame height from the top).
+// Put every caption where no subject is (heads, hands, props): tries lower third first, then the bottom edge, then the top; written into hud items as `y` (fraction of frame height from the top).
+// Returns CAPTION_COVERS_SUBJECT warnings for captions that cover a subject in every band.
 export function placeCaptions(tl, worldSets) {
-  const B = makeBoxes(tl, worldSets, true), cands = [0.70, 0.78, 0.62, 0.86, 0.24, 0.16];
+  const B = makeBoxes(tl, worldSets, true), cands = [0.70, 0.78, 0.62, 0.86, 0.24, 0.16], warns = [];
+  const ptBox = (p, r) => ({ min: { x: p[0] - r, y: p[1] - r, z: p[2] - r }, max: { x: p[0] + r, y: p[1] + r, z: p[2] + r } });
+  const memo = new Map(), subjects = f => memo.get(f) || memo.set(f, subjectsAt(f)).get(f);
+  const subjectsAt = f => { const t = f / tl.fps, out = [];   // [{what, box}] of everything a caption must not sit on at frame f
+    for (const [id, e] of Object.entries(B.at(f))) { if (e.landmark) continue; out.push({ what: `${id} face`, box: e.head }); for (const socket of ['handL', 'handR']) out.push({ what: `${id} ${socket}`, box: ptBox(B.resolveAt({ char: id, socket }, t), 0.08) }); }
+    for (const [id, p] of Object.entries(tl.props || {})) if (p.stages?.length) out.push({ what: id, box: ptBox(B.propAt(id, t), (p.size_m || 0.3) / 2) });
+    return out; };
   for (const cap of tl.hud.filter(h => h.kind === 'caption')) {
-    let best = null, bestScore = 1e9;
-    for (const y of cands) { let hits = 0, n = 0; for (let t = cap.t0; t <= cap.t1 + 1e-6; t += 1 / 6) { const f = Math.min(Math.round(t * tl.fps), tl.shots.at(-1).f1), k = tl.tracks['cam.pos'] && sampleCamFor(tl, f); if (!k) continue; n++;
-        const c = camFrameOf(k), yc = 1 - 2 * y; for (const [id, e] of Object.entries(B.at(f))) { if (e.landmark) continue; const hb = screenBoxOf(c, e.head); if (hb && hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.x1 > -1 && hb.x0 < 1) hits++; } }
-      const score = hits * 10 + cands.indexOf(y); if (score < bestScore) { bestScore = score; best = y; } }
+    let best = null, bestScore = 1e9, bestHit = null;
+    for (const y of cands) { let hits = 0, hit = null; for (let t = cap.t0; t <= cap.t1 + 1e-6; t += 1 / 6) { const f = Math.min(Math.round(t * tl.fps), tl.shots.at(-1).f1), k = tl.tracks['cam.pos'] && sampleCamFor(tl, f); if (!k) continue;
+        const c = camFrameOf(k), yc = 1 - 2 * y; for (const s of subjects(f)) { const hb = screenBoxOf(c, s.box); if (hb && hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.x1 > -1 && hb.x0 < 1) { hits++; hit ||= s.what; } } }
+      const score = hits * 10 + cands.indexOf(y); if (score < bestScore) { bestScore = score; best = y; bestHit = hit; } }
     cap.y = best;
+    if (bestHit) warns.push({ rule: 'CAPTION_COVERS_SUBJECT', msg: `caption "${cap.text}" at ${cap.t0.toFixed(2)} s covers ${bestHit} in every band (best y ${best})` });
   }
+  return warns;
 }
 import { sampleCamera } from './timeline.js'; import { camFrame, screenBox, corners } from './camera.js';
 const sampleCamFor = (tl, f) => sampleCamera(tl, f / tl.fps), camFrameOf = k => camFrame(k.pos, k.target, k.fov);

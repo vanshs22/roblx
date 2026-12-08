@@ -1,0 +1,1264 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "cafe": {
+   "set": "cafe_in",
+   "mood": "night",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "cafe",
+   "newWorld": true,
+   "mood": "night",
+   "place": {
+    "mina": {
+     "at": [
+      0.8,
+      -2.6
+     ],
+     "rotY": 0
+    },
+    "dev": {
+     "at": [
+      4.3,
+      2.6
+     ],
+     "rotY": -1.57
+    }
+   },
+   "ir": {
+    "loc": "the cafe at four, rain on the window",
+    "purpose": "hook: the regular walks in, the barista is already ready",
+    "chars": "Dev comes in with the door chime; Mina waves, ready"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "start",
+     "gain": 0.9
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "mina",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "dev",
+     "to": [
+      3.4,
+      -1.5
+     ],
+     "at": "w:Dev",
+     "speed": 1.7
+    },
+    {
+     "act": "lookat",
+     "who": "mina",
+     "at": "dev",
+     "at_t": "w:Dev"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mina",
+     "at": "w:orders",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "shock",
+     "at": "w:Except"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "mina",
+     "at": "w:Except",
+     "dur": 0.6,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: the door chimes and the barista waves before he is even in",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap onto her ready smile"
+    },
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Dev",
+     "purpose": "new place: a warm cafe, rain light on the window, Dev walks in",
+     "newPlace": true,
+     "lens": 30,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     },
+     "why": "high wide: the whole cafe and its window"
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:orders",
+     "purpose": "she puffs up: she knows what he orders",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Except",
+     "purpose": "her smile stops: except today",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the hook question"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "rule: she knows his order by heart",
+    "chars": "Mina picks the cup up off the counter; Dev arrives and nods"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "dev",
+     "to": [
+      1.7,
+      -1.6
+     ],
+     "at": "start",
+     "speed": 1.6
+    },
+    {
+     "act": "event",
+     "ev": "pickup",
+     "who": "mina",
+     "prop": "cup",
+     "side": "R",
+     "at": "start",
+     "shots": false
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 0,
+     "at": "t:1.8",
+     "dur": 0.3
+    },
+    {
+     "act": "arm",
+     "who": "mina",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:ready"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "mina",
+     "at": "w:door",
+     "apex_m": 0.08,
+     "dur": 0.4
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "cup"
+     },
+     "at_t": "w:ready",
+     "dur": 0.9,
+     "count": 8,
+     "size": 0.08
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dev",
+     "at": "w:marshmallows"
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "happy",
+     "at": "w:marshmallows"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "mina",
+     "at": "w:closes"
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "smile",
+     "at": "w:closes"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she turns and lifts his cup off the counter",
+     "cover": true,
+     "back": true,
+     "lens": 62,
+     "foreground": [
+      "cup"
+     ]
+    },
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:marshmallows",
+     "purpose": "Dev reaches the counter and nods: the usual",
+     "cover": true
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:ready",
+     "purpose": "detail insert: the cocoa cup in her hand",
+     "crop": true,
+     "insert": true,
+     "foreground": [
+      "cup"
+     ],
+     "lens": 55,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:closes",
+     "purpose": "she nods back, cup ready",
+     "crop": true,
+     "foreground": [
+      "cup"
+     ],
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: her nod lands"
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "want: she is proud of her speed, even with a cold",
+    "chars": "Mina sniffs, holds the cup out proud; a timer badge"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "mina",
+     "at": "t:0.3"
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "worried",
+     "at": "t:0.3"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mina",
+     "at": "w:proud",
+     "side": "L",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "smile",
+     "at": "w:proud"
+    },
+    {
+     "act": "badge",
+     "label": "Ready in",
+     "value": "5 SEC",
+     "at": "w:Five",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "w:Five",
+     "gain": 0.6
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dev",
+     "at": "w:Five"
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "happy",
+     "at": "w:Five"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she sniffs: she has a cold (clue)",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:but",
+     "purpose": "proud: she holds the cup out",
+     "crop": true,
+     "lens": 65,
+     "foreground": [
+      "cup"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Five",
+     "purpose": "five seconds: Dev nods, impressed",
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "cafe",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "crisis: he orders something new",
+    "chars": "Dev points at the menu board; Mina freezes"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "dev",
+     "at": "start",
+     "side": "R",
+     "face": "smile",
+     "dur": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "mina",
+     "at": "w:lemon"
+    },
+    {
+     "act": "flash",
+     "at": "w:lemon",
+     "dur": 0.25,
+     "alpha": 0.4,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "shake",
+     "at": "w:lemon",
+     "dur": 0.3,
+     "amp": 0.008
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "he points up at the menu",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:lemon",
+     "purpose": "lemon tea? her eyes go wide",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the order changed"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "try 1: she does not know where anything is",
+    "chars": "Mina thinks, spins to the counter and back"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "mina",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 3.14,
+     "at": "w:We",
+     "dur": 0.3
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 0,
+     "at": "t:1.65",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "worried",
+     "at": "w:Do"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "mina",
+     "at": "w:lemons",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "try 1: she thinks hard, cup still in hand",
+     "crop": true,
+     "lens": 65,
+     "foreground": [
+      "cup"
+     ]
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:We",
+     "purpose": "she spins to the counter: tea, yes",
+     "cover": true,
+     "back": true,
+     "lens": 62,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:Do",
+     "purpose": "back to him: lemons?",
+     "crop": true,
+     "lens": 65
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "try 2: the clock; she dives under the counter, nothing",
+    "chars": "Mina trembles, crouches behind the counter, pops up empty-handed"
+   },
+   "do": [
+    {
+     "act": "badge",
+     "label": "Tea",
+     "value": "0:03",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "mina",
+     "at": "start",
+     "dur": 0.8
+    },
+    {
+     "act": "vignette",
+     "at": "start",
+     "dur": 1.2,
+     "alpha": 0.45
+    },
+    {
+     "act": "sfx",
+     "kind": "heartbeat",
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 3.14,
+     "at": "w:checked",
+     "dur": 0.25
+    },
+    {
+     "act": "stance",
+     "who": "mina",
+     "pose": "crouch",
+     "at": "w:checked",
+     "dur": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "rustle",
+     "at": "w:counter",
+     "gain": 0.6
+    },
+    {
+     "act": "stance",
+     "who": "mina",
+     "pose": "stand",
+     "at": "t:2.55",
+     "dur": 0.25
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 0,
+     "at": "t:2.55",
+     "dur": 0.25
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "worried",
+     "at": "w:No"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "mina",
+     "at": "w:lemons",
+     "dur": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "try 2: three seconds, her hands shake",
+     "crop": true,
+     "lens": 65,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:checked",
+     "purpose": "she ducks under the counter",
+     "cover": true,
+     "back": true,
+     "lens": 62
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:No",
+     "purpose": "she pops up: no lemons",
+     "crop": true,
+     "lens": 65,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: empty hands"
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "cafe",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "try 3: she tries to apologise and sneezes on him",
+    "chars": "Dev waits; Mina opens her mouth and sneezes; Dev leans back"
+   },
+   "do": [
+    {
+     "act": "badge",
+     "label": "Tea",
+     "value": "0:02",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "dev",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "mina",
+     "at": "w:tried"
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "worried",
+     "at": "w:tried"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "mina",
+     "at": "w:sorry"
+    },
+    {
+     "act": "emote",
+     "kind": "cower",
+     "who": "mina",
+     "at": "w:sneezed",
+     "dur": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "dev",
+     "at": "w:sneezed",
+     "dur": 0.7
+    },
+    {
+     "act": "sfx",
+     "kind": "poof",
+     "at": "w:sneezed",
+     "gain": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "w:sneezed",
+     "dur": 0.2,
+     "alpha": 0.35
+    },
+    {
+     "act": "shake",
+     "at": "w:sneezed",
+     "dur": 0.3,
+     "amp": 0.01
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "two seconds: he waits, patient",
+     "cover": true
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:tried",
+     "purpose": "try 3: she tries to say sorry",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mina",
+      "dev"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:sneezed",
+     "purpose": "she sneezes right at him; he leans back",
+     "allowOverlap": true,
+     "lens": 40
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "cafe",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "turn: she panics and hands him the cocoa",
+    "chars": "Mina shoves the cup over; Dev takes it"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "mina",
+     "at": "start",
+     "dur": 0.5
+    },
+    {
+     "act": "arm",
+     "who": "mina",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:and"
+    },
+    {
+     "act": "speedlines",
+     "at": "w:and",
+     "dur": 0.6
+    },
+    {
+     "act": "arm",
+     "who": "dev",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:handed"
+    },
+    {
+     "act": "prop",
+     "id": "cup",
+     "at": "w:handed",
+     "parent": {
+      "char": "dev",
+      "socket": "handR"
+     }
+    },
+    {
+     "act": "emote",
+     "kind": "facepalm",
+     "who": "mina",
+     "at": "w:anyway",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she panics",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mina",
+      "dev"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "she pushes the cocoa across to him",
+     "allowOverlap": true,
+     "lens": 40,
+     "foreground": [
+      "cup"
+     ],
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the wrong drink, handed over"
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:anyway",
+     "purpose": "she covers her face: the cocoa, anyway",
+     "crop": true,
+     "lens": 65
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "cafe",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the counter",
+    "purpose": "payoff: the tea was for her cold",
+    "chars": "Dev laughs, points at her; Mina understands"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "dev",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "shock",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "dev",
+     "at": "w:tea",
+     "side": "L",
+     "face": "happy",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "happy",
+     "at": "w:cold"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "mina",
+     "at": "w:sound"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mina",
+     "at": "t:3.8",
+     "dur": 0.8
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "mina",
+      "y": 1.2
+     },
+     "at_t": "w:cold",
+     "dur": 1.6
+    },
+    {
+     "act": "walk",
+     "who": "dev",
+     "to": [
+      -3.4,
+      -1.45
+     ],
+     "at": "w:cold",
+     "speed": 2.5,
+     "spill": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dev",
+      "mina"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "two-shot: he laughs, cup in hand, she stares",
+     "allowOverlap": true,
+     "cover": true,
+     "foreground": [
+      "cup"
+     ]
+    },
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:tea",
+     "purpose": "the tea was for you",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the reframe"
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sound",
+     "purpose": "she gets it: he heard her cold",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:3.8",
+     "purpose": "she melts, hand on her heart",
+     "crop": true,
+     "lens": 65
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "table by the window",
+    "purpose": "answer: they share both at the window",
+    "chars": "Dev sits at the window table; Mina comes to stand beside him"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "dev",
+     "pose": "sit",
+     "at": "w:window",
+     "on": "chair",
+     "rotY": 0,
+     "dur": 0.5
+    },
+    {
+     "act": "walk",
+     "who": "mina",
+     "to": [
+      -2.6,
+      -0.95
+     ],
+     "at": "start",
+     "speed": 2.2
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "happy",
+     "at": "w:window"
+    },
+    {
+     "act": "face",
+     "who": "mina",
+     "v": "happy",
+     "at": "w:both"
+    },
+    {
+     "act": "turn",
+     "who": "mina",
+     "to": 0,
+     "at": "t:2.3",
+     "dur": 0.3
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dev",
+     "at": "w:both"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he reaches the table by the rainy window and sits",
+     "cover": true,
+     "back": true,
+     "lens": 45,
+     "profile": true,
+     "why": "from behind: we follow him to the window seat"
+    },
+    {
+     "subjects": [
+      "dev",
+      "mina"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:we",
+     "purpose": "he sits by the window, she stands beside him",
+     "allowOverlap": true,
+     "cover": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "cafe",
+   "place": {},
+   "ir": {
+    "loc": "table by the window",
+    "purpose": "button: tomorrow she will have both of his orders ready",
+    "chars": "Mina proud, Dev nods; closing two-shot",
+    "not_literal": [
+     "have"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mina",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dev",
+     "at": "w:orders"
+    },
+    {
+     "act": "face",
+     "who": "dev",
+     "v": "happy",
+     "at": "w:orders"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "dev",
+      "y": 1.2
+     },
+     "at_t": "w:closes",
+     "dur": 1.6
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mina"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "tomorrow, both ready",
+     "crop": true,
+     "lens": 60
+    },
+    {
+     "subjects": [
+      "dev"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:orders",
+     "purpose": "he nods: both his orders",
+     "crop": true,
+     "foreground": [
+      "cup"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "dev",
+      "mina"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:door",
+     "purpose": "closing two-shot: the two of them by the rainy window, before the door closes",
+     "hold": true,
+     "allowOverlap": true,
+     "cover": true
+    }
+   ]
+  }
+ ]
+}

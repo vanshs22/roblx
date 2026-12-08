@@ -64,7 +64,7 @@ function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
   return { pos, target: [...A], fov, d, sb: screenBox(cf, pts) };
 }
 
-const faceAngleDeg = (facing, headC, camPos) => { const v = norm([camPos[0] - headC[0], 0, camPos[2] - headC[2]]); return (Math.acos(clamp(facing[0] * v[0] + facing[1] * v[2], -1, 1)) * 180) / Math.PI; };
+export const faceAngleDeg = (facing, headC, camPos) => { const v = norm([camPos[0] - headC[0], 0, camPos[2] - headC[2]]); return (Math.acos(clamp(facing[0] * v[0] + facing[1] * v[2], -1, 1)) * 180) / Math.PI; };
 
 function segBoxHit(a, b, mn, mx) {   // segment a->b against AABB (slab test)
   let t0 = 0, t1 = 1;

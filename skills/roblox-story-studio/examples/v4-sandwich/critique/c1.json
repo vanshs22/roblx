@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "size_run",
+   "msg": "three face shots in a row ending at b4s1: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "size_run",
+   "msg": "three medium shots in a row ending at b9s1: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "10 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [],
+  "payoff_at": 0.77,
+  "peaks": 2,
+  "shots": 31,
+  "cuts_per_10s": 7.1,
+  "mean_shot": 1.41,
+  "devices": {
+   "snap": 4,
+   "cut": 23,
+   "push": 3,
+   "recut": 1
+  },
+  "fx": 4,
+  "snap_punch": 4,
+  "plain_run": 10,
+  "solo_share": 0.87,
+  "unflagged_crowd": 0,
+  "moving_share": 1
+ }
+}

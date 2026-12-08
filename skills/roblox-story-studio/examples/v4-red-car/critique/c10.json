@@ -1,0 +1,178 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 5.1 cm in one frame (2 frames from 0.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 0.07,
+   "cm": 5.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 3.2 cm in one frame (2 frames from 0.70 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 0.7,
+   "cm": 3.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 5.3 cm in one frame (2 frames from 12.50 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 12.5,
+   "cm": 5.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 3.8 cm in one frame (2 frames from 13.03 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 13.03,
+   "cm": 3.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 3.7 cm in one frame (3 frames from 15.10 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 15.1,
+   "cm": 3.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 11.0 cm in one frame (4 frames from 20.30 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 20.3,
+   "cm": 11
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 8.4 cm in one frame (5 frames from 21.63 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 21.63,
+   "cm": 8.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 11.3 cm in one frame (5 frames from 25.00 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 25,
+   "cm": 11.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 7.1 cm in one frame (6 frames from 25.50 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 25.5,
+   "cm": 7.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 31.7 cm in one frame (1 frames from 25.77 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 25.77,
+   "cm": 31.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "sam's planted foot slides 6.9 cm in one frame (7 frames from 20.40 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "sam",
+   "t": 20.4,
+   "cm": 6.9
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "sam's planted foot slides 14.5 cm in one frame (6 frames from 32.17 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "sam",
+   "t": 32.17,
+   "cm": 14.5
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "pru's planted foot slides 6.6 cm in one frame (2 frames from 25.50 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "pru",
+   "t": 25.5,
+   "cm": 6.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "pru's planted foot slides 4.4 cm in one frame (2 frames from 26.13 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "pru",
+   "t": 26.13,
+   "cm": 4.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "pru's planted foot slides 6.8 cm in one frame (5 frames from 26.30 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "pru",
+   "t": 26.3,
+   "cm": 6.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "pru's planted foot slides 2.2 cm in one frame (1 frames from 26.63 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "pru",
+   "t": 26.63,
+   "cm": 2.2
+  },
+  {
+   "rule": "CONTACT",
+   "msg": "sam's handR is 0.29 m from the grip point during the hold at 4.83 s (max 0.15 m)",
+   "who": "sam",
+   "t": 4.83,
+   "miss_m": 0.289
+  },
+  {
+   "rule": "CONTACT",
+   "msg": "sam's handR is 0.23 m from the grip point during the hold at 29.36 s (max 0.15 m)",
+   "who": "sam",
+   "t": 29.36,
+   "miss_m": 0.231
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "rae": {
+    "episodes": 10,
+    "worst": {
+     "t": 25.77,
+     "cm": 31.7
+    }
+   },
+   "sam": {
+    "episodes": 2,
+    "worst": {
+     "t": 32.23,
+     "cm": 14.5
+    }
+   },
+   "pru": {
+    "episodes": 4,
+    "worst": {
+     "t": 26.37,
+     "cm": 6.8
+    }
+   }
+  },
+  "pace": [
+   1.38,
+   1.29,
+   1.65,
+   1.06,
+   1.38,
+   1.02,
+   1.77,
+   0.89,
+   1.72
+  ],
+  "gait": {
+   "rae:walk": 0.87,
+   "rae:run": 1.67,
+   "pru:walk": 1.18
+  },
+  "contact": {
+   "n": 2,
+   "worst_m": 0.289
+  }
+ }
+}

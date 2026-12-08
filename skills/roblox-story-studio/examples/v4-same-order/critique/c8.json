@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b7s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the mina-dev line (b6s2 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the mina-dev line (b7s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the dev-mina line (b7s2 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s2",
+   "rule": "AXIS",
+   "msg": "camera crosses the dev-mina line (b8s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "cafe has 6 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "cafe: 0 place-detail-person sequences (want 2, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "FACING",
+   "msg": "mina is 173 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "FACE_READ",
+   "msg": "mina's head is 8 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b2s1",
+   "rule": "FACE_READ",
+   "msg": "mina's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "FACING",
+   "msg": "mina is 121 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "FACING",
+   "msg": "mina is 166 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b10s0",
+   "rule": "FACE_READ",
+   "msg": "mina's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "door is spoken at 9.0 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "counter is spoken at 24.9 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b10s2",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "door is spoken at 46.1 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "JUMP_CUT",
+   "msg": "same subject (mina) and size (face) as b1s3, camera turns only 1 deg: change the size or angle (25 deg+), or put a snap/effect on the cut"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 4,
+  "screendir": 0,
+  "face_share": 0.22,
+  "wide_share": 0.12,
+  "rhythm": [
+   1.47,
+   1.44
+  ],
+  "layers": 2,
+  "life": {
+   "cafe": 6
+  },
+  "detail": {
+   "cafe": 0
+  },
+  "facing": 3,
+  "face_read": 3,
+  "named": 3,
+  "two_shot": 0,
+  "min_shot": 0,
+  "jump_cut": 1,
+  "time_pressure": 0
+ }
+}

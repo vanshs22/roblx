@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b8s1",
+   "rule": "SIZE_DOWNGRADE",
+   "msg": "written size medium was compiled as full (no crop:true): add crop:true to get the medium shot, or write full",
+   "frame": 888
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "PRESENCE: no solved camera or no rigs"
+  ],
+  "presence": 0,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 1
+ }
+}

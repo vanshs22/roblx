@@ -30,7 +30,10 @@ export const MOODS = {
   day:      { key: [0xfff0dc, 0.35], sky: 'sky_day',    az: 0.6, el: 52, sun: 0xfff1dc, sunI: 2.8, hemi: [0xbfd8ff, 0x7a8f5a, 0.7], env: 0.9, fog: [0xbcd6f0, 45, 170], exposure: 1.0, glow: 0, lamps: 0, rim: [0xfff0d0, 1.3] },
   golden:   { sky: 'sky_sunset', az: 0.9, el: 14, sun: 0xffb060, sunI: 3.4, hemi: [0xffd9a8, 0x6b6a45, 0.55], env: 0.9, fog: [0xf0c8a0, 35, 150], exposure: 0.95, glow: 0.2, lamps: 0.1, rim: [0xffc890, 1.8] },
   dusk:     { sky: 'sky_sunset', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.6], env: 0.6, fog: [0x7d6a8a, 25, 110], exposure: 1.0, key: [0xffe2c4, 0.8], glow: 0.8, lamps: 0.6, rim: [0xb8a0ff, 1.8] },
-  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 1.0], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.15, key: [0xffe2c4, 0.9], glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2] },
+  dusk_town: { sky: 'sky_clear', az: 0.9, el: 4, sun: 0xff8a60, sunI: 1.4, hemi: [0x8a8fc8, 0x3d3a4f, 0.6], env: 0.5, bg: 0.45, fog: [0x7d6a8a, 25, 110], exposure: 1.0, key: [0xffe2c4, 0.8], glow: 0.8, lamps: 0.6, rim: [0xb8a0ff, 1.8] },   // dusk light under a pure sky (no city on the horizon), for blocky towns
+  night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 1.0], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.15, key: [0xffe2c4, 0.9], glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2],
+              // a night set built as an interior (set mood 'interior'): no sun through the open front, low cool ambient, cool window light; practicals (lamps, a lit lantern) carry the warm light, the rim keeps skin readable
+              inside: { sunI: 0.12, sun: 0x7f98ff, hemi: [0x3a4a78, 0x16120e, 0.12], env: 0.04, exposure: 0.92, key: [0xffc890, 2.6, 'spot'], rim: [0xa8c0ff, 2.6], lamps: 0.5, dim: 0.6, window: 6, hideBackground: true, bgColor: 0x070a12 } },
   horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x3c4f8a, 0x141a30, 0.85], env: 0.5, fog: [0x0a1022, 12, 70], exposure: 1.2, key: [0xffe2c4, 1.0], glow: 0.5, lamps: 0.5, bg: 0.28, dim: 0.55, rim: [0x6f9bff, 2.8] },   // cold, dark, lamps are islands of warm light
   interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6] },
 };
@@ -179,11 +182,33 @@ export function makeLoaf(size_m = 0.4) {   // a warm bread loaf: rounded body, t
   for (const x of [-0.22, 0, 0.22]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.2), score); m.position.set(x, 0.27, 0); m.rotation.y = 0.6; g.add(m); }
   g.scale.setScalar(size_m / 1.1); return g;
 }
-export function makeLantern(size_m = 0.4) {
+// Small hand props (fxrender picks by prop id). size_m = the longest side. Unknown ids get a neutral box, never a crown.
+const handBox = (name, [w, h, d], parts) => { const g = new THREE.Group(); for (const [pw, ph, pd, col, x, y, z, n] of parts) { const m = mesh(new THREE.BoxGeometry(pw * w, ph * h, pd * d), M(col, { roughness: 0.6 }), g, x * w, y * h, z * d); m.name = n || name; } g.name = name; g.userData.size_m = Math.max(w, h, d); return g; };
+export function makeProp(id, size_m, p = {}) {
+  const k = size_m ? size_m / ({ lunchbox: 0.28, book: 0.24, cup: 0.12, sandwich: 0.12, wrapper: 0.14 }[id] ?? 0.2) : 1;
+  if (id === 'crown') return makeCrown(size_m); if (id === 'lantern') return makeLantern(size_m); if (id === 'hat') return makeHat(size_m); if (id === 'loaf') return makeLoaf(size_m);
+  if (id === 'lunchbox') { const g = handBox('lunchbox', [0.28 * k, 0.2 * k, 0.1 * k], [[1, 0.78, 1, p.color ?? 0xc8322a, 0, 0.39, 0], [1.04, 0.22, 1.04, 0xf08070, 0, 0.89, 0, 'lid']]);
+    const h = mesh(new THREE.TorusGeometry(0.05 * k, 0.008 * k, 6, 12, Math.PI), M(0x2a2a2a), g, 0, 0.2 * k, 0); h.name = 'handle'; return g; }
+  if (id === 'book') return handBox('book', [0.24 * k, 0.03 * k, 0.17 * k], [[1, 1, 1, p.color ?? 0x2f5aa8, 0, 0.5, 0], [0.96, 0.8, 0.96, 0xf2ece0, 0.03, 0.5, 0, 'pages']]);
+  if (id === 'cup') { const g = new THREE.Group(); g.name = 'cup'; cyl(0.035 * k, 0.045 * k, 0.12 * k, M(p.color ?? 0xf2ece0, { roughness: 0.35 }), g, 0, 0.06 * k, 0, 16).name = 'cup'; g.userData.size_m = 0.12 * k; return g; }
+  if (id === 'sandwich') return handBox('sandwich', [0.12 * k, 0.04 * k, 0.12 * k], [[1, 0.3, 1, 0xe8c27a, 0, 0.15, 0], [1.02, 0.4, 1.02, 0x6aa84f, 0, 0.5, 0, 'filling'], [1, 0.3, 1, 0xe8c27a, 0, 0.85, 0]]);
+  if (id === 'wrapper') return handBox('wrapper', [0.14 * k, 0.01 * k, 0.1 * k], [[1, 1, 1, p.color ?? 0xd8dce0, 0, 0.5, 0]]);
+  const s = size_m ?? 0.2; return handBox('box', [s, s * 0.7, s * 0.7], [[1, 1, 1, p.color ?? 0x9a8a78, 0, 0.5, 0]]);   // shortcut: one neutral box for any unknown id; add a maker when a story needs the real shape
+}
+export const LANTERN_MAX_E = 4;   // most light (intensity / d^decay) the practical may put on the nearest face
+export function makeLantern(size_m = 0.4) {   // userData.setLit(v): v in 0..1 drives glass, flame and light; undefined keeps the always-on legacy look
   const g = new THREE.Group(), s = size_m, iron = new THREE.MeshStandardMaterial({ color: 0x1d1a18, roughness: 0.6, metalness: 0.5 }), glow = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 2.4 });
-  mesh(new THREE.BoxGeometry(s * 0.5, s * 0.1, s * 0.5), iron, g, 0, s * 0.05, 0); mesh(new THREE.BoxGeometry(s * 0.34, s * 0.62, s * 0.34), glow, g, 0, s * 0.41, 0); mesh(new THREE.BoxGeometry(s * 0.5, s * 0.08, s * 0.5), iron, g, 0, s * 0.76, 0);
+  mesh(new THREE.BoxGeometry(s * 0.5, s * 0.1, s * 0.5), iron, g, 0, s * 0.05, 0); mesh(new THREE.BoxGeometry(s * 0.34, s * 0.62, s * 0.34), glow, g, 0, s * 0.41, 0, false); mesh(new THREE.BoxGeometry(s * 0.5, s * 0.08, s * 0.5), iron, g, 0, s * 0.76, 0);
   mesh(new THREE.TorusGeometry(s * 0.18, s * 0.025, 6, 12, Math.PI), iron, g, 0, s * 0.8, 0);
-  const L = new THREE.PointLight(0xffb84a, 16, 12, 1.4); L.position.set(0, s * 0.45, 0); g.add(L); g.userData.size_m = s; return g;
+  const fl = mesh(new THREE.ConeGeometry(s * 0.08, s * 0.26, 8), new THREE.MeshBasicMaterial({ color: 0xfff0b0, depthTest: false }), g, 0, s * 0.42, 0, false); fl.renderOrder = 2; fl.scale.setScalar(0.001);   // the flame shows through the glass
+  const L = new THREE.PointLight(0xffb84a, 16, 12, 1.4); L.position.set(0, s * 0.45, 0); g.add(L); g.userData.size_m = s;
+  const warm = new THREE.Color(0xffd08a), cold = new THREE.Color(0x6d767e);
+  // near: metres from the light to the closest face. The face never gets more than LANTERN_MAX_E, so a lantern held by the cheek lights it warm, not blown out
+  g.userData.setLit = (v, near = Infinity) => { if (v === undefined) return; v = Math.max(0, Math.min(1, v));
+    glow.color.copy(cold).lerp(warm, v); glow.emissive.setHex(0xff9a30); glow.emissiveIntensity = 1.1 * v; fl.scale.setScalar(Math.max(0.001, v));
+    L.color.setHex(0xffa850); L.decay = 1.3; L.intensity = v * Math.min(35, LANTERN_MAX_E * near ** L.decay); L.distance = 14; };   // a practical: lit at 1 it lights a room
+  g.userData.light = L;
+  return g;
 }
 // --- interior pieces
 P.room = (p, c) => {   // floor, back/left/right walls, ceiling-less so a camera can see in. [w,d,h]
@@ -201,10 +226,135 @@ P.shelf = (p, c) => { const [w] = p.size || [3], g = new THREE.Group(); bx(w, 2.
   for (const y of [0.45, 1.05, 1.65]) { bx(w - 0.1, 0.06, 0.52, M(0xa87a4a), g, 0, y, 0); for (let i = 0; i < Math.floor(w / 0.45); i++) bx(0.32, 0.2 + r() * 0.1, 0.3, M([0xd9a05b, 0xc27a3a, 0xe8c27a][i % 3]), g, -w / 2 + 0.3 + i * 0.45, y + 0.15, 0.04); }
   c.colliders.push({ id: 'shelf', x0: p.at[0] - w / 2, z0: p.at[1] - 0.3, x1: p.at[0] + w / 2, z1: p.at[1] + 0.3, h: 2.2 }); return g; };
 P.oven = (p, c) => { const g = new THREE.Group(); bx(2.2, 2.0, 1.2, M(0x555a60, { metalness: 0.4, roughness: 0.5 }), g, 0, 1.0, 0); const f = bx(1.4, 0.8, 0.1, new THREE.MeshStandardMaterial({ color: 0xff7a1a, emissive: 0xff6a00, emissiveIntensity: 1.2 }), g, 0, 1.0, 0.62); c.colliders.push({ id: 'oven', x0: p.at[0] - 1.1, z0: p.at[1] - 0.6, x1: p.at[0] + 1.1, z1: p.at[1] + 0.6, h: 2 }); return g; };
-P.hanglamp = (p, c) => { const g = new THREE.Group(), y = p.y || 2.6; cyl(0.02, 0.02, 3.2 - y + 0.2, M(0x222222), g, 0, (y + 3.4) / 2, 0, 4); const s = bx(0.5, 0.3, 0.5, new THREE.MeshStandardMaterial({ color: 0xffe6b0, emissive: 0xffc870, emissiveIntensity: 0 }), g, 0, y, 0); c.glow.push(s); if (c.lamps.length < 6) { const L = new THREE.PointLight(0xffcf8a, 0, 12, 1.5); L.position.set(0, y - 0.2, 0); g.add(L); c.lamps.push(L); } return g; };
+P.hanglamp = (p, c) => { const g = new THREE.Group(), y = p.y || 2.6; cyl(0.02, 0.02, 3.2 - y + 0.2, M(0x222222), g, 0, (y + 3.4) / 2, 0, 4); const s = bx(0.5, 0.3, 0.5, new THREE.MeshStandardMaterial({ color: 0xffe6b0, emissive: 0xffc870, emissiveIntensity: 0 }), g, 0, y, 0); c.glow.push(s); if (c.lamps.length < 6) { s.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffcf8a, 0, 12, 1.5); L.position.set(0, y - 0.2, 0); g.add(L); c.lamps.push(L); } return g; };
 P.table = (p, c) => { const [w, d] = p.size || [1.2, 1.2], g = new THREE.Group(); bx(w, 0.08, d, M(0xa87a4a), g, 0, 0.75, 0); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bx(0.08, 0.75, 0.08, M(0x7a4f2e), g, x * (w / 2 - 0.1), 0.375, z * (d / 2 - 0.1));
   c.colliders.push({ id: 'table', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2, x1: p.at[0] + w / 2, z1: p.at[1] + d / 2, h: 0.8 }); return g; };
-P.window = (p, c) => { const [w, h] = p.size || [1.6, 1.6], g = new THREE.Group(); bx(w + 0.2, h + 0.2, 0.12, M(0xffffff), g, 0, p.y || 1.8, 0); const gl = bx(w, h, 0.1, new THREE.MeshStandardMaterial({ color: 0xbfe2f5, emissive: 0xaad4ff, emissiveIntensity: 0.6, roughness: 0.1 }), g, 0, p.y || 1.8, 0.03); return g; };
+P.window = (p, c) => { const [w, h] = p.size || [1.6, 1.6], g = new THREE.Group(); bx(w + 0.2, h + 0.2, 0.12, M(0xffffff), g, 0, p.y || 1.8, 0); const gl = bx(w, h, 0.1, new THREE.MeshStandardMaterial({ color: 0xbfe2f5, emissive: 0xaad4ff, emissiveIntensity: 0.6, roughness: 0.1 }), g, 0, p.y || 1.8, 0.03);
+  const L = new THREE.PointLight(0x9fc0ff, 0, 8, 1.5); L.position.set(0, p.y || 1.8, 0.9); g.add(L); (c.winLights ||= []).push(L); return g; };   // cool light spilling in; mood.window sets it (0 by default)
+
+// --- real-world furniture and street kinds (set-realism.md "Engine gaps"). Origin on the floor, front faces +z, p.color = main colour, p.y lifts the whole piece (e.g. onto a counter at 1.05).
+const col = (c, id, p, hw, hd, h) => c.colliders.push({ id: p.id || id, x0: p.at[0] - hw, z0: p.at[1] - hd, x1: p.at[0] + hw, z1: p.at[1] + hd, h });
+const steel = (o = {}) => M(0x9aa0a8, { metalness: 0.7, roughness: 0.3, ...o }), glassM = () => new THREE.MeshStandardMaterial({ color: 0xcfe8f2, roughness: 0.1, transparent: true, opacity: 0.3, depthWrite: false });
+P.chair = (p, c) => {   // cafe chair: seat top at 0.47, back to 0.92; faces +z
+  const g = new THREE.Group(), wd = M(p.color ?? 0x9a6b3f, { roughness: 0.55 }), lg = M(0x4a3020, { roughness: 0.6 });
+  bx(0.46, 0.05, 0.46, wd, g, 0, 0.445, 0, 0.02).name = 'seat';
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bx(0.045, 0.42, 0.045, lg, g, x * 0.19, 0.21, z * 0.19, 0.01);
+  for (const x of [-0.19, 0.19]) bx(0.045, 0.45, 0.045, lg, g, x, 0.695, -0.2, 0.01);
+  bx(0.44, 0.2, 0.04, wd, g, 0, 0.8, -0.2, 0.015); col(c, 'chair', p, 0.23, 0.23, 0.92); return g;
+};
+P.stool = (p, c) => {   // bar stool: round seat top at 0.75, one post, foot ring, weighted base
+  const g = new THREE.Group(), mt = M(0x3a3d42, { metalness: 0.6, roughness: 0.35 });
+  cyl(0.2, 0.2, 0.03, mt, g, 0, 0.015, 0, 20); cyl(0.03, 0.03, 0.7, mt, g, 0, 0.36, 0, 10);
+  const ring = mesh(new THREE.TorusGeometry(0.15, 0.012, 6, 20), mt, g, 0, 0.3, 0); ring.rotation.x = Math.PI / 2;
+  cyl(0.18, 0.18, 0.06, M(p.color ?? 0xc0473a, { roughness: 0.5 }), g, 0, 0.72, 0, 20).name = 'seat'; col(c, 'stool', p, 0.2, 0.2, 0.75); return g;
+};
+P.round_table = (p, c) => {   // cafe table on a pedestal; p.size = top diameter (0.7 a 2-top, 0.9 a 4-top); top at 0.75
+  const g = new THREE.Group(), s = p.size || 0.7, mt = M(0x2f3236, { metalness: 0.5, roughness: 0.4 });
+  cyl(s / 2, s / 2, 0.04, M(p.color ?? 0xa87a4a, { roughness: 0.5 }), g, 0, 0.73, 0, 28).name = 'top';
+  cyl(0.04, 0.04, 0.68, mt, g, 0, 0.37, 0, 10); cyl(0.24, 0.22, 0.04, mt, g, 0, 0.02, 0, 20); col(c, 'table', p, s / 2, s / 2, 0.75); return g;
+};
+P.cafe_counter = (p, c) => {   // service counter, back against a wall: body to 1.0, stone top at 1.05 overhanging 0.2 at the front; p.size [w, d]
+  const [w, d] = p.size || [4.5, 0.7], g = new THREE.Group(), body = M(p.color ?? 0x2f5a6a, { roughness: 0.85 });
+  bx(w, 0.95, d, body, g, 0, 0.525, 0, 0.03); bx(w - 0.04, 0.05, d - 0.06, M(0x1f2a30), g, 0, 0.025, -0.02, 0.01);   // body + dark kick plinth
+  for (let x = -w / 2 + 0.3; x < w / 2 - 0.1; x += 0.3) bx(0.04, 0.8, 0.02, M(0x3e6e80, { roughness: 0.7 }), g, x, 0.5, d / 2 + 0.01, 0.008);   // vertical slats on the front
+  bx(w + 0.1, 0.05, d + 0.22, M(0xe8e0d0, { roughness: 0.35 }), g, 0, 1.025, 0.1, 0.02).name = 'top';
+  col(c, 'counter', p, w / 2, d / 2, 1.05); return g;
+};
+P.register = (p, c) => {   // till: base with cash drawer, keypad slope, tilted screen on a stem; sits on a counter (p.y)
+  const g = new THREE.Group(), m = M(p.color ?? 0x3a3d42, { roughness: 0.5 });
+  bx(0.4, 0.12, 0.35, m, g, 0, 0.06, 0, 0.02); bx(0.36, 0.01, 0.2, M(0x23252a), g, 0, 0.065, 0.18, 0.004);
+  const kp = bx(0.3, 0.03, 0.14, M(0xd8d4cc, { roughness: 0.6 }), g, 0, 0.13, 0.08, 0.01); kp.rotation.x = 0.25;
+  bx(0.04, 0.16, 0.04, m, g, 0, 0.2, -0.1, 0.01); const sc = bx(0.3, 0.2, 0.03, m, g, 0, 0.34, -0.1, 0.01); sc.rotation.x = -0.25;
+  const scr = bx(0.26, 0.16, 0.01, new THREE.MeshStandardMaterial({ color: 0x1c3a4a, emissive: 0x3a8ab0, emissiveIntensity: 0.6, roughness: 0.2 }), sc, 0, 0, 0.016, 0.004); scr.castShadow = false; return g;
+};
+P.espresso_machine = (p, c) => {   // two-group espresso machine: steel body 0.6 x 0.45 x 0.5, coloured side panels, group heads + handles, drip tray, cups on top
+  const g = new THREE.Group(), st = steel(), dk = M(0x23252a, { roughness: 0.5 }), acc = M(p.color ?? 0xb8322a, { roughness: 0.4, metalness: 0.2 });
+  bx(0.6, 0.06, 0.5, dk, g, 0, 0.03, 0, 0.015); bx(0.5, 0.39, 0.42, st, g, 0, 0.255, -0.04, 0.03);
+  for (const x of [-0.275, 0.275]) bx(0.05, 0.4, 0.46, acc, g, x, 0.26, -0.02, 0.02);
+  bx(0.6, 0.03, 0.5, st, g, 0, 0.465, 0, 0.01); bx(0.5, 0.02, 0.14, M(0x6a6e74, { metalness: 0.6, roughness: 0.4 }), g, 0, 0.065, 0.16, 0.005);   // cup tray on top, drip grate
+  for (const x of [-0.13, 0.13]) { cyl(0.045, 0.05, 0.06, st, g, x, 0.25, 0.2, 12); bx(0.03, 0.025, 0.14, dk, g, x, 0.215, 0.27, 0.01); }   // group heads + portafilter handles
+  for (const x of [-0.18, 0, 0.18]) cyl(0.035, 0.04, 0.08, M(0xf2ece0, { roughness: 0.4 }), g, x, 0.52, -0.05, 10);
+  const gauge = cyl(0.04, 0.04, 0.02, M(0xf2ece0), g, 0, 0.38, 0.17, 14); gauge.rotation.x = Math.PI / 2; return g;
+};
+P.pastry_case = (p, c) => {   // glass display case 1.2 x 0.5 x 0.6 on a counter: coloured base, glass box, two trays of pastries
+  const g = new THREE.Group(), w = 1.2, d = 0.5, r = rng(p.seed || 4), cols = [0xd9a05b, 0xc27a3a, 0xe8c27a, 0xd45a7a, 0x6b3a22, 0xf2e0b0];
+  bx(w, 0.12, d, M(p.color ?? 0x2f5a6a, { roughness: 0.8 }), g, 0, 0.06, 0, 0.02); bx(w, 0.03, d, steel(), g, 0, 0.585, 0, 0.01);
+  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bx(0.025, 0.45, 0.025, steel(), g, x * (w / 2 - 0.0125), 0.345, z * (d / 2 - 0.0125), 0.005);
+  bx(w - 0.03, 0.45, d - 0.03, glassM(), g, 0, 0.345, 0, 0.01).castShadow = false;
+  for (const y of [0.13, 0.35]) { bx(w - 0.08, 0.015, d - 0.08, M(0xe8e0d0, { roughness: 0.4 }), g, 0, y, 0, 0.005);
+    for (let i = 0; i < 7; i++) bx(0.11, 0.05 + r() * 0.03, 0.11, M(cols[(i + (y > 0.2 ? 3 : 0)) % cols.length], { roughness: 0.8 }), g, -w / 2 + 0.12 + i * 0.16, y + 0.04, (r() - 0.5) * 0.15, 0.02); }
+  return g;
+};
+P.menu_board = (p, c) => {   // dark board with chalk text; p.size [w, h], p.text lines split by '|'; origin at its bottom edge (set p.y, e.g. 1.9 above a counter)
+  const [w, h] = p.size || [1.4, 0.8], g = new THREE.Group(), lines = String(p.text || 'COFFEE|LATTE|TEA|CAKE').split('|');
+  let map = null; if (typeof document !== 'undefined') { const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512 * h / w); const x = cv.getContext('2d');
+    x.fillStyle = '#' + (p.color ?? 0x23302a).toString(16).padStart(6, '0'); x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#f3ecd8'; x.textBaseline = 'middle'; const fs = Math.min(cv.height / (lines.length + 0.6), 90); x.font = `bold ${fs | 0}px Arial`;
+    lines.forEach((l, i) => { x.textAlign = 'left'; x.fillText(l, 28, (i + 0.8) * fs); if (lines.length > 1) { x.textAlign = 'right'; x.fillText('$' + (2 + i), cv.width - 28, (i + 0.8) * fs); } });
+    map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; }
+  bx(w + 0.08, h + 0.08, 0.04, M(0x6b4a2b, { roughness: 0.6 }), g, 0, h / 2 + 0.04, 0, 0.015);
+  bx(w, h, 0.03, new THREE.MeshStandardMaterial({ map, color: map ? 0xffffff : (p.color ?? 0x23302a), roughness: 0.9 }), g, 0, h / 2 + 0.04, 0.012, 0.008); return g;
+};
+P.cup = (p, c) => {   // cup on a saucer, cup body r 0.04 h 0.09; p.s scales (vary sizes: one cup size everywhere looks fake)
+  const g = new THREE.Group(), s = p.s || 1, m = M(p.color ?? 0xf2ece0, { roughness: 0.35 });
+  cyl(0.07 * s, 0.075 * s, 0.01 * s, m, g, 0, 0.005 * s, 0, 18); cyl(0.034 * s, 0.042 * s, 0.09 * s, m, g, 0, 0.055 * s, 0, 16).name = 'cup';
+  cyl(0.037 * s, 0.037 * s, 0.004 * s, M(0x4a2a14, { roughness: 0.3 }), g, 0, 0.096 * s, 0, 16);
+  mesh(new THREE.TorusGeometry(0.022 * s, 0.006 * s, 6, 12), m, g, 0.048 * s, 0.058 * s, 0); return g;
+};
+P.plant_pot = (p, c) => {   // tapered pot with soil and a leafy crown; p.s scales (1 = 1.0 m tall floor plant)
+  const g = new THREE.Group(), s = p.s || 1, r = rng(p.seed || Math.floor(p.at[0] * 13 + p.at[1] * 7) || 9), greens = [0x3e8a32, 0x4f9d3a, 0x2f6a30];
+  cyl(0.14 * s, 0.19 * s, 0.38 * s, M(p.color ?? 0xc0643a, { roughness: 0.9 }), g, 0, 0.19 * s, 0, 18); cyl(0.2 * s, 0.2 * s, 0.04 * s, M(p.color ?? 0xc0643a, { roughness: 0.9 }), g, 0, 0.37 * s, 0, 18);
+  cyl(0.17 * s, 0.17 * s, 0.02 * s, M(0x3a2a1c), g, 0, 0.385 * s, 0, 16);
+  for (let i = 0; i < 6; i++) { const a = i * 1.05 + r(), k = i ? 0.12 + r() * 0.06 : 0; mesh(new THREE.IcosahedronGeometry((0.16 + r() * 0.06) * s, 0), M(greens[i % 3], { flatShading: true, roughness: 0.8 }), g, Math.cos(a) * k * s, (0.55 + (i ? r() * 0.25 : 0.32)) * s, Math.sin(a) * k * s); }
+  col(c, 'plant', p, 0.2 * s, 0.2 * s, s); return g;
+};
+P.pendant_lamp = (p, c) => {   // ceiling pendant: cord from p.ceil (3.2) to a dome shade whose rim hangs at p.hang (2.2); p.lit === false = a dark lamp with no light
+  const g = new THREE.Group(), hy = p.hang ?? 2.2, top = p.ceil ?? 3.2, sh = M(p.color ?? 0x2f5a6a, { roughness: 0.5, metalness: 0.2 });
+  cyl(0.006, 0.006, top - hy - 0.24, M(0x222222), g, 0, (top + hy + 0.24) / 2, 0, 4); cyl(0.04, 0.04, 0.05, sh, g, 0, hy + 0.235, 0, 10);
+  const shade = mesh(new THREE.CylinderGeometry(0.05, 0.2, 0.22, 20, 1, true), sh, g, 0, hy + 0.11, 0); shade.material.side = THREE.DoubleSide; shade.name = 'shade';
+  const bulb = mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshStandardMaterial({ color: 0xfff3c8, emissive: 0xffd27a, emissiveIntensity: 0, roughness: 0.4 }), g, 0, hy + 0.06, 0, false);
+  if (p.lit !== false) { c.glow.push(bulb); if (c.lamps.length < 6) { bulb.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffcf8a, 0, 10, 1.5); L.position.set(0, hy - 0.05, 0); g.add(L); c.lamps.push(L); } }
+  return g;
+};
+P.door = (p, c) => {   // interior door in a wall: frame, 0.9 x 2.0 slab with a glass panel, knob; a door mat 0.9 x 0.6 on the +z (inside) side unless p.mat === false
+  const g = new THREE.Group(), fr = M(0xe8e0d0, { roughness: 0.7 }), sl = M(p.color ?? 0x2f5a4a, { roughness: 0.6 });
+  bx(0.08, 2.08, 0.16, fr, g, -0.49, 1.04, 0, 0.015); bx(0.08, 2.08, 0.16, fr, g, 0.49, 1.04, 0, 0.015); bx(1.06, 0.08, 0.16, fr, g, 0, 2.04, 0, 0.015);
+  bx(0.9, 2.0, 0.05, sl, g, 0, 1.0, 0, 0.02).name = 'slab'; bx(0.5, 0.7, 0.06, new THREE.MeshStandardMaterial({ color: 0x9fc8e0, roughness: 0.1, emissive: 0xaad4ff, emissiveIntensity: 0.3 }), g, 0, 1.45, 0, 0.01);
+  for (const z of [-0.05, 0.05]) mesh(new THREE.SphereGeometry(0.035, 10, 8), M(0xd9b44a, { metalness: 0.8, roughness: 0.3 }), g, 0.34, 1.0, z);
+  if (p.mat !== false) bx(0.9, 0.02, 0.6, M(0x5a3a2a, { roughness: 1 }), g, 0, 0.01, 0.42, 0.005).name = 'mat';
+  return g;
+};
+P.car = (p, c) => {   // parked car 4.5 x 1.8 x 1.45 along x (front = +x): lower body + set-back cabin, dark glass, 4 wheels in arches, lights, plates, bumpers, mirrors
+  const g = new THREE.Group(), body = M(p.color ?? 0xc8322a, { roughness: 0.35, metalness: 0.3 }), dk = M(0x23252a, { roughness: 0.7 }), gl = M(0x1c2a3a, { roughness: 0.1, metalness: 0.3 });
+  bx(4.3, 0.55, 1.76, body, g, 0, 0.625, 0, 0.08); bx(4.1, 0.12, 1.7, dk, g, 0, 0.36, 0, 0.03);                                   // lower body + dark sill
+  bx(2.4, 0.55, 1.6, body, g, -0.25, 1.175, 0, 0.1);                                                                                  // cabin
+  const ws = bx(0.06, 0.46, 1.44, gl, g, 0.97, 1.16, 0, 0.02); ws.rotation.z = 0.5; const rw = bx(0.06, 0.44, 1.4, gl, g, -1.47, 1.16, 0, 0.02); rw.rotation.z = -0.45;   // windshield, rear glass
+  // driver door (front-left, -z side): a group hinged at its front edge (x 0.75); the front-left window and handle ride on it. Opens via tl.doors like a building door (applyDoors)
+  const hinge = new THREE.Group(); hinge.position.set(0.75, 0, -0.9); g.add(hinge); bx(1.0, 0.5, 0.02, body, hinge, -0.5, 0.65, 0, 0.008).name = 'car_door';
+  for (const z of [-0.805, 0.805]) { const dp = z < 0 ? hinge : g, ox = z < 0 ? -0.75 : 0, oz = z < 0 ? 0.9 : 0;   // parts on the door take the hinge-local frame
+    bx(0.95, 0.36, 0.02, gl, dp, 0.28 + ox, 1.19, z + oz, 0.01); bx(0.85, 0.36, 0.02, gl, g, -0.78, 1.19, z, 0.01);   // side windows
+    for (const x of [-0.25, 0.75]) bx(0.02, 0.5, 0.01, dk, g, x, 0.65, z * 1.1, 0.004); bx(0.14, 0.03, 0.02, M(0xc8ccd0, { metalness: 0.7, roughness: 0.3 }), dp, 0.55 + ox, 0.8, z * 1.1 + oz, 0.008);   // door lines + handles
+    bx(0.12, 0.08, 0.08, body, g, 0.75, 0.98, z * 1.04, 0.02); }                                                                     // side mirrors
+  for (const x of [-1.35, 1.35]) bx(0.9, 0.42, 1.8, dk, g, x, 0.53, 0, 0.12);                                                         // wheel arches
+  for (const x of [-1.35, 1.35]) for (const z of [-0.775, 0.775]) { const w = cyl(0.325, 0.325, 0.22, M(0x1a1b1e, { roughness: 0.9 }), g, x, 0.325, z, 20); w.rotation.x = Math.PI / 2; w.name = 'wheel'; const h = cyl(0.15, 0.15, 0.23, M(0xb8bcc2, { metalness: 0.7, roughness: 0.3 }), g, x, 0.325, z, 12); h.rotation.x = Math.PI / 2; }
+  for (const sx of [-1, 1]) { bx(0.14, 0.2, 1.78, dk, g, sx * 2.2, 0.42, 0, 0.05);                                                     // bumpers
+    bx(0.02, 0.11, 0.52, M(0xf2f0e8, { roughness: 0.6 }), g, sx * 2.275, 0.47, 0, 0.005).name = 'plate';
+    for (const z of [-0.62, 0.62]) bx(0.04, 0.12, 0.3, new THREE.MeshStandardMaterial({ color: sx > 0 ? 0xfff6d8 : 0xc0201a, emissive: sx > 0 ? 0xfff0c0 : 0xff2010, emissiveIntensity: sx > 0 ? 0.8 : 0.6, roughness: 0.3 }), g, sx * 2.16, 0.74, z, 0.015); }
+  { const r = p.rotY || 0, k = Math.cos(r), sn = Math.sin(r), W = (lx, lz) => [p.at[0] + lx * k + lz * sn, p.at[1] - lx * sn + lz * k], id = p.id ? `${p.id}_door` : 'car_door', o = W(0.25, -0.92), st = W(0.25, -1.52), hd = W(0.2, -0.95);   // interaction point on the door's outside face (set coords)
+    c.points[id] = { kind: 'car_door', door: o, stand: st, face: Math.atan2(o[0] - st[0], o[1] - st[1]), normal: [-sn, -k], w: 1.0, h: 1.4, knock: [o[0], 1.1, o[1]], handle: [hd[0], 0.8, hd[1]] }; c.doors[id] = { group: hinge }; }
+  col(c, 'car', p, 2.27, 0.92, 1.45); return g;
+};
+export const CAR_DOOR = { to: (65 * Math.PI) / 180, dur: 0.4 };   // a car door swings ~65 deg in 0.4 s (a house door: 1.5 rad in 0.9 s)
+P.traffic_light = (p, c) => {   // pole 3 m + signal head with red/amber/green discs; p.state picks the lit one (default red)
+  const g = new THREE.Group(), pole = M(p.color ?? 0x3a3d42, { roughness: 0.5, metalness: 0.4 }), on = { red: 0, amber: 1, green: 2 }[p.state || 'red'];
+  cyl(0.08, 0.07, 3.0, pole, g, 0, 1.5, 0, 10); cyl(0.18, 0.18, 0.08, pole, g, 0, 0.04, 0, 12); bx(0.34, 0.95, 0.3, M(0x23252a, { roughness: 0.6 }), g, 0, 3.4, 0, 0.05);
+  const discs = [0xff2a1a, 0xffb020, 0x30d060].map((k, i) => { const d = cyl(0.1, 0.1, 0.04, new THREE.MeshStandardMaterial({ color: i === on ? k : 0x2a2a2a, emissive: k, emissiveIntensity: i === on ? 1.4 : 0, roughness: 0.3 }), g, 0, 3.7 - i * 0.3, 0.16, 14); d.rotation.x = Math.PI / 2; d.name = 'lamp_' + ['red', 'amber', 'green'][i]; return d; });
+  if (p.states) (c.signals ||= []).push({ p, discs });   // p.states [{t, state}] (story seconds): applySignals(set, t) relights the head each frame
+  col(c, 'traffic_light', p, 0.18, 0.18, 3.9); return g;
+};
+
+// Lit signal state at story time t: the last p.states entry with t <= now, else p.state (default red). Pure function of t.
+export const signalState = (p, t) => (p.states || []).filter(e => e.t <= t).sort((a, b) => a.t - b.t).at(-1)?.state ?? p.state ?? 'red';
+export function applySignals(set, t) { for (const { p, discs } of set.ctx.signals || []) { const on = ['red', 'amber', 'green'].indexOf(signalState(p, t)); discs.forEach((d, i) => { d.material.color.setHex(i === on ? d.material.emissive.getHex() : 0x2a2a2a); d.material.emissiveIntensity = i === on ? 1.4 : 0; }); } }
 
 installEnvKit(P, { THREE, bx, cyl, mesh, M, textTexture });   // story-specific architecture: homes, bakery, alley, park path, doors
 
@@ -226,12 +376,13 @@ export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
 
 // ---------- lighting + mood applied to a scene (call again to switch)
 export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
-  const m = MOODS[moodName]; if (!m) throw new Error(`unknown mood "${moodName}"`);
+  let m = MOODS[moodName]; if (!m) throw new Error(`unknown mood "${moodName}"`);
+  if (m.inside && set.def.mood === 'interior') m = { ...m, ...m.inside };   // the same story mood, lit as a room
   const old = scene.userData.lights || {}; ['sun', 'hemi'].forEach(k => old[k] && scene.remove(old[k]));
   const sky = assets[m.sky]; if (!sky) throw new Error(`mood ${moodName} needs asset ${m.sky}`);
   const rot = (m.az) - hdriSunAzimuth(sky);
   scene.environment = sky; scene.environmentIntensity = m.env; scene.environmentRotation.y = -rot;
-  if (m.hideBackground) { scene.background = new THREE.Color(0x2a1d14); } else { scene.background = sky; scene.backgroundRotation.y = -rot; scene.backgroundIntensity = m.bg ?? Math.min(1, m.env + 0.2); }
+  if (m.hideBackground) { scene.background = new THREE.Color(m.bgColor ?? 0x2a1d14); } else { scene.background = sky; scene.backgroundRotation.y = -rot; scene.backgroundIntensity = m.bg ?? Math.min(1, m.env + 0.2); }
   scene.fog = m.fog ? new THREE.Fog(m.fog[0], m.fog[1], m.fog[2]) : null;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = m.exposure;
   const hemi = new THREE.HemisphereLight(m.hemi[0], m.hemi[1], m.hemi[2]); scene.add(hemi);
@@ -241,6 +392,7 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   set.lights = scene.userData.lights = { sun, hemi, mood: m, set }; fitSun(scene, [set.root.position.x, 0, set.root.position.z], sunBox);
   for (const g of set.ctx.glow) g.material.emissiveIntensity = (g.material.emissive.getHex() === 0xaad4ff ? 0.6 : 1.6) * m.glow;
   for (const L of set.ctx.lamps) L.intensity = 40 * m.lamps;
+  for (const L of set.ctx.winLights || []) L.intensity = m.window ?? 0;
   set.root.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() === 0xff6a00) o.material.emissiveIntensity = 1.2; });
   return m;
 }

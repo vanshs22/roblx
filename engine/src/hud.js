@@ -2,12 +2,11 @@
 // Items: {kind:'caption', t0, t1, text, key?:wordIndex, color?} | {kind:'badge', t0, t1, label, value, x, y (fractions)}
 const pop = (t, t0, d = 0.14) => { const x = Math.min(1, Math.max(0, (t - t0) / d)); return x < 1 ? 0.6 + 0.4 * x + 0.22 * Math.sin(x * Math.PI) : 1; };
 export const CAPTION_Y = 0.70;
-export function drawHud(g, W, H, items, t) {
+export function drawHud(g, W, H, items, t, end = Infinity) {
   g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   for (const it of items) {   // screen effects first, so captions stay readable on top
     if (t < it.t0 || t > it.t1) continue; const u = (t - it.t0) / (it.t1 - it.t0 || 1);
     if (it.kind === 'flash') { g.save(); g.globalAlpha = (1 - u) ** 2 * (it.alpha ?? 0.85); g.fillStyle = it.color || '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
-    else if (it.kind === 'fade') { g.save(); g.globalAlpha = Math.min(1, u * 1.15) ** 1.4; g.fillStyle = it.color || '#000'; g.fillRect(0, 0, W, H); g.restore(); }
     else if (it.kind === 'vignette') { const r = g.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(${it.color || '0,0,0'},${(it.alpha ?? 0.65) * Math.sin(Math.PI * u)})`); g.fillStyle = r; g.fillRect(0, 0, W, H); }
     else if (it.kind === 'speedlines') {   // radial streaks that re-roll at 15 fps (hand-drawn look), seeded so every render is identical
       const n = 56, step = Math.floor(t * 15), cx = W / 2, cy = H * 0.45, R = Math.hypot(W, H) / 2; g.save(); g.fillStyle = `rgba(255,255,255,${0.55 * Math.sin(Math.PI * Math.min(1, u * 1.2))})`;
@@ -27,5 +26,9 @@ export function drawHud(g, W, H, items, t) {
       g.textAlign = 'center'; g.fillStyle = '#ffcf33'; g.font = `${Math.round(W * 0.04)}px Montserrat`; g.fillText(it.label.toUpperCase(), 0, -h * 0.26);
       let fs = Math.round(W * 0.085); g.font = `${fs}px Lilita`; const tw = g.measureText(it.value.toUpperCase()).width; if (tw > w * 0.9) { fs = Math.floor(fs * w * 0.9 / tw); g.font = `${fs}px Lilita`; } g.fillStyle = '#fff'; g.fillText(it.value.toUpperCase(), 0, h * 0.14); g.restore();
     }
+  }
+  for (const it of items) {   // fades last: they cover captions too; a fade that ends in the last 0.5 s holds black until the final frame
+    if (it.kind !== 'fade') continue; const held = t > it.t1 && it.t1 >= end - 0.5; if (t < it.t0 || (t > it.t1 && !held)) continue;
+    const u = held ? 1 : (t - it.t0) / (it.t1 - it.t0 || 1); g.save(); g.globalAlpha = Math.min(1, u * 1.15) ** 1.4; g.fillStyle = it.color || '#000'; g.fillRect(0, 0, W, H); g.restore();
   }
 }

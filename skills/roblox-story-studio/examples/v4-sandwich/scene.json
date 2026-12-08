@@ -1,0 +1,1009 @@
+{
+ "music": {
+  "mood": "mystery"
+ },
+ "worlds": {
+  "park": {
+   "set": "park_golden",
+   "mood": "golden",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "park",
+   "newWorld": true,
+   "mood": "golden",
+   "place": {
+    "ben": {
+     "at": [
+      -3,
+      5.2
+     ],
+     "rotY": -1.57
+    },
+    "gus": {
+     "at": [
+      -1,
+      3.5
+     ],
+     "rotY": 0
+    },
+    "lia": {
+     "at": [
+      2.4,
+      3.6
+     ],
+     "rotY": -1.57
+    }
+   },
+   "ir": {
+    "loc": "the park picnic table at sunset",
+    "purpose": "hook: a kid detective finds his sandwich gone",
+    "chars": "Ben gasps at the empty picnic table; Gus sits on the bench"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "gus",
+     "pose": "sit",
+     "at": "start",
+     "dur": 0.5,
+     "on": "bench"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.7
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "ben",
+     "at": "start",
+     "dur": 0.6
+    },
+    {
+     "act": "shake",
+     "at": "w:sandwich",
+     "dur": 0.3,
+     "amp": 0.008
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:sun",
+     "side": "L",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "angry",
+     "at": "w:going"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "gus",
+     "at": "w:sun"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "lia",
+     "at": "w:going",
+     "dur": 0.9
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      -4.4,
+      0.85,
+      6.9
+     ],
+     "at_t": "w:sandwich",
+     "dur": 0.8,
+     "count": 8,
+     "size": 0.06,
+     "color": 13146714
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: a kid in a big yellow raincoat gasps at an empty picnic table",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap onto his gasp: the case opens in the first second"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:1.4",
+     "purpose": "only crumbs where the sandwich was; he points at the low sun",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben",
+      "gus"
+     ],
+     "size": "wide",
+     "angle": "high",
+     "at": "t:2.8",
+     "purpose": "new place: the park at sunset, a grandpa on the bench, the sun low",
+     "newPlace": true,
+     "lens": 30,
+     "cover": true,
+     "why": "high wide: the whole park and the low sun"
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "the picnic table",
+    "purpose": "rule: every case is solved before the lamps come on",
+    "chars": "Ben stands proud, nods and points at the park lamp"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "ben",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "ben",
+     "at": "w:I#2"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:before",
+     "side": "R",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Ben, park detective, chest out in his raincoat",
+     "why": "low: he takes himself very seriously"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:1.3",
+     "purpose": "he nods: detective",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:2.6",
+     "purpose": "he points at the park lamp: the deadline",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lamp1"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "t:3.9",
+     "purpose": "the park lamp, still dark",
+     "insert": true,
+     "anchor": false
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "the path",
+    "purpose": "want: he follows the crumbs to the bench",
+    "chars": "Ben walks the crumb trail toward the bench and points"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "ben",
+     "to": [
+      -1,
+      3.7
+     ],
+     "at": "start",
+     "speed": 1.6
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      -2.2,
+      0.05,
+      4.4
+     ],
+     "at_t": "w:crumbs",
+     "dur": 0.8,
+     "count": 8,
+     "size": 0.06,
+     "color": 13146714
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      -1.4,
+      0.05,
+      3.9
+     ],
+     "at_t": "w:bench",
+     "dur": 0.8,
+     "count": 8,
+     "size": 0.06,
+     "color": 13146714
+    },
+    {
+     "act": "body",
+     "who": "ben",
+     "pose": "look_down",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "thinking",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:bench",
+     "side": "R",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he walks the crumb trail, nose down",
+     "move": {
+      "kind": "follow"
+     },
+     "why": "the camera walks with him"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:1.8",
+     "purpose": "the crumbs lead to the bench",
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "the bench",
+    "purpose": "try: suspect one, grandpa Gus",
+    "chars": "Ben points at Gus; Gus nods and holds up his tea"
+   },
+   "do": [
+    {
+     "act": "turn",
+     "who": "ben",
+     "to": 3.14,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:Gus",
+     "side": "R",
+     "dur": 1.1
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "gus",
+     "at": "w:sitting"
+    },
+    {
+     "act": "face",
+     "who": "gus",
+     "v": "smile",
+     "at": "w:tea"
+    },
+    {
+     "act": "arm",
+     "who": "gus",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:tea"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Ben turns on his first suspect",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "gus"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "t:1.4",
+     "purpose": "Grandpa Gus on the bench, the low sun behind him",
+     "crop": true,
+     "cover": true,
+     "why": "high: Ben looks down at the seated grandpa"
+    },
+    {
+     "subjects": [
+      "gus"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "t:2.9",
+     "purpose": "he holds up his tea",
+     "crop": true,
+     "cover": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the suspect"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "the bench",
+    "purpose": "push: Gus only eats soup",
+    "chars": "Gus shakes his head; Ben thinks"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "gus",
+     "at": "start",
+     "dur": 0.9
+    },
+    {
+     "act": "face",
+     "who": "gus",
+     "v": "happy",
+     "at": "w:soup"
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "ben",
+     "at": "w:soup",
+     "dur": 1.2
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "gus"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "start",
+     "purpose": "he shakes his head, smiling",
+     "crop": true,
+     "cover": true
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:1.6",
+     "purpose": "Ben strokes his chin: soup. Hm.",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "by the lamp",
+    "purpose": "try: suspect two, Lia with a wrapper",
+    "chars": "Ben walks to Lia and points; Lia waves, then gulps"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "ben",
+     "to": [
+      1.4,
+      4.4
+     ],
+     "at": "start",
+     "speed": 2
+    },
+    {
+     "act": "lookat",
+     "who": "lia",
+     "at": "ben",
+     "at_t": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "lia",
+     "at": "w:Lia",
+     "dur": 0.9
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:wrapper",
+     "side": "R",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "lia",
+     "at": "w:pocket",
+     "dur": 1.2
+    },
+    {
+     "act": "face",
+     "who": "lia",
+     "v": "worried",
+     "at": "w:pocket"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he marches over to the girl with the dog",
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "lia"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:1.22",
+     "purpose": "Lia waves, all innocent",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:2.44",
+     "purpose": "he points: a sandwich wrapper",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lia"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:3.66",
+     "purpose": "Lia gulps: it is in her pocket",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: suspect two looks guilty"
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "by the lamp",
+    "purpose": "crisis: the sun is almost gone, the lamps come on",
+    "chars": "Ben looks up and trembles as the park lamps light"
+   },
+   "do": [
+    {
+     "act": "body",
+     "who": "ben",
+     "pose": "look_up",
+     "at": "start"
+    },
+    {
+     "act": "turn",
+     "who": "lia",
+     "to": 1.9,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "ben",
+     "at": "w:gone",
+     "dur": 1
+    },
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 1,
+     "at": "w:lamps",
+     "dur": 0.4
+    },
+    {
+     "act": "sfx",
+     "kind": "heartbeat",
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "act": "vignette",
+     "at": "start",
+     "dur": 1.6,
+     "alpha": 0.45
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the sun is almost gone: his eyes on the sky",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     },
+     "why": "slow push: time is running out"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:1.25",
+     "purpose": "he trembles",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben",
+      "lia"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:2.5",
+     "purpose": "the park lamps come on over them",
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "park",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "by the dog",
+    "purpose": "turn: the clue, a crust with tiny tooth marks",
+    "chars": "Ben crouches at the crust and gasps"
+   },
+   "do": [
+    {
+     "act": "turn",
+     "who": "ben",
+     "to": 1.2,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "stance",
+     "who": "ben",
+     "pose": "crouch",
+     "at": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "ben",
+     "at": "w:tooth",
+     "dur": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "w:tooth",
+     "dur": 0.25,
+     "alpha": 0.35,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "loaf"
+     },
+     "at_t": "w:crust",
+     "dur": 0.9,
+     "count": 8,
+     "size": 0.06
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he crouches: he sees something in the grass",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:1.4",
+     "purpose": "push-in on the clue: one crust with tiny tooth marks",
+     "insert": true,
+     "crop": true,
+     "foreground": [
+      "loaf"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.08
+     },
+     "why": "push in: the clue that cracks the case"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:2.9",
+     "purpose": "tooth marks: his eyes go wide",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "park",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "by the dog",
+    "purpose": "payoff: the dog ate it",
+    "chars": "Ben stands and points at the dog; Lia gulps then laughs; Gus laughs from the bench"
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "ben",
+     "pose": "stand",
+     "at": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "lia",
+     "at": "w:licking",
+     "dur": 1.2
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "ben",
+     "at": "w:thief",
+     "side": "R",
+     "dur": 1.2
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "shock",
+     "at": "w:thief"
+    },
+    {
+     "act": "flash",
+     "at": "w:thief",
+     "dur": 0.25,
+     "alpha": 0.4,
+     "color": "#fff2c0"
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "lia",
+     "at": "w:dog",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "gus",
+     "at": "w:dog",
+     "dur": 1
+    },
+    {
+     "act": "sfx",
+     "kind": "whoosh",
+     "at": "w:thief",
+     "gain": 0.5
+    },
+    {
+     "act": "fx",
+     "kind": "poof",
+     "at": [
+      3.1,
+      0.5,
+      3.9
+     ],
+     "at_t": "w:licking",
+     "dur": 0.8,
+     "count": 8,
+     "size": 0.06,
+     "color": 13146714
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he gets up, eyes narrowed",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lia"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "t:1.25",
+     "purpose": "the dog at her feet, crumbs on his nose",
+     "why": "low: the dog sits in plain sight"
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:2.5",
+     "purpose": "the real thief!",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the reveal"
+    },
+    {
+     "subjects": [
+      "gus"
+     ],
+     "size": "medium",
+     "angle": "high",
+     "at": "t:3.75",
+     "purpose": "Gus laughs on the bench",
+     "crop": true,
+     "cover": true
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "park",
+   "place": {},
+   "ir": {
+    "loc": "by the dog",
+    "purpose": "button: next time, two sandwiches",
+    "chars": "Ben nods proud; Lia laughs; closing two-shot",
+    "not_literal": [
+     "bringing"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "ben",
+     "at": "start",
+     "dur": 1
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "lia",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "laugh",
+     "who": "lia",
+     "at": "w:Next",
+     "dur": 1
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "ben",
+     "at": "w:two"
+    },
+    {
+     "act": "fx",
+     "kind": "hearts",
+     "at": {
+      "char": "lia",
+      "y": 1.2
+     },
+     "at_t": "w:two",
+     "dur": 1.6
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "after": -0.8,
+     "dur": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "case closed",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "lia"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "t:1.5",
+     "purpose": "Lia laughs",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "ben",
+      "lia"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:3.0",
+     "purpose": "closing two-shot: the detective, the girl and the guilty dog under the lamps",
+     "hold": true,
+     "allowOverlap": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "job": "hook",
+  "line": "Somebody ate my sandwich. And the sun was going down.",
+  "pad": 0.5
+ },
+ {
+  "id": "rule",
+  "job": "rule",
+  "line": "I am Ben, park detective. I solve every case before the lamps come on.",
+  "pad": 0.4
+ },
+ {
+  "id": "want",
+  "job": "want",
+  "line": "Clue one: crumbs, leading right to the bench.",
+  "pad": 0.4
+ },
+ {
+  "id": "try2",
+  "job": "try",
+  "line": "Suspect one: Grandpa Gus, sitting there with his tea.",
+  "pad": 0.4
+ },
+ {
+  "id": "try2b",
+  "job": "try",
+  "line": "He shook his head. He only eats soup.",
+  "pad": 0.4
+ },
+ {
+  "id": "try3",
+  "job": "try",
+  "line": "Suspect two: Lia, with a sandwich wrapper in her pocket.",
+  "pad": 0.4
+ },
+ {
+  "id": "crisis",
+  "job": "crisis",
+  "line": "The sun was almost gone. The lamps came on.",
+  "pad": 0.4
+ },
+ {
+  "id": "turn",
+  "job": "turn",
+  "line": "Then I saw it. One crust, with tiny tooth marks.",
+  "pad": 0.5
+ },
+ {
+  "id": "payoff",
+  "job": "payoff",
+  "line": "And there, licking his nose, was the real thief. Her dog.",
+  "pad": 0.8
+ },
+ {
+  "id": "button",
+  "job": "button",
+  "line": "Case closed. Next time, I am bringing two sandwiches.",
+  "pad": 1
+ }
+]

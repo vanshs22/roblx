@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b4s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 20.13
+  },
+  {
+   "shot": "b7s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 31.37
+  },
+  {
+   "shot": "b10s0",
+   "rule": "NO_NEXT",
+   "msg": "mina's act list ends at 44.36 s, before the shot ends at 44.90 s, and no hold is declared: give mina a next act or write \"hold\"",
+   "t": 44.36
+  },
+  {
+   "shot": "b10s1",
+   "rule": "NO_NEXT",
+   "msg": "dev's act list ends at 45.84 s, before the shot ends at 46.00 s, and no hold is declared: give dev a next act or write \"hold\"",
+   "t": 45.84
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 34,
+  "acts": 66
+ }
+}

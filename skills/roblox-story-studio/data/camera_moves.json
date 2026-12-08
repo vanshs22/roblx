@@ -1,0 +1,32 @@
+{
+  "_source": "Decision table for camera moves, read by engine/critics/c12_direction.mjs (MOVE_TOO_LONG / MOVE_TOO_SHORT) and engine/tools/direction_sheet.mjs. Rules from references/3d-craft.md (one move = one eased curve; hold 0.3-0.5 s at the start and end of a move; never zoom to fake a move; cut on motion) and references/cinematic-refs.md (mean shots 1.37-1.72 s, max 4.0-7.3 s). Our solver (engine/src/camera.js) caps push/pull at 6 %/s, arc at 5 deg/s and 12 deg total, rise at 0.15 m/s; snap is a planned punch-in of at most 40 % in about 0.35 s. Ranges, not laws.",
+  "engine_kind": { "static": "hold", "hold": "hold", "push": "push_in_slow", "snap": "push_in_snap", "pull": "pull_back", "zoom": "zoom", "arc": "arc_orbit", "slide": "pan_follow", "follow": "pan_follow", "grow": "pan_follow", "rise": "pan_follow", "pan": "pan_follow", "whip": "whip", "dutch": "dutch_tilt", "rack": "rack_focus" },
+  "moves": {
+    "hold": { "use": "the audience must read a face, a prop or a joke; dread that is held; the end of a story", "min_s": 0.8, "typical_s": 1.8, "max_s": 7.5, "max_amount_pct": 0, "hold_start_s": 0, "hold_end_s": 0, "not_with": ["a long run of other holds (C1 plain_cut_run_max 3)"], "example": "the face after the lantern lights: hold 1.6 s so the smile lands", "status": "engine" },
+    "push_in_slow": { "use": "growing attention or emotion: a thought forms, a decision, a secret is told", "min_s": 1.0, "typical_s": 2.0, "max_s": 4.0, "max_amount_pct": 24, "rate_cap_pct_per_s": 6, "ease": "smootherstep over the whole shot", "hold_start_s": 0.3, "hold_end_s": 0.5, "not_with": ["snap zoom in the same shot", "a pull-back in the next shot on the same subject (pumping)"], "example": "medium on Tess, push 6 % over 2 s while she decides to run", "status": "engine" },
+    "push_in_snap": { "use": "a beat lands: a shock, a reveal, a punchline; only on a sound or a flash", "min_s": 0.2, "typical_s": 0.35, "max_s": 0.6, "max_amount_pct": 40, "ease": "outCubic (fast out, soft landing)", "hold_start_s": 0, "hold_end_s": 0.4, "not_with": ["another snap within 12 s (C1 snap_punch_per_12s)", "a slow push in the same shot"], "example": "snap 20 % onto the lit lantern on the pop", "status": "engine" },
+    "pull_back": { "use": "reveal: where we are, how alone, how big the problem is; endings", "min_s": 1.2, "typical_s": 2.5, "max_s": 5.0, "max_amount_pct": 30, "rate_cap_pct_per_s": 6, "ease": "smootherstep over the whole shot", "hold_start_s": 0.5, "hold_end_s": 0.5, "not_with": ["a face-size end frame (the reveal needs room)"], "example": "pull back from the lantern to the whole dark street", "status": "engine" },
+    "zoom": { "use": "snap zoom only, and only with a beat (sfx, flash, emote) within 0.3 s; never a slow zoom (3d-craft: never zoom to fake a move)", "min_s": 0.15, "typical_s": 0.3, "max_s": 0.5, "max_amount_pct": 40, "ease": "outCubic", "hold_start_s": 0, "hold_end_s": 0.4, "not_with": ["a lens change mid-film (one lens per film)", "a slow push"], "example": "the keeper points, hit sfx, snap zoom 25 % to his face", "status": "engine as snap (dolly, not lens)" },
+    "arc_orbit": { "use": "give a held wide or a two-shot parallax so it never reads as a slideshow; circling tension", "min_s": 1.2, "typical_s": 2.0, "max_s": 4.0, "max_amount_pct": 12, "amount_unit": "degrees (5 deg/s cap, 12 deg total)", "ease": "smootherstep", "hold_start_s": 0.3, "hold_end_s": 0.3, "not_with": ["crossing the 180 deg line", "a push in the same shot"], "example": "wide street, arc 7 deg over 1.6 s", "status": "engine" },
+    "pan_follow": { "use": "keep a moving subject framed (walk, run, flight); a pedestal rise for standing up or peeking", "min_s": 1.0, "typical_s": 2.0, "max_s": 6.0, "max_amount_pct": 100, "ease": "tracks the subject; rise is smootherstep", "hold_start_s": 0.3, "hold_end_s": 0.3, "not_with": ["an arc", "a snap"], "example": "follow Tess walking east for 2.4 s", "status": "engine (follow, slide, rise)" },
+    "rack_focus": { "use": "shift attention between two planes without a cut (prop in front, face behind)", "min_s": 0.6, "typical_s": 1.0, "max_s": 2.0, "max_amount_pct": 0, "ease": "inOutSine on the focus point", "hold_start_s": 0.5, "hold_end_s": 0.5, "not_with": ["a snap"], "example": "focus moves from the lantern to Tess's face", "status": "future: the engine has no depth of field yet" },
+    "whip": { "use": "energy transition between two places or times; cut hidden in the blur", "min_s": 0.15, "typical_s": 0.25, "max_s": 0.4, "max_amount_pct": 100, "ease": "inCubic then outCubic around the cut", "hold_start_s": 0, "hold_end_s": 0.3, "not_with": ["a calm profile (warm, epic_calm)", "two whips in a row"], "example": "whip off the bakery door to the street", "status": "future: speedlines + whoosh stand in" },
+    "dutch_tilt": { "use": "unease, wrongness (horror only)", "min_s": 1.0, "typical_s": 1.5, "max_s": 3.0, "max_amount_pct": 0, "ease": "none (fixed tilt)", "hold_start_s": 0, "hold_end_s": 0, "not_with": ["the engine's no-roll rule (camera.js has no roll channel on purpose)"], "example": "none", "status": "not supported on purpose" }
+  },
+  "shot_length_s_by_size": {
+    "_source": "cinematic-refs.md means 1.37-1.72 s; bigger frames need more read time, faces read fastest",
+    "face": { "min": 0.6, "typical": 1.2, "max": 2.5 },
+    "medium": { "min": 0.7, "typical": 1.4, "max": 3.0 },
+    "full": { "min": 0.9, "typical": 1.7, "max": 3.5 },
+    "wide": { "min": 1.2, "typical": 2.0, "max": 4.5 }
+  },
+  "shot_length_s_by_profile": {
+    "_source": "data/profiles.json plan_gate (mean_shot_max, max_shot, hold_max) and comedy limits (mean_shot, max_shot)",
+    "comedy": { "mean_max": 1.5, "max": 2.6, "hold_max": 4, "mean_range": [0.8, 1.1] },
+    "horror": { "mean_max": 1.9, "max": 3.4, "hold_max": 6 },
+    "warm": { "mean_max": 1.95, "max": 3.6, "hold_max": 5 },
+    "mystery_night": { "mean_max": 1.6, "max": 4, "hold_max": 6 },
+    "epic_calm": { "mean_max": 2, "max": 4, "hold_max": 7.5 },
+    "dialogue": { "mean_max": 1.9, "max": 4.4, "hold_max": 4 }
+  }
+}

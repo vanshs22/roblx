@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "plain_cuts",
+   "msg": "8 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "thi",
+   "town",
+   "lantern",
+   "home"
+  ],
+  "payoff_at": 0.67,
+  "peaks": 3,
+  "shots": 32,
+  "cuts_per_10s": 6.5,
+  "mean_shot": 1.53,
+  "devices": {
+   "snap": 4,
+   "cut": 21,
+   "push": 5,
+   "recut": 1,
+   "punch": 1
+  },
+  "fx": 3,
+  "snap_punch": 5,
+  "plain_run": 8,
+  "solo_share": 0.91,
+  "unflagged_crowd": 0,
+  "moving_share": 0.88
+ }
+}
