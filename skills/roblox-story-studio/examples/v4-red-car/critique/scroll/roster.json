@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1,
+  "kind": "ideal",
+  "who": "a 10-14 year old who watches Roblox story shorts every day"
+ },
+ {
+  "id": 2,
+  "kind": "ideal",
+  "who": "a 10-14 year old who watches Roblox story shorts every day"
+ },
+ {
+  "id": 3,
+  "kind": "ideal",
+  "who": "a 10-14 year old who watches Roblox story shorts every day"
+ },
+ {
+  "id": 4,
+  "kind": "nearby",
+  "who": "a 15-17 year old who plays Roblox and watches gameplay, not stories"
+ },
+ {
+  "id": 5,
+  "kind": "nearby",
+  "who": "a 15-17 year old who plays Roblox and watches gameplay, not stories"
+ },
+ {
+  "id": 6,
+  "kind": "nearby",
+  "who": "a 15-17 year old who plays Roblox and watches gameplay, not stories"
+ },
+ {
+  "id": 7,
+  "kind": "casual",
+  "who": "an adult scrolling short videos with no stake"
+ },
+ {
+  "id": 8,
+  "kind": "casual",
+  "who": "an adult scrolling short videos with no stake"
+ },
+ {
+  "id": 9,
+  "kind": "skeptic",
+  "who": "a viewer who has seen a hundred \"sad lantern / lost brother\" Roblox stories"
+ },
+ {
+  "id": 10,
+  "kind": "fan",
+  "who": "a big fan of Roblox story animation, easy to please"
+ }
+]

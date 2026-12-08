@@ -29,22 +29,16 @@
    "msg": "day: mean L* 66 (band 45-65), p95 88: too bright for the mood"
   },
   {
-   "shot": "b9s1",
-   "frame": 1039,
+   "shot": "b9s2",
+   "frame": 1072,
    "rule": "exposure_band",
-   "msg": "day: mean L* 65 (band 45-65), p95 88: too bright for the mood"
+   "msg": "day: mean L* 41 (band 45-65), p95 86: too dark for the mood"
   },
   {
    "shot": "b9s2",
-   "frame": 1088,
-   "rule": "exposure_band",
-   "msg": "day: mean L* 41 (band 45-65), p95 87: too dark for the mood"
-  },
-  {
-   "shot": "b9s2",
-   "frame": 1088,
+   "frame": 1072,
    "rule": "LIGHT_JUMP",
-   "msg": "mean L* -24 from b9s1 with no lamp event or flash between (max 18)"
+   "msg": "mean L* -23 from b9s1 with no lamp event or flash between (max 18)"
   },
   {
    "shot": "b1s2",
@@ -89,16 +83,16 @@
    "msg": "sam's face changes colour from b6s1: L* 62->68, chroma 11->8 (max 15 %) with no lamp event between"
   },
   {
-   "shot": "b9s1",
-   "frame": 1039,
+   "shot": "b9s0",
+   "frame": 979,
    "rule": "COLOR_DRIFT",
-   "msg": "rae's face changes colour from b8s2: L* 52->69, chroma 3->2 (max 15 %) with no lamp event between"
+   "msg": "rae's face changes colour from b8s2: L* 51->61, chroma 4->3 (max 15 %) with no lamp event between"
   },
   {
    "shot": "b9s2",
-   "frame": 1088,
+   "frame": 1072,
    "rule": "COLOR_DRIFT",
-   "msg": "rae's face changes colour from b9s1: L* 69->42, chroma 2->3 (max 15 %) with no lamp event between"
+   "msg": "rae's face changes colour from b9s0: L* 61->48, chroma 3->3 (max 15 %) with no lamp event between"
   }
  ],
  "sheets": [

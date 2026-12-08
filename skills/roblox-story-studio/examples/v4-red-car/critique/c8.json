@@ -92,11 +92,6 @@
    "msg": "sam's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
   },
   {
-   "shot": "b8s2",
-   "rule": "FACE_READ",
-   "msg": "rae's head is 15 % of frame height in a face shot (min 18 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
-  },
-  {
    "shot": "b0s0",
    "rule": "NAMED_IN_FRAME",
    "msg": "car is spoken at 0.7 s but no shot shows it: add an insert or a wide that includes it"
@@ -133,7 +128,7 @@
    "street": 1
   },
   "facing": 1,
-  "face_read": 9,
+  "face_read": 8,
   "named": 2,
   "two_shot": 0,
   "min_shot": 0,

@@ -61,11 +61,17 @@
    "rule": "PRESENCE",
    "msg": "rae is hidden in this shot but stands inside the frame (frames 881-898): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
    "frame": 881
+  },
+  {
+   "shot": "b8s2",
+   "rule": "PRESENCE",
+   "msg": "sam is hidden in this shot but stands inside the frame (frames 933-962): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 933
   }
  ],
  "metrics": {
   "skipped": [],
-  "presence": 10,
+  "presence": 11,
   "prop_teleport": 0,
   "prop_touch": 0,
   "prop_state": 0,

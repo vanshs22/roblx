@@ -81,7 +81,7 @@ B(8, { peak: true, place: {}, ir: { loc: 'the car door', purpose: 'payoff: Dad o
     { act: 'prop', id: 'lunchbox', at: 'w:lunchbox', parent: { char: 'rae', socket: 'handR' } }, face('rae', 'happy', 'w:lunchbox'), face('sam', 'smile', 'w:held'), walk('rae', [4.2, -0.4], 't:2.75', { speed: 1.2 })],
   shots: [S('sam', 'medium', 'Dad opens the door again', { crop: true, back: true, why: 'over his shoulder as he opens the door, then he turns to her' }),
     S(['rae', 'sam'], 'full', 'insert: the lunchbox passes from his hand to hers', { at: 'w:out', insert: true, cover: true, profile: true, foreground: ['lunchbox'], solo: false, move: snap, why: 'snap on the hand-over: the prize' }),
-    S('rae', 'face', 'she has it', { crop: true })] });
+    S('rae', 'face', 'she has it', { at: 't:2.7', crop: true })] });
 B(9, { place: {}, ir: { loc: 'the car door', purpose: 'button: the light turns green, she made it', chars: 'Rae holds up the lunchbox; Dad laughs; closing two-shot' },
   do: [turn('rae', 0.6, 'start'), turn('sam', -0.6, 'start'), em('proud', 'rae', 'w:Got', { dur: 1.0 }), em('laugh', 'sam', 'w:green', { dur: 1.0 }), em('laugh', 'rae', 'w:green', { dur: 1.4 }), { act: 'fx', kind: 'sparkle', at: { char: 'rae', y: 1.0 }, at_t: 'w:made', dur: 0.9 }, { act: 'fade', at: 'end', after: -0.8, dur: 0.7 }],
   shots: [S('rae', 'medium', 'she holds up the lunchbox', { crop: true, foreground: ['lunchbox'], solo: false }),

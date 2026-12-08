@@ -26,7 +26,7 @@
 | b7s2 | 817 | wide | rae (1.23, -3.02) visible oh run; sam (5.75, -1.38) hidden neutral stand; pru (-1.39, -4.98) hidden oh walk | lunchbox sam.handL (5.30, 0.52, -1.71) lit - | 1.00 | PRESENCE |
 | b8s0 | 854 | medium | rae (3.00, -2.20) hidden oh walk; sam (5.75, -1.38) visible neutral stand; pru (-1.20, -4.90) hidden oh stand | lunchbox sam.handL (5.28, 0.54, -1.71) lit - | 1.00 | PRESENCE |
 | b8s1 | 899 | full | rae (4.65, -1.00) visible oh stand; sam (5.75, -1.38) visible smile stand; pru (-1.20, -4.90) visible oh stand | lunchbox sam.handL (5.37, 0.93, -1.01) lit - | 1.00 | - |
-| b8s2 | 925 | face | rae (4.65, -1.00) visible happy stand; sam (5.75, -1.38) hidden smile stand; pru (-1.20, -4.90) hidden oh stand | lunchbox rae.handR (4.77, 0.88, -0.86) lit - | 1.00 | - |
+| b8s2 | 933 | face | rae (4.65, -1.00) visible happy stand; sam (5.75, -1.38) hidden smile stand; pru (-1.20, -4.90) hidden oh stand | lunchbox rae.handR (4.71, 0.88, -1.18) lit - | 1.00 | PRESENCE |
 | b9s0 | 963 | medium | rae (4.20, -0.40) visible happy stand; sam (5.75, -1.38) visible smile stand; pru (-1.20, -4.90) visible oh stand | lunchbox rae.handR (3.86, 0.36, -0.62) lit - | 1.00 | - |
 | b9s1 | 995 | landmark | rae (4.20, -0.40) hidden smile stand; sam (5.75, -1.38) hidden smile stand; pru (-1.20, -4.90) hidden oh stand | lunchbox rae.handR (4.23, 0.67, -0.01) lit - | 1.00 | - |
 | b9s2 | 1034 | wide | rae (4.20, -0.40) visible laugh stand; sam (5.75, -1.38) visible laugh stand; pru (-1.20, -4.90) visible oh stand | lunchbox rae.handR (3.84, 0.34, -0.16) lit - | 1.00 | - |

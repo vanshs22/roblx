@@ -3,7 +3,6 @@
 Duration 37.0 s, 28 shots, 1111 frames.
 
 ## C3 storyboard (geometry): PASS
-- warn b8s1 read_time: 0.9 s is short for 2 new element(s) (reading takes about 1.2 s)
 
 ## C2 logic (facts measured and shown): PASS
 

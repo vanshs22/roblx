@@ -949,8 +949,8 @@
      "size": "face",
      "angle": "eye",
      "purpose": "she has it",
-     "crop": true,
-     "at": "t:2.43"
+     "at": "t:2.7",
+     "crop": true
     }
    ]
   },

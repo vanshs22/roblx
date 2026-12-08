@@ -427,7 +427,7 @@ Purpose: Dad opens the door again. Why: over his shoulder as he opens the door, 
 
 **cut to b8s1: medium -> full; n/a (no two characters in both shots); motivated by sam reach, rae reach, sam face smile, rae face happy, sfx hit, flash**
 
-## b8s1: 29.97-30.83 s, frames 899-924, full / eye / normal lens
+## b8s1: 29.97-31.10 s, frames 899-932, full / eye / normal lens
 
 Purpose: insert: the lunchbox passes from his hand to hers. Why: snap on the hand-over: the prize. Move: snap zoom.
 
@@ -437,29 +437,30 @@ Purpose: insert: the lunchbox passes from his hand to hers. Why: snap on the han
 | 29.97 | sam | stand / between (near stand) | reach (IK target) | reach (IK target) | standing | rae | smile | - | lunchbox (handL) | reach, face smile | turn @32.1 s |
 | 30.47 | rae | stand | down | reach (IK target) | standing | ahead | happy | - | lunchbox (handR) | reach, face happy | walk @31.2 s |
 | 30.47 | sam | stand / between (near stand) | reach (IK target) | down | standing | rae | smile | - | - | reach, face smile | turn @32.1 s |
+| 30.97 | rae | stand | down | reach (IK target) | standing | ahead | happy | - | lunchbox (handR) | face happy | walk @31.2 s |
+| 30.97 | sam | stand / between (near stand) | reach (IK target) | down | standing | rae | smile | - | - | settled after face smile | turn @32.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
 | 29.97 | snap zoom | 0.00-0.30 | 20 % | outCubic | 0 % | full | snap on the hand-over: the prize | lunchbox held by sam (5.8, -1.4) |
 | 30.47 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | full | snap on the hand-over: the prize | lunchbox held by rae (4.7, -1.0) |
+| 30.97 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | full | snap on the hand-over: the prize | lunchbox held by rae (4.7, -1.0) |
 
-**cut to b8s2: full -> face; n/a (no two characters in both shots); UNMOTIVATED**
+**cut to b8s2: full -> face; n/a (no two characters in both shots); motivated by rae walk**
 
-## b8s2: 30.83-32.10 s, frames 925-962, face / eye / normal lens
+## b8s2: 31.10-32.10 s, frames 933-962, face / eye / normal lens
 
 Purpose: she has it. Why: she has it. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 30.83 | rae | stand | down | reach (IK target) | standing | ahead | happy | - | lunchbox (handR) | face happy | walk @31.2 s |
-| 31.33 | rae | stand | swing (walk) | swing (walk) | walking 3.6 steps/s | camera | happy | - | lunchbox (handR) | walk to (4.2, -0.4) | turn @32.1 s |
-| 31.83 | rae | stand | swing (walk) | swing (walk) | walking 3.6 steps/s | ahead | happy | - | lunchbox (handR) | walk to (4.2, -0.4) | turn @32.1 s |
+| 31.10 | rae | stand | down | reach (IK target) | standing | camera | happy | - | lunchbox (handR) | face happy | walk @31.2 s |
+| 31.60 | rae | stand | swing (walk) | swing (walk) | walking 3.6 steps/s | camera | happy | - | lunchbox (handR) | walk to (4.2, -0.4) | turn @32.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 30.83 | push | 0.00-1.27 | 3.5 % | smootherstep | 0 % | face | she has it | lunchbox held by rae (4.7, -1.0) |
-| 31.33 | push | 0.00-1.27 | 3.5 % | smootherstep | 39 % | face | she has it | lunchbox held by rae (4.6, -1.0) |
-| 31.83 | push | 0.00-1.27 | 3.5 % | smootherstep | 79 % | face | she has it | lunchbox held by rae (4.3, -0.5) |
+| 31.10 | push | 0.00-1.00 | 3.5 % | smootherstep | 0 % | face | she has it | lunchbox held by rae (4.7, -1.0) |
+| 31.60 | push | 0.00-1.00 | 3.5 % | smootherstep | 50 % | face | she has it | lunchbox held by rae (4.4, -0.7) |
 
 **cut to b9s0: face -> medium; n/a (no two characters in both shots); motivated by rae turn, sam turn, rae emote proud, new beat (new line)**
 

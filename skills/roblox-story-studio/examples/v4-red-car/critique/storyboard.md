@@ -27,8 +27,8 @@ C1 PASS  {"tries":3,"loop_words":["lunchbox"],"payoff_at":0.77,"peaks":3,"shots"
 | b7s1 | 26.0 | 1.2 | pru | medium | push | cut | speedlines,shake | 15.0 | arm and ran for the car | Pru spins round: where did she go? |
 | b7s2 | 27.2 | 1.2 | rae | wide | follow | cut |  | 32.0 |  | Rae sprints for the red car |
 | b8s0 | 28.5 | 1.5 | sam | medium | push | cut |  | 8.6 | Dad opened the door and held | Dad opens the door again |
-| b8s1 | 30.0 | 0.9 | rae+sam | full | snap | snap | flash | 0.5 | out my lunchbox | insert: the lunchbox passes from his hand to hers |
-| b8s2 | 30.8 | 1.3 | rae | face | push | cut |  | 11.3 |  | she has it |
+| b8s1 | 30.0 | 1.1 | rae+sam | full | snap | snap | flash | 2.0 | out my lunchbox | insert: the lunchbox passes from his hand to hers |
+| b8s2 | 31.1 | 1.0 | rae | face | push | cut |  | 9.8 |  | she has it |
 | b9s0 | 32.1 | 1.1 | rae | medium | push | cut |  | 4.1 | Got it just as the | she holds up the lunchbox |
 | b9s1 | 33.2 | 1.3 | lamp5 | landmark | arc | cut |  | - | light turned green | insert: the light flips to green |
 | b9s2 | 34.5 | 2.6 | rae+sam | wide | arc | cut |  | 1.2 | My lunchbox made it | closing two-shot: Rae and Dad by the red car, lunchbox safe |
