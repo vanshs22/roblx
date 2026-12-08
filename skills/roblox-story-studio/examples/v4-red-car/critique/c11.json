@@ -3,20 +3,72 @@
  "errors": [],
  "warns": [
   {
-   "shot": "b8s1",
-   "rule": "SIZE_DOWNGRADE",
-   "msg": "written size medium was compiled as full (no crop:true): add crop:true to get the medium shot, or write full",
-   "frame": 888
+   "shot": "b4s0",
+   "rule": "PRESENCE",
+   "msg": "pru is hidden in this shot but stands inside the frame (frames 459-497): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 459
+  },
+  {
+   "shot": "b4s1",
+   "rule": "PRESENCE",
+   "msg": "rae is hidden in this shot but stands inside the frame (frames 498-538): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 498
+  },
+  {
+   "shot": "b5s1",
+   "rule": "PRESENCE",
+   "msg": "pru is hidden in this shot but stands inside the frame (frames 616-651): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 616
+  },
+  {
+   "shot": "b6s0",
+   "rule": "PRESENCE",
+   "msg": "pru is hidden in this shot but stands inside the frame (frames 652-681): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 652
+  },
+  {
+   "shot": "b6s2",
+   "rule": "PRESENCE",
+   "msg": "rae is hidden in this shot but stands inside the frame (frames 714-747): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 714
+  },
+  {
+   "shot": "b7s0",
+   "rule": "PRESENCE",
+   "msg": "pru is hidden in this shot but stands inside the frame (frames 748-780): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 748
+  },
+  {
+   "shot": "b7s1",
+   "rule": "PRESENCE",
+   "msg": "rae is hidden in this shot but stands inside the frame (frames 781-811): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 781
+  },
+  {
+   "shot": "b7s2",
+   "rule": "PRESENCE",
+   "msg": "pru is hidden in this shot but stands inside the frame (frames 817-853): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 817
+  },
+  {
+   "shot": "b7s2",
+   "rule": "PRESENCE",
+   "msg": "sam is hidden in this shot but stands inside the frame (frames 832-853): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 832
+  },
+  {
+   "shot": "b8s0",
+   "rule": "PRESENCE",
+   "msg": "rae is hidden in this shot but stands inside the frame (frames 881-898): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 881
   }
  ],
  "metrics": {
-  "skipped": [
-   "PRESENCE: no solved camera or no rigs"
-  ],
-  "presence": 0,
+  "skipped": [],
+  "presence": 10,
   "prop_teleport": 0,
   "prop_touch": 0,
   "prop_state": 0,
-  "size_downgrade": 1
+  "size_downgrade": 0
  }
 }

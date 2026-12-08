@@ -1,12 +1,6 @@
 {
- "ok": false,
- "errors": [
-  {
-   "id": "lunchbox",
-   "rule": "NOUNS",
-   "msg": "\"lunchbox\" is spoken at frame 77 but no shot frames lunchbox within 3 frames"
-  }
- ],
+ "ok": true,
+ "errors": [],
  "warns": [
   {
    "rule": "PALETTE",

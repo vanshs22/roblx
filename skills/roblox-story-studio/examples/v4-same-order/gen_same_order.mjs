@@ -23,13 +23,13 @@ B(0, { newWorld: true, mood: 'night', place: { mina: { at: MINA, rotY: 0 }, dev:
 B(1, { place: {}, ir: { loc: 'the counter', purpose: 'rule: she knows his order by heart', chars: 'Mina picks the cup up off the counter; Dev arrives and nods' },
   do: [face('mina', 'happy'), walk('dev', DEV, 'start', { speed: 1.6 }), { act: 'event', ev: 'pickup', who: 'mina', prop: 'cup', side: 'R', at: 'start', shots: false }, { act: 'turn', who: 'mina', to: 0, at: 't:1.8', dur: 0.3 }, arm('mina', 'R', 'hold_out', 'w:ready'), em('hop', 'mina', 'w:door', { apex_m: 0.08, dur: 0.4 }), { act: 'fx', kind: 'sparkle', at: { prop: 'cup' }, at_t: 'w:ready', dur: 0.9, count: 8, size: 0.08 },
     em('nod', 'dev', 'w:marshmallows'), face('dev', 'happy', 'w:marshmallows'), em('nod', 'mina', 'w:closes'), face('mina', 'smile', 'w:closes')],
-  shots: [S('mina', 'full', 'start', 'she turns and lifts his cup off the counter', { cover: true, back: true, lens: 62, foreground: ['cup'] }),
+  shots: [S('mina', 'full', 'start', 'she turns and lifts his cup off the counter', { cover: true, back: true, lens: 62, foreground: ['cup'], profile: true, why: 'her back to us: the counter is behind her' }),
     S('dev', 'full', 'w:marshmallows', 'Dev reaches the counter and nods: the usual', { cover: true }),
     S('mina', 'medium', 'w:ready', 'detail insert: the cocoa cup in her hand', { crop: true, insert: true, foreground: ['cup'], lens: 55, move: push }),
     S('mina', 'face', 'w:closes', 'she nods back, cup ready', { crop: true, foreground: ['cup'], move: snap, why: 'snap: her nod lands' })] });
 B(2, { place: {}, ir: { loc: 'the counter', purpose: 'want: she is proud of her speed, even with a cold', chars: 'Mina sniffs, holds the cup out proud; a timer badge' },
   do: [em('gulp', 'mina', 't:0.3'), face('mina', 'worried', 't:0.3'), em('proud', 'mina', 'w:proud', { side: 'L', dur: 1.0 }), face('mina', 'smile', 'w:proud'), badge('Ready in', '5 SEC', 'w:Five'), sfx('pop', 'w:Five', 0.6), em('nod', 'dev', 'w:Five'), face('dev', 'happy', 'w:Five')],
-  shots: [S('mina', 'face', 'start', 'she sniffs: she has a cold (clue)', { crop: true }),
+  shots: [S('mina', 'face', 'start', 'she sniffs: she has a cold (clue)', { crop: true, move: snap, why: 'snap: the sniff' }),
     S('mina', 'medium', 'w:but', 'proud: she holds the cup out', { crop: true, lens: 65, foreground: ['cup'], move: push }),
     S('dev', 'full', 'w:Five', 'five seconds: Dev nods, impressed', { cover: true })] });
 B(3, { peak: true, place: {}, ir: { loc: 'the counter', purpose: 'crisis: he orders something new', chars: 'Dev points at the menu board; Mina freezes' },
@@ -39,14 +39,14 @@ B(3, { peak: true, place: {}, ir: { loc: 'the counter', purpose: 'crisis: he ord
 B(4, { place: {}, ir: { loc: 'the counter', purpose: 'try 1: she does not know where anything is', chars: 'Mina thinks, spins to the counter and back' },
   do: [em('think', 'mina', 'start', { dur: 1.0 }), { act: 'turn', who: 'mina', to: 3.14, at: 'w:We', dur: 0.3 }, { act: 'turn', who: 'mina', to: 0, at: 't:1.65', dur: 0.3 }, face('mina', 'worried', 'w:Do'), em('shake_head', 'mina', 'w:lemons', { dur: 0.8 })],
   shots: [S('mina', 'medium', 'start', 'try 1: she thinks hard, cup still in hand', { crop: true, lens: 65, foreground: ['cup'] }),
-    S('mina', 'full', 'w:We', 'she spins to the counter: tea, yes', { cover: true, back: true, lens: 62, move: push }),
+    S('mina', 'full', 'w:We', 'she spins to the counter: tea, yes', { cover: true, back: true, lens: 62, move: push, profile: true, why: 'her back to us: she searches the counter' }),
     S('mina', 'medium', 'w:Do', 'back to him: lemons?', { crop: true, lens: 65 })] });
 B(5, { place: {}, ir: { loc: 'the counter', purpose: 'try 2: the clock; she dives under the counter, nothing', chars: 'Mina trembles, crouches behind the counter, pops up empty-handed' },
   do: [badge('Tea', '0:03', 'start'), em('tremble', 'mina', 'start', { dur: 0.8 }), vig('start', { dur: 1.2, alpha: 0.45 }), sfx('heartbeat', 'start', 0.5),
-    { act: 'turn', who: 'mina', to: 3.14, at: 'w:checked', dur: 0.25 }, stance('mina', 'crouch', 'w:checked', { dur: 0.3 }), sfx('rustle', 'w:counter', 0.6),
-    stance('mina', 'stand', 't:2.55', { dur: 0.25 }), { act: 'turn', who: 'mina', to: 0, at: 't:2.55', dur: 0.25 }, face('mina', 'worried', 'w:No'), em('shake_head', 'mina', 'w:lemons', { dur: 0.8 })],
+    { act: 'turn', who: 'mina', to: 3.14, at: 'w:checked', dur: 0.25 }, stance('mina', 'crouch', 't:1.8', { dur: 0.3 }), sfx('rustle', 'w:counter', 0.6),
+    stance('mina', 'stand', 't:2.3', { dur: 0.25 }), { act: 'turn', who: 'mina', to: 0, at: 't:2.56', dur: 0.25 }, face('mina', 'worried', 'w:No'), sfx('pop', 'w:No', 0.5), em('shake_head', 'mina', 'w:lemons', { dur: 0.8 })],
   shots: [S('mina', 'medium', 'start', 'try 2: three seconds, her hands shake', { crop: true, lens: 65, move: push }),
-    S('mina', 'full', 'w:checked', 'she ducks under the counter', { cover: true, back: true, lens: 62 }),
+    S('mina', 'full', 'w:checked', 'she ducks under the counter', { cover: true, back: true, lens: 62, profile: true, why: 'her back to us: she dives behind the counter' }),
     S('mina', 'medium', 'w:No', 'she pops up: no lemons', { crop: true, lens: 65, move: snap, why: 'snap: empty hands' })] });
 B(6, { peak: true, place: {}, ir: { loc: 'the counter', purpose: 'try 3: she tries to apologise and sneezes on him', chars: 'Dev waits; Mina opens her mouth and sneezes; Dev leans back' },
   do: [badge('Tea', '0:02', 'start'), em('think', 'dev', 'start', { dur: 1.0 }), face('dev', 'smile', 'start'), em('gulp', 'mina', 'w:tried'), face('mina', 'worried', 'w:tried'), em('nod', 'mina', 'w:sorry'),
@@ -71,8 +71,8 @@ B(9, { place: {}, ir: { loc: 'table by the window', purpose: 'answer: they share
     S(['dev', 'mina'], 'full', 'w:we', 'he sits by the window, she stands beside him', { allowOverlap: true, cover: true, move: push })] });
 B(10, { place: {}, ir: { loc: 'table by the window', purpose: 'button: tomorrow she will have both of his orders ready', chars: 'Mina proud, Dev nods; closing two-shot', not_literal: ['have'] },
   do: [em('proud', 'mina', 'start', { dur: 1.0 }), em('nod', 'dev', 'w:orders'), face('dev', 'happy', 'w:orders'), hearts('dev', 'w:closes'), { act: 'fade', at: 'end', after: -0.8, dur: 0.7 }],
-  shots: [S('mina', 'medium', 'start', 'tomorrow, both ready', { crop: true, lens: 60 }),
-    S('dev', 'medium', 'w:orders', 'he nods: both his orders', { crop: true, foreground: ['cup'], move: push }),
+  shots: [S('mina', 'medium', 'start', 'tomorrow, both ready', { crop: true, lens: 60, hold: 'she lets the promise land' }),
+    S('dev', 'medium', 'w:orders', 'he nods: both his orders', { crop: true, foreground: ['cup'], move: push, hold: 'his nod settles' }),
     S(['dev', 'mina'], 'wide', 'w:door', 'closing two-shot: the two of them by the rainy window, before the door closes', { hold: true, allowOverlap: true, cover: true })] });
 
 const scene = { music: { mood: 'warm' }, worlds: { cafe: { set: 'cafe_in', mood: 'night', origin: [0, 0, 0] } }, beats };

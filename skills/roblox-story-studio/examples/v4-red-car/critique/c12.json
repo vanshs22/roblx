@@ -3,16 +3,16 @@
  "errors": [],
  "warns": [
   {
+   "shot": "b0s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "follow runs 0.97 s, under 1 s for pan_follow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 1.4
+  },
+  {
    "shot": "b3s2",
    "rule": "MOVE_TOO_SHORT",
    "msg": "arc runs 1.13 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
    "t": 14.17
-  },
-  {
-   "shot": "b9s1",
-   "rule": "NO_NEXT",
-   "msg": "rae's act list ends at 35.17 s, before the shot ends at 35.50 s, and no hold is declared: give rae a next act or write \"hold\"",
-   "t": 35.17
   },
   {
    "shot": "b7s1",
@@ -24,6 +24,6 @@
  "metrics": {
   "skipped": [],
   "shots": 28,
-  "acts": 52
+  "acts": 54
  }
 }

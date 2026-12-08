@@ -74,6 +74,20 @@
   },
   {
    "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 4.7 cm in one frame (4 frames from 30.97 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 30.97,
+   "cm": 4.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "rae's planted foot slides 4.0 cm in one frame (4 frames from 32.20 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "rae",
+   "t": 32.2,
+   "cm": 4
+  },
+  {
+   "rule": "FOOT_SLIDE",
    "msg": "sam's planted foot slides 6.9 cm in one frame (7 frames from 20.40 s; max 2 cm): walk the move, or plant the feet before turning",
    "who": "sam",
    "t": 20.4,
@@ -81,10 +95,17 @@
   },
   {
    "rule": "FOOT_SLIDE",
-   "msg": "sam's planted foot slides 14.5 cm in one frame (6 frames from 32.17 s; max 2 cm): walk the move, or plant the feet before turning",
+   "msg": "sam's planted foot slides 12.3 cm in one frame (6 frames from 29.70 s; max 2 cm): walk the move, or plant the feet before turning",
    "who": "sam",
-   "t": 32.17,
-   "cm": 14.5
+   "t": 29.7,
+   "cm": 12.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "sam's planted foot slides 3.1 cm in one frame (2 frames from 32.23 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "sam",
+   "t": 32.23,
+   "cm": 3.1
   },
   {
    "rule": "FOOT_SLIDE",
@@ -123,27 +144,27 @@
   },
   {
    "rule": "CONTACT",
-   "msg": "sam's handR is 0.23 m from the grip point during the hold at 29.36 s (max 0.15 m)",
+   "msg": "sam's handR is 0.29 m from the grip point during the hold at 29.36 s (max 0.15 m)",
    "who": "sam",
    "t": 29.36,
-   "miss_m": 0.231
+   "miss_m": 0.289
   }
  ],
  "metrics": {
   "skipped": [],
   "slide": {
    "rae": {
-    "episodes": 10,
+    "episodes": 12,
     "worst": {
      "t": 25.77,
      "cm": 31.7
     }
    },
    "sam": {
-    "episodes": 2,
+    "episodes": 3,
     "worst": {
-     "t": 32.23,
-     "cm": 14.5
+     "t": 29.8,
+     "cm": 12.3
     }
    },
    "pru": {
@@ -163,7 +184,8 @@
    1.02,
    1.77,
    0.89,
-   1.72
+   1.72,
+   1.03
   ],
   "gait": {
    "rae:walk": 0.87,

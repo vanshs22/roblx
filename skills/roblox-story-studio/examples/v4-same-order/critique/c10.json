@@ -81,17 +81,31 @@
   },
   {
    "rule": "FOOT_SLIDE",
-   "msg": "mina's planted foot slides 29.2 cm in one frame (6 frames from 24.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "msg": "mina's planted foot slides 14.5 cm in one frame (5 frames from 24.43 s; max 2 cm): walk the move, or plant the feet before turning",
    "who": "mina",
    "t": 24.43,
-   "cm": 29.2
+   "cm": 14.5
   },
   {
    "rule": "FOOT_SLIDE",
-   "msg": "mina's planted foot slides 36.1 cm in one frame (6 frames from 25.40 s; max 2 cm): walk the move, or plant the feet before turning",
+   "msg": "mina's planted foot slides 11.3 cm in one frame (6 frames from 24.67 s; max 2 cm): walk the move, or plant the feet before turning",
    "who": "mina",
-   "t": 25.4,
-   "cm": 36.1
+   "t": 24.67,
+   "cm": 11.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 14.2 cm in one frame (5 frames from 25.17 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 25.17,
+   "cm": 14.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "mina's planted foot slides 14.7 cm in one frame (5 frames from 25.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "mina",
+   "t": 25.43,
+   "cm": 14.7
   },
   {
    "rule": "FOOT_SLIDE",
@@ -168,10 +182,10 @@
   "skipped": [],
   "slide": {
    "mina": {
-    "episodes": 19,
+    "episodes": 21,
     "worst": {
-     "t": 25.47,
-     "cm": 36.1
+     "t": 9.53,
+     "cm": 17.6
     }
    },
    "dev": {

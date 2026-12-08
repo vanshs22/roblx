@@ -1,0 +1,255 @@
+{
+ "ok": true,
+ "shots": 34,
+ "frames_checked": 102,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "frame": 18,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 67 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b0s2",
+   "frame": 90,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 68 (band 35-65), p95 93: too bright for the mood"
+  },
+  {
+   "shot": "b1s0",
+   "frame": 192,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 72 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b1s1",
+   "frame": 230,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 73 (band 35-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b1s2",
+   "frame": 267,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 69 (band 35-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b2s1",
+   "frame": 393,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 70 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b2s2",
+   "frame": 451,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 71 (band 35-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b3s0",
+   "frame": 505,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 74 (band 35-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b3s1",
+   "frame": 548,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 66 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b4s0",
+   "frame": 587,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 68 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 618,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 67 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b4s2",
+   "frame": 658,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 66 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b5s1",
+   "frame": 749,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 71 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 795,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 65 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b6s0",
+   "frame": 841,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 70 (band 35-65), p95 91: too bright for the mood"
+  },
+  {
+   "shot": "b6s2",
+   "frame": 919,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 75 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 987,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 74 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b7s2",
+   "frame": 1025,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 69 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 1067,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 73 (band 35-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b8s1",
+   "frame": 1108,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 71 (band 35-65), p95 92: too bright for the mood"
+  },
+  {
+   "shot": "b8s3",
+   "frame": 1180,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 72 (band 35-65), p95 96: too bright for the mood"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1227,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 75 (band 35-65), p95 97: too bright for the mood"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1276,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 68 (band 35-65), p95 95: too bright for the mood"
+  },
+  {
+   "shot": "b10s0",
+   "frame": 1324,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 71 (band 35-65), p95 93: too bright for the mood"
+  },
+  {
+   "shot": "b10s1",
+   "frame": 1363,
+   "rule": "exposure_band",
+   "msg": "night lit: mean L* 71 (band 35-65), p95 94: too bright for the mood"
+  },
+  {
+   "shot": "b0s1",
+   "frame": 53,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -27 from b0s0 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b0s2",
+   "frame": 90,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +28 from b0s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1412,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -21 from b10s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b1s0",
+   "frame": 192,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b0s3: L* 61->69, chroma 36->44 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b1s1",
+   "frame": 230,
+   "rule": "COLOR_DRIFT",
+   "msg": "dev's face changes colour from b0s1: L* 66->83, chroma 32->28 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b1s3",
+   "frame": 311,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b1s2: L* 76->61, chroma 39->36 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b2s1",
+   "frame": 393,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b2s0: L* 60->74, chroma 35->36 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 707,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b4s2: L* 71->66, chroma 35->42 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b6s1",
+   "frame": 880,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b5s2: L* 71->60, chroma 36->37 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 1067,
+   "rule": "COLOR_DRIFT",
+   "msg": "dev's face changes colour from b7s1: L* 87->85, chroma 25->31 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b8s3",
+   "frame": 1180,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b8s2: L* 60->75, chroma 37->36 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1412,
+   "rule": "COLOR_DRIFT",
+   "msg": "mina's face changes colour from b10s0: L* 75->50, chroma 32->21 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b10s2",
+   "frame": 1412,
+   "rule": "COLOR_DRIFT",
+   "msg": "dev's face changes colour from b10s1: L* 82->60, chroma 21->15 (max 15 %) with no lamp event between"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/cuts05.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png",
+  "critique/shots3-07.png",
+  "critique/shots3-08.png"
+ ]
+}

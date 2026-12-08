@@ -35,13 +35,13 @@ set.marks.car_door = [5.75, -1.38, 3.14];
 fs.writeFileSync(SETF, JSON.stringify(set, null, 1));
 
 const STAND = [5.75, -1.38], HAND = [5.2, 0.95, -1.12], RAE0 = [-14, -6.2], PRU0 = [-1.5, -8.6], LIGHT = 'lamp5';
-const beats = [], B = (beat, o) => { const n = o.shots.length, d = beatDur(beat); o.shots.forEach((s, k) => { s.at = k ? `t:${(d * k / n).toFixed(2)}` : 'start'; }); beats.push({ beat, world: 'street', ...o }); };
+const beats = [], B = (beat, o) => { const n = o.shots.length, d = beatDur(beat); o.shots.forEach((s, k) => { s.at ||= k ? `t:${(d * k / n).toFixed(2)}` : 'start'; }); beats.push({ beat, world: 'street', ...o }); };
 B(0, { newWorld: true, mood: 'day', place: { rae: { at: RAE0, rotY: 1.57 }, sam: { at: STAND, rotY: -1.57 }, pru: { at: PRU0, rotY: 0 } },
   ir: { loc: 'a sunny street, morning', purpose: 'hook: a kid sees her dad about to drive off with her lunchbox', chars: 'Rae gasps and starts walking fast; Dad at his red car' },
   do: [sfx('pop', 'start', 0.7), em('shock', 'rae', 'start', { dur: 0.6 }), { act: 'shake', at: 'w:leave', dur: 0.3, amp: 0.008 }, face('rae', 'worried', 'w:lunchbox'), walk('rae', [-12.4, -6.2], 'w:about', { speed: 1.6 }), em('nod', 'sam', 'w:car'), em('wave', 'sam', 'w:leave', { dur: 1.4 }), face('sam', 'smile'), em('point', 'rae', 'w:about', { side: 'R', dur: 0.9 })],
   shots: [S('rae', 'face', 'frame 1: a kid gasps on a sunny street', { crop: true, move: snap, why: 'snap onto her gasp: the problem in the first second' }),
     S('rae', 'medium', 'she points down the street at Dad', { crop: true, move: follow }),
-    S('sam', 'medium', 'Dad waves by his red car, her lunchbox in his hand', { crop: true, insert: true, foreground: ['lunchbox'], solo: false })] });
+    S('sam', 'medium', 'Dad waves by his red car, her lunchbox in his hand', { at: 'w:my', crop: true, foreground: ['lunchbox'], solo: false })] });
 B(1, { place: {}, ir: { loc: 'the street', purpose: 'rule: green light means Dad drives', chars: 'Dad opens his car door; the traffic light is red' },
   do: [{ act: 'opendoor', who: 'sam', door: 'car_door', at: 'start', side: 'R' }, face('sam', 'smile', 'w:rule'), em('nod', 'sam', 'w:drives'), walk('rae', [-11.2, -6.2], 'start', { speed: 1.5 }), face('rae', 'worried', 'w:green')],
   shots: [S('sam', 'medium', 'Dad opens the red car door', { crop: true, why: 'the door opening: he is leaving' }),
@@ -77,16 +77,16 @@ B(7, { peak: true, place: {}, ir: { loc: 'the street', purpose: 'turn: she ducks
     S('rae', 'wide', 'Rae sprints for the red car', { move: follow, why: 'the camera races with her' })] });
 B(8, { peak: true, place: {}, ir: { loc: 'the car door', purpose: 'payoff: Dad opens the door and hands over the lunchbox', chars: 'Rae reaches the car; Dad opens the door and hands her the lunchbox' },
   do: [walk('rae', [4.65, -1.0], 'start', { speed: 2.0 }), { act: 'opendoor', who: 'sam', door: 'car_door', at: 'w:opened', side: 'R' }, flash('w:lunchbox', { dur: 0.25, alpha: 0.4, color: '#fff2c0' }),
-    { act: 'reach', who: 'sam', side: 'L', target: HAND, at: 'w:held', release: 1.6 }, { act: 'reach', who: 'rae', side: 'R', target: HAND, at: 'w:held', release: 1.4 },
-    { act: 'prop', id: 'lunchbox', at: 'w:lunchbox', parent: { char: 'rae', socket: 'handR' } }, face('rae', 'happy', 'w:lunchbox'), face('sam', 'smile', 'w:held')],
-  shots: [S('sam', 'medium', 'Dad opens the door again', { crop: true }),
-    S(['sam', 'rae'], 'medium', 'insert: the lunchbox passes from his hand to hers', { insert: true, foreground: ['lunchbox'], solo: false, move: snap, why: 'snap on the hand-over: the prize' }),
+    turn('sam', -1.24, 'w:and'), { act: 'reach', who: 'sam', side: 'L', target: HAND, at: 'w:held', release: 1.6 }, { act: 'reach', who: 'rae', side: 'R', target: HAND, at: 'w:held', release: 1.4 },
+    { act: 'prop', id: 'lunchbox', at: 'w:lunchbox', parent: { char: 'rae', socket: 'handR' } }, face('rae', 'happy', 'w:lunchbox'), face('sam', 'smile', 'w:held'), walk('rae', [4.2, -0.4], 't:2.75', { speed: 1.2 })],
+  shots: [S('sam', 'medium', 'Dad opens the door again', { crop: true, back: true, why: 'over his shoulder as he opens the door, then he turns to her' }),
+    S(['rae', 'sam'], 'full', 'insert: the lunchbox passes from his hand to hers', { at: 'w:out', insert: true, cover: true, profile: true, foreground: ['lunchbox'], solo: false, move: snap, why: 'snap on the hand-over: the prize' }),
     S('rae', 'face', 'she has it', { crop: true })] });
 B(9, { place: {}, ir: { loc: 'the car door', purpose: 'button: the light turns green, she made it', chars: 'Rae holds up the lunchbox; Dad laughs; closing two-shot' },
   do: [turn('rae', 0.6, 'start'), turn('sam', -0.6, 'start'), em('proud', 'rae', 'w:Got', { dur: 1.0 }), em('laugh', 'sam', 'w:green', { dur: 1.0 }), em('laugh', 'rae', 'w:green', { dur: 1.4 }), { act: 'fx', kind: 'sparkle', at: { char: 'rae', y: 1.0 }, at_t: 'w:made', dur: 0.9 }, { act: 'fade', at: 'end', after: -0.8, dur: 0.7 }],
-  shots: [S(LIGHT, 'landmark', 'insert: green', { insert: true, anchor: false, cover: true }),
-    S('rae', 'medium', 'she holds up the lunchbox', { crop: true, foreground: ['lunchbox'], solo: false }),
-    S(['rae', 'sam'], 'wide', 'closing two-shot: Rae and Dad by the red car, lunchbox safe', { hold: true, allowOverlap: true, foreground: ['lunchbox'], solo: false })] });
+  shots: [S('rae', 'medium', 'she holds up the lunchbox', { crop: true, foreground: ['lunchbox'], solo: false }),
+    S(LIGHT, 'landmark', 'insert: the light flips to green', { at: 'w:the', insert: true, anchor: false, cover: true }),
+    S(['rae', 'sam'], 'wide', 'closing two-shot: Rae and Dad by the red car, lunchbox safe', { at: 'w:My', hold: true, allowOverlap: true, foreground: ['lunchbox'], solo: false })] });
 
 const scene = { music: { mood: 'comedy' }, worlds: { street: { set: 'street_day', mood: 'day', origin: [0, 0, 0] } }, beats };
 fs.writeFileSync(D + 'scene.json', JSON.stringify(scene, null, 1));

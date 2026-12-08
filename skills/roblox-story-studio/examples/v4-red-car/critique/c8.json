@@ -1,10 +1,143 @@
 {
  "ok": true,
  "errors": [],
- "warns": [],
+ "warns": [
+  {
+   "shot": "b4s2",
+   "rule": "AXIS",
+   "msg": "camera crosses the rae-pru line (b4s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b2s1",
+   "rule": "SCREENDIR",
+   "msg": "rae walks screen-left in b2s0 and screen-right here"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b7s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "street has 8 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "FACE_READ",
+   "msg": "sam's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "FACE_READ",
+   "msg": "rae's head is 10 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "FACE_READ",
+   "msg": "rae's head is 10 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "FACE_READ",
+   "msg": "pru's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "FACE_READ",
+   "msg": "rae's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b6s2",
+   "rule": "FACE_READ",
+   "msg": "pru's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "FACE_READ",
+   "msg": "pru's head is 9 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "FACING",
+   "msg": "sam is 170 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "FACE_READ",
+   "msg": "sam's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b8s2",
+   "rule": "FACE_READ",
+   "msg": "rae's head is 15 % of frame height in a face shot (min 18 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b0s0",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "car is spoken at 0.7 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "car is spoken at 27.2 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "JUMP_CUT",
+   "msg": "same subject (sam) and size (medium) as b0s2, camera turns only 2 deg: change the size or angle (25 deg+), or put a snap/effect on the cut"
+  }
+ ],
  "metrics": {
   "skipped": [
-   "all: cameras failed"
-  ]
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 1,
+  "screendir": 1,
+  "face_share": 0.13,
+  "wide_share": 0.28,
+  "rhythm": [
+   1.46,
+   1.34
+  ],
+  "layers": 6,
+  "life": {
+   "street": 8
+  },
+  "detail": {
+   "street": 1
+  },
+  "facing": 1,
+  "face_read": 9,
+  "named": 2,
+  "two_shot": 0,
+  "min_shot": 0,
+  "jump_cut": 1,
+  "time_pressure": 0
  }
 }

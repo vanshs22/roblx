@@ -1,16 +1,13 @@
 {
- "ok": false,
- "errors": [
+ "ok": true,
+ "errors": [],
+ "warns": [
   {
    "shot": "b8s1",
-   "rule": "solver",
-   "msg": "35mm yaw25: sam is 80 % hidden behind car // 35mm yaw-25: sam is 80 % hidden behind car // 35mm yaw40: sam is 80 % hidden behind car"
-  },
-  {
-   "shot": "b9s1",
-   "rule": "solver",
-   "msg": "40mm yaw25: sam blocks the view of rae // 40mm yaw-25: bystander sam // 40mm yaw40: sam blocks the view of rae"
+   "rule": "read_time",
+   "msg": "0.9 s is short for 2 new element(s) (reading takes about 1.2 s)"
   }
  ],
- "warns": []
+ "shots": 28,
+ "frames": 1111
 }

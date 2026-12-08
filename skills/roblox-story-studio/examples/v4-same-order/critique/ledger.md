@@ -10,7 +10,7 @@
 | b1s1 | 214 | full | mina (0.80, -2.60) hidden happy stand; dev (1.70, -1.60) visible smile stand | cup mina.handR (1.51, 0.61, -2.86) lit - | 1.00 | PRESENCE |
 | b1s2 | 246 | medium | mina (0.80, -2.60) visible happy stand; dev (1.70, -1.60) hidden happy stand | cup mina.handR (0.14, 0.69, -2.15) lit - | 1.00 | PRESENCE |
 | b1s3 | 288 | face | mina (0.80, -2.60) visible happy stand; dev (1.70, -1.60) hidden happy stand | cup mina.handR (0.40, 1.60, -2.64) lit - | 1.00 | PRESENCE |
-| b2s0 | 335 | face | mina (0.80, -2.60) visible smile stand; dev (1.70, -1.60) hidden happy stand | cup mina.handR (0.27, 0.43, -2.61) lit - | 1.00 | - |
+| b2s0 | 335 | face | mina (0.80, -2.60) visible smile stand; dev (1.70, -1.60) hidden happy stand | cup mina.handR (0.27, 0.43, -2.61) lit - | 1.00 | PRESENCE |
 | b2s1 | 367 | medium | mina (0.80, -2.60) visible worried stand; dev (1.70, -1.60) hidden happy stand | cup mina.handR (0.27, 0.44, -2.63) lit - | 1.00 | PRESENCE |
 | b2s2 | 419 | full | mina (0.80, -2.60) hidden smile stand; dev (1.70, -1.60) visible happy stand | cup mina.handR (0.30, 0.45, -2.59) lit - | 1.00 | PRESENCE |
 | b3s0 | 484 | medium | mina (0.80, -2.60) hidden smile stand; dev (1.70, -1.60) visible happy stand | cup mina.handR (0.28, 0.43, -2.59) lit - | 1.00 | PRESENCE |

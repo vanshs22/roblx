@@ -78,7 +78,7 @@ Purpose: her smile stops: except today. Why: snap: the hook question. Move: snap
 
 ## b1s0: 5.67-7.13 s, frames 170-213, full / eye / normal lens
 
-Purpose: she turns and lifts his cup off the counter. Why: she turns and lifts his cup off the counter. Move: push (auto, not directed).
+Purpose: she turns and lifts his cup off the counter. Why: her back to us: the counter is behind her. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -88,9 +88,9 @@ Purpose: she turns and lifts his cup off the counter. Why: she turns and lifts h
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 5.67 | push | 0.00-1.47 | 3.5 % | smootherstep | 0 % | full | she turns and lifts his cup off the counter | cup placed (0.9, 1.1, -3.3) |
-| 6.17 | push | 0.00-1.47 | 3.5 % | smootherstep | 34 % | full | she turns and lifts his cup off the counter | cup placed (0.9, 1.1, -3.3) |
-| 6.67 | push | 0.00-1.47 | 3.5 % | smootherstep | 68 % | full | she turns and lifts his cup off the counter | cup held by mina (0.8, -2.6) |
+| 5.67 | push | 0.00-1.47 | 3.5 % | smootherstep | 0 % | full | her back to us: the counter is behind her | cup placed (0.9, 1.1, -3.3) |
+| 6.17 | push | 0.00-1.47 | 3.5 % | smootherstep | 34 % | full | her back to us: the counter is behind her | cup placed (0.9, 1.1, -3.3) |
+| 6.67 | push | 0.00-1.47 | 3.5 % | smootherstep | 68 % | full | her back to us: the counter is behind her | cup held by mina (0.8, -2.6) |
 
 **cut to b1s1: same size class (full): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by dev emote nod, dev face happy**
 
@@ -152,7 +152,7 @@ Purpose: she nods back, cup ready. Why: snap: her nod lands. Move: snap zoom.
 
 ## b2s0: 11.17-12.23 s, frames 335-366, face / eye / normal lens
 
-Purpose: she sniffs: she has a cold (clue). Why: she sniffs: she has a cold (clue). Move: push (auto, not directed).
+Purpose: she sniffs: she has a cold (clue). Why: snap: the sniff. Move: snap zoom.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -162,9 +162,9 @@ Purpose: she sniffs: she has a cold (clue). Why: she sniffs: she has a cold (clu
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 11.17 | push | 0.00-1.07 | 3.5 % | smootherstep | 0 % | face | she sniffs: she has a cold (clue) | cup held by mina (0.8, -2.6) |
-| 11.67 | push | 0.00-1.07 | 3.5 % | smootherstep | 47 % | face | she sniffs: she has a cold (clue) | cup held by mina (0.8, -2.6) |
-| 12.17 | push | 0.00-1.07 | 3.5 % | smootherstep | 94 % | face | she sniffs: she has a cold (clue) | cup held by mina (0.8, -2.6) |
+| 11.17 | snap zoom | 0.00-0.30 | 20 % | outCubic | 0 % | face | snap: the sniff | cup held by mina (0.8, -2.6) |
+| 11.67 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | face | snap: the sniff | cup held by mina (0.8, -2.6) |
+| 12.17 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | face | snap: the sniff | cup held by mina (0.8, -2.6) |
 
 **cut to b2s1: face -> medium; n/a (no two characters in both shots); UNMOTIVATED**
 
@@ -266,7 +266,7 @@ Purpose: try 1: she thinks hard, cup still in hand. Why: try 1: she thinks hard,
 
 ## b4s1: 20.13-21.10 s, frames 604-632, full / eye / normal lens
 
-Purpose: she spins to the counter: tea, yes. Why: she spins to the counter: tea, yes. Move: push.
+Purpose: she spins to the counter: tea, yes. Why: her back to us: she searches the counter. Move: push.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -275,8 +275,8 @@ Purpose: she spins to the counter: tea, yes. Why: she spins to the counter: tea,
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 20.13 | push | 0.00-0.97 | 5.0 % | smootherstep | 0 % | full | she spins to the counter: tea, yes | cup held by mina (0.8, -2.6) |
-| 20.63 | push | 0.00-0.97 | 5.0 % | smootherstep | 52 % | full | she spins to the counter: tea, yes | cup held by mina (0.8, -2.6) |
+| 20.13 | push | 0.00-0.97 | 5.0 % | smootherstep | 0 % | full | her back to us: she searches the counter | cup held by mina (0.8, -2.6) |
+| 20.63 | push | 0.00-0.97 | 5.0 % | smootherstep | 52 % | full | her back to us: she searches the counter | cup held by mina (0.8, -2.6) |
 
 - C12 MOVE_TOO_SHORT: push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)
 
@@ -324,21 +324,21 @@ Purpose: try 2: three seconds, her hands shake. Why: try 2: three seconds, her h
 
 ## b5s1: 24.33-25.63 s, frames 730-768, full / eye / normal lens
 
-Purpose: she ducks under the counter. Why: she ducks under the counter. Move: push (auto, not directed).
+Purpose: she ducks under the counter. Why: her back to us: she dives behind the counter. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 24.33 | mina | stand | down | down | standing | camera | scared | keyed arm/body motion | cup (handR) | settled after emote tremble | turn @24.4 s |
-| 24.83 | mina | crouch / crouch | down | down | crouching | ahead | scared | - | cup (handR) | settled after stance crouch | stance stand @25.3 s |
-| 25.33 | mina | crouch / crouch | down | down | crouching | ahead | scared | keyed arm/body motion | cup (handR) | settled after stance crouch | stance stand @25.3 s |
+| 24.33 | mina | stand | down | down | standing | camera | scared | - | cup (handR) | settled after emote tremble | turn @24.4 s |
+| 24.83 | mina | crouch / crouch | down | down | crouching | ahead | scared | stance crouch | cup (handR) | stance crouch | stance stand @25.1 s |
+| 25.33 | mina | stand | down | down | standing | ahead | scared | stance stand | cup (handR) | stance stand | turn @25.3 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 24.33 | push | 0.00-1.30 | 3.5 % | smootherstep | 0 % | full | she ducks under the counter | cup held by mina (0.8, -2.6) |
-| 24.83 | push | 0.00-1.30 | 3.5 % | smootherstep | 38 % | full | she ducks under the counter | cup held by mina (0.8, -2.6) |
-| 25.33 | push | 0.00-1.30 | 3.5 % | smootherstep | 77 % | full | she ducks under the counter | cup held by mina (0.8, -2.6) |
+| 24.33 | push | 0.00-1.30 | 3.5 % | smootherstep | 0 % | full | her back to us: she dives behind the counter | cup held by mina (0.8, -2.6) |
+| 24.83 | push | 0.00-1.30 | 3.5 % | smootherstep | 38 % | full | her back to us: she dives behind the counter | cup held by mina (0.8, -2.6) |
+| 25.33 | push | 0.00-1.30 | 3.5 % | smootherstep | 77 % | full | her back to us: she dives behind the counter | cup held by mina (0.8, -2.6) |
 
-**cut to b5s2: full -> medium; n/a (no two characters in both shots); motivated by mina stance stand, mina turn, mina face worried**
+**cut to b5s2: full -> medium; n/a (no two characters in both shots); motivated by mina turn, mina face worried, sfx pop**
 
 ## b5s2: 25.63-27.37 s, frames 769-820, medium / eye / normal lens
 
@@ -346,7 +346,7 @@ Purpose: she pops up: no lemons. Why: snap: empty hands. Move: snap zoom.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 25.63 | mina | stand | down | down | standing | camera | scared | keyed arm/body motion | cup (handR) | settled after turn | face worried @25.7 s |
+| 25.63 | mina | stand | down | down | standing | camera | scared | - | cup (handR) | settled after turn | face worried @25.7 s |
 | 26.13 | mina | stand / turn_head | down | down | standing | dev | worried | emote shake_head | cup (handR) | face worried, emote shake_head | emote gulp @28.8 s |
 | 26.63 | mina | stand | down | down | standing | camera | worried | emote shake_head | cup (handR) | emote shake_head | emote gulp @28.8 s |
 | 27.13 | mina | stand | down | down | standing | camera | worried | - | cup (handR) | settled after emote shake_head | emote gulp @28.8 s |
@@ -595,7 +595,7 @@ Purpose: he sits by the window, she stands beside him. Why: he sits by the windo
 
 ## b10s0: 43.37-44.90 s, frames 1301-1346, medium / eye / normal lens
 
-Purpose: tomorrow, both ready. Why: tomorrow, both ready. Move: push (auto, not directed).
+Purpose: tomorrow, both ready. Why: tomorrow, both ready. Move: push (auto, not directed); hold: she lets the promise land.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -606,18 +606,16 @@ Purpose: tomorrow, both ready. Why: tomorrow, both ready. Move: push (auto, not 
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 43.37 | push | 0.00-1.53 | 3.5 % | smootherstep | 0 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
-| 43.87 | push | 0.00-1.53 | 3.5 % | smootherstep | 33 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
-| 44.37 | push | 0.00-1.53 | 3.5 % | smootherstep | 65 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
-| 44.87 | push | 0.00-1.53 | 3.5 % | smootherstep | 98 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
-
-- C12 NO_NEXT: mina's act list ends at 44.36 s, before the shot ends at 44.90 s, and no hold is declared: give mina a next act or write "hold"
+| 43.37 | push | 0.00-1.53 | 3.0 % | smootherstep | 0 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
+| 43.87 | push | 0.00-1.53 | 3.0 % | smootherstep | 33 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
+| 44.37 | push | 0.00-1.53 | 3.0 % | smootherstep | 65 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
+| 44.87 | push | 0.00-1.53 | 3.0 % | smootherstep | 98 % | medium | tomorrow, both ready | cup held by dev (-3.4, -0.9) |
 
 **cut to b10s1: same size class (medium): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by dev emote nod, dev face happy**
 
 ## b10s1: 44.90-46.00 s, frames 1347-1379, medium / eye / normal lens
 
-Purpose: he nods: both his orders. Why: he nods: both his orders. Move: push.
+Purpose: he nods: both his orders. Why: he nods: both his orders. Move: push; hold: his nod settles.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -630,8 +628,6 @@ Purpose: he nods: both his orders. Why: he nods: both his orders. Move: push.
 | 44.90 | push | 0.00-1.10 | 5.0 % | smootherstep | 0 % | medium | he nods: both his orders | cup held by dev (-3.4, -0.9) |
 | 45.40 | push | 0.00-1.10 | 5.0 % | smootherstep | 45 % | medium | he nods: both his orders | cup held by dev (-3.4, -0.9) |
 | 45.90 | push | 0.00-1.10 | 5.0 % | smootherstep | 91 % | medium | he nods: both his orders | cup held by dev (-3.4, -0.9) |
-
-- C12 NO_NEXT: dev's act list ends at 45.84 s, before the shot ends at 46.00 s, and no hold is declared: give dev a next act or write "hold"
 
 **cut to b10s2: medium -> wide; n/a (no two characters in both shots); motivated by sfx pop**
 

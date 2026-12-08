@@ -13,12 +13,12 @@
   "cuts_per_10s": 7.1,
   "mean_shot": 1.42,
   "devices": {
-   "snap": 7,
+   "snap": 8,
    "push": 9,
-   "cut": 18
+   "cut": 17
   },
   "fx": 6,
-  "snap_punch": 7,
+  "snap_punch": 8,
   "plain_run": 2,
   "solo_share": 0.85,
   "unflagged_crowd": 0,

@@ -1,15 +1,8 @@
 {
- "ok": false,
+ "ok": true,
  "shots": 32,
  "frames_checked": 96,
- "errors": [
-  {
-   "shot": "b10s2",
-   "frame": 1262,
-   "rule": "exposure",
-   "msg": "mean brightness 16/255 is outside the readable range"
-  }
- ],
+ "errors": [],
  "warns": [
   {
    "shot": "b0s0",
@@ -206,8 +199,8 @@
   {
    "shot": "b10s2",
    "frame": 1241,
-   "rule": "LIGHT_JUMP",
-   "msg": "mean L* -23 from b10s1 with no lamp event or flash between (max 18)"
+   "rule": "exposure_band",
+   "msg": "interior: mean L* 84 (band 45-65), p95 97: too bright for the mood"
   },
   {
    "shot": "b1s2",
@@ -249,13 +242,7 @@
    "shot": "b10s2",
    "frame": 1241,
    "rule": "COLOR_DRIFT",
-   "msg": "kai's face changes colour from b10s1: L* 85->61, chroma 30->20 (max 15 %) with no lamp event between"
-  },
-  {
-   "shot": "b10s2",
-   "frame": 1241,
-   "rule": "COLOR_DRIFT",
-   "msg": "zoe's face changes colour from b10s0: L* 53->30, chroma 17->11 (max 15 %) with no lamp event between"
+   "msg": "zoe's face changes colour from b10s0: L* 53->44, chroma 17->17 (max 15 %) with no lamp event between"
   }
  ],
  "sheets": [

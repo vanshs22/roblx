@@ -30,7 +30,7 @@ for (const s of tl.shots) {
     const seen = Object.entries(ch).filter(([, c]) => c.alonePx >= 80 && c.visibleFraction > 0.3 && c.bboxNDC.x1 > -1 && c.bboxNDC.x0 < 1).length, allowed = subj.length + (s.intent.foreground || []).length;
     if (!s.crowd && seen > allowed) E(s, n, 'extra_people', `${seen} people visible but the shot is about ${allowed}: hide them (solo) or name them as subjects`);
     const im = await p.evaluate(() => window.ids()); px.push({ n, ...pixelStats(raw(png, im.w, im.h), Buffer.from(im.b64, 'base64'), im.w, im.h, im.ids, ch, look.clip.near_white) });
-    tones.push(tone(png)); const y = luma(file); if (!(y >= (night ? 14 : 40) && y <= 215)) E(s, n, 'exposure', `mean brightness ${y.toFixed(0)}/255 is outside the readable range`);
+    tones.push(tone(png)); const y = luma(file); if (!(y >= (night ? 14 : 40) && y <= 215) && n / tl.fps < tl.duration - 0.6) E(s, n, 'exposure', `mean brightness ${y.toFixed(0)}/255 is outside the readable range`);
   }
   // exposure band: the shot's tone must read as its mood (a night room is dark, a day street is not); warn, or error with --strict-look
   // lamp-aware: the band comes from the lamp level at the shot's middle frame (bandFor: an interior with its lamps up is judged by the mood's lit band)

@@ -33,6 +33,12 @@
    "frame": 288
   },
   {
+   "shot": "b2s0",
+   "rule": "PRESENCE",
+   "msg": "dev is hidden in this shot but stands inside the frame (frames 335-335): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 335
+  },
+  {
    "shot": "b2s1",
    "rule": "PRESENCE",
    "msg": "dev is hidden in this shot but stands inside the frame (frames 367-418): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
@@ -155,7 +161,7 @@
  ],
  "metrics": {
   "skipped": [],
-  "presence": 24,
+  "presence": 25,
   "prop_teleport": 1,
   "prop_touch": 0,
   "prop_state": 0,

@@ -148,13 +148,12 @@
      "size": "medium",
      "angle": "eye",
      "purpose": "Dad waves by his red car, her lunchbox in his hand",
+     "at": "w:my",
      "crop": true,
-     "insert": true,
      "foreground": [
       "lunchbox"
      ],
-     "solo": false,
-     "at": "t:2.89"
+     "solo": false
     }
    ]
   },
@@ -845,6 +844,13 @@
      "color": "#fff2c0"
     },
     {
+     "act": "turn",
+     "who": "sam",
+     "to": -1.24,
+     "at": "w:and",
+     "dur": 0.3
+    },
+    {
      "act": "reach",
      "who": "sam",
      "side": "L",
@@ -888,6 +894,16 @@
      "who": "sam",
      "v": "smile",
      "at": "w:held"
+    },
+    {
+     "act": "walk",
+     "who": "rae",
+     "to": [
+      4.2,
+      -0.4
+     ],
+     "at": "t:2.75",
+     "speed": 1.2
     }
    ],
    "shots": [
@@ -899,17 +915,22 @@
      "angle": "eye",
      "purpose": "Dad opens the door again",
      "crop": true,
+     "back": true,
+     "why": "over his shoulder as he opens the door, then he turns to her",
      "at": "start"
     },
     {
      "subjects": [
-      "sam",
-      "rae"
+      "rae",
+      "sam"
      ],
-     "size": "medium",
+     "size": "full",
      "angle": "eye",
      "purpose": "insert: the lunchbox passes from his hand to hers",
+     "at": "w:out",
      "insert": true,
+     "cover": true,
+     "profile": true,
      "foreground": [
       "lunchbox"
      ],
@@ -919,8 +940,7 @@
       "amount": 0.2,
       "dur": 0.3
      },
-     "why": "snap on the hand-over: the prize",
-     "at": "t:1.21"
+     "why": "snap on the hand-over: the prize"
     },
     {
      "subjects": [
@@ -999,18 +1019,6 @@
    "shots": [
     {
      "subjects": [
-      "lamp5"
-     ],
-     "size": "landmark",
-     "angle": "eye",
-     "purpose": "insert: green",
-     "insert": true,
-     "anchor": false,
-     "cover": true,
-     "at": "start"
-    },
-    {
-     "subjects": [
       "rae"
      ],
      "size": "medium",
@@ -1021,7 +1029,19 @@
       "lunchbox"
      ],
      "solo": false,
-     "at": "t:1.74"
+     "at": "start"
+    },
+    {
+     "subjects": [
+      "lamp5"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "purpose": "insert: the light flips to green",
+     "at": "w:the",
+     "insert": true,
+     "anchor": false,
+     "cover": true
     },
     {
      "subjects": [
@@ -1031,13 +1051,13 @@
      "size": "wide",
      "angle": "eye",
      "purpose": "closing two-shot: Rae and Dad by the red car, lunchbox safe",
+     "at": "w:My",
      "hold": true,
      "allowOverlap": true,
      "foreground": [
       "lunchbox"
      ],
-     "solo": false,
-     "at": "t:3.48"
+     "solo": false
     }
    ]
   }

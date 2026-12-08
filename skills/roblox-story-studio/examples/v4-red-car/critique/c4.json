@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "shots": 28,
+ "frames_checked": 84,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s1",
+   "frame": 634,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 65 (band 45-65), p95 90: too bright for the mood"
+  },
+  {
+   "shot": "b6s2",
+   "frame": 731,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 65 (band 45-65), p95 88: too bright for the mood"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 764,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 66 (band 45-65), p95 93: too bright for the mood"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 799,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 66 (band 45-65), p95 88: too bright for the mood"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1039,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 65 (band 45-65), p95 88: too bright for the mood"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1088,
+   "rule": "exposure_band",
+   "msg": "day: mean L* 41 (band 45-65), p95 87: too dark for the mood"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1088,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -24 from b9s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b1s2",
+   "frame": 248,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b0s1: L* 48->52, chroma 3->4 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b2s0",
+   "frame": 294,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b1s2: L* 52->51, chroma 4->3 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b4s0",
+   "frame": 478,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b3s2: L* 56->55, chroma 3->2 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s1",
+   "frame": 634,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b4s2: L* 59->46, chroma 3->10 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b6s0",
+   "frame": 667,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b5s1: L* 46->60, chroma 10->3 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 764,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b6s0: L* 60->51, chroma 3->3 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 876,
+   "rule": "COLOR_DRIFT",
+   "msg": "sam's face changes colour from b6s1: L* 62->68, chroma 11->8 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1039,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b8s2: L* 52->69, chroma 3->2 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1088,
+   "rule": "COLOR_DRIFT",
+   "msg": "rae's face changes colour from b9s1: L* 69->42, chroma 2->3 (max 15 %) with no lamp event between"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png"
+ ]
+}

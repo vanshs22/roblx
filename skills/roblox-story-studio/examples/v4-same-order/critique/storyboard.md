@@ -1,6 +1,6 @@
 # Storyboard / edit plan: The Same Order
 
-C1 PASS  {"tries":3,"loop_words":["order"],"payoff_at":0.73,"peaks":4,"shots":34,"cuts_per_10s":7.1,"mean_shot":1.42,"devices":{"snap":7,"push":9,"cut":18},"fx":6,"snap_punch":7,"plain_run":2,"solo_share":0.85,"unflagged_crowd":0,"moving_share":0.97}
+C1 PASS  {"tries":3,"loop_words":["order"],"payoff_at":0.73,"peaks":4,"shots":34,"cuts_per_10s":7.1,"mean_shot":1.42,"devices":{"snap":8,"push":9,"cut":17},"fx":6,"snap_punch":8,"plain_run":2,"solo_share":0.85,"unflagged_crowd":0,"moving_share":0.97}
 
 | shot | t | dur | who | size | move | device | fx | energy | words | why |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ C1 PASS  {"tries":3,"loop_words":["order"],"payoff_at":0.73,"peaks":4,"shots":34
 | b1s1 | 7.1 | 1.1 | dev | full | push | cut |  | 1.8 |  | Dev reaches the counter and nods: the usual |
 | b1s2 | 8.2 | 1.4 | mina | medium | push | push |  | 14.1 | ready before the door even closes | detail insert: the cocoa cup in her hand |
 | b1s3 | 9.6 | 1.6 | mina | face | snap | snap |  | 9.3 |  | she nods back, cup ready |
-| b2s0 | 11.2 | 1.1 | mina | face | push | cut |  | 0.6 | I had a cold | she sniffs: she has a cold (clue) |
+| b2s0 | 11.2 | 1.1 | mina | face | snap | snap |  | 0.6 | I had a cold | she sniffs: she has a cold (clue) |
 | b2s1 | 12.2 | 1.7 | mina | medium | push | push |  | 2.8 | but I was so proud | proud: she holds the cup out |
 | b2s2 | 14.0 | 2.2 | dev | full | push | cut |  | 1.6 | Five seconds ready | five seconds: Dev nods, impressed |
 | b3s0 | 16.1 | 1.4 | dev | medium | push | cut |  | 4.0 | Then he said can I get | he points up at the menu |

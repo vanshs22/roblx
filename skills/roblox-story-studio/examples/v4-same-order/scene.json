@@ -273,7 +273,9 @@
      "lens": 62,
      "foreground": [
       "cup"
-     ]
+     ],
+     "profile": true,
+     "why": "her back to us: the counter is behind her"
     },
     {
      "subjects": [
@@ -397,7 +399,13 @@
      "angle": "eye",
      "at": "start",
      "purpose": "she sniffs: she has a cold (clue)",
-     "crop": true
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     },
+     "why": "snap: the sniff"
     },
     {
      "subjects": [
@@ -572,7 +580,9 @@
      "move": {
       "kind": "push",
       "amount": 0.05
-     }
+     },
+     "profile": true,
+     "why": "her back to us: she searches the counter"
     },
     {
      "subjects": [
@@ -635,7 +645,7 @@
      "act": "stance",
      "who": "mina",
      "pose": "crouch",
-     "at": "w:checked",
+     "at": "t:1.8",
      "dur": 0.3
     },
     {
@@ -648,14 +658,14 @@
      "act": "stance",
      "who": "mina",
      "pose": "stand",
-     "at": "t:2.55",
+     "at": "t:2.3",
      "dur": 0.25
     },
     {
      "act": "turn",
      "who": "mina",
      "to": 0,
-     "at": "t:2.55",
+     "at": "t:2.56",
      "dur": 0.25
     },
     {
@@ -663,6 +673,12 @@
      "who": "mina",
      "v": "worried",
      "at": "w:No"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "w:No",
+     "gain": 0.5
     },
     {
      "act": "emote",
@@ -698,7 +714,9 @@
      "purpose": "she ducks under the counter",
      "cover": true,
      "back": true,
-     "lens": 62
+     "lens": 62,
+     "profile": true,
+     "why": "her back to us: she dives behind the counter"
     },
     {
      "subjects": [
@@ -1226,7 +1244,8 @@
      "at": "start",
      "purpose": "tomorrow, both ready",
      "crop": true,
-     "lens": 60
+     "lens": 60,
+     "hold": "she lets the promise land"
     },
     {
      "subjects": [
@@ -1243,7 +1262,8 @@
      "move": {
       "kind": "push",
       "amount": 0.05
-     }
+     },
+     "hold": "his nod settles"
     },
     {
      "subjects": [

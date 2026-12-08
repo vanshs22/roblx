@@ -1,6 +1,6 @@
 # Direction sheet: The Red Car
 
-28 shots, keyframes every 0.5 s. Acts resolved: 52. Columns: body = stance / body pose; arms by nearest named pose (anim/poses.json); look = head target within 35 deg.
+28 shots, keyframes every 0.5 s. Acts resolved: 54. Columns: body = stance / body pose; arms by nearest named pose (anim/poses.json); look = head target within 35 deg.
 
 ## b0s0: 0.00-1.40 s, frames 0-41, face / eye / normal lens
 
@@ -20,7 +20,7 @@ Purpose: frame 1: a kid gasps on a sunny street. Why: snap onto her gasp: the pr
 
 **cut to b0s1: face -> medium; n/a (no two characters in both shots); motivated by rae walk, rae emote point, sam emote wave, sfx hit, cut on rae's walk**
 
-## b0s1: 1.40-2.83 s, frames 42-84, medium / eye / normal lens
+## b0s1: 1.40-2.37 s, frames 42-70, medium / eye / normal lens
 
 Purpose: she points down the street at Dad. Why: she points down the street at Dad. Move: follow.
 
@@ -28,31 +28,33 @@ Purpose: she points down the street at Dad. Why: she points down the street at D
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1.40 | rae | stand / lean_fwd | swing (walk) | swing (walk) | walking 3.8 steps/s | pru | determined | emote point | - | walk to (-12.4, -6.2) | face worried @2.5 s |
 | 1.90 | rae | stand / lean_fwd | swing (walk) | swing (walk) | walking 3.8 steps/s | pru | determined | emote point | - | walk to (-12.4, -6.2) | face worried @2.5 s |
-| 2.40 | rae | stand | swing (walk) | swing (walk) | walking 3.8 steps/s | pru | determined | - | - | walk to (-12.4, -6.2) | face worried @2.5 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 1.40 | follow | 0.00-1.43 | tracks subject | tracks subject | 0 % | medium | she points down the street at Dad | lunchbox held by sam (5.8, -1.4) |
-| 1.90 | follow | 0.00-1.43 | tracks subject | tracks subject | 35 % | medium | she points down the street at Dad | lunchbox held by sam (5.8, -1.4) |
-| 2.40 | follow | 0.00-1.43 | tracks subject | tracks subject | 70 % | medium | she points down the street at Dad | lunchbox held by sam (5.8, -1.4) |
+| 1.40 | follow | 0.00-0.97 | tracks subject | tracks subject | 0 % | medium | she points down the street at Dad | lunchbox held by sam (5.8, -1.4) |
+| 1.90 | follow | 0.00-0.97 | tracks subject | tracks subject | 52 % | medium | she points down the street at Dad | lunchbox held by sam (5.8, -1.4) |
 
-**cut to b0s2: same size class (medium): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by rae face worried**
+- C12 MOVE_TOO_SHORT: follow runs 0.97 s, under 1 s for pan_follow: it reads as a bump, not a move (hold it, or lengthen the shot)
 
-## b0s2: 2.83-4.33 s, frames 85-129, medium / eye / normal lens
+**cut to b0s2: same size class (medium): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by rae face worried, cut on rae's walk**
+
+## b0s2: 2.37-4.33 s, frames 71-129, medium / eye / normal lens
 
 Purpose: Dad waves by his red car, her lunchbox in his hand. Why: Dad waves by his red car, her lunchbox in his hand. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 2.83 | sam | stand | down | wave_up | standing | rae | happy | keyed arm/body motion | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
-| 3.33 | sam | stand | down | hand_on_hip | standing | rae | happy | keyed arm/body motion | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
-| 3.83 | sam | stand | down | down | standing | rae | happy | - | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
+| 2.37 | sam | stand | down | wave_up | standing | rae | happy | emote wave | lunchbox (handL) | emote wave | opendoor @4.3 s |
+| 2.87 | sam | stand | down | wave_up | standing | rae | happy | - | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
+| 3.37 | sam | stand | down | shrug | standing | rae | happy | keyed arm/body motion | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
+| 3.87 | sam | stand | down | down | standing | rae | happy | - | lunchbox (handL) | settled after emote wave | opendoor @4.3 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 2.83 | push | 0.00-1.50 | 3.5 % | smootherstep | 0 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
-| 3.33 | push | 0.00-1.50 | 3.5 % | smootherstep | 33 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
-| 3.83 | push | 0.00-1.50 | 3.5 % | smootherstep | 67 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
+| 2.37 | push | 0.00-1.97 | 3.5 % | smootherstep | 0 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
+| 2.87 | push | 0.00-1.97 | 3.5 % | smootherstep | 25 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
+| 3.37 | push | 0.00-1.97 | 3.5 % | smootherstep | 51 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
+| 3.87 | push | 0.00-1.97 | 3.5 % | smootherstep | 76 % | medium | Dad waves by his red car, her lunchbox in his hand | lunchbox held by sam (5.8, -1.4) |
 
 **cut to b1s0: same size class (medium): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by sam opendoor, rae walk, cut on rae's walk, new beat (new line)**
 
@@ -407,42 +409,39 @@ Purpose: Rae sprints for the red car. Why: the camera races with her. Move: foll
 
 **cut to b8s0: wide -> medium; n/a (no two characters in both shots); motivated by rae walk, cut on rae's walk, new beat (new line)**
 
-## b8s0: 28.47-29.60 s, frames 854-887, medium / eye / normal lens
+## b8s0: 28.47-29.97 s, frames 854-898, medium / eye / normal lens
 
-Purpose: Dad opens the door again. Why: Dad opens the door again. Move: push (auto, not directed).
+Purpose: Dad opens the door again. Why: over his shoulder as he opens the door, then he turns to her. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 28.47 | sam | stand / between (near stand) | down | down | standing | ahead | thinking | - | lunchbox (handL) | settled after closedoor | opendoor @28.9 s |
-| 28.97 | sam | stand / between (near stand) | down | reach (IK target) | standing | ahead | determined | - | lunchbox (handL) | opendoor | reach @29.8 s |
-| 29.47 | sam | stand / between (near stand) | down | reach (IK target) | standing | ahead | determined | - | lunchbox (handL) | opendoor | reach @29.8 s |
+| 28.97 | sam | stand / between (near stand) | down | reach (IK target) | standing | ahead | determined | - | lunchbox (handL) | opendoor | turn @29.6 s |
+| 29.47 | sam | stand / between (near stand) | down | reach (IK target) | standing | ahead | determined | - | lunchbox (handL) | opendoor | turn @29.6 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 28.47 | push | 0.00-1.13 | 3.5 % | smootherstep | 0 % | medium | Dad opens the door again | lunchbox held by sam (5.8, -1.4) |
-| 28.97 | push | 0.00-1.13 | 3.5 % | smootherstep | 44 % | medium | Dad opens the door again | lunchbox held by sam (5.8, -1.4) |
-| 29.47 | push | 0.00-1.13 | 3.5 % | smootherstep | 88 % | medium | Dad opens the door again | lunchbox held by sam (5.8, -1.4) |
+| 28.47 | push | 0.00-1.50 | 3.5 % | smootherstep | 0 % | medium | over his shoulder as he opens the door, then he turns to her | lunchbox held by sam (5.8, -1.4) |
+| 28.97 | push | 0.00-1.50 | 3.5 % | smootherstep | 33 % | medium | over his shoulder as he opens the door, then he turns to her | lunchbox held by sam (5.8, -1.4) |
+| 29.47 | push | 0.00-1.50 | 3.5 % | smootherstep | 67 % | medium | over his shoulder as he opens the door, then he turns to her | lunchbox held by sam (5.8, -1.4) |
 
-**cut to b8s1: medium -> full; n/a (no two characters in both shots); motivated by sam reach, rae reach, sam face smile, sfx creak, cut on rae's walk**
+**cut to b8s1: medium -> full; n/a (no two characters in both shots); motivated by sam reach, rae reach, sam face smile, rae face happy, sfx hit, flash**
 
-## b8s1: 29.60-30.83 s, frames 888-924, full / eye / normal lens
+## b8s1: 29.97-30.83 s, frames 899-924, full / eye / normal lens
 
 Purpose: insert: the lunchbox passes from his hand to hers. Why: snap on the hand-over: the prize. Move: snap zoom.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 29.60 | sam | stand / between (near stand) | down | reach (IK target) | standing | ahead | determined | - | lunchbox (handL) | opendoor | reach @29.8 s |
-| 29.60 | rae | stand | swing (walk) | swing (walk) | walking 4.4 steps/s | ahead | shock | - | - | walk to (4.7, -1.0) | reach @29.8 s |
-| 30.10 | sam | stand / between (near stand) | reach (IK target) | down | standing | ahead | smile | - | lunchbox (handL) | reach, face smile | turn @32.1 s |
-| 30.10 | rae | stand | down | reach (IK target) | standing | ahead | shock | - | - | reach | face happy @30.2 s |
-| 30.60 | sam | stand / between (near stand) | reach (IK target) | down | standing | ahead | smile | - | - | reach, face smile | turn @32.1 s |
-| 30.60 | rae | stand | down | reach (IK target) | standing | camera | happy | - | lunchbox (handR) | reach, face happy | turn @32.1 s |
+| 29.97 | rae | stand | down | reach (IK target) | standing | ahead | shock | - | - | reach | face happy @30.2 s |
+| 29.97 | sam | stand / between (near stand) | reach (IK target) | reach (IK target) | standing | rae | smile | - | lunchbox (handL) | reach, face smile | turn @32.1 s |
+| 30.47 | rae | stand | down | reach (IK target) | standing | ahead | happy | - | lunchbox (handR) | reach, face happy | walk @31.2 s |
+| 30.47 | sam | stand / between (near stand) | reach (IK target) | down | standing | rae | smile | - | - | reach, face smile | turn @32.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 29.60 | snap zoom | 0.00-0.30 | 20 % | outCubic | 0 % | full | snap on the hand-over: the prize | lunchbox held by sam (5.8, -1.4) |
-| 30.10 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | full | snap on the hand-over: the prize | lunchbox held by sam (5.8, -1.4) |
-| 30.60 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | full | snap on the hand-over: the prize | lunchbox held by rae (4.7, -1.0) |
+| 29.97 | snap zoom | 0.00-0.30 | 20 % | outCubic | 0 % | full | snap on the hand-over: the prize | lunchbox held by sam (5.8, -1.4) |
+| 30.47 | snap zoom | 0.00-0.30 | 20 % | outCubic | 100 % | full | snap on the hand-over: the prize | lunchbox held by rae (4.7, -1.0) |
 
 **cut to b8s2: full -> face; n/a (no two characters in both shots); UNMOTIVATED**
 
@@ -452,77 +451,78 @@ Purpose: she has it. Why: she has it. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 30.83 | rae | stand | down | reach (IK target) | standing | camera | happy | - | lunchbox (handR) | face happy | turn @32.1 s |
-| 31.33 | rae | stand | down | down | standing | camera | happy | - | lunchbox (handR) | settled after face happy | turn @32.1 s |
-| 31.83 | rae | stand | down | down | standing | camera | happy | - | lunchbox (handR) | settled after face happy | turn @32.1 s |
+| 30.83 | rae | stand | down | reach (IK target) | standing | ahead | happy | - | lunchbox (handR) | face happy | walk @31.2 s |
+| 31.33 | rae | stand | swing (walk) | swing (walk) | walking 3.6 steps/s | camera | happy | - | lunchbox (handR) | walk to (4.2, -0.4) | turn @32.1 s |
+| 31.83 | rae | stand | swing (walk) | swing (walk) | walking 3.6 steps/s | ahead | happy | - | lunchbox (handR) | walk to (4.2, -0.4) | turn @32.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
 | 30.83 | push | 0.00-1.27 | 3.5 % | smootherstep | 0 % | face | she has it | lunchbox held by rae (4.7, -1.0) |
-| 31.33 | push | 0.00-1.27 | 3.5 % | smootherstep | 39 % | face | she has it | lunchbox held by rae (4.7, -1.0) |
-| 31.83 | push | 0.00-1.27 | 3.5 % | smootherstep | 79 % | face | she has it | lunchbox held by rae (4.7, -1.0) |
+| 31.33 | push | 0.00-1.27 | 3.5 % | smootherstep | 39 % | face | she has it | lunchbox held by rae (4.6, -1.0) |
+| 31.83 | push | 0.00-1.27 | 3.5 % | smootherstep | 79 % | face | she has it | lunchbox held by rae (4.3, -0.5) |
 
-**cut to b9s0: face -> landmark; n/a (no two characters in both shots); motivated by rae turn, sam turn, rae emote proud, new beat (new line)**
+**cut to b9s0: face -> medium; n/a (no two characters in both shots); motivated by rae turn, sam turn, rae emote proud, new beat (new line)**
 
-## b9s0: 32.10-33.77 s, frames 963-1012, landmark / eye / normal lens
-
-Purpose: insert: green. Why: insert: green. Move: arc (auto, not directed).
-
-| t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 32.10 | (no character) | - | - | - | - | - | - | - | - | - | - |
-
-| t | move | window (s into shot) | amount | ease | progress | framing | why | props |
-|---|---|---|---|---|---|---|---|---|
-| 32.10 | arc | 0.00-1.67 | 7.0 deg | smootherstep | 0 % | landmark | insert: green | lunchbox held by rae (4.7, -1.0) |
-| 32.60 | arc | 0.00-1.67 | 7.0 deg | smootherstep | 30 % | landmark | insert: green | lunchbox held by rae (4.7, -1.0) |
-| 33.10 | arc | 0.00-1.67 | 7.0 deg | smootherstep | 60 % | landmark | insert: green | lunchbox held by rae (4.7, -1.0) |
-| 33.60 | arc | 0.00-1.67 | 7.0 deg | smootherstep | 90 % | landmark | insert: green | lunchbox held by rae (4.7, -1.0) |
-
-**cut to b9s1: landmark -> medium; n/a (no two characters in both shots); motivated by sam emote laugh, rae emote laugh**
-
-## b9s1: 33.77-35.50 s, frames 1013-1064, medium / eye / normal lens
+## b9s0: 32.10-33.17 s, frames 963-994, medium / eye / normal lens
 
 Purpose: she holds up the lunchbox. Why: she holds up the lunchbox. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 33.77 | rae | stand | down | down | standing | camera | proud | emote laugh | lunchbox (handR) | emote laugh | hold |
-| 34.27 | rae | stand / lean_back | down | down | standing | camera | laugh | emote laugh | lunchbox (handR) | emote laugh | hold |
-| 34.77 | rae | stand / lean_back | down | down | standing | camera | laugh | emote laugh | lunchbox (handR) | emote laugh | hold |
-| 35.27 | rae | stand / lean_back | down | down | standing | camera | laugh | keyed arm/body motion | lunchbox (handR) | settled after emote laugh | hold |
+| 32.10 | rae | stand | down | down | standing | ahead | happy | keyed arm/body motion | lunchbox (handR) | turn | emote proud @32.2 s |
+| 32.60 | rae | stand / proud | down | clutch | standing | camera | proud | emote proud | lunchbox (handR) | emote proud | emote laugh @33.8 s |
+| 33.10 | rae | stand / proud | down | hand_on_chest | standing | camera | proud | emote proud | lunchbox (handR) | emote proud | emote laugh @33.8 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 33.77 | push | 0.00-1.73 | 3.5 % | smootherstep | 0 % | medium | she holds up the lunchbox | lunchbox held by rae (4.7, -1.0) |
-| 34.27 | push | 0.00-1.73 | 3.5 % | smootherstep | 29 % | medium | she holds up the lunchbox | lunchbox held by rae (4.7, -1.0) |
-| 34.77 | push | 0.00-1.73 | 3.5 % | smootherstep | 58 % | medium | she holds up the lunchbox | lunchbox held by rae (4.7, -1.0) |
-| 35.27 | push | 0.00-1.73 | 3.5 % | smootherstep | 87 % | medium | she holds up the lunchbox | lunchbox held by rae (4.7, -1.0) |
+| 32.10 | push | 0.00-1.07 | 3.5 % | smootherstep | 0 % | medium | she holds up the lunchbox | lunchbox held by rae (4.2, -0.4) |
+| 32.60 | push | 0.00-1.07 | 3.5 % | smootherstep | 47 % | medium | she holds up the lunchbox | lunchbox held by rae (4.2, -0.4) |
+| 33.10 | push | 0.00-1.07 | 3.5 % | smootherstep | 94 % | medium | she holds up the lunchbox | lunchbox held by rae (4.2, -0.4) |
 
-- C12 NO_NEXT: rae's act list ends at 35.17 s, before the shot ends at 35.50 s, and no hold is declared: give rae a next act or write "hold"
+**cut to b9s1: medium -> landmark; n/a (no two characters in both shots); UNMOTIVATED**
 
-**cut to b9s2: medium -> wide; n/a (no two characters in both shots); motivated by sfx sparkle**
+## b9s1: 33.17-34.47 s, frames 995-1033, landmark / eye / normal lens
 
-## b9s2: 35.50-37.03 s, frames 1065-1110, wide / eye / normal lens
+Purpose: insert: the light flips to green. Why: insert: the light flips to green. Move: arc (auto, not directed).
+
+| t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 33.17 | (no character) | - | - | - | - | - | - | - | - | - | - |
+
+| t | move | window (s into shot) | amount | ease | progress | framing | why | props |
+|---|---|---|---|---|---|---|---|---|
+| 33.17 | arc | 0.00-1.30 | 6.5 deg | smootherstep | 0 % | landmark | insert: the light flips to green | lunchbox held by rae (4.2, -0.4) |
+| 33.67 | arc | 0.00-1.30 | 6.5 deg | smootherstep | 38 % | landmark | insert: the light flips to green | lunchbox held by rae (4.2, -0.4) |
+| 34.17 | arc | 0.00-1.30 | 6.5 deg | smootherstep | 77 % | landmark | insert: the light flips to green | lunchbox held by rae (4.2, -0.4) |
+
+**cut to b9s2: landmark -> wide; n/a (no two characters in both shots); UNMOTIVATED**
+
+## b9s2: 34.47-37.03 s, frames 1034-1110, wide / eye / normal lens
 
 Purpose: closing two-shot: Rae and Dad by the red car, lunchbox safe. Why: closing two-shot: Rae and Dad by the red car, lunchbox safe. Move: arc (auto, not directed); hold: true.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 35.50 | rae | stand | down | down | standing | camera | laugh | keyed arm/body motion | lunchbox (handR) | settled after emote laugh | hold |
-| 35.50 | sam | stand | down | down | standing | ahead | laugh | - | - | settled after emote laugh | hold |
-| 36.00 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
-| 36.00 | sam | stand | down | down | standing | ahead | laugh | - | - | settled after emote laugh | hold |
-| 36.50 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
-| 36.50 | sam | stand | down | down | standing | ahead | laugh | - | - | settled after emote laugh | hold |
-| 37.00 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
-| 37.00 | sam | stand | down | down | standing | camera | laugh | - | - | settled after emote laugh | hold |
+| 34.47 | rae | stand / lean_back | down | down | standing | camera | laugh | emote laugh | lunchbox (handR) | emote laugh | hold |
+| 34.47 | sam | stand / lean_back | down | down | standing | rae | laugh | emote laugh | - | emote laugh | hold |
+| 34.97 | rae | stand / lean_back | down | down | standing | camera | laugh | emote laugh | lunchbox (handR) | emote laugh | hold |
+| 34.97 | sam | stand | down | down | standing | rae | laugh | keyed arm/body motion | - | settled after emote laugh | hold |
+| 35.47 | rae | stand | down | down | standing | camera | laugh | keyed arm/body motion | lunchbox (handR) | settled after emote laugh | hold |
+| 35.47 | sam | stand | down | down | standing | rae | laugh | - | - | settled after emote laugh | hold |
+| 35.97 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
+| 35.97 | sam | stand | down | down | standing | rae | laugh | - | - | settled after emote laugh | hold |
+| 36.47 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
+| 36.47 | sam | stand | down | down | standing | rae | laugh | - | - | settled after emote laugh | hold |
+| 36.97 | rae | stand | down | down | standing | camera | laugh | - | lunchbox (handR) | settled after emote laugh | hold |
+| 36.97 | sam | stand | down | down | standing | rae | laugh | - | - | settled after emote laugh | hold |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 35.50 | arc | 0.00-1.53 | 7.0 deg | smootherstep | 0 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.7, -1.0) |
-| 36.00 | arc | 0.00-1.53 | 7.0 deg | smootherstep | 33 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.7, -1.0) |
-| 36.50 | arc | 0.00-1.53 | 7.0 deg | smootherstep | 65 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.7, -1.0) |
-| 37.00 | arc | 0.00-1.53 | 7.0 deg | smootherstep | 98 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.7, -1.0) |
+| 34.47 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 0 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
+| 34.97 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 19 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
+| 35.47 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 39 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
+| 35.97 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 58 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
+| 36.47 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 78 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
+| 36.97 | arc | 0.00-2.57 | 7.0 deg | smootherstep | 97 % | wide | closing two-shot: Rae and Dad by the red car, lunchbox safe | lunchbox held by rae (4.2, -0.4) |
 
 **end of film**
