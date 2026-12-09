@@ -1,5 +1,5 @@
 // Story DSL: write a whole story as ONE file of plain calls, get bible.json + beats.json + scene.json.
-//   import { Story, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
+//   import { Story, extras, crowdAt, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
 //   const st = new Story(dir, { title, profile: 'comedy'|'horror'|'warm', voice: {...}, cast: {...} });
 //   st.world('park', 'playground', 'day');           // id, set (engine/sets/*.json), mood (day golden dusk night horror interior interior_day interior_night)
 //   st.beat({ job:'hook', line:'In this town, ...', world:'park', place:{ kid:{ at:'swings', face:'toward:dog' } }, ir:{...}, do:[...], shots:[...] });
@@ -71,4 +71,26 @@ export class Story {
     w('bible.json', this.bible); w('beats.json', this.beats.map(b => b.line)); w('scene.json', { music: this.music, worlds: this.worlds, beats: this.beats.map(b => b.scene) });
     return this.dir;
   }
+}
+
+// ---------- extras: unnamed background people so "everyone" is a crowd, not two kids
+/** extras('kid', 6, { seed, adults:false }) -> { cast, ids }. Spread cast into the Story cast. Seeded: same seed, same people. */
+export function extras(prefix, n, { seed = 1, adults = false } = {}) {
+  let s = seed * 2654435761 >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296), pick = a => a[Math.floor(r() * a.length)];
+  const TOP = ['#d94f4f', '#4f8fd9', '#e0b43a', '#5fae6a', '#9a6bc9', '#e8873a', '#3fb6b0', '#d96b9a', '#8a8f99'], PANTS = ['#2b2f3c', '#3c4a63', '#6b5a43', '#4b3b3b', '#556b4a'];
+  const HAIR = ['swept', 'messy', 'bun', 'pigtails', 'spiky', 'ponytail', 'buzz'], HC = ['#1b1b1b', '#5a3a1c', '#b8802a', '#8a4b2a', '#d8c9a0'];
+  const cast = {}, ids = [];
+  for (let i = 0; i < n; i++) {
+    const id = `${prefix}${i + 1}`, girl = r() < 0.5; ids.push(id);
+    cast[id] = { name: id, role: 'extra', extra: true, height_m: adults ? 1.6 + r() * 0.25 : 1.0 + r() * 0.3,
+      look: { body: adults ? (girl ? 'woman' : 'man') : (girl ? 'girl' : 'boy'), top: { kind: pick(['tee', 'hoodie', 'sweater', 'stripes']), color: pick(TOP) }, pants: { kind: girl && r() < 0.4 ? 'skirt' : pick(['jeans', 'shorts', 'plain']), color: pick(PANTS) }, hair: { style: pick(HAIR), color: pick(HC) } } };
+  }
+  return { cast, ids };
+}
+/** crowdAt(ids, [x,z], { r, toward:[x,z] }) -> a `place` map: the extras stand in a loose arc around a point, facing it (or `toward`).
+ *  Name them in a shot's `foreground:[...]` to show them; any other shot hides them. */
+export function crowdAt(ids, c, { r = 2.6, toward } = {}) {
+  const out = {}, n = ids.length, f = toward || c;
+  ids.forEach((id, i) => { const a = (i / n) * 2 * Math.PI + 0.6, rr = r * (0.8 + 0.4 * ((i * 37) % 10) / 10), x = c[0] + Math.sin(a) * rr, z = c[1] + Math.cos(a) * rr; out[id] = { at: [+x.toFixed(2), +z.toFixed(2)], rotY: +Math.atan2(f[0] - x, f[1] - z).toFixed(3) }; });
+  return out;
 }

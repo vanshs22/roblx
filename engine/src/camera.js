@@ -7,6 +7,7 @@
 export const ASPECT = 9 / 16;
 export const SAFE = { x: 0.88, top: 0.84, bottom: -0.88 };           // 6 % side margins, 8 % top margin
 export const BAND = [0.62, 0.76];                                    // caption band, fraction of frame height from the top
+export const WIDE_SPAN_M = 5.5;
 export const LENS = { face: 50, medium: 40, full: 35, wide: 28, landmark: 28 };
 export const faceLimit = (intent, id) => (intent.anchored?.includes(id) ? 180 : intent.profile ? 100 : id === intent.subjects[0] ? 60 : 95);
 export const SIZE_TARGET = { face: 0.26, medium: 0.62, full: 0.70, wide: 0.80, landmark: 0.74 };   // face: head height; medium/full: required box height; wide/landmark: union width fraction of frame
@@ -38,7 +39,7 @@ const cr = (p0, p1, p2, p3, t) => p1.map((_, i) => 0.5 * (2 * p1[i] + (-p0[i] + 
 const sampleFrames = fr => fr.filter((f, i) => fr.length <= 150 || i % 2 === 0 || i === fr.length - 1);
 
 // ---------- core: fit camera for a fixed horizontal direction, camera height and lens
-function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
+function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0, span = 0 }) {
   const tanV = Math.tan((fov * D2R) / 2), A = [...A0];
   const placeAt = d => ({ pos: [A[0] + h[0] * d, yc, A[2] + h[1] * d] });
   let d = 6;
@@ -50,6 +51,7 @@ function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
     const solveFor = (fn) => { let lo = 0.3, hi = 600; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, o = sizeAt(m); if (!o.valid || fn(o)) lo = m; else hi = m; } return hi; };
     const dT = solveFor(o => measure(o) > target), dF = solveFor(o => o.w > SAFE.x - 0.05 || o.sb.y1 - o.sb.y0 > (SAFE.top - SAFE.bottom) - 0.06);
     d = Math.max(dT, dF);
+    if (size === 'wide') d = Math.max(d, span / (2 * tanV * ASPECT));   // a wide shows at least this much ground across the frame, even for one subject (else it is a medium)
     const sb = screenBox(mk(d), pts);
     // desired placement: horizontally centred (plus bias); vertically: top of the required box at the top margin (face: eyes at ~38 %)
     const wantTop = size === 'face' ? 0.30 : size === 'wide' || size === 'landmark' ? null : 0.78;
@@ -107,10 +109,12 @@ export function partlyIn(c, boxes, skip) {
   return null;
 }
 // ---------- the solver
+const by0 = r => !!r.bystander;
 export function solveShot(intent, ctx) {
   let cur = intent, extra = [];
   for (let round = 0; round < 4; round++) {
-    const r = solveOnce(cur, ctx);
+    let r = solveOnce(cur, ctx);
+    if (!r.ok && cur.size === 'wide' && !by0(r)) for (const span of [4.5, 0]) { const r2 = solveOnce({ ...cur, span }, ctx); if (r2.ok) { r2.notes.push(`wide: the room is too tight for a ${WIDE_SPAN_M} m span; framed at ${span || 'its natural'} m`); r = r2; break; } }
     if (r.ok) { if (extra.length) r.notes.push(`added ${extra.join(', ')} to the frame because they would otherwise be partly visible`); r.subjects = cur.subjects; return r; }
     const by = r.bystander; if (!by || cur.subjects.includes(by)) return r;
     extra.push(by); cur = { ...cur, subjects: [...cur.subjects, by], size: cur.size === 'face' || cur.size === 'medium' ? 'wide' : cur.size };
@@ -147,7 +151,7 @@ function solveOnce(intent, ctx) {
         const why = validateFrames(r.frames, intent, ctx, fov); if (why.length) { tried.push(`${mm}mm yaw${off}: ${why[0]}`); const m = why[0].match(/^bystander (\S+)/); if (m) bys[m[1]] = (bys[m[1]] || 0) + 1; continue; }
         return { ...r, notes: [...notes, ...r.notes] };
       }
-      const pose = fitPose({ pts, headPts, A0, h, yc, fov, size, bias: intent.bias?.x || 0 });
+      const pose = fitPose({ pts, headPts, A0, h, yc, fov, size, bias: intent.bias?.x || 0, span: intent.span ?? WIDE_SPAN_M });
       const why = validatePose(pose, intent, ctx, all, S, fg, size);
       if (!why.length) { const fin = finish(intent, ctx, pose, mm, notes, { ...move }), bw = bystanderFrames(fin.frames, intent, ctx, fg); if (!bw) return fin; tried.push(`${mm}mm yaw${off}: bystander ${bw}`); bys[bw] = (bys[bw] || 0) + 1; continue; }
       tried.push(`${mm}mm yaw${off}: ${why[0]}`);

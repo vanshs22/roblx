@@ -59,3 +59,6 @@ Time words in a line must agree with the mood (`places.json` `time`): "morning" 
 A mood cannot change silently inside one world (the build refuses it). Two correct ways to change the light:
 - nobody moves: same world, `st.beat({ ..., newWorld: true, mood: 'interior_night' })` (a hard cut to the new light, same places);
 - people also move or the place changes: a second world id, `st.world('bakery_2', 'bakery_in', 'interior_night')`, and `place:` the people again in that beat. A second world needs the line to say where or when (C5 `place_change_unsaid`).
+
+## Wide shots
+A `wide` shows at least 5.5 m of ground across the frame, even for one subject (so people are about 12 to 18 % of the frame height). If the set is too tight, the solver falls back to 4.5 m, then to the natural width, and notes it in the build output. Wides of 3 or more people need `crowd:true`.

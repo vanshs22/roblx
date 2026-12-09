@@ -75,7 +75,8 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     // blocking at the beat start: allowed to move only across a world change; otherwise it must match where they already are
     for (const [id, pl] of Object.entries(b.place || {})) {
       if (!tl.characters[id]) fail(`beat ${i}: unknown character "${id}"`);
-      const [x, z, mrot] = mark(world, pl.at), prev = pos[id];
+      let [x, z, mrot] = mark(world, pl.at); const prev = pos[id];
+      if (bible.cast[id]?.extra) { const c = worldSets[world].colliders.find(c => c.h > 0.3 && x > c.x0 - 0.4 && x < c.x1 + 0.4 && z > c.z0 - 0.4 && z < c.z1 + 0.4); if (c) { const o = [[x - (c.x0 - 0.5), 'x', c.x0 - 0.5], [(c.x1 + 0.5) - x, 'x', c.x1 + 0.5], [z - (c.z0 - 0.5), 'z', c.z0 - 0.5], [(c.z1 + 0.5) - z, 'z', c.z1 + 0.5]].sort((p, q) => p[0] - q[0])[0]; if (o[1] === 'x') x = o[2]; else z = o[2]; } }   // an extra is nudged out of a bin or a bench; named characters are placed exactly as written
       if (prev && prev.world === world && Math.hypot(prev.p[0] - x, prev.p[1] - z) > 0.05) fail(`beat ${i}: ${id} would teleport from ${prev.p.map(v => v.toFixed(1))} to ${[x, z].map(v => v.toFixed(1))} inside the same place. Add a walk, or change the place.`);
       if (cut && stOf(id) !== 'stand') setStance(id, 'stand', t0, 0.01);   // a world cut resets posture: nobody stays crouched or kneeling across a cut
       pos[id] = { world, p: [x, z], rotY: pl.rotY ?? mrot ?? 0, face: pl.face };

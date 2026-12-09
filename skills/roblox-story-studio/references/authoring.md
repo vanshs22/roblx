@@ -60,6 +60,9 @@ subjects are character ids and landmark ids (`clocktower`, `school`, `lamp0`, `h
 `back`, `crowd`, `foreground:[ids]`, `shows:['F1']`, `newPlace`, `lens`, `angle:'low'|'high'`, `move:{kind:'push'|'pull'|'snap'|'slide'|'arc'|'rise', amount, dur}` or `move:false`.
 Every shot has a `purpose` that says why it exists. Shots are at least 0.45 s apart; a beat needs at least one.
 
+### Crowds ("every kid", "the whole town")
+`const X = extras('kid', 6, { seed: 7 })` makes unnamed background people (spread `...X.cast` into `cast`). In the beat, `place: { ...crowdAt(X.ids, [x, z], { r: 3 }), ...named }` stands them in an arc around a point (an extra is nudged out of a bin or bench; named people are not). Show them in a shot with `crowd: true, foreground: X.ids`; any shot that does not list them hides them. Read the sheet: move the centre if an extra lands in a bad spot. Two or three named people plus 5 to 8 extras reads as a crowd.
+
 ## 3. Facts and props (only when the story states a number)
 `bible.facts`: `{ id:'F1', claim, check:'height'|'taller'|'lamp_state'|..., args, show:{subjects, min_frames} }`; C2 measures the claim in the compiled timeline and demands a shot that shows it.
 Skip facts for stories that state no measurable number. Props live in `bible.props` (`new Story(dir, { props })`): `{ box1: { kind: 'box', size_m: 0.4, start: { char: 'maya', socket: 'handR' } } }`. `kind` defaults to the id.
