@@ -326,7 +326,7 @@ export const WEAR = {
   hand: IN_HAND,
 }
 export const WEARABLES = Object.values(WEAR).flat()
-export const CLASSIC_FACES = ['neutral', 'smile', 'smirk', 'frown', 'sad', 'angry', 'determined', 'oh', 'talk', 'scream', 'shout', 'scared', 'freezing', 'cry', 'glasses', 'happy', 'sleep', 'grin', 'cute', 'wink', 'love', 'cool', 'worried', 'teeth', 'dizzy', 'epic', 'laugh', 'squint', 'bored', 'cat', 'tongue', 'stare', 'star', 'spiral', 'fang', 'lash', 'buck', 'shy', 'sharp', 'fangs', 'xd', 'shock', 'sweat', 'tear', 'shine', 'mad', 'blank']
+export const CLASSIC_FACES = ['neutral', 'smile', 'smirk', 'think', 'frown', 'sad', 'angry', 'determined', 'oh', 'talk', 'scream', 'shout', 'scared', 'freezing', 'cry', 'glasses', 'happy', 'sleep', 'grin', 'cute', 'wink', 'love', 'cool', 'worried', 'teeth', 'dizzy', 'epic', 'laugh', 'squint', 'bored', 'cat', 'tongue', 'stare', 'star', 'spiral', 'fang', 'lash', 'buck', 'shy', 'sharp', 'fangs', 'xd', 'shock', 'sweat', 'tear', 'shine', 'mad', 'blank']
 const INK = [10, 8, 6], WHITE = [255, 255, 255], CYAN = [53, 214, 245], ICE = [200, 246, 255], PINK = [222, 106, 168], TONGUE = [240, 138, 160], BLUSH = [240, 130, 140]
 
 /** A tiny pixel canvas: shapes are filled pixel by pixel, in stud coordinates. Colour null erases back to skin. */
@@ -378,8 +378,14 @@ function drawFace(P, name, talk) {
     P.poly(pts.slice(0, 13).map(([x, y]) => [x * 0.8, y - 0.045]).concat(pts.slice(0, 13).reverse().map(([x, y]) => [x * 0.72, y - 0.09])), WHITE)
   }
   switch (name) {
-    case 'smile': eyes(); P.curve([-0.18, -0.27], [0, -0.4], [0.18, -0.27], 0.022, INK); break
-    case 'smirk': eyes(); P.curve([-0.21, -0.33], [0, -0.4], [0.23, -0.28], 0.022, INK); break
+    case 'smile': both((s) => P.curve([s * 0.27, 0.1], [s * 0.165, 0.27], [s * 0.06, 0.1], 0.03, INK)); P.curve([-0.24, -0.25], [0, -0.48], [0.24, -0.25], 0.028, INK); both((s) => P.ellipse(s * 0.29, -0.2, 0.05, 0.035, BLUSH)); break   // happy closed-arc eyes, a wide smile, rosy cheeks
+    case 'smirk':   // half-lidded eyes, one brow up and one down, and a big lopsided grin with a dimple: reads as smug or sly at phone size
+      eyes(0.066, 0.085, 0.085); both((s) => P.line([[s * 0.1, 0.17], [s * 0.26, 0.17]], 0.03, INK))
+      P.line([[-0.27, 0.27], [-0.1, 0.3]], 0.024, INK); P.curve([0.1, 0.33], [0.2, 0.4], [0.28, 0.33], 0.024, INK)
+      P.curve([-0.2, -0.3], [0.02, -0.42], [0.27, -0.2], 0.026, INK); P.line([[0.27, -0.2], [0.3, -0.14]], 0.022, INK); break
+    case 'think':   // eyes glance up and to the side, one brow raised, a small crooked mouth
+      both((s) => P.ellipse(s * E + 0.05, EY + 0.05, 0.066, 0.135, INK)); P.line([[-0.28, 0.33], [-0.1, 0.31]], 0.022, INK); P.curve([0.12, 0.34], [0.22, 0.44], [0.32, 0.36], 0.022, INK)
+      P.curve([-0.08, -0.31], [0.06, -0.29], [0.2, -0.36], 0.024, INK); break
     case 'frown': eyes(0.055, 0.1, 0.08); both((s) => P.curve([s * 0.26, 0.2], [s * 0.18, 0.25], [s * 0.09, 0.235], 0.014, INK)); P.curve([-0.14, -0.34], [0, -0.325], [0.14, -0.34], 0.02, INK); break
     case 'sad': eyes(0.055, 0.1, 0.08); both((s) => P.curve([s * 0.27, 0.19], [s * 0.18, 0.25], [s * 0.08, 0.25], 0.016, INK)); P.curve([-0.15, -0.37], [0, -0.28], [0.15, -0.37], 0.022, INK); break
     case 'angry': // the brows cut the tops of the eyes flat
