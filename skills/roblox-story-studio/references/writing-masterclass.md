@@ -65,6 +65,14 @@ The button adds a new fact and echoes one word of the hook ("clock", "eight", "t
 - **A prop that solves two stories is a cliché**: the cookie as bribe, the badge as proof. Choose the object from the place (a brass key, a stamped ticket, a chalk line).
 - **The obvious reaction is not a try.** A gasp, a cry, a faint are reactions; they do not escalate.
 
+### Lessons from the round-5 script critic (averages 6.3 to 7.2; the same four faults in three or more scripts)
+- **Plant the decisive object in an earlier line, and give it a frame.** The brass bell, the flashlight on the belt, the handwriting on the slip each first appeared in the line that used them. Put the object in the rule or want beat ("A flashlight hangs from his belt. He has never switched it on."), then use it.
+- **The flaw is an action you can film**, not a trait: "he never reads a number before he sits", not "he could never stand still".
+- **Stakes rise at every try.** Try 1 costs a little (a bag), try 2 costs more (a second bag, a ticking clock), try 3 costs everything. Three equally cheap tries is one try.
+- **Do not explain the cause inside the rule line.** "Light stops cold, like wiring that gave up" gives away the twist. State what is seen; keep the why for the turn.
+- **The last line adds a fact and does not reuse the hook's own words.** Echo one word, not the sentence.
+- **Hooks name a person early.** "In this town, nobody..." is fine, but name the person in the same sentence or the next.
+
 ## 4. Writing for the ear and the camera at once
 
 - **Every line can be filmed.** A person, a thing or an action in each. If you cannot draw the line, merge it with the next or cut it.
