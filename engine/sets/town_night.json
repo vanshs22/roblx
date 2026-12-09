@@ -2,7 +2,19 @@
  "seed": 11,
  "mood": "horror",
  "pieces": [
-    {"kind":"skyline","hills":true,"trees":110,"city":{"n":90,"arc":[0.2,3.0]},"seed":9},
+  {
+   "kind": "skyline",
+   "hills": true,
+   "trees": 110,
+   "city": {
+    "n": 90,
+    "arc": [
+     0.2,
+     3.0
+    ]
+   },
+   "seed": 9
+  },
   {
    "kind": "ground",
    "tex": "tex_grass",
@@ -454,5 +466,14 @@
     2.6
    ]
   }
+ ],
+ "tags": [
+  "town",
+  "street",
+  "alley",
+  "bakery",
+  "home",
+  "house",
+  "outdoors"
  ]
 }

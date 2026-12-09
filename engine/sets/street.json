@@ -2,7 +2,19 @@
  "seed": 8,
  "mood": "day",
  "pieces": [
-    {"kind":"skyline","hills":true,"trees":90,"city":{"n":110,"arc":[0.4,2.8]},"seed":7},
+  {
+   "kind": "skyline",
+   "hills": true,
+   "trees": 90,
+   "city": {
+    "n": 110,
+    "arc": [
+     0.4,
+     2.8
+    ]
+   },
+   "seed": 7
+  },
   {
    "kind": "ground",
    "tex": "tex_grass",
@@ -337,6 +349,16 @@
     80
    ],
    "z": 0
+  },
+  {
+   "kind": "busstop",
+   "at": [
+    10,
+    6.6
+   ],
+   "rotY": 3.14159,
+   "id": "busstop",
+   "sign": "BUS"
   }
  ],
  "marks": {
@@ -364,6 +386,11 @@
    14,
    -8,
    0
+  ],
+  "busstop": [
+   10,
+   4.7,
+   3.14
   ]
  },
  "lanes": [
@@ -406,5 +433,12 @@
     45
    ]
   }
+ ],
+ "tags": [
+  "street",
+  "town",
+  "busstop",
+  "bus stop",
+  "road"
  ]
 }
