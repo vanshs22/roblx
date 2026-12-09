@@ -171,3 +171,11 @@ Cutting grammar:
 ## 4. The story card (fill it before writing the DSL)
 One row per beat in `templates/storycard.md`: the line, the place and why, who is there and how they feel, the gesture and face, the shot list with a reason each.
 If you cannot write the "why" for a cell, the cell is wrong.
+
+## Rules found by the round-4 critics (every story broke at least one)
+1. **The thing the line names must be in the frame.** If the line says "the statue answers", "the lamp glows" or "the cookies on the step", the shot at that word shows that thing and the person together (`shot.medium(['milo','statue'], ...)` or an `insert` of it). A portrait of the person while the line talks about the object is a defect.
+2. **Never two shots in a row with the same subject, size and angle.** Change size, angle or subject each cut. Three near-identical portraits of one character in a payoff beat reads as a slideshow. Use the reaction, the object, and the crowd.
+3. **The payoff beat needs the many, not the one.** If the reveal is "the whole town does X", show at least five people doing it in one wide held for 1.5 s or more, not a single face.
+4. **Lights that change are a picture.** A lamp lighting up, a window going dark: hold a shot that starts after the change, plus a wide where the pool of light on the street is visible. The storyboard draws only the first frame of each shot.
+5. **Faces `smug`, `sly`, `smile`, `thinking` look close to neutral at phone size.** Pair them with a body cue (chin up, one raised arm, folded arms, head tilt) or use `grin`, `angry`, `worried` where the feeling must read.
+6. **Old age needs signs.** White or grey hair, glasses, a stooped `slouch`, a cane when available. Without them an "old crossing guard" is a young man in a vest.

@@ -117,7 +117,10 @@ P.tree = (p, c) => {
 P.lamp = (p, c) => {
   const g = new THREE.Group(), h = p.h || 4.2; cyl(0.09, 0.07, h, M(0x2a2f36), g, 0, h / 2, 0, 8); cyl(0.2, 0.2, 0.15, M(0x2a2f36), g, 0, 0.08, 0, 8);
   const head = bx(0.5, 0.5, 0.5, new THREE.MeshStandardMaterial({ color: 0xfff3c8, emissive: 0xffd27a, emissiveIntensity: 0, roughness: 0.4 }), g, 0, h + 0.2, 0); c.glow.push(head); bx(0.62, 0.1, 0.62, M(0x2a2f36), g, 0, h + 0.5, 0);
-  if (p.lit !== false && c.lamps.length < 6) { head.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffd08a, 0, 14, 1.6); L.position.set(0, h + 0.2, 0); g.add(L); c.lamps.push(L); }
+  if (p.lit !== false && c.lamps.length < 6) { head.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffd08a, 0, 14, 1.6); L.position.set(0, h + 0.2, 0); g.add(L); c.lamps.push(L);
+    if (typeof document !== 'undefined') {   // a warm pool of light on the ground and the wall behind: the lamp lighting up is visible from a wide
+      const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d'), gr = x.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,214,140,0.9)'); gr.addColorStop(0.45, 'rgba(255,190,100,0.35)'); gr.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+      const pool = new THREE.Mesh(new THREE.CircleGeometry(4.5, 32), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.2; pool.renderOrder = 2; pool.userData.lampPool = head.userData.lamp; g.add(pool); c.pools.push(pool); } }
   c.landmarks['lamp' + (c.lampCount = (c.lampCount ?? -1) + 1)] = { group: g, height_m: h + 0.55, plinth_m: 0, topY: h + 0.55, at: p.at, hw: 1.5 };   // each lamp can be framed as its own subject: lamp0, lamp1, ... in piece order
   c.colliders.push({ id: 'lamp', x0: p.at[0] - 0.2, z0: p.at[1] - 0.2, x1: p.at[0] + 0.2, z1: p.at[1] + 0.2, h }); return g;
 };
@@ -233,7 +236,7 @@ installBackdrop(P, { rng });   // story-specific architecture: homes, bakery, al
 
 // ---------- the builder
 export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
-  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], colliders: [], landmarks: {}, points: {}, doors: {}, onMood: [] };
+  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], pools: [], colliders: [], landmarks: {}, points: {}, doors: {}, onMood: [] };
   for (const piece of def.pieces) {
     const p = { ...piece }, ov = landmarks[p.id]; if (ov) Object.assign(p, ov);                 // landmark sizes come from the bible, never random
     if (!P[p.kind]) throw new Error(`unknown piece kind "${p.kind}"`);
@@ -277,6 +280,7 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
 export function applyLamps(set, level) {
   const m = set.lights?.mood; if (!m) return;
   set.ctx.lamps.forEach((L, i) => { L.intensity = 40 * m.lamps * level(i); });
+  for (const pl of set.ctx.pools) pl.material.opacity = 0.55 * m.glow * level(pl.userData.lampPool);
   for (const g of set.ctx.glow) if (g.userData.lamp !== undefined) g.material.emissiveIntensity = 1.6 * m.glow * level(g.userData.lamp);
   const n = set.ctx.lamps.length, mean = n ? set.ctx.lamps.reduce((s, _, i) => s + level(i), 0) / n : 1, k = m.dim ?? 0;   // the world gets darker as its lamps die (moods that set `dim`)
   if (k && set.lights.hemi) { set.lights.hemi.intensity = m.hemi[2] * (1 - k * (1 - mean)); set.lights.sun.intensity = m.sunI * (1 - k * (1 - mean)); }
