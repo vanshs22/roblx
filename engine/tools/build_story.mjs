@@ -2,14 +2,22 @@
 // Usage: node tools/build_story.mjs <storyDir> [--voice-rate +32] [--voice en-US-AvaNeural]
 // storyDir has bible.json, beats.json, scene.json. Writes voice/ (if missing), timeline.json, critique/{c2,c3}.json and critique/summary.md.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { compile, solveCameras, loadSets, placeCaptions } from '../src/compile.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { c2 } from '../critics/c2_logic.mjs'; import { c1, storyboardMd } from '../critics/c1_plan.mjs'; import { c0 } from '../critics/c0_state.mjs';
+import { compile, solveCameras, loadSets, placeCaptions } from '../src/compile.js'; import { c3 } from '../critics/c3_storyboard.mjs'; import { c2 } from '../critics/c2_logic.mjs'; import { c1, storyboardMd } from '../critics/c1_plan.mjs'; import { c0 } from '../critics/c0_state.mjs'; import { c5 } from '../critics/c5_literal.mjs'; import { c6 } from '../critics/c6_script.mjs';
 const dir = path.resolve(process.argv[2]), arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
 const rd = f => JSON.parse(fs.readFileSync(path.join(dir, f))), root = new URL('..', import.meta.url).pathname;
 const bible = rd('bible.json'), beats = rd('beats.json'), scene = rd('scene.json');
+{ // C6: the writing, before any voice is made
+  const prof0 = JSON.parse(fs.readFileSync(path.join(root, '../skills/roblox-story-studio/data/profiles.json'))), r6 = c6(beats, prof0.limits); fs.mkdirSync(path.join(dir, 'critique'), { recursive: true }); fs.writeFileSync(path.join(dir, 'critique/c6.json'), JSON.stringify(r6, null, 1));
+  console.log(`C6 script: ${r6.ok ? 'PASS' : 'FAIL'}`, JSON.stringify(r6.metrics)); for (const e of r6.errors) console.log(`  ERROR ${e.rule}: ${e.msg}`); for (const e of r6.warns) console.log(`  warn ${e.rule}: ${e.msg}`);
+  if (!r6.ok && !process.argv.includes('--skip-script')) { console.log('\nC6 failed: fix the narration (beats.json). No voice was made.'); process.exit(1); } }
 if (!fs.existsSync(path.join(dir, 'voice/timing.json')) || process.argv.includes('--revoice')) execFileSync('node', [path.join(root, 'tools/voice.mjs'), path.join(dir, 'beats.json'), path.join(dir, 'voice'), arg('--voice') || bible.voice?.name || 'en-US-AvaNeural', arg('--voice-rate') || bible.voice?.rate || '+32', arg('--voice-pitch') || bible.voice?.pitch || '+0Hz'], { stdio: 'inherit', env: process.env });
 const timing = rd('voice/timing.json'), defs = {}; for (const f of fs.readdirSync(path.join(root, 'sets'))) defs[f.replace('.json', '')] = JSON.parse(fs.readFileSync(path.join(root, 'sets', f)));
 const worldSets = loadSets(defs, scene.worlds);
 let tl; try { tl = compile({ bible, beats, scene, timing }, worldSets); } catch (e) { console.error('\n' + e.message); process.exit(2); }
+// C5: does the picture say what the narration says (place, objects, time, feelings, who is on screen, wardrobe)?
+{ const places = JSON.parse(fs.readFileSync(path.join(root, '../skills/roblox-story-studio/data/places.json'))), r5 = c5({ beats, scene, bible, defs, places }); fs.mkdirSync(path.join(dir, 'critique'), { recursive: true }); fs.writeFileSync(path.join(dir, 'critique/c5.json'), JSON.stringify(r5, null, 1));
+  console.log(`C5 literal: ${r5.ok ? 'PASS' : 'FAIL'}`); for (const e of r5.errors) console.log(`  ERROR ${e.shot} ${e.rule}: ${e.msg}`); for (const e of r5.warns) console.log(`  warn ${e.shot} ${e.rule}: ${e.msg}`);
+  if (!r5.ok && !process.argv.includes('--skip-literal')) { console.log('\nC5 failed: the picture does not match the words. Fix scene.json (critique/c5.json).'); process.exit(1); } }
 // C0: what each character physically does (posture persists, hiding is concealed, no teleports, narration verbs are shown). Errors stop the build.
 const r0 = c0(tl, worldSets, { beats, sceneBeats: scene.beats }); fs.mkdirSync(path.join(dir, 'critique'), { recursive: true }); fs.writeFileSync(path.join(dir, 'critique/c0.json'), JSON.stringify(r0, null, 1));
 console.log(`C0 state: ${r0.ok ? 'PASS' : 'FAIL'}`, JSON.stringify(r0.facts)); for (const e of r0.errors) console.log(`  ERROR ${e.rule}: ${e.msg}`); for (const e of r0.warns) console.log(`  warn ${e.rule}: ${e.msg}`);

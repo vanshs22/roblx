@@ -1,0 +1,1 @@
+../../skills/roblox-story-studio/agents/script-critic.md

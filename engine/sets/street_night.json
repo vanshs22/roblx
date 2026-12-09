@@ -2,6 +2,7 @@
  "seed": 8,
  "mood": "day",
  "pieces": [
+    {"kind":"skyline","hills":true,"trees":90,"city":{"n":110,"arc":[0.4,2.8]},"seed":7},
   {
    "kind": "ground",
    "tex": "tex_grass",

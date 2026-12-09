@@ -1,0 +1,74 @@
+// Story DSL: write a whole story as ONE file of plain calls, get bible.json + beats.json + scene.json.
+//   import { Story, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
+//   const st = new Story(dir, { title, profile: 'comedy'|'horror'|'warm', voice: {...}, cast: {...} });
+//   st.world('park', 'playground', 'day');           // id, set (engine/sets/*.json), mood (day golden dusk night horror interior)
+//   st.beat({ job:'hook', line:'In this town, ...', world:'park', place:{ kid:{ at:'swings', face:'toward:dog' } }, ir:{...}, do:[...], shots:[...] });
+//   st.write();                                      // then: node engine/tools/build_story.mjs <dir>
+// Times: 'start' | 'end' | 'w:<word>' (the spoken word, in the beat's line; 'w:word#2' = second occurrence) | 't:<seconds into beat>'.
+import fs from 'node:fs'; import path from 'node:path';
+
+// ---------- acting (all validated by the compiler and by critic C0)
+export const face = (who, v, at = 'start') => ({ act: 'face', who, v, at });                       // 24 expressions: see references/direction-bible.md
+export const em = (kind, who, at = 'start', o = {}) => ({ act: 'emote', kind, who, at, ...o });    // shock recoil cheer hop laugh nod shake_head point think proud facepalm wave tremble cower freeze gulp sob knock
+export const arm = (who, side, pose, at = 'start') => ({ act: 'arm', who, side, pose, at });       // side 'L'|'R'|'both'
+export const body = (who, pose, at = 'start', dur) => ({ act: 'body', who, pose, at, ...(dur ? { dur } : {}) });
+export const stance = (who, pose, at = 'start', o = {}) => ({ act: 'stance', who, pose, at, ...o }); // stand crouch deep_crouch kneel sit (persists until changed)
+export const walk = (who, to, at = 'start', o = {}) => ({ act: 'walk', who, to, at, ...o });         // to: mark name or [x,z]; {run:true} {speed}
+export const turn = (who, to, at = 'start', o = {}) => ({ act: 'turn', who, to, at, ...o });         // to: radians or 'toward:<id>'
+export const look = (who, at_target, t = 'start', o = {}) => ({ act: 'lookat', who, at: at_target, at_t: t, ...o });   // head turns to a character / landmark
+export const speak = (who, from, to, o = {}) => ({ act: 'speak', who, from, to, ...o });              // lips move only on words this person says on screen
+export const ev = (e, o) => ({ act: 'event', ev: e, at: 'start', ...o });                           // run_to knock_door hide_behind hear search pickup open_door
+// ---------- world and effects
+export const fx = (kind, at = 'start', o = {}) => ({ act: 'fx', kind, at, ...o });                  // hearts sparkle poof wind ...
+export const sfx = (kind, at = 'start', gain = 1) => ({ act: 'sfx', kind, at, gain });              // thump heartbeat stinger creak whoosh hit pop thud thunder drip hiss lock sparkle poof
+export const bed = (kind, at = 'start', dur = 4, gain = 1) => ({ act: 'bed', kind, at, dur, gain }); // drone heartbeat
+export const flash = (at, o = {}) => ({ act: 'flash', at, ...o });
+export const shake = (at, o = {}) => ({ act: 'shake', at, ...o });
+export const vig = (at, o = {}) => ({ act: 'vignette', at, ...o });
+export const fade = (at = 'end', o = {}) => ({ act: 'fade', at, ...o });
+export const badge = (label, value, at, x = 0.5, y = 0.058) => ({ act: 'badge', label, value, at, x, y });   // on-screen stat label
+export const lamp = (i, to, at, o = {}) => ({ act: 'lamp', i, to, at, ...o });
+export const door = (id, to, at, o = {}) => ({ act: 'door', door: id, to, at, ...o });
+export const prop = (id, parent, at = 'start') => ({ act: 'prop', id, parent, at });
+
+// ---------- camera. S(subjects, size, at, purpose, opts): one shot. A shot with no `purpose` is a plan error (C1).
+//   size: face (head, needs crop:true) | medium | full | wide | landmark.  angle: eye | low | high.
+//   opts: move {kind:'push'|'pull'|'snap'|'slide'|'arc'|'rise', amount, dur}, crop, hold (long on purpose), cover, insert, profile, back, crowd,
+//         foreground:[ids] (over-the-shoulder), shows:['F1'], newPlace, lens (mm)
+export const S = (subjects, size, at, purpose, o = {}) => ({ subjects: [].concat(subjects), size, angle: 'eye', at, purpose, ...o });
+// Named shots, the way a director calls them. Each one is a thin preset over S; `why` is the story reason (required, it is the shot's purpose).
+export const shot = {
+  establish: (place, why, at = 'start', o = {}) => S(place, 'wide', at, why, { newPlace: true, move: { kind: 'push', amount: 0.05 }, ...o }),   // where are we: wide, slow push
+  master: (who, why, at = 'start', o = {}) => S(who, 'wide', at, why, { ...o }),                                                              // everyone in one frame
+  medium: (who, why, at, o = {}) => S(who, 'full', at, why, o),                                                                               // whole body, readable gesture
+  closeup: (who, why, at, o = {}) => S(who, 'face', at, why, { crop: true, move: { kind: 'push', amount: 0.04 }, ...o }),                      // the feeling lands
+  punch: (who, why, at, o = {}) => S(who, 'face', at, why, { crop: true, move: { kind: 'snap', amount: 0.2, dur: 0.3 }, ...o }),              // shock / reveal
+  reaction: (who, why, at, o = {}) => S(who, 'face', at, why, { crop: true, ...o }),
+  hero: (who, why, at, o = {}) => S(who, 'full', at, why, { angle: 'low', ...o }),                                                            // power, awe, threat
+  small: (who, why, at, o = {}) => S(who, 'full', at, why, { angle: 'high', ...o }),                                                          // weak, lost, being watched
+  ots: (speaker, listener, why, at, o = {}) => S(speaker, 'medium', at, why, { foreground: [].concat(listener), back: false, ...o }),         // over the shoulder of `listener`
+  profile: (who, why, at, o = {}) => S(who, 'full', at, why, { profile: true, ...o }),                                                         // side-on: walking, running, crossing
+  insert: (thing, why, at, o = {}) => S(thing, 'landmark', at, why, { insert: true, ...o }),                                                   // the object that proves the line (sign, clock, door)
+  track: (who, why, at, o = {}) => S(who, 'full', at, why, { profile: true, move: { kind: 'slide', amount: 0.05 }, ...o }),                                   // sideways with a walker: parallax on the background
+  reveal: (who, why, at, o = {}) => S(who, 'full', at, why, { angle: 'low', hold: true, move: { kind: 'push', amount: 0.08 }, ...o }),        // the payoff, held
+};
+
+// ---------- the story file
+export class Story {
+  constructor(dir, { title, profile = 'comedy', voice = { name: 'en-US-AvaNeural', rate: '+8', pitch: '+0Hz' }, cast = {}, props = {}, facts = [], music = { mood: 'warm' }, keys, captionColors } = {}) {
+    this.dir = path.resolve(dir); this.bible = { title, profile, voice, cast, props, facts, ...(keys ? { keys } : {}), ...(captionColors ? { captionColors } : {}) }; this.music = music; this.worlds = {}; this.beats = []; this.n = 0;
+  }
+  /** Register a place. origin is assigned for you (each world 500 m apart so lights and sky never mix). */
+  world(id, set, mood, landmarks) { this.worlds[id] = { set, mood, origin: [this.n++ * 500, 0, 0], ...(landmarks ? { landmarks } : {}) }; return id; }
+  /** One beat = one narrated line + what the camera and the people do during it. Returns the beat number. */
+  beat({ job, line, pad = 0.4, lead, world, place = {}, ir, do: acts = [], shots, peak, mood, newWorld }) {
+    if (!this.worlds[world]) throw new Error(`beat ${this.beats.length}: world "${world}" not registered (st.world(id, set, mood))`);
+    const i = this.beats.length; this.beats.push({ line: { id: `b${i}`, job, line, pad, ...(lead ? { lead } : {}) }, scene: { beat: i, world, place: Object.fromEntries(Object.entries(place).map(([k, v]) => [k, typeof v === 'string' ? { at: v } : v])), ...(ir ? { ir } : {}), do: acts, shots: shots || [], ...(peak ? { peak: true } : {}), ...(mood ? { mood } : {}), ...(newWorld ? { newWorld: true } : {}) } }); return i;
+  }
+  write() {
+    fs.mkdirSync(this.dir, { recursive: true });
+    const w = (f, o) => fs.writeFileSync(path.join(this.dir, f), JSON.stringify(o, null, 1));
+    w('bible.json', this.bible); w('beats.json', this.beats.map(b => b.line)); w('scene.json', { music: this.music, worlds: this.worlds, beats: this.beats.map(b => b.scene) });
+    return this.dir;
+  }
+}
