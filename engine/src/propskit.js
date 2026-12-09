@@ -76,6 +76,13 @@ export function installPropsKit(P, h) {
     bx(0.05, 0.05, L, M(0x6c747c), g, (a[0] + b[0]) / 2, H, (a[1] + b[1]) / 2).rotation.y = ang; g.userData.absolute = true; return g;   // no collider: the camera may see through it
   };
 
+  P.schoolgate = (p, c) => {   // two brick pillars, a crossbeam and two iron leaves swung open: people walk through the middle. p.w = opening width
+    const g = new THREE.Group(), w = p.w || 4.2, brick = M(0xb5654a), iron = M(0x2a2f36);
+    for (const sx of [-1, 1]) { bx(0.7, 2.6, 0.7, brick, g, sx * (w / 2 + 0.35), 1.3, 0); bx(0.95, 0.18, 0.95, M(0xd9cdb8), g, sx * (w / 2 + 0.35), 2.69, 0);
+      const leaf = bx(w / 2 - 0.1, 1.5, 0.06, iron, g, sx * (w / 2 + 0.35 + 0.2), 0.95, w / 4 - 0.1); leaf.rotation.y = sx * 1.45; for (const y of [0.4, 1.0, 1.6]) { const r = bx(w / 2 - 0.1, 0.06, 0.08, iron, g, sx * (w / 2 + 0.35 + 0.2), y, w / 4 - 0.1); r.rotation.y = sx * 1.45; }
+      c.colliders.push({ id: (p.id || 'gate') + '_pillar', x0: p.at[0] + sx * (w / 2 + 0.35) - 0.35, z0: p.at[1] - 0.35, x1: p.at[0] + sx * (w / 2 + 0.35) + 0.35, z1: p.at[1] + 0.35, h: 2.6 }); }
+    bx(w + 1.4, 0.3, 0.45, brick, g, 0, 2.45, 0); const sign = bx(w * 0.7, 0.5, 0.08, M(0xf1e6d0), g, 0, 2.45, 0.26); return g;
+  };
   // ---------------- indoors (placed inside a `room`)
   P.sofa = (p, c) => { const g = new THREE.Group(), m = M(p.color || 0x7a4f9a), w = p.w || 2.4; bx(w, 0.45, 0.95, m, g, 0, 0.3, 0); bx(w, 0.7, 0.28, m, g, 0, 0.75, -0.33); for (const sx of [-1, 1]) bx(0.28, 0.65, 0.95, m, g, sx * (w / 2 - 0.14), 0.52, 0); for (const sx of [-0.55, 0.55]) bx(0.9, 0.18, 0.7, M(new THREE.Color(p.color || 0x7a4f9a).multiplyScalar(1.15).getHex()), g, sx * (w / 2 - 0.5) / 0.55 * 0.55, 0.62, 0.08);
     const [W, D] = rotRect(p, w, 1); col(c, p, p.id || 'sofa', W, D, 1.1); return g; };

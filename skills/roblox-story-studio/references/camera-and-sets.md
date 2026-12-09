@@ -27,7 +27,7 @@ Positions are x, z in metres. Outdoor sets also have an `anywhere` lane (far and
 | `park` | front x-14..14, z6..24; low_front; side_left, side_right; anywhere | statue is landmark `statue` |
 | `park_day` | anywhere only | pond, picnic, hedge |
 | `playground` | front z12..30; anywhere z-8..50 | the fence is at z-10, outside the lanes: keep people inside z > -8 |
-| `schoolyard` | court_side, yard z6..26; anywhere z-9..50 | `gate` mark is at the far edge (x32): do not put people there |
+| `schoolyard` | court_side, yard z6..26; anywhere z-9..50 | the gate (a real piece) is at x 22, z 12; people walk through it to z > 12 |
 | `street`, `street_night` | road z-3..3, opposite_walk z5..8; anywhere | `busstop` mark (10, 4.7) |
 | `town_night` | road, opposite_walk, alley_mouth, yard; anywhere | the alley is at x7..12, z-13..-9 |
 | `bakery_in` | room z-4..9.5 (the floor and side walls reach z 9; the front wall is one-sided and invisible from outside), back z-3.5..-2.2 | customers stand at `counter_front` (z 1) facing -z; the baker stands at `counter_back` (z -2.6). To see a customer's face, put them at z 2..3.5 facing +z, or shoot over the baker from the `back` lane |
@@ -41,7 +41,7 @@ A landmark is a framable object. Name it in `shot.establish('<id>', ...)` or `S(
 |---|---|
 | `statue` | `park` |
 | `lamp0`, `lamp1`, ... | every set with `lamp` pieces, in the order of the pieces |
-| `clocktower`, `school` | `schoolyard` |
+| `clocktower`, `school`, `gate` | `schoolyard` |
 | `bakery` and other shop ids | `street`, `street_night`, `town_night`. The shop door is a mark (`bakery_door`), not a landmark: use it in `place`/`walk`, not as a shot subject |
 | `busstop` | `street`, `street_night` |
 | `swings`, `slide` | `playground` |

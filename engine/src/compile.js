@@ -300,7 +300,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     if (a.follow) e.follow = a.follow;
     tl.effects.push(e); if (a.kind === 'sparkle') tl.sfx.push({ t: a.t, kind: 'sparkle', gain: 0.5 }); if (a.kind === 'hearts') tl.sfx.push({ t: a.t, kind: 'pop', gain: 0.5 }); if (a.kind === 'poof') tl.sfx.push({ t: a.t, kind: 'poof', gain: 0.6 });
   }
-  function stage(id, st) { if (!bible.props?.[id]) fail(`prop "${id}" is not declared in the bible: add props:{ ${id}: { kind, size_m } }`); const p = (tl.props[id] ||= { kind: bible.props[id].kind || id, size_m: bible.props[id].size_m, stages: [] }); p.stages.push(st); p.stages.sort((x, y) => x.t0 - y.t0); }
+  function stage(id, st) { if (!bible.props?.[id]) fail(`prop "${id}" is not declared in the bible: add props:{ ${id}: { kind, size_m } }`); const p = (tl.props[id] ||= { kind: bible.props[id].kind || id, size_m: bible.props[id].size_m, ...(bible.props[id].color ? { color: bible.props[id].color } : {}), stages: [] }); p.stages.push(st); p.stages.sort((x, y) => x.t0 - y.t0); }
   function propPoint(id, t) {   // where the prop is at time t (resolved through rigs in node)
     const B = makeBoxes(tl, worldSets); return B.propAt(id, t);
   }

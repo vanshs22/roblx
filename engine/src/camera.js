@@ -74,7 +74,8 @@ function segBoxHit(a, b, mn, mx) {   // segment a->b against AABB (slab test)
   return true;
 }
 export function occluded(ctx, camPos, headC, skipId, boxes) {
-  for (const c of ctx.colliders || []) { if (c.id === 'wall_back' || c.id === skipId) continue; if (segBoxHit(camPos, headC, [c.x0, 0, c.z0], [c.x1, c.h, c.z1])) return c.id; }
+  for (const c of ctx.colliders || []) { if (c.id === 'wall_back' || c.id === skipId) continue; if (headC[0] > c.x0 - 0.1 && headC[0] < c.x1 + 0.1 && headC[2] > c.z0 - 0.1 && headC[2] < c.z1 + 0.1) continue;   // the piece the subject sits on or leans on does not hide them
+    if (segBoxHit(camPos, headC, [c.x0, 0, c.z0], [c.x1, c.h, c.z1])) return c.id; }
   // lamp landmarks are framing boxes only: the thin 'lamp' collider already blocks
   for (const [id, e] of Object.entries(boxes)) { if (id === skipId || !e.full || e.noblock || /^lamp\d+$/.test(id)) continue; const b = e.full; if (segBoxHit(camPos, headC, [b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z])) return id; }
   return null;

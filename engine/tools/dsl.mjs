@@ -1,5 +1,5 @@
 // Story DSL: write a whole story as ONE file of plain calls, get bible.json + beats.json + scene.json.
-//   import { Story, extras, crowdAt, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
+//   import { Story, extras, crowdAt, rowAt, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
 //   const st = new Story(dir, { title, profile: 'comedy'|'horror'|'warm', voice: {...}, cast: {...} });
 //   st.world('park', 'playground', 'day');           // id, set (engine/sets/*.json), mood (day golden dusk night horror interior interior_day interior_night)
 //   st.beat({ job:'hook', line:'In this town, ...', world:'park', place:{ kid:{ at:'swings', face:'toward:dog' } }, ir:{...}, do:[...], shots:[...] });
@@ -20,7 +20,7 @@ export const speak = (who, from, to, o = {}) => ({ act: 'speak', who, from, to, 
 export const ev = (e, o) => ({ act: 'event', ev: e, at: 'start', ...o });                           // run_to knock_door hide_behind hear search pickup open_door
 // ---------- world and effects
 export const fx = (kind, at = 'start', o = {}) => ({ act: 'fx', kind, at, ...o });                  // hearts sparkle poof wind ...
-export const sfx = (kind, at = 'start', gain = 1) => ({ act: 'sfx', kind, at, gain });              // thump heartbeat stinger creak whoosh hit pop thud thunder drip hiss lock sparkle poof
+export const sfx = (kind, at = 'start', gain = 1) => ({ act: 'sfx', kind, at, gain });              // thump heartbeat stinger creak whoosh hit pop thud thunder drip hiss lock sparkle poof bell ding
 export const bed = (kind, at = 'start', dur = 4, gain = 1) => ({ act: 'bed', kind, at, dur, gain }); // drone heartbeat
 export const flash = (at, o = {}) => ({ act: 'flash', at, ...o });
 export const shake = (at, o = {}) => ({ act: 'shake', at, ...o });
@@ -74,16 +74,16 @@ export class Story {
 }
 
 // ---------- extras: unnamed background people so "everyone" is a crowd, not two kids
-/** extras('kid', 6, { seed, adults:false }) -> { cast, ids }. Spread cast into the Story cast. Seeded: same seed, same people. */
-export function extras(prefix, n, { seed = 1, adults = false } = {}) {
+/** extras('kid', 6, { seed, adults:false, avoid:['#e8531f', ...] }) -> { cast, ids }. Spread cast into the Story cast. Seeded: same seed, same people. */
+export function extras(prefix, n, { seed = 1, adults = false, avoid = [] } = {}) {
   let s = seed * 2654435761 >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296), pick = a => a[Math.floor(r() * a.length)];
   const TOP = ['#d94f4f', '#4f8fd9', '#e0b43a', '#5fae6a', '#9a6bc9', '#e8873a', '#3fb6b0', '#d96b9a', '#8a8f99'], PANTS = ['#2b2f3c', '#3c4a63', '#6b5a43', '#4b3b3b', '#556b4a'];
   const HAIR = ['swept', 'messy', 'bun', 'pigtails', 'spiky', 'ponytail', 'buzz'], HC = ['#1b1b1b', '#5a3a1c', '#b8802a', '#8a4b2a', '#d8c9a0'];
-  const cast = {}, ids = [];
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = c => avoid.every(a => Math.hypot(...rgb(c).map((v, i) => v - rgb(a)[i])) > 90), cast = {}, ids = [];
   for (let i = 0; i < n; i++) {
     const id = `${prefix}${i + 1}`, girl = r() < 0.5; ids.push(id);
     cast[id] = { name: id, role: 'extra', extra: true, height_m: adults ? 1.6 + r() * 0.25 : 1.0 + r() * 0.3,
-      look: { body: adults ? (girl ? 'woman' : 'man') : (girl ? 'girl' : 'boy'), top: { kind: pick(['tee', 'hoodie', 'sweater', 'stripes']), color: pick(TOP) }, pants: { kind: girl && r() < 0.4 ? 'skirt' : pick(['jeans', 'shorts', 'plain']), color: pick(PANTS) }, hair: { style: pick(HAIR), color: pick(HC) } } };
+      look: { body: adults ? (girl ? 'woman' : 'man') : (girl ? 'girl' : 'boy'), top: { kind: pick(['tee', 'hoodie', 'sweater', 'stripes']), color: pick(TOP.filter(far).length ? TOP.filter(far) : TOP) }, pants: { kind: girl && r() < 0.4 ? 'skirt' : pick(['jeans', 'shorts', 'plain']), color: pick(PANTS) }, hair: { style: pick(HAIR), color: pick(HC) } } };
   }
   return { cast, ids };
 }
@@ -92,5 +92,11 @@ export function extras(prefix, n, { seed = 1, adults = false } = {}) {
 export function crowdAt(ids, c, { r = 2.6, toward } = {}) {
   const out = {}, n = ids.length, f = toward || c;
   ids.forEach((id, i) => { const a = (i / n) * 2 * Math.PI + 0.6, rr = r * (0.8 + 0.4 * ((i * 37) % 10) / 10), x = c[0] + Math.sin(a) * rr, z = c[1] + Math.cos(a) * rr; out[id] = { at: [+x.toFixed(2), +z.toFixed(2)], rotY: +Math.atan2(f[0] - x, f[1] - z).toFixed(3) }; });
+  return out;
+}
+/** rowAt(ids, [x0,z0], [x1,z1], { toward }) -> a `place` map: the extras stand in a shallow staggered row (nobody hides anybody from a camera on the +z side). */
+export function rowAt(ids, a, b, { toward } = {}) {
+  const out = {}, n = ids.length;
+  ids.forEach((id, i) => { const t = n === 1 ? 0.5 : i / (n - 1), x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t + (i % 2 ? 0.45 : 0), f = toward || [x, z + 10]; out[id] = { at: [+x.toFixed(2), +z.toFixed(2)], rotY: +Math.atan2(f[0] - x, f[1] - z).toFixed(3) }; });
   return out;
 }

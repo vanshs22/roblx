@@ -11,13 +11,13 @@ const dist = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
 export function c5({ beats, scene, bible, defs, places }) {
   const errors = [], warns = [], E = (rule, msg, beat) => errors.push({ shot: beat === undefined ? '' : `beat ${beat}`, rule, msg }), W = (rule, msg, beat) => warns.push({ shot: beat === undefined ? '' : `beat ${beat}`, rule, msg });
   const cast = Object.entries(bible.cast || {}), names = cast.map(([id, c]) => [id, [id, c.name, ...(c.aka || [])].filter(Boolean).map(x => String(x).toLowerCase().replace(/ \(.*\)$/, '')).filter(x => !['me', 'i', 'narrator', 'we'].includes(x))]).filter(([id, ns]) => ns.length);
-  const kindsOf = def => new Set([...(def.pieces || []).map(p => p.kind), ...(def.pieces || []).flatMap(p => p.id ? [p.id] : []), ...Object.keys(bible.props || {})]);
+  const kindsOf = def => new Set([...(def.pieces || []).map(p => p.kind), ...(def.pieces || []).flatMap(p => p.id ? [p.id] : []), ...Object.keys(bible.props || {}), ...Object.values(bible.props || {}).map(x => x.kind).filter(Boolean)]);
   const seenFaces = new Set(); let prevWorld = null;
   scene.beats.forEach((b, i) => {
     const line = beats[i]?.line || '', w = scene.worlds[b.world], def = defs[w.set]; if (!def) return E('set_missing', `world ${b.world} uses set "${w.set}" which does not exist (engine/sets/)`, i);
     const free = new Set((b.ir?.not_literal || []).map(x => x.toLowerCase())), mood = b.mood || w.mood, tags = new Set([w.set, ...(def.tags || [])]), kinds = kindsOf(def);
     // places
-    for (const word of words(line, Object.keys(places.places))) { if (free.has(word)) continue; const ok = places.places[word]; if (!ok.some(t => tags.has(t) || kinds.has(t))) E('place_mismatch', `the line says "${word}" but this beat is in set "${w.set}" (${[...tags].slice(0, 6).join(', ')}). Use a ${word} set, move the line, or add ir.not_literal:["${word}"] if it is a figure of speech`, i); }
+    for (const word of words(line.replace(/\bin this town\b/gi, ' '), Object.keys(places.places))) { if (free.has(word)) continue; const ok = places.places[word]; if (!ok.some(t => tags.has(t) || kinds.has(t))) E('place_mismatch', `the line says "${word}" but this beat is in set "${w.set}" (${[...tags].slice(0, 6).join(', ')}). Use a ${word} set, move the line, or add ir.not_literal:["${word}"] if it is a figure of speech`, i); }
     // objects
     for (const word of words(line, Object.keys(places.objects))) { if (free.has(word)) continue; const ok = places.objects[word]; if (!ok.some(k => kinds.has(k) || tags.has(k))) E('object_missing', `the line says "${word}" but set "${w.set}" has no ${ok.join(' / ')} (and no prop of that name). Add the piece to the set, or ir.not_literal:["${word}"]`, i); }
     // time of day

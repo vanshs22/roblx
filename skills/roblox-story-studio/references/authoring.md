@@ -62,6 +62,15 @@ Every shot has a `purpose` that says why it exists. Shots are at least 0.45 s ap
 
 **Small facts from round 2.** `wear` takes strings or `['bow', '#f2c230']` pairs (kind, colour); a bare `cap` is red and `beanie` is blue, so check the hat against the hero's top. A `w:word` anchor must be a word in that beat's own line (a repeat needs `w:word#2` only if the line says it twice). `crowd:true` only allows 3+ people; extras show up only if named in `foreground`. A shot of a person facing a desk or counter from the far side puts the desk in front of the lens: the solver now rejects it, so use `profile:true`, `cover:true` or a different side. `ir.not_literal` lists words that are not meant literally ("grew", "sat"); add ordinary verbs there when C5 objects.
 
+**Round-3 additions.**
+- `props: { umb: { kind: 'umbrella_open', size_m: 1.0, color: '#f2c230', start: {...} } }`: `color` recolours umbrella, umbrella_open and balloon. C5 now reads the prop `kind`, so one prop of kind umbrella satisfies the word "umbrella".
+- Sitting: every bench piece gets a mark `bench_0`, `bench_1`, ... (in the order of the `bench` pieces in `engine/sets/<set>.json`). `place: { ames: 'bench_3' }` plus `stance(who, 'sit')` seats the person on it facing the way the bench faces. A person on a piece is never counted as hidden by that piece.
+- A clock shows the story's time: `st.world('yard', 'schoolyard', 'day', { clocktower: { time: [8, 5] } })`. Wall clocks are pieces with id `clock` in `home_in`, `classroom` and `library`: `{ clock: { time: [3, 0] } }`.
+- `schoolyard` has a gate (id `gate`, mark `gate`): `shot.establish('gate', ...)`, `walk(who, 'gate')`.
+- `sfx('bell')` rings a brass hand bell (about 1.3 s). `sfx('ding')` is a single bright note.
+- `rowAt(ids, [x0, z0], [x1, z1])` stands extras in a shallow staggered row, so nobody hides anybody (use it instead of `crowdAt` when the camera is on one side). `extras(..., { avoid: ['#e8531f'] })` keeps the extras' tops away from the hero colours.
+- Not available yet: rain, a wristwatch or cane, hugging, a book held over the mouth. Do not promise them in the script.
+
 ### Crowds ("every kid", "the whole town")
 `const X = extras('kid', 6, { seed: 7 })` makes unnamed background people (spread `...X.cast` into `cast`). In the beat, `place: { ...crowdAt(X.ids, [x, z], { r: 3 }), ...named }` stands them in an arc around a point (an extra is nudged out of a bin or bench; named people are not). Show them in a shot with `crowd: true, foreground: X.ids`; any shot that does not list them hides them. Read the sheet: move the centre if an extra lands in a bad spot. Two or three named people plus 5 to 8 extras reads as a crowd.
 

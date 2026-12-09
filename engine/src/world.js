@@ -240,10 +240,11 @@ export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
     p.at = p.at || [0, 0]; const g = P[p.kind](p, ctx);
     if (!g.userData.absolute) { g.position.set(p.at[0], p.y || 0, p.at[1]); g.rotation.y = p.rotY || 0; }
     root.add(g);
+    if (p.kind === 'bench') { ctx.seats = (ctx.seats || 0) + 1; ctx.seatMarks = { ...(ctx.seatMarks || {}), ['bench_' + (ctx.seats - 1)]: [p.at[0], p.at[1], p.rotY || 0] }; }   // sit on a bench: place a character at 'bench_0', 'bench_1'... (the order of the bench pieces) and use stance 'sit'
     if (p.id && !ctx.landmarks[p.id]) { g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3());   // any piece with an id can be framed: shot.insert('counter'), shot.medium('sofa')
       if (isFinite(sz.y) && sz.y > 0) ctx.landmarks[p.id] = { group: g, height_m: sz.y, plinth_m: 0, topY: bb.max.y, at: [(bb.min.x + bb.max.x) / 2, (bb.min.z + bb.max.z) / 2], hw: Math.min(1.0, Math.max(0.3, Math.max(sz.x, sz.z) / 2)), facing: [Math.sin(p.rotY || 0), Math.cos(p.rotY || 0)], noblock: true }; }
   }
-  const marks = { ...(def.marks || {}) }; for (const [pid, pt] of Object.entries(ctx.points)) marks[pid] = [pt.stand[0], pt.stand[1], pt.face];   // every door is a place a character can walk to
+  const marks = { ...(ctx.seatMarks || {}), ...(def.marks || {}) }; for (const [pid, pt] of Object.entries(ctx.points)) marks[pid] = [pt.stand[0], pt.stand[1], pt.face];   // every door is a place a character can walk to
   const set = { def, root, ctx, colliders: ctx.colliders, points: ctx.points, doors: ctx.doors, marks, lanes: def.lanes || [], landmarks: ctx.landmarks, lights: {} };
   const moodName = mood || def.mood || 'day';
   return set;
