@@ -180,7 +180,7 @@ function followPath(intent, ctx, k, notes) {
   const comp = f => fits.map(x => f(x));
   const why = new Set(); let cand = null;
   for (const w of [2, 3, 4, 6, 8, 12]) for (let infl = 1; infl < 1.9; infl += 0.08) {
-    const d = smooth(dil(comp(x => x.d), w), w).map(v => v * infl), Ax = comp(x => x.cx), Ay = smooth(comp(x => x.target[1]), w), Az = comp(x => x.cz), Yc = smooth(comp(x => x.yc), w);
+    const d = smooth(dil(comp(x => x.d), w), w).map(v => v * infl), Ax = comp(x => x.cx), Ay = smooth(comp(x => x.target[1]), Math.max(w, 6)), Az = comp(x => x.cz), Yc = smooth(comp(x => x.yc), Math.max(w, 6));   // height and aim smoothed over a whole stride, so a walker's head bob does not shake the picture
     const per = idx.map((_, j) => ({ pos: [Ax[j] + k.h[0] * d[j], Yc[j], Az[j] + k.h[1] * d[j]], target: [Ax[j], Ay[j], Az[j]] }));
     const frames = fr.map((f, i) => { let j = 0; while (j < idx.length - 2 && idx[j + 1] <= i) j++; const t = (i - idx[j]) / Math.max(1, idx[j + 1] - idx[j]), q = n => per[Math.max(0, Math.min(per.length - 1, n))]; return { f, pos: cr(q(j - 1).pos, q(j).pos, q(j + 1).pos, q(j + 2).pos, t), target: cr(q(j - 1).target, q(j).target, q(j + 1).target, q(j + 2).target, t), fov: k.fov }; });
     cand = frames; let ok = true, maxPitch = 0;
