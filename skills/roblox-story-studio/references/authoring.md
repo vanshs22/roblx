@@ -53,7 +53,7 @@ Acting calls (each returns an action; put them in `do: []`):
 | `ev(kind, {...})` | `run_to {who, to, via, run}`, `knock_door {who, door, then:'open'\|'locked', n}`, `hide_behind {who, cover, from}`, `hear`, `search`, `pickup`, `open_door`. Each also writes its own shots; pass `shots:false` to suppress |
 World and effects: `fx('hearts'\|'sparkle'\|'poof'\|'wind', at, {...})`, `sfx(kind, at, gain)` (thump heartbeat stinger creak whoosh hit pop thud thunder drip hiss lock sparkle poof gust),
 `bed('drone'\|'heartbeat', at, dur)`, `flash(at,{dur,alpha})`, `shake(at,{dur,amp})`, `vig(at,{dur,alpha})`, `fade('end',{dur})`, `badge(label, value, at)` (on-screen stat), `lamp(i, 0..1, at)`, `door(id, angle, at)`.
-Posture, walking, hiding and speaking are checked by C0; read `story-director.md` for its rules (it lists what is NOT implemented).
+Posture, walking, hiding and speaking are checked by C0; read `character-state.md` for its rules (it lists what is NOT implemented).
 
 Shots: `S(subjects, size, at, purpose, opts)` or the named presets in `shot.*` (establish, master, medium, closeup, punch, reaction, hero, small, ots, profile, insert, track, reveal).
 subjects are character ids and landmark ids (`clocktower`, `school`, `lamp0`, `hoop_w`, any `id:` you gave a piece, any door id). Options: `crop`, `hold`, `cover`, `insert`, `profile`,
@@ -62,7 +62,12 @@ Every shot has a `purpose` that says why it exists. Shots are at least 0.45 s ap
 
 ## 3. Facts and props (only when the story states a number)
 `bible.facts`: `{ id:'F1', claim, check:'height'|'taller'|'lamp_state'|..., args, show:{subjects, min_frames} }`; C2 measures the claim in the compiled timeline and demands a shot that shows it.
-Skip facts for stories that state no measurable number. Props (`bible.props`) are carried on a character socket: `{ lantern: { size_m: 0.45, start: { char:'x', socket:'handR' } } }`. Built-in props: crown, lantern, hat, loaf.
+Skip facts for stories that state no measurable number. Props live in `bible.props` (`new Story(dir, { props })`): `{ box1: { kind: 'box', size_m: 0.4, start: { char: 'maya', socket: 'handR' } } }`. `kind` defaults to the id.
+Built-in kinds (`PROP_KINDS`): lunchbox bag box cookie letter key phone balloon book cup flashlight bus crown lantern hat (top hat) loaf. An unknown kind is a build error that lists them.
+- A prop with **no `start`** is invisible until its first `prop()` call. `start: { world: [x, y, z] }` puts it on the ground or a shelf from t=0 (world point, y up).
+- Move it in a beat with `prop('box1', { char: 'maya', socket: 'handR' }, 'w:grabs')` (hand, `handL`, `head`) or `prop('box1', [x, y, z], 'w:drops')`. A prop not declared in `props` is an error.
+- `ev('pickup', { who, prop })` bends, reaches, and parents the prop to the hand. The `bus` follows its path with its nose forward.
+- Anything else the story needs (an oven, a sign, a crowd) is a set piece, not a prop. If the set lacks it, ask the engine maintainer; do not draw it around the problem.
 
 ## 4. Message to fix
 | Message | Fix |
@@ -83,3 +88,36 @@ Skip facts for stories that state no measurable number. Props (`bible.props`) ar
 | `C3 outside every camera lane` | shorten the walk, or add a lane in the set (`lanes`) |
 | `compile: word "x" not in "line"` | the `w:` anchor is not in the line: fix the word |
 | `compile: ... would teleport` | add a `walk`, or change world |
+| `beat N ("line..."), action X who at W: ...` | the error names the beat, line and action: fix that call |
+| `this gesture starts X s before the previous one on the same joint ends` | see section 5, gestures |
+| `mood "x" would be ignored inside world` | a light change is a new world or `newWorld:true` (camera-and-sets.md, Moods) |
+| `unknown prop kind` / `prop ... not declared` | pick a kind from the list in section 3, declare the prop in `props` |
+
+## 5. Rules the build enforces that are easy to miss
+**Gestures.** Each arm (`arm`), the head (`body` with a head pose) and the body pose is a joint. Two actions on one joint may not overlap by more than 0.35 s; give the second one a later word (`w:`) or drop one.
+An emote (`em`) uses both arms for about 0.9 s and then returns the arms to `down`, so put the next `arm` pose after it ends. Hold a pose by setting it once; it persists until changed.
+`look` is permanent until the next `look` or `turn`; to look forward again, `look(who, 'toward:<other>')` or `turn`.
+`stance` persists across gestures and walks refuse to start while crouched. Stance returns to `stand` when the story cuts to another world. `stance sit` exists; check the frame, it is the least tested pose.
+**Voice.** The voice is cached in `voice/`. The cache key is a hash of the lines and the voice settings, so changing a line re-voices automatically; `build_story.mjs --revoice` forces it. Voice needs internet.
+Default voice `en-US-AvaNeural`, rate `+8`; set `voice: { name, rate, pitch }` in `new Story` to change it.
+**Wardrobe.** C5 `wardrobe_collision`: two cast members whose top colours are within 70 RGB of each other in the same story cannot be told apart; change one top, not the threshold. Each cast `name` must be unique, also across costumes.
+**Time words.** C5 knows words such as night, morning, noon, sunset; it does not know clock times ("three o'clock"). For a clock time put a time word in the line too ("three in the morning, at night") or use `ir.not_literal`.
+**Anchors.** `w:word` matches a whole spoken word, case-insensitive, punctuation ignored; "Pine Street" is two words (`w:Pine`). `w:word#2` is the second time it is spoken. Time `t:1.2` is seconds into the beat.
+**Events.** `hide_behind { who, cover, from, via }`: cover ids are `<set piece id>_crates` and `<id>_bins` (see the set file); `from` and `via` are set-local x,z waypoints.
+
+## 6. Pacing: one table (C1 reads `data/profiles.json` `plan_gate`)
+Set `profile` in `new Story`. It picks the C1 gate: `comedy` for fast jokes, `warm` for calm daylight town stories (most "In this town" stories), `horror` for dread.
+| | comedy | warm | horror |
+|---|---|---|---|
+| cuts per 10 s | 7 to 12 | 5 to 10 | 5 to 10 |
+| mean shot, at most | 1.5 s | 1.95 s | 1.9 s |
+| longest shot without `hold` | 2.6 s | 3.6 s | 3.4 s |
+| `hold:true` shot, at most | 4 s | 5 s | 6 s |
+| snap or punch-in shots, at least | floor(duration / 12) x 1 | floor(duration / 12) x 0.6 | floor(duration / 12) x 0.6 |
+| flash / shake / speed-line effects, at least | 3 | 2 | 2 |
+| shots with one person, at least | 55 % | 40 % | 50 % |
+| failed tries (jobs `try`), at least | 3 | 2 | 3 |
+Snap/punch is a **minimum**, not a limit. Spoken pace is about 150 to 170 words a minute with the default voice (the old "215" figure is for the reference videos): a 60 s story is 140 to 170 words, a 30 s story 70 to 90.
+The hook is at most 20 words. C3 `read_time` warns when a caption is on screen too briefly; C1 `cut_rate` wants more cuts. When they collide, keep the shot long enough to read the words (the warning prints the seconds it wants) and add cuts elsewhere (inserts, reactions).
+Two script-critic rules conflict with good craft; know the exceptions: C6 `hook_no_person` warns when the first three sentences have no person; a hook that is a rule about a place ("In this town, the clock is eight minutes fast") is fine if a person is named by sentence 3;
+C6 `no_callback` wants repeated words, but a twist can plant one unexplained clue the viewer does not notice (a blue slipper); a warning is acceptable if the story card names the planted clue. C1 `static_subject` conflicts with deadpan acting: give a deadpan person a small action (blink, shift, glance) instead of stillness.

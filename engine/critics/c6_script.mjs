@@ -16,7 +16,7 @@ export function c6(beats, limits = {}) {
   if (/^(so|okay|ok|hey|hi|hello|today|let me|welcome|guys|what if|have you ever|did you know|this is|i want to|in this video)\b/i.test(hook)) E('hook_throat', `the hook starts with throat-clearing ("${hook.split(' ').slice(0, 3).join(' ')}"): start on the strange fact itself`);
   const device = /^in this town/i.test(hook) || /\d/.test(hook) || /\b(every|never|nobody|no one|always|only|must|cannot|can't|forbidden|illegal|against the law|rule|banned|allowed|exactly|once a|each)\b/i.test(hook);
   if (!device) E('hook_flat', 'the hook states no rule, cost or oddity ("In this town, nobody...", a number, an absolute). It must make a stranger ask "why?" in 3 seconds');
-  if (!/\b(kid|boy|girl|i|my|me|we|he|she|they|everyone|nobody|mom|dad|teacher|neighbor|neighbour|baker|mayor|man|woman|student|child|children|people|dog|cat)\b/i.test(S.slice(0, 2).join(' '))) W('hook_no_person', 'no person in the first two sentences: open on someone the viewer can follow');
+  if (!/\b(kid|boy|girl|i|my|me|we|he|she|they|everyone|nobody|mom|dad|teacher|neighbor|neighbour|baker|mayor|man|woman|student|child|children|people|dog|cat)\b/i.test(S.slice(0, 3).join(' '))) W('hook_no_person', 'no person in the first three sentences: open on someone the viewer can follow');
   // ---- show, do not tell
   const abs = ABSTRACT.flatMap(w => (text.toLowerCase().match(new RegExp(`\\b${w}\\b`, 'g')) || []).map(() => w)); m.abstract = abs.length;
   if (abs.length > 3) W('abstract_words', `${abs.length} vague words (${[...new Set(abs)].slice(0, 6).join(', ')}): name the thing you would film instead`);

@@ -21,10 +21,10 @@ Never ask for a key in chat. Never publish. Original work only: no lines, jokes,
 | # | Stage | Read first | Produces | Gate |
 |---|---|---|---|---|
 | 1 | Brief and ideas | `references/writing-masterclass.md` sections 1 to 3 | 5 premises with hook, rule, twist, why original; one chosen | person picks, or "just make it": take your best |
-| 2 | Script | `references/writing-masterclass.md` | `beats.json` lines; `node engine/critics/c6_script.mjs <dir>` passes; script critic agent >= 8 | C6 pass |
+| 2 | Script | `references/writing-masterclass.md` | `beats.json` lines; `node engine/critics/c6_script.mjs <dir>` passes (the director agent runs this); the producer (lead session) runs the independent script critic agent, score >= 8 | C6 pass |
 | 3 | Story card | `references/direction-bible.md`, `templates/storycard.md` | cast with costume reasons, places with reasons, per-beat feeling, gesture, background, shots with reasons | card complete |
-| 4 | Build | `references/authoring.md` | `story.mjs` (DSL) -> bible, beats, scene; `build_story.mjs` passes C6, C5, C0, C1, C3, C2 | all pass |
-| 5 | Storyboard frames | `references/critics.md` | `node engine/tools/storyboard.mjs <dir>`: real frame per shot; you read every sheet; frame critic and viewers | **STOP: show the sheets, wait for "start"** |
+| 4 | Build | `references/authoring.md`, `references/camera-and-sets.md` | `story.mjs` (DSL) -> bible, beats, scene; `build_story.mjs` passes C6, C5, C0, C1, C3, C2 | all pass |
+| 5 | Storyboard frames | `references/critics.md` | `node engine/tools/storyboard.mjs <dir>`: real frame per shot; the author reads every sheet and fixes up to 4 rounds; then the independent frame critic and viewers | **STOP before render: show the sheets, wait for "start"** (the 4 fix rounds happen before the stop) |
 | 6 | Render | `references/authoring.md` section 1 | `review.mjs`, `render_film.mjs`, `audio.mjs`, `encode.mjs`, `video_qa.mjs` | mp4 + QA numbers |
 | 7 | Review | `references/critics.md` | video critic, viewers, fixes; `lessons` back into the skill | MAJOR list empty |
 
@@ -51,9 +51,10 @@ Do not skip 2 and 3: a good picture of a flat script is a flat video, and a rich
 |---|---|
 | `references/writing-masterclass.md` | writing the hook, rule, twist, lines; the script critic rubric |
 | `references/direction-bible.md` | casting, costumes, faces, gestures, sets, dressing, camera, light |
-| `references/authoring.md` | every DSL call, anchors, commands, message-to-fix table |
+| `references/authoring.md` | every DSL call, anchors, props, gesture and voice rules, pacing table, message-to-fix table |
+| `references/camera-and-sets.md` | what the camera solver demands, camera lanes, landmark ids, marks and moods per set |
 | `references/critics.md` | code critics, independent critics, sorting defects, the improvement loop |
-| `references/story-director.md` | character state: postures, hiding, running, what C0 enforces and what the engine cannot do |
+| `references/character-state.md` | character state: postures, hiding, running, what C0 enforces and what the engine cannot do |
 | `references/producer-playbook.md` | pacing numbers, sound targets, retention facts, pitfalls from reference videos |
 | `references/reference-videos.md` | what six viral videos do (study, never copy) |
 | `references/emotion-and-gesture.md`, `shot-and-look.md`, `character-bible.md`, `story-craft.md` | older detail notes; direction-bible and writing-masterclass win where they differ |

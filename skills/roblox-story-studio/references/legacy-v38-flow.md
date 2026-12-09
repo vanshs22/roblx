@@ -20,7 +20,7 @@ One idea in, one finished 9:16 Short out. It combines the best parts of nine ref
 The person only makes choices. You run every command and write every file. Explain in plain words; show code only if asked. Never ask for a key in chat.
 
 ## Start here: story director (character state)
-Before writing `scene.json`, read `references/story-director.md`: the IR, the action library (run, hide, peek, persistent stance), the
+Before writing `scene.json`, read `references/character-state.md`: the IR, the action library (run, hide, peek, persistent stance), the
 cover and camera rules and the C0 state critic. Characters hold a posture until an explicit `stance`; a line that says "hid" or "ran"
 must have a `hide` or a run in the same beat, or the build stops. Audit, results and limits: `../../docs/STORY-DIRECTOR-CHANGES.md`.
 Regression example: `examples/night-lamps-v2/` (hide behind crates), compare `examples/night-lamps/` (before).

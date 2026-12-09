@@ -1,7 +1,7 @@
 // Starter for a new story. Copy it, fill the story card first, then replace the example beats. Run:  node story.mjs   (writes bible/beats/scene next to it)
 // Reference: references/authoring.md (every call), references/direction-bible.md (what to choose), references/writing-masterclass.md (what to say).
 import { fileURLToPath } from 'node:url'; import path from 'node:path';
-import { Story, face, em, arm, body, stance, walk, turn, look, speak, fx, sfx, flash, shake, vig, badge, S, shot } from '../../engine/tools/dsl.mjs';   // fix this path to engine/tools/dsl.mjs
+import { Story, face, em, arm, body, stance, walk, turn, look, speak, fx, sfx, flash, shake, vig, badge, prop, ev, S, shot } from '../../engine/tools/dsl.mjs';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
 const st = new Story(dir, {

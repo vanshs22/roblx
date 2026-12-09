@@ -133,7 +133,7 @@ There is no camera roll and no tilt. Do not ask for dutch angles.
 | Movement (`move.kind`) | Says | When |
 |---|---|---|
 | `push` (3 to 8 %) | attention grows | on the face of a decision, the build to a turn; the default idle move |
-| `snap` (0.2 over 0.3 s) | shock, emphasis | the reveal, the hit, the scare; at most one per 12 s |
+| `snap` (0.2 over 0.3 s) | shock, emphasis | the reveal, the hit, the scare; the profile needs at least one per 12 s (authoring.md section 6) |
 | `slide` (about 5 %) | we drift sideways with them, background parallax | a walk with a purpose (`shot.track`) |
 | `pull` | we back away | isolation, aftermath |
 | `arc` | the world turns | a decision, a circling look, the reveal of a group |
@@ -151,8 +151,8 @@ Cutting grammar:
 6. **Cut on the action and on the word.** Anchor each shot `at: 'w:<word>'` so the picture changes as the word lands. Shots are at least 0.45 s.
 7. **Insert for proof.** A sign, a clock, a door, a key: one `landmark` shot of 0.6 to 1.5 s the first time it matters, never repeated.
 8. **Reaction after reveal.** Show the reveal, then the face of the person it hurts or delights (0.8 to 1.5 s).
-9. **Hold the payoff** (`hold:true`) 2 to 4 s with a slow push; this is the only long shot. Everything else is 0.8 to 2.6 s.
-10. **Pace** (cuts per 10 s): comedy 7 to 12; warm 5 to 10; horror 5 to 10. Mean shot at most 1.5 s (comedy), 1.95 s (warm), 1.9 s (horror).
+9. **Hold the payoff** (`hold:true`) 2 to 4 s with a slow push; this is the only long shot. Everything else is 0.8 to 2.6 s (3.6 s in `warm`).
+10. **Pace**: one table in `authoring.md` section 6 (cuts per 10 s, mean shot, longest shot, snaps, effects). Shots over the longest-shot number need `hold:true`.
 11. **Effects on peaks only.** `flash`, `shake`, `speedlines`, `vig` on the turn and the payoff. At least 3 in a comedy; more than 0.5 per second is noise.
 12. **Safe frame.** Subjects whole or fully out of frame (never cut by an edge). Face above the caption band. Leave headroom.
 
