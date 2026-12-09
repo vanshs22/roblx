@@ -29,7 +29,8 @@
    "at": [
     0,
     0
-   ]
+   ],
+   "door": 5
   },
   {
    "kind": "blackboard",

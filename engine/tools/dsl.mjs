@@ -29,7 +29,7 @@ export const fade = (at = 'end', o = {}) => ({ act: 'fade', at, ...o });
 export const badge = (label, value, at, x = 0.5, y = 0.058) => ({ act: 'badge', label, value, at, x, y });   // on-screen stat label
 export const lamp = (i, to, at, o = {}) => ({ act: 'lamp', i, to, at, ...o });
 export const door = (id, to, at, o = {}) => ({ act: 'door', door: id, to, at, ...o });
-export const prop = (id, parent, at = 'start') => ({ act: 'prop', id, parent, at });
+export const prop = (id, where, at = 'start') => Array.isArray(where) ? { act: 'prop', id, world: where, at } : { act: 'prop', id, parent: where, at };   // where: {char, socket:'handR'|'handL'|'head'} or a world point [x,y,z]
 
 // ---------- camera. S(subjects, size, at, purpose, opts): one shot. A shot with no `purpose` is a plan error (C1).
 //   size: face (head, needs crop:true) | medium | full | wide | landmark.  angle: eye | low | high.

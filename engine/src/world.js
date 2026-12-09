@@ -207,6 +207,9 @@ P.room = (p, c) => {   // floor, back/left/right walls, ceiling-less so a camera
   const f = floor.material.map; f.needsUpdate = true; f.repeat.set(w / 3, d / 3);
   bx(w, h, 0.2, wall, g, 0, h / 2, -d / 2); bx(0.2, h, d, wall, g, -w / 2, h / 2, 0); bx(0.2, h, d, wall, g, w / 2, h / 2, 0);
   bx(w, 1.1, 0.25, wain, g, 0, 0.55, -d / 2 + 0.05); bx(0.25, 1.1, d, wain, g, -w / 2 + 0.05, 0.55, 0); bx(0.25, 1.1, d, wain, g, w / 2 - 0.05, 0.55, 0);
+  // the front wall is one-sided: seen from inside (reverse shots, people facing the door) and invisible from the camera lanes outside it
+  if (p.front !== false) { const fw = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wall), fl = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.1), wain); for (const [m, y] of [[fw, h / 2], [fl, 0.55]]) { m.rotation.y = Math.PI; m.position.set(0, y, d / 2 - 0.01 + (m === fl ? -0.005 : 0)); g.add(m); }
+    if (p.door !== undefined) { bx(1.3, 2.3, 0.1, M(0x6b3f22), g, p.door, 1.15, d / 2 - 0.12); bx(1.1, 2.1, 0.12, M(0x7d4a2a), g, p.door, 1.15, d / 2 - 0.13); mesh(new THREE.SphereGeometry(0.07, 8, 8), M(0xe0b84a), g, p.door - 0.45, 1.1, d / 2 - 0.22); } }
   c.colliders.push({ id: 'wall_back', x0: p.at[0] - w / 2, z0: p.at[1] - d / 2 - 0.3, x1: p.at[0] + w / 2, z1: p.at[1] - d / 2 + 0.1, h }); return g;
 };
 P.counter = (p, c) => { const [w, d] = p.size || [4, 1], g = new THREE.Group(); bx(w, 1.05, d, M(0x9a6b3f), g, 0, 0.525, 0); bx(w + 0.1, 0.08, d + 0.1, M(0xe8e0d0), g, 0, 1.09, 0);

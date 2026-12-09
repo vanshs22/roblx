@@ -10,6 +10,7 @@ import { studM } from './units.js';
 import { EXPRESSIONS } from './face.js';
 import { compileCameras } from './compile_camera.js';
 import { makeBoxes } from './boxes.js';
+import { PROP_KINDS } from './props.js';
 import './classic/dom-shim.js';
 
 const FPS = 30, GAP = 0.16, LEAD = 2 / FPS;
@@ -62,17 +63,21 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     return bodyPose(T, id, { ...b0, pelvisY: sp.pelvisY, hipL: sp.hipL, hipR: sp.hipR, chest: add(sp.chest, b0.chest), neck: b0.neck }, t, dur);
   };
 
-  // props start where the bible says: on a character's socket, or lying at a world position [x, y, z]
+  // props start where the bible says: on a character's socket, or lying at a world position [x, y, z]. A prop without `start` is invisible until its first stage.
+  for (const [id, p] of Object.entries(bible.props || {})) if (!PROP_KINDS.includes(p.kind || id)) fail(`prop "${id}": unknown kind "${p.kind || id}". Kinds: ${PROP_KINDS.join(', ')}. Declare it as props:{ ${id}: { kind:'lunchbox', size_m:0.4 } }`);
   for (const [id, p] of Object.entries(bible.props || {})) if (p.start) stage(id, p.start.world ? { t0: 0, world: p.start.world } : { t0: 0, parent: p.start });
   for (let i = 0; i < beats.length; i++) {
     const b = scene.beats.find(x => x.beat === i); if (!b) fail(`scene has no entry for beat ${i}`);
     const t0 = beatT0(i), t1 = beatT1(i), world = b.world; tl.beats.push({ i, t0, t1, peak: !!b.peak, job: beats[i].job }); if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
-    if (world !== curWorld || b.newWorld) { if (curWorld) tl.worlds.at(-1).t1 = t0; tl.worlds.push({ id: world, set: scene.worlds[world].set, mood: b.mood || scene.worlds[world].mood, origin: origin[world], t0, t1: tl.duration, landmarks: scene.worlds[world].landmarks || {} }); curWorld = world; }
+    if (b.mood && world === curWorld && !b.newWorld && b.mood !== tl.worlds.at(-1).mood) fail(`beat ${i}: mood "${b.mood}" would be ignored inside world "${world}" (it is "${tl.worlds.at(-1).mood}"). A light change is a cut: declare a second world of the same set with the new mood (st.world('${world}_2', '<set>', '${b.mood}')), put this beat in it, and give every character a place in it.`);
+    const cut = world !== curWorld || b.newWorld;
+    if (cut) { if (curWorld) tl.worlds.at(-1).t1 = t0; tl.worlds.push({ id: world, set: scene.worlds[world].set, mood: b.mood || scene.worlds[world].mood, origin: origin[world], t0, t1: tl.duration, landmarks: scene.worlds[world].landmarks || {} }); curWorld = world; }
     // blocking at the beat start: allowed to move only across a world change; otherwise it must match where they already are
     for (const [id, pl] of Object.entries(b.place || {})) {
       if (!tl.characters[id]) fail(`beat ${i}: unknown character "${id}"`);
       const [x, z, mrot] = mark(world, pl.at), prev = pos[id];
       if (prev && prev.world === world && Math.hypot(prev.p[0] - x, prev.p[1] - z) > 0.05) fail(`beat ${i}: ${id} would teleport from ${prev.p.map(v => v.toFixed(1))} to ${[x, z].map(v => v.toFixed(1))} inside the same place. Add a walk, or change the place.`);
+      if (cut && stOf(id) !== 'stand') setStance(id, 'stand', t0, 0.01);   // a world cut resets posture: nobody stays crouched or kneeling across a cut
       pos[id] = { world, p: [x, z], rotY: pl.rotY ?? mrot ?? 0, face: pl.face };
       step((T[`${id}.pos`] ||= []), { t: t0, v: [x, 0, z], e: 'hold' });
     }
@@ -85,7 +90,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     // actions in time order
     const tref = a => (a.at_t !== undefined ? a.at_t : typeof a.at === 'string' || typeof a.at === 'number' ? a.at : undefined);
     const acts = (b.do || []).map(a => ({ ...a, t: tref(a) === undefined ? t0 : wordT(i, tref(a)) + (a.after || 0) })).sort((a, c) => a.t - c.t);
-    for (const a of acts) act(a, i, world);
+    for (const a of acts) { try { act(a, i, world); } catch (e) { throw new Error(`beat ${i} ("${(beats[i].line || '').slice(0, 50)}"), action ${a.act}${a.who ? ' ' + a.who : ''}${a.at !== undefined ? ' at ' + a.at : ''}: ${e.message}`); } }
     // shots
     const own = (b.shots || []).map((s, k) => ({ s, ts: Math.max(t0, wordT(i, s.at, 'start') - LEAD), own: true })), gen = evShots.splice(0).map(e => ({ s: e.s, ts: Math.max(t0, e.t) }));
     const list = [...own, ...gen].sort((x, y) => x.ts - y.ts); if (!list.length) fail(`beat ${i}: no shots (give the beat shots or an event that makes them)`);
@@ -294,7 +299,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     if (a.follow) e.follow = a.follow;
     tl.effects.push(e); if (a.kind === 'sparkle') tl.sfx.push({ t: a.t, kind: 'sparkle', gain: 0.5 }); if (a.kind === 'hearts') tl.sfx.push({ t: a.t, kind: 'pop', gain: 0.5 }); if (a.kind === 'poof') tl.sfx.push({ t: a.t, kind: 'poof', gain: 0.6 });
   }
-  function stage(id, st) { const p = (tl.props[id] ||= { kind: id, size_m: bible.props[id].size_m, stages: [] }); p.stages.push(st); p.stages.sort((x, y) => x.t0 - y.t0); }
+  function stage(id, st) { if (!bible.props?.[id]) fail(`prop "${id}" is not declared in the bible: add props:{ ${id}: { kind, size_m } }`); const p = (tl.props[id] ||= { kind: bible.props[id].kind || id, size_m: bible.props[id].size_m, stages: [] }); p.stages.push(st); p.stages.sort((x, y) => x.t0 - y.t0); }
   function propPoint(id, t) {   // where the prop is at time t (resolved through rigs in node)
     const B = makeBoxes(tl, worldSets); return B.propAt(id, t);
   }
