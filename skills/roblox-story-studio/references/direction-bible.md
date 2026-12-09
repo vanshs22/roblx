@@ -62,7 +62,7 @@ Acting rules:
    "Ran" = `run:true`. "Shuffled" = `speed 0.8`, `body slouch`. Posture persists; stand up before you walk (`stance stand`).
 6. **React to the reveal one beat before the narrator explains it** (the "last to know" trick): the crowd's faces change, then the line.
 7. Not available (do not promise): sprinting flight phase, knee-bent crouch walking, sitting down animation, hugging, handshakes, picking up objects (use
-   props on sockets), lip-sync to narration, crowds of extras. Say "the crowd" with 2 to 4 named people.
+   props on sockets), lip-sync to narration. Crowds of extras exist: `extras()` and `crowdAt()` (authoring.md, Crowds).
 
 ### 1.3 Blocking (where people stand)
 - Place with `place: { who: { at: 'mark' | [x,z], rotY | face:'toward:other' } }`. 0 rad faces +z (toward the usual camera side); `face:'toward:id'` is easiest.

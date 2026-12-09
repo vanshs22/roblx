@@ -60,6 +60,8 @@ subjects are character ids and landmark ids (`clocktower`, `school`, `lamp0`, `h
 `back`, `crowd`, `foreground:[ids]`, `shows:['F1']`, `newPlace`, `lens`, `angle:'low'|'high'`, `move:{kind:'push'|'pull'|'snap'|'slide'|'arc'|'rise', amount, dur}` or `move:false`.
 Every shot has a `purpose` that says why it exists. Shots are at least 0.45 s apart; a beat needs at least one.
 
+**Small facts from round 2.** `wear` takes strings or `['bow', '#f2c230']` pairs (kind, colour); a bare `cap` is red and `beanie` is blue, so check the hat against the hero's top. A `w:word` anchor must be a word in that beat's own line (a repeat needs `w:word#2` only if the line says it twice). `crowd:true` only allows 3+ people; extras show up only if named in `foreground`. A shot of a person facing a desk or counter from the far side puts the desk in front of the lens: the solver now rejects it, so use `profile:true`, `cover:true` or a different side. `ir.not_literal` lists words that are not meant literally ("grew", "sat"); add ordinary verbs there when C5 objects.
+
 ### Crowds ("every kid", "the whole town")
 `const X = extras('kid', 6, { seed: 7 })` makes unnamed background people (spread `...X.cast` into `cast`). In the beat, `place: { ...crowdAt(X.ids, [x, z], { r: 3 }), ...named }` stands them in an arc around a point (an extra is nudged out of a bin or bench; named people are not). Show them in a shot with `crowd: true, foreground: X.ids`; any shot that does not list them hides them. Read the sheet: move the centre if an extra lands in a bad spot. Two or three named people plus 5 to 8 extras reads as a crowd.
 
@@ -99,7 +101,7 @@ Built-in kinds (`PROP_KINDS`): lunchbox bag box cookie letter key phone balloon 
 ## 5. Rules the build enforces that are easy to miss
 **Gestures.** Each arm (`arm`), the head (`body` with a head pose) and the body pose is a joint. Two actions on one joint may not overlap by more than 0.35 s; give the second one a later word (`w:`) or drop one.
 An emote (`em`) uses both arms for about 0.9 s and then returns the arms to `down`, so put the next `arm` pose after it ends. Hold a pose by setting it once; it persists until changed.
-`look` is permanent until the next `look` or `turn`; to look forward again, `look(who, 'toward:<other>')` or `turn`.
+`look` is permanent until the next `look` or `turn`; to look forward again, `look(who, '<other id>')` (a plain id; `look` does not take `toward:`) or `turn(who, 'toward:<other>')`.
 `stance` persists across gestures and walks refuse to start while crouched. Stance returns to `stand` when the story cuts to another world. `stance sit` exists; check the frame, it is the least tested pose.
 **Voice.** The voice is cached in `voice/`. The cache key is a hash of the lines and the voice settings, so changing a line re-voices automatically; `build_story.mjs --revoice` forces it. Voice needs internet.
 Default voice `en-US-AvaNeural`, rate `+8`; set `voice: { name, rate, pitch }` in `new Story` to change it.
