@@ -824,7 +824,7 @@ export function Classic(o) {
       if (ON_BODY.includes(kind)) { g.scale.set(TW / 2, 1, TD); body.add(g) } else if (kind === 'bracelet') parts.armL.add(g); else if (IN_HAND.includes(kind)) { g.scale.setScalar(1.5); g.position.set(0, -0.9, 0.5); g.rotation.x = Math.PI / 2; parts.armR.add(g) } else { g.position.y = 0.56; neck.add(g) }
       return g },
     root, parts, name: o.name ?? 'someone', standing: true, airborne: false, allow: [], face: null,
-    setFace(name) { const n = faceFor(C.identity ?? 'classic', name); if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
+    setFace(name) { const n = globalThis.FK_FACEPACK?.cat ? faceFor(C.identity ?? 'classic', name) : name;   /* no face pack: the drawn faces by plain name (a pair name would fall back to neutral) */ if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
     /** eyes shut for a moment (the acting layer blinks everyone on their own rhythm) */
     blink(on) { if (on !== blinkOn) { blinkOn = on; show() } },
     /**
