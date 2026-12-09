@@ -84,7 +84,10 @@ export function installPropsKit(P, h) {
     bx(w + 1.4, 0.3, 0.45, brick, g, 0, 2.45, 0); const sign = bx(w * 0.7, 0.5, 0.08, M(0xf1e6d0), g, 0, 2.45, 0.26); return g;
   };
   // ---------------- indoors (placed inside a `room`)
-  P.sofa = (p, c) => { const g = new THREE.Group(), m = M(p.color || 0x7a4f9a), w = p.w || 2.4; bx(w, 0.45, 0.95, m, g, 0, 0.3, 0); bx(w, 0.7, 0.28, m, g, 0, 0.75, -0.33); for (const sx of [-1, 1]) bx(0.28, 0.65, 0.95, m, g, sx * (w / 2 - 0.14), 0.52, 0); for (const sx of [-0.55, 0.55]) bx(0.9, 0.18, 0.7, M(new THREE.Color(p.color || 0x7a4f9a).multiplyScalar(1.15).getHex()), g, sx * (w / 2 - 0.5) / 0.55 * 0.55, 0.62, 0.08);
+  P.sofa = (p, c) => { const g = new THREE.Group(), m = M(p.color || 0x7a4f9a), w = p.w || 2.4; bx(w, 0.45, 0.95, m, g, 0, 0.3, 0); bx(w, 0.7, 0.28, m, g, 0, 0.75, -0.33); for (const sx of [-1, 1]) bx(0.28, 0.65, 0.95, m, g, sx * (w / 2 - 0.14), 0.52, 0); const cw = (w - 0.56) / 2, base = new THREE.Color(p.color || 0x7a4f9a);   // two cushions, the right one a shade lighter, a dark gap between, so "the left cushion" is a picture
+    for (const [sx, k] of [[-1, 1.12], [1, 1.28]]) bx(cw - 0.06, 0.18, 0.7, M(base.clone().multiplyScalar(k).getHex()), g, sx * cw / 2, 0.62, 0.08);
+    const ry = p.rotY || 0, id = p.id || 'sofa', sm = (c.seatMarks ||= {});   // seats: <id>_L, <id>_R (left/right as the camera at +z sees them: L is lower x) and <id>_M; place a character there and use stance 'sit'
+    for (const [k, sx] of [['L', -1], ['R', 1], ['M', 0]]) { const dx = sx * cw / 2 * Math.cos(ry), dz = -sx * cw / 2 * Math.sin(ry); sm[`${id}_${k}`] = [p.at[0] + dx, p.at[1] + 0.12 + dz, ry]; }
     const [W, D] = rotRect(p, w, 1); col(c, p, p.id || 'sofa', W, D, 1.1); return g; };
   P.tv = (p, c) => { const g = new THREE.Group(); bx(1.6, 0.5, 0.45, M(0x5a3d28), g, 0, 0.25, 0); bx(1.5, 0.9, 0.08, M(0x14161a), g, 0, 1.0, 0); lit(c, g, p.screen || 0x9fd0ff, 1.38, 0.78, 0.04, 0, 1.0, 0.05); const [W, D] = rotRect(p, 1.6, 0.5); col(c, p, p.id || 'tv', W, D, 1.5); return g; };
   P.rug = (p, c) => { const [w, d] = p.size || [3, 2], g = new THREE.Group(); bx(w, 0.03, d, M(p.color || 0xb5483a), g, 0, 0.02, 0, 0.005); bx(w - 0.4, 0.035, d - 0.4, M(p.inner || 0xe8c27a), g, 0, 0.025, 0, 0.005); return g; };

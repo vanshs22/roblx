@@ -34,7 +34,7 @@ room('home_in', [12, 9, 3.2], [{ kind: 'rug', at: [0, -0.3], size: [4.6, 3], col
   [{ name: 'room', box: [-5.6, -3.9, 5.6, 9.5], y: [0.8, 2.7] }],
   ['home', 'living room', 'house', 'indoors', 'room', 'sofa', 'tv'], ['living room', 'home', 'sofa', 'tv', 'window', 'lamp', 'bookshelf', 'room'], 9);
 const desks = []; for (const z of [-0.8, 0.9, 2.6]) for (const x of [-3.9, -1.3, 1.3, 3.9]) desks.push({ kind: 'desk', at: [x, z], id: `desk_${desks.length}` });
-room('classroom', [13, 9.5, 3.4], [{ kind: 'blackboard', at: [0, -4.62], size: [5.4, 1.5], y: 1.75, text: 'TODAY' }, { kind: 'wallclock', at: [-4, -4.62], y: 2.7, time: [8, 0], id: 'clock' }, { kind: 'desk', at: [-4.6, -3.2], id: 'teacher_desk' }, ...desks,
+room('classroom', [13, 9.5, 3.4], [{ kind: 'blackboard', at: [0, -4.62], size: [5.4, 1.5], y: 1.75, text: 'TODAY', id: 'board' }, { kind: 'wallclock', at: [-4, -4.62], y: 2.7, time: [8, 0], id: 'clock' }, { kind: 'desk', at: [-4.6, -3.2], id: 'teacher_desk' }, ...desks,
   { kind: 'window', at: [-6.35, -1.2], rotY: 1.5708, size: [2, 1.5], y: 1.9 }, { kind: 'window', at: [-6.35, 2.2], rotY: 1.5708, size: [2, 1.5], y: 1.9 }, { kind: 'bookshelf', at: [6.1, -2.2], rotY: -1.5708, size: [2.4] }, { kind: 'plant', at: [5.6, -4.1] }, { kind: 'picture', at: [3.6, -4.62], size: [1.2, 0.8], y: 2.2 }, { kind: 'hanglamp', at: [-2, 0.5], y: 2.9 }, { kind: 'hanglamp', at: [2.4, 0.5], y: 2.9 }],
   { board: [0, -3.2, 0], aisle: [0, 4.0, 0], teacher: [-3.4, -2.6, 0], door: [5, 9.8, 3.14], window: [-5.2, 0.5, -1.57], back_row: [0, 3.6, 3.14] },
   [{ name: 'room', box: [-6, -4.1, 6, 10.5], y: [0.8, 2.8] }],

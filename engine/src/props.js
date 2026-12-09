@@ -2,7 +2,7 @@
 // props: { crown: { kind:'crown', size_m, stages:[ {t0, parent:{char, socket:'head'|'handL'|'handR'}} | {t0, parent:{landmark, socket:'crown'}} | {t0, world:[x,y,z]} | {t0, t1, path:[{t,p}], spin} ] } }
 // resolve(parent) is supplied by the caller (browser: from live rigs; node: from the same rigs after apply) and returns a world position.
 import { pathSampler } from './effects.js';
-export const PROP_KINDS = ['crown', 'lantern', 'hat', 'loaf', 'lunchbox', 'bag', 'box', 'cookie', 'letter', 'key', 'phone', 'balloon', 'book', 'cup', 'flashlight', 'bus', 'umbrella', 'umbrella_open', 'bell'];
+export const PROP_KINDS = ['crown', 'lantern', 'hat', 'loaf', 'lunchbox', 'bag', 'box', 'cookie', 'letter', 'key', 'phone', 'balloon', 'book', 'cup', 'flashlight', 'papers', 'gift', 'bus', 'umbrella', 'umbrella_open', 'bell'];
 const cache = new WeakMap();
 export function propState(tl, id, t, resolve) {
   const pr = tl.props[id], S = pr.stages; let st = S[0]; for (const s of S) if (s.t0 <= t) st = s;

@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path';
 const STOP = new Set('about after again also around because before being could every from have into just like made make more most much never only other over really some still than that their them then there these they this those very what when where which while with would your were been each even here know many must name should today town'.split(' '));
 const ABSTRACT = ['somehow', 'really', 'very', 'suddenly', 'basically', 'literally', 'actually', 'amazing', 'incredible', 'awesome', 'crazy', 'insane', 'weird', 'strange', 'something', 'anything', 'everything', 'stuff', 'things', 'realized', 'realised', 'decided', 'little did', 'unbeknownst'];
 const TELL = /\b(was|were|felt|feel|feeling|am|is|are)\s+(so\s+|very\s+|really\s+)?(scared|afraid|happy|sad|angry|nervous|excited|sure|proud|worried|terrified|surprised|shocked)\b/i;
-const sentences = t => t.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean), wc = s => (s.match(/[A-Za-z0-9']+/g) || []).length;
+const sentences = t => t.replace(/\b(Mr|Mrs|Ms|Dr|St)\./g, '$1').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean), wc = s => (s.match(/[A-Za-z0-9']+/g) || []).length;
 
 export function c6(beats, limits = {}) {
   const errors = [], warns = [], E = (rule, msg) => errors.push({ shot: '', rule, msg }), W = (rule, msg) => warns.push({ shot: '', rule, msg });
@@ -16,7 +16,7 @@ export function c6(beats, limits = {}) {
   if (/^(so|okay|ok|hey|hi|hello|today|let me|welcome|guys|what if|have you ever|did you know|this is|i want to|in this video)\b/i.test(hook)) E('hook_throat', `the hook starts with throat-clearing ("${hook.split(' ').slice(0, 3).join(' ')}"): start on the strange fact itself`);
   const device = /^in this town/i.test(hook) || /\d/.test(hook) || /\b(every|never|nobody|no one|always|only|must|cannot|can't|forbidden|illegal|against the law|rule|banned|allowed|exactly|once a|each)\b/i.test(hook);
   if (!device) E('hook_flat', 'the hook states no rule, cost or oddity ("In this town, nobody...", a number, an absolute). It must make a stranger ask "why?" in 3 seconds');
-  if (!/\b(kid|boy|girl|i|my|me|we|he|she|they|everyone|nobody|mom|dad|teacher|neighbor|neighbour|baker|mayor|man|woman|student|child|children|people|dog|cat)\b/i.test(S.slice(0, 3).join(' '))) W('hook_no_person', 'no person in the first three sentences: open on someone the viewer can follow');
+  if (!/\b(kid|boy|girl|i|my|me|we|he|she|they|everyone|nobody|mom|dad|teacher|neighbor|neighbour|baker|mayor|man|woman|student|child|children|people|dog|cat)\b/i.test(S.slice(0, 3).join(' ')) && !/[a-z,;:]\s+(?!I\b)[A-Z][a-z]+/.test(S.slice(0, 3).join(' '))) W('hook_no_person', 'no person in the first three sentences: open on someone the viewer can follow');
   // ---- show, do not tell
   const abs = ABSTRACT.flatMap(w => (text.toLowerCase().match(new RegExp(`\\b${w}\\b`, 'g')) || []).map(() => w)); m.abstract = abs.length;
   if (abs.length > 3) W('abstract_words', `${abs.length} vague words (${[...new Set(abs)].slice(0, 6).join(', ')}): name the thing you would film instead`);

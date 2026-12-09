@@ -1,4 +1,4 @@
-// Hand-held and lying-around props: lunchbox, bag, box, cookie, letter, key, phone, balloon, book, cup, flashlight, bus, umbrella, umbrella_open, bell.
+// Hand-held and lying-around props: lunchbox, bag, box, cookie, letter, key, phone, balloon, book, cup, flashlight, papers, gift, bus, umbrella, umbrella_open, bell.
 // Every maker is (THREE, size_m) => Group, centred on its own middle, longest side = size_m, bright enough to read at phone size.
 // `color` ('#f2c230') in the story's props recolours umbrella, umbrella_open and balloon.
 // umbrella, umbrella_open: use size_m 0.9 to 1.0 (a real umbrella); the origin is the handle.
@@ -12,7 +12,10 @@ const glow = (c, k = 0.5) => ({ emissive: c, emissiveIntensity: k });
 export const HAND_PROPS = {
   lunchbox(T, s) { const g = new T.Group(); box(T, g, s, s * 0.7, s * 0.42, 0xd8392f, 0, 0, 0, glow(0x5a0f0a, 0.5)); box(T, g, s * 1.01, s * 0.06, s * 0.43, 0xf2f2ee, 0, s * 0.05, 0); box(T, g, s * 0.16, s * 0.12, s * 0.05, 0xf2c230, 0, s * 0.18, s * 0.22);
     const h = part(T, g, new T.TorusGeometry(s * 0.2, s * 0.03, 6, 16, Math.PI), std(T, 0x2a2f36), 0, s * 0.35, 0); return g; },
-  bag(T, s) { const g = new T.Group(); box(T, g, s * 0.6, s, s * 0.4, 0xc99a5b, 0, 0, 0, glow(0x3a2410, 0.5)); box(T, g, s * 0.62, s * 0.16, s * 0.42, 0xa97b42, 0, s * 0.46, 0); box(T, g, s * 0.2, s * 0.2, s * 0.02, 0xd8392f, 0, -0.05 * s, s * 0.21); return g; },
+  bag(T, s, col) { const g = new T.Group(), c = col ?? 0xc99a5b; box(T, g, s * 0.8, s * 0.7, s * 0.28, c, 0, 0, 0, glow(0x3a2410, 0.4)); box(T, g, s * 0.82, s * 0.3, s * 0.3, 0x7a5430, 0, s * 0.22, 0); box(T, g, s * 0.1, s * 0.14, s * 0.02, 0xf2c230, 0, s * 0.1, s * 0.16, glow(0x553300, 0.4));
+    const h = part(T, g, new T.TorusGeometry(s * 0.2, s * 0.025, 6, 16, Math.PI), std(T, 0x3a2410), 0, s * 0.35, 0); return g; },   // a satchel with a flap, buckle and top handle; colour recolours the body
+  papers(T, s, col) { const g = new T.Group(); const n = 5; for (let k = 0; k < n; k++) box(T, g, s * 0.7, s * 0.07, s * 0.5, k % 2 ? 0xf6efd9 : (col ?? 0xffffff), (k % 3 - 1) * s * 0.012, k * s * 0.07, (k % 2 - 0.5) * s * 0.015, glow(0x222222, 0.2)); box(T, g, s * 0.5, s * 0.01, s * 0.01, 0x2f5fb3, 0, n * s * 0.07, s * 0.08); return g; },   // a thick stack of loose sheets, lying flat; size_m = the long side. Origin at the bottom of the stack
+  gift(T, s, col) { const g = new T.Group(), c = col ?? 0xd8392f; box(T, g, s, s * 0.7, s, c, 0, 0, 0, glow(0x2a0a08, 0.4)); box(T, g, s * 1.04, s * 0.18, s * 1.04, 0xf2f2ee, 0, s * 0.3, 0); box(T, g, s * 0.16, s * 0.72, s * 1.02, 0xf2c230, 0, 0, 0, glow(0x553300, 0.4)); box(T, g, s * 1.02, s * 0.72, s * 0.16, 0xf2c230, 0, 0, 0, glow(0x553300, 0.4)); for (const r of [-0.4, 0.4]) { const b = box(T, g, s * 0.3, s * 0.14, s * 0.1, 0xf2c230, r * s * 0.5, s * 0.46, 0); b.rotation.z = r; } return g; },   // a wrapped present with a ribbon bow; size_m = the side. Origin at the middle
   box(T, s) { const g = new T.Group(); box(T, g, s, s * 0.8, s * 0.8, 0xc08a4c, 0, 0, 0, glow(0x3a2410, 0.45)); box(T, g, s * 0.16, s * 0.81, s * 0.82, 0xe8d9b0, 0, 0, 0); box(T, g, s * 1.02, s * 0.05, s * 0.82, 0xa97b42, 0, s * 0.4, 0); return g; },
   cookie(T, s) { const g = new T.Group(); const c = cyl(T, g, s / 2, s / 2, s * 0.18, 0xd9a35a, 0, 0, 0, glow(0x4a2a08, 0.5), 20); c.rotation.x = Math.PI / 2;
     for (const [x, y] of [[-0.2, 0.1], [0.12, 0.18], [0.18, -0.12], [-0.08, -0.2], [0.0, 0.0]]) box(T, g, s * 0.09, s * 0.09, s * 0.2, 0x4a2a14, x * s, y * s, 0); return g; },

@@ -206,7 +206,7 @@ export function makeLantern(size_m = 0.4) {
 // --- interior pieces
 P.room = (p, c) => {   // floor, back/left/right walls, ceiling-less so a camera can see in. [w,d,h]
   const [w, d, h] = p.size, g = new THREE.Group(), wall = M(p.wall || 0xe2cba3), wain = M(p.wain || 0x8a5a3a);
-  bx(w + 0.4, 0.2, d + 0.4, M(0xf1e6d0), g, 0, h + 0.1, 0); for (const x of [-w / 3, 0, w / 3]) bx(0.25, 0.3, d, M(0x6b4a2b), g, x, h - 0.15, 0);   // ceiling + beams
+  bx(w + 0.4, 0.2, d + 0.4, M(0xf1e6d0), g, 0, h + 0.1, 0);   // ceiling (no beams: they cut diagonally across low wide shots)
   const floor = bx(w, 0.2, d, new THREE.MeshStandardMaterial({ map: c.assets.tex_wood.clone(), roughness: 0.7 }), g, 0, -0.1, 0);
   const f = floor.material.map; f.needsUpdate = true; f.repeat.set(w / 3, d / 3);
   bx(w, h, 0.2, wall, g, 0, h / 2, -d / 2); bx(0.2, h, d, wall, g, -w / 2, h / 2, 0); bx(0.2, h, d, wall, g, w / 2, h / 2, 0);
