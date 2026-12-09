@@ -198,26 +198,31 @@
  "time": {
   "night": [
    "night",
-   "horror"
+   "horror",
+   "interior_night"
   ],
   "midnight": [
    "night",
-   "horror"
+   "horror",
+   "interior_night"
   ],
   "dark": [
    "night",
    "horror",
    "dusk",
-   "interior"
+   "interior",
+   "interior_night"
   ],
   "moon": [
    "night",
-   "horror"
+   "horror",
+   "interior_night"
   ],
   "stars": [
    "night",
    "horror",
-   "dusk"
+   "dusk",
+   "interior_night"
   ],
   "sunset": [
    "golden",
@@ -229,26 +234,32 @@
   ],
   "dawn": [
    "golden",
-   "day"
+   "day",
+   "interior_day"
   ],
   "sunrise": [
    "golden",
-   "day"
+   "day",
+   "interior_day"
   ],
   "morning": [
    "day",
-   "golden"
+   "golden",
+   "interior_day"
   ],
   "noon": [
-   "day"
+   "day",
+   "interior_day"
   ],
   "afternoon": [
    "day",
-   "golden"
+   "golden",
+   "interior_day"
   ],
   "sunny": [
    "day",
-   "golden"
+   "golden",
+   "interior_day"
   ]
  },
  "emotions": {

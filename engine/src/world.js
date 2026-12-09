@@ -45,8 +45,12 @@ export const MOODS = {
   horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x3c4f8a, 0x1a2140, 0.85], env: 0.5, fog: [0x0e1630, 18, 120], exposure: 1.2, key: [0xffe2c4, 1.0], glow: 0.5, lamps: 0.5, dim: 0.55, rim: [0x6f9bff, 2.8],   // cold, dark, lamps are islands of warm light
             bg: { zen: 0x02040c, stars: 0.5, moon: 1, sunSize: 0.06, glow: 0.45, clouds: 0.55, cloudCol: 0x1a2644, cloudShade: 0x0a0e1c, hill: 0x080e1c, tree: 0x07141a, ground: 0x080f0f, haze: 0.85 },
             look: { bloom: [0.4, 0.6, 0.9], sat: 0.95, con: 1.15, shadow: [-0.01, 0, 0.03], high: [0.015, 0.01, 0], vig: 0.42, grain: 0.05 } },
-  interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6],
-            look: { bloom: [0.35, 0.6, 0.9], sat: 1.05, con: 1.05, shadow: [0, 0, 0.01], high: [0.025, 0.012, 0], vig: 0.3, grain: 0.03 } },
+  interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.5], env: 0.4, fog: null, exposure: 0.62, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6],
+            look: { bloom: [0.18, 0.5, 1.0], sat: 1.05, con: 1.05, shadow: [0, 0, 0.01], high: [0.025, 0.012, 0], vig: 0.3, grain: 0.03 } },
+  interior_day:   { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xfff0d0, sunI: 0.0, hemi: [0xfff8ec, 0xb89a78, 0.9], env: 0.6, fog: null, exposure: 0.85, key: [0xfff4e0, 0.7], glow: 0.4, lamps: 0.3, hideBackground: true, rim: [0xfff6e0, 0.7],   // morning or daytime indoors: window light, lamps barely needed
+            look: { bloom: [0.18, 0.5, 1.0], sat: 1.08, con: 1.05, shadow: [0, 0, 0.012], high: [0.03, 0.015, 0], vig: 0.28, grain: 0.03 } },
+  interior_night: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0x9fb4ff, sunI: 0.0, hemi: [0x6a78b0, 0x2a2a3a, 0.22], env: 0.15, fog: null, exposure: 0.62, key: [0xb8c4ff, 0.22], glow: 0.8, lamps: 1.8, hideBackground: true, rim: [0x9fb4ff, 1.0],   // night indoors: cool dark room, warm lamp islands
+            look: { bloom: [0.18, 0.5, 1.0], sat: 1.0, con: 1.12, shadow: [-0.008, 0, 0.025], high: [0.03, 0.012, -0.004], vig: 0.38, grain: 0.04 } },
 };
 
 // ---------- material helpers

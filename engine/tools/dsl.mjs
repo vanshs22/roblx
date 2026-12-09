@@ -1,7 +1,7 @@
 // Story DSL: write a whole story as ONE file of plain calls, get bible.json + beats.json + scene.json.
 //   import { Story, face, em, arm, body, stance, walk, turn, look, S, shot, fx, sfx, flash, shake, badge, lamp, door, ev } from '<engine>/tools/dsl.mjs';
 //   const st = new Story(dir, { title, profile: 'comedy'|'horror'|'warm', voice: {...}, cast: {...} });
-//   st.world('park', 'playground', 'day');           // id, set (engine/sets/*.json), mood (day golden dusk night horror interior)
+//   st.world('park', 'playground', 'day');           // id, set (engine/sets/*.json), mood (day golden dusk night horror interior interior_day interior_night)
 //   st.beat({ job:'hook', line:'In this town, ...', world:'park', place:{ kid:{ at:'swings', face:'toward:dog' } }, ir:{...}, do:[...], shots:[...] });
 //   st.write();                                      // then: node engine/tools/build_story.mjs <dir>
 // Times: 'start' | 'end' | 'w:<word>' (the spoken word, in the beat's line; 'w:word#2' = second occurrence) | 't:<seconds into beat>'.

@@ -27,7 +27,7 @@ W('playground', { seed: 12, mood: 'day', tags: ['park', 'playground', 'swings', 
   lanes: [{ name: 'front', box: [-20, 12, 20, 30], y: [0.5, 5] }, anywhere([-70, -8, 70, 50], [0.4, 40])] });
 
 const room = (n, size, extra, marks, lanes, tags, vocab) => W(n, { seed: 13, mood: 'interior', tags, vocab, pieces: [{ kind: 'room', size, at: [0, 0], door: marks.door[0] }, ...extra], marks, lanes });
-room('home_in', [12, 9, 3.2], [{ kind: 'rug', at: [0, -0.3], size: [4.6, 3], color: 0x2f6a8f, inner: 0xe8d9b0 }, { kind: 'sofa', at: [-1.6, -3.7], w: 2.6, color: 0xb5483a, id: 'sofa' }, { kind: 'tv', at: [5.6, -1.2], rotY: -1.5708, id: 'tv' }, { kind: 'table', at: [0.6, 0.4], size: [1.4, 0.9] },
+room('home_in', [12, 9, 3.2], [{ kind: 'rug', at: [0, -0.3], size: [4.6, 3], color: 0x2f6a8f, inner: 0xb9a57a }, { kind: 'sofa', at: [-1.6, -3.7], w: 2.6, color: 0xb5483a, id: 'sofa' }, { kind: 'tv', at: [5.6, -1.2], rotY: -1.5708, id: 'tv' }, { kind: 'table', at: [0.6, 0.4], size: [1.4, 0.9] },
   { kind: 'window', at: [3.2, -4.38], size: [2.4, 1.6], y: 1.9 }, { kind: 'picture', at: [-1.6, -4.38], size: [1.3, 0.9], y: 2.0 }, { kind: 'bookshelf', at: [-5.7, -1.2], rotY: 1.5708, size: [2.2] }, { kind: 'floorlamp', at: [-4, -3.9] }, { kind: 'plant', at: [5.2, -3.8] }, { kind: 'hanglamp', at: [0.6, 0.4], y: 2.7 }, { kind: 'wallclock', at: [-3.6, -4.38], y: 2.5, time: [8, 0] }],
   { sofa_front: [-1.6, -1.9, 0], rug: [0, 0.8, 0], tv_front: [3.8, -1.2, 1.57], window: [3.2, -3.2, 0], door: [4.5, 3.6, 3.14], shelf: [-4.6, -1.2, -1.57] },
   [{ name: 'room', box: [-5.6, -3.9, 5.6, 9.5], y: [0.8, 2.7] }],

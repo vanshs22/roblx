@@ -65,7 +65,9 @@ export function installPropsKit(P, h) {
     bx(3, 1.6, 0.05, new THREE.MeshStandardMaterial({ color: 0xbfe2f5, transparent: true, opacity: 0.35, roughness: 0.1 }), g, 0, 1.4, -0.65); bx(1.8, 0.08, 0.5, M(0x9a6b3f), g, 0, 0.5, -0.35); bx(1.8, 0.4, 0.06, M(0x9a6b3f), g, 0, 0.8, -0.58);
     cyl(0.04, 0.04, 2.8, m, g, 2.1, 1.4, 0.3, 8); const t = textTexture(p.sign || 'BUS', { w: 256, h: 256, bg: '#f2c14e', fg: '#1d2a3a', font: 'bold 110px Arial' }); bx(0.6, 0.6, 0.06, new THREE.MeshStandardMaterial({ map: t }), g, 2.1, 2.7, 0.3);
     lit(c, g, 0xfff3c8, 2.6, 0.12, 0.3, 0, 2.45, -0.1);
-    const [W, D] = rotRect(p, 3.6, 1.8); col(c, p, p.id || 'busstop', W, D, 2.6); return g;
+    const [W, D] = rotRect(p, 3.6, 1.8); col(c, p, p.id || 'busstop', W, D, 2.6);
+    c.landmarks[p.id || 'busstop'] = { group: g, height_m: 2.7, plinth_m: 0, topY: 2.7, at: p.at, hw: 2.2, facing: [0, 1], noblock: true };   // framable as subject 'busstop'
+    return g;
   };
   P.chainfence = (p, c) => {   // from p.from to p.to (absolute x,z): posts and see-through wire, 2.4 m high
     const [a, b] = [p.from, p.to], g = new THREE.Group(), L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 3)), ang = Math.atan2(b[0] - a[0], b[1] - a[1]), H = p.h || 2.4;
