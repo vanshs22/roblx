@@ -58,6 +58,13 @@ Twist engines (pick one; each needs a visible proof):
 Rules: no new magic in the last 15 seconds. The turn is a fact, not a feeling. The payoff is shown, then named in at most 12 words. Never a moral.
 The button adds a new fact and echoes one word of the hook ("clock", "eight", "tower"). It never restates the hook.
 
+### Lessons from the round-4 script critic (all four stories scored 6 on Originality, 5 to 6 on Escalation)
+- **Do not default to "the rule is a gift" or "the villain is the helper".** Four stories in a row used them and all four hid a kindness behind the rule. Roll for it: take the number of letters in the topic modulo 9, use that row of the table above, and only switch if the topic cannot carry it.
+- **Three tries are three different kinds of action**, each visibly failing and each costing more: a physical try (kick, climb, block), a social try (ask, bribe, trick), a clever try (disguise, trap, timing). Three kinds of "walk on and look" is one try.
+- **The reveal sentence must be a picture, not a rule.** "Neighbours wait to know someone got home safe" cannot be filmed; "Neighbours stand at every lamp, one hand up" can.
+- **A prop that solves two stories is a cliché**: the cookie as bribe, the badge as proof. Choose the object from the place (a brass key, a stamped ticket, a chalk line).
+- **The obvious reaction is not a try.** A gasp, a cry, a faint are reactions; they do not escalate.
+
 ## 4. Writing for the ear and the camera at once
 
 - **Every line can be filmed.** A person, a thing or an action in each. If you cannot draw the line, merge it with the next or cut it.
