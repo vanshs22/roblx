@@ -30,9 +30,10 @@ Positions are x, z in metres. Outdoor sets also have an `anywhere` lane (far and
 | `schoolyard` | court_side, yard z6..26; anywhere z-9..50 | `gate` mark is at the far edge (x32): do not put people there |
 | `street`, `street_night` | road z-3..3, opposite_walk z5..8; anywhere | `busstop` mark (10, 4.7) |
 | `town_night` | road, opposite_walk, alley_mouth, yard; anywhere | the alley is at x7..12, z-13..-9 |
-| `bakery_in` | room z-4..9.5 (camera may stand behind the front wall: it is one-sided and invisible from outside), back z-3.5..-2.2 | customers stand at `counter_front` (z 1) facing -z; the baker stands at `counter_back` (z -2.6). To see a customer's face, put them at z 2..3.5 facing +z, or shoot over the baker from the `back` lane |
-| `home_in` | room z-3.9..9.5 | sofa, tv, rug, window marks |
-| `classroom` | room z-4.1..10.5 | 12 desks fill the room; a shot of one pupil can hide behind the next desk (C3 says "hidden behind desk_N"): put the pupil in the aisle (`aisle`, `back_row`) or at the `board` |
+| `bakery_in` | room z-4..9.5 (the floor and side walls reach z 9; the front wall is one-sided and invisible from outside), back z-3.5..-2.2 | customers stand at `counter_front` (z 1) facing -z; the baker stands at `counter_back` (z -2.6). To see a customer's face, put them at z 2..3.5 facing +z, or shoot over the baker from the `back` lane |
+| `home_in` | room z-3.9..9.5 | sofa, tv, rug, window marks. The door is at z 8.5 |
+| `library` | room z-3.9..8.8, back z-3.75..-2.6 | 8 bookshelves on three walls (`stack_0`..`stack_7`), circulation desk `desk` (z -1.8), `table_a`, `table_b`. Marks: `desk_front` (z -0.7, faces the desk), `desk_back` (z -3.0, the librarian), `stacks`, `aisle`, `door` (z 8.5) |
+| `classroom` | room z-4.1..10.5 (door at z 9.8) | 12 desks fill the room; a shot of one pupil can hide behind the next desk (C3 says "hidden behind desk_N"): put the pupil in the aisle (`aisle`, `back_row`) or at the `board` |
 
 ## Landmarks you may name as shot subjects
 A landmark is a framable object. Name it in `shot.establish('<id>', ...)` or `S(['<id>'], 'landmark', ...)`.
@@ -41,13 +42,14 @@ A landmark is a framable object. Name it in `shot.establish('<id>', ...)` or `S(
 | `statue` | `park` |
 | `lamp0`, `lamp1`, ... | every set with `lamp` pieces, in the order of the pieces |
 | `clocktower`, `school` | `schoolyard` |
-| `bakery` and other shop ids, `<id>_door` | `street`, `street_night`, `town_night` |
+| `bakery` and other shop ids | `street`, `street_night`, `town_night`. The shop door is a mark (`bakery_door`), not a landmark: use it in `place`/`walk`, not as a shot subject |
 | `busstop` | `street`, `street_night` |
 | `swings`, `slide` | `playground` |
 | `counter` | `bakery_in` |
+| `desk`, `stack_0`..`stack_7`, `table_a`, `table_b` | `library` |
 | `sofa`, `tv` | `home_in` |
 | `teacher_desk`, `desk_0`..`desk_11` | `classroom` |
-Any piece with an `id:` in `engine/sets/<set>.json` that registers a landmark can be named. If the name is not on this list, C3 says "unknown subject".
+Every piece with an `id:` in `engine/sets/<set>.json` is framable by that id. Marks (`bakery_door`, `counter_front`) are places to stand, never shot subjects. If the name is neither, the build says "shot subject does not exist".
 
 ## Marks (where a person may stand)
 `place: { who: 'markName' }`. The marks are in `engine/sets/<set>.json` under `marks`; the important ones are in the table above and in `direction-bible.md`.

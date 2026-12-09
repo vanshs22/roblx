@@ -82,6 +82,16 @@
   ],
   "bus stop": [
    "busstop"
+  ],
+  "library": [
+   "library"
+  ],
+  "librarian": [
+   "library"
+  ],
+  "bookshelf": [
+   "library",
+   "home"
   ]
  },
  "objects": {
@@ -193,6 +203,33 @@
   ],
   "bus": [
    "busstop"
+  ],
+  "book": [
+   "bookshelf",
+   "book"
+  ],
+  "books": [
+   "bookshelf",
+   "book"
+  ],
+  "shelf": [
+   "bookshelf",
+   "shelf"
+  ],
+  "shelves": [
+   "bookshelf",
+   "shelf"
+  ],
+  "umbrella": [
+   "umbrella",
+   "umbrella_open"
+  ],
+  "bell": [
+   "bell"
+  ],
+  "umbrellas": [
+   "umbrella",
+   "umbrella_open"
   ]
  },
  "time": {

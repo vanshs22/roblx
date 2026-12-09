@@ -41,9 +41,9 @@ export function c5({ beats, scene, bible, defs, places }) {
   for (const [id, c] of cast) {
     const L = c.look || {}; if (!L.top || !L.pants || !L.hair) W('wardrobe_missing', `${id}: dress every character on purpose (look.top, look.pants, look.hair and one accessory in wear[]); the default outfit makes everyone a stranger`);
     if (!c.name && !c.role) W('cast_unnamed', `${id}: give name and role (who they are, what they want): the actor needs a reason to move`);
-    hues.push([id, rgb(L.top?.color), rgb(L.pants?.color)]);
+    hues.push([id, rgb(L.top?.color), rgb(L.pants?.color), !!c.extra]);
   }
-  for (let a = 0; a < hues.length; a++) for (let b = a + 1; b < hues.length; b++) if (dist(hues[a][1], hues[b][1]) < 70) W('wardrobe_collision', `${hues[a][0]} and ${hues[b][0]} wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)`);
+  for (let a = 0; a < hues.length; a++) for (let b = a + 1; b < hues.length; b++) if (!(hues[a][3] && hues[b][3]) && dist(hues[a][1], hues[b][1]) < 70) W('wardrobe_collision', `${hues[a][0]} and ${hues[b][0]} wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)`);
   if (seenFaces.size < 6) W('face_variety', `only ${seenFaces.size} different faces in the whole story (${[...seenFaces].join(', ')}); a feeling that changes needs a face that changes`);
   return { ok: !errors.length, errors, warns, faces: [...seenFaces] };
 }
