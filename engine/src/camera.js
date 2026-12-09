@@ -246,6 +246,7 @@ function finish(intent, ctx, pose, lens_mm, notes, move) {
   if (kind === 'push' || kind === 'pull') {
     a = Math.min(move.amount ?? 0.08, 0.06 * dur); if (a < (move.amount ?? 0.08) - 1e-9) notes.push(`${kind} amount reduced to ${(a * 100).toFixed(1)} % to stay at or under 6 %/s`);
     const far = { ...pose, pos: [A[0] + dirv[0] * dist / (1 - a), A[1] + dirv[1] * dist / (1 - a), A[2] + dirv[2] * dist / (1 - a)] };
+    if (insideGeometry(ctx, far.pos) || !inLane(ctx, far.pos)) { notes.push(`${kind} dropped: the far end would leave the camera lanes or hit furniture, so the shot holds`); return poses(pose, pose); }
     start = kind === 'push' ? far : pose; return poses(kind === 'push' ? far : pose, kind === 'push' ? pose : far);
   }
   if (kind === 'snap') {   // a planned punch-in (or punch-out): starts wider, lands on the solved pose in `dur` s (fast out, soft landing). Not subject to the 6 %/s limit.

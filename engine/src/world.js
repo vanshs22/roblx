@@ -235,13 +235,14 @@ installPropsKit(P, { THREE, bx, cyl, mesh, M, textTexture });
 installBackdrop(P, { rng });   // story-specific architecture: homes, bakery, alley, park path, doors
 
 // ---------- the builder
+const SELF_Y = new Set(['window', 'picture', 'blackboard', 'wallclock', 'hanglamp']);
 export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
   const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], pools: [], colliders: [], landmarks: {}, points: {}, doors: {}, onMood: [] };
   for (const piece of def.pieces) {
     const p = { ...piece }, ov = landmarks[p.id]; if (ov) Object.assign(p, ov);                 // landmark sizes come from the bible, never random
     if (!P[p.kind]) throw new Error(`unknown piece kind "${p.kind}"`);
     p.at = p.at || [0, 0]; const g = P[p.kind](p, ctx);
-    if (!g.userData.absolute) { g.position.set(p.at[0], p.y || 0, p.at[1]); g.rotation.y = p.rotY || 0; }
+    if (!g.userData.absolute) { g.position.set(p.at[0], SELF_Y.has(p.kind) ? 0 : p.y || 0, p.at[1]); g.rotation.y = p.rotY || 0; }   // SELF_Y pieces already place themselves at p.y; adding it twice put clocks, pictures, windows and boards above the ceiling
     root.add(g);
     if (p.kind === 'bench') { ctx.seats = (ctx.seats || 0) + 1; ctx.seatMarks = { ...(ctx.seatMarks || {}), ['bench_' + (ctx.seats - 1)]: [p.at[0], p.at[1], p.rotY || 0] }; }   // sit on a bench: place a character at 'bench_0', 'bench_1'... (the order of the bench pieces) and use stance 'sit'
     if (p.id && !ctx.landmarks[p.id]) { g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g), sz = bb.getSize(new THREE.Vector3());   // any piece with an id can be framed: shot.insert('counter'), shot.medium('sofa')

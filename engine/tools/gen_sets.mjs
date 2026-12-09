@@ -31,19 +31,19 @@ const room = (n, size, extra, marks, lanes, tags, vocab, front = size[1] / 2) =>
 room('home_in', [12, 9, 3.2], [{ kind: 'rug', at: [0, -0.3], size: [4.6, 3], color: 0x2f6a8f, inner: 0xb9a57a }, { kind: 'sofa', at: [-1.6, -3.7], w: 2.6, color: 0xb5483a, id: 'sofa' }, { kind: 'tv', at: [5.6, -1.2], rotY: -1.5708, id: 'tv' }, { kind: 'table', at: [0.6, 0.4], size: [1.4, 0.9] },
   { kind: 'window', at: [3.2, -4.38], size: [2.4, 1.6], y: 1.9 }, { kind: 'picture', at: [-1.6, -4.38], size: [1.3, 0.9], y: 2.0 }, { kind: 'bookshelf', at: [-5.7, -1.2], rotY: 1.5708, size: [2.2] }, { kind: 'floorlamp', at: [-4, -3.9] }, { kind: 'plant', at: [5.2, -3.8] }, { kind: 'hanglamp', at: [0.6, 0.4], y: 2.7 }, { kind: 'wallclock', at: [-3.6, -4.38], y: 2.5, time: [8, 0], id: 'clock' }],
   { sofa_front: [-1.6, -1.9, 0], rug: [0, 0.8, 0], tv_front: [3.8, -1.2, 1.57], window: [3.2, -3.2, 0], door: [4.5, 3.6, 3.14], shelf: [-4.6, -1.2, -1.57] },
-  [{ name: 'room', box: [-5.6, -3.9, 5.6, 9.5], y: [0.8, 2.7] }],
+  [{ name: 'room', box: [-5.6, -3.9, 5.6, 9.5], y: [0.8, 3.0] }],
   ['home', 'living room', 'house', 'indoors', 'room', 'sofa', 'tv'], ['living room', 'home', 'sofa', 'tv', 'window', 'lamp', 'bookshelf', 'room'], 9);
 const desks = []; for (const z of [-0.8, 0.9, 2.6]) for (const x of [-3.9, -1.3, 1.3, 3.9]) desks.push({ kind: 'desk', at: [x, z], id: `desk_${desks.length}` });
 room('classroom', [13, 9.5, 3.4], [{ kind: 'blackboard', at: [0, -4.62], size: [5.4, 1.5], y: 1.75, text: 'TODAY', id: 'board' }, { kind: 'wallclock', at: [-4, -4.62], y: 2.7, time: [8, 0], id: 'clock' }, { kind: 'desk', at: [-4.6, -3.2], id: 'teacher_desk' }, ...desks,
   { kind: 'window', at: [-6.35, -1.2], rotY: 1.5708, size: [2, 1.5], y: 1.9 }, { kind: 'window', at: [-6.35, 2.2], rotY: 1.5708, size: [2, 1.5], y: 1.9 }, { kind: 'bookshelf', at: [6.1, -2.2], rotY: -1.5708, size: [2.4] }, { kind: 'plant', at: [5.6, -4.1] }, { kind: 'picture', at: [3.6, -4.62], size: [1.2, 0.8], y: 2.2 }, { kind: 'hanglamp', at: [-2, 0.5], y: 2.9 }, { kind: 'hanglamp', at: [2.4, 0.5], y: 2.9 }],
   { board: [0, -3.2, 0], aisle: [0, 4.0, 0], teacher: [-3.4, -2.6, 0], door: [5, 9.8, 3.14], window: [-5.2, 0.5, -1.57], back_row: [0, 3.6, 3.14] },
-  [{ name: 'room', box: [-6, -4.1, 6, 10.5], y: [0.8, 2.8] }],
+  [{ name: 'room', box: [-6, -4.1, 6, 10.5], y: [0.8, 3.2] }],
   ['school', 'classroom', 'indoors', 'room', 'desk', 'blackboard'], ['classroom', 'school', 'desk', 'blackboard', 'board', 'teacher', 'window'], 10.3);
 
 // library: books on three walls, a circulation desk with space behind it for the librarian, two reading tables.
 const shelves = [[-3.9, -4.25, 0], [-1.3, -4.25, 0], [1.3, -4.25, 0], [3.9, -4.25, 0], [-5.75, -1.0, 1.5708], [-5.75, 1.8, 1.5708], [5.75, -1.0, -1.5708], [5.75, 1.8, -1.5708]].map(([x, z, r], i) => ({ kind: 'bookshelf', at: [x, z], rotY: r, size: [2.4], h: 2.6, id: `stack_${i}` }));
 room('library', [12, 9, 3.4], [...shelves, { kind: 'rug', at: [0, 2.8], size: [6, 3.2], color: 0x6a2f3a, inner: 0xb9a57a }, { kind: 'counter', at: [0, -1.8], size: [3.2, 0.9], id: 'desk' }, { kind: 'table', at: [-2.8, 1.8], size: [2.0, 1.1], id: 'table_a' }, { kind: 'table', at: [2.8, 1.8], size: [2.0, 1.1], id: 'table_b' },
-  { kind: 'floorlamp', at: [-5.0, -3.6] }, { kind: 'floorlamp', at: [5.0, -3.6] }, { kind: 'plant', at: [5.0, 4.0] }, { kind: 'wallclock', at: [0, -4.38], y: 2.9, time: [3, 0], id: 'clock' }, { kind: 'hanglamp', at: [-2.8, 1.8], y: 2.7 }, { kind: 'hanglamp', at: [2.8, 1.8], y: 2.7 }, { kind: 'hanglamp', at: [0, -1.8], y: 2.7 }],
+  { kind: 'floorlamp', at: [-5.0, -3.6] }, { kind: 'floorlamp', at: [5.0, -3.6] }, { kind: 'plant', at: [5.0, 4.0] }, { kind: 'wallclock', at: [0, -4.38], y: 2.6, time: [3, 0], id: 'clock' }, { kind: 'hanglamp', at: [-2.8, 1.8], y: 2.7 }, { kind: 'hanglamp', at: [2.8, 1.8], y: 2.7 }, { kind: 'hanglamp', at: [0, -1.8], y: 2.7 }],
   { desk_front: [0, -0.7, 3.14], desk_back: [0, -3.0, 0], table_a: [-2.8, 3.0, 3.14], table_b: [2.8, 3.0, 3.14], stacks: [-3.9, -3.1, 3.14], aisle: [0, 4.0, 0], door: [4.5, 8.5, 3.14] },
   [{ name: 'room', box: [-5.4, -3.9, 5.4, 8.8], y: [0.8, 2.7] }, { name: 'back', box: [-4.5, -3.75, 4.5, -2.6], y: [0.9, 2.4] }],
   ['library', 'indoors', 'room', 'books', 'book', 'shelf', 'shelves', 'reading', 'desk', 'school'], ['library', 'book', 'books', 'shelf', 'shelves', 'desk', 'table', 'lamp', 'clock', 'librarian'], 9);
