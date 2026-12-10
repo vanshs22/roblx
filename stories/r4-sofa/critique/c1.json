@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b5s2: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b7s0: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "5 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "nobody",
+   "sit",
+   "cushion"
+  ],
+  "payoff_at": 0.81,
+  "peaks": 2,
+  "shots": 30,
+  "cuts_per_10s": 5.8,
+  "mean_shot": 1.73,
+  "devices": {
+   "push": 7,
+   "cut": 20,
+   "snap": 3
+  },
+  "fx": 4,
+  "snap_punch": 3,
+  "plain_run": 5,
+  "solo_share": 0.93,
+  "unflagged_crowd": 0,
+  "moving_share": 0.83
+ }
+}

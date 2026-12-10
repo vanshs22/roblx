@@ -1,0 +1,35 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 0",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  },
+  {
+   "shot": "beat 8",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  },
+  {
+   "shot": "beat 9",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  }
+ ],
+ "warns": [],
+ "faces": [
+  "confused",
+  "smile",
+  "determined",
+  "thinking",
+  "worried",
+  "shock",
+  "annoyed",
+  "proud",
+  "surprise",
+  "scared",
+  "happy",
+  "grin"
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this house, nobody sits on the left cushion. Not even Grandma.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Mum says it is broken. It looks fine. Everyone keeps an arm away from it.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Then cousin Teo arrives after a very long trip. He wants one soft seat, and he wears headphones.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "He walks straight toward the left cushion, and the whole family sees it.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Dad shouts his name. The headphones win.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Juno runs ahead and spreads her arms. Teo steps around her.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Grandma offers a cookie. Teo takes it and keeps going.",
+  "pad": 1.5
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "He sits. Something crinkles. It is a present, and the tag says Grandma.",
+  "pad": 0.6
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Grandma shakes it by her ear. She has known since Tuesday.",
+  "pad": 1.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now nobody sits on the right cushion. Juno says it is broken.",
+  "pad": 0.4
+ }
+]

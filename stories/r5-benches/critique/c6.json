@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 24,
+  "words": 153,
+  "first": 19,
+  "last": 9,
+  "abstract": 0,
+  "median": 6,
+  "short_share": 0.38,
+  "callbacks": [
+   "bench",
+   "wrong",
+   "quill"
+  ]
+ }
+}

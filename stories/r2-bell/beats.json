@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, the school bell never rings on Fridays.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Still, at eight, every kid walks in together, glancing at the school steps.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Nina is new, and she times everything on her phone, so she wants to know who gives the signal.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Her first Friday, the phone said eight, and the whole yard walked in without her.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Next Friday, she asked a boy named Dev who gave the signal. He said, nobody tells us. You just know.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "The Friday after, she watched the clock tower, but the clock only ticked, and they walked in anyway.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Then she came early, and listened for a whistle. Nobody whistled. The kids only looked at the steps.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "On the school steps, Mr. Bram, the caretaker, said every child's name, once.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "A bell would have drowned them. Nina heard her own name, and lowered her phone, smiling.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "The bell rings Monday to Thursday. On Fridays, Mr. Bram arrives at school early, to practice new names.",
+  "pad": 0.4
+ }
+]

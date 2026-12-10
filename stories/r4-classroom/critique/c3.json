@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b9s1",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  }
+ ],
+ "shots": 40,
+ "frames": 1602
+}

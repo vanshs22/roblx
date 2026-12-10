@@ -1,0 +1,23 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 3",
+   "rule": "time_mismatch",
+   "msg": "the line says \"morning\" but the mood is \"dusk\" (needs day / golden / interior_day)"
+  }
+ ],
+ "warns": [],
+ "faces": [
+  "thinking",
+  "confused",
+  "determined",
+  "worried",
+  "sleepy",
+  "sad",
+  "neutral",
+  "happy",
+  "smile",
+  "shock"
+ ]
+}

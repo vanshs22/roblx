@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, you may whisper in the library, but never to the new librarian.",
+  "pad": 0.5
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Kids whisper into books and shelve them. Behind the counter, Ms. Wren's lips move along.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "I was new too, and I could not keep a secret. I walked up to her counter with mine.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "By Friday my secret was swelling in my cheeks. I had to tell someone or pop.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "I leaned over the counter and opened my mouth. A boy tapped my arm and shook his head.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Next I whispered her name. She answered with someone else's secret, word for word, eyes shut.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Last, I whispered across the room as loudly as a whisper goes. Every head turned, and Mr. Ortiz held out a book.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Mr. Ortiz said it softly. Ms. Wren forgets nothing she hears, and in her old town everyone told her everything.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Ms. Wren closed her eyes. All around her, the whispers went into books, and none were hers to keep.",
+  "pad": 0.8
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "The library keeps my whisper on shelf nine now. Ms. Wren stamps it and never asks.",
+  "pad": 1
+ }
+]

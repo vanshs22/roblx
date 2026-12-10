@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "At 7:42, everyone at the Pine Street bus stop stands with their back to the road.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Nobody wrote it down. Face the trees. Keep your back to the road, even when it waves.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "New kid Juno wanted to watch the bus arrive. She turned toward every noise, even her own.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Monday, she turned around. Three people gasped, as if she'd opened a bathroom door.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Tuesday, she turned only her head. Three heads swung round to stare, like owls.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Wednesday, she yelled, free cake! Eyes lit up. Not one foot moved.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Thursday, she ran for the curb. Three neighbors blocked her, shoulder to shoulder, like a polite fence.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Friday, she sneezed, spun around, and saw Mr. Pell, the driver, dancing alone.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Everyone else already knew. The whole stop had been looking away to give him privacy.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "At 7:43, the whole stop applauds, with its back to the road.",
+  "pad": 0.4
+ }
+]

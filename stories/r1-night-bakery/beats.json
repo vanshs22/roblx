@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Every night at three, I watch the bakery light come on, though the shop opens at seven.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "It burns one hour, then clicks off. Ask Mom why, and she studies her shoes.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "I had to know. But I sleep like a stone, and three o'clock never found me awake.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Mom's eyes grew red. And every morning, Grandpa's slippers sat wet by the door.",
+  "pad": 0.6
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Monday, I stayed up. I fell asleep at ten to three.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Tuesday, I set an alarm and ran. The bakery glass was steamed white.",
+  "pad": 0.5
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Wednesday, I hid by the crates. A slow pale shape shuffled to the door. I saw only its back.",
+  "pad": 0.6
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Inside, it was Grandpa. He baked here his whole life, and at three, his hands still remember.",
+  "pad": 0.6
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "He smiled at me, the way you smile at a customer.",
+  "pad": 0.9
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now at three, I walk him to the bakery, and the light burns for us both.",
+  "pad": 0.8
+ }
+]

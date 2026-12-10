@@ -1,0 +1,20 @@
+{
+ "ok": false,
+ "file": "stories/r5-leftside/output/video.mp4",
+ "duration_s": 72.43,
+ "audio": {
+  "integrated_lufs": -14.6,
+  "lra": 2.1,
+  "true_peak_dbfs": -1.1
+ },
+ "silent_gaps": [],
+ "black_at": [],
+ "frozen_at": [],
+ "motion": {
+  "pass": false,
+  "line": "MOTION GATE FAIL |   video.mp4: wobble_y_p90 1.62 > 1.4"
+ },
+ "fails": [
+  "motion gate failed: MOTION GATE FAIL |   video.mp4: wobble_y_p90 1.62 > 1.4"
+ ]
+}

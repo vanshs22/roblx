@@ -1,0 +1,63 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, you may whisper in the library, but you must never whisper to the new librarian.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Kids whisper at the tables. At her desk, they speak up loudly, then hurry away.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Nina pokes every rule she meets, and she means to whisper to Ms. Pell.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Tom grabs her sleeve. Last kid who whispered to her, he says, went home with a coat.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "First, she tiptoes toward the desk, and Tom hauls her back by the hood.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Next, she crouches by the shelves and whispers hello, but Ms. Pell lifts her head, smiling, from across the room.",
+  "pad": 0.4,
+  "lead": 2.2
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Third, she hides her mouth behind a book and whispers, I wish I had a snack.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "The rule is not about noise. Ms. Pell hears every whisper, and she gives away whatever it wishes for.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Ms. Pell smiles, hands over her whole lunch, and her own stomach growls loudly.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now Nina whispers to her once a day: thank you. Ms. Pell keeps that one.",
+  "pad": 0.4
+ }
+]

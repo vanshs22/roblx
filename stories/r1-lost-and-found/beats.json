@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Nobody claims the lunchbox in Mr. Ortiz's lost-and-found, and every morning it weighs more.",
+  "pad": 0.3
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Monday, it weighed a sandwich. Tuesday, a bag of apples. Mr. Ortiz groaned, then hummed.",
+  "pad": 0.3
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Nina wanted the owner's name. But she only ever watched the box.",
+  "pad": 0.3
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Friday, Mr. Ortiz said unclaimed boxes go in the bin on Monday.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "First, Nina asked every kid. Each said, not mine, and smiled at their shoes.",
+  "pad": 0.3
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Second, she hid behind the desk. Nobody touched the box. It still got heavier.",
+  "pad": 0.3
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Third, she asked Mr. Ortiz. He winked and said, everybody's, until somebody's.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Monday, Nina turned around in the schoolyard. Every kid in line was handing Mr. Ortiz half a lunch.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Teo, who forgot lunch daily, took one warm roll. Everyone looked away on purpose.",
+  "pad": 0.6
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Nobody claims the lunchbox. But Nina's lunch weighs less every morning now.",
+  "pad": 0.6
+ }
+]

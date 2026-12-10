@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "umbrella",
+   "back",
+   "before",
+   "rain",
+   "start"
+  ],
+  "payoff_at": 0.79,
+  "peaks": 2,
+  "shots": 33,
+  "cuts_per_10s": 5.5,
+  "mean_shot": 1.83,
+  "devices": {
+   "cut": 8,
+   "push": 16,
+   "punch": 1,
+   "pull": 3,
+   "snap": 4,
+   "recut": 1
+  },
+  "fx": 4,
+  "snap_punch": 5,
+  "plain_run": 2,
+  "solo_share": 0.73,
+  "unflagged_crowd": 0,
+  "moving_share": 0.94
+ }
+}

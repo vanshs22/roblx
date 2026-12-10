@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "no_callback",
+   "msg": "only 1 word(s) planted early return at the end: plant two clues in the first half and pay them off (a twist must make sense in hindsight)"
+  }
+ ],
+ "metrics": {
+  "sentences": 19,
+  "words": 149,
+  "first": 17,
+  "last": 13,
+  "abstract": 0,
+  "median": 8,
+  "short_share": 0.32,
+  "callbacks": [
+   "everyone"
+  ]
+ }
+}

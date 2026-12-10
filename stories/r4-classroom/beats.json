@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, no teacher gives homework on Fridays. Ms. Pell is about to.",
+  "pad": 0.5
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Mr. Ortiz has obeyed that for thirty years. Each Friday, he goes home bent under a heavy bag.",
+  "pad": 0.5
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Ms. Pell is new. She laminated forty worksheets and takes no advice.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Mr. Ortiz begs her to stop. The kids sit stiff behind thick stacks of paper.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "She writes Page Forty on the board. The class gasps.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "She hands out worksheets. Dara slides hers back, trembling.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "She offers a cookie. Ben bursts into tears.",
+  "pad": 0.5
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Then Dara stands, and so does everyone. On Fridays, the kids give the teachers homework.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Ms. Pell sags under the heaviest bag in town.",
+  "pad": 0.8
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "On Monday, Dara grades the homework in red. Ms. Pell gets a C. Mr. Ortiz gets an A.",
+  "pad": 0.6
+ }
+]
