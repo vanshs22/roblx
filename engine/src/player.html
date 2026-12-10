@@ -8,6 +8,7 @@ import { prepareCast } from './chars_load.js';
 import { doorAngle, sampleCharacter, sampleCamera, shakeAt, lampLevel } from './timeline.js';
 import { Telemetry } from './telemetry.js';
 import { FxRenderer } from './fxrender.js';
+import { makePost } from './post.js';
 import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, fitSun, MOODS } from './world.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
 const tl = await (await fetch(q.get('tl') || '/data/timeline.json')).json();
@@ -32,9 +33,12 @@ const cast = await prepareCast(tl.characters);
 const chars = Object.entries(cast).map(([id, spec]) => { const c = buildCharacter({ ...spec, id }); scene.add(c.root); return c; });
 await Promise.all([document.fonts.load('40px Montserrat'), document.fonts.load('40px Lilita')]);
 const fx = new FxRenderer(scene, renderer, tl, W, H, { root: scene, landmarks: landmarksAll });
-const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 800), tel = new Telemetry(renderer, scene, W, H);
 const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0), key = new THREE.DirectionalLight(0xffe2c4, 0); scene.add(rim, rim.target, key, key.target);   // key: a soft warm light from the lens side, so faces always read (no shadows)
    // rim light: behind the subject, opposite the lens, so figures separate from the world
+const post = q.get('post') === '0' ? null : makePost(renderer, scene, cam, W, H);   // ?post=0 skips bloom and grade (fast previews)
+const blobTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,0.75)'); g.addColorStop(0.55, 'rgba(0,0,0,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const blobs = chars.map(c => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: false })); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; scene.add(m); return m; });   // contact shadow: grounds every figure, also where the sun and lamps cast none
 window.frame = n => {
   const t = n / tl.fps;
   const shot = tl.shots?.find(s => n >= s.f0 && n <= s.f1);
@@ -42,12 +46,15 @@ window.frame = n => {
   fx.hidden = shot?.hide || [];   // a solo shot shows only its subject
   const k = sampleCamera(tl, t); cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); const [sx, sy] = shakeAt(tl, t); if (sx || sy) { const d = cam.position.distanceTo(new THREE.Vector3(...k.target)); cam.translateX(sx * d); cam.translateY(sy * d); } cam.updateMatrixWorld();
   const wnow = tl.worlds?.find(w => t >= w.t0 - 1e-6 && t < w.t1) || tl.worlds?.at(-1);
-  if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
+  if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); for (const [id, s] of Object.entries(sets)) if (id !== wnow.id) s.root.traverse(o => { if (o.userData.skyline) o.visible = false; }); }   // one world's far ground and hills at a time: worlds sit only 500 to 2000 m apart
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
   if (wnow) { const m = MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1]; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = m.key?.[1] ?? 0.6; key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
   for (const w of Object.values(sets)) applyDoors(w, id => doorAngle(tl, id, t));
+  chars.forEach((c, i) => { const b = blobs[i], r = c.root, h = (tl.characters[c.id]?.height_m || 1.5); b.visible = r.visible; b.position.set(r.position.x, r.position.y + 0.025, r.position.z); b.scale.set(h * 0.62, h * 0.62, 1); });
+  const dome = scene.userData.dome; if (dome) { dome.position.copy(cam.position); dome.material.uniforms.t.value = t; }
   const props = fx.update(t, cam, chars); fx.drawHud(t);
-  renderer.render(scene, cam); fx.renderHud();
+  if (post) { post.setLook(scene.userData.look); post.render(n); } else renderer.render(scene, cam);
+  fx.renderHud();
   return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
 };
 window.png = () => renderer.domElement.toDataURL('image/png');

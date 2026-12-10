@@ -1,0 +1,56 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s3",
+   "rule": "repeat_shot",
+   "msg": "b2s3: pia face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b2s4",
+   "rule": "repeat_shot",
+   "msg": "b2s4: pia full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b2s5",
+   "rule": "repeat_shot",
+   "msg": "b2s5: pia face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b6s4",
+   "rule": "size_run",
+   "msg": "three face shots in a row ending at b6s4: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "4 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "tower",
+   "five",
+   "minute",
+   "fast"
+  ],
+  "payoff_at": 0.81,
+  "peaks": 2,
+  "shots": 54,
+  "cuts_per_10s": 8,
+  "mean_shot": 1.25,
+  "devices": {
+   "cut": 27,
+   "push": 19,
+   "snap": 6,
+   "punch": 2
+  },
+  "fx": 2,
+  "snap_punch": 8,
+  "plain_run": 4,
+  "solo_share": 0.8,
+  "unflagged_crowd": 0,
+  "moving_share": 0.96
+ }
+}

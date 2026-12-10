@@ -1,0 +1,90 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s0",
+   "rule": "repeat_shot",
+   "msg": "b2s0: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "repeat_shot",
+   "msg": "b2s2: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "repeat_shot",
+   "msg": "b4s1: mo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b4s2",
+   "rule": "repeat_shot",
+   "msg": "b4s2: mo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "repeat_shot",
+   "msg": "b5s2: mo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "repeat_shot",
+   "msg": "b7s1: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s3",
+   "rule": "repeat_shot",
+   "msg": "b7s3: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s5",
+   "rule": "repeat_shot",
+   "msg": "b7s5: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s6",
+   "rule": "repeat_shot",
+   "msg": "b7s6: mo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "repeat_shot",
+   "msg": "b8s0: mo full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b8s1",
+   "rule": "repeat_shot",
+   "msg": "b8s1: mo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "7 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "left",
+   "side",
+   "street"
+  ],
+  "payoff_at": 0.83,
+  "peaks": 2,
+  "shots": 43,
+  "cuts_per_10s": 5.9,
+  "mean_shot": 1.68,
+  "devices": {
+   "push": 13,
+   "cut": 24,
+   "snap": 4,
+   "recut": 2
+  },
+  "fx": 3,
+  "snap_punch": 4,
+  "plain_run": 7,
+  "solo_share": 0.84,
+  "unflagged_crowd": 0,
+  "moving_share": 0.93
+ }
+}

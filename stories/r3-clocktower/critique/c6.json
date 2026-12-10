@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "long_sentences",
+   "msg": "median sentence is 10 words (spoken stories run 4-8): cut"
+  },
+  {
+   "shot": "",
+   "rule": "no_short_sentences",
+   "msg": "only 10 % of sentences are 4 words or fewer (spoken shorts use 20-45 %)"
+  }
+ ],
+ "metrics": {
+  "sentences": 20,
+  "words": 184,
+  "first": 18,
+  "last": 10,
+  "abstract": 0,
+  "median": 10,
+  "short_share": 0.1,
+  "callbacks": [
+   "tower",
+   "minutes",
+   "nobody",
+   "watch",
+   "wrong"
+  ]
+ }
+}

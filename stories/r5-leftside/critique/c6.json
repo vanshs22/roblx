@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 20,
+  "words": 164,
+  "first": 13,
+  "last": 16,
+  "abstract": 0,
+  "median": 7,
+  "short_share": 0.4,
+  "callbacks": [
+   "walks",
+   "street",
+   "years"
+  ]
+ }
+}

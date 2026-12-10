@@ -1,0 +1,381 @@
+{
+ "seed": 12,
+ "mood": "day",
+ "tags": [
+  "park",
+  "playground",
+  "swings",
+  "slide",
+  "sandbox",
+  "outdoors",
+  "bench"
+ ],
+ "vocab": [
+  "park",
+  "playground",
+  "swing",
+  "slide",
+  "sandbox",
+  "bench",
+  "tree",
+  "grass"
+ ],
+ "pieces": [
+  {
+   "kind": "skyline",
+   "hills": true,
+   "trees": 170,
+   "city": {
+    "n": 40,
+    "arc": [
+     0.3,
+     1.6
+    ]
+   },
+   "seed": 6
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_grass",
+   "rect": [
+    -90,
+    -90,
+    90,
+    90
+   ],
+   "tile": 6,
+   "tint": 10470010
+  },
+  {
+   "kind": "grass",
+   "rect": [
+    -45,
+    -30,
+    45,
+    32
+   ],
+   "count": 14000,
+   "seed": 5,
+   "avoid": [
+    [
+     -14,
+     -10,
+     14,
+     8
+    ]
+   ]
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_cobble",
+   "rect": [
+    -14,
+    -10,
+    14,
+    8
+   ],
+   "tile": 5,
+   "tint": 14733224
+  },
+  {
+   "kind": "parkpath",
+   "pts": [
+    [
+     -40,
+     14
+    ],
+    [
+     -20,
+     11
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     40,
+     18
+    ]
+   ],
+   "w": 2.6
+  },
+  {
+   "kind": "swing",
+   "at": [
+    -8,
+    -4
+   ],
+   "id": "swings"
+  },
+  {
+   "kind": "slide",
+   "at": [
+    4,
+    -4
+   ],
+   "rotY": 0,
+   "id": "slide"
+  },
+  {
+   "kind": "sandbox",
+   "at": [
+    -1,
+    4
+   ],
+   "s": 3.4
+  },
+  {
+   "kind": "fence",
+   "from": [
+    -16,
+    -10
+   ],
+   "to": [
+    16,
+    -10
+   ]
+  },
+  {
+   "kind": "fence",
+   "from": [
+    -16,
+    -10
+   ],
+   "to": [
+    -16,
+    8
+   ]
+  },
+  {
+   "kind": "fence",
+   "from": [
+    16,
+    -10
+   ],
+   "to": [
+    16,
+    8
+   ]
+  },
+  {
+   "kind": "bench",
+   "at": [
+    -10,
+    9
+   ],
+   "rotY": 3.14
+  },
+  {
+   "kind": "bench",
+   "at": [
+    8,
+    9
+   ],
+   "rotY": 3.14
+  },
+  {
+   "kind": "bench",
+   "at": [
+    24,
+    12
+   ],
+   "rotY": 3.14
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    -18,
+    10
+   ]
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    18,
+    10
+   ]
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    0,
+    14
+   ]
+  },
+  {
+   "kind": "tree",
+   "at": [
+    -22,
+    -6
+   ],
+   "h": 7
+  },
+  {
+   "kind": "tree",
+   "at": [
+    24,
+    -8
+   ],
+   "h": 8
+  },
+  {
+   "kind": "tree",
+   "at": [
+    -30,
+    8
+   ],
+   "h": 9
+  },
+  {
+   "kind": "tree",
+   "at": [
+    32,
+    4
+   ],
+   "h": 7
+  },
+  {
+   "kind": "tree",
+   "at": [
+    -20,
+    24
+   ],
+   "h": 8
+  },
+  {
+   "kind": "tree",
+   "at": [
+    14,
+    26
+   ],
+   "h": 7
+  },
+  {
+   "kind": "tree",
+   "at": [
+    40,
+    -16
+   ],
+   "h": 9,
+   "pine": true
+  },
+  {
+   "kind": "tree",
+   "at": [
+    -42,
+    -12
+   ],
+   "h": 9,
+   "pine": true
+  },
+  {
+   "kind": "bush",
+   "at": [
+    -17,
+    11
+   ],
+   "r": 1
+  },
+  {
+   "kind": "bush",
+   "at": [
+    17,
+    11
+   ],
+   "r": 1
+  },
+  {
+   "kind": "flowers",
+   "at": [
+    -13,
+    11.5
+   ]
+  },
+  {
+   "kind": "picnic",
+   "at": [
+    28,
+    2
+   ]
+  },
+  {
+   "kind": "bin",
+   "at": [
+    -6,
+    10
+   ]
+  },
+  {
+   "kind": "parksign",
+   "at": [
+    -24,
+    12
+   ],
+   "text": "PLAY"
+  }
+ ],
+ "marks": {
+  "swings": [
+   -8,
+   -1.5,
+   0
+  ],
+  "slide_foot": [
+   4.2,
+   -1.2,
+   0
+  ],
+  "sandbox": [
+   -1,
+   7,
+   3.14
+  ],
+  "bench_a": [
+   -10,
+   8.2,
+   0
+  ],
+  "path": [
+   0,
+   12,
+   0
+  ],
+  "gate": [
+   -16,
+   9,
+   3.14
+  ]
+ },
+ "lanes": [
+  {
+   "name": "front",
+   "box": [
+    -20,
+    12,
+    20,
+    30
+   ],
+   "y": [
+    0.5,
+    5
+   ]
+  },
+  {
+   "name": "anywhere",
+   "box": [
+    -70,
+    -8,
+    70,
+    50
+   ],
+   "y": [
+    0.4,
+    40
+   ]
+  }
+ ]
+}

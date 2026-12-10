@@ -1,0 +1,36 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 7",
+   "rule": "object_missing",
+   "msg": "the line says \"shelf\" but set \"playground\" has no bookshelf / shelf (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"shelf\"]"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "beat 7",
+   "rule": "place_change_unsaid",
+   "msg": "the place changes to \"playground\" but the line never says where or when: the viewer will not know why it cut"
+  }
+ ],
+ "faces": [
+  "smug",
+  "thinking",
+  "confused",
+  "sly",
+  "proud",
+  "neutral",
+  "worried",
+  "determined",
+  "annoyed",
+  "happy",
+  "sad",
+  "smile",
+  "scared",
+  "shock",
+  "surprise",
+  "love",
+  "grin"
+ ]
+}

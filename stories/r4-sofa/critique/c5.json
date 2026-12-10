@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "faces": [
+  "smile",
+  "scared",
+  "surprise",
+  "sly",
+  "neutral",
+  "determined",
+  "smug",
+  "worried",
+  "sleepy",
+  "shock",
+  "angry",
+  "annoyed",
+  "happy",
+  "confused",
+  "laugh"
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "seed": 13,
+ "mood": "interior",
+ "tags": [
+  "school",
+  "classroom",
+  "indoors",
+  "room",
+  "desk",
+  "blackboard"
+ ],
+ "vocab": [
+  "classroom",
+  "school",
+  "desk",
+  "blackboard",
+  "board",
+  "teacher",
+  "window"
+ ],
+ "pieces": [
+  {
+   "kind": "room",
+   "size": [
+    13,
+    15.05,
+    3.4
+   ],
+   "at": [
+    0,
+    2.7750000000000004
+   ],
+   "door": 5
+  },
+  {
+   "kind": "blackboard",
+   "at": [
+    0,
+    -4.62
+   ],
+   "size": [
+    5.4,
+    1.5
+   ],
+   "y": 1.75,
+   "text": "TODAY",
+   "id": "board"
+  },
+  {
+   "kind": "wallclock",
+   "at": [
+    -4,
+    -4.62
+   ],
+   "y": 2.7,
+   "time": [
+    8,
+    0
+   ],
+   "id": "clock"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -4.6,
+    -3.2
+   ],
+   "id": "teacher_desk"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -3.9,
+    -0.8
+   ],
+   "id": "desk_0"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -1.3,
+    -0.8
+   ],
+   "id": "desk_1"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    1.3,
+    -0.8
+   ],
+   "id": "desk_2"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    3.9,
+    -0.8
+   ],
+   "id": "desk_3"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -3.9,
+    0.9
+   ],
+   "id": "desk_4"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -1.3,
+    0.9
+   ],
+   "id": "desk_5"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    1.3,
+    0.9
+   ],
+   "id": "desk_6"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    3.9,
+    0.9
+   ],
+   "id": "desk_7"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -3.9,
+    2.6
+   ],
+   "id": "desk_8"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    -1.3,
+    2.6
+   ],
+   "id": "desk_9"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    1.3,
+    2.6
+   ],
+   "id": "desk_10"
+  },
+  {
+   "kind": "desk",
+   "at": [
+    3.9,
+    2.6
+   ],
+   "id": "desk_11"
+  },
+  {
+   "kind": "window",
+   "at": [
+    -6.35,
+    -1.2
+   ],
+   "rotY": 1.5708,
+   "size": [
+    2,
+    1.5
+   ],
+   "y": 1.9
+  },
+  {
+   "kind": "window",
+   "at": [
+    -6.35,
+    2.2
+   ],
+   "rotY": 1.5708,
+   "size": [
+    2,
+    1.5
+   ],
+   "y": 1.9
+  },
+  {
+   "kind": "bookshelf",
+   "at": [
+    6.1,
+    -2.2
+   ],
+   "rotY": -1.5708,
+   "size": [
+    2.4
+   ]
+  },
+  {
+   "kind": "plant",
+   "at": [
+    5.6,
+    -4.1
+   ]
+  },
+  {
+   "kind": "picture",
+   "at": [
+    3.6,
+    -4.62
+   ],
+   "size": [
+    1.2,
+    0.8
+   ],
+   "y": 2.2
+  },
+  {
+   "kind": "hanglamp",
+   "at": [
+    -2,
+    0.5
+   ],
+   "y": 2.9
+  },
+  {
+   "kind": "hanglamp",
+   "at": [
+    2.4,
+    0.5
+   ],
+   "y": 2.9
+  }
+ ],
+ "marks": {
+  "board": [
+   0,
+   -3.2,
+   0
+  ],
+  "aisle": [
+   0,
+   4,
+   0
+  ],
+  "teacher": [
+   -3.4,
+   -2.6,
+   0
+  ],
+  "door": [
+   5,
+   9.8,
+   3.14
+  ],
+  "window": [
+   -5.2,
+   0.5,
+   -1.57
+  ],
+  "back_row": [
+   0,
+   3.6,
+   3.14
+  ]
+ },
+ "lanes": [
+  {
+   "name": "room",
+   "box": [
+    -6,
+    -4.1,
+    6,
+    10.5
+   ],
+   "y": [
+    0.8,
+    3.2
+   ]
+  }
+ ]
+}

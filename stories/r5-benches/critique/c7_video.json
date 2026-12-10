@@ -1,0 +1,12 @@
+{
+ "frames": 1808,
+ "mean_luma": 100,
+ "p10_luma": 79.8,
+ "dark_frame_share": 0,
+ "dark_shots": [],
+ "caption_coverage": 0.987,
+ "longest_caption_gap_s": 0.07,
+ "gap_at_s": 47.6,
+ "fails": [],
+ "pass": true
+}

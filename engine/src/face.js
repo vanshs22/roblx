@@ -31,7 +31,7 @@ export const EXPR = {
 export const EXPRESSIONS = Object.keys(EXPR);
 // Our 24 expression names -> the vendored face pack's names (decal faces: they swap on the beat, like the reference shorts)
 export const FACE_OF = { neutral: 'neutral', happy: 'happy', smile: 'smile', grin: 'grin', laugh: 'laugh', sad: 'sad', cry: 'tear', worried: 'worried', scared: 'scared', shock: 'oh', surprise: 'oh',
-  angry: 'angry', annoyed: 'determined', smug: 'smirk', proud: 'cool', embarrassed: 'shy', confused: 'worried', thinking: 'neutral', sleepy: 'sleep', bored: 'bored', disgust: 'frown', sly: 'smirk', determined: 'determined', love: 'love' };
+  angry: 'angry', annoyed: 'determined', smug: 'smirk', proud: 'cool', embarrassed: 'shy', confused: 'worried', thinking: 'think', sleepy: 'sleep', bored: 'bored', disgust: 'frown', sly: 'smirk', determined: 'determined', love: 'love' };
 // speech mouth -> the avatar's speak({open, wide, round})
 export const talkShape = m => (m ? { open: m.mOpen, wide: m.mW > 1.15 ? 1 : 0, round: m.mW < 0.7 ? 1 : 0 } : null);
 export const VIS = { rest: { mOpen: 0 }, A: { mOpen: 0.85, mW: 1, mCurve: 0 }, E: { mOpen: 0.35, mW: 1.35, mCurve: 0.2 }, O: { mOpen: 0.7, mW: 0.55, mCurve: 0 }, M: { mOpen: 0, mW: 0.9, mCurve: -0.05 } };

@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s4",
+   "rule": "repeat_shot",
+   "msg": "b2s4: juno face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b3s1",
+   "rule": "repeat_shot",
+   "msg": "b3s1: juno full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s3",
+   "rule": "repeat_shot",
+   "msg": "b7s3: juno full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s4",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b7s4: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "no_establish",
+   "msg": "b8s0 opens a new place (stop) on a full shot: open on a wide so the viewer knows where we are"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "stop",
+   "back",
+   "road"
+  ],
+  "payoff_at": 0.82,
+  "peaks": 2,
+  "shots": 58,
+  "cuts_per_10s": 9.7,
+  "mean_shot": 1.03,
+  "devices": {
+   "push": 52,
+   "cut": 2,
+   "snap": 4
+  },
+  "fx": 3,
+  "snap_punch": 4,
+  "plain_run": 1,
+  "solo_share": 0.79,
+  "unflagged_crowd": 0,
+  "moving_share": 0.95
+ }
+}

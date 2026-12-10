@@ -4,6 +4,7 @@ import { wind, burst, trail, sway } from './effects.js';
 import { propState } from './props.js';
 import { drawHud } from './hud.js';
 import { makeCrown, makeLantern, makeHat, makeLoaf } from './world.js';
+import { HAND_PROPS } from './handprops.js';
 
 const tex = (draw, s = 64) => { const c = document.createElement('canvas'); c.width = c.height = s; draw(c.getContext('2d'), s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const TEX = {
@@ -17,7 +18,7 @@ export class FxRenderer {
     this.sprites = Array.from({ length: 260 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.puff, transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; });
     this.streaks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false }), 600); this.streaks.frustumCulled = false; this.streaks.count = 0; scene.add(this.streaks);
     this.leaves = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 0.6), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, depthWrite: false }), 120); this.leaves.frustumCulled = false; this.leaves.count = 0; scene.add(this.leaves);
-    this.crowns = {}; for (const [id, p] of Object.entries(tl.props || {})) { const m = id === 'lantern' ? makeLantern(p.size_m) : id === 'hat' ? makeHat(p.size_m) : id === 'loaf' ? makeLoaf(p.size_m) : makeCrown(p.size_m); m.visible = false; m.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(m); this.crowns[id] = m; }
+    this.crowns = {}; for (const [id, p] of Object.entries(tl.props || {})) { const k = p.kind || id, m = HAND_PROPS[k] ? HAND_PROPS[k](THREE, p.size_m || 0.4, p.color ? new THREE.Color(p.color).getHex() : undefined) : k === 'lantern' ? makeLantern(p.size_m) : k === 'hat' ? makeHat(p.size_m) : k === 'loaf' ? makeLoaf(p.size_m) : makeCrown(p.size_m); m.visible = false; m.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(m); this.crowns[id] = m; }
     this.trees = []; set?.root.traverse(o => { if (o.userData.sway) this.trees.push(o); });
     // HUD: a 2D canvas on an orthographic quad rendered after the scene
     this.hc = document.createElement('canvas'); this.hc.width = W; this.hc.height = H; this.hg = this.hc.getContext('2d'); this.ht = new THREE.CanvasTexture(this.hc); this.ht.colorSpace = THREE.SRGBColorSpace;
@@ -43,7 +44,7 @@ export class FxRenderer {
     this.leaves.instanceMatrix.needsUpdate = true; if (this.leaves.instanceColor) this.leaves.instanceColor.needsUpdate = true;
     // props
     const landmarks = this.set?.landmarks || {}, res = this.resolver(chars, landmarks), propPos = {};
-    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; m.visible = !(this.hidden || []).includes(s.stage.parent?.char); m.position.set(...s.pos); m.rotation.y = s.spin; m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }
+    for (const [id, m] of Object.entries(this.crowns)) { const s = propState(tl, id, t, res); propPos[id] = s.pos; m.visible = !s.unborn && !(this.hidden || []).includes(s.stage.parent?.char); m.position.set(...s.pos); m.rotation.y = s.spin; if (s.stage.path && (tl.props[id].kind === 'bus')) { const q = propState(tl, id, t + 0.05, res).pos; m.rotation.y = Math.atan2(q[0] - s.pos[0], q[2] - s.pos[2]); } m.rotation.z = s.stage.path ? 0.5 * Math.sin(s.spin * 0.5) : 0; m.position.y += s.stage.parent?.socket === 'head' ? 0 : 0; }
     const at = (e) => e.follow ? (tt) => propState(tl, e.follow, tt, res).pos : null;
     // bursts, trails -> sprite pool
     let n = 0; const put = (p, tex, size, color, alpha) => { const sp = this.sprites[n++]; if (!sp) return; sp.visible = true; sp.position.set(...p.p ?? p); sp.scale.setScalar(size); sp.material.map = tex; sp.material.color.setHex(color); sp.material.opacity = alpha; sp.material.needsUpdate = false; };

@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "no_short_sentences",
+   "msg": "only 0 % of sentences are 4 words or fewer (spoken shorts use 20-45 %)"
+  },
+  {
+   "shot": "",
+   "rule": "repeat_opener",
+   "msg": "two sentences in a row start with \"ms\" (\"Ms Wren closed her eyes.\")"
+  }
+ ],
+ "metrics": {
+  "sentences": 19,
+  "words": 176,
+  "first": 15,
+  "last": 7,
+  "abstract": 1,
+  "median": 9,
+  "short_share": 0,
+  "callbacks": [
+   "whisper",
+   "library",
+   "books"
+  ]
+ }
+}

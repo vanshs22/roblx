@@ -1,0 +1,65 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, nobody walks the left side of the street after dark.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Every lamp burns warm on the right, but the light stops cold at the last post, like wiring that gave up.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Mo is the night courier. Six years tired. He always takes the fastest way, rules or not.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Tonight his last stop sits past the dark curb, and his watch already reads nine.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "He tries running at the dark curb. The box slips. Thud.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "He begs Nora at her stall for the lantern, but she needs it to walk home herself.",
+  "pad": 1.5
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "He edges into the pool of light at the last post. Three steps short. The dark swallows him.",
+  "pad": 0.4,
+  "lead": 5
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "His glove catches a tag on the post. T. Finch wired this far. He ran out of wire. Forty years back.",
+  "pad": 0.4,
+  "lead": 4.5
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Mo clicks on his own flashlight and walks the dark side, straight to the door.",
+  "pad": 0.4,
+  "lead": 2
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now the only lamp on the left side of the street is the one he carries.",
+  "pad": 0.4
+ }
+]

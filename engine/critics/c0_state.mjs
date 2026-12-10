@@ -7,7 +7,7 @@ import { makeBoxes } from '../src/boxes.js';
 import { occluded } from '../src/camera.js';
 import { studM, LEG } from '../src/units.js';
 
-const RATIO = { stand: 1, crouch: 0.725, deep_crouch: 0.54, kneel: 0.455, sit: 0.6 };   // pelvis height / standing pelvis height, from anim/poses.json
+const RATIO = { stand: 1, crouch: 0.725, deep_crouch: 0.54, kneel: 0.455, sit: 0.8 };   // pelvis height / standing pelvis height, from anim/poses.json
 const nearest = r => Object.entries(RATIO).reduce((a, b) => (Math.abs(b[1] - r) < Math.abs(a[1] - r) ? b : a))[0];
 // narration verb -> an action in the same beat that shows it. A line that says it without showing it is the "narration and visuals disconnected" failure.
 const VERBS = [
@@ -66,7 +66,8 @@ export function c0(tl, worldSets, { beats = [], sceneBeats = [] } = {}) {
       const t = f / fps, st = sampleCharacter(tl, id, t, { idle: false }); if (!placed(st)) { prev = null; continue; }
       const w = worldAt(t); if (prev && prev.w === w.id && jump(st, prev) > 0.5 && jump(st, prev) < 50 && !hit[id + 'tp']) { hit[id + 'tp'] = 1; E('teleport', `${id} jumps ${jump(st, prev).toFixed(1)} m in one frame at ${t.toFixed(2)} s`); }
       prev = { w: w.id, x: st.pos[0], z: st.pos[2] };
-      for (const c of worldSets[w.id]?.colliders || []) if (st.pos[0] > c.x0 + 0.05 && st.pos[0] < c.x1 - 0.05 && st.pos[2] > c.z0 + 0.05 && st.pos[2] < c.z1 - 0.05 && !hit[id + c.id]) { hit[id + c.id] = 1; E('through_geometry', `${id} stands inside ${c.id} at ${t.toFixed(2)} s`); }
+      const ws = worldSets[w.id], atSeat = Object.entries(ws?.marks || {}).some(([k, m]) => /^bench_\d+$|_[LRM]$/.test(k) && Math.hypot(st.pos[0] - (m[0] + ws.origin[0]), st.pos[2] - (m[1] + ws.origin[2])) < 0.5), seated = atSeat || (st.pelvisY ?? 9e9) / (LEG * studM(tl.characters[id].height_m)) < 0.9;   // someone sitting on a sofa or bench is inside its collider on purpose
+      if (!seated) for (const c of worldSets[w.id]?.colliders || []) if (st.pos[0] > c.x0 + 0.05 && st.pos[0] < c.x1 - 0.05 && st.pos[2] > c.z0 + 0.05 && st.pos[2] < c.z1 - 0.05 && !hit[id + c.id]) { hit[id + c.id] = 1; E('through_geometry', `${id} stands inside ${c.id} at ${t.toFixed(2)} s`); }
     }
   }
 

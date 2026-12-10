@@ -1,0 +1,63 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, only one kid at a time may know what hides behind the loose fence board.",
+  "pad": 0.5
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "That kid is Dev. Each noon he kneels at the board, and nobody may look.",
+  "pad": 0.5
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Pia, the new girl, wanted that secret more than lunch. She was terrible at waiting.",
+  "pad": 0.5
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "On Friday Dev would choose the next kid. Pia was not on his list.",
+  "pad": 0.6
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "First she offered Dev her cookie. He tore it, gave half to Wren, and said no.",
+  "pad": 0.5
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Next she ran behind the swings at noon. Tomas crouched beside her, chewing so loudly that Dev froze.",
+  "pad": 0.5
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Last, she grabbed the loose board and pulled. Something on the other side pulled back.",
+  "pad": 0.6,
+  "lead": 2
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "The baker was holding it shut. Behind it: one shelf, one warm loaf, and a gap one kid wide.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Dev tore the loaf in ten, and Pia got the first piece.",
+  "pad": 1
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "On Friday the board was Pia's. The baker already knew her name.",
+  "pad": 1.3
+ }
+]

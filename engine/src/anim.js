@@ -8,9 +8,14 @@ export const POSES = poses;
 const FPS = 30, ANT = 4 / FPS, ACT = 8 / FPS, OVER = 3 / FPS;
 const mirror = (v, side) => (side === 'R' ? [v[0], -v[1], -v[2]] : v), add = (a, b, k = 1) => a.map((x, i) => x + k * b[i]);
 
+export const OVERLAP_MAX = 0.35;   // two gestures on one joint may overlap by this much (their wind-ups touch); more is double-booking and throws
 export function push(tracks, name, keys) {
   const tr = (tracks[name] ||= []);
-  for (const k of keys) { if (tr.length && k.t < tr[tr.length - 1].t - 1e-9) throw new Error(`${name}: key at ${k.t} is before last key ${tr[tr.length - 1].t}; add gestures in time order`); if (tr.length && Math.abs(k.t - tr[tr.length - 1].t) < 1e-9) tr.pop(); tr.push(k); }
+  for (const k of keys) {
+    const last = tr.length ? tr[tr.length - 1].t : -Infinity;
+    if (k.t < last - 1e-9) { if (last - k.t > OVERLAP_MAX) throw new Error(`${name}: this gesture starts ${(last - k.t).toFixed(2)} s before the previous one on the same joint ends (at ${last.toFixed(2)} s). Move one of them to a later word, or drop one`); k.t = last + 1e-3; }
+    if (tr.length && Math.abs(k.t - tr[tr.length - 1].t) < 1e-9) tr.pop(); tr.push(k);
+  }
 }
 const cur = (tracks, name, t, dflt) => sampleTrack(tracks[name], t) ?? dflt;
 function curve(from, to, t, { ant = ANT, act = ACT, over = OVER, antK = 0.12, overK = 0.08 } = {}) {
