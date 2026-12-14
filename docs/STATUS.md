@@ -24,3 +24,5 @@ Branch `story-studio-v2`, PR #1 into `roblox-story-studio`. Updated after round 
 - Original frames, voice and audio files are not in git (3 GB). Rebuild with `build_story.mjs`, `storyboard.mjs`, `render_film.mjs`, `audio.mjs`, `encode.mjs`.
 - Render at most 4 workers; 7 times out loading the page.
 - `outputs/` holds re-encoded copies (CRF 25) of the films.
+
+Full defect list with owners: [REMAINING_FIXES.md](REMAINING_FIXES.md).
