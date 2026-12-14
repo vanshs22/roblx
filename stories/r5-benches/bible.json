@@ -1,0 +1,260 @@
+{
+ "title": "THE WRONG BENCH",
+ "profile": "warm",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "cast": {
+  "pell": {
+   "name": "Mr. Pell",
+   "role": "new in town, wants to rest his feet, trusts paper over people",
+   "height_m": 1.82,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "jacket",
+     "color": "#e8531f"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#3b3b4a"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#3a2a1a"
+    },
+    "wear": [
+     [
+      "fedora",
+      "#4a3a2a"
+     ],
+     "moustache"
+    ]
+   }
+  },
+  "quill": {
+   "name": "Mrs. Quill",
+   "role": "town clerk who keeps the register and writes the slips; wants her bags carried",
+   "height_m": 1.5,
+   "look": {
+    "body": "old",
+    "top": {
+     "kind": "sweater",
+     "color": "#7b3fa0"
+    },
+    "pants": {
+     "kind": "skirt",
+     "color": "#3c2f4a"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#d4d4da"
+    },
+    "wear": [
+     "glasses",
+     "badge"
+    ]
+   }
+  },
+  "dray": {
+   "name": "Mr. Dray",
+   "role": "owner of the next bench, guards it",
+   "height_m": 1.72,
+   "look": {
+    "body": "chubby",
+    "top": {
+     "kind": "vest",
+     "color": "#2f6f8f"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#4b3b3b"
+    },
+    "hair": {
+     "style": "none",
+     "color": "#1b1b1b"
+    },
+    "wear": [
+     "beard"
+    ]
+   }
+  },
+  "v1": {
+   "name": "v1",
+   "role": "extra",
+   "extra": true,
+   "height_m": 1.8261808005860076,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "sweater",
+     "color": "#e0b43a"
+    },
+    "pants": {
+     "kind": "shorts",
+     "color": "#6b5a43"
+    },
+    "hair": {
+     "style": "buzz",
+     "color": "#8a4b2a"
+    }
+   }
+  },
+  "v2": {
+   "name": "v2",
+   "role": "extra",
+   "extra": true,
+   "height_m": 1.7001898984541186,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "sweater",
+     "color": "#e0b43a"
+    },
+    "pants": {
+     "kind": "shorts",
+     "color": "#4b3b3b"
+    },
+    "hair": {
+     "style": "ponytail",
+     "color": "#b8802a"
+    }
+   }
+  },
+  "v3": {
+   "name": "v3",
+   "role": "extra",
+   "extra": true,
+   "height_m": 1.781429006624967,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "sweater",
+     "color": "#d96b9a"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#3c4a63"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#5a3a1c"
+    }
+   }
+  },
+  "v4": {
+   "name": "v4",
+   "role": "extra",
+   "extra": true,
+   "height_m": 1.8241009352728725,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "sweater",
+     "color": "#e0b43a"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#4b3b3b"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#5a3a1c"
+    }
+   }
+  },
+  "v5": {
+   "name": "v5",
+   "role": "extra",
+   "extra": true,
+   "height_m": 1.632573652919382,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "stripes",
+     "color": "#d96b9a"
+    },
+    "pants": {
+     "kind": "shorts",
+     "color": "#4b3b3b"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#b8802a"
+    }
+   }
+  }
+ },
+ "props": {
+  "big": {
+   "kind": "bag",
+   "size_m": 0.5,
+   "color": "#8a5a2b",
+   "start": {
+    "char": "quill",
+    "socket": "handR"
+   }
+  },
+  "dbag": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#5a4a3a",
+   "start": {
+    "char": "dray",
+    "socket": "handR"
+   }
+  },
+  "slip": {
+   "kind": "letter",
+   "size_m": 0.3
+  },
+  "xb1": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#a33",
+   "start": {
+    "char": "v1",
+    "socket": "handR"
+   }
+  },
+  "xb2": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#357",
+   "start": {
+    "char": "v2",
+    "socket": "handR"
+   }
+  },
+  "xb3": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#573",
+   "start": {
+    "char": "v3",
+    "socket": "handR"
+   }
+  },
+  "xb4": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#a73",
+   "start": {
+    "char": "v4",
+    "socket": "handR"
+   }
+  },
+  "xb5": {
+   "kind": "bag",
+   "size_m": 0.35,
+   "color": "#555",
+   "start": {
+    "char": "v5",
+    "socket": "handR"
+   }
+  }
+ },
+ "facts": []
+}

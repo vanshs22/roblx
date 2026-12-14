@@ -1,0 +1,1687 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "park": {
+   "set": "park_day",
+   "mood": "day",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_1"
+    },
+    "dray": {
+     "at": [
+      2.4,
+      0.9
+     ],
+     "face": "toward:pell"
+    },
+    "quill": {
+     "at": [
+      -5.4,
+      4.2
+     ],
+     "face": "toward:pell"
+    },
+    "v1": {
+     "at": [
+      -8.6,
+      2.3
+     ],
+     "rotY": 0.1
+    },
+    "v2": {
+     "at": [
+      -7.6499999999999995,
+      2.3
+     ],
+     "rotY": 0.1
+    },
+    "v3": {
+     "at": [
+      -6.699999999999999,
+      2.3
+     ],
+     "rotY": 0.1
+    },
+    "v4": {
+     "at": [
+      -5.75,
+      2.3
+     ],
+     "rotY": 0.1
+    },
+    "v5": {
+     "at": [
+      -4.8,
+      2.3
+     ],
+     "rotY": 0.1
+    }
+   },
+   "ir": {
+    "loc": "park, a row of benches",
+    "purpose": "hook: a man on a bench that is not his",
+    "chars": [
+     "pell",
+     "dray",
+     "quill"
+    ],
+    "not_literal": [
+     "sitting"
+    ]
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "sit",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "both",
+     "pose": "relaxed",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "dray",
+     "v": "angry",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "dray",
+     "at": "t:0.7"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "t:0.7",
+     "gain": 0.6
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "dray",
+     "at": "w:one"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "dray",
+     "at": "w:wrong"
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "sly",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "quill",
+     "side": "L",
+     "pose": "hand_on_chest",
+     "at": "w:person"
+    },
+    {
+     "act": "arm",
+     "who": "quill",
+     "side": "L",
+     "pose": "on_mouth",
+     "at": "w:Mr."
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "both",
+     "pose": "hand_on_chest",
+     "at": "w:person"
+    },
+    {
+     "act": "emote",
+     "kind": "wave",
+     "who": "pell",
+     "at": "w:sitting"
+    },
+    {
+     "act": "badge",
+     "label": "BENCH",
+     "value": "No. 41",
+     "at": "w:wrong",
+     "x": 0.5,
+     "y": 0.058
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell",
+      "dray"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the strange thing on a person: a man on a bench, a neighbour shocked",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:park",
+     "purpose": "the owner next door points",
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:person",
+     "purpose": "Mr. Pell, perfectly comfortable",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Mr.",
+     "purpose": "clue: the clerk at the back is smiling",
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sitting",
+     "purpose": "he waves hello to the glaring neighbour",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:wrong",
+     "purpose": "the owner shakes his head: wrong",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_1"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "rule: owner numbers, the price is carrying bags",
+    "chars": [
+     "dray",
+     "pell"
+    ],
+    "not_literal": [
+     "wears"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "dray",
+     "at": "w:Each"
+    },
+    {
+     "act": "face",
+     "who": "dray",
+     "v": "annoyed",
+     "at": "w:Each"
+    },
+    {
+     "act": "arm",
+     "who": "dray",
+     "side": "L",
+     "pose": "hand_on_hip",
+     "at": "w:number"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dray",
+     "at": "w:number"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "worried",
+     "at": "w:Sit"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "pell",
+     "at": "w:Sit"
+    },
+    {
+     "act": "face",
+     "who": "dray",
+     "v": "smug",
+     "at": "w:and"
+    },
+    {
+     "act": "arm",
+     "who": "dray",
+     "side": "R",
+     "pose": "up",
+     "at": "w:carry"
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "pell",
+     "at": "w:For"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Dray shows his bench and his bag: the example",
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell",
+      "dray"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:number",
+     "purpose": "two benches, two people: how the rule looks"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Sit",
+     "purpose": "the price lands on him",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "the owner lifts his bag: this is what you carry"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:For",
+     "purpose": "a week of bags",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_1"
+    }
+   },
+   "ir": {
+    "loc": "park bench",
+    "purpose": "want and flaw: tired, and too stubborn to stand",
+    "chars": [
+     "pell"
+    ],
+    "not_literal": [
+     "gave"
+    ]
+   },
+   "do": [
+    {
+     "act": "body",
+     "who": "pell",
+     "pose": "slouch",
+     "at": "w:Pell"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "sleepy",
+     "at": "w:rest"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "pell",
+     "at": "w:rest"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "determined",
+     "at": "w:He"
+    },
+    {
+     "act": "body",
+     "who": "pell",
+     "pose": "lean_fwd",
+     "at": "w:He"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "pell",
+     "at": "w:seat"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Pell sinks into the bench",
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:rest",
+     "purpose": "the tired head droops",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:He",
+     "purpose": "the stubborn lean"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:seat",
+     "purpose": "the proud jaw",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_1"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "crisis: the owner arrives, the bag is the cost",
+    "chars": [
+     "quill",
+     "pell"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "quill",
+     "to": [
+      -2.8,
+      2.6
+     ],
+     "at": "start",
+     "speed": 1.1
+    },
+    {
+     "act": "turn",
+     "who": "quill",
+     "to": 1,
+     "at": "w:Her"
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "worried",
+     "at": "w:Her"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "pell",
+     "at": "w:Her"
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "pell",
+     "at": "w:huge"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the clerk strolls in, bag swinging",
+     "profile": true,
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:clerk",
+     "purpose": "a pleasant face on the way over",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     },
+     "profile": true
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:Her",
+     "purpose": "the huge bag, in her hand"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:huge",
+     "purpose": "he sees the size of the bag",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_1"
+    }
+   },
+   "ir": {
+    "loc": "park, two benches",
+    "purpose": "try 1, physical: change benches; it only gets worse",
+    "chars": [
+     "pell",
+     "dray"
+    ],
+    "not_literal": [
+     "scooted"
+    ]
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "stand",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      -1,
+      3.6
+     ],
+     "at": "t:0.2",
+     "speed": 2.6
+    },
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      4,
+      3.2
+     ],
+     "at": "t:0.7",
+     "speed": 3
+    },
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": "bench_3",
+     "at": "t:3.0",
+     "speed": 2
+    },
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "sit",
+     "at": "t:3.75"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "smug",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "dray",
+     "at": "w:It"
+    },
+    {
+     "act": "face",
+     "who": "dray",
+     "v": "angry",
+     "at": "w:It"
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "dray",
+     "at": "w:Now"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "shock",
+     "at": "w:owed"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "pell",
+     "at": "w:two"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the scoot between benches",
+     "profile": true,
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:bench",
+     "purpose": "he cuts behind the benches",
+     "profile": true,
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:It",
+     "purpose": "Dray realises whose bench it is"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Now",
+     "purpose": "smug no more: the new sitter, under Dray's eye",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:two",
+     "purpose": "two debts now",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": "bench_3"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "try 2, argument: his slip says forty-one; her register says fourteen (clue 2: she keeps both)",
+    "chars": [
+     "pell",
+     "quill"
+    ]
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "stand",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      4,
+      3.3
+     ],
+     "at": "start",
+     "speed": 1.8
+    },
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      -0.5,
+      4.2
+     ],
+     "at": "t:0.95",
+     "speed": 2
+    },
+    {
+     "act": "prop",
+     "id": "slip",
+     "parent": {
+      "char": "pell",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:slip"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "determined",
+     "at": "w:showed"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "L",
+     "pose": "point",
+     "at": "w:said"
+    },
+    {
+     "act": "badge",
+     "label": "SLIP",
+     "value": "No. 41",
+     "at": "w:forty-one",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "sly",
+     "at": "w:The"
+    },
+    {
+     "act": "arm",
+     "who": "quill",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "w:The"
+    },
+    {
+     "act": "body",
+     "who": "quill",
+     "pose": "tilt",
+     "at": "w:The"
+    },
+    {
+     "act": "body",
+     "who": "quill",
+     "pose": "lean_back",
+     "at": "w:fourteen"
+    },
+    {
+     "act": "badge",
+     "label": "REGISTER",
+     "value": "No. 14",
+     "at": "w:fourteen",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "pell",
+     "at": "w:and"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "worried",
+     "at": "w:wrong"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "pell",
+     "at": "w:wrong"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he walks up holding the slip out"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:It",
+     "purpose": "the slip pointed at the clerk"
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:The",
+     "purpose": "she hides a smile behind her hand: the register is hers",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "pell",
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "slip versus clerk",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:wrong",
+     "purpose": "the argument fails",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": [
+      -0.5,
+      4.2
+     ],
+     "face": "toward:quill"
+    }
+   },
+   "ir": {
+    "loc": "park, bench 41",
+    "purpose": "try 3, clever: a loophole; fails by her ruling",
+    "chars": [
+     "pell",
+     "quill"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      1.2,
+      2.5
+     ],
+     "at": "start",
+     "speed": 1.8
+    },
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "kneel",
+     "at": "w:Kneeling"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "sly",
+     "at": "w:Kneeling"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "R",
+     "pose": "hand_on_chest",
+     "at": "w:Kneeling"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "R",
+     "pose": "on_chin",
+     "at": "w:sitting"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "quill",
+     "at": "w:Mrs."
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "smug",
+     "at": "w:Mrs."
+    },
+    {
+     "act": "body",
+     "who": "quill",
+     "pose": "lean_fwd",
+     "at": "w:disagreed"
+    },
+    {
+     "act": "arm",
+     "who": "quill",
+     "side": "R",
+     "pose": "point",
+     "at": "w:Knees"
+    },
+    {
+     "act": "emote",
+     "kind": "facepalm",
+     "who": "pell",
+     "at": "w:Knees"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "sad",
+     "at": "w:Knees"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he marches to the bench",
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "high",
+     "at": "w:bench",
+     "purpose": "the man down on one knee beside the bench"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sitting",
+     "purpose": "the clever face",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:Mrs.",
+     "purpose": "her ruling, low and final"
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Knees",
+     "purpose": "the loophole dies",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": [
+      1.2,
+      2.5
+     ],
+     "face": "toward:quill"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "turn: she wrote the slip herself; his blunder was her plan",
+    "chars": [
+     "pell",
+     "quill"
+    ],
+    "not_literal": [
+     "closer"
+    ]
+   },
+   "do": [
+    {
+     "act": "stance",
+     "who": "pell",
+     "pose": "stand",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "confused",
+     "at": "w:looked"
+    },
+    {
+     "act": "body",
+     "who": "pell",
+     "pose": "look_down",
+     "at": "w:looked"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:Then"
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "pell",
+     "at": "w:slip"
+    },
+    {
+     "act": "body",
+     "who": "pell",
+     "pose": "lean_fwd",
+     "at": "w:handwriting"
+    },
+    {
+     "act": "badge",
+     "label": "WRITTEN BY",
+     "value": "MRS. QUILL",
+     "at": "w:handwriting",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "shock",
+     "at": "w:hers"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "pell",
+     "at": "w:hers"
+    },
+    {
+     "act": "flash",
+     "at": "w:hers",
+     "dur": 0.25,
+     "alpha": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:hers",
+     "dur": 0.4,
+     "amp": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:hers",
+     "gain": 0.7
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "grin",
+     "at": "w:hers"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "quill",
+     "at": "w:hers"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he studies the slip",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:slip",
+     "purpose": "the squint",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:handwriting",
+     "purpose": "the number is in her hand",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:hers",
+     "purpose": "the clerk beams: it was the plan all along",
+     "hold": true
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 8,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": [
+      1.2,
+      2.5
+     ],
+     "face": "toward:quill"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "payoff: five earlier sitters with bags behind her; Pell becomes the sixth",
+    "chars": [
+     "quill",
+     "pell"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "pell",
+     "to": [
+      -1.6,
+      4.1
+     ],
+     "at": "start",
+     "speed": 1.8
+    },
+    {
+     "act": "face",
+     "who": "v1",
+     "v": "bored",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "v2",
+     "v": "bored",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "v3",
+     "v": "bored",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "v4",
+     "v": "bored",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "v5",
+     "v": "bored",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "v1",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "v2",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "v3",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "v4",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "v5",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "turn",
+     "who": "quill",
+     "to": 0.3,
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "v3",
+     "at": "w:each"
+    },
+    {
+     "act": "arm",
+     "who": "v1",
+     "side": "R",
+     "pose": "up",
+     "at": "w:each"
+    },
+    {
+     "act": "arm",
+     "who": "v5",
+     "side": "R",
+     "pose": "up",
+     "at": "w:each"
+    },
+    {
+     "act": "flash",
+     "at": "w:five",
+     "dur": 0.2,
+     "alpha": 0.35
+    },
+    {
+     "act": "shake",
+     "at": "w:five",
+     "dur": 0.3,
+     "amp": 0.2
+    },
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "quill",
+     "at": "w:Mr."
+    },
+    {
+     "act": "prop",
+     "id": "big",
+     "parent": {
+      "char": "pell",
+      "socket": "handR"
+     },
+     "at": "w:took"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "sad",
+     "at": "w:took"
+    },
+    {
+     "act": "body",
+     "who": "pell",
+     "pose": "slouch",
+     "at": "w:took"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "R",
+     "pose": "down",
+     "at": "w:took"
+    },
+    {
+     "act": "emote",
+     "kind": "sob",
+     "who": "pell",
+     "at": "w:sixth"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "quill",
+      "v1"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the many: five neighbours in a row, a bag each",
+     "crowd": true,
+     "foreground": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5"
+     ],
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "v3"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:each",
+     "purpose": "one of them, bag held up: proof they are carrying",
+     "foreground": [
+      "v3"
+     ]
+    },
+    {
+     "subjects": [
+      "pell",
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Mr.",
+     "purpose": "she points at him: you are next",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "pell",
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:took",
+     "purpose": "the bag changes hands",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:sixth",
+     "purpose": "the sixth",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 9,
+   "world": "park",
+   "place": {
+    "pell": {
+     "at": [
+      -1.6,
+      4.1
+     ],
+     "face": "toward:quill"
+    }
+   },
+   "ir": {
+    "loc": "park",
+    "purpose": "button: the loop; bench 41 now holds its owner, six carry",
+    "chars": [
+     "quill",
+     "pell"
+    ],
+    "not_literal": [
+     "found",
+     "lifted"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "quill",
+     "to": [
+      -0.2,
+      3.6
+     ],
+     "at": "start",
+     "speed": 1.9
+    },
+    {
+     "act": "walk",
+     "who": "quill",
+     "to": "bench_1",
+     "at": "t:1.75",
+     "speed": 1.4
+    },
+    {
+     "act": "stance",
+     "who": "quill",
+     "pose": "sit",
+     "at": "t:2.9"
+    },
+    {
+     "act": "face",
+     "who": "quill",
+     "v": "smile",
+     "at": "w:Mrs."
+    },
+    {
+     "act": "body",
+     "who": "quill",
+     "pose": "proud",
+     "at": "w:since"
+    },
+    {
+     "act": "face",
+     "who": "pell",
+     "v": "bored",
+     "at": "w:Six"
+    },
+    {
+     "act": "arm",
+     "who": "pell",
+     "side": "L",
+     "pose": "shrug",
+     "at": "w:Six"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "pell",
+     "at": "w:found"
+    },
+    {
+     "act": "face",
+     "who": "dray",
+     "v": "smug",
+     "at": "w:wrong"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "dray",
+     "at": "w:wrong"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she walks back to her bench, hands empty",
+     "profile": true,
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "pell"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:found",
+     "purpose": "Pell and his bag: the sixth"
+    },
+    {
+     "subjects": [
+      "dray"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:wrong",
+     "purpose": "the neighbour nods, satisfied",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Mrs.",
+     "purpose": "bench 41 is hers again; the loop: now she is the one sitting"
+    },
+    {
+     "subjects": [
+      "quill"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:since",
+     "purpose": "she sits, hands free, and we hold",
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  }
+ ]
+}

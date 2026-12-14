@@ -1,0 +1,82 @@
+{
+ "title": "The Lamps That Stop",
+ "profile": "warm",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "cast": {
+  "mo": {
+   "name": "Mo",
+   "role": "the night courier, always cutting the fastest corner he can",
+   "height_m": 1.75,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "jacket",
+     "color": "#e8531f"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#2b2f3c"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1a12"
+    },
+    "wear": [
+     "backpack"
+    ]
+   }
+  },
+  "nora": {
+   "name": "Nora",
+   "role": "the flower seller closing her stall, wants to walk home with her own light",
+   "height_m": 1.62,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "chef",
+     "color": "#f2c230"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#e8e2d0"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#5a3a1c"
+    }
+   }
+  }
+ },
+ "props": {
+  "box1": {
+   "kind": "box",
+   "size_m": 0.3,
+   "color": "#8a5a2b",
+   "start": {
+    "char": "mo",
+    "socket": "handL"
+   }
+  },
+  "lantern1": {
+   "kind": "lantern",
+   "size_m": 0.3,
+   "start": {
+    "char": "nora",
+    "socket": "handR"
+   }
+  },
+  "note1": {
+   "kind": "letter",
+   "size_m": 0.22
+  },
+  "torch1": {
+   "kind": "flashlight",
+   "size_m": 0.22
+  }
+ },
+ "facts": []
+}
