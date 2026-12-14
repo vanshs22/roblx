@@ -445,7 +445,8 @@
     "ending": "hold",
     "caption_preset": "sketch"
    }
-  }
+  },
+  "_pace_note": "Pacing keys here (cuts_per_10s, mean_shot_max, max_shot, hold_max) are legacy: C1 now takes cut rate, median shot, holds and length from data/reference-bands.json (pace profile). See references/critic-tiers.md."
  },
  "scroll_gate": {
   "max_gone_by_3": 3,
