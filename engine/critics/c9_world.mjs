@@ -2,7 +2,8 @@
 // tl.characters looks, world moods, bible.nouns). Set pieces in engine/sets are not checked. Optional data may be missing in old stories:
 // a check with nothing to read is skipped and noted in metrics.skipped. Never throws.
 // SET_COMPLETE / SET_LAYOUT check the engine sets the story uses (opts.defs: set name -> sets/*.json) against data/set_checklists.json.
-import { MOODS, buildSet } from '../src/world.js'; import * as THREE from 'three'; import fs from 'node:fs';
+import { MOODS, buildSet, GLB_SIZES } from '../src/world.js'; import * as THREE from 'three'; import fs from 'node:fs';
+try { Object.assign(GLB_SIZES, JSON.parse(fs.readFileSync(new URL('../props/glb/sizes.json', import.meta.url)))); } catch { /* no GLB props built yet */ }
 const CK = JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/set_checklists.json', import.meta.url))), TEX = new Proxy({}, { get: () => new THREE.Texture() });
 const SURF = new Set(['ground', 'floor', 'curb', 'dashes', 'grass', 'parkpath', 'room']), FLAT = new Set([...SURF, 'fence', 'wall', 'house', 'shop', 'home', 'bakery', 'alley']);   // FLAT: surfaces and buildings, left out of prop overlap
 const REAL = { chair: 0.45, bench: 0.45, table: 0.75, door: 2.1, lamppost: 3.5 }, STOREY = 3, STUD = 0.28;

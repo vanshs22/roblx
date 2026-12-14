@@ -51,6 +51,7 @@ function textTexture(text, { w = 512, h = 128, bg = '#7b3f1e', fg = '#fff3d6', f
 }
 
 // ---------- pieces. Each takes (p, ctx) and returns a Group positioned at p.at ([x,z]) rotated p.rotY. ctx: {assets, rand, glow[], lamps[], colliders[], landmarks}
+export const GLB_SIZES = {};
 let _pool; const poolTex = () => { if (_pool) return _pool; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,140,1)'); r.addColorStop(0.35, 'rgba(255,190,100,0.45)'); r.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); _pool = new THREE.CanvasTexture(cv); _pool.colorSpace = THREE.SRGBColorSpace; return _pool; };
 const P = {};
 P.ground = (p, c) => {   // textured rectangle on the ground
@@ -118,7 +119,8 @@ P.bench = (p, c) => {
 // A GLB prop built with Sculta (props/sculta/*.sculta -> props/glb/*.glb). {kind:'glb', file:'bench', at:[x,z], rotY, height_m|width_m|s, collider:false?, layer?}
 // The GLB is preloaded by the page (buildSet is synchronous) and passed as opts.glb[file]. Emissive materials join the mood glow like the procedural lamps.
 P.glb = (p, c) => {
-  const src = c.glb?.[p.file]; if (!src) throw new Error(`glb piece "${p.file}" was not preloaded (props/glb/${p.file}.glb)`);
+  // In the browser the page preloads the real GLB. In node (critics, camera solver) no pixels are drawn, so a stand-in group with the GLB's measured size (props/glb/sizes.json, written by tools/build_props.mjs) is enough.
+  const src = c.glb?.[p.file] || (GLB_SIZES[p.file] && Object.assign(new THREE.Group(), { userData: { size: GLB_SIZES[p.file] } })); if (!src) throw new Error(`glb piece "${p.file}" was not preloaded and has no size in props/glb/sizes.json`);
   const g = src.clone(true), [sx, sy, sz] = src.userData.size, k = p.s ?? (p.height_m ? p.height_m / sy : p.width_m ? p.width_m / sx : 1); g.scale.setScalar(k);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.emissive && o.material.emissive.getHex() > 0) { o.material = o.material.clone(); o.userData.glowBase = o.material.emissiveIntensity || 1; c.glow.push(o); } } });
   if (p.light && c.lamps.length < 6) { const L = new THREE.PointLight(p.light_color ?? 0xffd08a, 0, 14, 1.6); L.position.set(...p.light.map(v => v * k)); g.add(L); const head = []; g.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() > 0) head.push(o); }); head.forEach(o => (o.userData.lamp = c.lamps.length)); c.lamps.push(L);   // p.light = [x,y,z] of a point light in the prop's own metres; its emissive meshes follow the lamp level

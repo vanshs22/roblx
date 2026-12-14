@@ -1,7 +1,7 @@
 // Compiler: story package (bible + beats + scene + voice timing) -> timeline.json, with cuts on words and every gesture, effect and shot placed.
 // It refuses plans that cannot be true (teleports, unknown names, an action before its beat). Facts are checked by critics/c2_logic.mjs.
 import * as THREE from 'three';
-import { buildSet, CAR_DOOR } from './world.js';
+import { buildSet, CAR_DOOR, GLB_SIZES } from './world.js';
 import { planWalk, armPose, armReach, armRelease, bodyPose, faceTo, grow, turnTo, oscillate, push, POSES } from './anim.js';
 import { ARM } from './units.js';
 import { expandEvents } from './director.js';
@@ -15,6 +15,7 @@ import './classic/dom-shim.js';
 import { BODIES } from './classic/classic.js';
 
 const FPS = 30, GAP = 0.16, LEAD = 2 / FPS;
+try { Object.assign(GLB_SIZES, JSON.parse(fs.readFileSync(new URL('../props/glb/sizes.json', import.meta.url)))); } catch { /* no GLB props built yet */ }
 let LIB; const expandLib = s => { if (!s.lib) return s; LIB ||= JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/shot_library.json', import.meta.url))); const r = LIB[s.lib]; if (!r || s.lib.startsWith('_')) fail(`unknown shot lib "${s.lib}" (use ${Object.keys(LIB).filter(k => !k.startsWith('_')).join('|')})`); const { _why, ...rec } = r; return { ...rec, ...s, move: s.move === undefined ? rec.move : (s.move && rec.move && typeof s.move === 'object' ? { ...rec.move, ...s.move } : s.move) }; };
 const strip = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const fail = (m) => { throw new Error('compile: ' + m); };
