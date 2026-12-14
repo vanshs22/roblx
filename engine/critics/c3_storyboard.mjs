@@ -1,5 +1,5 @@
 // C3 Storyboard critic: geometry only, runs on the compiled timeline before any pixel is rendered. Independent of the solver.
-import { makeBoxes } from '../src/boxes.js'; import { sampleCamera } from '../src/timeline.js';
+import { makeBoxes } from '../src/boxes.js'; import { sampleCamera, MAX_ROLL_DEG } from '../src/timeline.js';
 import { readNeed, NO_READ_TAGS } from './rules.mjs';
 import { camFrame, screenBox, corners, requiredBox, SAFE, BAND, occluded, insideGeometry, faceLimit, overlapFraction, bodyClear } from '../src/camera.js';
 const R2D = 180 / Math.PI;
@@ -10,9 +10,10 @@ export function c3(tl, set = {}) {
     const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null, nChar = 0;
     for (let f = shot.f0; f <= shot.f1; f++) {
       const k = sampleCamera(tl, f / tl.fps); if (!k.pos) { E(shot, f, 'camera', 'no camera key'); break; }
-      const c = camFrame(k.pos, k.target, k.fov), boxes = B.at(f);
+      const c = camFrame(k.pos, k.target, k.fov, k.roll), boxes = B.at(f);
       if (Object.values(boxes).some(e => !e.landmark && (q => q.valid && q.x1 > -1 && q.x0 < 1 && q.y1 > -1 && q.y0 < 1)(screenBox(c, corners(e.full))))) nChar++;
-      if (Math.abs(c.r[1]) > 1e-6) E(shot, f, 'roll', `camera rolls (right vector y = ${c.r[1].toExponential(1)})`);
+      // roll is allowed only when the shot declares intent.roll (a dutch tilt), and never above MAX_ROLL_DEG: a tilt nobody asked for, or a runaway one, is a bug
+      { const deg = Math.abs(k.roll || 0) * R2D, declared = Math.abs(I.roll || 0); if (deg > declared + 1e-6) E(shot, f, 'roll', `camera rolls ${deg.toFixed(1)} deg but the shot declares ${declared}`); if (declared > MAX_ROLL_DEG) E(shot, f, 'roll', `roll ${declared} deg is above the ${MAX_ROLL_DEG} deg limit`); }
       const pitch = Math.asin(c.f[1]) * R2D;
       const pf = last && last.feet;   // feet of the previous frame (last is replaced below; the teleport check below used to compare a frame with itself and never fired)
       if (last) {   // speed and acceleration limits between consecutive frames
@@ -74,7 +75,7 @@ export function c3(tl, set = {}) {
     for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1]; if (b.t - a.t < 1.5 || a.e === 'hold') continue; const d = Array.isArray(a.v) ? Math.hypot(...a.v.map((x, k) => x - b.v[k])) : Math.abs(a.v - b.v); if (d > (name.endsWith('.scale') ? 0.2 : 0.35) && !name.endsWith('.lift')) errors.push({ shot: 'timeline', frame: Math.round(a.t * tl.fps), rule: 'slow_drift', msg: `${name} changes by ${d.toFixed(2)} over ${(b.t - a.t).toFixed(1)} s with a smooth ease (t=${a.t.toFixed(1)}..${b.t.toFixed(1)}): make it a planned gesture or hold the value` }); } }
   // captions must not sit on any face: every caption is checked against every head that is in frame at its middle
   for (const cap of (tl.hud || []).filter(h => h.kind === 'caption')) {
-    const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);
+    const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov, k.roll])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);
     for (const [id, e] of Object.entries(boxes)) { if (e.landmark) continue; const hb = screenBox(c, corners(e.head)); if (!hb.valid) continue; if (hb.x1 < -1 || hb.x0 > 1) continue; if (hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.y1 > -1 && hb.y0 < 1) errors.push({ shot: shot?.id, frame: f, rule: 'caption_on_face', msg: `caption "${cap.text}" at y=${cap.y ?? 0.7} sits on ${id}'s head` }); }
   }
   return { ok: errors.length === 0, errors, warns, shots: tl.shots.length, frames: tl.shots.reduce((n, s) => n + s.f1 - s.f0 + 1, 0) };

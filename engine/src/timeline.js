@@ -81,9 +81,28 @@ export function lampLevel(tl, i, t) {
   let lv = 1; for (const e of (tl.lamps || []).filter(e => e.i === 'all' || e.i === i).sort((a, b) => a.t0 - b.t0)) { if (t >= e.t1) lv = e.to; else if (t > e.t0) lv += (e.to - lv) * ((t - e.t0) / (e.t1 - e.t0)); }
   return lv;
 }
+// Dutch tilt: a shot with intent.roll (degrees, at most 8) tilts the camera, eased in over the first half second of the shot so the cut itself is level; radians out.
+// Pure function of t; critics read it through sampleCamera().roll so they judge the picture that is drawn.
+export const MAX_ROLL_DEG = 8;
+export function rollAt(tl, t) {
+  const s = (tl.shots || []).find(x => t >= x.f0 / tl.fps - 1e-9 && t < (x.f1 + 1) / tl.fps - 1e-9); if (!s || !s.intent?.roll) return 0;
+  const t0 = s.f0 / tl.fps, d = Math.min(0.5, ((s.f1 + 1) / tl.fps - t0) * 0.5), u = Math.min(1, Math.max(0, (t - t0) / (d || 1))); return s.intent.roll * Math.PI / 180 * u * u * (3 - 2 * u);
+}
+// Whip blur at a cut (tl.whips [{f, dir:[dx,dy], len}], f = first frame of the incoming shot): the last 3 frames of the outgoing shot and the first 3 of the incoming one are
+// smeared along dir (len = fraction of the frame width at the peak). Returns the blur vector in uv units for frame n, [0,0] when none.
+const WHIP_RAMP = { '-3': 0.3, '-2': 0.65, '-1': 1.0, '0': 1.0, '1': 0.55, '2': 0.2 };
+export function whipAt(tl, n) {
+  for (const w of tl.whips || []) { const a = WHIP_RAMP[n - w.f]; if (a) return [w.dir[0] * w.len * a, w.dir[1] * w.len * a]; }
+  return [0, 0];
+}
+// Colour wash (tl.hud kind 'wash' {t0,t1,color:[r,g,b],alpha}): rises and falls with a sine; returns [amount 0..1, color].
+export function washAt(tl, t) {
+  let a = 0, color = [1, 0.2, 0.2]; for (const h of tl.hud || []) if (h.kind === 'wash' && t >= h.t0 && t <= h.t1) { const k = (h.alpha ?? 0.5) * Math.sin(Math.PI * (t - h.t0) / (h.t1 - h.t0 || 1)); if (k > a) { a = k; color = h.color || color; } }
+  return [a, color];
+}
 export function sampleCamera(tl, t) {
   const g = n => sampleTrack(tl.tracks[`cam.${n}`], t);
-  return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35 };   // no roll channel exists on purpose
+  return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35, roll: rollAt(tl, t) };
 }
 
 // Door angle (radians) of door `id` at time t from tl.doors [{id,t0,t1,to}]: eased swing from the previous angle to `to` (positive = into the building).

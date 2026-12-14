@@ -10,7 +10,7 @@ export function c8(tl, G = {}, opts = {}) {
   const pos = (id, t) => { const ws = (tl.walks || []).filter(w => w.id === id), w = ws.find(w => t >= w.t0 && t <= w.t1);   // shortcut: a walk is read as a straight line from..to (enough for which side of a line), not the gait curve
     if (w) { const k = (t - w.t0) / (w.t1 - w.t0 || 1); return [w.from[0] + k * (w.to[0] - w.from[0]), 0, w.from[1] + k * (w.to[1] - w.from[1])]; }
     const p = sampleTrack(tl.tracks?.[`${id}.pos`], t); if (p) return p; const done = ws.filter(w => w.t1 < t).at(-1); return done ? [done.to[0], 0, done.to[1]] : ws[0] ? [ws[0].from[0], 0, ws[0].from[1]] : null; };
-  const camAt = t => { const k = tl.tracks?.['cam.pos']?.length ? sampleCamera(tl, t) : null; return k?.pos && k.target ? { ...k, c: camFrame(k.pos, k.target, k.fov) } : null; };
+  const camAt = t => { const k = tl.tracks?.['cam.pos']?.length ? sampleCamera(tl, t) : null; return k?.pos && k.target ? { ...k, c: camFrame(k.pos, k.target, k.fov, k.roll) } : null; };
   const hasCam = !!tl.tracks?.['cam.pos']?.length; if (!hasCam) m.skipped.push('AXIS, SCREENDIR, LAYERS: no solved camera');
   // MOTIVE: a low/high angle or a planned push/orbit needs a reason (why or purpose)
   m.motive = 0; for (const s of S) { const a = I(s).angle, mv = I(s).move; if ((a === 'low' || a === 'high' || (['push', 'orbit'].includes(mv?.kind) && !mv.auto)) && !(I(s).why || s.why || s.purpose || '').trim()) { m.motive++; W('MOTIVE', `${a === 'low' || a === 'high' ? a + ' angle' : mv.kind} with no why: say what the angle or move tells the viewer`, s.id); } }

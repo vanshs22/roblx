@@ -10,10 +10,12 @@ import { studM } from './units.js';
 import { EXPRESSIONS } from './face.js';
 import { compileCameras } from './compile_camera.js';
 import { makeBoxes } from './boxes.js';
+import fs from 'node:fs';
 import './classic/dom-shim.js';
 import { BODIES } from './classic/classic.js';
 
 const FPS = 30, GAP = 0.16, LEAD = 2 / FPS;
+let LIB; const expandLib = s => { if (!s.lib) return s; LIB ||= JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/shot_library.json', import.meta.url))); const r = LIB[s.lib]; if (!r || s.lib.startsWith('_')) fail(`unknown shot lib "${s.lib}" (use ${Object.keys(LIB).filter(k => !k.startsWith('_')).join('|')})`); const { _why, ...rec } = r; return { ...rec, ...s, move: s.move === undefined ? rec.move : (s.move && rec.move && typeof s.move === 'object' ? { ...rec.move, ...s.move } : s.move) }; };
 const strip = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const fail = (m) => { throw new Error('compile: ' + m); };
 // A step (teleport between scenes, facing change at a cut) must not be eased into: the previous key holds its value until the new key.
@@ -92,14 +94,18 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
     for (const a of acts) act(a, i, world);
     // shots
     const own = (b.shots || []).map((s, k) => ({ s, ts: Math.max(t0, wordT(i, s.at, 'start') - LEAD), own: true })), gen = evShots.splice(0).map(e => ({ s: e.s, ts: Math.max(t0, e.t) }));
+    for (const o of [...own, ...gen]) o.s = expandLib(o.s);
     const list = [...own, ...gen].sort((x, y) => x.ts - y.ts); if (!list.length) fail(`beat ${i}: no shots (give the beat shots or an event that makes them)`);
     list[0].ts = t0; for (let q = 1; q < list.length; q++) if (list[q].ts < list[q - 1].ts + 0.45) list[q].ts = list[q - 1].ts + 0.45;   // a shot is at least 0.45 s long
     for (const { s } of list) { if (s.angle && !ANGLES.includes(s.angle)) fail(`beat ${i}: shot angle "${s.angle}" (use ${ANGLES.join('|')})`); if (typeof s.lens === 'string' && !LENSES.includes(s.lens)) fail(`beat ${i}: shot lens "${s.lens}" (use ${LENSES.join('|')} or a focal length in mm)`); }
-    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, sizeWritten: s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : s.move || (s.size === 'wide' || s.size === 'landmark' ? { kind: 'arc', amount: k % 2 ? 7 : -7, auto: true } : { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }), insert: s.insert, anchor: s.anchor, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: typeof s.lens === 'number' ? s.lens : undefined, lensKind: typeof s.lens === 'string' ? s.lens : 'normal', land: s.land, why: s.why, scale: !!s.scale, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band }, purpose: s.purpose, tag: s.tag, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
+    list.forEach(({ s, ts }, k) => { tl.shots.push({ id: `b${i}s${k}`, beat: i, world, t0: ts, f0: Math.ceil(ts * FPS - 1e-6), intent: { subjects: s.subjects, size: (s.size === 'face' || s.size === 'medium') && !s.crop ? 'full' : s.size, sizeWritten: s.size, crop: s.crop, angle: s.angle || 'eye', move: s.move === false ? undefined : (s.move?.beat ? { ...s.move, land: Math.max(0.3, wordT(i, s.move.beat, 'start') - ts) } : s.move) || (s.size === 'wide' || s.size === 'landmark' ? { kind: 'arc', amount: k % 2 ? 7 : -7, auto: true } : { kind: 'push', amount: s.hold ? 0.03 : 0.035, auto: true }), insert: s.insert, anchor: s.anchor, profile: s.profile, back: s.back, foreground: s.foreground, side: s.side, lens: typeof s.lens === 'number' ? s.lens : undefined, lensKind: typeof s.lens === 'string' ? s.lens : 'normal', land: s.land, why: s.why, scale: !!s.scale, line: s.line, cover: s.cover, reaction: s.reaction, newPlace: s.newPlace, elements: s.elements, bias: s.bias, allowOverlap: s.allowOverlap, band: s.band, roll: s.roll, symmetric: s.symmetric, lib: s.lib }, purpose: s.purpose, tag: s.tag, whip: s.whip, shows: s.shows || [], device: s.device, hold: s.hold, crowd: s.crowd }); tl.shots.at(-1).intent.solo = s.solo;
       if (s.move?.kind === 'snap') tl.sfx.push({ t: ts + (s.move.delay || 0), kind: 'whoosh', gain: 0.7 });
       for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
   tl.worlds.at(-1).t1 = tl.duration;
+  tl.look = bible.look || null; tl.pace = bible.pace || null; if (scene.worlds) for (const w of tl.worlds) if (scene.worlds[w.id]?.look) w.look = scene.worlds[w.id].look;
+  // whip blur on the cut INTO a shot flagged whip:true (a cut to a threat): smears the last 3 frames of the old shot and the first 3 of the new one, with a whoosh. dir alternates left/right.
+  tl.whips = []; tl.shots.forEach((sh, k) => { if (sh.whip && k > 0) { tl.whips.push({ f: sh.f0, dir: [tl.whips.length % 2 ? -1 : 1, 0], len: 0.11 }); tl.sfx.push({ t: sh.f0 / FPS - 0.08, kind: 'whoosh', gain: 0.8 }); } });
   // shot end frames
   tl.shots.forEach((s, k) => { s.f1 = (k + 1 < tl.shots.length ? tl.shots[k + 1].f0 : Math.round(tl.duration * FPS)) - 1; if (s.f1 < s.f0 + 3) fail(`shot ${s.id} is only ${s.f1 - s.f0 + 1} frames long`); });
   tl.shots[0].f0 = 0;
@@ -160,6 +166,7 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
       case 'flash': tl.hud.push({ kind: 'flash', t0: t, t1: t + (a.dur ?? 0.2), color: a.color, alpha: a.alpha }); tl.sfx.push({ t, kind: 'hit', gain: 0.6 }); break;
       case 'shake': tl.shakes.push({ t0: t, t1: t + (a.dur ?? 0.4), amp: a.amp ?? 0.012 }); tl.sfx.push({ t, kind: 'hit', gain: 0.8 }); break;
       case 'speedlines': tl.hud.push({ kind: 'speedlines', t0: t, t1: t + (a.dur ?? 0.7) }); tl.sfx.push({ t, kind: 'whoosh', gain: 0.6 }); break;
+      case 'wash': tl.hud.push({ kind: 'wash', t0: t, t1: t + (a.dur ?? 1.4), color: a.color || [1, 0.15, 0.12], alpha: a.alpha ?? 0.55 }); break;   // a sustained colour wash (red at the climax)
       case 'vignette': tl.hud.push({ kind: 'vignette', t0: t, t1: t + (a.dur ?? 1.2), alpha: a.alpha, color: a.color }); break;
       case 'emote': emote(a, i, world); break;
       case 'badge': tl.hud.push({ kind: 'badge', t0: t, t1: t + (a.dur ?? 1.6), label: a.label, value: a.value, x: a.x ?? 0.5, y: a.y ?? 0.16 }); tl.sfx.push({ t, kind: 'pop', gain: 0.7 }); break;
@@ -375,5 +382,5 @@ export function placeCaptions(tl, worldSets) {
   return warns;
 }
 import { sampleCamera } from './timeline.js'; import { camFrame, screenBox, corners } from './camera.js';
-const sampleCamFor = (tl, f) => sampleCamera(tl, f / tl.fps), camFrameOf = k => camFrame(k.pos, k.target, k.fov);
+const sampleCamFor = (tl, f) => sampleCamera(tl, f / tl.fps), camFrameOf = k => camFrame(k.pos, k.target, k.fov, k.roll);
 const screenBoxOf = (c, box) => { const b = screenBox(c, corners(box)); return b.valid ? b : null; };

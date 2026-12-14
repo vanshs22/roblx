@@ -12,7 +12,7 @@ export function c11(tl, worldSets = {}, G = {}, opts = {}) {
   const errors = [], warns = [], m = { skipped: [], presence: 0, prop_teleport: 0, prop_touch: 0, prop_state: 0, size_downgrade: 0 }, W = (rule, msg, shot, frame) => (opts.strict ? errors : warns).push({ shot, rule, msg, frame });
   try {
     const S = tl.shots || [], fps = tl.fps || 30, F = S.length ? S.at(-1).f1 + 1 : Math.round((tl.duration || 0) * fps), shotAt = f => S.find(s => f >= s.f0 && f <= s.f1), props = tl.props || {};
-    const hasCam = opts.camera !== false && !!tl.tracks?.['cam.pos']?.length, camAt = t => { const k = sampleCamera(tl, t); return k.pos && k.target ? camFrame(k.pos, k.target, k.fov) : null; };
+    const hasCam = opts.camera !== false && !!tl.tracks?.['cam.pos']?.length, camAt = t => { const k = sampleCamera(tl, t); return k.pos && k.target ? camFrame(k.pos, k.target, k.fov, k.roll) : null; };
     let B = null; try { B = makeBoxes(tl, worldSets, false); } catch (e) { m.skipped.push('PRESENCE, PROP_TELEPORT, PROP_TOUCH: no rigs (' + e.message + ')'); }
     const propPos = (id, t) => { try { return B.propAt(id, t); } catch { return null; } };
     // PRESENCE: a character the shot hides (shot.hide), or a prop hidden with its holder, stands where the solved camera sees it: it vanishes on this angle

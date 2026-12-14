@@ -12,8 +12,8 @@ import fs from 'node:fs';
 const BANDS = new URL('../../skills/roblox-story-studio/data/reference-bands.json', import.meta.url);
 let cache; export const bands = () => (cache ||= JSON.parse(fs.readFileSync(BANDS)));
 
-export const TAGS = ['hook', 'rule', 'example', 'consequence', 'twist', 'reveal', 'dread', 'reaction', 'payoff', 'establish', 'insert', 'button'];
-export const HOLD_TAGS = new Set(['reveal', 'dread']);                       // a static hold is allowed on these
+export const TAGS = ['hook', 'rule', 'example', 'consequence', 'twist', 'reveal', 'dread', 'reaction', 'payoff', 'establish', 'insert', 'button', 'threat'];
+export const HOLD_TAGS = new Set(['reveal', 'dread']);   // 'threat' is a cut target (whip), not a hold                       // a static hold is allowed on these
 export const NO_READ_TAGS = new Set(['reaction', 'hook', 'insert', 'button']);   // read-time is not judged on these
 
 // default tier per rule (a critic may escalate one finding with {tier:'error'})
@@ -24,7 +24,7 @@ export const RULE_TIER = {
   // edit numbers: style
   cut_rate: 'warn', median_shot: 'warn', long_shot: 'warn', length: 'warn', size_run: 'warn', plain_cuts: 'warn', no_punch: 'warn', no_fx: 'warn',
   fx_overuse: 'warn', solo_share: 'warn', crowd_shots: 'warn', moving_share: 'warn', static_subject: 'warn', peak_unmarked: 'warn', hook_event: 'warn',
-  arc: 'warn', no_establish: 'warn', tag_unknown: 'warn', hook_late: 'warn', payoff_early: 'warn', reaction_shape: 'warn', rule_shape: 'warn',
+  arc: 'warn', no_establish: 'warn', dutch_unmotivated: 'warn', dutch_many: 'warn', whip_unmotivated: 'warn', whip_close: 'warn', whip_calm: 'warn', line_180: 'warn', variety: 'warn', one_point_off: 'warn', tag_unknown: 'warn', hook_late: 'warn', payoff_early: 'warn', reaction_shape: 'warn', rule_shape: 'warn',
   // taste
   no_loop: 'info', untagged: 'info', waiver_used: 'info',
 };

@@ -1,0 +1,7 @@
+{
+ "_doc": "Named shot recipes (Phase 3). In scene.json a shot may say {\"lib\": \"one_point\", \"subjects\": [...], \"at\": \"w:...\"}; the recipe fills the fields the shot leaves out. Anything the shot writes itself wins.",
+ "one_point": { "symmetric": true, "angle": "eye", "size": "medium", "move": { "kind": "push", "amount": 0.04 }, "tag": "reveal", "_why": "frontal, centred: the camera sits on the subject's own axis, so the frame is symmetric. Used for a rule, a reveal or a figure at the end of a corridor." },
+ "beat_push": { "size": "medium", "move": { "kind": "push", "amount": 0.06 }, "_why": "write move.beat as a word reference (same form as 'at'): the push finishes on that word, then holds." },
+ "whip_in": { "whip": true, "tag": "threat", "_why": "the cut INTO this shot is whip-blurred (3 frames each side) with a whoosh: use it when the story cuts to the threat." },
+ "dutch_climax": { "roll": 5, "angle": "low", "move": { "kind": "push", "amount": 0.05 }, "tag": "payoff", "_why": "a 5 degree tilt eased in over the first half second, low angle: the climax. One per film; max 8 degrees is enforced by C3." }
+}
