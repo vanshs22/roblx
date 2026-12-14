@@ -1,0 +1,9 @@
+# interior door 0.9 x 0.12 x 2.05 m in a frame: four recessed panels, brass knob, hinge side on the left
+units("m")
+frame = box(1.02, 0.12, 2.1) | move(0, 0, 1.05) | cut(box(0.9, 0.2, 2.05) | move(0, 0, 1.025)) | mat("door_frame", color=(0.9, 0.88, 0.82), roughness=0.55)
+leaf = box(0.88, 0.04, 2.03) | move(0, 0, 1.015) | mat("door_leaf", color=(0.38, 0.52, 0.42), roughness=0.55)
+panels = [box(0.31, 0.012, 0.8) | move(-0.2 + 0.4*i, -0.024, 0.55 + 0.9*j) | bevel(all, 0.004) | mat("door_leaf", color=(0.34, 0.47, 0.38), roughness=0.6) for (i, j) in [(0,0),(0,1),(1,0),(1,1)]]
+knob = sphere(0.032) | move(0.33, -0.065, 1.0) | mat("brass", color=(0.82, 0.62, 0.22), metallic=0.95, roughness=0.3)
+neck = cyl(0.01, 0.05, axis=y) | move(0.33, -0.04, 1.0) | mat("brass", color=(0.82, 0.62, 0.22), metallic=0.95, roughness=0.3)
+door = frame | add(leaf) | add(panels) | add(knob) | add(neck)
+door

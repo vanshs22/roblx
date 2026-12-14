@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { loadGlbProp } from './glbprops.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 640, H = +q.get('h') || 640, url = q.get('glb');
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.body.append(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x2a3140);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x555a66, roughness: 0.9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+s.add(new THREE.HemisphereLight(0x8fa4c8, 0x303040, 0.9));
+const sun = new THREE.DirectionalLight(0xfff0d8, 3); sun.position.set(3, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 }); s.add(sun);
+const prop = await loadGlbProp(url); s.add(prop);
+const [sx, sy, sz] = prop.userData.size, cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 50), d = Math.max(sx, sy, sz) * 2.4; cam.position.set(d * 0.7, sy * 1.0 + d * 0.25, d * 0.8); cam.lookAt(0, sy * 0.45, 0);
+window.info = { size: prop.userData.size, meshes: (() => { let n = 0, tris = 0; prop.traverse(o => { if (o.isMesh) { n++; tris += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; } }); return { n, tris }; })() };
+r.render(s, cam); window.png = () => r.domElement.toDataURL('image/png'); window.ready = true;
+</script>

@@ -1,0 +1,8 @@
+# round-cornered table 1.2 x 0.75 x 0.75 m: bevelled top, tapered legs, apron
+units("m")
+top = box(1.2, 0.75, 0.04) | bevel(top_rim, 0.012, segs=2) | move(0, 0, 0.73) | mat("table_top", color=(0.72, 0.55, 0.36), roughness=0.5)
+legs = [cone(0.032, 0.022, 0.71) | move(x, y, 0.355) | mat("table_leg", color=(0.35, 0.22, 0.12), roughness=0.6) for (x,y) in [(-0.54,-0.32),(0.54,-0.32),(-0.54,0.32),(0.54,0.32)]]
+apron = [box(1.08, 0.025, 0.07) | move(0, -0.32, 0.66), box(1.08, 0.025, 0.07) | move(0, 0.32, 0.66), box(0.025, 0.64, 0.07) | move(-0.54, 0, 0.66), box(0.025, 0.64, 0.07) | move(0.54, 0, 0.66)]
+apron = [a | mat("table_leg", color=(0.35, 0.22, 0.12), roughness=0.6) for a in apron]
+table = top | add(legs) | add(apron)
+table
