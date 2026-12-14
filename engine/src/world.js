@@ -201,7 +201,28 @@ export function makeLoaf(size_m = 0.4) {   // a warm bread loaf: rounded body, t
 }
 // Small hand props (fxrender picks by prop id). size_m = the longest side. Unknown ids get a neutral box, never a crown.
 const handBox = (name, [w, h, d], parts) => { const g = new THREE.Group(); for (const [pw, ph, pd, col, x, y, z, n] of parts) { const m = mesh(new THREE.BoxGeometry(pw * w, ph * h, pd * d), M(col, { roughness: 0.6 }), g, x * w, y * h, z * d); m.name = n || name; } g.name = name; g.userData.size_m = Math.max(w, h, d); return g; };
+// Animal kit (Phase 6): blocky animals as story props (id hamster | dog | cat), facing +z, feet on y=0, size_m = body length. Parts are [w, h, d, colour, x, y, z, name] in metres at size 1.
+// They ride timeline props like any other (stages: held by a hand, placed in the world, or a path with spin), so a hamster can sit on a table or run across it.
+const ANIMALS = {
+  hamster: { len: 0.12, parts: [[0.10, 0.085, 0.12, 0xd9a45b, 0, 0.0475, 0, 'body'], [0.075, 0.05, 0.09, 0xf6e4c4, 0, 0.03, 0.005, 'belly'], [0.082, 0.07, 0.07, 0xd9a45b, 0, 0.065, 0.075, 'head'], [0.032, 0.04, 0.04, 0xe8b872, 0.042, 0.052, 0.085, 'cheekL'], [0.032, 0.04, 0.04, 0xe8b872, -0.042, 0.052, 0.085, 'cheekR'],
+    [0.022, 0.026, 0.01, 0xf0a0a0, 0.03, 0.108, 0.07, 'earL'], [0.022, 0.026, 0.01, 0xf0a0a0, -0.03, 0.108, 0.07, 'earR'], [0.012, 0.012, 0.008, 0x151515, 0.022, 0.074, 0.112, 'eyeL'], [0.012, 0.012, 0.008, 0x151515, -0.022, 0.074, 0.112, 'eyeR'], [0.014, 0.01, 0.01, 0xf08a8a, 0, 0.062, 0.114, 'nose'],
+    [0.022, 0.012, 0.03, 0xf0b0a0, 0.03, 0.006, 0.07, 'pawL'], [0.022, 0.012, 0.03, 0xf0b0a0, -0.03, 0.006, 0.07, 'pawR'], [0.022, 0.012, 0.03, 0xf0b0a0, 0.03, 0.006, -0.04, 'footL'], [0.022, 0.012, 0.03, 0xf0b0a0, -0.03, 0.006, -0.04, 'footR']] },
+  dog: { len: 0.34, parts: [[0.17, 0.16, 0.30, 0x9a6534, 0, 0.21, 0, 'body'], [0.15, 0.15, 0.15, 0x9a6534, 0, 0.33, 0.2, 'head'], [0.08, 0.07, 0.09, 0xd9b48a, 0, 0.3, 0.3, 'snout'], [0.03, 0.03, 0.02, 0x151515, 0, 0.325, 0.35, 'nose'], [0.04, 0.1, 0.07, 0x5a3818, 0.09, 0.33, 0.19, 'earL'], [0.04, 0.1, 0.07, 0x5a3818, -0.09, 0.33, 0.19, 'earR'],
+    [0.02, 0.025, 0.012, 0x151515, 0.04, 0.37, 0.275, 'eyeL'], [0.02, 0.025, 0.012, 0x151515, -0.04, 0.37, 0.275, 'eyeR'], [0.04, 0.04, 0.16, 0x9a6534, 0, 0.3, -0.2, 'tail'],
+    [0.05, 0.14, 0.05, 0x8a5a2e, 0.06, 0.07, 0.11, 'legFL'], [0.05, 0.14, 0.05, 0x8a5a2e, -0.06, 0.07, 0.11, 'legFR'], [0.05, 0.14, 0.05, 0x8a5a2e, 0.06, 0.07, -0.11, 'legBL'], [0.05, 0.14, 0.05, 0x8a5a2e, -0.06, 0.07, -0.11, 'legBR']] },
+  cat: { len: 0.3, parts: [[0.12, 0.13, 0.26, 0x8a8a92, 0, 0.19, 0, 'body'], [0.12, 0.11, 0.11, 0x8a8a92, 0, 0.29, 0.17, 'head'], [0.035, 0.05, 0.02, 0x8a8a92, 0.04, 0.37, 0.17, 'earL'], [0.035, 0.05, 0.02, 0x8a8a92, -0.04, 0.37, 0.17, 'earR'],
+    [0.02, 0.025, 0.012, 0x9be26a, 0.03, 0.3, 0.228, 'eyeL'], [0.02, 0.025, 0.012, 0x9be26a, -0.03, 0.3, 0.228, 'eyeR'], [0.016, 0.012, 0.01, 0xf0a0a0, 0, 0.275, 0.232, 'nose'], [0.035, 0.035, 0.26, 0x6e6e76, 0, 0.27, -0.2, 'tail'],
+    [0.04, 0.12, 0.04, 0x7a7a82, 0.04, 0.06, 0.09, 'legFL'], [0.04, 0.12, 0.04, 0x7a7a82, -0.04, 0.06, 0.09, 'legFR'], [0.04, 0.12, 0.04, 0x7a7a82, 0.04, 0.06, -0.09, 'legBL'], [0.04, 0.12, 0.04, 0x7a7a82, -0.04, 0.06, -0.09, 'legBR']] },
+};
+export const ANIMAL_KINDS = Object.keys(ANIMALS);
+export function makeAnimal(kind, size_m, p = {}) {
+  const A = ANIMALS[kind], k = (size_m || A.len) / A.len, g = new THREE.Group(); g.name = kind;
+  for (const [w, h, d, col, x, y, z, n] of A.parts) { const c = n === 'body' || n === 'head' ? (p.color ?? col) : col; const m = bx(w * k, h * k, d * k, M(c, { roughness: 0.85 }), g, x * k, y * k, z * k); m.name = n; }
+  const bb = new THREE.Box3().setFromObject(g), long = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z); g.scale.setScalar((size_m || A.len) / long); g.updateMatrixWorld(true);   // size_m is the longest side, as for every hand prop
+  g.userData.size_m = size_m || A.len; g.userData.animal = kind; return g;
+}
 export function makeProp(id, size_m, p = {}) {
+  if (ANIMALS[id] || ANIMALS[p.kind]) return makeAnimal(ANIMALS[id] ? id : p.kind, size_m, p);
   const k = size_m ? size_m / ({ lunchbox: 0.28, book: 0.24, cup: 0.12, sandwich: 0.12, wrapper: 0.14 }[id] ?? 0.2) : 1;
   if (id === 'crown') return makeCrown(size_m); if (id === 'lantern') return makeLantern(size_m); if (id === 'hat') return makeHat(size_m); if (id === 'loaf') return makeLoaf(size_m);
   if (id === 'lunchbox') { const g = handBox('lunchbox', [0.28 * k, 0.2 * k, 0.1 * k], [[1, 0.78, 1, p.color ?? 0xc8322a, 0, 0.39, 0], [1.04, 0.22, 1.04, 0xf08070, 0, 0.89, 0, 'lid']]);

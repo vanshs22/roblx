@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "infos": [
+  {
+   "rule": "library",
+   "msg": "1 one-point, 0 beat-timed pushes, 1 dutch, 1 whips",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "variety": 80,
+  "sizes": 3,
+  "angles": 2,
+  "moves": 2,
+  "repeat_share": 0,
+  "line_pairs": 10,
+  "line_flips": 0,
+  "line": 100,
+  "dutch": 1,
+  "whips": 1,
+  "one_point": 1,
+  "beat_pushes": 0,
+  "score": 90
+ },
+ "score": 90
+}

@@ -73,7 +73,9 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
 
 // Camera shake as a pure translation (no roll, no rotation): fraction of the camera-to-target distance, decaying. Applied by the player only, so critics see the clean camera.
 export function shakeAt(tl, t) {
-  let x = 0, y = 0; for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
+  let x = 0, y = 0;
+  // A locked-off shot (shot.still, marked after the camera solve) gets a hint of handheld breathing so it never reads as a frozen picture: two slow sines, ~1 % of the frame width.
+  if (tl.look) { const s = (tl.shots || []).find(q => q.still && t >= q.f0 / tl.fps && t < (q.f1 + 1) / tl.fps); if (s) { x += 0.0035 * Math.sin(t * 1.9 + s.f0) + 0.0012 * Math.sin(t * 4.3 + 1.1); y += 0.0018 * Math.sin(t * 1.5 + 0.7 + s.f0) + 0.0008 * Math.sin(t * 3.7); } } for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
   return [x, y];
 }
 // Level 0..1 of street lamp i at time t from tl.lamps [{i:number|'all', t0, t1, to}] (linear fade to `to`, later events build on earlier ones).

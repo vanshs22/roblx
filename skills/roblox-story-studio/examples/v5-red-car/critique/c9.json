@@ -1,0 +1,71 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "hue orange (37 deg) has no meaning in bible.palette"
+  },
+  {
+   "rule": "PALETTE",
+   "msg": "hue azure (216 deg) has no meaning in bible.palette"
+  },
+  {
+   "rule": "PALETTE",
+   "msg": "hue violet (260 deg) has no meaning in bible.palette"
+  },
+  {
+   "id": "street_day_glb",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day_glb: bench and stall overlap 0.40 x 0.60 m: props pass through each other"
+  },
+  {
+   "id": "street_day_glb",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day_glb: car blocks door at [5.749995966544394, -1.3800006634028] (keep 0.75 m clear)"
+  },
+  {
+   "id": "street_day_glb",
+   "rule": "SET_LAYOUT",
+   "msg": "street_day_glb: car blocks car_door at [5.75, -1.38] (keep 0.75 m clear)"
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "scale": 0,
+  "studs": {
+   "rae": 4.3,
+   "sam": 6.4,
+   "pru": 5.7
+  },
+  "hues": [
+   {
+    "name": "orange",
+    "deg": 37,
+    "n": 3
+   },
+   {
+    "name": "green",
+    "deg": 133,
+    "n": 1
+   },
+   {
+    "name": "azure",
+    "deg": 216,
+    "n": 5
+   },
+   {
+    "name": "violet",
+    "deg": 260,
+    "n": 1
+   }
+  ],
+  "sets": {
+   "street_day_glb": {
+    "place": "street",
+    "props": 33,
+    "engine_gaps": []
+   }
+  }
+ }
+}

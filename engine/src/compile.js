@@ -363,16 +363,19 @@ export function captionChunks(L, keysOf = [], palette) {
       out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: KEYC[KEYS.indexOf(strip(grp[key].word)) % KEYC.length] }) }); k += n; } }
   return out;
 }
-export const solveCameras = (tl, worldSets) => compileCameras(tl, s => ({ lanes: worldSets[s.world].lanes, colliders: worldSets[s.world].colliders }), worldSets);
+export const solveCameras = (tl, worldSets) => { const r = compileCameras(tl, s => ({ lanes: worldSets[s.world].lanes, colliders: worldSets[s.world].colliders }), worldSets); markStill(tl); return r; };
+// A shot whose camera barely moves (under 2 cm of travel and 0.5 deg of aim change) is `still`: the player adds a little handheld breathing to it (timeline.js shakeAt).
+export function markStill(tl) { const P = tl.tracks['cam.pos'] || [], T = tl.tracks['cam.target'] || []; for (const s of tl.shots) { const a = P.filter(k => k.t >= s.f0 / tl.fps - 1e-9 && k.t < (s.f1 + 1) / tl.fps - 1e-9), b = T.filter(k => k.t >= s.f0 / tl.fps - 1e-9 && k.t < (s.f1 + 1) / tl.fps - 1e-9); if (a.length < 2) continue;
+    const span = ks => Math.max(...[0, 1, 2].map(i => Math.max(...ks.map(k => k.v[i])) - Math.min(...ks.map(k => k.v[i])))); s.still = span(a) < 0.02 && span(b) < 0.02; } }
 
 // Put every caption where no subject is (heads, hands, props): tries lower third first, then the bottom edge, then the top; written into hud items as `y` (fraction of frame height from the top).
 // Returns CAPTION_COVERS_SUBJECT warnings for captions that cover a subject in every band.
 export function placeCaptions(tl, worldSets) {
-  const B = makeBoxes(tl, worldSets, true), cands = [0.68, 0.72, 0.64, 0.60, 0.78, 0.86, 0.24, 0.16], warns = [];   // the references keep captions at 60-72 % of the height (data/reference-bands.json caption.target_row); other rows are fallbacks that warn
+  const B = makeBoxes(tl, worldSets, true), cands = [0.68, 0.72, 0.64, 0.60, 0.78, 0.86, 0.24, 0.16], warns = [];   // the references keep captions at 61-78 % of the height (data/reference-bands.json caption); rows outside 58-80 % are fallbacks that warn
   const ptBox = (p, r) => ({ min: { x: p[0] - r, y: p[1] - r, z: p[2] - r }, max: { x: p[0] + r, y: p[1] + r, z: p[2] + r } });
   const memo = new Map(), subjects = f => memo.get(f) || memo.set(f, subjectsAt(f)).get(f);
-  const subjectsAt = f => { const t = f / tl.fps, out = [];   // [{what, box}] of everything a caption must not sit on at frame f
-    for (const [id, e] of Object.entries(B.at(f))) { if (e.landmark) continue; out.push({ what: `${id} face`, box: e.head }); for (const socket of ['handL', 'handR']) out.push({ what: `${id} ${socket}`, box: ptBox(B.resolveAt({ char: id, socket }, t), 0.08) }); }
+  const subjectsAt = f => { const t = f / tl.fps, out = [], hid = tl.shots.find(s => f >= s.f0 && f <= s.f1)?.hide || [];   // [{what, box}] of everything a caption must not sit on at frame f (a character hidden in this shot is not on screen)
+    for (const [id, e] of Object.entries(B.at(f))) { if (e.landmark || hid.includes(id)) continue; out.push({ what: `${id} face`, box: e.head }); for (const socket of ['handL', 'handR']) out.push({ what: `${id} ${socket}`, box: ptBox(B.resolveAt({ char: id, socket }, t), 0.08) }); }
     for (const [id, p] of Object.entries(tl.props || {})) if (p.stages?.length) out.push({ what: id, box: ptBox(B.propAt(id, t), (p.size_m || 0.3) / 2) });
     return out; };
   for (const cap of tl.hud.filter(h => h.kind === 'caption')) {

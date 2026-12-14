@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment",
+   "tier": "warn"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "13 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect",
+   "tier": "warn"
+  },
+  {
+   "rule": "solo_share",
+   "msg": "only 44 % of shots show one character (min 50 %): when the line is about one person, show one person",
+   "tier": "warn"
+  }
+ ],
+ "infos": [
+  {
+   "rule": "untagged",
+   "msg": "4 of 18 shots have a purpose tag (hook, rule, example, consequence, twist, reveal, dread, reaction, payoff, establish, insert, button, threat): tagged shots are judged by what they are for",
+   "tier": "info"
+  }
+ ],
+ "waived": [],
+ "score": 94,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [],
+  "peaks": 1,
+  "pace": "reel_short",
+  "shots": 18,
+  "cuts_per_10s": 4.7,
+  "mean_shot": 2.02,
+  "median_shot": 1.9,
+  "devices": {
+   "snap": 2,
+   "cut": 16
+  },
+  "tagged_share": 0.22,
+  "fx": 4,
+  "snap_punch": 2,
+  "plain_run": 13,
+  "solo_share": 0.44,
+  "unflagged_crowd": 0,
+  "moving_share": 0.94,
+  "waivers": 0
+ }
+}

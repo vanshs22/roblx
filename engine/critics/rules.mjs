@@ -40,7 +40,9 @@ export function resolveGate(planGate, bible = {}, duration = 0) {
   const genre = planGate.profiles?.[bible.profile] || {}, pace = pickPace(bible, duration), P = bands().profiles[pace];
   if (!P) throw new Error(`unknown pace profile "${pace}" (use ${Object.keys(bands().profiles).join(', ')})`);
   const { profiles, ...base } = planGate;
-  return { ...base, ...genre, pace, bands: P, cuts_per_10s: P.cuts_per_10s_fine, median_shot: P.median_shot_fine_s, hold_warn: P.max_hold_s[1],
+  // A series part that is not the last one ends on a cliffhanger: the turn and payoff belong to a later part (bible.part = {n, final?}), so they are not required here.
+  const series = bible.part?.n && !bible.part.final ? { required_jobs: (base.required_jobs || []).filter(j => ['hook', 'rule', 'want', 'crisis'].includes(j)), tries_min: 0, peaks_min: 1, series: true } : {};
+  return { ...base, ...genre, ...series, pace, bands: P, cuts_per_10s: P.cuts_per_10s_fine, median_shot: P.median_shot_fine_s, hold_warn: P.max_hold_s[1],
     hold_hard: +(2 * bands().global.max_hold_s).toFixed(1),   // twice the longest real hold in any reference (fine pass): always wrong
     length_s: P.duration_s, hook_s: 3 };
 }

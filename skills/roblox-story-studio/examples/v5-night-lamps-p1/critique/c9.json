@@ -1,0 +1,58 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [
+   "SEAT: 1 sit stance(s) with no on",
+   "NOUNS: bible has no nouns"
+  ],
+  "scale": 0,
+  "studs": {
+   "me": 5.2,
+   "juno": 4.1,
+   "lamplighter": 8.2
+  },
+  "hues": [
+   {
+    "name": "blue",
+    "deg": 229,
+    "n": 8
+   },
+   {
+    "name": "violet",
+    "deg": 276,
+    "n": 1
+   },
+   {
+    "name": "red",
+    "deg": 349,
+    "n": 1
+   },
+   {
+    "name": "orange",
+    "deg": 21,
+    "n": 3
+   },
+   {
+    "name": "orange",
+    "deg": 41,
+    "n": 2
+   }
+  ],
+  "sets": {
+   "town_night_glb": {
+    "place": "street",
+    "props": 31,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   },
+   "park_day": {
+    "place": "park",
+    "props": 35,
+    "engine_gaps": []
+   }
+  }
+ }
+}

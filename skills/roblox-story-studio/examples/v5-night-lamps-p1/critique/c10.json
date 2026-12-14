@@ -1,0 +1,52 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "juno's planted foot slides 4.8 cm in one frame (2 frames from 16.63 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "juno",
+   "t": 16.63,
+   "cm": 4.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "juno's planted foot slides 3.6 cm in one frame (2 frames from 17.37 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "juno",
+   "t": 17.37,
+   "cm": 3.6
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "GAIT_PACE: no walks"
+  ],
+  "slide": {
+   "me": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "juno": {
+    "episodes": 2,
+    "worst": {
+     "t": 16.67,
+     "cm": 4.8
+    }
+   },
+   "lamplighter": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [],
+  "gait": {},
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

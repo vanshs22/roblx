@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "layer_thin",
+   "msg": "foreground layer has 0 piece(s) (need 2 or more): the frame reads flat without depth layers",
+   "tier": "warn"
+  },
+  {
+   "rule": "layer_thin",
+   "msg": "background layer has 0 piece(s) (need 2 or more): the frame reads flat without depth layers",
+   "tier": "warn"
+  },
+  {
+   "rule": "blocky",
+   "msg": "no Sculta GLB props in this set: hand-built boxes read as blocky; add props from props/glb (counter, locker, bench, car_body, lamp, door, window, table)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "metrics": {
+  "layers": {
+   "fg": 0,
+   "mid": 35,
+   "bg": 0
+  },
+  "glb": 0,
+  "pieces": 35,
+  "wet": false,
+  "score": 64
+ },
+ "score": 64
+}
