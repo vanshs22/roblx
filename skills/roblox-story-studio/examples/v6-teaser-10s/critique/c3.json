@@ -3,11 +3,11 @@
  "errors": [],
  "warns": [
   {
-   "shot": "b1s2",
+   "shot": "b1s1",
    "rule": "read_time",
-   "msg": "1.3 s is short for 2 new element(s) (reading takes about 1.9 s)"
+   "msg": "1.2 s is short for 2 new element(s) (reading takes about 1.9 s)"
   }
  ],
- "shots": 9,
- "frames": 306
+ "shots": 8,
+ "frames": 317
 }

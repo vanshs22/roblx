@@ -26,3 +26,14 @@ Both were derived from existing stories (`derive.mjs` in each folder), not writt
 - Textured outfit, face-pack and hair assets (`assets/chars`, from the v3.8 workspace) are not in the repo, so characters are built from colours, body type, hair style and wearables. Faces are the plain procedural ones.
 - Renders are q=1 (no thin-lens DOF or motion blur; the post chain's screen-space DOF stands in). q>=8 or 1080x1920 takes hours on CPU.
 - The four "bad Kiro films" (hamster, left-side) are not in the repo; `tests/phase1_negative.test.mjs` uses mutated fixtures instead.
+
+## v6 10 s teaser ("Nine O'Clock", Part 1): status 2026-12-14
+
+File: `skills/roblox-story-studio/examples/v6-teaser-10s/output/teaser-10s.mp4` (720x1280, 10.6 s, 30 fps, CPU render at q=4).
+
+Passed (measured): critics C0-C3 and C8-C15 (C1 94, C13 100, C14 98, C15 100), video QA, loudness -15.8 LUFS, reference band gate with `--teaser` (only the 15-60 s length band is waived; cuts/10 s 5.7, median shot 1.53 s, longest hold 2.2 s), full engine test suite exit 0.
+
+Not passed:
+- **Scroll panel (simulated viewers).** Four rounds, each stopped after wave 1 (4 of 10 viewers) because all four scrolled by 3-5 s. Round 4 tags: no-stakes, boring-visual x3. Findings across rounds: the lamp dying is a tiny far flicker, the kids do not appear until about 5 s, and the lamplighter looks static (the follow camera keeps him at the same screen position, so his walk does not read on a still sheet). The full 10-viewer moderator run (`scroll_moderator.mjs --strict`) has NOT been run. The panel sees a 2 fps contact sheet and a text timeline, not motion or sound, so it under-reads movement; treat it as a rehearsal.
+- **Floor share** is about 34 % of frame on average (target 25 %); worst on the lamplighter follow shot and the last shot (about 52 %).
+- Characters still have plain procedural faces (v3.8 assets missing), foot slide 2-3 cm at 3.4 s (WARN), lamp-only and wide shots read small.

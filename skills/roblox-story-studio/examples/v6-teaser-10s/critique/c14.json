@@ -1,14 +1,7 @@
 {
  "ok": true,
  "errors": [],
- "warns": [
-  {
-   "shot": "b2s0",
-   "rule": "one_point_off",
-   "msg": "symmetric shot has its subject -5 % off the centre line (the camera could not get on the axis)",
-   "tier": "warn"
-  }
- ],
+ "warns": [],
  "infos": [
   {
    "rule": "library",
@@ -17,10 +10,10 @@
   }
  ],
  "metrics": {
-  "variety": 82,
+  "variety": 95,
   "sizes": 3,
   "angles": 3,
-  "moves": 2,
+  "moves": 3,
   "repeat_share": 0,
   "line_pairs": 1,
   "line_flips": 0,
@@ -29,7 +22,7 @@
   "whips": 1,
   "one_point": 1,
   "beat_pushes": 0,
-  "score": 88
+  "score": 98
  },
- "score": 88
+ "score": 98
 }

@@ -9,13 +9,13 @@
   },
   {
    "rule": "plain_cuts",
-   "msg": "6 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect",
+   "msg": "5 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect",
    "tier": "warn"
   },
   {
-   "shot": "b1s2",
+   "shot": "b1s1",
    "rule": "static_subject",
-   "msg": "me does nothing for 1.3 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "msg": "me does nothing for 1.2 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
    "tier": "warn"
   }
  ],
@@ -27,21 +27,21 @@
   "loop_words": [],
   "peaks": 2,
   "pace": "reel_short",
-  "shots": 9,
-  "cuts_per_10s": 7.8,
-  "mean_shot": 1.13,
-  "median_shot": 1.1,
+  "shots": 8,
+  "cuts_per_10s": 6.6,
+  "mean_shot": 1.32,
+  "median_shot": 1.53,
   "devices": {
    "snap": 1,
-   "cut": 8
+   "cut": 7
   },
-  "tagged_share": 0.67,
+  "tagged_share": 0.75,
   "fx": 2,
   "snap_punch": 1,
-  "plain_run": 6,
-  "solo_share": 0.56,
+  "plain_run": 5,
+  "solo_share": 0.75,
   "unflagged_crowd": 0,
-  "moving_share": 0.89,
+  "moving_share": 0.88,
   "waivers": 0
  }
 }

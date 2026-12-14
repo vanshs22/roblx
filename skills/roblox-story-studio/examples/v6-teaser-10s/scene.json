@@ -115,7 +115,11 @@
       "dur": 0.4
      },
      "newPlace": true,
-     "tag": "hook"
+     "tag": "hook",
+     "foreground": [
+      "me",
+      "juno"
+     ]
     },
     {
      "subjects": [
@@ -148,8 +152,8 @@
    "place": {},
    "ir": {
     "loc": "the street",
-    "purpose": "rule: the lamps die one after another, toward the kids",
-    "chars": "the two kids stand under lamp1 and watch; lamps 3 and 2 die in turn"
+    "purpose": "rule: each lamp that dies, the lamplighter walks closer to the kids",
+    "chars": "the two kids stand under lamp1 and watch; lamps 3 and 2 die in turn while the lamplighter walks toward them"
    },
    "do": [
     {
@@ -182,46 +186,48 @@
      "act": "lamp",
      "i": 3,
      "to": 0,
-     "at": "w:Then",
+     "at": "w:after",
      "dur": 0.2
     },
     {
      "act": "lamp",
      "i": 2,
      "to": 0,
-     "at": "w:Then#2",
+     "at": "w:closer",
      "dur": 0.2
     },
     {
      "act": "sfx",
      "kind": "stinger",
-     "at": "w:Then#2",
+     "at": "w:closer",
      "gain": 0.4
+    },
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      14.5,
+      -7.4
+     ],
+     "at": "start",
+     "speed": 3.6
     }
    ],
    "shots": [
     {
      "subjects": [
-      "me"
+      "lamplighter"
      ],
-     "size": "face",
-     "angle": "eye",
-     "at": "start",
-     "purpose": "he looks up at the street lamps, afraid, and counts",
-     "tag": "reaction",
-     "crop": true,
-     "lens": 50
-    },
-    {
-     "subjects": [
-      "lamp3"
-     ],
-     "size": "landmark",
+     "size": "medium",
      "angle": "low",
-     "at": "w:Then",
-     "purpose": "the next lamp dies",
-     "insert": true,
-     "anchor": false
+     "at": "start",
+     "purpose": "he walks toward the kids under the dying lamps, tall in the dark",
+     "tag": "dread",
+     "move": {
+      "kind": "follow",
+      "amount": 1
+     },
+     "lens": 35
     },
     {
      "subjects": [
@@ -230,8 +236,8 @@
      ],
      "size": "wide",
      "angle": "ground",
-     "at": "w:Then#2",
-     "purpose": "two small kids on an empty street as the lamps go out one by one",
+     "at": "w:closer",
+     "purpose": "two small kids on an empty street as the lamps go out",
      "newPlace": true
     }
    ],
@@ -248,6 +254,16 @@
     "chars": "Juno grips my hand and whispers; I freeze"
    },
    "do": [
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      1,
+      -7.4
+     ],
+     "at": "start",
+     "speed": 4.2
+    },
     {
      "act": "arm",
      "who": "juno",
@@ -326,13 +342,14 @@
     },
     {
      "subjects": [
-      "lamp1"
+      "lamplighter"
      ],
-     "size": "landmark",
+     "size": "full",
      "angle": "low",
      "at": "w:whispered",
-     "purpose": "the lamp above them goes out",
+     "purpose": "the last lamp goes out, the lamplighter looms right behind them",
      "hold": true,
+     "lens": 35,
      "insert": true,
      "anchor": false,
      "roll": 5,

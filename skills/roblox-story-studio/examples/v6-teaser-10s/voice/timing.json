@@ -1,7 +1,7 @@
 {
  "voice": "en-US-AvaNeural",
  "rate": "+32",
- "duration": 10.36,
+ "duration": 10.74,
  "lines": [
   {
    "index": 0,
@@ -55,9 +55,9 @@
   {
    "index": 1,
    "id": "b1",
-   "text": "I counted. Then the next. Then the next.",
+   "text": "I counted. Lamp after lamp, he came closer.",
    "start": 3.15,
-   "end": 5.79,
+   "end": 6.17,
    "words": [
     {
      "word": "I",
@@ -70,34 +70,34 @@
      "end": 3.828
     },
     {
-     "word": "Then",
+     "word": "Lamp",
      "start": 4.09,
-     "end": 4.261
+     "end": 4.336
     },
     {
-     "word": "the",
-     "start": 4.27,
-     "end": 4.317
+     "word": "after",
+     "start": 4.346,
+     "end": 4.583
     },
     {
-     "word": "next",
-     "start": 4.327,
-     "end": 4.668
+     "word": "lamp",
+     "start": 4.592,
+     "end": 4.886
     },
     {
-     "word": "Then",
-     "start": 4.942,
-     "end": 5.113
+     "word": "he",
+     "start": 5.084,
+     "end": 5.198
     },
     {
-     "word": "the",
-     "start": 5.122,
-     "end": 5.17
+     "word": "came",
+     "start": 5.208,
+     "end": 5.435
     },
     {
-     "word": "next",
-     "start": 5.179,
-     "end": 5.52
+     "word": "closer",
+     "start": 5.444,
+     "end": 5.889
     }
    ]
   },
@@ -105,53 +105,53 @@
    "index": 2,
    "id": "b2",
    "text": "Juno gripped my hand. Don't look back, she whispered.",
-   "start": 6.2,
-   "end": 9.3,
+   "start": 6.58,
+   "end": 9.68,
    "words": [
     {
      "word": "Juno",
-     "start": 6.3,
-     "end": 6.707
+     "start": 6.68,
+     "end": 7.087
     },
     {
      "word": "gripped",
-     "start": 6.717,
-     "end": 6.944
+     "start": 7.097,
+     "end": 7.324
     },
     {
      "word": "my",
-     "start": 6.953,
-     "end": 7.058
+     "start": 7.333,
+     "end": 7.438
     },
     {
      "word": "hand",
-     "start": 7.067,
-     "end": 7.503
+     "start": 7.447,
+     "end": 7.883
     },
     {
      "word": "Don't",
-     "start": 7.765,
-     "end": 7.955
+     "start": 8.145,
+     "end": 8.335
     },
     {
      "word": "look",
-     "start": 7.964,
-     "end": 8.097
+     "start": 8.344,
+     "end": 8.477
     },
     {
      "word": "back",
-     "start": 8.106,
-     "end": 8.352
+     "start": 8.486,
+     "end": 8.732
     },
     {
      "word": "she",
-     "start": 8.419,
-     "end": 8.551
+     "start": 8.799,
+     "end": 8.931
     },
     {
      "word": "whispered",
-     "start": 8.561,
-     "end": 9.006
+     "start": 8.941,
+     "end": 9.386
     }
    ]
   }
