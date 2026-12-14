@@ -51,11 +51,14 @@ function textTexture(text, { w = 512, h = 128, bg = '#7b3f1e', fg = '#fff3d6', f
 }
 
 // ---------- pieces. Each takes (p, ctx) and returns a Group positioned at p.at ([x,z]) rotated p.rotY. ctx: {assets, rand, glow[], lamps[], colliders[], landmarks}
+let _pool; const poolTex = () => { if (_pool) return _pool; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,140,1)'); r.addColorStop(0.35, 'rgba(255,190,100,0.45)'); r.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); _pool = new THREE.CanvasTexture(cv); _pool.colorSpace = THREE.SRGBColorSpace; return _pool; };
 const P = {};
 P.ground = (p, c) => {   // textured rectangle on the ground
   const [x0, z0, x1, z1] = p.rect, t = c.assets[p.tex].clone(); t.needsUpdate = true; t.repeat.set((x1 - x0) / (p.tile || 4), (z1 - z0) / (p.tile || 4));
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: t, color: p.tint || 0xffffff, roughness: 0.95 }));
-  m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, p.y || 0, (z0 + z1) / 2); m.receiveShadow = true; const g = new THREE.Group(); g.add(m); g.userData.absolute = true; return g;
+  // wet:true = rain-wet surface (night sets): low roughness so the sky/HDRI and the lamp pools read as reflections, darker albedo like damp stone
+  const wet = p.wet ? { roughness: p.wet.roughness ?? 0.28, metalness: 0.0, envMapIntensity: p.wet.env ?? 1.6 } : { roughness: 0.95 }, tint = p.wet ? new THREE.Color(p.tint || 0xffffff).multiplyScalar(p.wet.darken ?? 0.62) : new THREE.Color(p.tint || 0xffffff);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: t, color: tint, ...wet }));
+  m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, p.y || 0, (z0 + z1) / 2); m.receiveShadow = true; m.userData.floor = true; const g = new THREE.Group(); g.add(m); g.userData.absolute = true; return g;
 };
 P.floor = P.ground;
 P.curb = (p, c) => { const [x0, z0, x1, z1] = p.rect, g = new THREE.Group(), h = p.h || 0.15; bx(x1 - x0, h, z1 - z0, M(p.color || 0xcfcac0), g, (x0 + x1) / 2, h / 2, (z0 + z1) / 2, 0.02); g.userData.absolute = true; return g; };   // raised kerb: the road and pavement meet in an edge, not a texture seam
@@ -102,6 +105,7 @@ P.tree = (p, c) => {
 P.lamp = (p, c) => {
   const g = new THREE.Group(), h = p.h || 4.2; cyl(0.09, 0.07, h, M(0x2a2f36), g, 0, h / 2, 0, 8); cyl(0.2, 0.2, 0.15, M(0x2a2f36), g, 0, 0.08, 0, 8);
   const head = bx(0.5, 0.5, 0.5, new THREE.MeshStandardMaterial({ color: 0xfff3c8, emissive: 0xffd27a, emissiveIntensity: 0, roughness: 0.4 }), g, 0, h + 0.2, 0); c.glow.push(head); bx(0.62, 0.1, 0.62, M(0x2a2f36), g, 0, h + 0.5, 0);
+  if (c.wet && p.lit !== false) { const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: poolTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55, toneMapped: true })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.06; pool.renderOrder = 2; pool.userData.pool = c.lamps.length; g.add(pool); c.pools.push(pool); }   // a pool of light on the wet ground under the lamp, dimmed with it (glow level)
   if (p.lit !== false && c.lamps.length < 6) { head.userData.lamp = c.lamps.length; const L = new THREE.PointLight(0xffd08a, 0, 14, 1.6); L.position.set(0, h + 0.2, 0); g.add(L); c.lamps.push(L); }
   c.landmarks['lamp' + (c.lampCount = (c.lampCount ?? -1) + 1)] = { group: g, height_m: h + 0.55, plinth_m: 0, topY: h + 0.55, at: p.at, hw: 1.5 };   // each lamp can be framed as its own subject: lamp0, lamp1, ... in piece order
   c.colliders.push({ id: 'lamp', x0: p.at[0] - 0.2, z0: p.at[1] - 0.2, x1: p.at[0] + 0.2, z1: p.at[1] + 0.2, h }); return g;
@@ -110,6 +114,17 @@ P.bench = (p, c) => {
   const g = new THREE.Group(), wd = M(0x9a6b3f), mt = M(0x2a2f36); bx(1.8, 0.08, 0.5, wd, g, 0, 0.48, 0); bx(1.8, 0.45, 0.07, wd, g, 0, 0.8, -0.24);
   for (const x of [-0.8, 0.8]) bx(0.08, 0.5, 0.5, mt, g, x, 0.25, 0);
   c.colliders.push({ id: 'bench', x0: p.at[0] - 0.9, z0: p.at[1] - 0.3, x1: p.at[0] + 0.9, z1: p.at[1] + 0.3, h: 1 }); return g;
+};
+// A GLB prop built with Sculta (props/sculta/*.sculta -> props/glb/*.glb). {kind:'glb', file:'bench', at:[x,z], rotY, height_m|width_m|s, collider:false?, layer?}
+// The GLB is preloaded by the page (buildSet is synchronous) and passed as opts.glb[file]. Emissive materials join the mood glow like the procedural lamps.
+P.glb = (p, c) => {
+  const src = c.glb?.[p.file]; if (!src) throw new Error(`glb piece "${p.file}" was not preloaded (props/glb/${p.file}.glb)`);
+  const g = src.clone(true), [sx, sy, sz] = src.userData.size, k = p.s ?? (p.height_m ? p.height_m / sy : p.width_m ? p.width_m / sx : 1); g.scale.setScalar(k);
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material.emissive && o.material.emissive.getHex() > 0) { o.material = o.material.clone(); o.userData.glowBase = o.material.emissiveIntensity || 1; c.glow.push(o); } } });
+  if (p.light && c.lamps.length < 6) { const L = new THREE.PointLight(p.light_color ?? 0xffd08a, 0, 14, 1.6); L.position.set(...p.light.map(v => v * k)); g.add(L); const head = []; g.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() > 0) head.push(o); }); head.forEach(o => (o.userData.lamp = c.lamps.length)); c.lamps.push(L);   // p.light = [x,y,z] of a point light in the prop's own metres; its emissive meshes follow the lamp level
+    if (c.wet) { const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: poolTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 })); pool.rotation.x = -Math.PI / 2; pool.position.set(p.light[0] * k, 0.06, p.light[2] * k); pool.userData.pool = c.lamps.length - 1; g.add(pool); c.pools.push(pool); } }
+  if (p.collider !== false) { const a = p.rotY || 0, w = (Math.abs(Math.cos(a)) * sx + Math.abs(Math.sin(a)) * sz) * k / 2, d = (Math.abs(Math.sin(a)) * sx + Math.abs(Math.cos(a)) * sz) * k / 2; c.colliders.push({ id: p.id || p.file, x0: p.at[0] - w, z0: p.at[1] - d, x1: p.at[0] + w, z1: p.at[1] + d, h: p.collider_h ?? sy * k }); }
+  const wrap = new THREE.Group(); wrap.add(g); wrap.userData.size = [sx * k, sy * k, sz * k]; return wrap;
 };
 P.bush = (p, c) => { const g = new THREE.Group(), r = p.r || 0.8; mesh(new THREE.IcosahedronGeometry(r, 1), M(p.color || 0x4a9a3a, { flatShading: true }), g, 0, r * 0.8, 0); return g; };
 P.flowers = (p, c) => {
@@ -359,8 +374,8 @@ export function applySignals(set, t) { for (const { p, discs } of set.ctx.signal
 installEnvKit(P, { THREE, bx, cyl, mesh, M, textTexture });   // story-specific architecture: homes, bakery, alley, park path, doors
 
 // ---------- the builder
-export function buildSet(def, assets, { landmarks = {}, mood } = {}) {
-  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], colliders: [], landmarks: {}, points: {}, doors: {} };
+export function buildSet(def, assets, { landmarks = {}, mood, glb = {} } = {}) {
+  const root = new THREE.Group(), ctx = { assets, rand: rng(def.seed || 1), glow: [], lamps: [], pools: [], colliders: [], landmarks: {}, points: {}, doors: {}, glb, wet: !!def.wet };
   for (const piece of def.pieces) {
     const p = { ...piece }, ov = landmarks[p.id]; if (ov) Object.assign(p, ov);                 // landmark sizes come from the bible, never random
     if (!P[p.kind]) throw new Error(`unknown piece kind "${p.kind}"`);
@@ -401,6 +416,7 @@ export function applyLamps(set, level) {
   const m = set.lights?.mood; if (!m) return;
   set.ctx.lamps.forEach((L, i) => { L.intensity = 40 * m.lamps * level(i); });
   for (const g of set.ctx.glow) if (g.userData.lamp !== undefined) g.material.emissiveIntensity = 1.6 * m.glow * level(g.userData.lamp);
+  for (const pl of set.ctx.pools || []) pl.material.opacity = 0.55 * Math.min(1, m.lamps) * level(pl.userData.pool);   // light pools on wet ground follow their lamp
   const n = set.ctx.lamps.length, mean = n ? set.ctx.lamps.reduce((s, _, i) => s + level(i), 0) / n : 1, k = m.dim ?? 0;   // the world gets darker as its lamps die (moods that set `dim`)
   if (k && set.lights.hemi) { set.lights.hemi.intensity = m.hemi[2] * (1 - k * (1 - mean)); set.lights.sun.intensity = m.sunI * (1 - k * (1 - mean)); }
 }

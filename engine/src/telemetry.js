@@ -13,13 +13,14 @@ export class Telemetry {
       if (!o.isMesh || !o.visible) return;
       saved.push([o, o.material, o.visible]);
       if (o.material.transparent && o.material.depthWrite === false) { o.visible = false; return; }   // decals, particles, sky dome
-      const c = col[owner.get(o)] || [8, 8, 8];
+      const c = col[owner.get(o)] || (o.userData.floor ? [250, 250, 4] : [8, 8, 8]);   // floors get their own colour so the share of the frame they cover can be counted
       o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(c[0] / 255, c[1] / 255, c[2] / 255) });
     });
     this.r.setRenderTarget(this.rt); this.r.render(sc, cam); this.r.setRenderTarget(null);
     this.r.readRenderTargetPixels(this.rt, 0, 0, this.rt.width, this.rt.height, this.buf);
     saved.forEach(([o, m, v]) => { if (o.material !== m) o.material.dispose(); o.material = m; o.visible = v; });
     sc.background = bg; sc.fog = fog;
+    let fl = 0; for (let i = 0; i < this.buf.length; i += 4) if (this.buf[i] === 250 && this.buf[i + 1] === 250 && this.buf[i + 2] === 4) fl++; this.floor = +(fl / (this.buf.length / 4)).toFixed(3);
     const counts = {}, key = {}; for (const c of chars) { counts[c.id] = 0; key[col[c.id].join(',')] = c.id; }
     for (let i = 0; i < this.buf.length; i += 4) { const id = key[`${this.buf[i]},${this.buf[i + 1]},${this.buf[i + 2]}`]; if (id) counts[id]++; }
     return counts;

@@ -50,4 +50,6 @@ console.log(`C12 direction: ${r12.ok ? 'PASS' : 'FAIL'}${r12.warns.length ? ` ($
 // C14: cinematic grammar (shot variety, 180 degree line, dutch/whip/one-point used on purpose). Style only: warnings and a score, never blocks.
 const { c14 } = await import('../critics/c14_grammar.mjs'), r14 = c14(tl, prof.plan_gate, { bible }); fs.writeFileSync(path.join(dir, 'critique/c14.json'), JSON.stringify(r14, null, 1));
 console.log(`C14 grammar: score ${r14.score}/100 (variety ${r14.metrics.variety}, line ${r14.metrics.line})`, JSON.stringify(r14.metrics)); for (const e of r14.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
+// C15: set realism per used set (layers, GLB props, wet ground at night). Style only.
+{ const { c15 } = await import('../critics/c15_set.mjs'); for (const setId of new Set(tl.worlds.map(w => w.set))) { const r = c15(defs[setId]); fs.writeFileSync(path.join(dir, `critique/c15_${setId}.json`), JSON.stringify(r, null, 1)); console.log(`C15 set ${setId}: score ${r.score}/100`, JSON.stringify(r.metrics)); for (const w of r.warns) console.log(`  warn ${w.rule}: ${w.msg}`); } }
 fs.writeFileSync(path.join(dir, 'timeline.json'), JSON.stringify(tl)); process.exit(r3.ok && r2.ok && (r8.ok || !strictDirect) && (r9.ok || process.argv.includes('--skip-world')) ? 0 : 1);

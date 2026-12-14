@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { buildCharacter } from './rig.js';
 import { prepareCast } from './chars_load.js';
 import { doorAngle, sampleCharacter, sampleCamera, shakeAt, lampLevel, whipAt, washAt } from './timeline.js';
-import { Post, lookFor } from './post.js';
+import { Post, lookFor } from './post.js'; import { loadGlbProp } from './glbprops.js';
 import { Telemetry } from './telemetry.js';
 import { FxRenderer } from './fxrender.js';
 import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, applySignals, fitSun, MOODS } from './world.js';
@@ -22,7 +22,8 @@ if (tl.worlds?.length) {
   const defs = {}, need = new Set(['tex_grass', 'tex_asphalt', 'tex_concrete', 'tex_cobble', 'tex_wood']);
   for (const w of tl.worlds) { defs[w.set] ??= await (await fetch(`/sets/${w.set}.json`)).json(); need.add(MOODS[w.mood || defs[w.set].mood].sky); }
   var assets = await loadAssets([...need]);
-  for (const w of tl.worlds) if (!sets[w.id]) { const s = buildSet(defs[w.set], assets, { landmarks: w.landmarks || {} }); s.root.position.set(...w.origin); scene.add(s.root); sets[w.id] = s; }
+  const glb = {}; for (const d of Object.values(defs)) for (const pc of d.pieces) if (pc.kind === 'glb' && !glb[pc.file]) glb[pc.file] = await loadGlbProp(`/props/glb/${pc.file}.glb`);   // GLB props are loaded before the synchronous buildSet
+  for (const w of tl.worlds) if (!sets[w.id]) { const s = buildSet(defs[w.set], assets, { landmarks: w.landmarks || {}, glb }); s.root.position.set(...w.origin); scene.add(s.root); sets[w.id] = s; }
 } else {
   scene.background = new THREE.Color(0x9fd0ff); scene.fog = new THREE.Fog(0x9fd0ff, 30, 120); scene.add(new THREE.HemisphereLight(0xffffff, 0x7a8f5a, 1.0));
   const sun = new THREE.DirectionalLight(0xfff2d6, 2.4); sun.position.set(6, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -55,7 +56,7 @@ window.frame = Q > 1 ? n => accumulate(n) : n => {
   const props = fx.update(t, cam, chars); fx.drawHud(t);
   if (post && lookFor(tl, wnow)) { post.renderScene(scene, cam); postFrame(post.rtScene.texture, n, t, wnow, k, true); } else renderer.render(scene, cam);
   fx.renderHud();
-  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
+  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined, floor: n % TELN === 0 ? tel.floor : undefined };
 };
 // Sub-frame accumulation (?q=N): N poses across a 180-degree shutter, thin-lens DOF, sub-pixel AA and a jittered sun, summed linear in a
 // HalfFloat target; one blit then applies ACES + exposure + sRGB (three tone-maps only when drawing to the canvas). HUD and telemetry stay at t.
@@ -100,7 +101,7 @@ function accumulate(n) {
   renderer.autoClear = ac; renderer.setRenderTarget(null);
   const { k: kt, props } = pose(shot, t, wnow);   // back to the exact pose at t for props + telemetry
   fx.drawHud(t); if (!(post && postFrame(rtAcc.texture, n, t, wnow, kt, false))) renderer.render(blitQ, qcam); fx.renderHud();
-  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined };
+  return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined, floor: n % TELN === 0 ? tel.floor : undefined };
 }
 window.png = () => renderer.domElement.toDataURL('image/png');
 window.ids = () => tel.idMap();   // review.mjs: which character owns each pixel of the last measured frame

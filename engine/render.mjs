@@ -2,12 +2,12 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import puppeteer from 'puppeteer-core';
 const root = path.dirname(new URL(import.meta.url).pathname);
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary' };
 export function serve(dirs = {}) {
   const s = http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split('?')[0]);
     const d = Object.keys(dirs).find(k => u.startsWith(k));
-    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : u.startsWith('/anim/') || u.startsWith('/assets/') || u.startsWith('/sets/') ? path.join(root, u) : path.join(root, 'src', u);
+    const f = d ? path.join(dirs[d], u.slice(d.length)) : u.startsWith('/three/') ? path.join(root, 'node_modules', u) : u.startsWith('/anim/') || u.startsWith('/assets/') || u.startsWith('/sets/') || u.startsWith('/props/') ? path.join(root, u) : path.join(root, 'src', u);
     const base = d ? path.resolve(dirs[d]) : root;
     if (!path.resolve(f).startsWith(base) || !fs.existsSync(f)) { res.writeHead(404).end(); return; }
     res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));
