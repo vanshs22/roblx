@@ -52,6 +52,7 @@ function textTexture(text, { w = 512, h = 128, bg = '#7b3f1e', fg = '#fff3d6', f
 
 // ---------- pieces. Each takes (p, ctx) and returns a Group positioned at p.at ([x,z]) rotated p.rotY. ctx: {assets, rand, glow[], lamps[], colliders[], landmarks}
 export const GLB_SIZES = {};
+const DEAD_LAMP = new THREE.Color(0x24262b);
 let _pool; const poolTex = () => { if (_pool) return _pool; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,140,1)'); r.addColorStop(0.35, 'rgba(255,190,100,0.45)'); r.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); _pool = new THREE.CanvasTexture(cv); _pool.colorSpace = THREE.SRGBColorSpace; return _pool; };
 const P = {};
 P.ground = (p, c) => {   // textured rectangle on the ground
@@ -438,7 +439,8 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
 export function applyLamps(set, level) {
   const m = set.lights?.mood; if (!m) return;
   set.ctx.lamps.forEach((L, i) => { L.intensity = 40 * m.lamps * level(i); });
-  for (const g of set.ctx.glow) if (g.userData.lamp !== undefined) g.material.emissiveIntensity = 1.6 * m.glow * level(g.userData.lamp);
+  for (const g of set.ctx.glow) if (g.userData.lamp !== undefined) { const lv = level(g.userData.lamp); g.material.emissiveIntensity = 1.6 * m.glow * lv;
+    g.userData.baseColor ??= g.material.color.clone(); g.material.color.copy(DEAD_LAMP).lerp(g.userData.baseColor, Math.min(1, lv * 1.2)); }   // a dead lamp head is dark glass, not a pale box
   for (const pl of set.ctx.pools || []) pl.material.opacity = 0.55 * Math.min(1, m.lamps) * level(pl.userData.pool);   // light pools on wet ground follow their lamp
   const n = set.ctx.lamps.length, mean = n ? set.ctx.lamps.reduce((s, _, i) => s + level(i), 0) / n : 1, k = m.dim ?? 0;   // the world gets darker as its lamps die (moods that set `dim`)
   if (k && set.lights.hemi) { set.lights.hemi.intensity = m.hemi[2] * (1 - k * (1 - mean)); set.lights.sun.intensity = m.sunI * (1 - k * (1 - mean)); }

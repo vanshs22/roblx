@@ -34,15 +34,16 @@ export function c13(beats, timing = null, bible = {}, gate = {}) {
   m.hook_s = +hookT.toFixed(1); if (hookT > 6) errors.push({ rule: 'script_hook_late', msg: `the first sentence ends at ${hookT.toFixed(1)} s (max 6 s, aim for 3): a stranger must hear the premise before they scroll`, tier: 'error' }); else if (hookT > 3.5) W('script_hook_late', `the first sentence ends at ${hookT.toFixed(1)} s (aim for 3 s)`);
   // ---- structure in order
   const stages = {}; beats.forEach((b, i) => { const s = STAGE[b.job]; if (s && stages[s] === undefined) stages[s] = i; }); m.stages = stages;
-  for (const s of ORDER) if (stages[s] === undefined) W('script_structure', `no beat does the "${s}" job (hook > rule > example > consequence > twist > cliffhanger; beat jobs: ${Object.keys(STAGE).join(', ')})`);
-  const seq = ORDER.filter(s => stages[s] !== undefined).map(s => stages[s]); if (seq.some((v, i) => i && v < seq[i - 1])) W('script_order', `the story beats come out of order (${ORDER.filter(s => stages[s] !== undefined).map(s => `${s}@${stages[s]}`).join(', ')})`);
+  const need = gate.teaser ? ['hook', 'rule', 'cliffhanger'] : ORDER;   // a teaser is hook, rule, cliffhanger
+  for (const s of need) if (stages[s] === undefined) W('script_structure', `no beat does the "${s}" job (hook > rule > example > consequence > twist > cliffhanger; beat jobs: ${Object.keys(STAGE).join(', ')})`);
+  const seq = need.filter(s => stages[s] !== undefined).map(s => stages[s]); if (seq.some((v, i) => i && v < seq[i - 1])) W('script_order', `the story beats come out of order (${need.filter(s => stages[s] !== undefined).map(s => `${s}@${stages[s]}`).join(', ')})`);
   // ---- cliffhanger / withheld reveal
   const last = beats.at(-1), lt = last.line.trim(), withheld = last.withheld || last.job === 'cliffhanger' || /[?\u2026\u2014]$|\.\.\.$/.test(lt) || /\b(until|but then|and then|still|yet|waiting|next|behind me|was there|wasn't alone|something)\b/i.test(lt);
   m.cliffhanger = !!withheld; if (!withheld) I('script_cliffhanger', 'the last line closes the story; a withheld reveal or an open threat gives people a reason to watch the next part (set beat.withheld:true if it is intended)');
   // ---- series tag and end card
   m.part = bible.part?.n ?? null; m.end_card = !!bible.end_card;
   if (!bible.part?.n) (gate.pace === 'reel_short' ? I : W)('script_part_tag', 'no "Part N" tag (bible.part = {"n": 1}): series Shorts open with it');
-  if (!bible.end_card) (gate.pace === 'reel_short' ? I : W)('script_end_card', 'no end card (bible.end_card = {"text": "Part 2 soon"}): ask for the next part on the last 2 s');
+  if (!bible.end_card) (gate.pace === 'reel_short' || gate.teaser ? I : W)('script_end_card', 'no end card (bible.end_card = {"text": "Part 2 soon"}): ask for the next part on the last 2 s');
   m.score = Math.max(0, 100 - 20 * errors.length - 5 * warns.length);
   return { ok: !errors.length, errors, warns, infos, metrics: m, score: m.score };
 }

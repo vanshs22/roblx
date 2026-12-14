@@ -34,7 +34,7 @@ export function loadSets(defs, worlds, landmarksByWorld = {}) {
 }
 export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacter(tl, id, t); return [st.pos[0], st.pos[1] + yfrac * tl.characters[id].height_m * st.scale * st.stretch, st.pos[2]]; };
 
-const ANGLES = ['eye', 'low', 'high', 'ots', 'top'], LENSES = ['wide', 'normal', 'long', 'macro'];   // shot words; a numeric lens stays a focal length for the solver, a lens word is carried for the critics only
+const ANGLES = ['eye', 'low', 'high', 'ots', 'top', 'ground'], LENSES = ['wide', 'normal', 'long', 'macro'];   // shot words; a numeric lens stays a focal length for the solver, a lens word is carried for the critics only
 export function compile({ bible, beats, scene, timing }, worldSets) {
   const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [], lamps: [], beds: [], music: scene.music || { mood: 'warm' } };
   tl.posture = {}; tl.propActs = []; tl.hides = []; tl.doors = []; tl.doorShake = []; tl.contacts = []; tl.events = []; tl.ir = scene.beats.map(b => ({ beat: b.beat, ir: b.ir, expect: b.expect }));
@@ -107,7 +107,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   // series tag + end card (bible.part = {n}, bible.end_card = {text, sub?}): "PART N" on the first 3.6 s, the end card on the last 2.4 s
   if (bible.part?.n) tl.hud.push({ kind: 'tag', t0: 0.15, t1: Math.min(3.8, tl.duration), text: `Part ${bible.part.n}` });
   if (bible.end_card) tl.hud.push({ kind: 'endcard', t0: Math.max(0, tl.duration - 2.4), t1: tl.duration, text: bible.end_card.text || `Part ${(bible.part?.n || 1) + 1} soon`, sub: bible.end_card.sub ?? 'Follow for part ' + ((bible.part?.n || 1) + 1) });
-  tl.look = bible.look || null; tl.pace = bible.pace || null; if (scene.worlds) for (const w of tl.worlds) if (scene.worlds[w.id]?.look) w.look = scene.worlds[w.id].look;
+  tl.look = bible.look || null; tl.pace = bible.pace || null; if (scene.worlds) for (const w of tl.worlds) { if (scene.worlds[w.id]?.look) w.look = scene.worlds[w.id].look; if (scene.worlds[w.id]?.rim !== undefined) w.rim = scene.worlds[w.id].rim; }   // rim: multiplier on the mood's back light (it lights the ground around the feet pale blue at full strength)
   // whip blur on the cut INTO a shot flagged whip:true (a cut to a threat): smears the last 3 frames of the old shot and the first 3 of the new one, with a whoosh. dir alternates left/right.
   tl.whips = []; tl.shots.forEach((sh, k) => { if (sh.whip && k > 0) { tl.whips.push({ f: sh.f0, dir: [tl.whips.length % 2 ? -1 : 1, 0], len: 0.11 }); tl.sfx.push({ t: sh.f0 / FPS - 0.08, kind: 'whoosh', gain: 0.8 }); } });
   // shot end frames

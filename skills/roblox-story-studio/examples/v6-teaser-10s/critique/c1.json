@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment",
+   "tier": "warn"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "6 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect",
+   "tier": "warn"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "static_subject",
+   "msg": "me does nothing for 1.3 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 94,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [],
+  "peaks": 2,
+  "pace": "reel_short",
+  "shots": 9,
+  "cuts_per_10s": 7.8,
+  "mean_shot": 1.13,
+  "median_shot": 1.1,
+  "devices": {
+   "snap": 1,
+   "cut": 8
+  },
+  "tagged_share": 0.67,
+  "fx": 2,
+  "snap_punch": 1,
+  "plain_run": 6,
+  "solo_share": 0.56,
+  "unflagged_crowd": 0,
+  "moving_share": 0.89,
+  "waivers": 0
+ }
+}

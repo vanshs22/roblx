@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "file": "../skills/roblox-story-studio/examples/v6-teaser-10s/output/teaser-10s.mp4",
+ "duration_s": 10.2,
+ "audio": {
+  "integrated_lufs": -15.7,
+  "lra": 1.5,
+  "true_peak_dbfs": -1.2
+ },
+ "silent_gaps": [],
+ "black_at": [],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "teaser-10s.mp4 | 30.0 | 10.2 | 8 | 0.95 | 3.92 | 0.26 | 0.26 | 0.11 | 1.21 | 1.72 | 0.47 | 0.539 | 0 | 7 | MOTION GATE PASS"
+ },
+ "tail_rgb": [
+  51.2,
+  51.4,
+  52,
+  52.2,
+  52.2,
+  52.1,
+  52.2,
+  52.1,
+  52.1,
+  52.1
+ ],
+ "fails": []
+}

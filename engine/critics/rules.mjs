@@ -42,9 +42,11 @@ export function resolveGate(planGate, bible = {}, duration = 0) {
   const { profiles, ...base } = planGate;
   // A series part that is not the last one ends on a cliffhanger: the turn and payoff belong to a later part (bible.part = {n, final?}), so they are not required here.
   const series = bible.part?.n && !bible.part.final ? { required_jobs: (base.required_jobs || []).filter(j => ['hook', 'rule', 'want', 'crisis'].includes(j)), tries_min: 0, peaks_min: 1, series: true } : {};
-  return { ...base, ...genre, ...series, pace, bands: P, cuts_per_10s: P.cuts_per_10s_fine, median_shot: P.median_shot_fine_s, hold_warn: P.max_hold_s[1],
+  // A teaser (under 15 s) is a hook, a rule and a cliffhanger: no want/crisis/turn/payoff, and the pace length band does not apply.
+  const teaser = duration > 0 && duration < 15 ? { required_jobs: ['hook', 'rule'], tries_min: 0, peaks_min: 1, teaser: true } : {};
+  return { ...base, ...genre, ...series, ...teaser, pace, bands: P, cuts_per_10s: P.cuts_per_10s_fine, median_shot: P.median_shot_fine_s, hold_warn: P.max_hold_s[1],
     hold_hard: +(2 * bands().global.max_hold_s).toFixed(1),   // twice the longest real hold in any reference (fine pass): always wrong
-    length_s: P.duration_s, hook_s: 3 };
+    length_s: teaser.teaser ? [5, 15] : P.duration_s, hook_s: 3 };
 }
 
 // Reading time for the new things in a shot. One definition for C1 and C3 so they cannot disagree.

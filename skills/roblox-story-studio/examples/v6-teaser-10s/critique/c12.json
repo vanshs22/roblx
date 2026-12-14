@@ -1,0 +1,59 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "NO_NEXT",
+   "msg": "lamplighter's act list ends at 0.90 s, before the shot ends at 1.53 s, and no hold is declared: give lamplighter a next act or write \"hold\"",
+   "t": 0.9
+  },
+  {
+   "shot": "b0s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.53 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 1.53
+  },
+  {
+   "shot": "b0s1",
+   "rule": "NO_NEXT",
+   "msg": "lamplighter's act list ends at 0.90 s, before the shot ends at 2.07 s, and no hold is declared: give lamplighter a next act or write \"hold\"",
+   "t": 1.53
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.10 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 2.07
+  },
+  {
+   "shot": "b1s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.87 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 3.17
+  },
+  {
+   "shot": "b1s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.87 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 4.03
+  },
+  {
+   "shot": "b2s0",
+   "rule": "NO_NEXT",
+   "msg": "juno's act list ends at 7.10 s, before the shot ends at 7.90 s, and no hold is declared: give juno a next act or write \"hold\"",
+   "t": 7.1
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.60 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 7.9
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 9,
+  "acts": 10
+ }
+}

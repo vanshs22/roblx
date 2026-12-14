@@ -26,9 +26,9 @@
    "tile": 4,
    "y": 0.02,
    "wet": {
-    "roughness": 0.26,
-    "darken": 0.6,
-    "env": 1.7
+    "roughness": 0.34,
+    "darken": 0.5,
+    "env": 0.7
    }
   },
   {
@@ -44,9 +44,9 @@
    "y": 0.04,
    "tint": 15328474,
    "wet": {
-    "roughness": 0.26,
-    "darken": 0.6,
-    "env": 1.7
+    "roughness": 0.34,
+    "darken": 0.5,
+    "env": 0.7
    }
   },
   {
@@ -62,9 +62,9 @@
    "y": 0.04,
    "tint": 15328474,
    "wet": {
-    "roughness": 0.26,
-    "darken": 0.6,
-    "env": 1.7
+    "roughness": 0.34,
+    "darken": 0.5,
+    "env": 0.7
    }
   },
   {

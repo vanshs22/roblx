@@ -1,0 +1,21 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Nine o'clock. I watched the first lamp die.",
+  "pad": 0.3
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "I counted. Then the next. Then the next.",
+  "pad": 0.25
+ },
+ {
+  "id": "b2",
+  "job": "button",
+  "line": "Juno gripped my hand. Don't look back, she whispered.",
+  "pad": 0.9,
+  "withheld": true
+ }
+]

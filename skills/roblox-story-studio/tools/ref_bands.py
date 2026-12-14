@@ -216,13 +216,16 @@ def build(refdir):
 
 # ---------------------------------------------------------------- gate
 
-def check(m, prof):
+def check(m, prof, teaser=False):
     """ERROR when a number leaves the profile band, WARN when it is within 5 % of the edge. Returns (errors, warns)."""
     errs, warns = [], []
     for key, label in (("duration_s", "length"), ("cuts_per_10s", "cuts per 10 s"), ("median_shot_s", "median shot")):
         lo, hi = prof[key]
         v = m[key]
         if v < lo or v > hi:
+            if teaser and key == "duration_s" and v < lo:
+                warns.append(f"length {v} s is under the {lo}-{hi} s band: allowed for a teaser (--teaser); every other band still applies")
+                continue
             errs.append(f"{label} {v} is outside the {lo}-{hi} band")
     lo, hi = prof.get("duration_soft_s", prof["duration_s"])
     if prof["duration_s"][0] <= m["duration_s"] < lo or hi < m["duration_s"] <= prof["duration_s"][1]:
@@ -242,14 +245,14 @@ def pick_profile(bands, m, forced=None):
     return "reel_short" if d < 60 else "episode"
 
 
-def gate(videos, forced=None):
+def gate(videos, forced=None, teaser=False):
     bands = json.load(open(DATA))
     bad = 0
     for v in videos:
         m = measure(v, probe=False)
         name = bands["references"].get(os.path.basename(v)[:-4], {}).get("profile") if not forced else forced
         name = name or pick_profile(bands, m)
-        errs, warns = check(m, bands["profiles"][name])
+        errs, warns = check(m, bands["profiles"][name], teaser)
         print(f"{'FAIL' if errs else 'PASS'}  {m['file']}  [{name}]  {m['duration_s']} s  {m['cuts_per_10s']} cuts/10 s (fine {m['cuts_per_10s_fine']})  median {m['median_shot_s']} s  hold {m['max_hold_s']} s")
         for e in errs:
             print("   ERROR", e)
@@ -265,10 +268,11 @@ if __name__ == "__main__":
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--cuts")
     ap.add_argument("--profile")
+    ap.add_argument("--teaser", action="store_true", help="allow a length under the profile band (other bands still apply)")
     a = ap.parse_args()
     if a.cmd == "measure":
         print(json.dumps(measure(a.paths[0], a.cuts), indent=1))
     elif a.cmd == "build":
         build(a.paths[0])
     else:
-        sys.exit(1 if gate(a.paths, a.profile) else 0)
+        sys.exit(1 if gate(a.paths, a.profile, a.teaser) else 0)

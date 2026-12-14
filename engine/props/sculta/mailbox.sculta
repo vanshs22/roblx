@@ -1,0 +1,7 @@
+# roadside mailbox 1.3 m: post, arched box, flag, a little number plate
+units("m")
+post = box(0.09, 0.09, 1.0) | move(0, 0, 0.5) | mat("post", color=(0.4, 0.3, 0.22), roughness=0.9)
+bodyb = box(0.22, 0.46, 0.2) | bevel(top_rim, 0.05, segs=3) | move(0, 0, 1.08) | mat("mailbox", color=(0.1, 0.25, 0.6), metallic=0.6, roughness=0.4)
+flag = box(0.02, 0.1, 0.14) | move(0.12, 0.1, 1.15) | mat("flag", color=(0.9, 0.2, 0.15), roughness=0.5)
+mailbox = post | add(bodyb) | add(flag)
+mailbox

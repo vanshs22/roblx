@@ -34,7 +34,7 @@ if (frz.length) fails.push(`frozen picture at ${frz.join(', ')} s`);
 if (!motion.pass) fails.push('motion gate failed: ' + motion.line);
 if (popBack !== null) fails.push(`FADE_END: picture comes back after the fade to black (last 10 frames mean rgb ${last10.map(v => v.toFixed(0)).join(' ')})`);
 // length: the pace profile (data/reference-bands.json) sets the window, not a constant. reel_short 15-60 s, episode and mystery_calm 60-180 s.
-const bandsJson = JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/reference-bands.json', import.meta.url))), tlj = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'))), pace = tlj.pace || (dur < 60 ? 'reel_short' : 'episode'), [lenLo, lenHi] = bandsJson.profiles[pace].duration_s;
+const bandsJson = JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/reference-bands.json', import.meta.url))), tlj = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'))), pace = tlj.pace || (dur < 60 ? 'reel_short' : 'episode'), [lenLo, lenHi] = dur < 15 ? [5, 15] : bandsJson.profiles[pace].duration_s;   // under 15 s is a teaser
 if (dur < lenLo || dur > lenHi) fails.push(`duration ${dur.toFixed(1)} s outside ${lenLo}..${lenHi} (${pace})`);
 const res = { ok: !fails.length, file: path.relative(process.cwd(), out), duration_s: dur, audio: aud, silent_gaps: sil, black_at: blk, frozen_at: frz, motion, tail_rgb: last10.map(v => +v.toFixed(1)), fails };
 fs.writeFileSync(path.join(dir, 'critique/final.json'), JSON.stringify(res, null, 1));

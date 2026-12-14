@@ -141,7 +141,7 @@ function solveOnce(intent, ctx) {
     const fov = vfovOf(mm);
     for (const off of offsets) {
       const yaw = base + off * D2R, h = [Math.sin(yaw), Math.cos(yaw)];
-      const yc = intent.angle === 'low' ? clamp(0.9, 0.3, eyeY) : intent.angle === 'high' ? Math.max(eyeY + 1.2, topY + 0.8) : clamp(eyeY + (size === 'wide' || size === 'landmark' ? 0 : 0), 0.5, 40);
+      const yc = intent.angle === 'ground' ? clamp(0.45, 0.2, eyeY) : intent.angle === 'low' ? clamp(0.9, 0.3, eyeY) : intent.angle === 'high' ? Math.max(eyeY + 1.2, topY + 0.8) : clamp(eyeY + (size === 'wide' || size === 'landmark' ? 0 : 0), 0.5, 40);
       const dyn = move.kind === 'follow' || move.kind === 'grow';
       if (dyn) {
         const r = followPath(intent, ctx, { yaw, h, yc, fov, mm, size, eyeFollow: intent.angle !== 'low' && intent.angle !== 'high' }, []);

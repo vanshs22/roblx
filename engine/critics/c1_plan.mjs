@@ -38,7 +38,7 @@ export function c1(tl, beats, planGate, banned = [], limits = {}, opts = {}) {
   if (!m.loop_words.length) W('no_loop', 'the last line shares no content word with the hook: a callback or a loop makes people replay and comment');
   const pj = jobs.indexOf('payoff'); if (pj >= 0) { m.payoff_at = +(tl.beats[pj].t0 / D).toFixed(2); if (m.payoff_at < 0.55 || m.payoff_at > 0.92) W('arc', `the payoff starts at ${(m.payoff_at * 100).toFixed(0)} % of the film; twists that work land at 55-90 % (the references: about 70 %)`); }
   const peaks = tl.beats.filter(b => b.peak); m.peaks = peaks.length; if (peaks.length < G.peaks_min) E('story_peaks', `${peaks.length} beats flagged peak (min ${G.peaks_min}): mark the emotional high points so the edit can punch them`);
-  for (const j of G.series ? [] : ['turn', 'payoff']) { const i = jobs.indexOf(j); if (i >= 0 && !tl.beats[i].peak) E('story_peaks', `the "${j}" beat (${i}) must be a peak`); }
+  for (const j of G.series || G.teaser ? [] : ['turn', 'payoff']) { const i = jobs.indexOf(j); if (i >= 0 && !tl.beats[i].peak) E('story_peaks', `the "${j}" beat (${i}) must be a peak`); }
   if (!tl.sfx.some(e => e.t <= G.early_event_s) && !S[0].intent.move?.kind?.startsWith('snap')) E('hook_event', `nothing happens in the first ${G.early_event_s} s (no sound effect, snap or effect): open on an event`);
   // ---------- edit rhythm (bands from the references for this pace profile)
   m.pace = G.pace; m.shots = S.length; m.cuts_per_10s = +((S.length - 1) / D * 10).toFixed(1); m.mean_shot = +(D / S.length).toFixed(2);

@@ -55,7 +55,7 @@ export function c9(tl = {}, bible = {}, scene = {}, G = {}, opts = {}) {
       const def = opts.defs[w?.set], id = w?.set, place = w?.place || def?.place || String(id).split(/[^a-z]+/).map(t => CK.infer[t]).find(Boolean), ck = CK.places[place];
       if (!def || done.has(id + ':' + place)) continue; done.add(id + ':' + place);
       const ps = def.pieces.map(p => { const s = buildSet({ pieces: [p] }, TEX, { landmarks: w.landmarks || {} }); return { p: { ...p, ...(w.landmarks?.[p.id] || {}) }, cols: s.colliders, doors: Object.values(s.points || {}) }; });
-      const n = ps.filter(({ p }) => !SURF.has(p.kind)).length, have = new Set(ps.flatMap(({ p }) => [p.kind, ...(CK.provides[p.kind] || [])]));
+      const n = ps.filter(({ p }) => !SURF.has(p.kind)).length, have = new Set(ps.flatMap(({ p }) => { const k = p.kind === 'glb' ? p.file.replace(/_[a-z]$/, '') : p.kind; return [k, ...(CK.provides[k] || [])]; }));   // a Sculta GLB piece counts as its file name (tree, bush, house, bench...)
       if (!ck) m.skipped.push(`SET_COMPLETE: ${id} has no place type (give scene.worlds.${wid}.place)`); else {
         const miss = ck.required_kinds.filter(g => !g.some(k => have.has(k))), todo = miss.filter(g => !g.every(k => gap.has(k)));
         m.sets[id] = { place, props: n, engine_gaps: miss.filter(g => g.every(k => gap.has(k))).map(g => g.join('|')) };

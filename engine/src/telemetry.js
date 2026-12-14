@@ -26,7 +26,7 @@ export class Telemetry {
     return counts;
   }
   measure(cam, chars) {
-    cam.updateMatrixWorld(); const all = this.pass(cam, chars), out = {}; this.idbuf = this.buf.slice(); this.idcol = this.ids(chars);   // kept for idMap(): passAlone overwrites buf
+    cam.updateMatrixWorld(); const all = this.pass(cam, chars), floorShare = this.floor, out = {};   // the per-character passes below overwrite this.floor (floors are hidden there) this.idbuf = this.buf.slice(); this.idcol = this.ids(chars);   // kept for idMap(): passAlone overwrites buf
     for (const c of chars) {
       const alone = this.passAlone(cam, chars, c.id), b = c.bodyBox(), pts = [];
       for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) pts.push(new THREE.Vector3(x, y, z).project(cam));
@@ -36,7 +36,7 @@ export class Telemetry {
       out[c.id] = { bboxNDC: bb, inFrame: !behind && bb.x0 >= -1 && bb.x1 <= 1 && bb.y0 >= -1 && bb.y1 <= 1, offFrameFraction: offFrac(bb),
         visibleFraction: alone ? all[c.id] / alone : 0, alonePx: alone, headY1, headNDC: { x0: Math.min(...hp.map(p => p.x)), x1: Math.max(...hp.map(p => p.x)), y0: Math.min(...hp.map(p => p.y)), y1: Math.max(...hp.map(p => p.y)) }, headTopM: c.topOfHead(), heightM: c.topOfHead() - c.root.position.y };
     }
-    return out;
+    this.floor = floorShare; return out;
   }
   idMap() { // the last measure()'s occluded ID pass as a top-down label map (byte k = ids[k-1], 0 = no character), base64, for review.mjs
     const { width: w, height: h } = this.rt, ids = Object.keys(this.idcol), key = Object.fromEntries(ids.map((id, k) => [this.idcol[id].join(','), k + 1])), lab = new Uint8Array(w * h);
