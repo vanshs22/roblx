@@ -1,0 +1,305 @@
+{
+ "_source": "Measured from 7 reference videos in reference-videos/ by tools/ref_bands.py (scene threshold 0.3, shots under 0.2 s dropped). A profile band is its members' range widened by 10 %. Seven videos is a small sample: treat the bands as ranges, not laws.",
+ "method": {
+  "scene_threshold": 0.3,
+  "min_shot_s": 0.2,
+  "band_margin": 0.1
+ },
+ "global": {
+  "cuts_per_10s": [
+   3.2,
+   6.6
+  ],
+  "median_shot_s": [
+   1.33,
+   2.4
+  ],
+  "duration_s": [
+   51.5,
+   173.9
+  ],
+  "cuts_per_10s_fine": [
+   4.6,
+   7.4
+  ],
+  "max_hold_s": 6.0,
+  "max_hold_coarse_s": 15.2
+ },
+ "caption": {
+  "row_of_frame": [
+   0.61,
+   0.78
+  ],
+  "row_median": 0.62,
+  "target_row": [
+   0.6,
+   0.72
+  ],
+  "style": "1-3 words at a time, bold sans, heavy black stroke, no box; one key word in colour (yellow most often, orange or red for danger), the rest white",
+  "per_reference_row": {
+   "03acc767": 0.62,
+   "2b674a59": 0.61,
+   "5d1c237d": 0.73,
+   "89c5a9dd": 0.62,
+   "e0610f62": 0.69,
+   "e7ebbb62": 0.78,
+   "e825df4e": 0.62
+  }
+ },
+ "profiles": {
+  "mystery_calm": {
+   "members": [
+    "03acc767",
+    "5d1c237d",
+    "89c5a9dd"
+   ],
+   "n": 3,
+   "duration_s": [
+    60,
+    180
+   ],
+   "cuts_per_10s": [
+    2.9,
+    4.5
+   ],
+   "median_shot_s": [
+    1.69,
+    2.38
+   ],
+   "cuts_per_10s_fine": [
+    4.1,
+    7.3
+   ],
+   "median_shot_fine_s": [
+    1.16,
+    2.27
+   ],
+   "max_hold_s": [
+    0.0,
+    6.6
+   ],
+   "first_shot_s": [
+    0.0,
+    3.6
+   ],
+   "duration_soft_s": [
+    80,
+    180
+   ]
+  },
+  "episode": {
+   "members": [
+    "2b674a59",
+    "e0610f62",
+    "e7ebbb62"
+   ],
+   "n": 3,
+   "duration_s": [
+    60,
+    180
+   ],
+   "cuts_per_10s": [
+    4.4,
+    7.1
+   ],
+   "median_shot_s": [
+    1.17,
+    2.19
+   ],
+   "cuts_per_10s_fine": [
+    5.8,
+    8.0
+   ],
+   "median_shot_fine_s": [
+    1.18,
+    1.65
+   ],
+   "max_hold_s": [
+    0.0,
+    4.3
+   ],
+   "first_shot_s": [
+    0.0,
+    4.3
+   ],
+   "duration_soft_s": [
+    80,
+    180
+   ]
+  },
+  "reel_short": {
+   "members": [
+    "e825df4e"
+   ],
+   "n": 1,
+   "duration_s": [
+    15,
+    60
+   ],
+   "cuts_per_10s": [
+    2.7,
+    7.1
+   ],
+   "median_shot_s": [
+    1.14,
+    2.59
+   ],
+   "cuts_per_10s_fine": [
+    4.0,
+    8.0
+   ],
+   "median_shot_fine_s": [
+    0.9,
+    2.27
+   ],
+   "max_hold_s": [
+    0.0,
+    6.6
+   ],
+   "first_shot_s": [
+    0.0,
+    0.4
+   ],
+   "note": "n=1 reference; pacing band borrowed from all 7",
+   "duration_soft_s": [
+    15,
+    60
+   ]
+  }
+ },
+ "references": {
+  "03acc767": {
+   "file": "03acc767.mp4",
+   "duration_s": 117.8,
+   "shots": 39,
+   "cuts_per_10s": 3.2,
+   "median_shot_s": 2.2,
+   "mean_shot_s": 3.02,
+   "first_shot_s": 2.2,
+   "pct_under_1s": 5,
+   "cuts_per_10s_fine": 4.6,
+   "median_shot_fine_s": 2.1,
+   "max_hold_s": 6.0,
+   "max_hold_coarse_s": 15.1,
+   "caption_row": 0.62,
+   "caption_frames": 0.93,
+   "key_colour_frames": 0.8,
+   "profile": "mystery_calm",
+   "look": "dark moody interior, glowing green eyes as the signature, monster crowd in the street, helicopter searchlight, long holds on faces"
+  },
+  "2b674a59": {
+   "file": "2b674a59.mp4",
+   "duration_s": 173.9,
+   "shots": 115,
+   "cuts_per_10s": 6.6,
+   "median_shot_s": 1.33,
+   "mean_shot_s": 1.51,
+   "first_shot_s": 1.7,
+   "pct_under_1s": 24,
+   "cuts_per_10s_fine": 7.4,
+   "median_shot_fine_s": 1.3,
+   "max_hold_s": 3.6,
+   "max_hold_coarse_s": 6.6,
+   "caption_row": 0.61,
+   "caption_frames": 0.98,
+   "key_colour_frames": 0.98,
+   "profile": "episode",
+   "look": "rain-wet night town, teal sky, warm amber windows and lanterns, wet reflective cobbles, low and tilted camera, depth of field, huge faces for the eerie smile"
+  },
+  "5d1c237d": {
+   "file": "5d1c237d.mp4",
+   "duration_s": 171.0,
+   "shots": 70,
+   "cuts_per_10s": 4.1,
+   "median_shot_s": 1.87,
+   "mean_shot_s": 2.44,
+   "first_shot_s": 3.3,
+   "pct_under_1s": 14,
+   "cuts_per_10s_fine": 6.8,
+   "median_shot_fine_s": 1.33,
+   "max_hold_s": 4.2,
+   "max_hold_coarse_s": 15.2,
+   "caption_row": 0.73,
+   "caption_frames": 0.92,
+   "key_colour_frames": 0.02,
+   "profile": "mystery_calm",
+   "look": "sea scale narrator, flat blue palette, a locker-wall maze as a set piece, one-word captions, 7 s opening hold"
+  },
+  "89c5a9dd": {
+   "file": "89c5a9dd.mp4",
+   "duration_s": 84.8,
+   "shots": 37,
+   "cuts_per_10s": 4.2,
+   "median_shot_s": 1.87,
+   "mean_shot_s": 2.29,
+   "first_shot_s": 3.2,
+   "pct_under_1s": 5,
+   "cuts_per_10s_fine": 5.7,
+   "median_shot_fine_s": 1.67,
+   "max_hold_s": 3.8,
+   "max_hold_coarse_s": 8.6,
+   "caption_row": 0.62,
+   "caption_frames": 0.97,
+   "key_colour_frames": 0.85,
+   "profile": "mystery_calm",
+   "look": "dusk pagoda palette, coloured katana as the colour code, red dread interior, 'Angry pink' naming, snow and rain as mood"
+  },
+  "e0610f62": {
+   "file": "e0610f62.mp4",
+   "duration_s": 124.3,
+   "shots": 54,
+   "cuts_per_10s": 5.0,
+   "median_shot_s": 1.7,
+   "mean_shot_s": 2.28,
+   "first_shot_s": 1.2,
+   "pct_under_1s": 19,
+   "cuts_per_10s_fine": 6.4,
+   "median_shot_fine_s": 1.53,
+   "max_hold_s": 2.9,
+   "max_hold_coarse_s": 12.1,
+   "caption_row": 0.69,
+   "caption_frames": 0.85,
+   "key_colour_frames": 0.95,
+   "profile": "episode",
+   "look": "layered set tours (surface town, bunker, ocean dome, pool, theatre), one hero in a green jacket and red scarf, one-word captions"
+  },
+  "e7ebbb62": {
+   "file": "e7ebbb62.mp4",
+   "duration_s": 118.3,
+   "shots": 57,
+   "cuts_per_10s": 4.9,
+   "median_shot_s": 2.03,
+   "mean_shot_s": 2.07,
+   "first_shot_s": 3.9,
+   "pct_under_1s": 11,
+   "cuts_per_10s_fine": 6.7,
+   "median_shot_fine_s": 1.48,
+   "max_hold_s": 3.9,
+   "max_hold_coarse_s": 6.1,
+   "caption_row": 0.78,
+   "caption_frames": 0.98,
+   "key_colour_frames": 0.93,
+   "profile": "episode",
+   "look": "'Part N' tag on the first shots, diegetic UI (power scan 1,536), spiky white hair as the hero silhouette, big expressive faces"
+  },
+  "e825df4e": {
+   "file": "e825df4e.mp4",
+   "duration_s": 51.5,
+   "shots": 19,
+   "cuts_per_10s": 4.5,
+   "median_shot_s": 2.4,
+   "mean_shot_s": 2.68,
+   "first_shot_s": 0.4,
+   "pct_under_1s": 16,
+   "cuts_per_10s_fine": 6.2,
+   "median_shot_fine_s": 1.07,
+   "max_hold_s": 4.2,
+   "max_hold_coarse_s": 6.4,
+   "caption_row": 0.62,
+   "caption_frames": 0.97,
+   "key_colour_frames": 0.98,
+   "profile": "reel_short",
+   "look": "bright day, comedy sketch, two or three avatars, tiny captions, blank sky inserts (flash cuts under 0.2 s are detector noise)"
+  }
+ }
+}
