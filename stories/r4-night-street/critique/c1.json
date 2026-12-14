@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "wave"
+  ],
+  "payoff_at": 0.79,
+  "peaks": 2,
+  "shots": 30,
+  "cuts_per_10s": 5.6,
+  "mean_shot": 1.77,
+  "devices": {
+   "push": 18,
+   "cut": 8,
+   "recut": 1,
+   "snap": 3
+  },
+  "fx": 4,
+  "snap_punch": 3,
+  "plain_run": 2,
+  "solo_share": 0.8,
+  "unflagged_crowd": 0,
+  "moving_share": 0.83
+ }
+}

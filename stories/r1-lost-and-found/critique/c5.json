@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "kid1 and nina wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  },
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "kid2 and bea wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  },
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "kid3 and bea wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  },
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "kid4 and nina wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  },
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "kid5 and nina wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  }
+ ],
+ "faces": [
+  "determined",
+  "worried",
+  "confused",
+  "thinking",
+  "smile",
+  "neutral",
+  "sad",
+  "scared",
+  "sly",
+  "shock",
+  "happy",
+  "love",
+  "proud"
+ ]
+}

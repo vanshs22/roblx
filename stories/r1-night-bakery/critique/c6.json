@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 18,
+  "words": 150,
+  "first": 17,
+  "last": 16,
+  "abstract": 0,
+  "median": 7,
+  "short_share": 0.22,
+  "callbacks": [
+   "three",
+   "bakery",
+   "light",
+   "burns"
+  ]
+ }
+}

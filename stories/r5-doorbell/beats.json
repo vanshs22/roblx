@@ -1,0 +1,68 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, nobody answers the doorbell before the third ring, and the delivery girl rings only twice.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Ring one, nobody moved. Then ring two, nobody moved. The new family kept the rule exactly.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Tess had ordered a kite and wanted it now, but she could never stand still.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "The clock said two minutes to six. At six, the girl would carry the kite away.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Dad stamped on the floor, loud as a ring. A stamp is not a ring.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Tess phoned the depot and begged. The depot said the girl had done everything right.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Dad tapped a cup with a key for a fake third ring. Clink. The door stayed shut.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Tess fidgeted with the brass bell on the table. Clang.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "turn",
+  "line": "That was ring three. The third ring belongs to the house.",
+  "pad": 1
+ },
+ {
+  "id": "b9",
+  "job": "payoff",
+  "line": "In stepped the girl, who tipped her cap and handed over the kite. She had waited for that bell.",
+  "pad": 1.2
+ },
+ {
+  "id": "b10",
+  "job": "button",
+  "line": "Tess answers the doorbell on the third ring, so fast the house seems to ring itself.",
+  "pad": 1
+ }
+]

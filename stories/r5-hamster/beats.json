@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, the class hamster is elected president every year.",
+  "pad": 0.5
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "All week, Mr. Pike hands out slips with every name on them. Acorn gets every tick.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Zuri wants that crown. She never reads past the first line.",
+  "pad": 0.5
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "This is her last year in Room Four. The final vote is Friday.",
+  "pad": 0.6
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Monday morning, Zuri chalks her name on the board and does star jumps. They clap, then tick.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Tuesday, she hands out flyers with her face on them. They tick before they read.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Wednesday, she wears hamster ears and squeaks her speech. They tick anyway.",
+  "pad": 0.5
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Friday, she finally reads a slip to the bottom. Names run A to Z. Everyone ticks the top box.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Then Mr. Pike flips the list, Z to A. The room ticks the top box, and the crown moves.",
+  "pad": 0.8
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Next October, the class hamster is president again. Its new name is Zzzip.",
+  "pad": 0.8
+ }
+]

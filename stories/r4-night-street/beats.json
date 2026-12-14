@@ -1,0 +1,64 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, the streetlamps only turn on for people who wave at them.",
+  "pad": 0.5,
+  "lead": 1.2
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Pip waves. The lamp glows, quick as a light switch.",
+  "pad": 0.5
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Nora is nine. She will not wave at a pole.",
+  "pad": 0.5
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Tonight the lamps stay dark, and her house is far away.",
+  "pad": 0.3
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "She marches on. Behind her, something tall stands still.",
+  "pad": 0.6
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Next, she glares up at a lamp. The shape beside it turns its head.",
+  "pad": 0.6
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Then she runs. At the last lamp, a small shape lifts one hand.",
+  "pad": 0.6
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "The shape is waving. Neighbours stand at every lamp, waiting to know someone got home safe.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Nora waves, and the lamps flare on, one by one, down the street.",
+  "pad": 0.8,
+  "lead": 0.7
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Gran waits there every night. Nora still will not wave at a pole.",
+  "pad": 1
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "read_time",
+   "msg": "1.2 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b1s4",
+   "rule": "read_time",
+   "msg": "0.9 s is short for 3 new element(s) (reading takes about 1.5 s)"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "read_time",
+   "msg": "0.9 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b4s3",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "read_time",
+   "msg": "0.8 s is short for 2 new element(s) (reading takes about 2.2 s)"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "read_time",
+   "msg": "0.8 s is short for 4 new element(s) (reading takes about 2.9 s)"
+  },
+  {
+   "shot": "b6s4",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "read_time",
+   "msg": "1.5 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "read_time",
+   "msg": "1.2 s is short for 3 new element(s) (reading takes about 1.5 s)"
+  }
+ ],
+ "shots": 54,
+ "frames": 2029
+}

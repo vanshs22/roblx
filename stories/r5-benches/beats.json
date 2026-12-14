@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, every park bench belongs to one person, and Mr. Pell is sitting on the wrong one.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Each bench wears its owner's number. Sit on someone else's, and you carry their bags. For a week.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Mr. Pell only wanted to rest his feet. He never gave up a seat.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Mrs. Quill, the town clerk, strolled over. Her bag was huge.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "He scooted to the next bench. It belonged to Dray. Now he owed two bags.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "He showed his slip. It said forty-one. The register said fourteen, and the register is never wrong.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "He knelt beside the bench. Kneeling is not sitting. Mrs. Quill disagreed. Knees count.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Then he looked closer at the slip. The handwriting was hers.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Behind her stood five neighbors, each holding one bag. Mr. Pell took the sixth.",
+  "pad": 0.8
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Six people have found bench forty-one wrong this year. Mrs. Quill has not lifted a bag since spring.",
+  "pad": 1
+ }
+]

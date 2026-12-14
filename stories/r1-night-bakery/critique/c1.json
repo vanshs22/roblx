@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "plain_cuts",
+   "msg": "4 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "three",
+   "bakery",
+   "light"
+  ],
+  "payoff_at": 0.83,
+  "peaks": 2,
+  "shots": 33,
+  "cuts_per_10s": 5.5,
+  "mean_shot": 1.81,
+  "devices": {
+   "push": 10,
+   "cut": 20,
+   "snap": 3
+  },
+  "fx": 3,
+  "snap_punch": 3,
+  "plain_run": 4,
+  "solo_share": 0.79,
+  "unflagged_crowd": 0,
+  "moving_share": 1
+ }
+}

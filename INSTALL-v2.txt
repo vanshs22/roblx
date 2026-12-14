@@ -1,0 +1,7 @@
+roblox-story-studio v2 (lean zip)
+1. Unzip into a folder. Skill: skills/roblox-story-studio/SKILL.md. Engine: engine/.
+2. cd engine && npm install && node tools/fetch_assets.mjs   (textures and sky; needs internet)
+3. Needs Node 22, ffmpeg and a headless Chrome (PUPPETEER_EXECUTABLE_PATH). The motion gate needs python3 with numpy and opencv-python-headless.
+4. Copy .claude/agents/ and CLAUDE.md into ~/.claude/ so every Claude session uses the agents and the model routing.
+5. Start with skills/roblox-story-studio/SKILL.md, then docs/STATUS.md and docs/REMAINING_FIXES.md.
+Not included: videos, frames, audio, node_modules, downloaded assets.

@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 17,
+  "words": 123,
+  "first": 14,
+  "last": 8,
+  "abstract": 1,
+  "median": 7,
+  "short_share": 0.29,
+  "callbacks": [
+   "waves",
+   "lamps"
+  ]
+ }
+}

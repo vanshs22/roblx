@@ -1,0 +1,46 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 0",
+   "rule": "object_missing",
+   "msg": "the line says \"umbrella\" but set \"street\" has no umbrella / umbrella_open (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"umbrella\"]"
+  },
+  {
+   "shot": "beat 1",
+   "rule": "object_missing",
+   "msg": "the line says \"umbrella\" but set \"street\" has no umbrella / umbrella_open (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"umbrella\"]"
+  },
+  {
+   "shot": "beat 2",
+   "rule": "object_missing",
+   "msg": "the line says \"umbrella\" but set \"street\" has no umbrella / umbrella_open (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"umbrella\"]"
+  },
+  {
+   "shot": "beat 7",
+   "rule": "object_missing",
+   "msg": "the line says \"umbrella\" but set \"bakery_in\" has no umbrella / umbrella_open (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"umbrella\"]"
+  },
+  {
+   "shot": "beat 9",
+   "rule": "object_missing",
+   "msg": "the line says \"umbrella\" but set \"street\" has no umbrella / umbrella_open (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"umbrella\"]"
+  }
+ ],
+ "warns": [],
+ "faces": [
+  "worried",
+  "happy",
+  "smile",
+  "embarrassed",
+  "shock",
+  "neutral",
+  "determined",
+  "sad",
+  "scared",
+  "cry",
+  "surprise",
+  "love",
+  "grin"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 18,
+  "words": 167,
+  "first": 18,
+  "last": 7,
+  "abstract": 1,
+  "median": 9,
+  "short_share": 0.17,
+  "callbacks": [
+   "tower",
+   "minutes",
+   "school",
+   "watch",
+   "eight"
+  ]
+ }
+}

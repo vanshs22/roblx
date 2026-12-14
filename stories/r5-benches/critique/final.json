@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "file": "stories/r5-benches/output/video.mp4",
+ "duration_s": 60.27,
+ "audio": {
+  "integrated_lufs": -15,
+  "lra": 1.7,
+  "true_peak_dbfs": -2.3
+ },
+ "silent_gaps": [],
+ "black_at": [],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "video.mp4 | 30.0 | 60.3 | 46 | 1.6 | 0.98 | 0.48 | 0.67 | 0.15 | 0.73 | 2.96 | 0.32 | 0.527 | 0 | 46 | MOTION GATE PASS"
+ },
+ "fails": []
+}

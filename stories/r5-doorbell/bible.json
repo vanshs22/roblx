@@ -1,0 +1,149 @@
+{
+ "title": "THE THIRD RING",
+ "profile": "warm",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "cast": {
+  "tess": {
+   "name": "Tess",
+   "role": "new kid who ordered a kite and cannot stand still",
+   "height_m": 1.3,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "hoodie",
+     "color": "#1f9d8a"
+    },
+    "pants": {
+     "kind": "jeans",
+     "color": "#2b2f3c"
+    },
+    "hair": {
+     "style": "pigtails",
+     "color": "#5a3a1c"
+    }
+   }
+  },
+  "dad": {
+   "name": "Mr. Voss",
+   "role": "tall careful father who keeps every rule exactly",
+   "height_m": 1.82,
+   "look": {
+    "body": "man",
+    "top": {
+     "kind": "sweater",
+     "color": "#4a4f5c"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#8a7a5a"
+    },
+    "hair": {
+     "style": "swept",
+     "color": "#2a1a12"
+    },
+    "wear": [
+     "glasses",
+     "moustache"
+    ]
+   }
+  },
+  "pia": {
+   "name": "Pia",
+   "role": "delivery girl who rings twice and waits for the house",
+   "height_m": 1.55,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "jacket",
+     "color": "#e8531f"
+    },
+    "pants": {
+     "kind": "plain",
+     "color": "#2b2f3c"
+    },
+    "hair": {
+     "style": "ponytail",
+     "color": "#1b1b1b"
+    },
+    "wear": [
+     [
+      "cap",
+      "#1f3a8a"
+     ],
+     "backpack"
+    ]
+   }
+  }
+ },
+ "props": {
+  "bell": {
+   "kind": "bell",
+   "size_m": 0.24,
+   "start": {
+    "world": [
+     0.1,
+     0.9,
+     0.6
+    ]
+   }
+  },
+  "parcel": {
+   "kind": "box",
+   "size_m": 0.5,
+   "start": {
+    "char": "pia",
+    "socket": "handR"
+   }
+  },
+  "phone": {
+   "kind": "phone",
+   "size_m": 0.2
+  },
+  "cup": {
+   "kind": "cup",
+   "size_m": 0.24
+  },
+  "key": {
+   "kind": "key",
+   "size_m": 0.2
+  },
+  "mbox1": {
+   "kind": "box",
+   "size_m": 0.8,
+   "start": {
+    "world": [
+     -3.6,
+     0.4,
+     -1.2
+    ]
+   }
+  },
+  "mbox2": {
+   "kind": "box",
+   "size_m": 0.7,
+   "start": {
+    "world": [
+     1.9,
+     0.35,
+     -1.7
+    ]
+   }
+  },
+  "mbox3": {
+   "kind": "box",
+   "size_m": 0.6,
+   "start": {
+    "world": [
+     -1.4,
+     0.3,
+     -2.3
+    ]
+   }
+  }
+ },
+ "facts": []
+}

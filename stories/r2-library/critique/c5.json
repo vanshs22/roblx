@@ -1,0 +1,33 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 0",
+   "rule": "place_mismatch",
+   "msg": "the line says \"library\" but this beat is in set \"bakery_in\" (bakery_in, bakery, indoors, shop). Use a library set, move the line, or add ir.not_literal:[\"library\"] if it is a figure of speech"
+  },
+  {
+   "shot": "beat 0",
+   "rule": "place_mismatch",
+   "msg": "the line says \"librarian\" but this beat is in set \"bakery_in\" (bakery_in, bakery, indoors, shop). Use a librarian set, move the line, or add ir.not_literal:[\"librarian\"] if it is a figure of speech"
+  },
+  {
+   "shot": "beat 9",
+   "rule": "place_mismatch",
+   "msg": "the line says \"library\" but this beat is in set \"bakery_in\" (bakery_in, bakery, indoors, shop). Use a library set, move the line, or add ir.not_literal:[\"library\"] if it is a figure of speech"
+  }
+ ],
+ "warns": [],
+ "faces": [
+  "sly",
+  "worried",
+  "smile",
+  "neutral",
+  "sad",
+  "embarrassed",
+  "scared",
+  "determined",
+  "surprise",
+  "sleepy"
+ ]
+}

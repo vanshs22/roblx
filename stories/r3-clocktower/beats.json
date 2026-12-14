@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, the clock tower is always five minutes fast, and nobody is allowed to fix it.",
+  "pad": 0.5
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Mr. Ortiz keeps the key. Every morning he sets his watch to match the tower, and so does everyone else.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Pia, the new girl, is never wrong about the time. She wants it fixed, and she cannot let a mistake go.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Every morning she arrives exactly on time, and every morning the bell has already rung.",
+  "pad": 0.8
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "First, she asked Mr. Ortiz for the key. He smiled, and looked at the gate.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Next, she marched to the tower with a screwdriver. Mr. Ortiz was already there, and he shook his head.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Last, she told the whole school the clock was wrong. Nobody argued. They only kept looking at the gate.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Then old Mrs. Hale came through the gate, leaning on a cane. The tower is not wrong. It is fast for her.",
+  "pad": 0.9
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "She reached the steps as the bell rang, and the whole school cheered. She was on time.",
+  "pad": 0.6
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Mrs. Hale still says the tower is fast. Pia sets her watch five minutes ahead and says nothing.",
+  "pad": 0.8
+ }
+]

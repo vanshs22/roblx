@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, every umbrella is returned before the rain starts.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "At dusk, Pip's umbrella vanishes from its lamp post. By dawn, it is back. The bakery light never goes out.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Wren, the new girl, owned one bent, torn umbrella. She wanted nobody to know.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "One dusk, a tall man in a dark coat lifted it off her lamp post. He carried it in both hands, like something asleep.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "She chased him down Pine Street. He slipped into the bakery. Gone.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "She hid behind the mailbox by the bakery. He tipped his hat. \"Evening, Wren.\"",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "She knocked on the bakery door until dark. Nobody answered.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "At dawn, it opened. Mr. Ortiz, the baker, mends every umbrella in town overnight, so none breaks in the rain.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Her bent rib was straight. The torn edge wore a yellow patch.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now every umbrella in town is returned with a yellow patch, so hers is never alone.",
+  "pad": 0.4
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "sentences": 20,
+  "words": 128,
+  "first": 9,
+  "last": 5,
+  "abstract": 0,
+  "median": 7,
+  "short_share": 0.25,
+  "callbacks": [
+   "homework",
+   "fridays",
+   "ortiz",
+   "under"
+  ]
+ }
+}

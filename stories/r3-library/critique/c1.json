@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s5",
+   "rule": "size_run",
+   "msg": "three face shots in a row ending at b0s5: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b1s2: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b3s1",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b3s1: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b4s3",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b4s3: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b5s6",
+   "rule": "size_run",
+   "msg": "three face shots in a row ending at b5s6: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b9s1: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "8 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "whisper"
+  ],
+  "payoff_at": 0.82,
+  "peaks": 2,
+  "shots": 54,
+  "cuts_per_10s": 8.7,
+  "mean_shot": 1.15,
+  "devices": {
+   "cut": 41,
+   "snap": 5,
+   "push": 8
+  },
+  "fx": 3,
+  "snap_punch": 5,
+  "plain_run": 8,
+  "solo_share": 0.81,
+  "unflagged_crowd": 0,
+  "moving_share": 0.85
+ }
+}

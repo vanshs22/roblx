@@ -1,0 +1,63 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, a man lends umbrellas for free, and every one comes back before the rain starts.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "You take a yellow one. Nobody signs. He just rubs his knee and looks up.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "I was new. I was suspicious. I wanted to catch one person keeping theirs.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Clouds rolled in at dusk. Mister Ames sat down to wait. One gap in his rack was mine.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "I followed a small boy. He ran his umbrella straight back to the rack.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "I watched the baker. She shut her oven early and marched hers back.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "I hid mine in my jacket. Every neighbor walked past me, carrying one.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "His knee hurts in the rain. So the town returns every umbrella open, and holds it over his bench.",
+  "pad": 0.4,
+  "lead": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Rain drummed on a yellow roof. The whole town stood dry around him, sharing soup.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Now I carry the first of the umbrellas back before the rain starts. The seat beside him is mine.",
+  "pad": 1
+ }
+]

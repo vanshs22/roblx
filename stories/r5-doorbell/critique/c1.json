@@ -1,0 +1,41 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b9s0",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b9s0: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "4 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "answer",
+   "doorbell",
+   "third",
+   "ring"
+  ],
+  "payoff_at": 0.8,
+  "peaks": 3,
+  "shots": 37,
+  "cuts_per_10s": 5.8,
+  "mean_shot": 1.71,
+  "devices": {
+   "cut": 21,
+   "push": 10,
+   "snap": 5,
+   "recut": 1
+  },
+  "fx": 4,
+  "snap_punch": 5,
+  "plain_run": 4,
+  "solo_share": 0.86,
+  "unflagged_crowd": 0,
+  "moving_share": 1
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s1",
+   "rule": "repeat_shot",
+   "msg": "b5s1: zuri full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b1s2: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b5s2: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b9s0",
+   "rule": "no_establish",
+   "msg": "b9s0 opens a new place (e) on a full shot: open on a wide so the viewer knows where we are"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "clas",
+   "hamster",
+   "president"
+  ],
+  "payoff_at": 0.78,
+  "peaks": 3,
+  "shots": 40,
+  "cuts_per_10s": 6.9,
+  "mean_shot": 1.45,
+  "devices": {
+   "push": 23,
+   "snap": 12,
+   "cut": 5
+  },
+  "fx": 5,
+  "snap_punch": 12,
+  "plain_run": 2,
+  "solo_share": 0.7,
+  "unflagged_crowd": 0,
+  "moving_share": 0.85
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s1",
+   "rule": "repeat_shot",
+   "msg": "b2s1: pell face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b2s3",
+   "rule": "repeat_shot",
+   "msg": "b2s3: pell face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "repeat_shot",
+   "msg": "b7s1: pell face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b7s2",
+   "rule": "repeat_shot",
+   "msg": "b7s2: pell face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b9s4",
+   "rule": "repeat_shot",
+   "msg": "b9s4: quill full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b4s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b4s2: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "shot": "b8s3",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b8s3: vary the size (wide, medium, close) so the cut means something"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "4 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "thi",
+   "bench",
+   "wrong"
+  ],
+  "payoff_at": 0.79,
+  "peaks": 2,
+  "shots": 48,
+  "cuts_per_10s": 8,
+  "mean_shot": 1.26,
+  "devices": {
+   "push": 19,
+   "cut": 24,
+   "snap": 3,
+   "recut": 2
+  },
+  "fx": 4,
+  "snap_punch": 3,
+  "plain_run": 4,
+  "solo_share": 0.88,
+  "unflagged_crowd": 0,
+  "moving_share": 0.94
+ }
+}

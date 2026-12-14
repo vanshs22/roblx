@@ -1,0 +1,63 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, the school bell never rings on Fridays.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Every Friday, the kids line up in the yard. They tiptoe inside, as if the bell had rung.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "I'm Pia, the new girl. I love bells, and I am terrible at waiting.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "By my third Friday, I was itching to ring something. Even the bakery across the street had no line.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Back in the yard, I asked Ms. Reyes. She said, not on Fridays, and handed me a pencil.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Second, I begged Theo to ring his bike bell. He shook his head. He would not say why.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Third, I hid behind the bench and rang my own brass bell. Every kid spun round and hissed, shh!",
+  "pad": 0.4,
+  "lead": 1.5
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Mr. Dunn runs the bakery. He bakes our bread from three every morning, and Friday is his one day to sleep.",
+  "pad": 0.8
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "So every Friday, all of us tiptoe past the bakery window, holding our breath.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "On Mondays, the bell rings twice, and the second ring is for him.",
+  "pad": 0.8
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "no_short_sentences",
+   "msg": "only 6 % of sentences are 4 words or fewer (spoken shorts use 20-45 %)"
+  }
+ ],
+ "metrics": {
+  "sentences": 18,
+  "words": 164,
+  "first": 10,
+  "last": 13,
+  "abstract": 1,
+  "median": 9,
+  "short_share": 0.06,
+  "callbacks": [
+   "rings",
+   "friday",
+   "tiptoe",
+   "bakery"
+  ]
+ }
+}

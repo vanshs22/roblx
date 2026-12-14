@@ -1,0 +1,1427 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "home": {
+   "set": "home_in",
+   "mood": "interior",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "landmarks": {
+    "clock": {
+     "time": [
+      5,
+      58
+     ]
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "home",
+   "place": {
+    "tess": {
+     "at": [
+      -0.7,
+      1.2
+     ],
+     "rotY": 0
+    },
+    "dad": {
+     "at": [
+      -2,
+      1.3
+     ],
+     "rotY": 0
+    },
+    "pia": {
+     "at": [
+      4.5,
+      7.7
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "living room, front door at the far wall",
+    "purpose": "hook: a family at attention while the bell rings and nobody moves",
+    "chars": [
+     "tess",
+     "dad",
+     "pia"
+    ],
+    "not_literal": [
+     "rings"
+    ]
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "dad",
+     "pose": "proud",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "both",
+     "pose": "clutch",
+     "at": "start"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "t:0.3",
+     "gain": 0.8
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "flinch",
+     "at": "t:0.3"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "dad",
+     "at": "w:answers"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "scared",
+     "at": "w:third"
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "listen",
+     "at": "w:third"
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:delivery"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:rings",
+     "gain": 0.8
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "both",
+     "pose": "behind_back",
+     "at": "w:twice"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "up",
+     "at": "w:twice"
+    },
+    {
+     "act": "face",
+     "who": "pia",
+     "v": "neutral",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess",
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "first frame: two people at attention, the bell dings, Tess flinches, nobody moves",
+     "newPlace": true
+    },
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:answers",
+     "purpose": "Dad swallows and stays put: the rule"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:third",
+     "purpose": "Tess watches the door: the third ring",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:delivery",
+     "purpose": "the delivery girl at the door, seen from behind, pressing the button",
+     "back": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:twice",
+     "purpose": "Tess counts the rings on her fingers: two",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "rule: ring one, ring two, nobody moves; the counter shows 1 then 2",
+    "chars": [
+     "dad",
+     "tess"
+    ],
+    "not_literal": [
+     "moved"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "dad",
+     "at": "start"
+    },
+    {
+     "act": "badge",
+     "label": "TIME",
+     "value": "5:58",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "tess",
+     "at": "w:two"
+    },
+    {
+     "act": "body",
+     "who": "dad",
+     "pose": "listen",
+     "at": "w:new"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "worried",
+     "at": "w:new"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:one",
+     "gain": 0.8
+    },
+    {
+     "act": "badge",
+     "label": "RINGS",
+     "value": "1",
+     "at": "w:one",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:two",
+     "gain": 0.8
+    },
+    {
+     "act": "badge",
+     "label": "RINGS",
+     "value": "2",
+     "at": "w:two",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "down",
+     "at": "w:one"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "smug",
+     "at": "w:exactly"
+    },
+    {
+     "act": "body",
+     "who": "dad",
+     "pose": "tilt",
+     "at": "w:exactly"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "ring one: Dad stands stiff, not a muscle moves"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:two",
+     "purpose": "ring two: Tess holds still too, eyes on the door"
+    },
+    {
+     "subjects": [
+      "dad",
+      "tess"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:new",
+     "purpose": "new in town: moving boxes behind them, both at attention"
+    },
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:exactly",
+     "purpose": "Dad keeps the rule exactly",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "want: the kite now; flaw: she cannot stand still",
+    "chars": [
+     "tess",
+     "dad"
+    ],
+    "not_literal": [
+     "ordered",
+     "stand"
+    ]
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "both",
+     "pose": "clutch",
+     "at": "t:0.3"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "scratch_head",
+     "at": "w:now"
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "tilt",
+     "at": "w:now"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "w:never"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "tess",
+     "at": "w:never"
+    },
+    {
+     "act": "arm",
+     "who": "dad",
+     "side": "R",
+     "pose": "stop",
+     "at": "w:stand"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "annoyed",
+     "at": "w:stand"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Tess wants the kite: eyes on the door",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:now",
+     "purpose": "she fidgets: head tilt, hand on head, a hop"
+    },
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:stand",
+     "purpose": "Dad holds a hand up: stand still"
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "crisis: two minutes left, then the kite goes back",
+    "chars": [
+     "tess",
+     "pia"
+    ],
+    "not_literal": [
+     "said"
+    ]
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "w:girl"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "tess",
+     "at": "w:away"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "scared",
+     "at": "w:away"
+    },
+    {
+     "act": "body",
+     "who": "pia",
+     "pose": "tilt",
+     "at": "w:At"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "dad",
+     "at": "start"
+    },
+    {
+     "act": "badge",
+     "label": "TIME",
+     "value": "5:58",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "both",
+     "pose": "shrug",
+     "at": "w:girl"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "proof: the wall clock above Dad reads 5:58"
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:six",
+     "purpose": "the girl waits at the door with the parcel",
+     "back": true
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:kite",
+     "purpose": "Tess realises the kite will be taken",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "try 1, physical: a stamp for a ring; fails because a stamp is not a ring",
+    "chars": [
+     "dad",
+     "tess",
+     "pia"
+    ],
+    "not_literal": [
+     "loud"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "dad",
+     "at": "w:stamped"
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:stamped",
+     "gain": 0.9
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "angry",
+     "at": "w:stamped"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "confused",
+     "at": "w:loud"
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "tilt",
+     "at": "w:loud"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "embarrassed",
+     "at": "w:stamp"
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "L",
+     "pose": "hold_belly",
+     "at": "w:stamp"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "physical try: Dad stamps on the floor"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:loud",
+     "purpose": "Tess watches the stamp go nowhere",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:stamp",
+     "purpose": "the girl at the door has not moved, hands behind her back",
+     "back": true,
+     "side": -1
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "try 2, social: ask the depot; fails because the girl did it right",
+    "chars": [
+     "tess",
+     "pia"
+    ],
+    "not_literal": [
+     "phoned",
+     "begged"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "phone",
+     "parent": {
+      "char": "tess",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "on_cheek",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "cry",
+     "at": "w:begged"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "tess",
+     "at": "w:begged"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "confused",
+     "at": "w:right"
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "slouch",
+     "at": "w:right"
+    },
+    {
+     "act": "body",
+     "who": "pia",
+     "pose": "listen",
+     "at": "w:girl"
+    },
+    {
+     "act": "prop",
+     "id": "phone",
+     "world": [
+      0.4,
+      0.82,
+      0.5
+     ],
+     "at": "end"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "social try: Tess on the phone to the depot"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:begged",
+     "purpose": "she begs",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:girl",
+     "purpose": "the girl waits patiently, doing everything right",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:right",
+     "purpose": "the depot says she did it right: Tess is stuck",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "try 3, clever: a fake ring; fails because it is not the house bell",
+    "chars": [
+     "dad",
+     "pia"
+    ],
+    "not_literal": [
+     "tapped",
+     "stayed"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "cup",
+     "parent": {
+      "char": "dad",
+      "socket": "handL"
+     },
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "key",
+     "parent": {
+      "char": "dad",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "dad",
+     "side": "both",
+     "pose": "forward",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "sly",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "dad",
+     "pose": "lean_fwd",
+     "at": "w:tapped"
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "L",
+     "pose": "on_cheek",
+     "at": "w:door"
+    },
+    {
+     "act": "emote",
+     "kind": "knock",
+     "who": "dad",
+     "at": "w:Clink"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:Clink",
+     "gain": 0.5
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "sad",
+     "at": "w:door"
+    },
+    {
+     "act": "prop",
+     "id": "cup",
+     "world": [
+      0.2,
+      0.82,
+      0.5
+     ],
+     "at": "end"
+    },
+    {
+     "act": "prop",
+     "id": "key",
+     "world": [
+      -0.2,
+      0.82,
+      0.6
+     ],
+     "at": "end"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "clever try: Dad rigs a fake ring with a cup and a key"
+    },
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Clink",
+     "purpose": "Clink: Dad waits, sure it worked",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:door",
+     "purpose": "the door stays shut and the girl does not move",
+     "back": true,
+     "side": 1
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room, by the table",
+    "purpose": "turn: fidgeting, Tess rings the brass bell",
+    "chars": [
+     "tess"
+    ],
+    "not_literal": [
+     "fidgeted"
+    ]
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "event",
+     "ev": "pickup",
+     "at": "w:fidgeted",
+     "who": "tess",
+     "prop": "bell",
+     "shots": false
+    },
+    {
+     "act": "sfx",
+     "kind": "bell",
+     "at": "w:Clang",
+     "gain": 1
+    },
+    {
+     "act": "flash",
+     "at": "w:Clang",
+     "dur": 0.25,
+     "alpha": 0.6
+    },
+    {
+     "act": "shake",
+     "at": "w:Clang",
+     "dur": 0.4,
+     "amp": 0.012
+    },
+    {
+     "act": "badge",
+     "label": "RINGS",
+     "value": "3",
+     "at": "w:Clang",
+     "x": 0.5,
+     "y": 0.058
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "surprise",
+     "at": "w:Clang"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Tess fidgets by the table; the brass bell is at her side",
+     "profile": true
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Clang",
+     "purpose": "Clang: the bell in her hand rings",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 8,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "turn: ring three was the house, not the visitor",
+    "chars": [
+     "dad",
+     "tess",
+     "pia"
+    ],
+    "not_literal": [
+     "belongs"
+    ]
+   },
+   "do": [
+    {
+     "act": "turn",
+     "who": "tess",
+     "to": 0,
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "up",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "shock",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "dad",
+     "at": "w:ring"
+    },
+    {
+     "act": "vignette",
+     "at": "w:third",
+     "dur": 0.8,
+     "alpha": 0.4
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "proud",
+     "at": "w:third"
+    },
+    {
+     "act": "body",
+     "who": "tess",
+     "pose": "proud",
+     "at": "w:belongs"
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:house"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "dad"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Dad understands: the third ring is the house",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:third",
+     "purpose": "Tess holds up the bell: it was always hers to ring"
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:house",
+     "purpose": "the girl at the door reaches for the handle: she was waiting for the bell",
+     "back": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 9,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "payoff: Pia crosses the room and hands the parcel to Tess",
+    "chars": [
+     "pia",
+     "tess",
+     "dad"
+    ],
+    "not_literal": [
+     "waited"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "bell",
+     "world": [
+      0.1,
+      0.9,
+      0.6
+     ],
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "tess",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "surprise",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "pia",
+     "to": [
+      0.8,
+      1.6
+     ],
+     "at": "start",
+     "speed": 2.8
+    },
+    {
+     "act": "turn",
+     "who": "pia",
+     "to": "toward:tess",
+     "at": "w:had"
+    },
+    {
+     "act": "arm",
+     "who": "pia",
+     "side": "R",
+     "pose": "salute",
+     "at": "w:tipped"
+    },
+    {
+     "act": "face",
+     "who": "pia",
+     "v": "smile",
+     "at": "w:tipped"
+    },
+    {
+     "act": "prop",
+     "id": "parcel",
+     "parent": {
+      "char": "tess",
+      "socket": "handR"
+     },
+     "at": "w:kite"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "happy",
+     "at": "w:kite"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "both",
+     "pose": "hold_out",
+     "at": "w:kite"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "smile",
+     "at": "w:kite"
+    },
+    {
+     "act": "flash",
+     "at": "w:kite",
+     "dur": 0.2,
+     "alpha": 0.4
+    },
+    {
+     "act": "face",
+     "who": "pia",
+     "v": "proud",
+     "at": "w:waited"
+    },
+    {
+     "act": "body",
+     "who": "pia",
+     "pose": "proud",
+     "at": "w:waited"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the girl crosses the room toward the family",
+     "profile": true,
+     "move": {
+      "kind": "follow"
+     }
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "face",
+     "angle": "low",
+     "at": "w:tipped",
+     "purpose": "the girl tips her cap",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "tess",
+      "pia"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:kite",
+     "purpose": "the hand-over: Tess takes the kite from the girl",
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "pia"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:waited",
+     "purpose": "Pia, who waited for the bell all along",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 10,
+   "world": "home",
+   "place": {},
+   "ir": {
+    "loc": "living room",
+    "purpose": "button: the hook framing again, Tess ready with the bell",
+    "chars": [
+     "tess",
+     "dad"
+    ],
+    "not_literal": [
+     "seems",
+     "ring"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "parcel",
+     "world": [
+      0.7,
+      1.05,
+      0.5
+     ],
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "bell",
+     "parent": {
+      "char": "tess",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "tess",
+     "side": "R",
+     "pose": "up",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "tess",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "dad",
+     "v": "proud",
+     "at": "start"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "t:0.3",
+     "gain": 0.8
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "tess",
+     "at": "t:0.4"
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "t:0.9",
+     "gain": 0.8
+    },
+    {
+     "act": "sfx",
+     "kind": "bell",
+     "at": "t:1.5",
+     "gain": 0.9
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "tess",
+     "at": "w:fast"
+    },
+    {
+     "act": "fade",
+     "at": "end",
+     "dur": 1
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "tess",
+      "dad"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the hook framing again, but Tess is ready with the bell"
+    },
+    {
+     "subjects": [
+      "tess"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:fast",
+     "purpose": "Tess grins: she is first to the bell",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "tess",
+      "dad"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:house",
+     "purpose": "end on the room, still",
+     "hold": true
+    }
+   ]
+  }
+ ]
+}

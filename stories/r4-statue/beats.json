@@ -1,0 +1,62 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In this town, everyone must say good morning to the statue, and the statue says it back.",
+  "pad": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Kids say it. Bakers say it. Each leaves a cookie on the step, and by lunch every cookie is gone.",
+  "pad": 0.4
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Milo, new in town, is certain statues cannot talk. He means to catch the fake.",
+  "pad": 0.4
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Monday, he walks past without a word. The whole park freezes. Nobody moves until he says it.",
+  "pad": 0.4
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "Tuesday, he checks the plinth for a speaker. \"Good morning,\" says the statue. Only stone.",
+  "pad": 0.4
+ },
+ {
+  "id": "b5",
+  "job": "try",
+  "line": "Wednesday, he asks it the time. \"Good morning,\" says the statue, and coughs.",
+  "pad": 0.4
+ },
+ {
+  "id": "b6",
+  "job": "try",
+  "line": "Thursday, he circles the plinth, but the whole town steps into his path, smiling.",
+  "pad": 0.4
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "Friday, at sunrise, he slips round the plinth. There stands Victor, the old crossing guard, holding every cookie.",
+  "pad": 0.4
+ },
+ {
+  "id": "b8",
+  "job": "payoff",
+  "line": "Forty years he crossed the town's kids. Now his legs are slow, so the town brings him the mornings.",
+  "pad": 0.4
+ },
+ {
+  "id": "b9",
+  "job": "button",
+  "line": "Saturday, Milo says good morning first, and the statue answers with his name.",
+  "pad": 0.4
+ }
+]

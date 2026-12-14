@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b6s4",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b6s4: vary the size (wide, medium, close) so the cut means something"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "five",
+   "minute",
+   "fast"
+  ],
+  "payoff_at": 0.84,
+  "peaks": 2,
+  "shots": 41,
+  "cuts_per_10s": 6,
+  "mean_shot": 1.66,
+  "devices": {
+   "push": 30,
+   "cut": 7,
+   "punch": 1,
+   "recut": 1,
+   "snap": 2
+  },
+  "fx": 3,
+  "snap_punch": 3,
+  "plain_run": 2,
+  "solo_share": 0.61,
+  "unflagged_crowd": 0,
+  "moving_share": 0.9
+ }
+}

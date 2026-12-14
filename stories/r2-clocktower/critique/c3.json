@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b6s3",
+   "rule": "read_time",
+   "msg": "0.8 s is short for 2 new element(s) (reading takes about 1.2 s)"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "read_time",
+   "msg": "0.8 s is short for 2 new element(s) (reading takes about 2.2 s)"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  }
+ ],
+ "shots": 41,
+ "frames": 2045
+}

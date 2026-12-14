@@ -3,6 +3,12 @@
  "mood": "day",
  "pieces": [
   {
+   "kind": "skyline",
+   "hills": true,
+   "trees": 170,
+   "seed": 3
+  },
+  {
    "kind": "ground",
    "tex": "tex_grass",
    "rect": [
@@ -395,5 +401,10 @@
     30
    ]
   }
+ ],
+ "tags": [
+  "park",
+  "pond",
+  "outdoors"
  ]
 }

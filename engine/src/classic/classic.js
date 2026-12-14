@@ -326,7 +326,7 @@ export const WEAR = {
   hand: IN_HAND,
 }
 export const WEARABLES = Object.values(WEAR).flat()
-export const CLASSIC_FACES = ['neutral', 'smile', 'smirk', 'frown', 'sad', 'angry', 'determined', 'oh', 'talk', 'scream', 'shout', 'scared', 'freezing', 'cry', 'glasses', 'happy', 'sleep', 'grin', 'cute', 'wink', 'love', 'cool', 'worried', 'teeth', 'dizzy', 'epic', 'laugh', 'squint', 'bored', 'cat', 'tongue', 'stare', 'star', 'spiral', 'fang', 'lash', 'buck', 'shy', 'sharp', 'fangs', 'xd', 'shock', 'sweat', 'tear', 'shine', 'mad', 'blank']
+export const CLASSIC_FACES = ['neutral', 'smile', 'smirk', 'think', 'frown', 'sad', 'angry', 'determined', 'oh', 'talk', 'scream', 'shout', 'scared', 'freezing', 'cry', 'glasses', 'happy', 'sleep', 'grin', 'cute', 'wink', 'love', 'cool', 'worried', 'teeth', 'dizzy', 'epic', 'laugh', 'squint', 'bored', 'cat', 'tongue', 'stare', 'star', 'spiral', 'fang', 'lash', 'buck', 'shy', 'sharp', 'fangs', 'xd', 'shock', 'sweat', 'tear', 'shine', 'mad', 'blank']
 const INK = [10, 8, 6], WHITE = [255, 255, 255], CYAN = [53, 214, 245], ICE = [200, 246, 255], PINK = [222, 106, 168], TONGUE = [240, 138, 160], BLUSH = [240, 130, 140]
 
 /** A tiny pixel canvas: shapes are filled pixel by pixel, in stud coordinates. Colour null erases back to skin. */
@@ -378,8 +378,14 @@ function drawFace(P, name, talk) {
     P.poly(pts.slice(0, 13).map(([x, y]) => [x * 0.8, y - 0.045]).concat(pts.slice(0, 13).reverse().map(([x, y]) => [x * 0.72, y - 0.09])), WHITE)
   }
   switch (name) {
-    case 'smile': eyes(); P.curve([-0.18, -0.27], [0, -0.4], [0.18, -0.27], 0.022, INK); break
-    case 'smirk': eyes(); P.curve([-0.21, -0.33], [0, -0.4], [0.23, -0.28], 0.022, INK); break
+    case 'smile': both((s) => P.curve([s * 0.27, 0.1], [s * 0.165, 0.27], [s * 0.06, 0.1], 0.03, INK)); P.curve([-0.24, -0.25], [0, -0.48], [0.24, -0.25], 0.028, INK); both((s) => P.ellipse(s * 0.29, -0.2, 0.05, 0.035, BLUSH)); break   // happy closed-arc eyes, a wide smile, rosy cheeks
+    case 'smirk':   // half-lidded eyes, one brow up and one down, and a big lopsided grin with a dimple: reads as smug or sly at phone size
+      eyes(0.066, 0.085, 0.085); both((s) => P.line([[s * 0.1, 0.17], [s * 0.26, 0.17]], 0.03, INK))
+      P.line([[-0.27, 0.27], [-0.1, 0.3]], 0.024, INK); P.curve([0.1, 0.33], [0.2, 0.4], [0.28, 0.33], 0.024, INK)
+      P.curve([-0.2, -0.3], [0.02, -0.42], [0.27, -0.2], 0.026, INK); P.line([[0.27, -0.2], [0.3, -0.14]], 0.022, INK); break
+    case 'think':   // eyes glance up and to the side, one brow raised, a small crooked mouth
+      both((s) => P.ellipse(s * E + 0.05, EY + 0.05, 0.066, 0.135, INK)); P.line([[-0.28, 0.33], [-0.1, 0.31]], 0.022, INK); P.curve([0.12, 0.34], [0.22, 0.44], [0.32, 0.36], 0.022, INK)
+      P.curve([-0.08, -0.31], [0.06, -0.29], [0.2, -0.36], 0.024, INK); break
     case 'frown': eyes(0.055, 0.1, 0.08); both((s) => P.curve([s * 0.26, 0.2], [s * 0.18, 0.25], [s * 0.09, 0.235], 0.014, INK)); P.curve([-0.14, -0.34], [0, -0.325], [0.14, -0.34], 0.02, INK); break
     case 'sad': eyes(0.055, 0.1, 0.08); both((s) => P.curve([s * 0.27, 0.19], [s * 0.18, 0.25], [s * 0.08, 0.25], 0.016, INK)); P.curve([-0.15, -0.37], [0, -0.28], [0.15, -0.37], 0.022, INK); break
     case 'angry': // the brows cut the tops of the eyes flat
@@ -729,7 +735,7 @@ export function Classic(o) {
     cowboy: (c = '#a9794a', band = '#5d381a') => { const g = new T.Group(), brim = cyl(1.3, 1.3, 0.08, c), top = cyl(0.52, 0.68, 0.7, c), b = cyl(0.69, 0.69, 0.12, band); brim.position.y = 0.6; brim.scale.z = 0.8; top.position.y = 0.96; b.position.y = 0.7; g.add(brim, top, b); return g },
     beanie: (c = '#2f7de8') => { const g = new T.Group(), dome = new T.Mesh(new T.SphereGeometry(0.69, 28, 14, 0, 6.283, 0, 1.571), gm(c, 0.9)); dome.position.y = 0.3; dome.castShadow = true; const cuff = cyl(0.7, 0.7, 0.22, c); cuff.position.y = 0.36; const pom = new T.Mesh(new T.SphereGeometry(0.2, 14, 10), gm('#ffffff', 0.9)); pom.position.y = 1.02; g.add(dome, cuff, pom); return g },
     crown: (c = '#f2c230') => { const g = new T.Group(), ring = cyl(0.6, 0.6, 0.3, c); ring.position.y = 0.72; g.add(ring); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283, p = new T.Mesh(new T.ConeGeometry(0.14, 0.34, 4), gm(c)); p.position.set(Math.sin(a) * 0.5, 1.02, Math.cos(a) * 0.5); g.add(p) } return g },
-    glasses: (c = '#f2c230', lens = '#ffe9a0') => { const g = new T.Group(); for (const sx of [-1, 1]) { const rim = new T.Mesh(new T.TorusGeometry(0.2, 0.035, 8, 24), gm(c, 0.3)), l = new T.Mesh(new T.CircleGeometry(0.19, 24), new T.MeshBasicMaterial({ color: lens })); rim.position.set(sx * 0.25, 0.14, 0.64); l.position.set(sx * 0.25, 0.14, 0.635); g.add(rim, l) } const br = blk(0.14, 0.04, 0.04, c); br.position.set(0, 0.16, 0.64); g.add(br); return g },
+    glasses: (c = '#f2c230', lens = '#ffe9a0') => { const g = new T.Group(); for (const sx of [-1, 1]) { const rim = new T.Mesh(new T.TorusGeometry(0.2, 0.035, 8, 24), gm(c, 0.3)), l = new T.Mesh(new T.CircleGeometry(0.19, 24), new T.MeshBasicMaterial({ color: lens, transparent: true, opacity: 0.18, depthWrite: false })); rim.position.set(sx * 0.25, 0.14, 0.64); l.position.set(sx * 0.25, 0.14, 0.635); g.add(rim, l) } const br = blk(0.14, 0.04, 0.04, c); br.position.set(0, 0.16, 0.64); g.add(br); return g },
     shades: (c = '#16161c') => { const g = new T.Group(), gl = new T.MeshPhysicalMaterial({ color: c, roughness: 0.12, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 })   // real sunglasses: two glossy lenses, a top bar, a bridge
       for (const sx of [-1, 1]) { const l = new T.Mesh(new RoundedBoxGeometry(0.44, 0.27, 0.05, 3, 0.1), gl); l.position.set(sx * 0.26, 0.12, 0.66); l.rotation.y = sx * 0.12; l.castShadow = true; g.add(l) }
       const top = blk(1.08, 0.06, 0.06, c); top.position.set(0, 0.26, 0.66); const br = blk(0.12, 0.05, 0.05, c); br.position.set(0, 0.17, 0.67); g.add(top, br); return g },
@@ -824,7 +830,7 @@ export function Classic(o) {
       if (ON_BODY.includes(kind)) { g.scale.set(TW / 2, 1, TD); body.add(g) } else if (kind === 'bracelet') parts.armL.add(g); else if (IN_HAND.includes(kind)) { g.scale.setScalar(1.5); g.position.set(0, -0.9, 0.5); g.rotation.x = Math.PI / 2; parts.armR.add(g) } else { g.position.y = 0.56; neck.add(g) }
       return g },
     root, parts, name: o.name ?? 'someone', standing: true, airborne: false, allow: [], face: null,
-    setFace(name) { const n = faceFor(C.identity ?? 'classic', name); if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
+    setFace(name) { const n = globalThis.FK_FACEPACK?.cat ? faceFor(C.identity ?? 'classic', name) : name;   /* no face pack: the drawn faces by plain name (a pair name would fall back to neutral) */ if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
     /** eyes shut for a moment (the acting layer blinks everyone on their own rhythm) */
     blink(on) { if (on !== blinkOn) { blinkOn = on; show() } },
     /**

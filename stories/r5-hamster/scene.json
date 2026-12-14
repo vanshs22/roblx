@@ -1,0 +1,2361 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "a": {
+   "set": "classroom",
+   "mood": "interior_day",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "landmarks": {
+    "board": {
+     "text": "ACORN",
+     "y": 1.55
+    }
+   }
+  },
+  "b": {
+   "set": "classroom",
+   "mood": "interior_day",
+   "origin": [
+    500,
+    0,
+    0
+   ],
+   "landmarks": {
+    "board": {
+     "text": "ZURI",
+     "y": 1.55
+    }
+   }
+  },
+  "c": {
+   "set": "classroom",
+   "mood": "interior_day",
+   "origin": [
+    1000,
+    0,
+    0
+   ],
+   "landmarks": {
+    "board": {
+     "text": "A TO Z",
+     "y": 1.55
+    }
+   }
+  },
+  "d": {
+   "set": "classroom",
+   "mood": "interior_day",
+   "origin": [
+    1500,
+    0,
+    0
+   ],
+   "landmarks": {
+    "board": {
+     "text": "Z TO A",
+     "y": 1.55
+    }
+   }
+  },
+  "e": {
+   "set": "classroom",
+   "mood": "interior_day",
+   "origin": [
+    2000,
+    0,
+    0
+   ],
+   "landmarks": {
+    "board": {
+     "text": "ZZZIP",
+     "y": 1.55
+    }
+   }
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "a",
+   "place": {
+    "acorn": {
+     "at": [
+      0,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "pike": {
+     "at": [
+      -3.2,
+      -3.9
+     ],
+     "face": "toward:acorn"
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "hook: a crowned hamster is cheered by the class",
+    "chars": [
+     "acorn"
+    ],
+    "not_literal": [
+     "town"
+    ]
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "proud",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "acorn",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "neutral",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "both",
+     "pose": "behind_back",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "kid1",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid3",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "smug",
+     "at": "w:year"
+    },
+    {
+     "act": "body",
+     "who": "acorn",
+     "pose": "tilt",
+     "at": "w:year"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:elected",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "frame 1: the strange thing on a person, a crowned hamster with the class around it",
+     "foreground": [
+      "kid1",
+      "kid4"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "acorn",
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:hamster",
+     "purpose": "the whole class cheers a hamster; the room says where we are",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "acorn",
+      "kid2",
+      "kid3"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:president",
+     "purpose": "the board names the winner: ACORN, above the crowned hamster and two pupils",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid2",
+      "kid3"
+     ],
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:year",
+     "purpose": "it sits unbothered: it does this every year",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "a",
+   "place": {
+    "acorn": {
+     "at": [
+      0,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "pike": {
+     "at": [
+      -3.2,
+      -3.9
+     ],
+     "face": "toward:kid1"
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "rule: slips are handed out, everyone ticks, the hamster gets every tick",
+    "chars": [
+     "pike",
+     "acorn"
+    ],
+    "not_literal": [
+     "hands"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "slips",
+     "parent": {
+      "char": "pike",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:hands"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "neutral",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "pike",
+     "pose": "tilt",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "pike",
+     "pose": "lean_fwd",
+     "at": "w:slips"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "smile",
+     "at": "w:name"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:every"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:slips"
+    },
+    {
+     "act": "body",
+     "who": "kid2",
+     "pose": "tilt",
+     "at": "w:name"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "smile",
+     "at": "w:name"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "smug",
+     "at": "w:Acorn"
+    },
+    {
+     "act": "body",
+     "who": "acorn",
+     "pose": "proud",
+     "at": "w:gets"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "acorn",
+     "at": "w:every#2"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pike"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Mr. Pike holds out the slips: the rule starts with a hand",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "pike",
+      "kid2"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:slips",
+     "purpose": "a pupil takes a slip: the ticking is real, kids are doing it",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Acorn",
+     "purpose": "the hamster sits crowned while the pupils tick: it gets every tick",
+     "move": false
+    },
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:every#2",
+     "purpose": "every tick: the hamster nods",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "a",
+   "place": {
+    "zuri": {
+     "at": [
+      -2.6,
+      -3
+     ],
+     "face": "toward:acorn"
+    },
+    "acorn": {
+     "at": [
+      0,
+      -3.5
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "want and flaw: she stares at the crown; she skims a slip and shrugs",
+    "chars": [
+     "zuri"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "slips",
+     "parent": {
+      "char": "zuri",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "L",
+     "pose": "reach_up",
+     "at": "w:wants"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "lean_fwd",
+     "at": "w:wants"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "smug",
+     "at": "w:crown"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "acorn",
+     "at": "w:crown"
+    },
+    {
+     "act": "body",
+     "who": "acorn",
+     "pose": "proud",
+     "at": "w:She"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "bored",
+     "at": "w:never"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "look_down",
+     "at": "w:never"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "zuri",
+     "at": "w:first"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Zuri reaches for the crown across the room",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:crown",
+     "purpose": "the crown on the hamster: what she wants"
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:reads",
+     "purpose": "she skims the slip and shakes her head: she never reads past the first line",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "a",
+   "place": {
+    "zuri": {
+     "at": [
+      -2.6,
+      -3
+     ],
+     "face": "toward:acorn"
+    },
+    "acorn": {
+     "at": [
+      0,
+      -3.5
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "crisis: last chance, deadline Friday",
+    "chars": [
+     "zuri"
+    ]
+   },
+   "do": [
+    {
+     "act": "turn",
+     "who": "zuri",
+     "to": 0,
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "both",
+     "pose": "hold_belly",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "zuri",
+     "at": "w:is"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "slouch",
+     "at": "w:Room"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "look_down",
+     "at": "w:vote"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "scared",
+     "at": "w:Friday"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "stagger",
+     "at": "w:Friday"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she is small and her time is running out",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Room",
+     "purpose": "wide: Zuri small and alone in the front of the room, time is short",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Friday",
+     "purpose": "Friday lands on her face",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "b",
+   "place": {
+    "zuri": {
+     "at": [
+      -0.5,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "acorn": {
+     "at": [
+      0.95,
+      -3.2
+     ],
+     "rotY": 0
+    },
+    "pike": {
+     "at": [
+      -1.2,
+      -4
+     ],
+     "face": "toward:zuri"
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom, board with her name",
+    "purpose": "try 1 (physical): star jumps, applause, but the ticks go to Acorn",
+    "chars": [
+     "zuri"
+    ],
+    "not_literal": [
+     "chalks"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "R",
+     "pose": "reach_up",
+     "at": "w:morning"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "proud",
+     "at": "w:Zuri"
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "zuri",
+     "at": "w:star"
+    },
+    {
+     "act": "face",
+     "who": "kid1",
+     "v": "happy",
+     "at": "w:clap"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:clap"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "happy",
+     "at": "w:clap"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:clap"
+    },
+    {
+     "act": "face",
+     "who": "kid3",
+     "v": "happy",
+     "at": "w:clap"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:clap"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "happy",
+     "at": "w:clap"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:clap"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "smug",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "confused",
+     "at": "w:tick"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "zuri",
+     "at": "w:tick"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zuri",
+      "acorn",
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "new place: the same room, her name on the board, she is in front of everyone",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:chalks",
+     "purpose": "she chalks her name, then jumps in front of it",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zuri",
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:clap",
+     "purpose": "they clap: the whole class around her",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:tick",
+     "purpose": "they clap, then tick: her face falls",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "b",
+   "place": {
+    "zuri": {
+     "at": [
+      -0.5,
+      -3.5
+     ],
+     "face": "toward:kid4"
+    },
+    "acorn": {
+     "at": [
+      0.95,
+      -3.2
+     ],
+     "rotY": 0
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "try 2 (social): flyers, kids tick before reading (clue 2)",
+    "chars": [
+     "zuri"
+    ],
+    "not_literal": [
+     "hands"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "flyers",
+     "parent": {
+      "char": "zuri",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:hands"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "lean_fwd",
+     "at": "w:hands"
+    },
+    {
+     "act": "prop",
+     "id": "flyers",
+     "parent": {
+      "char": "kid4",
+      "socket": "handR"
+     },
+     "at": "w:face"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "zuri",
+     "at": "w:with"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "neutral",
+     "at": "w:flyers"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "body",
+     "who": "kid3",
+     "pose": "look_down",
+     "at": "w:tick"
+    },
+    {
+     "act": "body",
+     "who": "kid4",
+     "pose": "look_down",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "confused",
+     "at": "w:before"
+    },
+    {
+     "act": "emote",
+     "kind": "think",
+     "who": "zuri",
+     "at": "w:before"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she holds out a flyer",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:flyers",
+     "purpose": "her flyer in a pupil's hand, her face on the paper",
+     "foreground": [
+      "kid4"
+     ],
+     "back": false,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "kid3",
+      "kid4"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:tick",
+     "purpose": "two pupils tick without looking up",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:before",
+     "purpose": "before they read: she sees it",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "b",
+   "place": {
+    "zd": {
+     "at": [
+      -0.5,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "acorn": {
+     "at": [
+      0.95,
+      -3.2
+     ],
+     "rotY": 0
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom",
+    "purpose": "try 3 (clever): disguise as the hamster; the ticks still go to the hamster",
+    "chars": [
+     "zd"
+    ],
+    "not_literal": [
+     "squeaks",
+     "wears"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zd",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "zd",
+     "pose": "proud",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zd",
+     "side": "R",
+     "pose": "fist_up",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "hop",
+     "who": "zd",
+     "at": "w:squeaks"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "w:squeaks",
+     "gain": 0.5
+    },
+    {
+     "act": "face",
+     "who": "kid1",
+     "v": "neutral",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "neutral",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "kid3",
+     "v": "neutral",
+     "at": "w:tick"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "neutral",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:tick"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:anyway"
+    },
+    {
+     "act": "face",
+     "who": "zd",
+     "v": "sad",
+     "at": "w:anyway"
+    },
+    {
+     "act": "body",
+     "who": "zd",
+     "pose": "slouch",
+     "at": "w:anyway"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zd"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she in hamster ears, standing proud like the hamster",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zd"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:ears",
+     "purpose": "ears on her head, a serious face: the clever plan",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "zd",
+      "acorn",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:speech",
+     "purpose": "the real hamster beside the fake one",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid3",
+      "kid4"
+     ],
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zd"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:anyway",
+     "purpose": "they tick anyway: her ears droop",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "c",
+   "place": {
+    "zuri": {
+     "at": [
+      -0.5,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "acorn": {
+     "at": [
+      0.95,
+      -3.2
+     ],
+     "rotY": 0
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom, board reads A TO Z",
+    "purpose": "turn: the slip lists names A to Z, everyone ticks the first box",
+    "chars": [
+     "zuri"
+    ],
+    "not_literal": [
+     "running",
+     "run",
+     "ticks"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "slips",
+     "parent": {
+      "char": "zuri",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "confused",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "look_down",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "R",
+     "pose": "forward",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "tilt",
+     "at": "w:reads"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "worried",
+     "at": "w:slip"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "shock",
+     "at": "w:Z"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "zuri",
+     "at": "w:Z"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "R",
+     "pose": "point",
+     "at": "w:box"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Everyone"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Everyone"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Everyone"
+    },
+    {
+     "act": "flash",
+     "at": "w:Z",
+     "dur": 0.25,
+     "alpha": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:Z",
+     "dur": 0.4,
+     "amp": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:Z",
+     "gain": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "zuri",
+      "acorn"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "new place: the board now reads A TO Z behind Zuri; people small in front of it",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:she",
+     "purpose": "she holds the slip close and reads",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:reads",
+     "purpose": "her eyes go down the slip",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Names",
+     "purpose": "proof: the board says A TO Z, big, with Zuri beside it",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Z",
+     "purpose": "the realisation lands: her own name is last",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zuri"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Everyone",
+     "purpose": "she points at the top box while the class keeps ticking",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 8,
+   "world": "d",
+   "place": {
+    "zuri": {
+     "at": [
+      -0.5,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "acorn": {
+     "at": [
+      0.95,
+      -3.2
+     ],
+     "rotY": 0
+    },
+    "pike": {
+     "at": [
+      -1.2,
+      -4
+     ],
+     "face": "toward:zuri"
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom, board reads Z TO A",
+    "purpose": "payoff: reversed list, class ticks top box, crown moves to Zuri",
+    "chars": [
+     "zuri",
+     "pike"
+    ],
+    "not_literal": [
+     "flips",
+     "ticks",
+     "moves"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "prop",
+     "id": "slips",
+     "parent": {
+      "char": "pike",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "neutral",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "pike",
+     "pose": "tilt",
+     "at": "start"
+    },
+    {
+     "act": "body",
+     "who": "pike",
+     "pose": "lean_fwd",
+     "at": "w:flips"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "thinking",
+     "at": "w:flips"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:list"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Z"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "smile",
+     "at": "w:top"
+    },
+    {
+     "act": "body",
+     "who": "kid3",
+     "pose": "tilt",
+     "at": "w:top"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "L",
+     "pose": "forward",
+     "at": "w:top"
+    },
+    {
+     "act": "body",
+     "who": "kid2",
+     "pose": "tilt",
+     "at": "w:room"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Z"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Z"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "surprise",
+     "at": "w:room"
+    },
+    {
+     "act": "body",
+     "who": "zuri",
+     "pose": "look_up",
+     "at": "w:room"
+    },
+    {
+     "act": "arm",
+     "who": "zuri",
+     "side": "R",
+     "pose": "fist_up",
+     "at": "w:ticks"
+    },
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "zuri",
+      "socket": "head"
+     },
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "zuri",
+     "v": "grin",
+     "at": "w:crown"
+    },
+    {
+     "act": "emote",
+     "kind": "cheer",
+     "who": "zuri",
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "kid1",
+     "v": "happy",
+     "at": "w:crown"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "happy",
+     "at": "w:crown"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "kid3",
+     "v": "happy",
+     "at": "w:crown"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "happy",
+     "at": "w:crown"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:crown"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "neutral",
+     "at": "w:crown"
+    },
+    {
+     "act": "flash",
+     "at": "w:crown",
+     "dur": 0.3,
+     "alpha": 0.45
+    },
+    {
+     "act": "shake",
+     "at": "w:crown",
+     "dur": 0.3,
+     "amp": 0.2
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:crown",
+     "gain": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pike",
+      "zuri"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "new place: the board now reads Z TO A behind Pike and Zuri",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "pike"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:Mr",
+     "purpose": "Mr. Pike turns the list over",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "kid3"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:room",
+     "purpose": "a pupil ticks the top box: the room does the same",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "zuri",
+      "acorn",
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "the many: the whole class cheers, the crown is on Zuri",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 9,
+   "world": "e",
+   "place": {
+    "acorn": {
+     "at": [
+      0,
+      -3.5
+     ],
+     "rotY": 0
+    },
+    "pike": {
+     "at": [
+      -3.2,
+      -3.9
+     ],
+     "face": "toward:acorn"
+    },
+    "kid1": {
+     "at": [
+      -2.6,
+      -3.3
+     ],
+     "rotY": 0.656
+    },
+    "kid2": {
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "rotY": 0.505
+    },
+    "kid3": {
+     "at": [
+      1.7,
+      -3.65
+     ],
+     "rotY": -0.459
+    },
+    "kid4": {
+     "at": [
+      2.6,
+      -2.85
+     ],
+     "rotY": -0.716
+    }
+   },
+   "ir": {
+    "loc": "classroom, board reads ZZZIP",
+    "purpose": "loop: the hook frame again, board changed to ZZZIP",
+    "chars": [
+     "acorn"
+    ],
+    "not_literal": [
+     "name"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "crown",
+     "parent": {
+      "char": "acorn",
+      "socket": "head"
+     },
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "acorn",
+     "v": "proud",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "acorn",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "pike",
+     "v": "annoyed",
+     "at": "w:Its"
+    },
+    {
+     "act": "body",
+     "who": "pike",
+     "pose": "tilt",
+     "at": "w:president"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "R",
+     "pose": "on_chin",
+     "at": "w:president"
+    },
+    {
+     "act": "arm",
+     "who": "pike",
+     "side": "both",
+     "pose": "shrug",
+     "at": "w:Its"
+    },
+    {
+     "act": "face",
+     "who": "kid1",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid1",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid2",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid2",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid3",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid3",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "face",
+     "who": "kid4",
+     "v": "happy",
+     "at": "w:class"
+    },
+    {
+     "act": "arm",
+     "who": "kid4",
+     "side": "both",
+     "pose": "cheer",
+     "at": "w:class"
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "start",
+     "gain": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "ding",
+     "at": "w:president",
+     "gain": 0.6
+    },
+    {
+     "act": "flash",
+     "at": "w:Zzzip",
+     "dur": 0.25,
+     "alpha": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "acorn"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the hook frame again: the crowned hamster, class around it",
+     "foreground": [
+      "kid1",
+      "kid4"
+     ],
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "pike",
+      "acorn"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:president",
+     "purpose": "one detail changed: the board says ZZZIP",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "pike"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:Its",
+     "purpose": "Mr. Pike shrugs: he has seen it before",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "acorn",
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "w:Zzzip",
+     "purpose": "last image: the class cheers the hamster again",
+     "crowd": true,
+     "cover": true,
+     "foreground": [
+      "kid1",
+      "kid2",
+      "kid3",
+      "kid4"
+     ],
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ],
+   "peak": true
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "beat 9",
+   "rule": "place_change_unsaid",
+   "msg": "the place changes to \"classroom\" but the line never says where or when: the viewer will not know why it cut"
+  }
+ ],
+ "faces": [
+  "determined",
+  "proud",
+  "shock",
+  "scared",
+  "worried",
+  "smug",
+  "sleepy",
+  "sad",
+  "annoyed",
+  "confused",
+  "happy",
+  "cry",
+  "smile"
+ ]
+}

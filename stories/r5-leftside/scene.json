@@ -1,0 +1,1091 @@
+{
+ "music": {
+  "mood": "warm"
+ },
+ "worlds": {
+  "leftside": {
+   "set": "street_night",
+   "mood": "night",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the lit corner by the last lamp",
+    "purpose": "hook: the rule stated, the courier already at its edge",
+    "chars": [
+     "mo"
+    ],
+    "not_literal": [
+     "walking"
+    ]
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "gust",
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "act": "vignette",
+     "at": "start",
+     "dur": 1,
+     "alpha": 0.15
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "worried",
+     "at": "w:nobody"
+    },
+    {
+     "act": "emote",
+     "kind": "tremble",
+     "who": "mo",
+     "at": "w:left",
+     "dur": 0.5
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "look_down",
+     "at": "w:dark"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the oddity in frame 1: a hard edge between light and black",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:nobody",
+     "purpose": "the person the rule is about, already at the edge"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:left",
+     "purpose": "the word lands on him",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:dark",
+     "purpose": "he feels the dark side pull at him",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the row of lit lamps, ending at the last post",
+    "purpose": "rule: the lamps simply stop here; clue 1, planted as colour"
+   },
+   "do": [
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "tilt",
+     "at": "w:right"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "look_back",
+     "at": "w:up"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the rule, pointed at directly: the glow ends here",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:right",
+     "purpose": "he lives by this pattern every night"
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "w:post",
+     "purpose": "the edge of the last pool of light, the visible proof",
+     "insert": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:up",
+     "purpose": "he knows this corner better than anyone"
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the lit corner",
+    "purpose": "want: who he is and the flaw (cuts corners) that will cost him",
+    "chars": [
+     "mo"
+    ]
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "mo",
+     "at": "start",
+     "dur": 0.5
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "sleepy",
+     "at": "w:Six"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "slouch",
+     "at": "w:Six"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "lean_fwd",
+     "at": "w:He"
+    },
+    {
+     "act": "arm",
+     "who": "mo",
+     "side": "R",
+     "pose": "point",
+     "at": "w:He"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "determined",
+     "at": "w:rules"
+    },
+    {
+     "act": "arm",
+     "who": "mo",
+     "side": "both",
+     "pose": "fist_up",
+     "at": "w:rules"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "his box, his hustle: who he is"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Six",
+     "purpose": "six years, shown as a slump",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:He",
+     "purpose": "he always takes the shortcut"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:rules",
+     "purpose": "the determined, fastest-way face",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the lit corner, looking at the border",
+    "purpose": "crisis: the deadline and the dark side now collide"
+   },
+   "do": [
+    {
+     "act": "emote",
+     "kind": "point",
+     "who": "mo",
+     "at": "w:stop"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "look_back",
+     "at": "w:curb"
+    },
+    {
+     "act": "arm",
+     "who": "mo",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:watch"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "worried",
+     "at": "w:nine"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "mo",
+     "at": "w:nine"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the border, named again",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:stop",
+     "purpose": "his last stop, still ahead"
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "eye",
+     "at": "w:curb",
+     "purpose": "the curb he has to cross tonight",
+     "insert": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:watch",
+     "purpose": "he checks the time",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:nine",
+     "purpose": "the deadline lands on his face",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the south curb",
+    "purpose": "try 1 (physical): speed alone is not enough"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      24,
+      -4.3
+     ],
+     "at": "w:running",
+     "run": true,
+     "speed": 2.4
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "stagger",
+     "at": "w:slips"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "annoyed",
+     "at": "w:Thud"
+    },
+    {
+     "act": "emote",
+     "kind": "shock",
+     "who": "mo",
+     "at": "w:Thud",
+     "dur": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:running",
+     "purpose": "the run at the curb, speed as the first idea"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:slips",
+     "purpose": "the grip starting to go",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Thud",
+     "purpose": "the fumble: the fast way just failed",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -4.3
+     ]
+    },
+    "nora": {
+     "at": "stall"
+    }
+   },
+   "ir": {
+    "loc": "Nora's flower stall",
+    "purpose": "try 2 (social): asking costs him nothing, and still fails",
+    "chars": [
+     "mo",
+     "nora"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      14,
+      -8
+     ],
+     "at": "start",
+     "speed": 3.5
+    },
+    {
+     "act": "arm",
+     "who": "mo",
+     "side": "both",
+     "pose": "reach_up",
+     "at": "w:lantern"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "lean_fwd",
+     "at": "w:needs"
+    },
+    {
+     "act": "face",
+     "who": "nora",
+     "v": "sad",
+     "at": "w:needs"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "nora",
+     "at": "w:herself"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "hurrying to ask, speed and hope",
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo",
+      "nora"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:lantern",
+     "purpose": "the ask, face to face"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:needs",
+     "purpose": "he reaches for it anyway",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "nora"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:herself",
+     "purpose": "she needs her own light too; the refusal",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      14,
+      -8
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the last pool of light, then the gap",
+    "purpose": "try 3 (clever): he rations the light itself, and still runs out of it; clue 2, the exact spot"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      24,
+      -5
+     ],
+     "at": "start",
+     "speed": 2
+    },
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      24,
+      0
+     ],
+     "at": "t:5.3",
+     "speed": 1
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "scared",
+     "at": "w:short"
+    },
+    {
+     "act": "emote",
+     "kind": "freeze",
+     "who": "mo",
+     "at": "w:swallows"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:0.1",
+     "purpose": "entering the last pool of light",
+     "profile": true,
+     "move": {
+      "kind": "slide",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:2.5",
+     "purpose": "rationing the glow, step by step",
+     "profile": true,
+     "move": {
+      "kind": "slide",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:5.3",
+     "purpose": "the light is almost gone now",
+     "crop": true
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:short",
+     "purpose": "three steps short, and still dark"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:swallows",
+     "purpose": "frozen; the dark swallows him",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      0
+     ]
+    }
+   },
+   "ir": {
+    "loc": "back at the last lamp's post",
+    "purpose": "turn: the rule has an author, and the reason is not kindness, just an unfinished job",
+    "chars": [
+     "mo"
+    ],
+    "not_literal": [
+     "running"
+    ]
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      24,
+      -6
+     ],
+     "at": "start",
+     "speed": 1.4
+    },
+    {
+     "act": "turn",
+     "who": "mo",
+     "to": 0,
+     "at": "t:4.4"
+    },
+    {
+     "act": "prop",
+     "id": "note1",
+     "parent": {
+      "char": "mo",
+      "socket": "handR"
+     },
+     "at": "w:tag"
+    },
+    {
+     "act": "arm",
+     "who": "mo",
+     "side": "L",
+     "pose": "on_chin",
+     "at": "w:tag"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "thinking",
+     "at": "t:5.3"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "surprise",
+     "at": "w:Finch"
+    },
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "look_down",
+     "at": "w:far"
+    },
+    {
+     "act": "flash",
+     "at": "w:Finch",
+     "dur": 0.3,
+     "alpha": 0.45
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "mo",
+     "at": "w:back"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:0.1",
+     "purpose": "backing into the post for balance",
+     "back": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "t:2.2",
+     "purpose": "his glove finds the edge of something",
+     "back": true,
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:5.3",
+     "purpose": "he turns back toward the light",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:tag",
+     "purpose": "a tag, not a sign"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Finch",
+     "purpose": "the tag, read for the first time",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:far",
+     "purpose": "a name he has never heard before"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:back",
+     "purpose": "a name, not a rule: Finch's forty-year-old job, never finished",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 8,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      -6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "crossing from the last lamp to the far curb",
+    "purpose": "payoff: he does not wait for the town to fix it; he carries his own light across",
+    "chars": [
+     "mo"
+    ]
+   },
+   "do": [
+    {
+     "act": "prop",
+     "id": "torch1",
+     "parent": {
+      "char": "mo",
+      "socket": "handR"
+     },
+     "at": "start"
+    },
+    {
+     "act": "flash",
+     "at": "start",
+     "dur": 0.25,
+     "alpha": 0.4
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "mo",
+     "to": [
+      24,
+      6
+     ],
+     "at": "start",
+     "speed": 2.2
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "t:0.1",
+     "purpose": "the one new light, moving where none ever has"
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:1.3",
+     "purpose": "the small click, the decision made",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.04
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "t:2.5",
+     "purpose": "the beam cutting the dark, step by step",
+     "profile": true,
+     "move": {
+      "kind": "slide",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:door",
+     "purpose": "the crossing itself, held: this is the geography that matters",
+     "hold": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.08
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 9,
+   "world": "leftside",
+   "place": {
+    "mo": {
+     "at": [
+      24,
+      6
+     ]
+    }
+   },
+   "ir": {
+    "loc": "the far side, delivery made",
+    "purpose": "button: the hook answered, one new fact added",
+    "chars": [
+     "mo"
+    ]
+   },
+   "do": [
+    {
+     "act": "body",
+     "who": "mo",
+     "pose": "tilt",
+     "at": "w:left"
+    },
+    {
+     "act": "face",
+     "who": "mo",
+     "v": "grin",
+     "at": "w:carries"
+    },
+    {
+     "act": "emote",
+     "kind": "proud",
+     "who": "mo",
+     "at": "w:carries"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the callback: the same framing as beat 0, now with a second light in it",
+     "newPlace": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:left",
+     "purpose": "the hook, answered",
+     "crop": true,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.3
+     }
+    },
+    {
+     "subjects": [
+      "mo"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "w:carries",
+     "purpose": "his own light, held up, the new fact",
+     "hold": true
+    }
+   ]
+  }
+ ]
+}

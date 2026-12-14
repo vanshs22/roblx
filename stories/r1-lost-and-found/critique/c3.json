@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b0s3",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b0s4",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b2s3",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b5s4",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b6s2",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "read_time",
+   "msg": "0.9 s is short for 1 new element(s) (reading takes about 1.9 s)"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "read_time",
+   "msg": "0.4 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b7s4",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 3 new element(s) (reading takes about 1.5 s)"
+  },
+  {
+   "shot": "b8s4",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  },
+  {
+   "shot": "b9s3",
+   "rule": "read_time",
+   "msg": "0.5 s is short for 1 new element(s) (reading takes about 0.8 s)"
+  }
+ ],
+ "shots": 57,
+ "frames": 1736
+}

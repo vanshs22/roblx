@@ -1,0 +1,503 @@
+{
+ "_doc": "C5 literal critic. places: a word in the narration -> the set tags that can honestly show it (a set's tags are in engine/sets/*.json). objects: a word -> piece kinds the world's set must contain (or a bible prop id). time: words -> moods that agree. emotions: words -> faces that read as that feeling. Add words here when a story needs a new place or object, and add the matching set or piece first.",
+ "places": {
+  "park": [
+   "park"
+  ],
+  "playground": [
+   "playground"
+  ],
+  "swings": [
+   "playground",
+   "swings"
+  ],
+  "school": [
+   "school",
+   "schoolyard",
+   "classroom"
+  ],
+  "schoolyard": [
+   "schoolyard"
+  ],
+  "classroom": [
+   "classroom"
+  ],
+  "court": [
+   "court",
+   "basketball"
+  ],
+  "basketball court": [
+   "court",
+   "basketball"
+  ],
+  "clock tower": [
+   "clocktower",
+   "clock tower"
+  ],
+  "street": [
+   "street"
+  ],
+  "road": [
+   "street"
+  ],
+  "town": [
+   "street",
+   "town",
+   "park",
+   "schoolyard"
+  ],
+  "bakery": [
+   "bakery"
+  ],
+  "alley": [
+   "alley",
+   "town"
+  ],
+  "living room": [
+   "living room",
+   "home"
+  ],
+  "bedroom": [
+   "bedroom"
+  ],
+  "kitchen": [
+   "kitchen"
+  ],
+  "house": [
+   "home",
+   "house",
+   "street",
+   "town"
+  ],
+  "home": [
+   "home",
+   "house",
+   "street",
+   "town",
+   "living room"
+  ],
+  "yard": [
+   "schoolyard",
+   "yard"
+  ],
+  "bus stop": [
+   "busstop"
+  ],
+  "library": [
+   "library"
+  ],
+  "librarian": [
+   "library"
+  ],
+  "bookshelf": [
+   "library",
+   "home"
+  ]
+ },
+ "objects": {
+  "swing": [
+   "swing"
+  ],
+  "swings": [
+   "swing"
+  ],
+  "slide": [
+   "slide"
+  ],
+  "sandbox": [
+   "sandbox"
+  ],
+  "bench": [
+   "bench"
+  ],
+  "fountain": [
+   "fountain"
+  ],
+  "pond": [
+   "pond"
+  ],
+  "statue": [
+   "statue"
+  ],
+  "lamp": [
+   "lamp"
+  ],
+  "streetlight": [
+   "lamp"
+  ],
+  "streetlights": [
+   "lamp"
+  ],
+  "hoop": [
+   "hoop",
+   "court"
+  ],
+  "basket": [
+   "hoop",
+   "court"
+  ],
+  "clock tower": [
+   "clocktower"
+  ],
+  "clock": [
+   "clocktower",
+   "wallclock"
+  ],
+  "blackboard": [
+   "blackboard"
+  ],
+  "desk": [
+   "desk"
+  ],
+  "desks": [
+   "desk"
+  ],
+  "sofa": [
+   "sofa"
+  ],
+  "couch": [
+   "sofa"
+  ],
+  "tv": [
+   "tv"
+  ],
+  "television": [
+   "tv"
+  ],
+  "bookshelf": [
+   "bookshelf"
+  ],
+  "window": [
+   "window",
+   "house",
+   "home",
+   "shop",
+   "school"
+  ],
+  "door": [
+   "house",
+   "home",
+   "shop",
+   "school",
+   "bakery"
+  ],
+  "fence": [
+   "fence",
+   "chainfence"
+  ],
+  "tree": [
+   "tree"
+  ],
+  "trees": [
+   "tree"
+  ],
+  "bakery": [
+   "bakery",
+   "shop"
+  ],
+  "oven": [
+   "oven"
+  ],
+  "mailbox": [
+   "mailbox"
+  ],
+  "bus": [
+   "busstop"
+  ],
+  "book": [
+   "bookshelf",
+   "book"
+  ],
+  "books": [
+   "bookshelf",
+   "book"
+  ],
+  "shelf": [
+   "bookshelf",
+   "shelf"
+  ],
+  "shelves": [
+   "bookshelf",
+   "shelf"
+  ],
+  "umbrella": [
+   "umbrella",
+   "umbrella_open"
+  ],
+  "bell": [
+   "bell"
+  ],
+  "umbrellas": [
+   "umbrella",
+   "umbrella_open"
+  ]
+ },
+ "time": {
+  "night": [
+   "night",
+   "horror",
+   "interior_night"
+  ],
+  "midnight": [
+   "night",
+   "horror",
+   "interior_night"
+  ],
+  "dark": [
+   "night",
+   "horror",
+   "dusk",
+   "interior",
+   "interior_night"
+  ],
+  "moon": [
+   "night",
+   "horror",
+   "interior_night"
+  ],
+  "stars": [
+   "night",
+   "horror",
+   "dusk",
+   "interior_night"
+  ],
+  "sunset": [
+   "golden",
+   "dusk"
+  ],
+  "dusk": [
+   "dusk",
+   "golden"
+  ],
+  "dawn": [
+   "golden",
+   "day",
+   "interior_day"
+  ],
+  "sunrise": [
+   "golden",
+   "day",
+   "interior_day"
+  ],
+  "morning": [
+   "day",
+   "golden",
+   "interior_day"
+  ],
+  "noon": [
+   "day",
+   "interior_day"
+  ],
+  "afternoon": [
+   "day",
+   "golden",
+   "interior_day"
+  ],
+  "sunny": [
+   "day",
+   "golden",
+   "interior_day"
+  ]
+ },
+ "emotions": {
+  "scared": [
+   "scared",
+   "worried",
+   "shock"
+  ],
+  "afraid": [
+   "scared",
+   "worried",
+   "shock"
+  ],
+  "terrified": [
+   "scared",
+   "shock"
+  ],
+  "nervous": [
+   "worried",
+   "scared",
+   "embarrassed"
+  ],
+  "worried": [
+   "worried",
+   "scared",
+   "sad"
+  ],
+  "panic": [
+   "scared",
+   "shock",
+   "surprise"
+  ],
+  "panicked": [
+   "scared",
+   "shock",
+   "surprise"
+  ],
+  "happy": [
+   "happy",
+   "smile",
+   "grin",
+   "laugh",
+   "love",
+   "proud"
+  ],
+  "excited": [
+   "happy",
+   "grin",
+   "laugh",
+   "surprise",
+   "shock"
+  ],
+  "laughed": [
+   "laugh",
+   "grin",
+   "happy"
+  ],
+  "laughing": [
+   "laugh",
+   "grin",
+   "happy"
+  ],
+  "giggled": [
+   "laugh",
+   "grin",
+   "happy",
+   "smile"
+  ],
+  "proud": [
+   "proud",
+   "smug",
+   "smile",
+   "grin",
+   "happy"
+  ],
+  "delighted": [
+   "happy",
+   "grin",
+   "smile",
+   "love"
+  ],
+  "angry": [
+   "angry",
+   "annoyed",
+   "determined",
+   "disgust"
+  ],
+  "furious": [
+   "angry",
+   "annoyed"
+  ],
+  "annoyed": [
+   "annoyed",
+   "angry",
+   "bored"
+  ],
+  "sad": [
+   "sad",
+   "cry",
+   "worried"
+  ],
+  "cried": [
+   "cry",
+   "sad"
+  ],
+  "crying": [
+   "cry",
+   "sad"
+  ],
+  "shocked": [
+   "shock",
+   "surprise",
+   "scared"
+  ],
+  "surprised": [
+   "surprise",
+   "shock"
+  ],
+  "amazed": [
+   "surprise",
+   "shock",
+   "happy",
+   "love"
+  ],
+  "confused": [
+   "confused",
+   "thinking",
+   "worried"
+  ],
+  "bored": [
+   "bored",
+   "sleepy",
+   "annoyed"
+  ],
+  "embarrassed": [
+   "embarrassed",
+   "worried"
+  ],
+  "shy": [
+   "embarrassed",
+   "worried",
+   "smile"
+  ],
+  "suspicious": [
+   "sly",
+   "confused",
+   "thinking",
+   "smug"
+  ],
+  "curious": [
+   "thinking",
+   "surprise",
+   "confused",
+   "happy"
+  ],
+  "smiled": [
+   "smile",
+   "happy",
+   "grin",
+   "smug"
+  ],
+  "grinned": [
+   "grin",
+   "smug",
+   "happy",
+   "sly"
+  ],
+  "determined": [
+   "determined",
+   "angry"
+  ],
+  "thought": [
+   "thinking",
+   "confused"
+  ],
+  "wondered": [
+   "thinking",
+   "confused"
+  ],
+  "sleepy": [
+   "sleepy",
+   "bored"
+  ],
+  "tired": [
+   "sleepy",
+   "bored",
+   "sad"
+  ],
+  "jealous": [
+   "annoyed",
+   "sly",
+   "sad"
+  ],
+  "lonely": [
+   "sad",
+   "worried"
+  ],
+  "relieved": [
+   "happy",
+   "smile",
+   "proud"
+  ]
+ }
+}

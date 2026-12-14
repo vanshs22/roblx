@@ -1,0 +1,51 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "beat 1",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  },
+  {
+   "shot": "beat 7",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  },
+  {
+   "shot": "beat 8",
+   "rule": "object_missing",
+   "msg": "the line says \"bell\" but set \"schoolyard\" has no bell (and no prop of that name). Add the piece to the set, or ir.not_literal:[\"bell\"]"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "nia and rush3 wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  },
+  {
+   "shot": "",
+   "rule": "wardrobe_collision",
+   "msg": "nia and rush4 wear nearly the same top colour: a viewer cannot tell them apart at phone size (hero gets a colour nobody else wears)"
+  }
+ ],
+ "faces": [
+  "smile",
+  "worried",
+  "neutral",
+  "annoyed",
+  "determined",
+  "embarrassed",
+  "smug",
+  "bored",
+  "angry",
+  "grin",
+  "happy",
+  "sad",
+  "surprise",
+  "proud",
+  "shock",
+  "scared",
+  "love"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b4s3",
+   "rule": "repeat_shot",
+   "msg": "b4s3: milo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "repeat_shot",
+   "msg": "b5s1: milo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b5s3",
+   "rule": "repeat_shot",
+   "msg": "b5s3: milo face is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "repeat_shot",
+   "msg": "b8s0: victor full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b8s3",
+   "rule": "repeat_shot",
+   "msg": "b8s3: victor full is the third of the last five shots; cut to a reaction, the object or another person"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "size_run",
+   "msg": "three full shots in a row ending at b1s2: vary the size (wide, medium, close) so the cut means something"
+  }
+ ],
+ "metrics": {
+  "tries": 3,
+  "loop_words": [
+   "good",
+   "morning",
+   "statue",
+   "say"
+  ],
+  "payoff_at": 0.81,
+  "peaks": 2,
+  "shots": 41,
+  "cuts_per_10s": 6.4,
+  "mean_shot": 1.56,
+  "devices": {
+   "push": 18,
+   "cut": 16,
+   "pull": 1,
+   "snap": 5,
+   "recut": 1
+  },
+  "fx": 3,
+  "snap_punch": 5,
+  "plain_run": 3,
+  "solo_share": 0.83,
+  "unflagged_crowd": 0,
+  "moving_share": 0.9
+ }
+}

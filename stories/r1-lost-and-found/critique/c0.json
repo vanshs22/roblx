@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "facts": [
+  {
+   "who": "nina",
+   "behind": "desk_1",
+   "span": [
+    29.157459073300366,
+    33.26
+   ],
+   "hidden": 0.6,
+   "crouched": 1
+  }
+ ]
+}

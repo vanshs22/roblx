@@ -1,188 +1,65 @@
 ---
 name: roblox-story-studio
-description: Use when someone wants a vertical Roblox-style story Short ("In this town..." rule story, family comedy, horror or reversal mystery, chant, school drama, or their own script) built from blocky avatars in a 3D game world, with voice, word captions, music and sound effects, and rendered locally. Runs in approved stages (ideas, script, voice, cast, shot plan, stills, render, review) on top of the roblox-shorts v3.8 engine, with measured pacing profiles from viral reference videos, a copy guard, shot-plan checks and a lessons file that improves every video. Also use to analyse a reference video frame by frame.
+description: Use when asked to make, direct, improve or review a short vertical animated story video (blocky 3D characters, narrator voice, word captions) from an idea or a topic. Covers the script and its hook, characters, costumes, emotions and gestures, places, camera, lighting, storyboard frames, and rendering. Also use when a story video looks flat, confusing, off-script, or the picture does not match the words.
 ---
 
 # Roblox Story Studio
 
-One idea in, one finished 9:16 Short out. It combines the best parts of nine reference skills and six measured viral videos:
+One idea in, one finished 9:16 story out. The script comes first. The picture must say what the words say. Every shot has a reason. Critics find the defects; the skill is fixed so they cannot come back.
 
-| Taken from | What we use |
-|---|---|
-| roblox-shorts v3.8 | The engine (three.js, 49-face pack, ~60 cast presets, procedural worlds and rooms, plan-scene, plan checks, SFX plan, voice routes) |
-| roblox-engine (Remotion) | Typed character constructor, actor-spacing and shot-length rules |
-| blocky-3d-story-video | Approval gates, script checker, QA review, `lessons.md` loop |
-| blocky-shorts | Light recipe (key, fill, rim, bloom, haze), framing numbers |
-| in-this-town | Shots anchored to spoken words, audit mindset |
-| 6 reference videos | Pacing profiles, caption colour logic, hooks, endings (`references/reference-videos.md`) |
-| remotion / three.js skills | Routed on demand (`references/upstream-index.md`) |
+**Core principle:** if a story is wrong, find which layer owns the mistake (script, direction, engine, skill) and fix it there. A mistake that appears in two stories is the skill's fault.
 
-The person only makes choices. You run every command and write every file. Explain in plain words; show code only if asked. Never ask for a key in chat.
+## Setup (once per machine, then once per shell)
+```
+sh skills/roblox-story-studio/tools/bootstrap.sh      # node deps, headless Chrome, ffmpeg, CC0 assets, self-test; prints READY
+. .tools/env.sh
+```
+Voice needs internet (Edge TTS). The engine is three.js in headless Chrome with software WebGL: about 1 s per 540x960 frame, 2 s at 720x1280.
+Never ask for a key in chat. Never publish. Original work only: no lines, jokes, names or characters from a reference video; no brands, game names or real people; nobody is hurt on screen.
 
-## Start here: story director (character state)
-Before writing `scene.json`, read `references/story-director.md`: the IR, the action library (run, hide, peek, persistent stance), the
-cover and camera rules and the C0 state critic. Characters hold a posture until an explicit `stance`; a line that says "hid" or "ran"
-must have a `hide` or a run in the same beat, or the build stops. Audit, results and limits: `../../docs/STORY-DIRECTOR-CHANGES.md`.
-Regression example: `examples/night-lamps-v2/` (hide behind crates), compare `examples/night-lamps/` (before).
+## The stages (each has a file to read first and a file it produces)
+| # | Stage | Read first | Produces | Gate |
+|---|---|---|---|---|
+| 1 | Brief and ideas | `references/writing-masterclass.md` sections 1 to 3 | 5 premises with hook, rule, twist, why original; one chosen | person picks, or "just make it": take your best |
+| 2 | Script | `references/writing-masterclass.md` | `beats.json` lines; `node engine/critics/c6_script.mjs <dir>` passes (the director agent runs this); the producer (lead session) runs the independent script critic agent, score >= 8 | C6 pass |
+| 3 | Story card | `references/direction-bible.md`, `templates/storycard.md` | cast with costume reasons, places with reasons, per-beat feeling, gesture, background, shots with reasons | card complete |
+| 4 | Build | `references/authoring.md`, `references/camera-and-sets.md` | `story.mjs` (DSL) -> bible, beats, scene; `build_story.mjs` passes C6, C5, C0, C1, C3, C2 | all pass |
+| 5 | Storyboard frames | `references/critics.md` | `node engine/tools/storyboard.mjs <dir>`: real frame per shot; the author reads every sheet and fixes up to 4 rounds; then the independent frame critic and viewers | **STOP before render: show the sheets, wait for "start"** (the 4 fix rounds happen before the stop) |
+| 6 | Render | `references/authoring.md` section 1 | `review.mjs`, `render_film.mjs`, `audio.mjs`, `encode.mjs`, `video_qa.mjs` | mp4 + QA numbers |
+| 7 | Review | `references/critics.md` | video critic, viewers, fixes; `lessons` back into the skill | MAJOR list empty |
 
-## Start here: producer playbook
-Read `references/producer-playbook.md` first. It holds the stage table with stops (including the pre-render "start" stop), story rules,
-camera grammar by story function, acting and sound numbers, look numbers, the independent-critic loop and a message-to-fix table.
-Check a script with `python3 tools/script_check.py beats.json`. Worked examples: `examples/taller-v3/` (comedy profile) and
-`examples/night-lamps/` (horror profile: `bible.profile:'horror'`, lamps as story objects, dark score, rim light). Everything below
-from "How the engine is used" to "Post" is the older v3.8 flow: use it only when the blockcine engine cannot do the job.
+Do not skip 2 and 3: a good picture of a flat script is a flat video, and a rich script with a lazy card gives generic frames.
 
-## Blockcine pipeline (engine v2, supersedes the v3.8 renderer rules below)
-
-Pipeline: `bible.json` (facts ledger, cast with `height_m`, landmarks) → `beats.json` (lines) → voice → `scene.json` (blocking, actions, shots) → `node engine/tools/build_story.mjs <dir>` (compiles; runs the C2 logic and C3 storyboard critics; refuses to continue on failure) → stills review → `engine/tools/render_film.mjs` → `engine/tools/audio.mjs` → ffmpeg encode → motion audit + loudness + contact-sheet review. A worked example is `examples/taller-v2/`.
-
-**Plan before render (new, blocks the render).** `build_story.mjs` now runs C1 first: story rubric, edit plan and action density, on the compiled plan, before the slow camera solver. It writes `critique/storyboard.md` (the shot table to read) and stops on errors. Then C2/C3, then `engine/tools/review.mjs` (C4: three real frames per shot, counts visible people, checks heads and exposure) and you read its preview sheets. Only then render. Prompts, device table and thresholds: `references/plan-templates.md`; thresholds: `data/profiles.json` `plan_gate`. Taller v2 passed every old gate and was still dull (5.4 cuts/10 s, no zooms or effects, 41 % of shots with 2+ people); C1 would have failed it with 24 errors. The v3 example is `examples/taller-v3/` (8.8 cuts/10 s, 85 % solo shots, 6 snap zooms, 10 effects).
-
-Direction rules: a shot shows exactly the characters in its `subjects` (everyone else is hidden for that shot; `solo:false` keeps real bystanders); the person a line is about is alone in the frame; every shot of a second or more has its subject doing something (`emote`, gesture, walk, hop); effects (flash, shake, speed lines, vignette, snap zoom) go on peaks and are planned, not sprinkled.
-
-Logic rules (the critics enforce them; do not work around them):
-1. **Every claim is a measured fact.** Each stated height, speed, number or event is a fact `F#` in the bible with a check, and at least one shot lists it in `shows`. C2 measures it in the compiled timeline and confirms a shot shows it whole. A stated height is a `height_m`, never a guess.
-2. **Landmarks come from the bible** (`height_m`, `plinth_m`). Never random. If the text says a statue, wind, crown or door, it is on screen.
-3. **Wind** mentioned in the text must be visible (particles on at least 10 per frame) for the whole event. **Cause and effect** (wind carries the crown) is checked by direction and time.
-4. **No teleports.** Someone who is somewhere else gets a walk. Nobody changes place inside a shot.
-5. **Growth** (a compliment adds inches) goes through the growth rule, runs fast, and ends inside its own shot.
-6. **Nobody is cut by the frame.** Close-ups crop people, so `face` and `medium` are turned into full-body shots unless the shot sets `crop: true`. Bystanders are whole or fully out of frame; a person hidden behind a set piece or another character is rejected.
-7. **People must be readable.** The biggest person in a shot is at least 25 % of the frame height (wide shots 10 %). A portrait frame is narrow: two people side by side must stand under about 1 m apart, or the shot is `wide`. Single shots need neighbours at least 2 m away, or list the neighbour in `subjects`.
-8. **Captions** are placed away from heads automatically; a caption on a face fails C3.
-9. Read the contact sheets yourself (C4/C7) after the render: heights readable, wind visible, whole bodies, faces right, badges legible. You cannot hear audio; say so and give the loudness numbers and where the sounds are.
+## What good looks like
+- **Hook** in the first sentence: a strange fact about a person, 20 words at most, an event inside 1.5 s, the strange thing on screen in frame 1.
+- **A twist you can see**, planted twice, that re-explains the hook, and a last line that adds a new fact and echoes a hook word.
+- **Characters** each with a role, a want, a costume that says why, a silhouette nobody else has, and a face + gesture + posture on every beat.
+- **Places** that are what the line says (park means park), dressed in foreground, middle and background, with the named object in frame.
+- **Camera** with a reason per shot: establish, then change size every cut, one subject when the line is about one, insert for proof, hold the payoff. No roll.
+- **Light** chosen by mood (day, golden, dusk, night, horror, interior) and changed only on a story turn. The engine supplies sky, depth, shadow, bloom and grade.
 
 ## Hard rules
-
-1. **The engine makes every picture.** Only the v3.8 `render.mjs` draws frames. If it fails, report the exact error; never substitute another tool for a preview.
-2. **Read `studio/lessons.md` at the start of every session.** It overrides this file where they differ.
-3. **Gates are stops.** At a STOP, show the thing, ask, wait. "Just make it": pick your top idea and default voice, stop only at the stills.
-4. **Original work only.** Never reuse a line, joke, name or character from a reference video or from the engine's example scripts. `studio_check.py script` refuses any 5-word run that matches them. No game, platform or brand names in the script, captions, signs or title card (hashtags in the post text are the person's call).
-5. **Kid-safe.** Danger is weather, heights, dark woods, a shadow. Nobody is shown hurt; horror ends on a line, not on gore.
-6. **One render at a time, through `studio/tools/render.sh`.** It clears a stale render lock, starts the render with the right environment and writes a log. Check the log every 2 minutes and tell the person the latest progress line. If the log says `WAIT: another render is running`, the lock is stale: run render.sh again, do not start more renders.
-7. **Every claim comes from a file you looked at or a number a script printed.** You cannot hear audio: say so, and say which sounds are where.
-
-## Setup (first time)
-
-```
-sh tools/setup_workspace.sh <workspace> [path/to/roblox-shorts/template]   # also applies tools/patch_engine.py
-. <workspace>/studio.env          # before every render command (HOME, browser wrapper)
-sh tools/fetch_upstream.sh        # optional: remotion + three.js skills for reference
-```
-The engine is not bundled (its face pack and models carry their own licences): install the `roblox-shorts` skill, then point setup at its `template/` folder. Setup also fixes the two things that stop a headless browser in containers (read-only HOME, root without `--no-sandbox`). It prints `READY.` when a test picture renders.
-
-## How the engine is used: plan first, frames second, video last
-
-Every story is **directed** (`"directed": true`). The engine then adds nothing of its own: no guessed gestures, no extra
-cutaways, no mouth flaps on narration, no camera swings. You plan every shot (camera, frame, subject, one face per person, a named
-gesture, props, sounds), the engine draws exactly that, and the audits check the result. Build the plan with a script
-(`examples/taller/plan_taller.py` is the pattern) and let `tools/plan_timing.py` place each cut on a spoken word from the real
-voice timing. `references/emotion-and-gesture.md` says which face, gesture, frame and camera fit each feeling.
-
-## The director's method (read `references/director-method.md` before step 2)
-
-A film, not a list of cuts. Write the story first (premise you can SEE, a hook on a person in the first seconds, a want and a flaw
-the ending turns into the tool, 12 beats, a callback gag and a follow-up hook; length follows the beats, about 55-80 s for a full
-town story). Then direct every line with an `intent`, a `see` and, for every shot, a `why`. Hold a feeling as long as it needs;
-cut when the viewer has understood. The reference videos are evidence of what works, not a rulebook: pace, camera movement and shot
-length follow the story. The camera moves only when the plan says so (`dolly`), and never tilts. Characters are picked from the 102
-textured outfits with pinned hair; the background gets depth from `taste.look` (`ambient`, `blur`).
-
-## The flow
-
-| # | Step | The person gets | Stop |
-|---|---|---|---|
-| 1 | Brief | kind and length chosen | yes |
-| 2 | Ideas | 10 ideas, top 3 marked | yes |
-| 3 | Script | script, word count, check results | yes |
-| 4 | Voice | one sample clip | yes |
-| 5 | Cast and world | character list with silhouettes, places | no |
-| 6 | Directed plan | one shot list per line, cuts placed on words | no |
-| 7 | Frames | storyboard stills, plan-sheet, frame checks | yes |
-| 8 | Video | 720p portrait at 30 fps | yes |
-| 9 | Audits | video, motion and frame audits, strips watched | no |
-| 10 | Post | title, description, hashtags, 2 thumbnails | no |
-
-### 1. Brief
-Ask once, as a numbered list: **kind** (1 town rule, 2 family comedy, 3 horror or mystery, 4 reversal/ironic twist, 5 chant, 6 own script) and **length** (7 s loop-bait, 15, 30, 45, 60, 90, 120 s). The pair picks the pace profile in `data/profiles.json`: `comedy`, `town_short` (up to 45 s), `town_long`. Write `kind` to `story.json`. Look goes in `story.json` under **`taste`** (`{ "theme": "sunny", "look": { saturation, contrast, warmth, brightness, bloom, bounce, sun } }`), never a top-level `look` key: the engine ignores it. Measured values per reference style are in `data/profiles.json` `taste_look`.
-
-### 2. Ideas (STOP)
-Read `references/story-craft.md`. Show 10 ideas as a table: premise line, what we see on screen, hero's flaw or role, the twist, last line, which ending type. At least 3 different kinds of visible effect (grow, glow, vanish, float, money, weather). Mark your top 3. A script the person brings is voiced word for word; suggest at most 3 changes and make none without a yes.
-
-### 3. Script (STOP)
-Write to the profile's words-per-minute (`town_short` and `town_long` about 215, `comedy` about 295). Run:
-```
-python3 studio/tools/studio_check.py script story.json     # or script.txt
-```
-Fix every `FAIL`; read every `WARN` and fix the ones that matter. Show the script with its word count and the check lines.
-
-### 4. Voice (STOP)
-Use v3.8's `voice.mjs` routes (`check`, `sample`, `make`; Fish "Roblox rant", ElevenLabs, free voice, or the person's recording via `import`). Words per minute after `make` must land in the profile range; adjust `--speed`. Run `node mouth.mjs` after any re-voice. Skip the paid sample on "just make it".
-
-### 5. Cast and world
-Read `references/character-bible.md`. Write `cast` (every person has `name`, `preset`, `why`, and a `look` object for the exact outfit: `skin`, `scale` 0.4-1.4, `top`, `pants`, `hair`, `wear`; the hero gets one signature silhouette and a colour nobody else wears) and `places` (a new place about every 10 to 12 seconds). **Pick builds that are colourful:** `world:park`, `world:meadow`, `world:market` measured chroma 30-56; `world:plaza`, `world:city`, `world:suburb` measured 12-20 (grey). Write the story to the place's landmark, not the other way round. A size change is two cast entries swapped with a poof plus a `stat badge`.
-
-### 6. Directed plan
-Write the plan as a script (`S(camera, frame, subject, who, face, act, at, talk, has, sfx)` per shot; see `plan_taller.py`). Then:
-```
-python3 plan_<story>.py story.json voice/timing.json     # places each cut on a word, relaxes faces held over 1.8 s
-node plan-scene.mjs <scene> --force                      # engine notes: read every line, fix what matters in one pass
-python3 studio/tools/studio_check.py plan story.json --seconds <voice seconds>
-```
-Lines over about 4 s are split into two beats (same narration). Change `story.json` only through the plan script.
-
-### 7. Frames (STOP)
-```
-node render.mjs stills                                   # about 3 minutes; no ISSUE / CLIP / PLAN lines allowed
-python3 studio/tools/frame_check.py story.json stills --sheet stills/plan-sheet.jpg
-python3 studio/tools/frame_metrics.py stills --hero '<hero hex>'
-```
-Look at `plan-sheet.jpg` (every still with its subject, camera, frame, face, gesture and cut word) as a viewer who never read the
-script: does each frame show its line? Is the subject readable, whole and facing us? Is a prop left over from an earlier shot?
-Fix the plan, not the video. Most fixes happen here.
-
-### 8. Video (STOP)
-`node render.mjs video --res 720` (portrait 720x1280, 30 fps; about 30 minutes for 60 s here, drawn in 10 s chunks so a killed render resumes). Run it in the background and poll the log; a single tool call is limited to 30 minutes. Never use `--draft` for a video you will audit:
-it halves the frame rate and looks choppy. After a plan edit only the changed lines are redrawn.
-
-### 9. Audits
-```
-python3 studio/tools/video_audit.py out/video.mp4 --gate      # cuts, motion, captions, audio, loudness
-python3 studio/tools/motion_audit.py out/video.mp4 --gate      # camera smoothness, zoom snaps, wobble, drift, jump cuts, fps
-sh studio/tools/strip.sh out/video.mp4 <start> 1.6 out/strip.jpg   # watch every effect, climax and cut as 10 fps strips
-```
-The gates are calibrated on the six references and are information, not law: a calm camera or a long hold is a choice, so only
-extremes fail (a frozen film, a camera that snaps or wobbles, roll over a few degrees, under 24 fps). They cannot see a wrong prop,
-a wrong face, a hidden character or a blank close-up, so the strips and the plan sheet are part of the audit: look at them.
-
-### Review loop (until it passes)
-Run `analyze_video.py out/video.mp4 out/review` and compare shots per 10 s, mean and longest shot with the profile. Make strips of the key moments (`sh studio/tools/strip.sh out/video.mp4 <start> <secs> out/strip.jpg`) and look at them: the opening 3 s, every effect, the climax. Check loudness (`ffmpeg -af ebur128`, target -14 LUFS, peak under -1 dBFS). Fix the story, re-run `node render.mjs line <n> --res 540` for one line (about 100 s), and only then the full render. Draft first (`--res 540 --draft`), full `--res 720` last.
-
-### 10. Post
-Open the final sheet of the finished video (`tools/analyze_video.py out/<file>.mp4 out/review`), compare shots per 10 s and mean shot with the profile, list what to change. Write `out/post_text.txt`: title, description, hashtags, and a one-word comment call tied to the open question. Make two thumbnail stills (a face at shock or smirk plus empty space for 2 to 4 big words). Then update `studio/lessons.md` (at most 5 lessons, each naming the field or number and the evidence).
-
-## Analysing a reference video
-```
-yt-dlp ... (the person's own cookies only if YouTube blocks the request; use a temp file, delete it after)
-python3 studio/tools/analyze_video.py <video.mp4> <out dir> --srt <captions.srt>
-```
-It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `sheet-N.jpg` (one frame per shot, labelled). Look at the sheets, then write the findings into `references/reference-videos.md` and add its transcript to the copy guard: `python3 tools/build_ngrams.py <dir with .srt>`.
+1. The engine draws every frame; never substitute another tool for a preview. If it fails, report the exact error.
+2. Gates are stops: show the thing, ask, wait. Exception: "just make it" skips the choices, never the critics.
+3. Every claim comes from a file you read or a number a script printed. You cannot hear audio; say so, and report loudness numbers and where the sounds are.
+4. One render at a time per machine unless the person asks for parallel slices; check the log; resume, do not restart.
+5. Fix the story, not the critic. A critic you silence needs a written reason in the story card.
+6. Sort every defect with `references/critics.md` section 3 before you fix it.
 
 ## Files
-
 | File | Read it when |
 |---|---|
-| `references/story-craft.md` | steps 2 and 3 |
-| `references/character-bible.md` | step 5 |
-| `references/shot-and-look.md` | steps 6 and 7 (shots, captions, light, sound) |
-| `references/emotion-and-gesture.md` | step 6: faces, gestures, lips, camera per feeling |
-| `references/reference-videos.md` | any step: what the viral videos do |
-| `references/upstream-index.md` | custom effects, captions in Remotion, three.js look work |
-| `data/profiles.json` | the numbers the checks use |
-| `template/lessons.md` | copied into every workspace; holds what the first test story taught |
-| `examples/taller/story.json` | a complete original story that passes every check |
-| `tests/run.sh` | after editing the checks |
-
-## What this studio does not do (yet)
-- It does not bundle or rebuild the engine; it drives v3.8.
-- Remotion video rendering does not run on glibc below 2.35 (still frames do). The default engine path does not need it.
-- Audio cannot be judged by the agent. Ask the person to listen.
+| `references/writing-masterclass.md` | writing the hook, rule, twist, lines; the script critic rubric |
+| `references/direction-bible.md` | casting, costumes, faces, gestures, sets, dressing, camera, light |
+| `references/authoring.md` | every DSL call, anchors, props, gesture and voice rules, pacing table, message-to-fix table |
+| `references/camera-and-sets.md` | what the camera solver demands, camera lanes, landmark ids, marks and moods per set |
+| `references/critics.md` | code critics, independent critics, sorting defects, the improvement loop |
+| `references/character-state.md` | character state: postures, hiding, running, what C0 enforces and what the engine cannot do |
+| `references/producer-playbook.md` | pacing numbers, sound targets, retention facts, pitfalls from reference videos |
+| `references/reference-videos.md` | what six viral videos do (study, never copy) |
+| `references/emotion-and-gesture.md`, `shot-and-look.md`, `character-bible.md`, `story-craft.md` | older detail notes; direction-bible and writing-masterclass win where they differ |
+| `references/legacy-v38-flow.md` | only for the old v3.8 renderer |
+| `templates/` | `storycard.md`, `story.mjs` starter (`node engine/tools/new_story.mjs <dir>` copies them) |
+| `agents/` | prompts for story-director, script-critic, frame-critic, story-viewer (also in `.claude/agents/`) |
+| `data/places.json`, `data/profiles.json` | words the literal critic knows, pacing numbers |
+| `engine/tools/lookdev.sh` | after any change to lights, sky, sets or grade: contact sheet of every set and mood |
