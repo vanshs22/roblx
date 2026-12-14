@@ -1,7 +1,7 @@
 // 2D overlay: word captions and stat badges. Pure drawing from tl.hud items at time t (a canvas 2D context in; nothing else).
 // Items: {kind:'caption', t0, t1, text, key?:wordIndex, color?} | {kind:'badge', t0, t1, label, value, x, y (fractions)}
 const pop = (t, t0, d = 0.14) => { const x = Math.min(1, Math.max(0, (t - t0) / d)); return x < 1 ? 0.6 + 0.4 * x + 0.22 * Math.sin(x * Math.PI) : 1; };
-export const CAPTION_Y = 0.70;
+export const CAPTION_Y = 0.68;
 export function drawHud(g, W, H, items, t, end = Infinity) {
   g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   for (const it of items) {   // screen effects first, so captions stay readable on top
@@ -20,6 +20,11 @@ export function drawHud(g, W, H, items, t, end = Infinity) {
       g.font = `${size}px Lilita`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2; const fit = Math.min(1, (W * 0.9) / total); g.scale(fit, fit); x = -total / 2;   // a long chunk shrinks to fit instead of running off the frame
       words.forEach((w, i) => { g.textAlign = 'left'; g.lineWidth = size * 0.24; g.strokeStyle = '#111'; g.strokeText(w, x, 0); g.fillStyle = i === it.key ? (it.color || '#ffd21f') : '#fff'; g.fillText(w, x, 0); x += widths[i]; });
       g.restore();
+    } else if (it.kind === 'tag') {   // the series tag at the top of the first shots: "PART 3" (reference e7ebbb62)
+      const fade = Math.min(1, (t - it.t0) / 0.2, (it.t1 - t) / 0.3), size = Math.round(W * 0.075); g.save(); g.globalAlpha = Math.max(0, fade); g.font = `${size}px Lilita`; g.textAlign = 'center'; g.lineWidth = size * 0.22; g.strokeStyle = '#111'; g.strokeText(it.text.toUpperCase(), W / 2, H * 0.1); g.fillStyle = '#fff'; g.fillText(it.text.toUpperCase(), W / 2, H * 0.1); g.restore();
+    } else if (it.kind === 'endcard') {   // last seconds: dim the picture and ask for the next part
+      const a = Math.min(1, (t - it.t0) / 0.4), size = Math.round(W * 0.12); g.save(); g.globalAlpha = 0.62 * a; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = a; g.textAlign = 'center'; g.font = `${size}px Lilita`; g.lineWidth = size * 0.2; g.strokeStyle = '#111'; g.strokeText(it.text.toUpperCase(), W / 2, H * 0.44); g.fillStyle = it.color || '#ffd21f'; g.fillText(it.text.toUpperCase(), W / 2, H * 0.44);
+      if (it.sub) { const s2 = Math.round(W * 0.06); g.font = `${s2}px Montserrat`; g.lineWidth = s2 * 0.2; g.strokeText(it.sub.toUpperCase(), W / 2, H * 0.53); g.fillStyle = '#fff'; g.fillText(it.sub.toUpperCase(), W / 2, H * 0.53); } g.restore();
     } else if (it.kind === 'badge') {
       const s = pop(t, it.t0, 0.2), fade = Math.min(1, (it.t1 - t) / 0.2), w = W * 0.44, h = W * 0.19, x = W * (it.x ?? 0.2), y = H * (it.y ?? 0.12); g.save(); g.globalAlpha = fade; g.translate(x, y); g.scale(s, s);
       g.fillStyle = '#16171c'; g.strokeStyle = '#ffcf33'; g.lineWidth = W * 0.008; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, W * 0.02); g.fill(); g.stroke();

@@ -25,8 +25,10 @@ export const RULE_TIER = {
   cut_rate: 'warn', median_shot: 'warn', long_shot: 'warn', length: 'warn', size_run: 'warn', plain_cuts: 'warn', no_punch: 'warn', no_fx: 'warn',
   fx_overuse: 'warn', solo_share: 'warn', crowd_shots: 'warn', moving_share: 'warn', static_subject: 'warn', peak_unmarked: 'warn', hook_event: 'warn',
   arc: 'warn', no_establish: 'warn', dutch_unmotivated: 'warn', dutch_many: 'warn', whip_unmotivated: 'warn', whip_close: 'warn', whip_calm: 'warn', line_180: 'warn', variety: 'warn', one_point_off: 'warn', tag_unknown: 'warn', hook_late: 'warn', payoff_early: 'warn', reaction_shape: 'warn', rule_shape: 'warn',
+  // script (C13)
+  script_hook_late: 'warn', script_fragments: 'warn', script_long_fragment: 'warn', script_person: 'warn', script_tense: 'warn', script_structure: 'warn', script_order: 'warn', script_part_tag: 'warn', script_end_card: 'warn',
   // taste
-  no_loop: 'info', untagged: 'info', waiver_used: 'info',
+  no_loop: 'info', untagged: 'info', script_cliffhanger: 'info', waiver_used: 'info',
 };
 // geometry rules that C3 reports; listed so a profile can still ask for a different tier
 export const GEOMETRY_TIER = { too_small: 'error', read_time: 'warn', teleport: 'error', pop: 'warn' };

@@ -104,6 +104,9 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
       for (const f of s.fx || []) act({ ...f, t: (f.at !== undefined ? wordT(i, f.at) : ts) + (f.after || 0) }, i, world); });
   }
   tl.worlds.at(-1).t1 = tl.duration;
+  // series tag + end card (bible.part = {n}, bible.end_card = {text, sub?}): "PART N" on the first 3.6 s, the end card on the last 2.4 s
+  if (bible.part?.n) tl.hud.push({ kind: 'tag', t0: 0.15, t1: Math.min(3.8, tl.duration), text: `Part ${bible.part.n}` });
+  if (bible.end_card) tl.hud.push({ kind: 'endcard', t0: Math.max(0, tl.duration - 2.4), t1: tl.duration, text: bible.end_card.text || `Part ${(bible.part?.n || 1) + 1} soon`, sub: bible.end_card.sub ?? 'Follow for part ' + ((bible.part?.n || 1) + 1) });
   tl.look = bible.look || null; tl.pace = bible.pace || null; if (scene.worlds) for (const w of tl.worlds) if (scene.worlds[w.id]?.look) w.look = scene.worlds[w.id].look;
   // whip blur on the cut INTO a shot flagged whip:true (a cut to a threat): smears the last 3 frames of the old shot and the first 3 of the new one, with a whoosh. dir alternates left/right.
   tl.whips = []; tl.shots.forEach((sh, k) => { if (sh.whip && k > 0) { tl.whips.push({ f: sh.f0, dir: [tl.whips.length % 2 ? -1 : 1, 0], len: 0.11 }); tl.sfx.push({ t: sh.f0 / FPS - 0.08, kind: 'whoosh', gain: 0.8 }); } });
@@ -345,7 +348,7 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
 // ---- build per-world sets once, then solve cameras shot by shot
 // Caption chunks from voice lines [{text, end, words:[{word,start,end}]}]: 1-3 words; a keyword is coloured, the same colour every time it is said; a chunk with no keyword has key null (no accent).
 export function captionChunks(L, keysOf = [], palette) {
-  const KEYC = palette || ['#ffd21f', '#3fd04b', '#ff5fb0', '#39a7ff'], out = [];
+  const KEYC = palette || ['#ffd21f', '#ff8a1f'], out = [];   // the references: one key word per caption in yellow, orange for the second key (red/green/blue only when bible.captionColors asks)
   const FW = new Set("the a an and or but to of in on at for with from by as is was it its his her their my our your you i he she they we that this then so not no".split(' '));   // a chunk never ends on one of these: "AND YOU / INSIDE BEFORE" reads badly
   const KEYS = [...new Set(L.flatMap(ln => (ln.words || []).map(w => strip(w.word))).filter(w => keysOf.includes(w)))];   // story order: a keyword keeps one colour for the whole film
   // the voice timing carries bare words: copy the script's trailing punctuation onto copies of the words so a chunk can end at a clause (timing stays untouched)
@@ -365,7 +368,7 @@ export const solveCameras = (tl, worldSets) => compileCameras(tl, s => ({ lanes:
 // Put every caption where no subject is (heads, hands, props): tries lower third first, then the bottom edge, then the top; written into hud items as `y` (fraction of frame height from the top).
 // Returns CAPTION_COVERS_SUBJECT warnings for captions that cover a subject in every band.
 export function placeCaptions(tl, worldSets) {
-  const B = makeBoxes(tl, worldSets, true), cands = [0.70, 0.78, 0.62, 0.86, 0.24, 0.16], warns = [];
+  const B = makeBoxes(tl, worldSets, true), cands = [0.68, 0.72, 0.64, 0.60, 0.78, 0.86, 0.24, 0.16], warns = [];   // the references keep captions at 60-72 % of the height (data/reference-bands.json caption.target_row); other rows are fallbacks that warn
   const ptBox = (p, r) => ({ min: { x: p[0] - r, y: p[1] - r, z: p[2] - r }, max: { x: p[0] + r, y: p[1] + r, z: p[2] + r } });
   const memo = new Map(), subjects = f => memo.get(f) || memo.set(f, subjectsAt(f)).get(f);
   const subjectsAt = f => { const t = f / tl.fps, out = [];   // [{what, box}] of everything a caption must not sit on at frame f
@@ -377,7 +380,7 @@ export function placeCaptions(tl, worldSets) {
     for (const y of cands) { let hits = 0, hit = null; for (let t = cap.t0; t <= cap.t1 + 1e-6; t += 1 / 6) { const f = Math.min(Math.round(t * tl.fps), tl.shots.at(-1).f1), k = tl.tracks['cam.pos'] && sampleCamFor(tl, f); if (!k) continue;
         const c = camFrameOf(k), yc = 1 - 2 * y; for (const s of subjects(f)) { const hb = screenBoxOf(c, s.box); if (hb && hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.x1 > -1 && hb.x0 < 1) { hits++; hit ||= s.what; } } }
       const score = hits * 10 + cands.indexOf(y); if (score < bestScore) { bestScore = score; best = y; bestHit = hit; } }
-    cap.y = best;
+    cap.y = best; if (best < 0.6 || best > 0.72) warns.push({ rule: 'CAPTION_OFF_BAND', msg: `caption "${cap.text}" at ${cap.t0.toFixed(2)} s sits at ${(best * 100).toFixed(0)} % of the height (references: 60-72 %)` });
     if (bestHit) warns.push({ rule: 'CAPTION_COVERS_SUBJECT', msg: `caption "${cap.text}" at ${cap.t0.toFixed(2)} s covers ${bestHit} in every band (best y ${best})` });
   }
   return warns;
