@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "cut_rate",
+   "msg": "8.6 cuts per 10 s is above the reel_short band 4-8: the viewer may not read it",
+   "tier": "warn"
+  },
+  {
+   "rule": "solo_share",
+   "msg": "only 44 % of shots show one character (min 50 %): when the line is about one person, show one person",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 96,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [
+   "clock"
+  ],
+  "peaks": 3,
+  "pace": "reel_short",
+  "shots": 25,
+  "cuts_per_10s": 8.6,
+  "mean_shot": 1.12,
+  "median_shot": 1.07,
+  "devices": {
+   "push": 10,
+   "snap": 2,
+   "cut": 13
+  },
+  "tagged_share": 1,
+  "fx": 3,
+  "snap_punch": 2,
+  "plain_run": 2,
+  "solo_share": 0.44,
+  "unflagged_crowd": 0,
+  "moving_share": 1,
+  "waivers": 0
+ }
+}

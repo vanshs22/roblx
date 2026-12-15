@@ -61,6 +61,15 @@ export function installEnvKit(P, h) {
   };
 
   // ---------------- bakery: brick base, display window with bread, awning, hinged glass door, sign. Side alley is its own piece.
+  // A free-standing hinged door for a GLB building (the chapel): {kind:'gate', id:'chapel', at:[x,z], rotY, dw, dh, color, lit}. Registers `${id}_door` (a door the timeline can open and a framable landmark).
+  // Put it flush with the GLB's door opening; a bright hall sits behind it, so a character or glow shows in the doorway when it opens.
+  P.gate = (p, c) => {
+    const { id = 'gate', dw = 1.7, dh = 2.3 } = p, g = new THREE.Group(); c.points ||= {}; c.doors ||= {};
+    bx(dw + 0.2, dh, 0.1, new THREE.MeshStandardMaterial({ color: 0x0a0806, roughness: 1 }), g, 0, dh / 2, -0.04);   // the dark hall behind the door
+    if (p.lit) bx(dw - 0.1, dh - 0.1, 0.02, emissive(p.lit, 1.4), g, 0, dh / 2, -0.02);
+    door(g, c, p, { id: id + '_door', cx: 0, wallZ: 0, dw, dh, color: p.color ?? 0x4a1c16 });
+    return g;
+  };
   P.bakery = (p, c) => {
     const { w = 9, d = 8, h = 4.6, id = 'bakery' } = p, g = new THREE.Group(); c.points ||= {}; c.doors ||= {};
     bx(w, h, d, M(p.wall ?? 0xf6d9a8), g, 0, h / 2, 0); bx(w + 0.1, 1.0, d + 0.1, M(0xa5533a), g, 0, 0.5, 0); bx(w + 0.6, 0.5, d + 0.6, M(0x7a4a2a), g, 0, h + 0.25, 0);

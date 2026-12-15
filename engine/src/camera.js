@@ -218,7 +218,7 @@ function validatePose(pose, intent, ctx, all, S, fg, size) {
   const why = [], cf = camFrame(pose.pos, pose.target, pose.fov);
   if (!inLane(ctx, pose.pos)) why.push(`camera ${pose.pos.map(v => v.toFixed(1))} outside every camera lane`);
   const g = insideGeometry(ctx, pose.pos); if (g) why.push(`camera inside ${g.id}`);
-  const pitch = (Math.asin(cf.f[1]) * 180) / Math.PI, lim = ctx.pitchLimits || { up: 25, down: -35 };
+  const pitch = (Math.asin(cf.f[1]) * 180) / Math.PI, lim = { ...(ctx.pitchLimits || { up: 25, down: -35 }), ...(intent.pitchUp ? { up: Math.min(60, intent.pitchUp) } : {}) };   // pitchUp: a shot may declare a steeper look-up (max 60 deg) for a tower or a looming figure
   if (intent.angle !== 'high' && pitch > lim.up + 1e-6) why.push(`looks up ${pitch.toFixed(0)} deg (limit ${lim.up})`);
   if (pitch < lim.down) why.push(`looks down ${pitch.toFixed(0)} deg (limit ${-lim.down})`);
   for (let i = 0; i < all.length; i += 2) {

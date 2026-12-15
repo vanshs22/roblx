@@ -1,0 +1,88 @@
+{
+ "ok": false,
+ "errors": [
+  {
+   "shot": "b0s1",
+   "rule": "word_hero_missing",
+   "msg": "\"lamp\" is said at 1.90 s over shot b0s1, which shows lamplighter: the picture for \"lamp\" is lamp4. Cut to lamp4 on the word (shot at w:lamp, insert:true, anchor:false)"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "word_hero_missing",
+   "msg": "\"closer\" is said at 5.44 s over shot b1s1, which shows me+juno: the picture for \"closer\" is lamplighter. Cut to lamplighter on the word (shot at w:closer, insert:true, anchor:false)"
+  }
+ ],
+ "warns": [
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"juno\" is spoken but the word plan has no hero row for it (candidate subject: juno): declare what the viewer sees when \"juno\" is said"
+  }
+ ],
+ "rows": [
+  {
+   "word": "lamp",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 1.9,
+   "shot": "b0s1",
+   "lag": -0.36,
+   "min_h": 0.18,
+   "status": "wrong_subject"
+  },
+  {
+   "word": "die",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 2.11,
+   "shot": "b0s2",
+   "lag": -0.05,
+   "min_h": 0.18,
+   "h": 0.28,
+   "status": "ok"
+  },
+  {
+   "word": "closer",
+   "nth": 1,
+   "subject": "lamplighter",
+   "kind": "character",
+   "t": 5.44,
+   "shot": "b1s1",
+   "lag": -0.04,
+   "min_h": 0.4,
+   "status": "wrong_subject"
+  },
+  {
+   "word": "hand",
+   "nth": 1,
+   "subject": "juno",
+   "kind": "character",
+   "t": 7.45,
+   "shot": "b2s0",
+   "lag": -0.85,
+   "min_h": 0.2,
+   "h": 0.25,
+   "status": "ok"
+  },
+  {
+   "word": "back",
+   "nth": 1,
+   "subject": "me",
+   "kind": "character",
+   "t": 8.49,
+   "shot": "b2s1",
+   "lag": -0.19,
+   "min_h": 0.2,
+   "h": 0.21,
+   "status": "ok"
+  }
+ ],
+ "metrics": {
+  "rows": 5,
+  "ok": 3,
+  "undeclared": 1,
+  "skipped": [],
+  "coverage": 0.6
+ }
+}

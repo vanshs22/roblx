@@ -1,0 +1,158 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s3",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "shot": "b1s3",
+   "rule": "FACE_READ",
+   "msg": "me's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "FACE_READ",
+   "msg": "me's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "me is spoken at 21.8 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "button: payoff shows only one of the two (juno, boy) per shot: add a shot with both"
+  },
+  {
+   "shot": "b0s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.50 s shot at 0.00 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.70 s shot at 5.97 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.67 s shot at 10.77 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.73 s shot at 12.77 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.77 s shot at 16.93 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.60 s shot at 22.23 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.70 s shot at 23.90 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.63 s shot at 24.60 s (min 0.8 s): merge it or hold it longer"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 0,
+  "screendir": 0,
+  "face_share": 0.29,
+  "wide_share": 0.42,
+  "rhythm": [
+   1.04,
+   1.14
+  ],
+  "layers": 12,
+  "life": {
+   "town": 3
+  },
+  "detail": {
+   "town": 4
+  },
+  "facing": 0,
+  "face_read": 2,
+  "named": 1,
+  "two_shot": 1,
+  "min_shot": 8,
+  "jump_cut": 0,
+  "time_pressure": 0
+ }
+}

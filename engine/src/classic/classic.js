@@ -3,6 +3,7 @@
 // 2 tall, 1 deep; arms and legs are 1 x 2 x 1; the head is 1.24 across. three.js axes: Y up, the character faces +Z.
 // Works with the collision check (parts: torso, head, armL, armR, legL, legR, soleL, soleR).
 import { resolvePair, isPair, talkFor, faceFor } from './facepair.js'
+import { drawComicFace, paramsFor } from './comic.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { T, D } from './core.js'
 
@@ -87,8 +88,16 @@ function topTextures(top, skin) {
     else if (top.kind === 'argyle') { mottle(g, w, h, c, r, 20, 0.04); const dc = top.inner ?? shade(c, 0.72); for (let y = -40; y < h + 80; y += 96) for (let x = (Math.round(y / 96) % 2) * 48 - 48; x < w + 96; x += 96) { g.fillStyle = dc; g.beginPath(); g.moveTo(x, y - 48); g.lineTo(x + 48, y); g.lineTo(x, y + 48); g.lineTo(x - 48, y); g.closePath(); g.fill() } g.strokeStyle = top.line ?? 'rgba(255,255,255,0.55)'; g.lineWidth = 3; for (let x = -h; x < w + h; x += 96) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); g.beginPath(); g.moveTo(x + h, 0); g.lineTo(x, h); g.stroke() } }   // argyle: diamonds and thin crossing lines
     else if (top.kind === 'sweater') { mottle(g, w, h, c, r, 20, 0.04); g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 3; for (let x = 8; x < w; x += 18) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke() } }   // knit ribs
     else if (top.kind === 'plaid') {
+      // woven tartan: a base, a wide dark band, a thin light band and a thin accent band in both directions (they cross to darker squares), then a diagonal twill.
+      // 128 px repeat divides 512, 256 and 64, so it tiles across torso, sides and sleeves.
       g.fillStyle = c; g.fillRect(0, 0, w, h)
-      for (let i = 0; i < w; i += 64) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(i, 0, 26, h); g.fillRect(0, i, w, 26); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(i + 40, 0, 6, h); g.fillRect(0, i + 40, w, 6) }
+      const acc = top.accent ?? top.inner ?? '#f2e6c8', band = (x, y, bw, bh, col, al) => { g.globalAlpha = al; g.fillStyle = col; g.fillRect(x, y, bw, bh); g.globalAlpha = 1 }
+      for (let i = 0; i < Math.max(w, h) + 128; i += 128) {
+        band(i, 0, 44, h, '#000', 0.34); band(0, i, w, 44, '#000', 0.34)          // wide dark bands (cross = darkest square)
+        band(i + 60, 0, 8, h, acc, 0.62); band(0, i + 60, w, 8, acc, 0.62)         // thin light stripe
+        band(i + 84, 0, 4, h, '#fff', 0.2); band(0, i + 84, w, 4, '#fff', 0.2)
+      }
+      g.globalAlpha = 0.1; g.strokeStyle = '#000'; g.lineWidth = 1; for (let k = -h; k < w + h; k += 4) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke() } g.globalAlpha = 1
     } else mottle(g, w, h, c, r, 20, top.kind === 'jacket' ? 0.05 : 0.025)
   }
   const crop = (g, w, h) => { if (top.crop) { g.fillStyle = skin; g.fillRect(0, h * 0.58, w, h); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(0, h * 0.58 - 6, w, 6) } } // crop: true shows the waist
@@ -121,8 +130,10 @@ function topTextures(top, skin) {
     } else if (top.kind === 'tee') {
       g.strokeStyle = shade(c, 0.7); g.lineWidth = 12; g.beginPath(); g.arc(256, -20, 86, 0.25, Math.PI - 0.25); g.stroke()
     } else if (top.kind === 'plaid') {
-      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(256, 0); g.lineTo(256, h); g.stroke()
-      g.fillStyle = '#e8e8e8'; for (let y = 70; y < h; y += 90) { g.beginPath(); g.arc(256, y, 8, 0, 7); g.fill() }
+      g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(234, 0, 44, h)                 // button placket
+      g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(234, 0); g.lineTo(234, h); g.moveTo(278, 0); g.lineTo(278, h); g.stroke()
+      g.fillStyle = '#efe9da'; for (let y = 96; y < h; y += 92) { g.beginPath(); g.arc(256, y, 9, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 2; g.stroke() }
+      g.fillStyle = shade(c, 0.62); g.beginPath(); g.moveTo(196, 0); g.lineTo(256, 70); g.lineTo(256, 0); g.closePath(); g.fill(); g.beginPath(); g.moveTo(316, 0); g.lineTo(256, 70); g.lineTo(256, 0); g.closePath(); g.fill()   // collar flaps
     } else if (top.kind === 'zip') {
       // a zip hoodie: the inner shirt at the neck, drawstrings, a zip, two pockets
       g.fillStyle = inner; g.beginPath(); g.moveTo(190, 0); g.lineTo(322, 0); g.lineTo(256, 120); g.closePath(); g.fill()
@@ -315,7 +326,7 @@ function pantsTextures(pants, skin = '#c09670') {
 // oval eyes, thin mouths, white ring eyes for shock, cyan tears. Everything is rasterised by hand at decal size (no
 // smoothing), then scaled up, so the edges show hard pixel steps like a real face decal.
 // Positions are in studs from the head's centre (x to the viewer's right, y up); the head is 1.24 across and 1.2 tall.
-const FACE_W = 1024, FACE_H = 512, HEAD_R = 0.62, HEAD_H = 1.2, DPX = 100 // decal pixels per stud
+const FACE_W = 2048, FACE_H = 1024, HEAD_R = 0.62, HEAD_H = 1.2, DPX = 100 // decal pixels per stud
 const ON_BODY = ['necklace', 'scarf', 'bowtie', 'bag', 'backpack', 'cape', 'wings', 'badge', 'pet', 'nametag', 'tail', 'tutu'], IN_HAND = ['hammer', 'sword', 'wand', 'phone', 'book', 'balloon', 'lollipop', 'cane']
 /** Everything c.wear() knows, by where it goes. */
 export const WEAR = {
@@ -500,6 +511,7 @@ function faceTexture(skin, name, talk, fx = {}) {
     for (const n of [eyes, mouth, over]) if (n && FP.img[n]) g.drawImage(inked(FP, n, skin), x0, 0, fw, h)
     if (fx.freckles) { const r = rng(7); g.fillStyle = 'rgba(150,92,60,0.85)'; for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(w / 2 + s * (0.16 + r() * 0.15) * w / (2 * Math.PI * HEAD_R), h / 2 + (0.08 + r() * 0.1) * h / HEAD_H, 4, 0, 7); g.fill() } }
   })
+  if (!fx.pixel) return canvas(FACE_W, FACE_H, (g, w, h) => drawComicFace(g, w, h, paramsFor(name, talk, fx.blink), { skin, eyeColor: fx.eyeColor, brow: fx.brow, freckles: fx.freckles, lashes: fx.lashes, stubble: fx.stubble }))   // comic faces: drawn eyes, brows, teeth (comic.js); fx.pixel keeps the old pixel faces
   const P = pixelPad(); drawFace(P, name, talk)
   const ink = [40, 28, 24], freckle = [150, 92, 60]
   if (fx.lashes) for (const s of [-1, 1]) for (const k of [-1, 0, 1]) P.line([[s * 0.165 + k * 0.04, 0.23], [s * 0.165 + k * 0.06 + s * 0.02, 0.29]], 0.012, ink)   // lashes over each eye
@@ -670,7 +682,6 @@ function ogLook(o) {
   if (!o.skinKeep && o.skin) { const c = new T.Color(o.skin), hsl = {}; c.getHSL(hsl)
     if (hsl.s > 0.12 && hsl.h > 0.02 && hsl.h < 0.14 && c.r >= c.g && c.g >= c.b) o.skin = OG_SKIN[[...String(o.name ?? 'x')].reduce((h, ch) => h + ch.charCodeAt(0), 0) % OG_SKIN.length] }
   if (!o.skin) o.skin = OG_SKIN[[...String(o.name ?? 'x')].reduce((h, ch) => h + ch.charCodeAt(0), 0) % OG_SKIN.length]
-  if (o.top?.kind === 'plaid') o.top = { ...o.top, kind: 'tee' }
   return o
 }
 export function Classic(o) {
@@ -710,8 +721,8 @@ export function Classic(o) {
   const faces = {}, headMat = new T.MeshStandardMaterial({ roughness: o.hair?.style === 'bald' ? 0.5 : 0.95, metalness: 0 })   // matte like the body: a sheen on the flat face plate washed the skin out (a bald head keeps a little shine)
   let talkKey = '', blinkOn = false
   const show = () => {
-    const talk = talkKey && (LIPSYNC.has(C.face) || globalThis.FK_FACEPACK?.pack?.faces?.[C.face] || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
-    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn }); headMat.map = faces[k]; headMat.needsUpdate = true
+    const talk = talkKey && (!(o.pixelFace || globalThis.FK_FACEPACK?.pack?.faces?.[C.face]) || LIPSYNC.has(C.face) || globalThis.FK_FACEPACK?.pack?.faces?.[C.face] || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
+    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn, pixel: o.pixelFace, eyeColor: o.eyeColor, brow: o.hair?.color }); headMat.map = faces[k]; headMat.needsUpdate = true
   }
   const head = new T.Mesh(headGeometry(), headMat); head.rotation.y = Math.PI; head.position.y = 0.56; head.castShadow = true; neck.add(head); parts.head = head
   const hairG = buildHair(o.hair); hairG.position.y = 0.56; neck.add(hairG)

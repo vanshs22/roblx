@@ -1,0 +1,450 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+22",
+ "duration": 28.09,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "Our town clock only struck twelve. Never thirteen.",
+   "start": 0,
+   "end": 3.36,
+   "words": [
+    {
+     "word": "Our",
+     "start": 0.1,
+     "end": 0.284
+    },
+    {
+     "word": "town",
+     "start": 0.295,
+     "end": 0.53
+    },
+    {
+     "word": "clock",
+     "start": 0.541,
+     "end": 0.827
+    },
+    {
+     "word": "only",
+     "start": 0.909,
+     "end": 1.166
+    },
+    {
+     "word": "struck",
+     "start": 1.176,
+     "end": 1.432
+    },
+    {
+     "word": "twelve",
+     "start": 1.442,
+     "end": 1.893
+    },
+    {
+     "word": "Never",
+     "start": 2.181,
+     "end": 2.509
+    },
+    {
+     "word": "thirteen",
+     "start": 2.519,
+     "end": 3.052
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "Last night, it struck thirteen. I counted every single bell.",
+   "start": 3.82,
+   "end": 7.66,
+   "words": [
+    {
+     "word": "Last",
+     "start": 3.92,
+     "end": 4.238
+    },
+    {
+     "word": "night",
+     "start": 4.248,
+     "end": 4.504
+    },
+    {
+     "word": "it",
+     "start": 4.668,
+     "end": 4.75
+    },
+    {
+     "word": "struck",
+     "start": 4.76,
+     "end": 5.016
+    },
+    {
+     "word": "thirteen",
+     "start": 5.027,
+     "end": 5.529
+    },
+    {
+     "word": "I",
+     "start": 5.817,
+     "end": 6.001
+    },
+    {
+     "word": "counted",
+     "start": 6.011,
+     "end": 6.36
+    },
+    {
+     "word": "every",
+     "start": 6.452,
+     "end": 6.718
+    },
+    {
+     "word": "single",
+     "start": 6.729,
+     "end": 7.005
+    },
+    {
+     "word": "bell",
+     "start": 7.015,
+     "end": 7.354
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "With each bell, another lamp went dark. I only wanted to get Juno home.",
+   "start": 8.07,
+   "end": 12.39,
+   "words": [
+    {
+     "word": "With",
+     "start": 8.17,
+     "end": 8.385
+    },
+    {
+     "word": "each",
+     "start": 8.426,
+     "end": 8.641
+    },
+    {
+     "word": "bell",
+     "start": 8.652,
+     "end": 8.959
+    },
+    {
+     "word": "another",
+     "start": 9.061,
+     "end": 9.399
+    },
+    {
+     "word": "lamp",
+     "start": 9.41,
+     "end": 9.697
+    },
+    {
+     "word": "went",
+     "start": 9.707,
+     "end": 9.861
+    },
+    {
+     "word": "dark",
+     "start": 9.871,
+     "end": 10.25
+    },
+    {
+     "word": "I",
+     "start": 10.538,
+     "end": 10.794
+    },
+    {
+     "word": "only",
+     "start": 10.825,
+     "end": 11.009
+    },
+    {
+     "word": "wanted",
+     "start": 11.02,
+     "end": 11.245
+    },
+    {
+     "word": "to",
+     "start": 11.255,
+     "end": 11.317
+    },
+    {
+     "word": "get",
+     "start": 11.327,
+     "end": 11.46
+    },
+    {
+     "word": "Juno",
+     "start": 11.47,
+     "end": 11.706
+    },
+    {
+     "word": "home",
+     "start": 11.716,
+     "end": 12.085
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "b3",
+   "text": "Then the chapel door creaked open. Nobody ever opened that door.",
+   "start": 12.75,
+   "end": 16.52,
+   "words": [
+    {
+     "word": "Then",
+     "start": 12.85,
+     "end": 13.065
+    },
+    {
+     "word": "the",
+     "start": 13.075,
+     "end": 13.157
+    },
+    {
+     "word": "chapel",
+     "start": 13.168,
+     "end": 13.526
+    },
+    {
+     "word": "door",
+     "start": 13.536,
+     "end": 13.782
+    },
+    {
+     "word": "creaked",
+     "start": 13.793,
+     "end": 14.059
+    },
+    {
+     "word": "open",
+     "start": 14.069,
+     "end": 14.448
+    },
+    {
+     "word": "Nobody",
+     "start": 14.736,
+     "end": 15.249
+    },
+    {
+     "word": "ever",
+     "start": 15.269,
+     "end": 15.515
+    },
+    {
+     "word": "opened",
+     "start": 15.525,
+     "end": 15.741
+    },
+    {
+     "word": "that",
+     "start": 15.751,
+     "end": 15.874
+    },
+    {
+     "word": "door",
+     "start": 15.884,
+     "end": 16.202
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "b4",
+   "text": "A boy stood in the doorway, wearing my yellow hoodie.",
+   "start": 16.93,
+   "end": 19.52,
+   "words": [
+    {
+     "word": "A",
+     "start": 17.03,
+     "end": 17.173
+    },
+    {
+     "word": "boy",
+     "start": 17.184,
+     "end": 17.348
+    },
+    {
+     "word": "stood",
+     "start": 17.358,
+     "end": 17.594
+    },
+    {
+     "word": "in",
+     "start": 17.604,
+     "end": 17.655
+    },
+    {
+     "word": "the",
+     "start": 17.665,
+     "end": 17.737
+    },
+    {
+     "word": "doorway",
+     "start": 17.747,
+     "end": 18.116
+    },
+    {
+     "word": "wearing",
+     "start": 18.219,
+     "end": 18.454
+    },
+    {
+     "word": "my",
+     "start": 18.464,
+     "end": 18.557
+    },
+    {
+     "word": "yellow",
+     "start": 18.567,
+     "end": 18.874
+    },
+    {
+     "word": "hoodie",
+     "start": 18.884,
+     "end": 19.223
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "b5",
+   "text": "He had my face. He smiled at me, and pointed up at the clock.",
+   "start": 19.88,
+   "end": 23.53,
+   "words": [
+    {
+     "word": "He",
+     "start": 19.98,
+     "end": 20.144
+    },
+    {
+     "word": "had",
+     "start": 20.154,
+     "end": 20.287
+    },
+    {
+     "word": "my",
+     "start": 20.298,
+     "end": 20.41
+    },
+    {
+     "word": "face",
+     "start": 20.421,
+     "end": 20.851
+    },
+    {
+     "word": "He",
+     "start": 21.139,
+     "end": 21.293
+    },
+    {
+     "word": "smiled",
+     "start": 21.303,
+     "end": 21.744
+    },
+    {
+     "word": "at",
+     "start": 21.754,
+     "end": 21.815
+    },
+    {
+     "word": "me",
+     "start": 21.825,
+     "end": 22.01
+    },
+    {
+     "word": "and",
+     "start": 22.092,
+     "end": 22.256
+    },
+    {
+     "word": "pointed",
+     "start": 22.276,
+     "end": 22.594
+    },
+    {
+     "word": "up",
+     "start": 22.604,
+     "end": 22.717
+    },
+    {
+     "word": "at",
+     "start": 22.727,
+     "end": 22.778
+    },
+    {
+     "word": "the",
+     "start": 22.789,
+     "end": 22.86
+    },
+    {
+     "word": "clock",
+     "start": 22.871,
+     "end": 23.229
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "b6",
+   "text": "The clock turned red. Don't look up, Juno whispered.",
+   "start": 23.89,
+   "end": 27.03,
+   "words": [
+    {
+     "word": "The",
+     "start": 23.99,
+     "end": 24.123
+    },
+    {
+     "word": "clock",
+     "start": 24.133,
+     "end": 24.431
+    },
+    {
+     "word": "turned",
+     "start": 24.441,
+     "end": 24.656
+    },
+    {
+     "word": "red",
+     "start": 24.666,
+     "end": 24.994
+    },
+    {
+     "word": "Don't",
+     "start": 25.282,
+     "end": 25.497
+    },
+    {
+     "word": "look",
+     "start": 25.508,
+     "end": 25.641
+    },
+    {
+     "word": "up",
+     "start": 25.651,
+     "end": 25.815
+    },
+    {
+     "word": "Juno",
+     "start": 25.928,
+     "end": 26.235
+    },
+    {
+     "word": "whispered",
+     "start": 26.245,
+     "end": 26.727
+    }
+   ]
+  }
+ ]
+}

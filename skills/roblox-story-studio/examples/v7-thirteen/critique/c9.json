@@ -1,0 +1,58 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "id": "town_square_night",
+   "rule": "SET_COMPLETE",
+   "msg": "town_square_night (street) has no curb, dashes or crosswalk, sign or shop or bakery: a real street has them (set-realism.md)"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "NOUNS: bible has no nouns"
+  ],
+  "scale": 0,
+  "studs": {
+   "me": 5.4,
+   "juno": 3.9,
+   "boy": 5.4
+  },
+  "hues": [
+   {
+    "name": "azure",
+    "deg": 218,
+    "n": 5
+   },
+   {
+    "name": "blue",
+    "deg": 231,
+    "n": 1
+   },
+   {
+    "name": "red",
+    "deg": 349,
+    "n": 1
+   },
+   {
+    "name": "orange",
+    "deg": 24,
+    "n": 3
+   },
+   {
+    "name": "orange",
+    "deg": 41,
+    "n": 4
+   }
+  ],
+  "sets": {
+   "town_square_night": {
+    "place": "street",
+    "props": 39,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   }
+  }
+ }
+}

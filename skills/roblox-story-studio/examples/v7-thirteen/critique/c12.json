@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.50 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 0
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.07 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 1.4
+  },
+  {
+   "shot": "b1s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.13 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 3.83
+  },
+  {
+   "shot": "b1s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.70 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 5.97
+  },
+  {
+   "shot": "b2s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.67 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 10.77
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.73 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 12.77
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.77 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 16.93
+  },
+  {
+   "shot": "b5s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.60 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 22.23
+  },
+  {
+   "shot": "b5s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.07 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 22.83
+  },
+  {
+   "shot": "b6s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.70 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 23.9
+  },
+  {
+   "shot": "b6s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.63 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 24.6
+  },
+  {
+   "shot": "b6s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 25.23
+  },
+  {
+   "shot": "b4s1",
+   "rule": "BODY_FROZEN",
+   "msg": "boy holds one pose (stand|down|down|standing) with no gesture for 3.8 s from 18.00 s while speaking or listening (limit 3 s): add an emote, a shift, a look",
+   "t": 18
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 25,
+  "acts": 16
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "title": "Thirteen (Part 1)",
+ "profile": "horror",
+ "pace": "reel_short",
+ "look": "teal_night",
+ "part": {
+  "n": 1
+ },
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+22",
+  "pitch": "-4Hz"
+ },
+ "keys": [
+  "clock",
+  "thirteen",
+  "lamp",
+  "dark",
+  "door",
+  "boy",
+  "face",
+  "red",
+  "whispered"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a1f"
+ ],
+ "rule": "when the clock strikes thirteen, do not look up",
+ "hero": [
+  {
+   "word": "town",
+   "subject": "chapel",
+   "part": "full",
+   "min_h": 0.35
+  },
+  {
+   "word": "clock",
+   "nth": 1,
+   "subject": "clock"
+  },
+  {
+   "word": "twelve",
+   "subject": "clock"
+  },
+  {
+   "word": "thirteen",
+   "nth": 1,
+   "subject": "clock"
+  },
+  {
+   "word": "thirteen",
+   "nth": 2,
+   "subject": "clock"
+  },
+  {
+   "word": "counted",
+   "subject": "me",
+   "part": "head"
+  },
+  {
+   "word": "lamp",
+   "subject": "lamp4"
+  },
+  {
+   "word": "dark",
+   "subject": "lamp4"
+  },
+  {
+   "word": "juno",
+   "nth": 1,
+   "subject": "juno",
+   "part": "head"
+  },
+  {
+   "word": "chapel",
+   "subject": "chapel",
+   "part": "full",
+   "min_h": 0.35
+  },
+  {
+   "word": "door",
+   "nth": 1,
+   "subject": "chapel_door",
+   "part": "full",
+   "min_h": 0.3
+  },
+  {
+   "word": "boy",
+   "subject": "boy"
+  },
+  {
+   "word": "hoodie",
+   "subject": "boy",
+   "part": "upper"
+  },
+  {
+   "word": "face",
+   "subject": "boy",
+   "part": "head"
+  },
+  {
+   "word": "clock",
+   "nth": 2,
+   "subject": "clock"
+  },
+  {
+   "word": "clock",
+   "nth": 3,
+   "subject": "clock"
+  },
+  {
+   "word": "red",
+   "subject": "clock"
+  },
+  {
+   "word": "juno",
+   "nth": 2,
+   "subject": "juno",
+   "part": "head"
+  }
+ ],
+ "cast": {
+  "me": {
+   "height_m": 1.5,
+   "look": {
+    "body": "boy",
+    "top": {
+     "kind": "hoodie",
+     "color": "#e8a91e"
+    },
+    "pants": {
+     "color": "#2b3550"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1d16"
+    },
+    "wear": [
+     [
+      "beanie",
+      "#e8a91e"
+     ]
+    ]
+   },
+   "name": "Me",
+   "role": "the narrator, yellow hoodie and beanie"
+  },
+  "juno": {
+   "height_m": 1.1,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "jacket",
+     "color": "#e8607a"
+    },
+    "pants": {
+     "color": "#3a3f5c"
+    },
+    "hair": {
+     "style": "pigtails",
+     "color": "#5a3b22"
+    }
+   },
+   "name": "Juno",
+   "role": "little sister, coral jacket, pigtails"
+  },
+  "boy": {
+   "height_m": 1.5,
+   "look": {
+    "body": "boy",
+    "skin": "#d8d0c4",
+    "skinKeep": true,
+    "eyeColor": "#050505",
+    "top": {
+     "kind": "hoodie",
+     "color": "#e8a91e"
+    },
+    "pants": {
+     "color": "#2b3550"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#2a1d16"
+    },
+    "wear": [
+     [
+      "beanie",
+      "#e8a91e"
+     ]
+    ]
+   },
+   "name": "The boy",
+   "role": "pale, black eyes, my yellow hoodie and beanie, my face"
+  }
+ },
+ "props": {},
+ "facts": []
+}

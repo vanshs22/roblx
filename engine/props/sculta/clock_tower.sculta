@@ -1,0 +1,29 @@
+# white chapel with a clock tower, 11 m to the tip of the green spire (front faces -y, exported Y-up so the front faces +z): nave with gable roof,
+# square tower with a belfry (louvred arches), an emissive clock face with hands, green copper spire with a cross, warm arched windows, double doors with steps.
+units("m")
+white = (0.9, 0.92, 0.94)
+nave = box(7.0, 9.0, 4.2) | move(0, 3.0, 2.1) | bevel(vertical, 0.06, segs=2) | mat("chapel_wall", color=(0.9, 0.92, 0.94), roughness=0.8)
+roof = extrude2d([(-3.8, 0), (3.8, 0), (0, 2.2)], -4.2, 4.2) | rot(90, 0, 0) | move(0, 3.0, 4.2) | mat("chapel_roof", color=(0.3, 0.34, 0.4), roughness=0.7)
+tower = box(3.0, 3.0, 8.4) | move(0, -2.2, 4.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_wall", color=(0.9, 0.92, 0.94), roughness=0.8)
+belfry = box(3.3, 3.3, 1.6) | move(0, -2.2, 9.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6)
+spire = cone(1.95, 0.05, 3.6) | move(0, -2.2, 11.8) | mat("copper", color=(0.18, 0.46, 0.4), roughness=0.55, metallic=0.3)
+cross = box(0.08, 0.08, 0.7) | move(0, -2.2, 13.9) | mat("chapel_iron", color=(0.1, 0.1, 0.11), metallic=0.7, roughness=0.5)
+crossbar = box(0.4, 0.08, 0.08) | move(0, -2.2, 13.95) | mat("chapel_iron", color=(0.1, 0.1, 0.11), metallic=0.7, roughness=0.5)
+# clock face on the tower front (-y side): a bright emissive disc, dark rim ring, tick marks and two hands (reads as ten o'clock)
+rim = cyl(1.12, 0.16) | rot(90, 0, 0) | move(0, -3.78, 6.6) | mat("clock_rim", color=(0.12, 0.1, 0.09), roughness=0.5)
+face = cyl(1.0, 0.18) | rot(90, 0, 0) | move(0, -3.82, 6.6) | mat("clock_glow", color=(1.0, 0.95, 0.8), emissive=(1.0, 0.9, 0.62), roughness=0.3)
+ticks = [box(0.06, 0.05, 0.2) | move(0, 0, 0.82) | rot(0, 30 * i, 0) | move(0, -3.93, 6.6) | mat("clock_ink", color=(0.1, 0.08, 0.07), roughness=0.6) for i in range(12)]
+hand_h = box(0.09, 0.05, 0.62) | move(0, 0, 0.31) | rot(0, -60, 0) | move(0, -3.95, 6.6) | mat("clock_ink", color=(0.1, 0.08, 0.07), roughness=0.6)
+hand_m = box(0.07, 0.05, 0.8) | move(0, 0, 0.4) | rot(0, 0, 0) | move(0, -3.95, 6.6) | mat("clock_ink", color=(0.1, 0.08, 0.07), roughness=0.6)
+# belfry openings: dark louvred arches on the front
+arch = [box(0.7, 0.1, 1.0) | move(ax, -3.86, 9.2) | mat("belfry_dark", color=(0.08, 0.09, 0.11), roughness=0.9) for ax in (-0.8, 0.8)]
+# nave windows (tall, warm, emissive) on the front wall and the long sides
+nwin = [box(0.8, 0.06, 1.6) | move(wx, -1.54, 2.3) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wx in (-2.4, 2.4)]
+swin = [box(0.06, 0.8, 1.6) | move(-3.53, wy, 2.4) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wy in (1.0, 3.0, 5.0)] + [box(0.06, 0.8, 1.6) | move(3.53, wy, 2.4) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wy in (1.0, 3.0, 5.0)]
+frames = [box(1.0, 0.1, 1.8) | move(wx, -1.5, 2.3) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6) for wx in (-2.4, 2.4)]
+# double doors with a pointed head and three steps
+frame = [box(0.22, 0.2, 2.5) | move(-0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6), box(0.22, 0.2, 2.5) | move(0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6), box(2.14, 0.2, 0.22) | move(0, -3.78, 2.5) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6)]
+steps = [box(3.2 - 0.3 * i, 0.8, 0.16) | move(0, -4.5 + 0.15 * i, 0.08 + 0.16 * i) | mat("step_stone", color=(0.55, 0.56, 0.58), roughness=0.95) for i in range(3)]
+base = box(7.2, 9.2, 0.3) | move(0, 3.0, 0.15) | mat("chapel_base", color=(0.5, 0.5, 0.52), roughness=0.95)
+chapel = nave | add(roof) | add(tower) | add(belfry) | add(spire) | add(cross) | add(crossbar) | add(rim) | add(face) | add(ticks) | add(hand_h) | add(hand_m) | add(arch) | add(nwin) | add(swin) | add(frames) | add(frame) | add(steps) | add(base)
+chapel

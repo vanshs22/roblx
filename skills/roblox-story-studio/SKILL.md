@@ -40,6 +40,8 @@ Pipeline: `bible.json` (facts ledger, cast with `height_m`, landmarks) → `beat
 
 Direction rules: a shot shows exactly the characters in its `subjects` (everyone else is hidden for that shot; `solo:false` keeps real bystanders); the person a line is about is alone in the frame; every shot of a second or more has its subject doing something (`emote`, gesture, walk, hop); effects (flash, shake, speed lines, vignette, snap zoom) go on peaks and are planned, not sprinkled.
 
+**Word plan (new, blocks the build).** Before shots are written, declare `bible.hero`: for every spoken noun the viewer must picture, the subject that is on screen when the word is said (`references/word-plan.md`). Generate the shots with `heroShots()` from `engine/tools/wordplan.mjs`. C16 measures, on the compiled timeline, that the subject is in the shot running on the word, fills enough of the frame (person 40 %, face 20 %, landmark 18 %, prop 15 % of the frame height) and that the shot starts within 0.25 s of the word. A failing row is an ERROR; a spoken character, landmark or prop name with no row is a WARN. Never narrate a thing the picture does not show at that moment.
+
 Logic rules (the critics enforce them; do not work around them):
 1. **Every claim is a measured fact.** Each stated height, speed, number or event is a fact `F#` in the bible with a check, and at least one shot lists it in `shows`. C2 measures it in the compiled timeline and confirms a shot shows it whole. A stated height is a `height_m`, never a guess.
 2. **Landmarks come from the bible** (`height_m`, `plinth_m`). Never random. If the text says a statue, wind, crown or door, it is on screen.
@@ -168,6 +170,8 @@ python3 studio/tools/analyze_video.py <video.mp4> <out dir> --srt <captions.srt>
 It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `sheet-N.jpg` (one frame per shot, labelled). Look at the sheets, then write the findings into `references/reference-videos.md` and add its transcript to the copy guard: `python3 tools/build_ngrams.py <dir with .srt>`.
 
 ## Files
+
+- `references/word-plan.md`: every spoken noun gets its picture on the word (`bible.hero`, C16, `engine/tools/wordplan.mjs`).
 
 | File | Read it when |
 |---|---|

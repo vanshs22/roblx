@@ -27,6 +27,8 @@ export const RULE_TIER = {
   arc: 'warn', no_establish: 'warn', dutch_unmotivated: 'warn', dutch_many: 'warn', whip_unmotivated: 'warn', whip_close: 'warn', whip_calm: 'warn', line_180: 'warn', variety: 'warn', one_point_off: 'warn', tag_unknown: 'warn', hook_late: 'warn', payoff_early: 'warn', reaction_shape: 'warn', rule_shape: 'warn',
   // script (C13)
   script_hook_late: 'warn', script_fragments: 'warn', script_long_fragment: 'warn', script_person: 'warn', script_tense: 'warn', script_structure: 'warn', script_order: 'warn', script_part_tag: 'warn', script_end_card: 'warn',
+  // word-to-picture (C16): a declared hero row that fails is an ERROR (the author promised the picture)
+  word_hero_missing: 'error', word_hero_small: 'error', word_hero_late: 'error', word_hero_unspoken: 'error', word_hero_subject: 'error', word_hero_short: 'warn', word_hero_undeclared: 'warn',
   // taste
   no_loop: 'info', untagged: 'info', script_cliffhanger: 'info', waiver_used: 'info',
 };

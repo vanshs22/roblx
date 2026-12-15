@@ -1,0 +1,787 @@
+{
+ "music": {
+  "mood": "dark"
+ },
+ "worlds": {
+  "town": {
+   "set": "town_square_night",
+   "mood": "nocturne",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rim": 0.7
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {
+    "me": {
+     "at": [
+      -3.2,
+      9
+     ],
+     "rotY": 3.141592653589793
+    },
+    "juno": {
+     "at": [
+      -1.7,
+      9
+     ],
+     "rotY": 3.141592653589793
+    },
+    "boy": {
+     "at": [
+      0.5,
+      -19.4
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the town square at night",
+    "purpose": "hook: the town clock, said to strike only twelve, is about to strike thirteen",
+    "chars": "the kids stand in the square; the clock tower looms over it"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "start",
+     "gain": 0.9
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.4,
+     "at": "t:0.15",
+     "dur": 0.08,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "t:0.4",
+     "dur": 0.08,
+     "sfx": false
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:thirteen",
+     "gain": 0.7
+    },
+    {
+     "act": "flash",
+     "at": "w:thirteen",
+     "color": [
+      1,
+      0.95,
+      0.8
+     ],
+     "alpha": 0.35,
+     "dur": 0.18
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "chapel"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "frame 1: the whole town square and its clock tower under a cloudy night sky",
+     "insert": false,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "hook",
+     "newPlace": true,
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:clock",
+     "purpose": "the town clock, a glowing face at ten o clock",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 35,
+     "move": {
+      "kind": "snap",
+      "amount": 0.22,
+      "dur": 0.35
+     }
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "wide",
+     "angle": "ground",
+     "at": "w:twelve",
+     "purpose": "twelve: the clock face from the ground, the tower above it",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:thirteen",
+     "purpose": "thirteen: the clock face bursts bright with a flash",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.08
+     }
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "rule: it struck thirteen and I counted every bell",
+    "chars": "I stare up at the clock and count the bells"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:counted"
+    },
+    {
+     "act": "lookat",
+     "who": "me",
+     "at": "clock",
+     "at_t": "start",
+     "pitch": -0.45
+    },
+    {
+     "act": "lookat",
+     "who": "juno",
+     "at": "clock",
+     "at_t": "start",
+     "pitch": -0.45
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "it struck: the clock face glowing over the square",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "ground",
+     "at": "w:thirteen",
+     "purpose": "thirteen: the clock again, closer",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.07
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:counted",
+     "purpose": "I counted: my worried face looking up at the clock",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:single",
+     "purpose": "the two of us frozen under the tower",
+     "tag": "reaction",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "want: get Juno home; a lamp dies at each bell",
+    "chars": "lamp 4 flickers and dies; I pull Juno close and look for the way home"
+   },
+   "do": [
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.5,
+     "at": "w:lamp",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "w:lamp#1",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0,
+     "at": "w:dark",
+     "dur": 0.25
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 0,
+     "at": "w:another",
+     "dur": 0.2,
+     "sfx": false
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:dark",
+     "gain": 0.6
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "forward",
+     "at": "w:Juno"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:wanted"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "with each bell the two of us look up at the lamps",
+     "tag": "reaction",
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:lamp",
+     "purpose": "the lamp flickers, flickers, and goes dark",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:only",
+     "purpose": "I only wanted to get her home: my determined face",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Juno",
+     "purpose": "Juno, scared, clings to my sleeve",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel",
+    "purpose": "the chapel door that never opens, opens",
+    "chars": "the chapel door swings open on its own; warm light in the doorway"
+   },
+   "do": [
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0,
+     "at": "start",
+     "dur": 0.2,
+     "sfx": false
+    },
+    {
+     "act": "door",
+     "door": "chapel_door",
+     "at": "w:creaked",
+     "to": 1.25,
+     "dur": 1.3
+    },
+    {
+     "act": "flash",
+     "at": "w:creaked",
+     "color": [
+      1,
+      0.85,
+      0.55
+     ],
+     "alpha": 0.3,
+     "dur": 0.25
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "scared",
+     "at": "w:Nobody"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:creaked",
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "chapel"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the chapel under the dead lamps",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "establish",
+     "newPlace": true,
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "chapel_door"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:door",
+     "purpose": "the chapel door creaks open, warm light spilling out",
+     "insert": true,
+     "anchor": false,
+     "tag": "reveal",
+     "lens": 35,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.07
+     }
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Nobody",
+     "purpose": "nobody ever opened that door: my scared face",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 4,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel steps",
+    "purpose": "a boy stands in the doorway wearing my hoodie",
+    "chars": "a boy in a yellow hoodie stands in the lit doorway"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "boy",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "boy",
+     "side": "R",
+     "pose": "down",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 0,
+     "at": "w:stood",
+     "dur": 0.2,
+     "sfx": false
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:boy",
+     "gain": 0.6
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:doorway",
+     "gain": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "a boy stands in the lit chapel doorway",
+     "insert": false,
+     "anchor": false,
+     "tag": "reveal",
+     "crop": false,
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:doorway",
+     "purpose": "small and still in the glowing doorway",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.35
+     }
+    },
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:hoodie",
+     "purpose": "he wore my yellow hoodie, my beanie too",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel steps",
+    "purpose": "he has my face, he smiles and points at the clock",
+    "chars": "the boy grins with my face and points up at the clock"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "boy",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "boy",
+     "side": "R",
+     "pose": "point",
+     "at": "w:pointed"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "me",
+     "at": "w:smiled"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "he had my face: the boy looks straight at us and grins",
+     "insert": false,
+     "anchor": false,
+     "tag": "reveal",
+     "crop": true,
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:pointed",
+     "purpose": "he points up at the clock",
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:clock",
+     "purpose": "the clock he points at",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "insert",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "cliffhanger: the clock turns red; Juno whispers do not look up",
+    "chars": "the clock glows red; Juno whispers; the boy still grins"
+   },
+   "do": [
+    {
+     "act": "wash",
+     "at": "w:red",
+     "color": [
+      0.9,
+      0.12,
+      0.1
+     ],
+     "alpha": 0.42,
+     "dur": 2.2
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:red",
+     "gain": 0.8
+    },
+    {
+     "act": "lamp",
+     "i": 6,
+     "to": 0,
+     "at": "w:Don't",
+     "dur": 0.2,
+     "sfx": false
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "w:Juno"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "scared",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the clock, still and bright",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:red",
+     "purpose": "the clock turns red",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Don't",
+     "purpose": "Juno whispers, eyes huge",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50,
+     "symmetric": true
+    },
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:whispered",
+     "purpose": "the boy grins in the red light",
+     "tag": "dread",
+     "crop": true,
+     "hold": true,
+     "lens": 50
+    }
+   ],
+   "peak": true
+  }
+ ]
+}

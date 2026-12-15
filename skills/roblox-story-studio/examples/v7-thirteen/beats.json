@@ -1,0 +1,45 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Our town clock only struck twelve. Never thirteen.",
+  "pad": 0.3
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Last night, it struck thirteen. I counted every single bell.",
+  "pad": 0.25
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "With each bell, another lamp went dark. I only wanted to get Juno home.",
+  "pad": 0.2
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "Then the chapel door creaked open. Nobody ever opened that door.",
+  "pad": 0.25
+ },
+ {
+  "id": "b4",
+  "job": "reveal",
+  "line": "A boy stood in the doorway, wearing my yellow hoodie.",
+  "pad": 0.2
+ },
+ {
+  "id": "b5",
+  "job": "twist",
+  "line": "He had my face. He smiled at me, and pointed up at the clock.",
+  "pad": 0.2
+ },
+ {
+  "id": "b6",
+  "job": "button",
+  "line": "The clock turned red. Don't look up, Juno whispered.",
+  "pad": 0.9,
+  "withheld": true
+ }
+]

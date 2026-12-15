@@ -1,0 +1,250 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "word_hero_short",
+   "msg": "chapel is up for 0.21 s after \"town\" (min 0.4): too brief to register"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "word_hero_short",
+   "msg": "chapel is up for 0.33 s after \"chapel\" (min 0.4): too brief to register"
+  },
+  {
+   "shot": "b6s2",
+   "rule": "word_hero_short",
+   "msg": "juno is up for 0.27 s after \"juno\" (min 0.4): too brief to register"
+  },
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"me\" is spoken but the word plan has no hero row for it (candidate subject: me): declare what the viewer sees when \"me\" is said"
+  }
+ ],
+ "rows": [
+  {
+   "word": "town",
+   "nth": 1,
+   "subject": "chapel",
+   "kind": "landmark",
+   "t": 0.29,
+   "shot": "b0s0",
+   "lag": -0.29,
+   "min_h": 0.35,
+   "h": 0.46,
+   "status": "fail"
+  },
+  {
+   "word": "clock",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 0.54,
+   "shot": "b0s1",
+   "lag": -0.04,
+   "min_h": 0.18,
+   "h": 0.41,
+   "status": "ok"
+  },
+  {
+   "word": "twelve",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 1.44,
+   "shot": "b0s2",
+   "lag": -0.04,
+   "min_h": 0.18,
+   "h": 0.46,
+   "status": "ok"
+  },
+  {
+   "word": "thirteen",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 2.52,
+   "shot": "b0s3",
+   "lag": -0.05,
+   "min_h": 0.18,
+   "h": 0.36,
+   "status": "ok"
+  },
+  {
+   "word": "thirteen",
+   "nth": 2,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 5.03,
+   "shot": "b1s1",
+   "lag": -0.06,
+   "min_h": 0.18,
+   "h": 0.38,
+   "status": "ok"
+  },
+  {
+   "word": "counted",
+   "nth": 1,
+   "subject": "me",
+   "kind": "character",
+   "t": 6.01,
+   "shot": "b1s2",
+   "lag": -0.04,
+   "min_h": 0.2,
+   "h": 0.25,
+   "status": "ok"
+  },
+  {
+   "word": "lamp",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 9.41,
+   "shot": "b2s1",
+   "lag": -0.04,
+   "min_h": 0.18,
+   "h": 0.27,
+   "status": "ok"
+  },
+  {
+   "word": "dark",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 9.87,
+   "shot": "b2s1",
+   "lag": -0.5,
+   "min_h": 0.18,
+   "h": 0.27,
+   "status": "ok"
+  },
+  {
+   "word": "juno",
+   "nth": 1,
+   "subject": "juno",
+   "kind": "character",
+   "t": 11.47,
+   "shot": "b2s3",
+   "lag": -0.04,
+   "min_h": 0.2,
+   "h": 0.24,
+   "status": "ok"
+  },
+  {
+   "word": "chapel",
+   "nth": 1,
+   "subject": "chapel",
+   "kind": "landmark",
+   "t": 13.17,
+   "shot": "b3s0",
+   "lag": -0.4,
+   "min_h": 0.35,
+   "h": 0.46,
+   "status": "fail"
+  },
+  {
+   "word": "door",
+   "nth": 1,
+   "subject": "chapel_door",
+   "kind": "landmark",
+   "t": 13.54,
+   "shot": "b3s1",
+   "lag": -0.04,
+   "min_h": 0.3,
+   "h": 0.35,
+   "status": "ok"
+  },
+  {
+   "word": "boy",
+   "nth": 1,
+   "subject": "boy",
+   "kind": "character",
+   "t": 17.18,
+   "shot": "b4s0",
+   "lag": -0.25,
+   "min_h": 0.4,
+   "h": 0.67,
+   "status": "ok"
+  },
+  {
+   "word": "hoodie",
+   "nth": 1,
+   "subject": "boy",
+   "kind": "character",
+   "t": 18.88,
+   "shot": "b4s2",
+   "lag": -0.05,
+   "min_h": 0.3,
+   "h": 0.39,
+   "status": "ok"
+  },
+  {
+   "word": "face",
+   "nth": 1,
+   "subject": "boy",
+   "kind": "character",
+   "t": 20.42,
+   "shot": "b5s0",
+   "lag": -0.52,
+   "min_h": 0.2,
+   "h": 0.24,
+   "status": "ok"
+  },
+  {
+   "word": "clock",
+   "nth": 2,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 22.87,
+   "shot": "b5s2",
+   "lag": -0.04,
+   "min_h": 0.18,
+   "h": 0.39,
+   "status": "ok"
+  },
+  {
+   "word": "clock",
+   "nth": 3,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 24.13,
+   "shot": "b6s0",
+   "lag": -0.23,
+   "min_h": 0.18,
+   "h": 0.45,
+   "status": "ok"
+  },
+  {
+   "word": "red",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 24.67,
+   "shot": "b6s1",
+   "lag": -0.07,
+   "min_h": 0.18,
+   "h": 0.38,
+   "status": "ok"
+  },
+  {
+   "word": "juno",
+   "nth": 2,
+   "subject": "juno",
+   "kind": "character",
+   "t": 25.93,
+   "shot": "b6s2",
+   "lag": -0.69,
+   "min_h": 0.2,
+   "h": 0.26,
+   "status": "fail"
+  }
+ ],
+ "metrics": {
+  "rows": 18,
+  "ok": 15,
+  "undeclared": 1,
+  "skipped": [],
+  "coverage": 0.83
+ }
+}

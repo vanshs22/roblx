@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "infos": [],
+ "metrics": {
+  "layers": {
+   "fg": 18,
+   "mid": 6,
+   "bg": 15
+  },
+  "glb": 29,
+  "pieces": 39,
+  "wet": true,
+  "score": 100
+ },
+ "score": 100
+}

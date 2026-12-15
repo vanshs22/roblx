@@ -14,18 +14,27 @@ export function serve(dirs = {}) {
   });
   return new Promise(r => s.listen(0, '127.0.0.1', () => r(s)));
 }
+// GL_BACKEND=gpu renders on the machine's GPU through ANGLE/EGL (verified: reports the NVIDIA card on a Vast.ai Quadro RTX 4000 with full Chrome, headless 'new');
+// the default is SwiftShader (CPU), which is what the sandbox and the tests use. Goldens (spike.test.mjs hashes) are SwiftShader: regenerate them for a GPU.
+const GL_ARGS = process.env.GL_BACKEND === 'gpu' ? ['--use-gl=angle', '--use-angle=gl-egl', '--enable-gpu-rasterization'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 export async function open(page, w, h, { dirs = {}, query = '' } = {}) {
   const server = await serve(dirs);
   const browser = await puppeteer.launch({
-    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, headless: true,
-    args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-vsync'],
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, headless: process.env.GL_BACKEND === 'gpu' ? 'new' : true,
+    args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist', '--disable-gpu-vsync', ...GL_ARGS],
   });
   const p = await browser.newPage(); p.on('pageerror', e => console.error('PAGE', e.message)); p.on('console', m => m.type() === 'error' && console.error('CONSOLE', m.text()));
   await p.goto(`http://127.0.0.1:${server.address().port}/${page}?w=${w}&h=${h}${query}`);
   await p.waitForFunction('window.ready === true', { timeout: 30000 });
   return { p, close: async () => { await browser.close(); server.close(); } };
 }
-export const grab = async (p, n) => { const tel = await p.evaluate(n => window.frame(n), n); const url = await p.evaluate(() => window.png()); return { tel, png: Buffer.from(url.split(',')[1], 'base64') }; };
+// A GPU context can return one all-black frame right after start-up (seen once on a Quadro RTX 4000: 1 of 18 first frames, 0 of 54 on repeat). A black PNG is a few KB,
+// a real frame is 100 KB+, so on the GPU a tiny PNG is rendered again (up to 3 times; a real fade-to-black frame stays black and is kept).
+export const grab = async (p, n) => {
+  let tel, png;
+  for (let i = 0; i < (process.env.GL_BACKEND === 'gpu' ? 4 : 1); i++) { tel = await p.evaluate(n => window.frame(n), n); const url = await p.evaluate(() => window.png()); png = Buffer.from(url.split(',')[1], 'base64'); if (png.length > 12000) break; }
+  return { tel, png };
+};
 export const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 export const stillArgs = (set, job) => `&set=${set}&job=${encodeURIComponent(JSON.stringify(job))}`;
 if (process.argv[1] === new URL(import.meta.url).pathname) {

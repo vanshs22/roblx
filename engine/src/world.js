@@ -23,6 +23,7 @@ function hdriSunAzimuth(tex) {   // azimuth (rad) of the brightest pixel; lets u
 }
 
 // ---------- seeded random
+import { makeSky } from './sky.js';
 export const rng = seed => { let s = seed >>> 0 || 1; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); };
 
 // ---------- moods
@@ -34,6 +35,7 @@ export const MOODS = {
   night:    { sky: 'sky_night',  az: 0.5, el: 38, sun: 0x9fb4ff, sunI: 1.6, hemi: [0x4a5c9a, 0x1b2133, 1.0], env: 0.7, fog: [0x0b1226, 14, 75], exposure: 1.15, key: [0xffe2c4, 0.9], glow: 1, lamps: 1, rim: [0x8fb0ff, 2.2],
               // a night set built as an interior (set mood 'interior'): no sun through the open front, low cool ambient, cool window light; practicals (lamps, a lit lantern) carry the warm light, the rim keeps skin readable
               inside: { sunI: 0.12, sun: 0x7f98ff, hemi: [0x3a4a78, 0x16120e, 0.12], env: 0.04, exposure: 0.92, key: [0xffc890, 2.6, 'spot'], rim: [0xa8c0ff, 2.6], lamps: 0.5, dim: 0.6, window: 6, hideBackground: true, bgColor: 0x070a12 } },
+  nocturne: { sky: 'sky_night',  az: 0.5, el: 34, sun: 0x7f9cff, sunI: 1.1, hemi: [0x3c5a8a, 0x141c30, 0.8], env: 0.5, fog: [0x0c1c2c, 16, 90], exposure: 1.18, key: [0xffe2c4, 1.0], glow: 1.5, lamps: 0.95, bg: 0.28, dim: 0.35, rim: [0x7fa8ff, 2.6] },   // a lit town at night: warm windows and lamps against a teal sky
   horror:   { sky: 'sky_night',  az: 0.5, el: 30, sun: 0x6f88ff, sunI: 0.9, hemi: [0x3c4f8a, 0x141a30, 0.85], env: 0.5, fog: [0x0a1022, 12, 70], exposure: 1.2, key: [0xffe2c4, 1.0], glow: 0.5, lamps: 0.5, bg: 0.28, dim: 0.55, rim: [0x6f9bff, 2.8] },   // cold, dark, lamps are islands of warm light
   interior: { sky: 'sky_studio', az: 1.0, el: 30, sun: 0xffe2b8, sunI: 0.0, hemi: [0xfff0da, 0x8a6a4a, 0.55], env: 0.45, fog: null, exposure: 0.8, glow: 0.6, lamps: 1.0, hideBackground: true, rim: [0xfff0da, 0.6] },
 };
@@ -53,13 +55,15 @@ function textTexture(text, { w = 512, h = 128, bg = '#7b3f1e', fg = '#fff3d6', f
 // ---------- pieces. Each takes (p, ctx) and returns a Group positioned at p.at ([x,z]) rotated p.rotY. ctx: {assets, rand, glow[], lamps[], colliders[], landmarks}
 export const GLB_SIZES = {};
 const DEAD_LAMP = new THREE.Color(0x24262b);
+let _streak; const streakTex = () => { if (_streak) return _streak; const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256; const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 256, 0, 0); gr.addColorStop(0, 'rgba(255,200,120,0.9)'); gr.addColorStop(0.25, 'rgba(255,170,90,0.45)'); gr.addColorStop(1, 'rgba(255,150,70,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
+  g.globalCompositeOperation = 'destination-in'; const gx = g.createLinearGradient(0, 0, 64, 0); gx.addColorStop(0, 'rgba(0,0,0,0)'); gx.addColorStop(0.18, 'rgba(0,0,0,1)'); gx.addColorStop(0.82, 'rgba(0,0,0,1)'); gx.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gx; g.fillRect(0, 0, 64, 256); return (_streak = new THREE.CanvasTexture(cv)); };
 let _pool; const poolTex = () => { if (_pool) return _pool; const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, 'rgba(255,214,140,1)'); r.addColorStop(0.35, 'rgba(255,190,100,0.45)'); r.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); _pool = new THREE.CanvasTexture(cv); _pool.colorSpace = THREE.SRGBColorSpace; return _pool; };
 const P = {};
 P.ground = (p, c) => {   // textured rectangle on the ground
   const [x0, z0, x1, z1] = p.rect, t = c.assets[p.tex].clone(); t.needsUpdate = true; t.repeat.set((x1 - x0) / (p.tile || 4), (z1 - z0) / (p.tile || 4));
   // wet:true = rain-wet surface (night sets): low roughness so the sky/HDRI and the lamp pools read as reflections, darker albedo like damp stone
   const wet = p.wet ? { roughness: p.wet.roughness ?? 0.28, metalness: 0.0, envMapIntensity: p.wet.env ?? 1.6 } : { roughness: 0.95 }, tint = p.wet ? new THREE.Color(p.tint || 0xffffff).multiplyScalar(p.wet.darken ?? 0.62) : new THREE.Color(p.tint || 0xffffff);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: t, color: tint, ...wet }));
+  t.anisotropy = 16; const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: t, color: tint, ...wet, ...(p.bump ? { bumpMap: t, bumpScale: p.bump } : {}) }));
   m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, p.y || 0, (z0 + z1) / 2); m.receiveShadow = true; m.userData.floor = true; const g = new THREE.Group(); g.add(m); g.userData.absolute = true; return g;
 };
 P.floor = P.ground;
@@ -127,7 +131,22 @@ P.glb = (p, c) => {
   if (p.light && c.lamps.length < 6) { const L = new THREE.PointLight(p.light_color ?? 0xffd08a, 0, 14, 1.6); L.position.set(...p.light.map(v => v * k)); g.add(L); const head = []; g.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() > 0) head.push(o); }); head.forEach(o => (o.userData.lamp = c.lamps.length)); c.lamps.push(L);   // p.light = [x,y,z] of a point light in the prop's own metres; its emissive meshes follow the lamp level
     if (c.wet) { const pool = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: poolTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 })); pool.rotation.x = -Math.PI / 2; pool.position.set(p.light[0] * k, 0.06, p.light[2] * k); pool.userData.pool = c.lamps.length - 1; g.add(pool); c.pools.push(pool); } }
   if (p.collider !== false) { const a = p.rotY || 0, w = (Math.abs(Math.cos(a)) * sx + Math.abs(Math.sin(a)) * sz) * k / 2, d = (Math.abs(Math.sin(a)) * sx + Math.abs(Math.cos(a)) * sz) * k / 2; c.colliders.push({ id: p.id || p.file, x0: p.at[0] - w, z0: p.at[1] - d, x1: p.at[0] + w, z1: p.at[1] + d, h: p.collider_h ?? sy * k }); }
-  const wrap = new THREE.Group(); wrap.add(g); wrap.userData.size = [sx * k, sy * k, sz * k]; return wrap;
+  const wrap = new THREE.Group(); wrap.add(g); wrap.userData.size = [sx * k, sy * k, sz * k];
+  // Landmarks on a GLB: p.mark = true registers the whole prop as p.id; p.marks = [{id, y, h, hw, off:[x,z]}] registers a region of it (the clock face of a tower,
+  // a shop sign) so the camera can frame that region alone and C16 can measure it. off is in the prop's own frame (x right, z toward its front) and turns with rotY.
+  { const a = p.rotY || 0, ca = Math.cos(a), sa = Math.sin(a);
+    if (p.mark && p.id) c.landmarks[p.id] = { group: wrap, height_m: sy * k, plinth_m: 0, topY: sy * k, at: p.at, hw: p.hw ?? Math.max(sx, sz) * k / 2, noblock: true };
+    for (const m of p.marks || []) { const [ox, oz] = m.off || [0, 0], hh = m.h ?? 1; c.landmarks[m.id] = { group: wrap, height_m: hh, plinth_m: 0, topY: (m.y ?? 0) + hh / 2, y0: (m.y ?? 0) - hh / 2, at: [p.at[0] + (ox * ca + oz * sa) * k, p.at[1] + (-ox * sa + oz * ca) * k], hw: (m.hw ?? 1) * 1, noblock: true, facing: [sa, ca] }; } }
+  // Window spill: a lit ground-floor pane throws a warm streak across the wet ground in front of it (the reference streets reflect their windows).
+  // Auto from the emissive panes' own boxes: pane low enough to reach the ground, on the front face. spill:false opts out; spill:{len, strength} tunes it.
+  if (c.wet && p.spill !== false && typeof document !== 'undefined') {
+    g.updateMatrixWorld(true); const whole = new THREE.Box3().setFromObject(g), front = whole.max.z, len = (p.spill?.len ?? 4.2), strength = p.spill?.strength ?? 1;
+    g.traverse(o => { if (!o.isMesh || !o.material.emissive || o.material.emissive.getHex() === 0) return; const bb = new THREE.Box3().setFromObject(o), w = bb.max.x - bb.min.x, hgt = bb.max.y - bb.min.y;
+      if (bb.min.y > 2.6 || w < 0.5 || hgt < 0.5 || bb.max.z < front - 1.2) return;   // upper floors, slits and back windows do not reach the street
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.25, len), new THREE.MeshBasicMaterial({ map: streakTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.0, color: 0xffb060 }));
+      m.rotation.x = -Math.PI / 2; m.position.set((bb.min.x + bb.max.x) / 2, 0.075, front + len / 2 - 0.2); m.renderOrder = 2; m.userData.spill = strength * Math.min(1, 0.45 + w * 0.2); wrap.add(m); (c.spills ||= []).push(m); });
+  }
+  return wrap;
 };
 P.bush = (p, c) => { const g = new THREE.Group(), r = p.r || 0.8; mesh(new THREE.IcosahedronGeometry(r, 1), M(p.color || 0x4a9a3a, { flatShading: true }), g, 0, r * 0.8, 0); return g; };
 P.flowers = (p, c) => {
@@ -422,6 +441,8 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   const rot = (m.az) - hdriSunAzimuth(sky);
   scene.environment = sky; scene.environmentIntensity = m.env; scene.environmentRotation.y = -rot;
   if (m.hideBackground) { scene.background = new THREE.Color(m.bgColor ?? 0x2a1d14); } else { scene.background = sky; scene.backgroundRotation.y = -rot; scene.backgroundIntensity = m.bg ?? Math.min(1, m.env + 0.2); }
+  if (scene.userData.dome) { scene.remove(scene.userData.dome); scene.userData.dome = null; }
+  if (!m.hideBackground && !m.noDome) { const dome = makeSky(moodName, m); if (dome) { scene.background = null; scene.add(dome); scene.userData.dome = dome; } }   // procedural sky (sky.js): gradient, clouds, stars, sun or moon; the HDRI keeps lighting and reflecting
   scene.fog = m.fog ? new THREE.Fog(m.fog[0], m.fog[1], m.fog[2]) : null;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = m.exposure;
   const hemi = new THREE.HemisphereLight(m.hemi[0], m.hemi[1], m.hemi[2]); scene.add(hemi);
@@ -431,6 +452,7 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   set.lights = scene.userData.lights = { sun, hemi, mood: m, set }; fitSun(scene, [set.root.position.x, 0, set.root.position.z], sunBox);
   for (const g of set.ctx.glow) g.material.emissiveIntensity = (g.material.emissive.getHex() === 0xaad4ff ? 0.6 : 1.6) * m.glow;
   for (const L of set.ctx.lamps) L.intensity = 40 * m.lamps;
+  for (const sp of set.ctx.spills || []) sp.material.opacity = 0.95 * sp.userData.spill * Math.min(1, 0.35 + m.glow);   // window light on the ground follows the window glow of the mood
   for (const L of set.ctx.winLights || []) L.intensity = m.window ?? 0;
   set.root.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() === 0xff6a00) o.material.emissiveIntensity = 1.2; });
   return m;
