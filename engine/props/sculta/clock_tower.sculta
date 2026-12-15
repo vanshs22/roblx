@@ -1,11 +1,11 @@
 # white chapel with a clock tower, 11 m to the tip of the green spire (front faces -y, exported Y-up so the front faces +z): nave with gable roof,
 # square tower with a belfry (louvred arches), an emissive clock face with hands, green copper spire with a cross, warm arched windows, double doors with steps.
 units("m")
-white = (0.9, 0.92, 0.94)
-nave = box(7.0, 9.0, 4.2) | move(0, 3.0, 2.1) | bevel(vertical, 0.06, segs=2) | mat("chapel_wall", color=(0.9, 0.92, 0.94), roughness=0.8)
+white = (0.8, 0.83, 0.88)
+nave = box(7.0, 9.0, 4.2) | move(0, 3.0, 2.1) | bevel(vertical, 0.06, segs=2) | mat("chapel_wall", color=(0.55, 0.58, 0.64), roughness=0.9)
 roof = extrude2d([(-3.8, 0), (3.8, 0), (0, 2.2)], -4.2, 4.2) | rot(90, 0, 0) | move(0, 3.0, 4.2) | mat("chapel_roof", color=(0.3, 0.34, 0.4), roughness=0.7)
-tower = box(3.0, 3.0, 8.4) | move(0, -2.2, 4.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_wall", color=(0.9, 0.92, 0.94), roughness=0.8)
-belfry = box(3.3, 3.3, 1.6) | move(0, -2.2, 9.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6)
+tower = box(3.0, 3.0, 8.4) | move(0, -2.2, 4.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_wall", color=(0.55, 0.58, 0.64), roughness=0.9)
+belfry = box(3.3, 3.3, 1.6) | move(0, -2.2, 9.2) | bevel(vertical, 0.05, segs=2) | mat("chapel_trim", color=(0.74, 0.75, 0.78), roughness=0.7)
 spire = cone(1.95, 0.05, 3.6) | move(0, -2.2, 11.8) | mat("copper", color=(0.18, 0.46, 0.4), roughness=0.55, metallic=0.3)
 cross = box(0.08, 0.08, 0.7) | move(0, -2.2, 13.9) | mat("chapel_iron", color=(0.1, 0.1, 0.11), metallic=0.7, roughness=0.5)
 crossbar = box(0.4, 0.08, 0.08) | move(0, -2.2, 13.95) | mat("chapel_iron", color=(0.1, 0.1, 0.11), metallic=0.7, roughness=0.5)
@@ -20,10 +20,14 @@ arch = [box(0.7, 0.1, 1.0) | move(ax, -3.86, 9.2) | mat("belfry_dark", color=(0.
 # nave windows (tall, warm, emissive) on the front wall and the long sides
 nwin = [box(0.8, 0.06, 1.6) | move(wx, -1.54, 2.3) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wx in (-2.4, 2.4)]
 swin = [box(0.06, 0.8, 1.6) | move(-3.53, wy, 2.4) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wy in (1.0, 3.0, 5.0)] + [box(0.06, 0.8, 1.6) | move(3.53, wy, 2.4) | mat("chapel_glow", color=(1.0, 0.86, 0.55), emissive=(1.0, 0.68, 0.25), roughness=0.2) for wy in (1.0, 3.0, 5.0)]
-frames = [box(1.0, 0.1, 1.8) | move(wx, -1.5, 2.3) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6) for wx in (-2.4, 2.4)]
+frames = [box(1.0, 0.1, 1.8) | move(wx, -1.5, 2.3) | mat("chapel_trim", color=(0.74, 0.75, 0.78), roughness=0.7) for wx in (-2.4, 2.4)]
 # double doors with a pointed head and three steps
-frame = [box(0.22, 0.2, 2.5) | move(-0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6), box(0.22, 0.2, 2.5) | move(0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6), box(2.14, 0.2, 0.22) | move(0, -3.78, 2.5) | mat("chapel_trim", color=(0.96, 0.96, 0.97), roughness=0.6)]
+frame = [box(0.22, 0.2, 2.5) | move(-0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.74, 0.75, 0.78), roughness=0.7), box(0.22, 0.2, 2.5) | move(0.96, -3.78, 1.25) | mat("chapel_trim", color=(0.74, 0.75, 0.78), roughness=0.7), box(2.14, 0.2, 0.22) | move(0, -3.78, 2.5) | mat("chapel_trim", color=(0.74, 0.75, 0.78), roughness=0.7)]
 steps = [box(3.2 - 0.3 * i, 0.8, 0.16) | move(0, -4.5 + 0.15 * i, 0.08 + 0.16 * i) | mat("step_stone", color=(0.55, 0.56, 0.58), roughness=0.95) for i in range(3)]
 base = box(7.2, 9.2, 0.3) | move(0, 3.0, 0.15) | mat("chapel_base", color=(0.5, 0.5, 0.52), roughness=0.95)
-chapel = nave | add(roof) | add(tower) | add(belfry) | add(spire) | add(cross) | add(crossbar) | add(rim) | add(face) | add(ticks) | add(hand_h) | add(hand_m) | add(arch) | add(nwin) | add(swin) | add(frames) | add(frame) | add(steps) | add(base)
+
+# clapboard: thin proud rings every 0.32 m on the tower and the nave give the wall horizontal shadow lines (the reference chapel is siding, not a flat slab)
+tboards = [box(3.08, 3.08, 0.07) | move(0, -2.2, 0.5 + 0.32 * i) | mat("chapel_board", color=(0.42, 0.45, 0.52), roughness=0.95) for i in range(24)]
+nboards = [box(7.08, 9.08, 0.07) | move(0, 3.0, 0.5 + 0.32 * i) | mat("chapel_board", color=(0.42, 0.45, 0.52), roughness=0.95) for i in range(12)]
+chapel = nave | add(roof) | add(tower) | add(belfry) | add(spire) | add(cross) | add(crossbar) | add(rim) | add(face) | add(ticks) | add(hand_h) | add(hand_m) | add(arch) | add(nwin) | add(swin) | add(frames) | add(frame) | add(steps) | add(base) | add(tboards) | add(nboards)
 chapel

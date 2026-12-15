@@ -28,11 +28,11 @@
    "y": 0.03,
    "tint": 12106952,
    "wet": {
-    "roughness": 0.3,
-    "darken": 0.62,
-    "env": 0.7
+    "roughness": 0.45,
+    "darken": 0.5,
+    "env": 0.5
    },
-   "bump": 1.0
+   "bump": 1.4
   },
   {
    "kind": "ground",
@@ -529,7 +529,7 @@
    "rotY": 0,
    "dw": 1.7,
    "dh": 2.3,
-   "lit": 16767392,
+   "lit": 16751164,
    "color": 4856854,
    "collider": false
   }
