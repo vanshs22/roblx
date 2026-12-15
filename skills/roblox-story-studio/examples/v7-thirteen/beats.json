@@ -8,13 +8,13 @@
  {
   "id": "b1",
   "job": "rule",
-  "line": "Last night, it struck thirteen. I counted every single bell.",
+  "line": "Last night, it struck thirteen.",
   "pad": 0.25
  },
  {
   "id": "b2",
   "job": "want",
-  "line": "With each bell, another lamp went dark. I only wanted to get Juno home.",
+  "line": "Every lamp went dark. I only wanted to get Juno home.",
   "pad": 0.2
  },
  {
@@ -26,7 +26,7 @@
  {
   "id": "b4",
   "job": "reveal",
-  "line": "A boy stood in the doorway, wearing my yellow hoodie.",
+  "line": "A boy stood in the doorway, wearing my yellow hoodie. His eyes were black.",
   "pad": 0.2
  },
  {
@@ -38,7 +38,7 @@
  {
   "id": "b6",
   "job": "button",
-  "line": "The clock turned red. The boy took a step. Don't look up, Juno whispered.",
+  "line": "The clock turned red. The boy took a step, then another. Don't look up, Juno whispered.",
   "pad": 0.9,
   "withheld": true
  }

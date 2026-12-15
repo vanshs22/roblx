@@ -11,14 +11,18 @@
 //   hook_no_character WARN no character is the subject of any shot in the first 3 s (the references open on a face or a threat)
 //   state_no_change ERROR  a state word (red, dark, open, ...) is said and nothing on the subject changes within -0.3..+0.6 s
 //   state_no_change_door WARN a door word with no door act nearby ("nobody ever opened it" is a negation, so this one cannot be an error)
+//   dead_air        ERROR  more than 6 s with no event in the world (lamp, tint, door, shake, flash, wash, effect, walk); WARN above 4 s. Cutting between shots is not an event: the picture must
+//                          do something. Limits come from the scroll panel on v7 (3 of 4 viewers left at 8-10 s, inside a 6.3 s stretch of clock and face shots where nothing happened), not from a measurement of the references.
 //   state_screen_only WARN the only change is a full-frame wash or flash (the object itself must change: a `tint`, `lamp`, `door` act)
-export const RUN_MAX = 2, SHARE_MAX = 0.25, HOOK_S = 3;
+export const RUN_MAX = 2, SHARE_MAX = 0.25, HOOK_S = 3, AIR_WARN = 4, AIR_MAX = 6;
 const STATE = { red: 'tint', dark: 'lamp', dead: 'lamp', black: 'lamp', glowing: 'tint', glowed: 'tint', bright: 'tint', open: 'door', opened: 'door', opens: 'door', creaked: 'door', burst: 'tint', blue: 'tint', green: 'tint' };
+// colour and light adjectives name a change only after a change verb ("turned red", "went dark"); "his eyes were black" or "a red car" describe, they do not change
+const NEEDS_VERB = new Set(['red', 'dark', 'black', 'blue', 'green', 'bright', 'dead']), CHANGE_VERB = new Set(['turned', 'turn', 'turns', 'went', 'go', 'goes', 'gone', 'got', 'get', 'grew', 'became', 'become', 'fell', 'flickered', 'burned', 'glowed', 'burst']);
 const key = s => [...(s.intent?.subjects || [])].sort().join('+');
 const plain = x => String(x).toLowerCase().replace(/[^a-z0-9_]/g, '');
 
 export function c17(tl, bible = {}, opts = {}) {
-  const errors = [], warns = [], m = { shots: 0, longest_run: 0, worst_share: 0, worst_subject: null, near_duplicates: 0, hook_character_s: null, state_words: 0, state_ok: 0, skipped: [] };
+  const errors = [], warns = [], m = { longest_air_s: 0, shots: 0, longest_run: 0, worst_share: 0, worst_subject: null, near_duplicates: 0, hook_character_s: null, state_words: 0, state_ok: 0, skipped: [] };
   const S = tl.shots || [], fps = tl.fps || 30, ch = tl.characters || {}, E = (rule, msg, shot) => errors.push({ shot, rule, msg }), W = (rule, msg, shot) => warns.push({ shot, rule, msg });
   m.shots = S.length; if (!S.length) { m.skipped.push('no shots'); return { ok: true, errors, warns, metrics: m }; }
   const dur = tl.duration || (S.at(-1).f1 + 1) / fps;
@@ -32,6 +36,14 @@ export function c17(tl, bible = {}, opts = {}) {
   if (m.worst_share > SHARE_MAX) E('subject_share', `${m.worst_subject} is on screen for ${(m.worst_share * 100).toFixed(0)} % of the film (limit ${SHARE_MAX * 100} %): one object cannot carry the picture; show its effect on people`);
   // adjacent shots that are the same picture
   for (let i = 1; i < S.length; i++) { const a = S[i - 1].intent || {}, b = S[i].intent || {}; if (key(S[i]) && key(S[i]) === key(S[i - 1]) && a.size === b.size && (a.angle || 'eye') === (b.angle || 'eye')) { m.near_duplicates++; W('near_duplicate', `${S[i - 1].id} and ${S[i].id} show ${key(S[i])} at the same size and angle: no visible cut`, S[i].id); } }
+  // dead air: the longest stretch of film in which the world does nothing
+  { const ts = [0, dur]; for (const l of tl.lamps || []) ts.push(l.t0); for (const x of [...(tl.tints || []), ...(tl.doors || []), ...(tl.shakes || []), ...(tl.effects || [])]) ts.push(x.t0 ?? x.t); for (const w of tl.walks || []) ts.push(w.t0);
+    for (const h of tl.hud || []) if (['flash', 'wash', 'vignette', 'speedlines'].includes(h.kind)) ts.push(h.t0);
+    ts.sort((a, b) => a - b); let g = 0;
+    for (let i = 1; i < ts.length; i++) { const d = ts[i] - ts[i - 1], at = ts[i - 1]; g = Math.max(g, d);
+      if (d > AIR_MAX) E('dead_air', `nothing in the world changes from ${at.toFixed(1)} to ${ts[i].toFixed(1)} s (${d.toFixed(1)} s, limit ${AIR_MAX} s): viewers scroll away here. Add a lamp, tint, door, shake or walk that the narration names, or cut the stretch`);
+      else if (d > AIR_WARN) W('dead_air', `nothing in the world changes from ${at.toFixed(1)} to ${ts[i].toFixed(1)} s (${d.toFixed(1)} s, warn above ${AIR_WARN} s): give the picture an event`); }
+    m.longest_air_s = +g.toFixed(1); }
   // hook
   const first = S.find(s => (s.intent?.subjects || []).some(x => ch[x]) && s.f0 / fps < HOOK_S); m.hook_character_s = first ? +(first.f0 / fps).toFixed(2) : null;
   if (!first && dur > HOOK_S + 1) W('hook_no_character', `no character is the subject of a shot in the first ${HOOK_S} s: open on a face or a threat in progress (references/variety-and-payoff.md)`);
@@ -40,8 +52,10 @@ export function c17(tl, bible = {}, opts = {}) {
   if (lines) {
     const iv = (kind, es) => es.map(e => ({ kind, t0: e.t0, t1: e.t1 ?? e.t0 })), ev = [...iv('tint', tl.tints || []), ...iv('lamp', tl.lamps || []), ...iv('door', tl.doors || [])];
     const screen = iv('screen', (tl.hud || []).filter(h => h.kind === 'wash' || h.kind === 'flash'));
-    for (const w of lines.flatMap(l => l.words || [])) {
-      const k = plain(w.word), want = STATE[k]; if (!want) continue; m.state_words++;
+    for (const l of lines) for (const [wi, w] of (l.words || []).entries()) {
+      const k = plain(w.word), want = STATE[k]; if (!want) continue;
+      if (NEEDS_VERB.has(k) && !(l.words || []).slice(Math.max(0, wi - 3), wi).some(p => CHANGE_VERB.has(plain(p.word)))) { m.state_described = (m.state_described || 0) + 1; continue; }
+      m.state_words++;
       const near = e => e.t1 >= w.start - 0.3 && e.t0 <= w.start + 0.6;   // the change overlaps the word window
       if (ev.some(near)) { m.state_ok++; continue; }
       if (screen.some(near)) W('state_screen_only', `"${w.word}" at ${w.start.toFixed(2)} s: only a full-frame wash/flash marks it. Change the object itself ({act:'${want}'...}); a tint on the clock face reads, a pink frame does not`);

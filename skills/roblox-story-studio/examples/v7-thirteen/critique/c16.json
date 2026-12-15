@@ -5,12 +5,12 @@
   {
    "shot": "b3s0",
    "rule": "word_hero_short",
-   "msg": "chapel is up for 0.30 s after \"chapel\" (min 0.4): too brief to register"
+   "msg": "chapel is up for 0.33 s after \"chapel\" (min 0.4): too brief to register"
   },
   {
    "shot": "b6s2",
    "rule": "word_hero_short",
-   "msg": "juno is up for 0.27 s after \"juno\" (min 0.4): too brief to register"
+   "msg": "juno is up for 0.26 s after \"juno\" (min 0.4): too brief to register"
   },
   {
    "rule": "word_hero_undeclared",
@@ -51,19 +51,7 @@
    "shot": "b1s1",
    "lag": -0.06,
    "min_h": 0.18,
-   "h": 0.38,
-   "status": "ok"
-  },
-  {
-   "word": "counted",
-   "nth": 1,
-   "subject": "me",
-   "kind": "character",
-   "t": 6.54,
-   "shot": "b1s2",
-   "lag": -0.04,
-   "min_h": 0.2,
-   "h": 0.25,
+   "h": 0.37,
    "status": "ok"
   },
   {
@@ -71,9 +59,9 @@
    "nth": 1,
    "subject": "lamp4",
    "kind": "landmark",
-   "t": 9.94,
-   "shot": "b2s1",
-   "lag": -0.04,
+   "t": 7.17,
+   "shot": "b2s0",
+   "lag": -0.37,
    "min_h": 0.18,
    "h": 0.27,
    "status": "ok"
@@ -83,9 +71,9 @@
    "nth": 1,
    "subject": "lamp4",
    "kind": "landmark",
-   "t": 10.4,
-   "shot": "b2s1",
-   "lag": -0.5,
+   "t": 7.59,
+   "shot": "b2s0",
+   "lag": -0.79,
    "min_h": 0.18,
    "h": 0.27,
    "status": "ok"
@@ -95,9 +83,9 @@
    "nth": 1,
    "subject": "juno",
    "kind": "character",
-   "t": 12,
-   "shot": "b2s3",
-   "lag": -0.07,
+   "t": 9.18,
+   "shot": "b2s2",
+   "lag": -0.04,
    "min_h": 0.2,
    "h": 0.25,
    "status": "ok"
@@ -107,7 +95,7 @@
    "nth": 1,
    "subject": "chapel",
    "kind": "landmark",
-   "t": 13.7,
+   "t": 10.87,
    "shot": "b3s0",
    "lag": -0.4,
    "min_h": 0.35,
@@ -119,9 +107,9 @@
    "nth": 1,
    "subject": "chapel_door",
    "kind": "landmark",
-   "t": 14.07,
+   "t": 11.24,
    "shot": "b3s1",
-   "lag": -0.07,
+   "lag": -0.04,
    "min_h": 0.3,
    "h": 0.35,
    "status": "ok"
@@ -131,11 +119,11 @@
    "nth": 1,
    "subject": "boy",
    "kind": "character",
-   "t": 17.71,
+   "t": 14.88,
    "shot": "b4s0",
    "lag": -0.25,
    "min_h": 0.4,
-   "h": 0.67,
+   "h": 0.68,
    "status": "ok"
   },
   {
@@ -143,7 +131,7 @@
    "nth": 1,
    "subject": "boy",
    "kind": "character",
-   "t": 19.41,
+   "t": 16.58,
    "shot": "b4s2",
    "lag": -0.05,
    "min_h": 0.3,
@@ -153,9 +141,9 @@
   {
    "word": "face",
    "nth": 1,
-   "subject": "boy",
+   "subject": "me",
    "kind": "character",
-   "t": 20.95,
+   "t": 19.49,
    "shot": "b5s0",
    "lag": -0.52,
    "min_h": 0.2,
@@ -167,9 +155,9 @@
    "nth": 2,
    "subject": "clock",
    "kind": "landmark",
-   "t": 23.4,
+   "t": 21.94,
    "shot": "b5s2",
-   "lag": -0.03,
+   "lag": -0.04,
    "min_h": 0.18,
    "h": 0.39,
    "status": "ok"
@@ -179,9 +167,9 @@
    "nth": 3,
    "subject": "clock",
    "kind": "landmark",
-   "t": 24.66,
+   "t": 23.2,
    "shot": "b6s0",
-   "lag": -0.23,
+   "lag": -0.24,
    "min_h": 0.18,
    "h": 0.41,
    "status": "ok"
@@ -191,9 +179,9 @@
    "nth": 1,
    "subject": "clock",
    "kind": "landmark",
-   "t": 25.2,
+   "t": 23.74,
    "shot": "b6s0",
-   "lag": -0.76,
+   "lag": -0.77,
    "min_h": 0.18,
    "h": 0.43,
    "status": "ok"
@@ -203,19 +191,19 @@
    "nth": 2,
    "subject": "juno",
    "kind": "character",
-   "t": 27.67,
+   "t": 26.81,
    "shot": "b6s2",
-   "lag": -0.7,
+   "lag": -0.71,
    "min_h": 0.2,
-   "h": 0.25,
+   "h": 0.26,
    "status": "fail"
   }
  ],
  "metrics": {
-  "rows": 16,
-  "ok": 14,
+  "rows": 15,
+  "ok": 13,
   "undeclared": 1,
   "skipped": [],
-  "coverage": 0.88
+  "coverage": 0.87
  }
 }

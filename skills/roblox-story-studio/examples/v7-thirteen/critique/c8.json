@@ -3,6 +3,16 @@
  "errors": [],
  "warns": [
   {
+   "shot": "b5s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-boy line (b4s3 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-boy line (b5s0 was on the other side): the two swap screen sides"
+  },
+  {
    "shot": "b0s0",
    "rule": "LAYERS",
    "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
@@ -28,7 +38,7 @@
    "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
   },
   {
-   "shot": "b2s1",
+   "shot": "b2s0",
    "rule": "LAYERS",
    "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
   },
@@ -62,24 +72,34 @@
    "msg": "town has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
   },
   {
+   "shot": "b6s3",
+   "rule": "FACE_READ",
+   "msg": "boy's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
    "shot": "b6s0",
    "rule": "TWO_SHOT_PAYOFF",
    "msg": "button: payoff shows only one of the two (boy, juno) per shot: add a shot with both"
   },
   {
-   "shot": "b2s2",
+   "shot": "b2s1",
    "rule": "MIN_SHOT",
-   "msg": "0.63 s shot at 11.30 s (min 0.8 s): merge it or hold it longer"
+   "msg": "0.67 s shot at 8.47 s (min 0.8 s): merge it or hold it longer"
   },
   {
    "shot": "b3s0",
    "rule": "MIN_SHOT",
-   "msg": "0.70 s shot at 13.30 s (min 0.8 s): merge it or hold it longer"
+   "msg": "0.73 s shot at 10.47 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.77 s shot at 12.40 s (min 0.8 s): merge it or hold it longer"
   },
   {
    "shot": "b4s0",
    "rule": "MIN_SHOT",
-   "msg": "0.77 s shot at 17.47 s (min 0.8 s): merge it or hold it longer"
+   "msg": "0.77 s shot at 14.63 s (min 0.8 s): merge it or hold it longer"
   }
  ],
  "metrics": {
@@ -87,26 +107,26 @@
    "SIZE_BUDGET: profile has no size_budget"
   ],
   "motive": 0,
-  "axis": 0,
+  "axis": 2,
   "screendir": 0,
-  "face_share": 0.33,
-  "wide_share": 0.43,
+  "face_share": 0.32,
+  "wide_share": 0.47,
   "rhythm": [
-   1.24,
-   1.32
+   1.16,
+   1.41
   ],
   "layers": 11,
   "life": {
    "town": 3
   },
   "detail": {
-   "town": 3
+   "town": 2
   },
   "facing": 0,
-  "face_read": 0,
+  "face_read": 1,
   "named": 0,
   "two_shot": 1,
-  "min_shot": 3,
+  "min_shot": 4,
   "jump_cut": 0,
   "time_pressure": 0
  }

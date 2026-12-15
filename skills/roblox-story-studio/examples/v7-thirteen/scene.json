@@ -204,22 +204,10 @@
    "place": {},
    "ir": {
     "loc": "the square",
-    "purpose": "rule: it struck thirteen and I counted every bell",
-    "chars": "I stare up at the clock and count the bells"
+    "purpose": "rule: last night it struck thirteen",
+    "chars": "the bell shakes the square; I stare up at the clock"
    },
    "do": [
-    {
-     "act": "tint",
-     "mat": "clock_glow",
-     "color": [
-      1,
-      0.79,
-      0.34
-     ],
-     "intensity": 0.7,
-     "at": "start",
-     "dur": 0.5
-    },
     {
      "act": "face",
      "who": "me",
@@ -233,12 +221,6 @@
      "at": "start"
     },
     {
-     "act": "emote",
-     "kind": "gulp",
-     "who": "me",
-     "at": "w:counted"
-    },
-    {
      "act": "lookat",
      "who": "me",
      "at": "clock",
@@ -251,6 +233,40 @@
      "at": "clock",
      "at_t": "start",
      "pitch": -0.45
+    },
+    {
+     "act": "shake",
+     "at": "w:struck",
+     "amp": 0.016,
+     "dur": 0.4
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 0.3,
+     "at": "w:struck",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 1,
+     "at": "w:thirteen",
+     "dur": 0.12,
+     "sfx": false
+    },
+    {
+     "act": "tint",
+     "mat": "clock_glow",
+     "color": [
+      1,
+      0.79,
+      0.34
+     ],
+     "intensity": 0.7,
+     "at": "start",
+     "dur": 0.5
     }
    ],
    "shots": [
@@ -289,18 +305,6 @@
       "kind": "push",
       "amount": 0.07
      }
-    },
-    {
-     "subjects": [
-      "me"
-     ],
-     "size": "face",
-     "angle": "eye",
-     "at": "w:counted",
-     "purpose": "I counted: my worried face looking up at the clock",
-     "crop": true,
-     "tag": "reaction",
-     "lens": 50
     }
    ]
   },
@@ -311,15 +315,15 @@
    "place": {},
    "ir": {
     "loc": "the square",
-    "purpose": "want: get Juno home; a lamp dies at each bell",
-    "chars": "lamp 4 flickers and dies; I pull Juno close and look for the way home"
+    "purpose": "want: get Juno home; every lamp dies",
+    "chars": "lamp 4 flickers and the square goes dark; I pull Juno close and look for the way home"
    },
    "do": [
     {
      "act": "lamp",
      "i": 4,
      "to": 0.5,
-     "at": "w:lamp",
+     "at": "w:Every",
      "dur": 0.1,
      "sfx": false
     },
@@ -327,7 +331,7 @@
      "act": "lamp",
      "i": 4,
      "to": 1,
-     "at": "w:lamp#1",
+     "at": "w:lamp",
      "dur": 0.1,
      "sfx": false
     },
@@ -340,10 +344,10 @@
     },
     {
      "act": "lamp",
-     "i": 5,
-     "to": 0,
-     "at": "w:another",
-     "dur": 0.2,
+     "i": "all",
+     "to": 0.12,
+     "at": "w:dark",
+     "dur": 0.5,
      "sfx": false
     },
     {
@@ -388,28 +392,12 @@
    "shots": [
     {
      "subjects": [
-      "me",
-      "juno"
-     ],
-     "size": "full",
-     "angle": "eye",
-     "at": "start",
-     "purpose": "with each bell the two of us look up at the lamps",
-     "tag": "reaction",
-     "crop": true,
-     "move": {
-      "kind": "push",
-      "amount": 0.05
-     }
-    },
-    {
-     "subjects": [
       "lamp4"
      ],
      "size": "landmark",
      "angle": "low",
-     "at": "w:lamp",
-     "purpose": "the lamp flickers, flickers, and goes dark",
+     "at": "start",
+     "purpose": "every lamp flickers and goes dark",
      "insert": true,
      "anchor": false,
      "pitchUp": 55,
@@ -453,14 +441,6 @@
     "chars": "the chapel door swings open on its own; warm light in the doorway"
    },
    "do": [
-    {
-     "act": "lamp",
-     "i": 3,
-     "to": 0,
-     "at": "start",
-     "dur": 0.2,
-     "sfx": false
-    },
     {
      "act": "door",
      "door": "chapel_door",
@@ -590,6 +570,36 @@
      "at": "start"
     },
     {
+     "act": "tint",
+     "mat": "chapel_glow",
+     "color": [
+      1,
+      0.62,
+      0.2
+     ],
+     "intensity": 1.6,
+     "at": "w:boy",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "boy",
+     "v": "neutral",
+     "at": "w:eyes"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "boy",
+     "at": "w:eyes"
+    },
+    {
+     "act": "shake",
+     "at": "w:eyes",
+     "amp": 0.012,
+     "dur": 0.3
+    },
+    {
      "act": "lookat",
      "who": "boy",
      "at": "me",
@@ -626,14 +636,6 @@
      "kind": "gulp",
      "who": "me",
      "at": "w:doorway"
-    },
-    {
-     "act": "lamp",
-     "i": 2,
-     "to": 0,
-     "at": "w:stood",
-     "dur": 0.2,
-     "sfx": false
     },
     {
      "act": "sfx",
@@ -698,6 +700,24 @@
      "tag": "dread",
      "crop": true,
      "lens": 50
+    },
+    {
+     "subjects": [
+      "boy"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:eyes",
+     "purpose": "his eyes were black: the pale face stares straight at us",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 85,
+     "move": {
+      "kind": "push",
+      "amount": 0.1
+     }
     }
    ]
   },
@@ -736,21 +756,37 @@
      "kind": "shake_head",
      "who": "me",
      "at": "w:smiled"
+    },
+    {
+     "act": "tint",
+     "mat": "clock_glow",
+     "color": [
+      1,
+      0.5,
+      0.18
+     ],
+     "intensity": 1.4,
+     "at": "w:pointed",
+     "dur": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:pointed",
+     "amp": 0.01,
+     "dur": 0.3
     }
    ],
    "shots": [
     {
      "subjects": [
-      "boy"
+      "me"
      ],
      "size": "face",
      "angle": "eye",
      "at": "start",
-     "purpose": "he had my face: the boy looks straight at us and grins",
-     "insert": false,
-     "anchor": false,
-     "tag": "reveal",
+     "purpose": "he had my face: my own face, frozen, as I see it on him",
      "crop": true,
+     "tag": "reaction",
      "lens": 50
     },
     {
@@ -843,18 +879,10 @@
      "who": "boy",
      "to": [
       0.5,
-      -16.6
+      -15.6
      ],
      "speed": 1.15,
      "at": "w:step"
-    },
-    {
-     "act": "lamp",
-     "i": 6,
-     "to": 0,
-     "at": "w:Don't",
-     "dur": 0.2,
-     "sfx": false
     },
     {
      "act": "face",

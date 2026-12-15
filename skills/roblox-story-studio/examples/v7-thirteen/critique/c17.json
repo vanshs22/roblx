@@ -4,18 +4,20 @@
  "warns": [
   {
    "rule": "state_no_change_door",
-   "msg": "\"opened\" at 16.05 s: no door swings near it. Fine if the line only mentions an old opening (\"nobody ever opened it\"); if the door opens now, add {act:'door'} at w:opened"
+   "msg": "\"opened\" at 13.22 s: no door swings near it. Fine if the line only mentions an old opening (\"nobody ever opened it\"); if the door opens now, add {act:'door'} at w:opened"
   }
  ],
  "metrics": {
-  "shots": 25,
+  "longest_air_s": 3.9,
+  "shots": 24,
   "longest_run": 2,
-  "worst_share": 0.2,
+  "worst_share": 0.21,
   "worst_subject": "clock",
   "near_duplicates": 0,
   "hook_character_s": 0,
   "state_words": 5,
   "state_ok": 4,
-  "skipped": []
+  "skipped": [],
+  "state_described": 1
  }
 }

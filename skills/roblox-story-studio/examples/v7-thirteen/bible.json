@@ -44,11 +44,6 @@
    "subject": "clock"
   },
   {
-   "word": "counted",
-   "subject": "me",
-   "part": "head"
-  },
-  {
    "word": "lamp",
    "subject": "lamp4"
   },
@@ -86,7 +81,7 @@
   },
   {
    "word": "face",
-   "subject": "boy",
+   "subject": "me",
    "part": "head"
   },
   {
@@ -162,6 +157,7 @@
     "skin": "#d8d0c4",
     "skinKeep": true,
     "eyeColor": "#050505",
+    "voidEyes": true,
     "top": {
      "kind": "hoodie",
      "color": "#e8a91e"

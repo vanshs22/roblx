@@ -10,6 +10,7 @@ Written after two independent reviewers watched the first full render of v7 "Thi
 | `hook_no_character` | WARN | No character is the subject of any shot in the first 3 s. | Open on a face or a threat in progress. The references open on a face with a clear expression. |
 | `state_no_change` | ERROR | A state word (red, dark, dead, bright, glowing, burst) is spoken and no `tint`, `lamp` or `door` act overlaps it (-0.3 to +0.6 s). | Add `{act:'tint', mat:'clock_glow', color:[1,0.1,0.08], at:'w:red'}` so the object itself changes. |
 | `state_screen_only` | WARN | Only a full-frame `wash` or `flash` marks the change. A pink frame over a white clock does not read as "the clock turned red". | Tint the object; keep the wash as a second layer. |
+| `dead_air` | ERROR above 6 s, WARN above 4 s | No lamp, tint, door, shake, flash, wash, effect or walk for that long. Cutting between shots is not an event; the picture itself must do something. | Add the event the narration names (a lamp dies on "dark", the square shakes on "struck"), or cut the stretch. |
 | `state_no_change_door` | WARN | A door word with no door act nearby. | Fine for "nobody ever opened it"; if the door opens now, add `{act:'door'}`. |
 
 ## Acting and reveals (review findings, enforced by the authoring checklist)
@@ -35,3 +36,6 @@ Two independent reviewers watched the render and measured it against the referen
 - **Faces:** `scared` reads as a smile with an open mouth on the girl rig at close range. Use `worried` for a whisper.
 
 Not yet enforced: a face-and-pose change per beat, a caption that never covers the named subject, one resting material per prop per scene, and a depth-of-field setting by shot size.
+
+- **Scroll panel result on v7 (first render of the fixed cut):** three of four viewers left at 8-10 s. The stretch from 4.3 to 9.6 s had five shots (clock, chapel, clock, face, face) and no event: nothing moved, nothing changed, and "it struck thirteen" restated the hook. The fix was world events on the narration (the bells shake the square and flicker lamps, a lamp dies as the boy appears) plus a cut to a second face. C17 `dead_air` now fails any stretch over 6 s. The 4 s and 6 s limits come from this panel, not from a measurement of the reference videos, so treat them as a starting point and re-derive them from the references when time allows.
+- **Lamp indices:** only the first six lit lamps get a light (`lamp` act `i` 0-5). A `lamp` act with a higher index silently does nothing. Use `i:'all'` with a level for a blackout.

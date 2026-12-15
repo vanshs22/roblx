@@ -39,63 +39,75 @@
    "frame": 131
   },
   {
-   "shot": "b1s2",
+   "shot": "b1s1",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 195-257): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 195
+   "msg": "boy is hidden in this shot but stands inside the frame (frames 165-171): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 165
+  },
+  {
+   "shot": "b2s1",
+   "rule": "PRESENCE",
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 254-273): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 254
   },
   {
    "shot": "b2s2",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 339-357): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 339
+   "msg": "me is hidden in this shot but stands inside the frame (frames 274-286): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 274
   },
   {
    "shot": "b3s0",
    "rule": "PRESENCE",
-   "msg": "me is hidden in this shot but stands inside the frame (frames 399-419): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 399
+   "msg": "me is hidden in this shot but stands inside the frame (frames 314-335): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 314
   },
   {
    "shot": "b3s0",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 399-419): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 399
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 314-335): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 314
   },
   {
    "shot": "b3s0",
    "rule": "PRESENCE",
-   "msg": "boy is hidden in this shot but stands inside the frame (frames 399-419): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 399
+   "msg": "boy is hidden in this shot but stands inside the frame (frames 314-335): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 314
   },
   {
    "shot": "b3s1",
    "rule": "PRESENCE",
-   "msg": "boy is hidden in this shot but stands inside the frame (frames 420-455): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 420
+   "msg": "boy is hidden in this shot but stands inside the frame (frames 336-371): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 336
   },
   {
    "shot": "b3s2",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 456-479): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 456
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 372-394): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 372
   },
   {
    "shot": "b4s1",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 547-580): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 547
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 462-495): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 462
+  },
+  {
+   "shot": "b5s0",
+   "rule": "PRESENCE",
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 569-609): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 569
   },
   {
    "shot": "b5s1",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 653-700): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
-   "frame": 653
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 610-656): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 610
   }
  ],
  "metrics": {
   "skipped": [],
-  "presence": 15,
+  "presence": 17,
   "prop_teleport": 0,
   "prop_touch": 0,
   "prop_state": 0,

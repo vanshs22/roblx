@@ -41,6 +41,12 @@ const strokeP = (g, w, col, f) => { path(g, f); g.lineWidth = w; g.strokeStyle =
 function eye(g, x, y, side, p, o) {
   const rx = 0.122 * p.eyeW, ry = 0.158 * Math.min(1.25, p.eyeW), open = Math.max(0, Math.min(1, p.eyeOpen)), lidCol = shade(o.skin, 0.9), iris = o.eyeColor || '#4a3322';
   if (open < 0.09) { strokeP(g, 0.022, INK, () => { g.moveTo(x - rx * 1.05, y + 0.012); g.quadraticCurveTo(x, y + 0.06, x + rx * 1.05, y + 0.012); }); if (o.lashes) for (const k of [0.6, 1]) strokeP(g, 0.012, INK, () => { g.moveTo(x + side * rx * k, y + 0.03); g.lineTo(x + side * rx * (k + 0.2), y + 0.07); }); return; }
+  if (o.voidEyes) {   // the whole eyeball is black (sclera, iris and pupil), with one small cold highlight so it still reads as wet and round
+    g.save(); path(g, () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)); g.fillStyle = '#030305'; g.fill(); g.clip();
+    g.fillStyle = 'rgba(150,170,220,0.55)'; g.beginPath(); g.ellipse(x - rx * 0.32, y - ry * 0.38, rx * 0.16, ry * 0.12, 0, 0, Math.PI * 2); g.fill();
+    if (open < 0.97) { const cover = (1 - open) * 2 * ry, yl = y - ry + cover; g.fillStyle = lidCol; g.fillRect(x - rx * 1.2, y - ry * 1.3, rx * 2.4, yl - (y - ry * 1.3)); strokeP(g, 0.02, INK, () => { g.moveTo(x - rx * 1.2, yl); g.lineTo(x + rx * 1.2, yl); }); }
+    g.restore(); strokeP(g, 0.011, INK, () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)); return;
+  }
   g.save(); path(g, () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)); g.fillStyle = '#fbfbfd'; g.fill(); g.clip();
   // soft shadow under the upper lid so the eyeball reads as round
   const sh = g.createLinearGradient(0, y - ry, 0, y + ry * 0.2); sh.addColorStop(0, 'rgba(120,120,150,0.55)'); sh.addColorStop(1, 'rgba(120,120,150,0)'); g.fillStyle = sh; g.fillRect(x - rx, y - ry, 2 * rx, ry * 1.3);
@@ -72,7 +78,7 @@ function mouth(g, p, o) {
   g.restore(); path(g, shape); g.lineWidth = 0.02; g.strokeStyle = INK; g.lineJoin = 'round'; g.stroke();
 }
 
-/** Paint one face onto a head canvas (w x h). o: { skin, eyeColor, brow, freckles, lashes, stubble }. */
+/** Paint one face onto a head canvas (w x h). o: { skin, eyeColor, voidEyes, brow, freckles, lashes, stubble }. */
 export function drawComicFace(g, w, h, p, o = {}) {
   o = { skin: '#f0c9a0', brow: '#241810', ...o };
   g.fillStyle = o.skin; g.fillRect(0, 0, w, h);

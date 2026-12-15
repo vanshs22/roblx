@@ -511,7 +511,7 @@ function faceTexture(skin, name, talk, fx = {}) {
     for (const n of [eyes, mouth, over]) if (n && FP.img[n]) g.drawImage(inked(FP, n, skin), x0, 0, fw, h)
     if (fx.freckles) { const r = rng(7); g.fillStyle = 'rgba(150,92,60,0.85)'; for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(w / 2 + s * (0.16 + r() * 0.15) * w / (2 * Math.PI * HEAD_R), h / 2 + (0.08 + r() * 0.1) * h / HEAD_H, 4, 0, 7); g.fill() } }
   })
-  if (!fx.pixel) return canvas(FACE_W, FACE_H, (g, w, h) => drawComicFace(g, w, h, paramsFor(name, talk, fx.blink), { skin, eyeColor: fx.eyeColor, brow: fx.brow, freckles: fx.freckles, lashes: fx.lashes, stubble: fx.stubble }))   // comic faces: drawn eyes, brows, teeth (comic.js); fx.pixel keeps the old pixel faces
+  if (!fx.pixel) return canvas(FACE_W, FACE_H, (g, w, h) => drawComicFace(g, w, h, paramsFor(name, talk, fx.blink), { skin, eyeColor: fx.eyeColor, voidEyes: fx.voidEyes, brow: fx.brow, freckles: fx.freckles, lashes: fx.lashes, stubble: fx.stubble }))   // comic faces: drawn eyes, brows, teeth (comic.js); fx.pixel keeps the old pixel faces
   const P = pixelPad(); drawFace(P, name, talk)
   const ink = [40, 28, 24], freckle = [150, 92, 60]
   if (fx.lashes) for (const s of [-1, 1]) for (const k of [-1, 0, 1]) P.line([[s * 0.165 + k * 0.04, 0.23], [s * 0.165 + k * 0.06 + s * 0.02, 0.29]], 0.012, ink)   // lashes over each eye
@@ -722,7 +722,7 @@ export function Classic(o) {
   let talkKey = '', blinkOn = false
   const show = () => {
     const talk = talkKey && (!(o.pixelFace || globalThis.FK_FACEPACK?.pack?.faces?.[C.face]) || LIPSYNC.has(C.face) || globalThis.FK_FACEPACK?.pack?.faces?.[C.face] || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
-    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn, pixel: o.pixelFace, eyeColor: o.eyeColor, brow: o.hair?.color }); headMat.map = faces[k]; headMat.needsUpdate = true
+    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn, pixel: o.pixelFace, eyeColor: o.eyeColor, voidEyes: o.voidEyes, brow: o.hair?.color }); headMat.map = faces[k]; headMat.needsUpdate = true
   }
   const head = new T.Mesh(headGeometry(), headMat); head.rotation.y = Math.PI; head.position.y = 0.56; head.castShadow = true; neck.add(head); parts.head = head
   const hairG = buildHair(o.hair); hairG.position.y = 0.56; neck.add(hairG)

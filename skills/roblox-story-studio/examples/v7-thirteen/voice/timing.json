@@ -1,192 +1,157 @@
 {
  "voice": "en-US-AvaNeural",
  "rate": "+22",
- "duration": 28.09,
+ "duration": 28.96,
  "lines": [
   {
    "index": 0,
    "id": "b0",
-   "text": "Our town clock only struck twelve. Never thirteen.",
+   "text": "Every night, our clock only struck twelve. Never thirteen.",
    "start": 0,
-   "end": 3.36,
+   "end": 3.89,
    "words": [
     {
-     "word": "Our",
+     "word": "Every",
      "start": 0.1,
-     "end": 0.284
+     "end": 0.366
     },
     {
-     "word": "town",
-     "start": 0.295,
-     "end": 0.53
+     "word": "night",
+     "start": 0.377,
+     "end": 0.663
+    },
+    {
+     "word": "our",
+     "start": 0.93,
+     "end": 1.053
     },
     {
      "word": "clock",
-     "start": 0.541,
-     "end": 0.827
+     "start": 1.063,
+     "end": 1.371
     },
     {
      "word": "only",
-     "start": 0.909,
-     "end": 1.166
+     "start": 1.452,
+     "end": 1.709
     },
     {
      "word": "struck",
-     "start": 1.176,
-     "end": 1.432
+     "start": 1.719,
+     "end": 1.965
     },
     {
      "word": "twelve",
-     "start": 1.442,
-     "end": 1.893
+     "start": 1.975,
+     "end": 2.416
     },
     {
      "word": "Never",
-     "start": 2.181,
-     "end": 2.509
+     "start": 2.704,
+     "end": 3.032
     },
     {
      "word": "thirteen",
-     "start": 2.519,
-     "end": 3.052
+     "start": 3.042,
+     "end": 3.575
     }
    ]
   },
   {
    "index": 1,
    "id": "b1",
-   "text": "Last night, it struck thirteen. I counted every single bell.",
-   "start": 3.82,
-   "end": 7.66,
+   "text": "Last night, it struck thirteen.",
+   "start": 4.35,
+   "end": 6.37,
    "words": [
     {
      "word": "Last",
-     "start": 3.92,
-     "end": 4.238
+     "start": 4.45,
+     "end": 4.768
     },
     {
      "word": "night",
-     "start": 4.248,
-     "end": 4.504
+     "start": 4.778,
+     "end": 5.034
     },
     {
      "word": "it",
-     "start": 4.668,
-     "end": 4.75
+     "start": 5.198,
+     "end": 5.28
     },
     {
      "word": "struck",
-     "start": 4.76,
-     "end": 5.016
+     "start": 5.29,
+     "end": 5.546
     },
     {
      "word": "thirteen",
-     "start": 5.027,
-     "end": 5.529
-    },
-    {
-     "word": "I",
-     "start": 5.817,
-     "end": 6.001
-    },
-    {
-     "word": "counted",
-     "start": 6.011,
-     "end": 6.36
-    },
-    {
-     "word": "every",
-     "start": 6.452,
-     "end": 6.718
-    },
-    {
-     "word": "single",
-     "start": 6.729,
-     "end": 7.005
-    },
-    {
-     "word": "bell",
-     "start": 7.015,
-     "end": 7.354
+     "start": 5.557,
+     "end": 6.059
     }
    ]
   },
   {
    "index": 2,
    "id": "b2",
-   "text": "With each bell, another lamp went dark. I only wanted to get Juno home.",
-   "start": 8.07,
-   "end": 12.39,
+   "text": "Every lamp went dark. I only wanted to get Juno home.",
+   "start": 6.78,
+   "end": 10.09,
    "words": [
     {
-     "word": "With",
-     "start": 8.17,
-     "end": 8.385
-    },
-    {
-     "word": "each",
-     "start": 8.426,
-     "end": 8.641
-    },
-    {
-     "word": "bell",
-     "start": 8.652,
-     "end": 8.959
-    },
-    {
-     "word": "another",
-     "start": 9.061,
-     "end": 9.399
+     "word": "Every",
+     "start": 6.88,
+     "end": 7.157
     },
     {
      "word": "lamp",
-     "start": 9.41,
-     "end": 9.697
+     "start": 7.167,
+     "end": 7.433
     },
     {
      "word": "went",
-     "start": 9.707,
-     "end": 9.861
+     "start": 7.444,
+     "end": 7.577
     },
     {
      "word": "dark",
-     "start": 9.871,
-     "end": 10.25
+     "start": 7.587,
+     "end": 7.956
     },
     {
      "word": "I",
-     "start": 10.538,
-     "end": 10.794
+     "start": 8.244,
+     "end": 8.5
     },
     {
      "word": "only",
-     "start": 10.825,
-     "end": 11.009
+     "start": 8.531,
+     "end": 8.715
     },
     {
      "word": "wanted",
-     "start": 11.02,
-     "end": 11.245
+     "start": 8.726,
+     "end": 8.951
     },
     {
      "word": "to",
-     "start": 11.255,
-     "end": 11.317
+     "start": 8.961,
+     "end": 9.023
     },
     {
      "word": "get",
-     "start": 11.327,
-     "end": 11.46
+     "start": 9.033,
+     "end": 9.166
     },
     {
      "word": "Juno",
-     "start": 11.47,
-     "end": 11.706
+     "start": 9.176,
+     "end": 9.412
     },
     {
      "word": "home",
-     "start": 11.716,
-     "end": 12.085
+     "start": 9.422,
+     "end": 9.791
     }
    ]
   },
@@ -194,122 +159,142 @@
    "index": 3,
    "id": "b3",
    "text": "Then the chapel door creaked open. Nobody ever opened that door.",
-   "start": 12.75,
-   "end": 16.52,
+   "start": 10.45,
+   "end": 14.22,
    "words": [
     {
      "word": "Then",
-     "start": 12.85,
-     "end": 13.065
+     "start": 10.55,
+     "end": 10.765
     },
     {
      "word": "the",
-     "start": 13.075,
-     "end": 13.157
+     "start": 10.775,
+     "end": 10.857
     },
     {
      "word": "chapel",
-     "start": 13.168,
-     "end": 13.526
+     "start": 10.868,
+     "end": 11.226
     },
     {
      "word": "door",
-     "start": 13.536,
-     "end": 13.782
+     "start": 11.236,
+     "end": 11.482
     },
     {
      "word": "creaked",
-     "start": 13.793,
-     "end": 14.059
+     "start": 11.493,
+     "end": 11.759
     },
     {
      "word": "open",
-     "start": 14.069,
-     "end": 14.448
+     "start": 11.769,
+     "end": 12.148
     },
     {
      "word": "Nobody",
-     "start": 14.736,
-     "end": 15.249
+     "start": 12.436,
+     "end": 12.949
     },
     {
      "word": "ever",
-     "start": 15.269,
-     "end": 15.515
+     "start": 12.969,
+     "end": 13.215
     },
     {
      "word": "opened",
-     "start": 15.525,
-     "end": 15.741
+     "start": 13.225,
+     "end": 13.441
     },
     {
      "word": "that",
-     "start": 15.751,
-     "end": 15.874
+     "start": 13.451,
+     "end": 13.574
     },
     {
      "word": "door",
-     "start": 15.884,
-     "end": 16.202
+     "start": 13.584,
+     "end": 13.902
     }
    ]
   },
   {
    "index": 4,
    "id": "b4",
-   "text": "A boy stood in the doorway, wearing my yellow hoodie.",
-   "start": 16.93,
-   "end": 19.52,
+   "text": "A boy stood in the doorway, wearing my yellow hoodie. His eyes were black.",
+   "start": 14.63,
+   "end": 18.59,
    "words": [
     {
      "word": "A",
-     "start": 17.03,
-     "end": 17.173
+     "start": 14.73,
+     "end": 14.873
     },
     {
      "word": "boy",
-     "start": 17.184,
-     "end": 17.348
+     "start": 14.884,
+     "end": 15.048
     },
     {
      "word": "stood",
-     "start": 17.358,
-     "end": 17.594
+     "start": 15.058,
+     "end": 15.294
     },
     {
      "word": "in",
-     "start": 17.604,
-     "end": 17.655
+     "start": 15.304,
+     "end": 15.355
     },
     {
      "word": "the",
-     "start": 17.665,
-     "end": 17.737
+     "start": 15.365,
+     "end": 15.437
     },
     {
      "word": "doorway",
-     "start": 17.747,
-     "end": 18.116
+     "start": 15.447,
+     "end": 15.816
     },
     {
      "word": "wearing",
-     "start": 18.219,
-     "end": 18.454
+     "start": 15.919,
+     "end": 16.154
     },
     {
      "word": "my",
-     "start": 18.464,
-     "end": 18.557
+     "start": 16.164,
+     "end": 16.257
     },
     {
      "word": "yellow",
-     "start": 18.567,
-     "end": 18.874
+     "start": 16.267,
+     "end": 16.574
     },
     {
      "word": "hoodie",
-     "start": 18.884,
-     "end": 19.223
+     "start": 16.584,
+     "end": 16.923
+    },
+    {
+     "word": "His",
+     "start": 17.211,
+     "end": 17.457
+    },
+    {
+     "word": "eyes",
+     "start": 17.467,
+     "end": 17.774
+    },
+    {
+     "word": "were",
+     "start": 17.784,
+     "end": 17.887
+    },
+    {
+     "word": "black",
+     "start": 17.897,
+     "end": 18.297
     }
    ]
   },
@@ -317,132 +302,167 @@
    "index": 5,
    "id": "b5",
    "text": "He had my face. He smiled at me, and pointed up at the clock.",
-   "start": 19.88,
-   "end": 23.53,
+   "start": 18.95,
+   "end": 22.6,
    "words": [
     {
      "word": "He",
-     "start": 19.98,
-     "end": 20.144
+     "start": 19.05,
+     "end": 19.214
     },
     {
      "word": "had",
-     "start": 20.154,
-     "end": 20.287
+     "start": 19.224,
+     "end": 19.357
     },
     {
      "word": "my",
-     "start": 20.298,
-     "end": 20.41
+     "start": 19.368,
+     "end": 19.48
     },
     {
      "word": "face",
-     "start": 20.421,
-     "end": 20.851
+     "start": 19.491,
+     "end": 19.921
     },
     {
      "word": "He",
-     "start": 21.139,
-     "end": 21.293
+     "start": 20.209,
+     "end": 20.363
     },
     {
      "word": "smiled",
-     "start": 21.303,
-     "end": 21.744
+     "start": 20.373,
+     "end": 20.814
     },
     {
      "word": "at",
-     "start": 21.754,
-     "end": 21.815
+     "start": 20.824,
+     "end": 20.885
     },
     {
      "word": "me",
-     "start": 21.825,
-     "end": 22.01
+     "start": 20.895,
+     "end": 21.08
     },
     {
      "word": "and",
-     "start": 22.092,
-     "end": 22.256
+     "start": 21.162,
+     "end": 21.326
     },
     {
      "word": "pointed",
-     "start": 22.276,
-     "end": 22.594
+     "start": 21.346,
+     "end": 21.664
     },
     {
      "word": "up",
-     "start": 22.604,
-     "end": 22.717
+     "start": 21.674,
+     "end": 21.787
     },
     {
      "word": "at",
-     "start": 22.727,
-     "end": 22.778
+     "start": 21.797,
+     "end": 21.848
     },
     {
      "word": "the",
-     "start": 22.789,
-     "end": 22.86
+     "start": 21.859,
+     "end": 21.93
     },
     {
      "word": "clock",
-     "start": 22.871,
-     "end": 23.229
+     "start": 21.941,
+     "end": 22.299
     }
    ]
   },
   {
    "index": 6,
    "id": "b6",
-   "text": "The clock turned red. Don't look up, Juno whispered.",
-   "start": 23.89,
-   "end": 27.03,
+   "text": "The clock turned red. The boy took a step, then another. Don't look up, Juno whispered.",
+   "start": 22.96,
+   "end": 27.9,
    "words": [
     {
      "word": "The",
-     "start": 23.99,
-     "end": 24.123
+     "start": 23.06,
+     "end": 23.193
     },
     {
      "word": "clock",
-     "start": 24.133,
-     "end": 24.431
+     "start": 23.203,
+     "end": 23.501
     },
     {
      "word": "turned",
-     "start": 24.441,
-     "end": 24.656
+     "start": 23.511,
+     "end": 23.726
     },
     {
      "word": "red",
-     "start": 24.666,
-     "end": 24.994
+     "start": 23.736,
+     "end": 24.064
+    },
+    {
+     "word": "The",
+     "start": 24.352,
+     "end": 24.496
+    },
+    {
+     "word": "boy",
+     "start": 24.506,
+     "end": 24.649
+    },
+    {
+     "word": "took",
+     "start": 24.66,
+     "end": 24.823
+    },
+    {
+     "word": "a",
+     "start": 24.834,
+     "end": 24.885
+    },
+    {
+     "word": "step",
+     "start": 24.895,
+     "end": 25.244
+    },
+    {
+     "word": "then",
+     "start": 25.397,
+     "end": 25.5
+    },
+    {
+     "word": "another",
+     "start": 25.51,
+     "end": 25.869
     },
     {
      "word": "Don't",
-     "start": 25.282,
-     "end": 25.497
+     "start": 26.166,
+     "end": 26.381
     },
     {
      "word": "look",
-     "start": 25.508,
-     "end": 25.641
+     "start": 26.391,
+     "end": 26.524
     },
     {
      "word": "up",
-     "start": 25.651,
-     "end": 25.815
+     "start": 26.535,
+     "end": 26.698
     },
     {
      "word": "Juno",
-     "start": 25.928,
-     "end": 26.235
+     "start": 26.811,
+     "end": 27.119
     },
     {
      "word": "whispered",
-     "start": 26.245,
-     "end": 26.727
+     "start": 27.129,
+     "end": 27.61
     }
    ]
   }
