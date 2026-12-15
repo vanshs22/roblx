@@ -19,3 +19,19 @@ Written after two independent reviewers watched the first full render of v7 "Thi
 - Hold a pose no longer than 1.5 s without a visible change (expression, gesture, camera move). Two identical adjacent seconds in a contact sheet are a defect.
 - A cliffhanger's picture must be on screen for the last 1.5 s: the new threat doing something, not a warning about something already seen.
 - Captions must not sit on the named subject. Move the caption lane, not the subject.
+
+## Lessons from the second v7 render review (generic)
+
+Two independent reviewers watched the render and measured it against the references. These rules came out of it, and each is either enforced by a critic or listed under "not yet enforced".
+
+- **Release a gesture.** An arm pose that points or reaches (`forward`, `out`, `up`, `point`, `cheer`...) stays until the next `arm` act. Left alone it reads as a T-pose for the rest of the film. C12 `ARM_STUCK_OUT` warns at 3 s. Put an `{act:'arm', pose:'down'}` on the word that ends the gesture, and keep the two keys at least 0.5 s apart (the compiler rejects overlapping gesture keys).
+- **A lit dial is not a lamp.** A clock face at lamp intensity clips to a white disc and the numerals vanish. The engine caps `clock_glow` at 0.55 of the glow level. After a `tint` burst, add a second `tint` back to the resting colour, because a tint holds its colour until another one replaces it.
+- **Put the colour change on the word before the colour.** `tint` at `w:turned`, not `w:red`, so the object is already red when "red" is spoken and stays visible after the cut.
+- **A hook from behind beats a hook from the front.** Two characters seen from behind (`back:true`, `wide`, `low`) with the threat looming in front of them put the anomaly in the first frame. A medium shot of faces has the tower behind the lens.
+- **Over-the-shoulder two-shots need `back:true`, and the first subject is the shoulder.** Without it the solver wants every face toward the camera and rejects the shot. Keep the subjects within about 8 m of each other, or the shot cannot be solved: block the characters near the thing they react to.
+- **A two-shot cannot replace a hero shot.** C16 rejected a merged shot where the boy was 12 % of the frame height on the word "boy". The tight shot stays, and the two-shot comes after it.
+- **Cut an insert with a face, not a foreground.** `foreground:['me']` does not put a character in a tall landmark shot. C3 `long_insert` (over 1.8 s) is fixed by cutting to a reaction face in the middle of the insert.
+- **Emotes that move the root slide the feet.** `tremble` and `cower` fail C10 `FOOT_SLIDE`. Use `nod`, `gulp` or an arm pose for a body that must not frozen-hold.
+- **Faces:** `scared` reads as a smile with an open mouth on the girl rig at close range. Use `worried` for a whisper.
+
+Not yet enforced: a face-and-pose change per beat, a caption that never covers the named subject, one resting material per prop per scene, and a depth-of-field setting by shot size.

@@ -1,24 +1,24 @@
 # Direction sheet: Thirteen (Part 1)
 
-24 shots, keyframes every 0.5 s. Acts resolved: 30. Columns: body = stance / body pose; arms by nearest named pose (anim/poses.json); look = head target within 35 deg.
+25 shots, keyframes every 0.5 s. Acts resolved: 33. Columns: body = stance / body pose; arms by nearest named pose (anim/poses.json); look = head target within 35 deg.
 
-## b0s0: 0.00-1.00 s, frames 0-29, medium / low / normal lens
+## b0s0: 0.00-1.00 s, frames 0-29, wide / low / normal lens
 
-Purpose: frame 1: the two of us look up, the clock tower behind us. Why: frame 1: the two of us look up, the clock tower behind us. Move: push.
+Purpose: frame 1: seen from behind, the two of us small under the clock tower looming over the square. Why: frame 1: seen from behind, the two of us small under the clock tower looming over the square. Move: push.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0.00 | me | stand | down | down | standing | camera | worried | keyed arm/body motion | - | face worried, lookat | face worried @4.3 s |
+| 0.00 | me | stand | down | down | standing | boy | worried | keyed arm/body motion | - | face worried, lookat | face worried @4.3 s |
 | 0.00 | juno | stand | down | down | standing | boy | scared | keyed arm/body motion | - | face scared, lookat | face scared @4.3 s |
 | 0.50 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | face worried, lookat | face worried @4.3 s |
 | 0.50 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | face scared, lookat | face scared @4.3 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 0.00 | push | 0.00-1.00 | 5.0 % | smootherstep | 0 % | medium | frame 1: the two of us look up, the clock tower behind us | - |
-| 0.50 | push | 0.00-1.00 | 5.0 % | smootherstep | 50 % | medium | frame 1: the two of us look up, the clock tower behind us | - |
+| 0.00 | push | 0.00-1.00 | 5.0 % | smootherstep | 0 % | wide | frame 1: seen from behind, the two of us small under the clock tower looming ove | - |
+| 0.50 | push | 0.00-1.00 | 5.0 % | smootherstep | 50 % | wide | frame 1: seen from behind, the two of us small under the clock tower looming ove | - |
 
-**cut to b0s1: medium -> landmark; n/a (no two characters in both shots); UNMOTIVATED**
+**cut to b0s1: wide -> landmark; n/a (no two characters in both shots); UNMOTIVATED**
 
 ## b0s1: 1.00-1.93 s, frames 30-57, landmark / low / normal lens
 
@@ -130,12 +130,12 @@ Purpose: with each bell the two of us look up at the lamps. Why: with each bell 
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 8.60 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | face worried | emote gulp @11.6 s |
-| 8.60 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | face scared | face scared @24.4 s |
-| 9.10 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | face worried | emote gulp @11.6 s |
-| 9.10 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | face scared | face scared @24.4 s |
-| 9.60 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after face worried | emote gulp @11.6 s |
-| 9.60 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @24.4 s |
+| 8.60 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | face worried | arm forward @11.6 s |
+| 8.60 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | face scared | face scared @16.1 s |
+| 9.10 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | face worried | arm forward @11.6 s |
+| 9.10 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | face scared | face scared @16.1 s |
+| 9.60 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after face worried | arm forward @11.6 s |
+| 9.60 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @16.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -159,7 +159,7 @@ Purpose: the lamp flickers, flickers, and goes dark. Why: the lamp flickers, fli
 | 10.40 | arc | 0.00-1.40 | 7.0 deg | smootherstep | 36 % | landmark | the lamp flickers, flickers, and goes dark | - |
 | 10.90 | arc | 0.00-1.40 | 7.0 deg | smootherstep | 71 % | landmark | the lamp flickers, flickers, and goes dark | - |
 
-**cut to b2s2: landmark -> face; n/a (no two characters in both shots); motivated by me emote gulp**
+**cut to b2s2: landmark -> face; n/a (no two characters in both shots); motivated by me arm forward, me emote gulp**
 
 ## b2s2: 11.30-11.93 s, frames 339-357, face / eye / normal lens
 
@@ -167,8 +167,8 @@ Purpose: I only wanted to get her home: my determined face. Why: I only wanted t
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 11.30 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after face worried | emote gulp @11.6 s |
-| 11.80 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | emote gulp | - | emote gulp | arm forward @12.0 s |
+| 11.30 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after face worried | arm forward @11.6 s |
+| 11.80 | me | stand / between (near look_up) | down | point | standing | boy (up) | worried | arm forward, emote gulp | - | arm forward, emote gulp | arm down @12.2 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -177,7 +177,7 @@ Purpose: I only wanted to get her home: my determined face. Why: I only wanted t
 
 - C12 MOVE_TOO_SHORT: push runs 0.63 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)
 
-**cut to b2s3: same size class (face): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by me arm forward**
+**cut to b2s3: same size class (face): jump-cut risk unless the angle changes; n/a (no two characters in both shots); UNMOTIVATED**
 
 ## b2s3: 11.93-13.30 s, frames 358-398, face / eye / normal lens
 
@@ -185,9 +185,9 @@ Purpose: Juno, scared, clings to my sleeve. Why: Juno, scared, clings to my slee
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 11.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @24.4 s |
-| 12.43 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @24.4 s |
-| 12.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @24.4 s |
+| 11.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @16.1 s |
+| 12.43 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @16.1 s |
+| 12.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | face scared @16.1 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -230,25 +230,39 @@ Purpose: the chapel door creaks open, warm light spilling out. Why: the chapel d
 
 **cut to b3s2: medium -> face; n/a (no two characters in both shots); motivated by me face scared**
 
-## b3s2: 15.20-17.47 s, frames 456-523, face / eye / normal lens
+## b3s2: 15.20-16.00 s, frames 456-479, face / eye / normal lens
 
 Purpose: nobody ever opened that door: my scared face. Why: nobody ever opened that door: my scared face. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 15.20 | me | stand / between (near look_up) | down | forward | standing | boy (up) | worried | - | - | settled after arm forward | face scared @15.3 s |
-| 15.70 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | face scared | face scared @17.5 s |
-| 16.20 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | face scared @17.5 s |
-| 16.70 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | face scared @17.5 s |
-| 17.20 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | face scared @17.5 s |
+| 15.20 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after arm down | face scared @15.3 s |
+| 15.70 | me | stand / between (near look_up) | down | down | standing | boy (up) | scared | - | - | face scared | face scared @17.5 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 15.20 | push | 0.00-2.27 | 3.5 % | smootherstep | 0 % | face | nobody ever opened that door: my scared face | - |
-| 15.70 | push | 0.00-2.27 | 3.5 % | smootherstep | 22 % | face | nobody ever opened that door: my scared face | - |
-| 16.20 | push | 0.00-2.27 | 3.5 % | smootherstep | 44 % | face | nobody ever opened that door: my scared face | - |
-| 16.70 | push | 0.00-2.27 | 3.5 % | smootherstep | 66 % | face | nobody ever opened that door: my scared face | - |
-| 17.20 | push | 0.00-2.27 | 3.5 % | smootherstep | 88 % | face | nobody ever opened that door: my scared face | - |
+| 15.20 | push | 0.00-0.80 | 3.5 % | smootherstep | 0 % | face | nobody ever opened that door: my scared face | - |
+| 15.70 | push | 0.00-0.80 | 3.5 % | smootherstep | 62 % | face | nobody ever opened that door: my scared face | - |
+
+- C12 MOVE_TOO_SHORT: push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)
+
+**cut to b3s3: same size class (face): jump-cut risk unless the angle changes; n/a (no two characters in both shots); motivated by juno face scared, juno emote gulp**
+
+## b3s3: 16.00-17.47 s, frames 480-523, face / eye / normal lens
+
+Purpose: opened that door: Juno hides behind me, eyes wide. Why: opened that door: Juno hides behind me, eyes wide. Move: push (auto, not directed).
+
+| t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 16.00 | juno | stand / look_up | down | down | standing | boy (up) | scared | keyed arm/body motion | - | settled after face scared | face scared @16.1 s |
+| 16.50 | juno | stand / look_up | down | down | standing | boy (up) | worried | emote gulp | - | face scared, emote gulp | face worried @24.4 s |
+| 17.00 | juno | stand / look_up | down | down | standing | boy (up) | worried | - | - | settled after emote gulp | face worried @24.4 s |
+
+| t | move | window (s into shot) | amount | ease | progress | framing | why | props |
+|---|---|---|---|---|---|---|---|---|
+| 16.00 | push | 0.00-1.47 | 3.5 % | smootherstep | 0 % | face | opened that door: Juno hides behind me, eyes wide | - |
+| 16.50 | push | 0.00-1.47 | 3.5 % | smootherstep | 34 % | face | opened that door: Juno hides behind me, eyes wide | - |
+| 17.00 | push | 0.00-1.47 | 3.5 % | smootherstep | 68 % | face | opened that door: Juno hides behind me, eyes wide | - |
 
 **cut to b4s0: face -> full; n/a (no two characters in both shots); motivated by boy face smile, boy arm down, me face scared, sfx stinger, new beat (new line)**
 
@@ -276,12 +290,12 @@ Purpose: two-shot: over my shoulder, the boy small and still in the glowing door
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 18.23 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | keyed arm/body motion | - | face scared | emote gulp @18.3 s |
+| 18.23 | me | stand / between (near look_up) | down | down | standing | boy (up) | scared | keyed arm/body motion | - | face scared | emote gulp @18.3 s |
 | 18.23 | boy | stand | down | down | standing | camera | smile | arm down | - | face smile, arm down | lookat @18.3 s |
-| 18.73 | me | stand / between (near look_up) | down | forward | standing | boy (up) | worried | emote gulp | - | emote gulp | face scared @20.4 s |
+| 18.73 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | emote gulp | - | emote gulp | face scared @20.4 s |
 | 18.73 | boy | stand / between (near stand) | down | down | standing | me | smile | keyed arm/body motion | - | lookat | face grin @18.7 s |
-| 19.23 | me | stand / between (near look_up) | down | forward | standing | boy (up) | worried | - | - | settled after emote gulp | face scared @20.4 s |
-| 19.23 | boy | stand / between (near look_down) | down | down | standing | me (down) | grin | emote nod | - | face grin, emote nod | arm forward @19.4 s |
+| 19.23 | me | stand / between (near look_up) | down | down | standing | boy (up) | worried | - | - | settled after emote gulp | face scared @20.4 s |
+| 19.23 | boy | stand / between (near look_down) | down | down | standing | me (down) | grin | emote nod, arm hand_on_chest | - | face grin, emote nod, arm hand_on_chest | face grin @20.4 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -289,7 +303,7 @@ Purpose: two-shot: over my shoulder, the boy small and still in the glowing door
 | 18.73 | snap zoom | 0.00-0.35 | 20 % | outCubic | 100 % | wide | two-shot: over my shoulder, the boy small and still in the glowing doorway | - |
 | 19.23 | snap zoom | 0.00-0.35 | 20 % | outCubic | 100 % | wide | two-shot: over my shoulder, the boy small and still in the glowing doorway | - |
 
-**cut to b4s2: wide -> medium; n/a (no two characters in both shots); motivated by boy arm forward**
+**cut to b4s2: wide -> medium; n/a (no two characters in both shots); motivated by boy arm hand_on_chest**
 
 ## b4s2: 19.37-20.43 s, frames 581-612, medium / eye / normal lens
 
@@ -297,9 +311,9 @@ Purpose: he wore my yellow hoodie, my beanie too. Why: he wore my yellow hoodie,
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 19.37 | boy | stand / between (near stand) | down | down | standing | me | grin | emote nod | - | face grin, emote nod | arm forward @19.4 s |
-| 19.87 | boy | stand / between (near stand) | forward | down | standing | me | grin | arm forward | - | arm forward | face grin @20.4 s |
-| 20.37 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | settled after arm forward | face grin @20.4 s |
+| 19.37 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | emote nod, arm hand_on_chest | - | face grin, emote nod, arm hand_on_chest | face grin @20.4 s |
+| 19.87 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | arm hand_on_chest | - | arm hand_on_chest | face grin @20.4 s |
+| 20.37 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | settled after arm hand_on_chest | face grin @20.4 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -315,9 +329,9 @@ Purpose: he had my face: the boy looks straight at us and grins. Why: he had my 
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 20.43 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | face grin | reach @22.8 s |
-| 20.93 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | face grin | reach @22.8 s |
-| 21.43 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
+| 20.43 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | face grin | reach @22.8 s |
+| 20.93 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | face grin | reach @22.8 s |
+| 21.43 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -333,14 +347,14 @@ Purpose: he smiled at me and pointed up at the clock, seen over my shoulder. Why
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 21.77 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | keyed arm/body motion | - | settled after face scared | emote shake_head @21.8 s |
-| 21.77 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
-| 22.27 | me | stand / look_up | down | forward | standing | boy (up) | scared | emote shake_head | - | emote shake_head | face scared @24.4 s |
-| 22.27 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
-| 22.77 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after emote shake_head | face scared @24.4 s |
-| 22.77 | boy | stand / between (near stand) | forward | down | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
-| 23.27 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after emote shake_head | face scared @24.4 s |
-| 23.27 | boy | stand / between (near stand) | forward | reach (IK target) | standing | me | grin | - | - | reach | face grin @24.4 s |
+| 21.77 | me | stand / between (near look_up) | down | down | standing | boy (up) | scared | keyed arm/body motion | - | settled after face scared | emote shake_head @21.8 s |
+| 21.77 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
+| 22.27 | me | stand / look_up | down | down | standing | boy (up) | scared | emote shake_head | - | emote shake_head | face scared @24.4 s |
+| 22.27 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
+| 22.77 | me | stand / between (near look_up) | down | down | standing | boy (up) | scared | - | - | settled after emote shake_head | face scared @24.4 s |
+| 22.77 | boy | stand / between (near stand) | down | hand_on_chest | standing | me | grin | - | - | settled after face grin | reach @22.8 s |
+| 23.27 | me | stand / between (near look_up) | down | down | standing | boy (up) | scared | - | - | settled after emote shake_head | face scared @24.4 s |
+| 23.27 | boy | stand / between (near stand) | down | reach (IK target) | standing | me | grin | - | - | reach | face grin @24.4 s |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -367,7 +381,7 @@ Purpose: the clock he points at. Why: the clock he points at. Move: arc (auto, n
 
 - C12 MOVE_TOO_SHORT: arc runs 1.07 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)
 
-**cut to b6s0: landmark -> wide; n/a (no two characters in both shots); motivated by juno face scared, me face scared, boy face grin, new beat (new line)**
+**cut to b6s0: landmark -> wide; n/a (no two characters in both shots); motivated by juno face worried, me face scared, boy face grin, new beat (new line)**
 
 ## b6s0: 24.43-25.90 s, frames 733-776, wide / ground / normal lens
 
@@ -391,7 +405,7 @@ Purpose: the boy steps toward us, grinning in the red light. Why: the boy steps 
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 25.90 | boy | stand / between (near stand) | forward | reach (IK target) | standing | me | grin | - | - | settled after face grin | walk @26.4 s |
+| 25.90 | boy | stand / between (near stand) | down | reach (IK target) | standing | me | grin | - | - | settled after face grin | walk @26.4 s |
 | 26.40 | boy | stand / between (near stand) | swing (walk) | swing (walk) | walking 2.1 steps/s | me | grin | - | - | walk to (0.5, -16.6) | hold |
 | 26.90 | boy | stand / between (near stand) | swing (walk) | swing (walk) | walking 2.1 steps/s | me | grin | - | - | walk to (0.5, -16.6) | hold |
 
@@ -409,8 +423,8 @@ Purpose: Juno whispers, eyes huge. Why: Juno whispers, eyes huge. Move: push (au
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 26.97 | juno | stand / look_up | down | down | standing | camera (up) | scared | - | - | settled after face scared | hold |
-| 27.47 | juno | stand / look_up | down | down | standing | camera (up) | scared | - | - | settled after face scared | hold |
+| 26.97 | juno | stand / look_up | down | down | standing | camera (up) | worried | - | - | settled after face worried | hold |
+| 27.47 | juno | stand / look_up | down | down | standing | camera (up) | worried | - | - | settled after face worried | hold |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
@@ -424,24 +438,20 @@ Purpose: Juno whispers, eyes huge. Why: Juno whispers, eyes huge. Move: push (au
 
 ## b6s3: 27.93-29.67 s, frames 838-889, medium / low / normal lens
 
-Purpose: the two of us, red light on our faces. Why: the two of us, red light on our faces. Move: push (auto, not directed); hold: true.
+Purpose: the boy keeps walking toward us, grinning in the red light. Why: the boy keeps walking toward us, grinning in the red light. Move: push (auto, not directed); hold: true.
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 27.93 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 27.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 28.43 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 28.43 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 28.93 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 28.93 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 29.43 | me | stand / between (near look_up) | down | forward | standing | boy (up) | scared | - | - | settled after face scared | hold |
-| 29.43 | juno | stand / look_up | down | down | standing | boy (up) | scared | - | - | settled after face scared | hold |
+| 27.93 | boy | stand / between (near stand) | swing (walk) | swing (walk) | walking 2.1 steps/s | juno | grin | - | - | walk to (0.5, -16.6) | hold |
+| 28.43 | boy | stand / between (near stand) | swing (walk) | swing (walk) | walking 2.1 steps/s | juno | grin | - | - | walk to (0.5, -16.6) | hold |
+| 28.93 | boy | stand / between (near stand) | swing (walk) | swing (walk) | walking 2.1 steps/s | juno | grin | - | - | walk to (0.5, -16.6) | hold |
+| 29.43 | boy | stand / between (near stand) | down | reach (IK target) | standing | juno | grin | - | - | settled after walk | hold |
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 27.93 | push | 0.00-1.73 | 3.0 % | smootherstep | 0 % | medium | the two of us, red light on our faces | - |
-| 28.43 | push | 0.00-1.73 | 3.0 % | smootherstep | 29 % | medium | the two of us, red light on our faces | - |
-| 28.93 | push | 0.00-1.73 | 3.0 % | smootherstep | 58 % | medium | the two of us, red light on our faces | - |
-| 29.43 | push | 0.00-1.73 | 3.0 % | smootherstep | 87 % | medium | the two of us, red light on our faces | - |
+| 27.93 | push | 0.00-1.73 | 3.0 % | smootherstep | 0 % | medium | the boy keeps walking toward us, grinning in the red light | - |
+| 28.43 | push | 0.00-1.73 | 3.0 % | smootherstep | 29 % | medium | the boy keeps walking toward us, grinning in the red light | - |
+| 28.93 | push | 0.00-1.73 | 3.0 % | smootherstep | 58 % | medium | the boy keeps walking toward us, grinning in the red light | - |
+| 29.43 | push | 0.00-1.73 | 3.0 % | smootherstep | 87 % | medium | the boy keeps walking toward us, grinning in the red light | - |
 
 **end of film**

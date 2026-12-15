@@ -3,6 +3,7 @@
 // Move durations come from skills/roblox-story-studio/data/camera_moves.json. Each rule is one line holding its own constants.
 import fs from 'node:fs'; import { charState, visibleIds, moveOf, shotSpan, voiceAt, DEFAULT_ARMS } from '../tools/direction_sheet.mjs'; import { sampleCharacter } from '../src/timeline.js';
 const MOVES = JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/camera_moves.json', import.meta.url))), DT = 0.25;   // run sampling step (s)
+const STUCK_ARMS = new Set(['forward', 'out', 'point', 'up', 'reach_up', 'hold_out', 'stop', 'cheer', 'wave_up', 'fist_up', 'salute']);   // ARM_STUCK_OUT: poses that stick an arm out; legitimate for a moment, wrong for 3 s
 const MOVE_WORDS = ['did not stop', 'kept walking', 'kept running', 'ran', 'walked', 'carried', 'rushed'];   // HOLD_ACTION: words that say a body is moving
 export function c12(tl, opts = {}) {
   const errors = [], warns = [], m = { skipped: [], shots: 0, acts: (opts.acts || []).length }, acts = opts.acts || [], MV = opts.moves || MOVES, W = (rule, msg, shot, t) => (opts.strict ? errors : warns).push({ shot, rule, msg, t: t === undefined ? undefined : +t.toFixed(2) });
@@ -25,6 +26,7 @@ export function c12(tl, opts = {}) {
       for (const id of Object.keys(tl.characters || {})) { const vis = visibleIds(tl, s).includes(id), c = vis ? charState(tl, id, t, acts) : null, ok = vis && !c.offstage && c.gesture === '-';
         run('BODY_FROZEN', id, ok && voice, c?.sig, t, 3, r => `${id} holds one pose (${r.sig}) with no gesture for ${(r.t1 - r.t0 + DT).toFixed(1)} s from ${r.t0.toFixed(2)} s while speaking or listening (limit 3 s): add an emote, a shift, a look`);
         run('HANDS_UNDIRECTED', id, ok && close && DEFAULT_ARMS.has(c.armL) && DEFAULT_ARMS.has(c.armR), 'arms', t, 4, r => `${id}'s arms hang at the sides for ${(r.t1 - r.t0 + DT).toFixed(1)} s from ${r.t0.toFixed(2)} s in face/medium shots (limit 4 s): give the hands something (gesture, prop, on_chin, hand_on_chest)`);
+        for (const side of ['L', 'R']) run('ARM_STUCK_OUT', id + side, vis && !c.offstage && STUCK_ARMS.has(c['arm' + side]), c?.['arm' + side], t, 3, r => `${id}'s ${side} arm stays in the "${r.sig}" pose for ${(r.t1 - r.t0 + DT).toFixed(1)} s from ${r.t0.toFixed(2)} s (limit 3 s): a pointing or reaching arm that nothing is aimed at reads as a T-pose. Release it ({act:'arm', pose:'down'}) once the gesture is done`);
         run('FACE_UNDIRECTED', id, vis && !c.offstage && close, c?.face, t, 4, r => `${id} keeps the face ${r.sig} for ${(r.t1 - r.t0 + DT).toFixed(1)} s from ${r.t0.toFixed(2)} s in face/medium shots (limit 4 s): add a face change on a word`);
       } }
     for (const k of Object.keys(runs)) run(k.split(' ')[0], k.split(' ').slice(1).join(' '), false, null, F, 0, null);   // flush open runs

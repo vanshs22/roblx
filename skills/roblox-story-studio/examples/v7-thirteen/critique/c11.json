@@ -3,6 +3,12 @@
  "errors": [],
  "warns": [
   {
+   "shot": "b0s0",
+   "rule": "PRESENCE",
+   "msg": "boy is hidden in this shot but stands inside the frame (frames 0-29): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 0
+  },
+  {
    "shot": "b0s1",
    "rule": "PRESENCE",
    "msg": "boy is hidden in this shot but stands inside the frame (frames 30-33): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
@@ -71,7 +77,7 @@
   {
    "shot": "b3s2",
    "rule": "PRESENCE",
-   "msg": "juno is hidden in this shot but stands inside the frame (frames 456-523): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 456-479): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
    "frame": 456
   },
   {
@@ -89,7 +95,7 @@
  ],
  "metrics": {
   "skipped": [],
-  "presence": 14,
+  "presence": 15,
   "prop_teleport": 0,
   "prop_touch": 0,
   "prop_state": 0,

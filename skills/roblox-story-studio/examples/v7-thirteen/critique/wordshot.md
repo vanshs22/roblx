@@ -12,7 +12,7 @@
 | chapel | 13.7 | chapel | b3s0 | 46 % (min 35 %) | -0.4 | fail |
 | door | 14.07 | chapel_door | b3s1 | 35 % (min 30 %) | -0.07 | ok |
 | boy | 17.71 | boy | b4s0 | 67 % (min 40 %) | -0.25 | ok |
-| hoodie | 19.41 | boy | b4s2 | 37 % (min 30 %) | -0.05 | ok |
+| hoodie | 19.41 | boy | b4s2 | 35 % (min 30 %) | -0.05 | ok |
 | face | 20.95 | boy | b5s0 | 25 % (min 20 %) | -0.52 | ok |
 | clock #2 | 23.4 | clock | b5s2 | 39 % (min 18 %) | -0.03 | ok |
 | clock #3 | 24.66 | clock | b6s0 | 41 % (min 18 %) | -0.23 | ok |

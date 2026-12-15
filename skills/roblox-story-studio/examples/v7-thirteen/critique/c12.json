@@ -21,6 +21,12 @@
    "t": 13.3
   },
   {
+   "shot": "b3s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 15.2
+  },
+  {
    "shot": "b4s0",
    "rule": "MOVE_TOO_SHORT",
    "msg": "push runs 0.77 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
@@ -47,7 +53,7 @@
  ],
  "metrics": {
   "skipped": [],
-  "shots": 24,
-  "acts": 30
+  "shots": 25,
+  "acts": 33
  }
 }

@@ -1,6 +1,6 @@
 # Pre-render critique
 
-Duration 29.7 s, 24 shots, 890 frames.
+Duration 29.7 s, 25 shots, 890 frames.
 
 ## C3 storyboard (geometry): PASS
 

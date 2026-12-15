@@ -132,14 +132,14 @@
       "me",
       "juno"
      ],
-     "size": "medium",
+     "size": "wide",
      "angle": "low",
      "at": "start",
-     "purpose": "frame 1: the two of us look up, the clock tower behind us",
+     "purpose": "frame 1: seen from behind, the two of us small under the clock tower looming over the square",
+     "back": true,
      "tag": "hook",
      "newPlace": true,
-     "crop": true,
-     "lens": 35,
+     "lens": 28,
      "move": {
       "kind": "push",
       "amount": 0.05
@@ -208,6 +208,18 @@
     "chars": "I stare up at the clock and count the bells"
    },
    "do": [
+    {
+     "act": "tint",
+     "mat": "clock_glow",
+     "color": [
+      1,
+      0.79,
+      0.34
+     ],
+     "intensity": 0.7,
+     "at": "start",
+     "dur": 0.5
+    },
     {
      "act": "face",
      "who": "me",
@@ -357,7 +369,14 @@
      "who": "me",
      "side": "R",
      "pose": "forward",
-     "at": "w:Juno"
+     "at": "w:wanted"
+    },
+    {
+     "act": "arm",
+     "who": "me",
+     "side": "R",
+     "pose": "down",
+     "at": "w:home"
     },
     {
      "act": "emote",
@@ -467,6 +486,18 @@
      "at": "w:Nobody"
     },
     {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "w:opened"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "juno",
+     "at": "w:opened"
+    },
+    {
      "act": "sfx",
      "kind": "stinger",
      "at": "w:creaked",
@@ -515,6 +546,18 @@
      "angle": "eye",
      "at": "w:Nobody",
      "purpose": "nobody ever opened that door: my scared face",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:opened",
+     "purpose": "opened that door: Juno hides behind me, eyes wide",
      "crop": true,
      "tag": "reaction",
      "lens": 50
@@ -568,9 +611,9 @@
     {
      "act": "arm",
      "who": "boy",
-     "side": "L",
-     "pose": "forward",
-     "at": "w:hoodie"
+     "side": "R",
+     "pose": "hand_on_chest",
+     "at": "w:yellow"
     },
     {
      "act": "face",
@@ -763,8 +806,8 @@
       0.06
      ],
      "intensity": 3,
-     "at": "w:red",
-     "dur": 0.5
+     "at": "w:turned",
+     "dur": 0.4
     },
     {
      "act": "tint",
@@ -775,8 +818,8 @@
       0.06
      ],
      "intensity": 2.5,
-     "at": "w:red",
-     "dur": 0.6
+     "at": "w:turned",
+     "dur": 0.5
     },
     {
      "act": "wash",
@@ -816,7 +859,7 @@
     {
      "act": "face",
      "who": "juno",
-     "v": "scared",
+     "v": "worried",
      "at": "start"
     },
     {
@@ -883,14 +926,15 @@
     },
     {
      "subjects": [
-      "me",
-      "juno"
+      "boy"
      ],
      "size": "medium",
      "angle": "low",
      "at": "w:whispered",
-     "purpose": "the two of us, red light on our faces",
-     "tag": "reaction",
+     "purpose": "the boy keeps walking toward us, grinning in the red light",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
      "crop": true,
      "hold": true,
      "lens": 50

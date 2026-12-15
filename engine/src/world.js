@@ -450,7 +450,7 @@ export function applyMood(scene, renderer, set, moodName, assets, sunBox = 14) {
   sun.userData.dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.camera.near = 1; sun.shadow.camera.far = 300; scene.add(sun); scene.add(sun.target);
   set.lights = scene.userData.lights = { sun, hemi, mood: m, set }; fitSun(scene, [set.root.position.x, 0, set.root.position.z], sunBox);
-  for (const g of set.ctx.glow) g.material.emissiveIntensity = (g.material.emissive.getHex() === 0xaad4ff ? 0.6 : 1.6) * m.glow;
+  for (const g of set.ctx.glow) g.material.emissiveIntensity = (g.material.emissive.getHex() === 0xaad4ff ? 0.6 : g.material.name === 'clock_glow' ? 0.55 : 1.6) * m.glow;   // a clock face is a lit dial, not a lamp: at 1.6 it clips to a white disc and the numerals vanish
   for (const L of set.ctx.lamps) L.intensity = 40 * m.lamps;
   for (const sp of set.ctx.spills || []) sp.material.opacity = 0.95 * sp.userData.spill * Math.min(1, 0.35 + m.glow);   // window light on the ground follows the window glow of the mood
   for (const L of set.ctx.winLights || []) L.intensity = m.window ?? 0;
