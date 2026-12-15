@@ -3,63 +3,69 @@
  "errors": [],
  "warns": [
   {
-   "shot": "b0s1",
-   "rule": "ZOOM_UNMOTIVATED",
-   "msg": "snap zoom at 1.00 s with no sfx, flash or emote within 0.3 s (the compiler's own whoosh does not count): put it on a beat",
-   "t": 1
+   "shot": "b0s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 0
   },
   {
-   "shot": "b2s1",
+   "shot": "b0s2",
+   "rule": "ZOOM_UNMOTIVATED",
+   "msg": "snap zoom at 2.87 s with no sfx, flash or emote within 0.3 s (the compiler's own whoosh does not count): put it on a beat",
+   "t": 2.87
+  },
+  {
+   "shot": "b1s0",
    "rule": "MOVE_TOO_SHORT",
-   "msg": "push runs 0.67 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 8.47
+   "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 5.8
   },
   {
    "shot": "b3s0",
    "rule": "MOVE_TOO_SHORT",
    "msg": "arc runs 0.73 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 10.47
+   "t": 11.27
   },
   {
    "shot": "b3s2",
    "rule": "MOVE_TOO_SHORT",
    "msg": "push runs 0.77 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 12.4
+   "t": 13.2
   },
   {
    "shot": "b4s0",
    "rule": "MOVE_TOO_SHORT",
    "msg": "push runs 0.77 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 14.63
+   "t": 15.43
   },
   {
    "shot": "b4s2",
    "rule": "MOVE_TOO_SHORT",
    "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 16.53
+   "t": 17.33
   },
   {
    "shot": "b5s2",
    "rule": "MOVE_TOO_SHORT",
    "msg": "arc runs 1.07 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 21.9
+   "t": 22.7
   },
   {
    "shot": "b6s2",
    "rule": "MOVE_TOO_SHORT",
    "msg": "push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
-   "t": 26.1
+   "t": 26.9
   },
   {
    "shot": "b6s2",
    "rule": "NO_NEXT",
-   "msg": "juno's act list ends at 23.86 s, before the shot ends at 27.07 s, and no hold is declared: give juno a next act or write \"hold\"",
-   "t": 26.1
+   "msg": "juno's act list ends at 24.66 s, before the shot ends at 27.87 s, and no hold is declared: give juno a next act or write \"hold\"",
+   "t": 26.9
   }
  ],
  "metrics": {
   "skipped": [],
   "shots": 24,
-  "acts": 34
+  "acts": 36
  }
 }

@@ -15,29 +15,29 @@ const ALL_LAMPS = i => ({ act: 'lamp', i, to: 1, at: 'start', dur: 0.01, sfx: fa
 
 B(0, { place: { me: { at: ME, rotY: Math.PI }, juno: { at: JU, rotY: Math.PI }, boy: { at: [0.5, -19.4], rotY: 0 } },
   ir: { loc: 'the town square at night', purpose: 'hook: the town clock, said to strike only twelve, is about to strike thirteen', chars: 'two kids look up at the clock tower; I am the narrator, Juno holds my sleeve' },
-  do: [sfx('thud', 'start', 0.9), face('me', 'worried', 'start'), face('juno', 'scared', 'start'), look('me', 'clock', 'start'), look('juno', 'clock', 'start'), lamp(4, 0.4, 't:0.15', { dur: 0.08, sfx: false }), lamp(4, 1, 't:0.4', { dur: 0.08, sfx: false }),
+  do: [sfx('stinger', 'start', 0.8), { act: 'flash', at: 'start', color: [1, 1, 1], alpha: 0.5, dur: 0.2 }, face('boy', 'grin', 'start'), face('boy', 'neutral', 't:0.5'), sfx('thud', 't:1.0', 0.9), { act: 'shake', at: 'w:strike', amp: 0.01, dur: 0.3 }, face('me', 'worried', 'start'), face('juno', 'scared', 'start'), look('me', 'clock', 'start'), look('juno', 'clock', 'start'), lamp(4, 0.4, 't:0.15', { dur: 0.08, sfx: false }), lamp(4, 1, 't:0.4', { dur: 0.08, sfx: false }),
     { act: 'tint', mat: 'clock_glow', color: [1, 0.95, 0.7], intensity: 3.2, at: 'w:thirteen', dur: 0.25 }, sfx('stinger', 'w:thirteen', 0.7), { act: 'flash', at: 'w:thirteen', color: [1, 0.95, 0.8], alpha: 0.35, dur: 0.18 }],
-  shots: [S(['me', 'juno'], 'wide', 'start', 'frame 1: seen from behind, the two of us small under the clock tower looming over the square', { angle: 'low', back: true, tag: 'hook', newPlace: true, lens: 28, move: { kind: 'push', amount: 0.05 } }),
+  shots: [HERO('boy', 'face', 'start', 'cold open: the black-eyed boy stares straight at us for one second', { angle: 'eye', tag: 'hook', newPlace: true, crop: true, lens: 85 }),
+    S(['me', 'juno'], 'medium', 't:1.0', 'seen from behind, the two of us small under the clock tower looming over the square', { angle: 'low', back: true, crop: true, tag: 'reveal', lens: 28, move: { kind: 'push', amount: 0.05 } }),
     HEROUP('clock', 'landmark', 'w:clock', 'the town clock, a glowing face at ten o clock', { angle: 'low', tag: 'insert', lens: 35, move: { kind: 'snap', amount: 0.22, dur: 0.35 } }),
     S('me', 'face', 'w:twelve', 'twelve: my worried face looking up at the clock', { crop: true, tag: 'reaction', lens: 50 }),
     HEROUP('clock', 'wide', 'w:thirteen', 'thirteen: the clock face bursts bright with a flash', { angle: 'ground', tag: 'insert', lens: 50, move: { kind: 'push', amount: 0.08 } })] });
 B(1, { place: {}, ir: { loc: 'the square', purpose: 'rule: last night it struck thirteen', chars: 'the bell shakes the square; I stare up at the clock' },
   do: [face('me', 'worried', 'start'), face('juno', 'scared', 'start'), look('me', 'clock', 'start'), look('juno', 'clock', 'start'), { act: 'shake', at: 'w:struck', amp: 0.016, dur: 0.4 }, lamp(5, 0.3, 'w:struck', { dur: 0.1, sfx: false }), lamp(5, 1, 'w:thirteen', { dur: 0.12, sfx: false }), { act: 'tint', mat: 'clock_glow', color: [1, 0.79, 0.34], intensity: 0.7, at: 'start', dur: 0.5 }],
   shots: [HEROUP('chapel', 'wide', 'start', 'the whole chapel and tower under a cloudy night sky', { angle: 'low', tag: 'establish', lens: 35, move: { kind: 'push', amount: 0.05 } }),
-    HEROUP('clock', 'landmark', 'w:thirteen', 'thirteen: the clock face glowing over the square', { angle: 'ground', tag: 'insert', lens: 50, move: { kind: 'push', amount: 0.07 } })] });
+    S(['me', 'juno'], 'medium', 'w:struck', 'it struck thirteen: the two of us flinch as the square shakes', { angle: 'low', tag: 'reaction', crop: true, lens: 35, move: { kind: 'push', amount: 0.06 } })] });
 B(2, { place: {}, ir: { loc: 'the square', purpose: 'want: get Juno home; every lamp dies', chars: 'lamp 4 flickers and the square goes dark; I pull Juno close and look for the way home' },
-  do: [lamp(4, 0.5, 'w:Every', { dur: 0.1, sfx: false }), lamp(4, 1, 'w:lamp', { dur: 0.1, sfx: false }), lamp(4, 0, 'w:dark', { dur: 0.25 }), lamp('all', 0.12, 'w:dark', { dur: 0.5, sfx: false }), sfx('stinger', 'w:dark', 0.6), face('juno', 'scared', 'start'), face('me', 'worried', 'start'), arm('me', 'R', 'forward', 'w:wanted'), arm('me', 'R', 'down', 'w:home'), em('gulp', 'me', 'w:wanted')],
+  do: [lamp(4, 0.5, 'w:Every', { dur: 0.1, sfx: false }), lamp(4, 1, 'w:lamp', { dur: 0.1, sfx: false }), lamp(4, 0, 'w:dark', { dur: 0.25 }), lamp('all', 0.12, 'w:dark', { dur: 0.5, sfx: false }), sfx('stinger', 'w:dark', 0.6), face('juno', 'scared', 'start'), face('me', 'worried', 'start'), arm('me', 'R', 'forward', 'w:had'), arm('me', 'R', 'down', 'w:home'), em('gulp', 'me', 'w:get')],
   shots: [HEROUP('lamp4', 'landmark', 'start', 'every lamp flickers and goes dark', { angle: 'low', tag: 'dread', lens: 50 }),
-    S('me', 'face', 'w:only', 'I only wanted to get her home: my determined face', { crop: true, tag: 'reaction', lens: 50 }),
     S('juno', 'face', 'w:Juno', 'Juno, scared, clings to my sleeve', { crop: true, tag: 'reaction', lens: 50 })] });
 B(3, { place: {}, ir: { loc: 'the chapel', purpose: 'the chapel door that never opens, opens', chars: 'the chapel door swings open on its own; warm light in the doorway' },
-  do: [{ act: 'door', door: 'chapel_door', at: 'w:creaked', to: 1.25, dur: 1.3 }, { act: 'flash', at: 'w:creaked', color: [1, 0.85, 0.55], alpha: 0.3, dur: 0.25 }, face('me', 'scared', 'w:Nobody'), face('juno', 'scared', 'w:opened'), em('gulp', 'juno', 'w:opened'), sfx('stinger', 'w:creaked', 0.5)],
+  do: [{ act: 'door', door: 'chapel_door', at: 'w:creaked', to: 1.25, dur: 1.3 }, { act: 'flash', at: 'w:creaked', color: [1, 0.85, 0.55], alpha: 0.3, dur: 0.25 }, face('me', 'scared', 'w:Nobody'), face('juno', 'scared', 'w:opened'), face('juno', 'shock', 'w:that'), em('gulp', 'juno', 'w:opened'), sfx('stinger', 'w:creaked', 0.5)],
   shots: [HEROUP('chapel', 'wide', 'start', 'the chapel under the dead lamps', { angle: 'low', tag: 'establish', newPlace: true, lens: 35 }),
     HERO('chapel_door', 'medium', 'w:door', 'the chapel door creaks open, warm light spilling out', { angle: 'low', tag: 'reveal', lens: 35, crop: true, move: { kind: 'push', amount: 0.07 } }),
     S('me', 'face', 'w:Nobody', 'nobody ever opened that door: my scared face', { crop: true, tag: 'reaction', lens: 50 }),
     S('juno', 'face', 'w:opened', 'opened that door: Juno hides behind me, eyes wide', { crop: true, tag: 'reaction', lens: 50 })] });
 B(4, { place: {}, ir: { loc: 'the chapel steps', purpose: 'a boy stands in the doorway wearing my hoodie', chars: 'a boy in a yellow hoodie stands in the lit doorway, and I stare at him' },
-  do: [face('boy', 'smile', 'start'), arm('boy', 'R', 'down', 'start'), { act: 'tint', mat: 'chapel_glow', color: [1, 0.62, 0.2], intensity: 1.6, at: 'w:boy', dur: 0.3 }, face('boy', 'neutral', 'w:eyes'), em('shake_head', 'boy', 'w:eyes'), { act: 'shake', at: 'w:eyes', amp: 0.012, dur: 0.3 }, look('boy', 'me', 'w:doorway', { pitch: 0 }), face('boy', 'grin', 'w:wearing'), em('nod', 'boy', 'w:wearing'), arm('boy', 'R', 'hand_on_chest', 'w:yellow'), face('me', 'scared', 'start'), em('gulp', 'me', 'w:doorway'),  sfx('stinger', 'w:boy', 0.6), sfx('thud', 'w:doorway', 0.7)],
+  do: [face('boy', 'smile', 'start'), arm('boy', 'R', 'down', 'start'), { act: 'tint', mat: 'chapel_glow', color: [1, 0.62, 0.2], intensity: 1.6, at: 'w:boy', dur: 0.3 }, face('boy', 'neutral', 'w:eyes'), { act: 'shake', at: 'w:eyes', amp: 0.012, dur: 0.3 }, look('boy', 'me', 'w:doorway', { pitch: 0 }), face('boy', 'grin', 'w:wearing'), em('nod', 'boy', 'w:wearing'), arm('boy', 'R', 'hand_on_chest', 'w:eyes'), face('me', 'scared', 'start'), em('gulp', 'me', 'w:doorway'),  sfx('stinger', 'w:boy', 0.6), sfx('thud', 'w:doorway', 0.7)],
   shots: [HERO('boy', 'full', 'start', 'a boy stands in the lit chapel doorway', { angle: 'low', tag: 'reveal', crop: false, lens: 35, move: { kind: 'push', amount: 0.05 } }),
     S(['me', 'boy'], 'wide', 'w:doorway', 'two-shot: over my shoulder, the boy small and still in the glowing doorway', { angle: 'ots', back: true, tag: 'dread', lens: 35, move: { kind: 'snap', amount: 0.2, dur: 0.35 } }),
     HERO('boy', 'medium', 'w:hoodie', 'he wore my yellow hoodie, my beanie too', { angle: 'eye', tag: 'dread', crop: true, lens: 50 }),
@@ -64,16 +64,16 @@ const LOOK = {
 // the word plan: what the viewer sees when each word is said (nth = film-wide occurrence of the word)
 const hero = [
   { word: 'clock', nth: 1, subject: 'clock' }, { word: 'thirteen', nth: 1, subject: 'clock' },
-  { word: 'thirteen', nth: 2, subject: 'clock' }, { word: 'lamp', subject: 'lamp4' }, { word: 'dark', subject: 'lamp4' },
-  { word: 'juno', nth: 1, subject: 'juno', part: 'head' }, { word: 'chapel', subject: 'chapel', part: 'full', min_h: 0.35 }, { word: 'door', nth: 1, subject: 'chapel_door', part: 'full', min_h: 0.3 },
+   { word: 'lamp', subject: 'lamp4' }, { word: 'dark', subject: 'lamp4' },
+  { word: 'juno', nth: 1, subject: 'juno', part: 'full', min_h: 0.2 }, { word: 'chapel', subject: 'chapel', part: 'full', min_h: 0.35 }, { word: 'door', nth: 1, subject: 'chapel_door', part: 'full', min_h: 0.3 },
   { word: 'boy', subject: 'boy' }, { word: 'hoodie', subject: 'boy', part: 'upper' }, { word: 'face', subject: 'me', part: 'head' },
-  { word: 'clock', nth: 2, subject: 'clock' }, { word: 'clock', nth: 3, subject: 'clock' }, { word: 'red', subject: 'clock' }, { word: 'juno', nth: 2, subject: 'juno', part: 'head' },
+  { word: 'clock', nth: 2, subject: 'clock' }, { word: 'clock', nth: 3, subject: 'clock' }, { word: 'red', subject: 'clock' }, { word: 'juno', nth: 2, subject: 'juno', part: 'head' }, { word: 'juno', nth: 3, subject: 'juno', part: 'head' },
 ];
 const bible = { title: 'Thirteen (Part 1)', profile: 'horror', pace: 'reel_short', look: 'teal_night', part: { n: 1 }, voice: { name: 'en-US-AvaNeural', rate: '+22', pitch: '-4Hz' },
   keys: ['clock', 'thirteen', 'lamp', 'dark', 'door', 'boy', 'face', 'red', 'whispered'], captionColors: ['#ffd21f', '#ff8a1f'], rule: 'when the clock strikes thirteen, do not look up', hero,
   cast: { me: { height_m: 1.5, look: LOOK.me, name: 'Me', role: 'the narrator, yellow hoodie and beanie' }, juno: { height_m: 1.1, look: LOOK.juno, name: 'Juno', role: 'little sister, coral jacket, pigtails' }, boy: { height_m: 1.5, look: LOOK.boy, name: 'The boy', role: 'pale, black eyes, my yellow hoodie and beanie, my face' } },
   props: {}, facts: [] };
-const lines = [['hook', 'Every night, our clock only struck twelve. Never thirteen.', 0.3], ['rule', 'Last night, it struck thirteen.', 0.25], ['want', 'Every lamp went dark. I only wanted to get Juno home.', 0.2],
+const lines = [['hook', 'Every night, Juno and I watched our clock strike twelve. Never thirteen.', 0.3], ['rule', 'Last night, it struck thirteen.', 0.25], ['want', 'Every lamp went dark, and I had to get Juno home.', 0.2],
   ['crisis', 'Then the chapel door creaked open. Nobody ever opened that door.', 0.25], ['reveal', 'A boy stood in the doorway, wearing my yellow hoodie. His eyes were black.', 0.2], ['twist', 'He had my face. He smiled at me, and pointed up at the clock.', 0.2], ['button', "The clock turned red. The boy took a step, then another. Don't look up, Juno whispered.", 0.9]];
-wr('scene.json', scene); wr('bible.json', bible); wr('beats.json', lines.map(([job, line, pad], i) => ({ id: 'b' + i, job, line, pad, ...(i === 6 ? { withheld: true } : {}) })));
+wr('scene.json', scene); wr('bible.json', bible); wr('beats.json', lines.map(([job, line, pad], i) => ({ id: 'b' + i, job, line, pad, ...(i === 0 ? { lead: 1.0 } : {}), ...(i === 6 ? { withheld: true } : {}) })));
 console.log('story written');

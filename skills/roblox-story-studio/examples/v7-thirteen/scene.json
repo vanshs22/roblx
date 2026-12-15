@@ -50,9 +50,44 @@
    "do": [
     {
      "act": "sfx",
-     "kind": "thud",
+     "kind": "stinger",
      "at": "start",
+     "gain": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "start",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 0.5,
+     "dur": 0.2
+    },
+    {
+     "act": "face",
+     "who": "boy",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "boy",
+     "v": "neutral",
+     "at": "t:0.5"
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "t:1.0",
      "gain": 0.9
+    },
+    {
+     "act": "shake",
+     "at": "w:strike",
+     "amp": 0.01,
+     "dur": 0.3
     },
     {
      "act": "face",
@@ -129,16 +164,31 @@
    "shots": [
     {
      "subjects": [
+      "boy"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "cold open: the black-eyed boy stares straight at us for one second",
+     "insert": false,
+     "anchor": false,
+     "tag": "hook",
+     "newPlace": true,
+     "crop": true,
+     "lens": 85
+    },
+    {
+     "subjects": [
       "me",
       "juno"
      ],
-     "size": "wide",
+     "size": "medium",
      "angle": "low",
-     "at": "start",
-     "purpose": "frame 1: seen from behind, the two of us small under the clock tower looming over the square",
+     "at": "t:1.0",
+     "purpose": "seen from behind, the two of us small under the clock tower looming over the square",
      "back": true,
-     "tag": "hook",
-     "newPlace": true,
+     "crop": true,
+     "tag": "reveal",
      "lens": 28,
      "move": {
       "kind": "push",
@@ -290,20 +340,19 @@
     },
     {
      "subjects": [
-      "clock"
+      "me",
+      "juno"
      ],
-     "size": "landmark",
-     "angle": "ground",
-     "at": "w:thirteen",
-     "purpose": "thirteen: the clock face glowing over the square",
-     "insert": true,
-     "anchor": false,
-     "pitchUp": 55,
-     "tag": "insert",
-     "lens": 50,
+     "size": "medium",
+     "angle": "low",
+     "at": "w:struck",
+     "purpose": "it struck thirteen: the two of us flinch as the square shakes",
+     "tag": "reaction",
+     "crop": true,
+     "lens": 35,
      "move": {
       "kind": "push",
-      "amount": 0.07
+      "amount": 0.06
      }
     }
    ]
@@ -373,7 +422,7 @@
      "who": "me",
      "side": "R",
      "pose": "forward",
-     "at": "w:wanted"
+     "at": "w:had"
     },
     {
      "act": "arm",
@@ -386,7 +435,7 @@
      "act": "emote",
      "kind": "gulp",
      "who": "me",
-     "at": "w:wanted"
+     "at": "w:get"
     }
    ],
    "shots": [
@@ -402,18 +451,6 @@
      "anchor": false,
      "pitchUp": 55,
      "tag": "dread",
-     "lens": 50
-    },
-    {
-     "subjects": [
-      "me"
-     ],
-     "size": "face",
-     "angle": "eye",
-     "at": "w:only",
-     "purpose": "I only wanted to get her home: my determined face",
-     "crop": true,
-     "tag": "reaction",
      "lens": 50
     },
     {
@@ -470,6 +507,12 @@
      "who": "juno",
      "v": "scared",
      "at": "w:opened"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "shock",
+     "at": "w:that"
     },
     {
      "act": "emote",
@@ -588,12 +631,6 @@
      "at": "w:eyes"
     },
     {
-     "act": "emote",
-     "kind": "shake_head",
-     "who": "boy",
-     "at": "w:eyes"
-    },
-    {
      "act": "shake",
      "at": "w:eyes",
      "amp": 0.012,
@@ -623,7 +660,7 @@
      "who": "boy",
      "side": "R",
      "pose": "hand_on_chest",
-     "at": "w:yellow"
+     "at": "w:eyes"
     },
     {
      "act": "face",

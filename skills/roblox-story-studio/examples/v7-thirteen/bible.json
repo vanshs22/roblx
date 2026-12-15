@@ -39,11 +39,6 @@
    "subject": "clock"
   },
   {
-   "word": "thirteen",
-   "nth": 2,
-   "subject": "clock"
-  },
-  {
    "word": "lamp",
    "subject": "lamp4"
   },
@@ -55,7 +50,8 @@
    "word": "juno",
    "nth": 1,
    "subject": "juno",
-   "part": "head"
+   "part": "full",
+   "min_h": 0.2
   },
   {
    "word": "chapel",
@@ -101,6 +97,12 @@
   {
    "word": "juno",
    "nth": 2,
+   "subject": "juno",
+   "part": "head"
+  },
+  {
+   "word": "juno",
+   "nth": 3,
    "subject": "juno",
    "part": "head"
   }

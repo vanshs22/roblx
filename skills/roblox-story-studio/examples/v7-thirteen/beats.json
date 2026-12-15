@@ -2,8 +2,9 @@
  {
   "id": "b0",
   "job": "hook",
-  "line": "Every night, our clock only struck twelve. Never thirteen.",
-  "pad": 0.3
+  "line": "Every night, Juno and I watched our clock strike twelve. Never thirteen.",
+  "pad": 0.3,
+  "lead": 1
  },
  {
   "id": "b1",
@@ -14,7 +15,7 @@
  {
   "id": "b2",
   "job": "want",
-  "line": "Every lamp went dark. I only wanted to get Juno home.",
+  "line": "Every lamp went dark, and I had to get Juno home.",
   "pad": 0.2
  },
  {

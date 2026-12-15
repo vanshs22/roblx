@@ -1,3 +1,4 @@
+file '/projects/sandbox/roblx/skills/roblox-story-studio/examples/v7-thirteen/voice/pad-1.mp3'
 file '/projects/sandbox/roblx/skills/roblox-story-studio/examples/v7-thirteen/voice/line-00.mp3'
 file '/projects/sandbox/roblx/skills/roblox-story-studio/examples/v7-thirteen/voice/gap.mp3'
 file '/projects/sandbox/roblx/skills/roblox-story-studio/examples/v7-thirteen/voice/pad-0.3.mp3'
