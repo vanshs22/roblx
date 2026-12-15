@@ -37,3 +37,17 @@ Not passed:
 - **Scroll panel (simulated viewers).** Four rounds, each stopped after wave 1 (4 of 10 viewers) because all four scrolled by 3-5 s. Round 4 tags: no-stakes, boring-visual x3. Findings across rounds: the lamp dying is a tiny far flicker, the kids do not appear until about 5 s, and the lamplighter looks static (the follow camera keeps him at the same screen position, so his walk does not read on a still sheet). The full 10-viewer moderator run (`scroll_moderator.mjs --strict`) has NOT been run. The panel sees a 2 fps contact sheet and a text timeline, not motion or sound, so it under-reads movement; treat it as a rehearsal.
 - **Floor share** is about 34 % of frame on average (target 25 %); worst on the lamplighter follow shot and the last shot (about 52 %).
 - Characters still have plain procedural faces (v3.8 assets missing), foot slide 2-3 cm at 3.4 s (WARN), lamp-only and wide shots read small.
+
+## v7 "Thirteen" and v8 "The Echo Tower" (GPU renders): status 2026-12-15
+
+Files: `skills/roblox-story-studio/examples/v7-thirteen/output/v7-thirteen.mp4` (30.0 s) and `skills/roblox-story-studio/examples/v8-echo-tower/output/v8-echo-tower.mp4` (33.5 s, a new topic). Both 720x1280, 30 fps, rendered with `GL_BACKEND=gpu` on a throwaway Vast.ai instance (RTX A2000 or similar, 37-63 s per film) by `/projects/sandbox/vast_render.sh`, which deletes its instance on exit.
+
+Passed (measured): critics C0-C3 and C8-C17 with no `--skip-*`; reference band gate (`--profile reel_short`: v7 6.0 cuts/10 s, v8 5.7); loudness -15.7 / -15.9 LUFS; video_qa (caption coverage 98.6 % / 98.8 %).
+
+Not passed:
+- **Scroll panel.** v7: five rounds of 4 viewers, 0-1 stayed each time (round 5: all left by 9 s). v8: 4 of 4 left (11, 14, 17, 21 s). The gate needs a median scroll point of 60 % of the video. The full 10-viewer panel was never run, because each round failed in wave 1.
+- **Visual quality against the references.** A reviewer scored v8 at about the same as v7 in every category (characters 4/7, backgrounds 4/8, lighting 4/8, materials 3/8, grade 5/8, camera 3/7, story 4/8). Not at reference parity.
+
+New in the engine and skill this round: `tint` act (named material to a colour), `reach` to a landmark id, critic C17 (`subject_run`, `subject_share`, `near_duplicate`, `hook_no_character`, `state_no_change`, `dead_air`, `no_people_run`, `threat_absent`), C12 `ARM_STUCK_OUT`, `voidEyes` faces, a clock dial cap, a cold open through beat `lead`, an expanded night street set. Lessons are in `references/variety-and-payoff.md`.
+
+Known gaps: flat comic faces and glossy sleeves, monotone navy grade, no haze or real shadows, caption chunks that split sentences, no critic for "the picture shows the action verb", panel viewers only see 1 fps sheets.

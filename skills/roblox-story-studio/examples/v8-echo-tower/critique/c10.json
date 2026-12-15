@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "ari": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "ben": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "shade": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   0.88
+  ],
+  "gait": {
+   "ben:walk": 1.25
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "In our town, you shout your name at the chapel, and it shouts back.",
+  "pad": 0.3,
+  "lead": 1
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Ben shouted first. The chapel answered, in his exact voice.",
+  "pad": 0.25
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "I shouted next. It waited. Then every lamp went dark.",
+  "pad": 0.05
+ },
+ {
+  "id": "b3",
+  "job": "crisis",
+  "line": "The door opened, and Ben started walking toward it.",
+  "pad": 0.25
+ },
+ {
+  "id": "b4",
+  "job": "reveal",
+  "line": "A girl stood in the doorway, wearing my teal hoodie. Her eyes were black.",
+  "pad": 0.2
+ },
+ {
+  "id": "b5",
+  "job": "twist",
+  "line": "She smiled, and said my name, in my own voice.",
+  "pad": 0.2
+ },
+ {
+  "id": "b6",
+  "job": "button",
+  "line": "The clock turned blue. Ben took her hand. Don't answer, I whispered.",
+  "pad": 0.9,
+  "withheld": true
+ }
+]

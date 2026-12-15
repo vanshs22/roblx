@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment",
+   "tier": "warn"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "size_run",
+   "msg": "three face shots in a row ending at b5s1: vary the size (wide, medium, close) so the cut means something",
+   "tier": "warn"
+  },
+  {
+   "rule": "no_punch",
+   "msg": "0 snap/punch-in shots in 34 s (min 1.2): emphasis needs a closer cut or a snap zoom",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 94,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [],
+  "peaks": 3,
+  "pace": "reel_short",
+  "shots": 26,
+  "cuts_per_10s": 7.5,
+  "mean_shot": 1.29,
+  "median_shot": 1.33,
+  "devices": {
+   "cut": 18,
+   "push": 8
+  },
+  "tagged_share": 1,
+  "fx": 10,
+  "snap_punch": 0,
+  "plain_run": 2,
+  "solo_share": 0.62,
+  "unflagged_crowd": 0,
+  "moving_share": 0.96,
+  "waivers": 0
+ }
+}

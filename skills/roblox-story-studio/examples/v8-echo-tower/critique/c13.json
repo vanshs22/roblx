@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "script_hook_late",
+   "msg": "the first sentence ends at 4.0 s (aim for 3 s)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [
+  {
+   "rule": "script_end_card",
+   "msg": "no end card (bible.end_card = {\"text\": \"Part 2 soon\"}): ask for the next part on the last 2 s",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "fragments": 21,
+  "fragment_share": 0.95,
+  "longest_fragment": 7,
+  "mean_fragment": 3.8,
+  "first_person_share": 0.38,
+  "non_past_share": 0,
+  "hook_s": 4,
+  "stages": {
+   "hook": 0,
+   "rule": 1,
+   "example": 2,
+   "consequence": 3,
+   "twist": 4,
+   "cliffhanger": 6
+  },
+  "cliffhanger": true,
+  "part": 1,
+  "end_card": false,
+  "score": 95
+ },
+ "score": 95
+}

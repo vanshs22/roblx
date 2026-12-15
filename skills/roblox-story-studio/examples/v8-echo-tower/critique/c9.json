@@ -1,0 +1,53 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "id": "town_square_night",
+   "rule": "SET_COMPLETE",
+   "msg": "town_square_night (street) has no curb, dashes or crosswalk, sign or shop or bakery: a real street has them (set-realism.md)"
+  },
+  {
+   "id": "town_square_night",
+   "rule": "SET_LAYOUT",
+   "msg": "town_square_night: house_a and lamp overlap 0.40 x 0.19 m: props pass through each other"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "NOUNS: bible has no nouns"
+  ],
+  "scale": 0,
+  "studs": {
+   "ari": 5.4,
+   "ben": 6.1,
+   "shade": 5.4
+  },
+  "hues": [
+   {
+    "name": "cyan",
+    "deg": 172,
+    "n": 4
+   },
+   {
+    "name": "azure",
+    "deg": 219,
+    "n": 6
+   },
+   {
+    "name": "orange",
+    "deg": 19,
+    "n": 3
+   }
+  ],
+  "sets": {
+   "town_square_night": {
+    "place": "street",
+    "props": 88,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   }
+  }
+ }
+}
