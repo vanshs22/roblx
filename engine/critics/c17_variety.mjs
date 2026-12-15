@@ -1,0 +1,53 @@
+// C17 variety, hook and payoff: the cut list must change picture, open on a character, and show every state change it names.
+//
+// Why: two independent reviewers watched the rendered v7 "Thirteen" and both found the same faults that every earlier critic passed:
+// five near-identical clock-tower shots in a row (1-5 s), a hook with no face in it, six identical adjacent pairs, and a line
+// ("the clock turned red") whose picture never changed colour. The references change subject, size or angle at nearly every cut and
+// show the thing the narrator says changed. C14 scores variety as a ratio; C17 measures the worst run and the worst share.
+//
+//   subject_run     ERROR  more than 2 shots in a row on the same subject set (a third cut to the same picture is a repeat, not a cut)
+//   subject_share   ERROR  one non-character subject is on screen for more than 25 % of the film
+//   near_duplicate  WARN   two adjacent shots with the same subjects, size and angle (the viewer sees no cut)
+//   hook_no_character WARN no character is the subject of any shot in the first 3 s (the references open on a face or a threat)
+//   state_no_change ERROR  a state word (red, dark, open, ...) is said and nothing on the subject changes within -0.3..+0.6 s
+//   state_no_change_door WARN a door word with no door act nearby ("nobody ever opened it" is a negation, so this one cannot be an error)
+//   state_screen_only WARN the only change is a full-frame wash or flash (the object itself must change: a `tint`, `lamp`, `door` act)
+export const RUN_MAX = 2, SHARE_MAX = 0.25, HOOK_S = 3;
+const STATE = { red: 'tint', dark: 'lamp', dead: 'lamp', black: 'lamp', glowing: 'tint', glowed: 'tint', bright: 'tint', open: 'door', opened: 'door', opens: 'door', creaked: 'door', burst: 'tint', blue: 'tint', green: 'tint' };
+const key = s => [...(s.intent?.subjects || [])].sort().join('+');
+const plain = x => String(x).toLowerCase().replace(/[^a-z0-9_]/g, '');
+
+export function c17(tl, bible = {}, opts = {}) {
+  const errors = [], warns = [], m = { shots: 0, longest_run: 0, worst_share: 0, worst_subject: null, near_duplicates: 0, hook_character_s: null, state_words: 0, state_ok: 0, skipped: [] };
+  const S = tl.shots || [], fps = tl.fps || 30, ch = tl.characters || {}, E = (rule, msg, shot) => errors.push({ shot, rule, msg }), W = (rule, msg, shot) => warns.push({ shot, rule, msg });
+  m.shots = S.length; if (!S.length) { m.skipped.push('no shots'); return { ok: true, errors, warns, metrics: m }; }
+  const dur = tl.duration || (S.at(-1).f1 + 1) / fps;
+  // longest run on one subject set
+  let run = 1, best = 1, bestAt = 0; for (let i = 1; i < S.length; i++) { run = key(S[i]) === key(S[i - 1]) ? run + 1 : 1; if (run > best) { best = run; bestAt = i; } }
+  m.longest_run = best;
+  if (best > RUN_MAX) { const a = bestAt - best + 1; E('subject_run', `${best} shots in a row (${S[a].id}..${S[bestAt].id}, ${(S[a].f0 / fps).toFixed(1)}-${((S[bestAt].f1 + 1) / fps).toFixed(1)} s) show ${key(S[a]) || 'nothing'}: the viewer sees the same picture again. Allow ${RUN_MAX}; cut away to a character, a reaction or another object, then come back`, S[a].id); }
+  // share of runtime per non-character subject
+  const share = {}; for (const s of S) { const k = key(s); if (!k || (s.intent.subjects || []).some(x => ch[x])) continue; share[k] = (share[k] || 0) + (s.f1 + 1 - s.f0) / fps / dur; }
+  for (const [k, v] of Object.entries(share)) if (v > m.worst_share) { m.worst_share = +v.toFixed(2); m.worst_subject = k; }
+  if (m.worst_share > SHARE_MAX) E('subject_share', `${m.worst_subject} is on screen for ${(m.worst_share * 100).toFixed(0)} % of the film (limit ${SHARE_MAX * 100} %): one object cannot carry the picture; show its effect on people`);
+  // adjacent shots that are the same picture
+  for (let i = 1; i < S.length; i++) { const a = S[i - 1].intent || {}, b = S[i].intent || {}; if (key(S[i]) && key(S[i]) === key(S[i - 1]) && a.size === b.size && (a.angle || 'eye') === (b.angle || 'eye')) { m.near_duplicates++; W('near_duplicate', `${S[i - 1].id} and ${S[i].id} show ${key(S[i])} at the same size and angle: no visible cut`, S[i].id); } }
+  // hook
+  const first = S.find(s => (s.intent?.subjects || []).some(x => ch[x]) && s.f0 / fps < HOOK_S); m.hook_character_s = first ? +(first.f0 / fps).toFixed(2) : null;
+  if (!first && dur > HOOK_S + 1) W('hook_no_character', `no character is the subject of a shot in the first ${HOOK_S} s: open on a face or a threat in progress (references/variety-and-payoff.md)`);
+  // state words need a visible change
+  const lines = opts.timing?.lines;
+  if (lines) {
+    const iv = (kind, es) => es.map(e => ({ kind, t0: e.t0, t1: e.t1 ?? e.t0 })), ev = [...iv('tint', tl.tints || []), ...iv('lamp', tl.lamps || []), ...iv('door', tl.doors || [])];
+    const screen = iv('screen', (tl.hud || []).filter(h => h.kind === 'wash' || h.kind === 'flash'));
+    for (const w of lines.flatMap(l => l.words || [])) {
+      const k = plain(w.word), want = STATE[k]; if (!want) continue; m.state_words++;
+      const near = e => e.t1 >= w.start - 0.3 && e.t0 <= w.start + 0.6;   // the change overlaps the word window
+      if (ev.some(near)) { m.state_ok++; continue; }
+      if (screen.some(near)) W('state_screen_only', `"${w.word}" at ${w.start.toFixed(2)} s: only a full-frame wash/flash marks it. Change the object itself ({act:'${want}'...}); a tint on the clock face reads, a pink frame does not`);
+      else if (want === 'door') W('state_no_change_door', `"${w.word}" at ${w.start.toFixed(2)} s: no door swings near it. Fine if the line only mentions an old opening ("nobody ever opened it"); if the door opens now, add {act:'door'} at w:${w.word}`);
+      else E('state_no_change', `"${w.word}" at ${w.start.toFixed(2)} s names a change but nothing on screen changes within -0.3..+0.6 s. Add a ${want} act at w:${w.word}`);
+    }
+  } else m.skipped.push('no voice timing: state words not checked');
+  return { ok: !errors.length, errors, warns, metrics: m };
+}

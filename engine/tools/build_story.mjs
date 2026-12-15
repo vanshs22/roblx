@@ -37,6 +37,11 @@ const { c16, wordshotMd } = await import('../critics/c16_wordshot.mjs'), r16 = b
 fs.writeFileSync(path.join(dir, 'critique/c16.json'), JSON.stringify(r16, null, 1)); fs.writeFileSync(path.join(dir, 'critique/wordshot.md'), wordshotMd(r16));
 console.log(`C16 word-to-picture: ${r16.ok ? 'PASS' : 'FAIL'}${r16.warns.length ? ` (${r16.warns.length} warnings)` : ''}`, JSON.stringify(r16.metrics)); for (const e of r16.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`); for (const e of r16.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
 if (!r16.ok && !process.argv.includes('--skip-wordshot')) process.on('exit', c => { if (!c) process.exitCode = 1; });
+// C17: variety, hook and payoff (runs of the same picture, one object hogging the film, no character in the hook, a named change that never shows). Errors stop the build unless --skip-variety.
+const { c17 } = await import('../critics/c17_variety.mjs'), r17 = bad.length ? { ok: true, errors: [], warns: [], metrics: { skipped: ['cameras failed'] } } : c17(tl, bible, { worldSets, timing });
+fs.writeFileSync(path.join(dir, 'critique/c17.json'), JSON.stringify(r17, null, 1));
+console.log(`C17 variety/hook/payoff: ${r17.ok ? 'PASS' : 'FAIL'}${r17.warns.length ? ` (${r17.warns.length} warnings)` : ''}`, JSON.stringify(r17.metrics)); for (const e of r17.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`); for (const e of r17.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
+if (!r17.ok && !process.argv.includes('--skip-variety')) process.on('exit', c => { if (!c) process.exitCode = 1; });
 // C10: motion (foot slide, gait pace, hand contact) through the rig FK, every frame. Warnings unless --strict-motion (then a finding fails the build at exit).
 const { c10 } = await import('../critics/c10_motion.mjs'), r10 = c10(tl, {}, { strict: process.argv.includes('--strict-motion') }); fs.writeFileSync(path.join(dir, 'critique/c10.json'), JSON.stringify(r10, null, 1)); if (!r10.ok) process.on('exit', c => { if (!c) process.exitCode = 1; });
 console.log(`C10 motion: ${r10.ok ? 'PASS' : 'FAIL'}${r10.warns.length ? ` (${r10.warns.length} warnings)` : ''}`, JSON.stringify(r10.metrics)); for (const e of [...r10.errors.map(e => ['ERROR', e]), ...r10.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].rule}: ${e[1].msg}`);

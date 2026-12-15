@@ -42,6 +42,8 @@ Direction rules: a shot shows exactly the characters in its `subjects` (everyone
 
 **Word plan (new, blocks the build).** Before shots are written, declare `bible.hero`: for every spoken noun the viewer must picture, the subject that is on screen when the word is said (`references/word-plan.md`). Generate the shots with `heroShots()` from `engine/tools/wordplan.mjs`. C16 measures, on the compiled timeline, that the subject is in the shot running on the word, fills enough of the frame (person 40 %, face 20 %, landmark 18 %, prop 15 % of the frame height) and that the shot starts within 0.25 s of the word. A failing row is an ERROR; a spoken character, landmark or prop name with no row is a WARN. Never narrate a thing the picture does not show at that moment.
 
+**Variety, hook and payoff (new, blocks the build).** C17 fails a cut list with more than 2 shots in a row on one subject, one object on screen for over 25 % of the film, or a state word ("turned red", "went dark") with no `tint`, `lamp` or `door` act on the object. It warns on a hook with no character in the first 3 s and on two adjacent shots that are the same picture. Point at things with `{act:'reach', target:<landmark id>}`, not the fixed `point` arm pose. See `references/variety-and-payoff.md`.
+
 Logic rules (the critics enforce them; do not work around them):
 1. **Every claim is a measured fact.** Each stated height, speed, number or event is a fact `F#` in the bible with a check, and at least one shot lists it in `shows`. C2 measures it in the compiled timeline and confirms a shot shows it whole. A stated height is a `height_m`, never a guess.
 2. **Landmarks come from the bible** (`height_m`, `plinth_m`). Never random. If the text says a statue, wind, crown or door, it is on screen.
@@ -172,6 +174,7 @@ It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `
 ## Files
 
 - `references/word-plan.md`: every spoken noun gets its picture on the word (`bible.hero`, C16, `engine/tools/wordplan.mjs`).
+- `references/variety-and-payoff.md`: C17 rules (subject runs and share, hook, state changes shown on the object), acting and reveal rules from the first full-render review.
 
 | File | Read it when |
 |---|---|

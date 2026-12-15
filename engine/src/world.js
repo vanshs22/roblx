@@ -477,3 +477,14 @@ export function fitSun(scene, centre, radius) {
 // Per-frame door state: angle(id) in radians (0 closed, positive swings the door into the building). Doors are hinged groups registered by the kit.
 // doors swing OUTWARD (toward +z, the street side): rotation is negative about y
 export function applyDoors(set, angle) { for (const [id, d] of Object.entries(set.doors || {})) d.group.rotation.y = -angle(id); }
+
+// Per-frame material tint: every material called `mat` in the set (GLB materials keep their Sculta name) lerps its colour and emissive to the tint colour; the base is remembered once.
+export function applyTints(set, tints) {
+  if (!set._tintMats) { set._tintMats = {}; set.root.traverse(o => { if (o.isMesh && o.material?.name) (set._tintMats[o.material.name] ??= new Set()).add(o.material); }); }
+  for (const [name, set_] of Object.entries(set._tintMats)) for (const m of set_) {
+    m.userData.base ??= { c: m.color.clone(), e: m.emissive ? m.emissive.clone() : null, i: m.emissiveIntensity ?? 1 };
+    const tn = tints[name], b = m.userData.base;
+    if (!tn) { m.color.copy(b.c); if (m.emissive) { m.emissive.copy(b.e); m.emissiveIntensity = b.i; } continue; }
+    const tc = new THREE.Color(...tn.color); m.color.copy(b.c).lerp(tc, tn.k); if (m.emissive) { m.emissive.copy(b.e).lerp(tc, tn.k); m.emissiveIntensity = b.i + (tn.i - b.i) * tn.k; }
+  }
+}

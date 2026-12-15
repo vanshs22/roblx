@@ -112,3 +112,9 @@ export function doorAngle(tl, id, t) {
   let a = 0; for (const e of (tl.doors || []).filter(e => e.id === id).sort((x, y) => x.t0 - y.t0)) { if (t >= e.t1) a = e.to; else if (t > e.t0) { const k = (t - e.t0) / (e.t1 - e.t0), s = k * k * (3 - 2 * k); a += (e.to - a) * s; } }
   return a + (tl.doorShake || []).reduce((z, s) => (s.id === id && t >= s.t0 && t < s.t1 ? z + s.amp * Math.sin((t - s.t0) * 60) * (1 - (t - s.t0) / (s.t1 - s.t0)) : z), 0);
 }
+
+// Material tints (tl.tints [{mat,t0,t1,color,i}]): returns {mat: {k, color, i}} with k 0..1 eased, the latest tint per material that has started by t.
+export function tintsAt(tl, t) {
+  const out = {}; for (const e of (tl.tints || []).slice().sort((a, b) => a.t0 - b.t0)) { if (t < e.t0) continue; const k = Math.min(1, (t - e.t0) / Math.max(1e-3, e.t1 - e.t0)); out[e.mat] = { k: k * k * (3 - 2 * k), color: e.color, i: e.i }; }
+  return out;
+}

@@ -37,7 +37,7 @@ export const charPoint = (tl, id, t, yfrac = 0.5) => { const st = sampleCharacte
 const ANGLES = ['eye', 'low', 'high', 'ots', 'top', 'ground'], LENSES = ['wide', 'normal', 'long', 'macro'];   // shot words; a numeric lens stays a focal length for the solver, a lens word is carried for the critics only
 export function compile({ bible, beats, scene, timing }, worldSets) {
   const T0 = {}; const tl = { fps: FPS, duration: 0, worlds: [], characters: {}, tracks: T0, walks: [], growths: [], speech: [], effects: [], props: {}, hud: [], shots: [], sfx: [], notes: [], shakes: [], beats: [], lamps: [], beds: [], music: scene.music || { mood: 'warm' } };
-  tl.posture = {}; tl.propActs = []; tl.hides = []; tl.doors = []; tl.doorShake = []; tl.contacts = []; tl.events = []; tl.ir = scene.beats.map(b => ({ beat: b.beat, ir: b.ir, expect: b.expect }));
+  tl.posture = {}; tl.propActs = []; tl.hides = []; tl.doors = []; tl.tints = []; tl.doorShake = []; tl.contacts = []; tl.events = []; tl.ir = scene.beats.map(b => ({ beat: b.beat, ir: b.ir, expect: b.expect }));
   tl.profile = bible.profile || 'comedy'; tl.pace = bible.pace || null; const L = timing.lines; if (L.length !== beats.length) fail(`voice has ${L.length} lines, beats has ${beats.length}`);
   for (const [id, c] of Object.entries(bible.cast)) { tl.characters[id] = { height_m: c.height_m, look: c.look }; (T0[`${id}.pos`] ||= []).push({ t: -1, v: [-5000, 0, -5000], e: 'hold' }); }   // unplaced characters wait far away, never in someone's shot
   tl.tracks = T0; const T = tl.tracks, keysOf = bible.keys || [];
@@ -157,7 +157,7 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
         for (let k = 0; k <= n; k++) lift.push({ t: t + (k / n) * d, v: 4 * a.apex_m * (k / n) * (1 - k / n), e: 'linear' }); armPose(T, id, 'L', 'up', t); armPose(T, id, 'R', 'up', t + 0.01);
         bp(id, 'stand', t + d, 0.15); armPose(T, id, 'L', 'down', t + d + 0.1); armPose(T, id, 'R', 'down', t + d + 0.11); tl.sfx.push({ t: t + d, kind: 'thud', gain: 0.6 }); break; }
       case 'grow': { const s = a.to_m / ch.height_m; if (a.gentle) { const tr = (T[`${id}.scale`] ||= []), from = sampleTrack(tr, t) ?? 1; tr.push({ t, v: from, e: 'inOutSine' }, { t: t + a.dur, v: s }); tl.growths.push({ id, t0: t, t1: t + a.dur, to: a.to_m }); } else { const end = grow(T, id, s, t, a.dur); tl.growths.push({ id, t0: t, t1: end, to: a.to_m }); tl.sfx.push({ t, kind: 'rise', gain: 0.8 }); } break; }
-      case 'reach': { const tgt = a.target === 'crown' ? propPoint('crown', t + (a.lead ?? 0)) : a.target; armReach(T, id, a.side, tgt, t); if (a.release) armRelease(T, id, a.side, t + a.release); break; }
+      case 'reach': { let tgt = a.target === 'crown' ? propPoint('crown', t + (a.lead ?? 0)) : a.target; if (typeof tgt === 'string' && tgt !== 'crown') { const lm = worldSets[world].landmarks?.[tgt]; if (!lm?.at) fail(`beat ${i}: reach target "${tgt}" is not a landmark of ${world}`); tgt = [lm.at[0] + origin[world][0], (lm.topY ?? 2) - (lm.height_m ?? 1) / 2, lm.at[1] + origin[world][2]]; } armReach(T, id, a.side, tgt, t); if (a.release) armRelease(T, id, a.side, t + a.release); break; }   // target: a world point, or a landmark id (clock, chapel_door, lamp4): the hand aims at its middle
       case 'speak': { const w0 = wordT(i, a.from, 'start'), w1 = wordT(i, a.to, 'end'), W = L[i].words.filter(w => w.start >= w0 - 1e-6 && w.end <= w1 + 1e-6); tl.speech.push({ who: id, mode: 'dialogue', t0: w0, t1: w1, words: W.map(w => ({ t0: w.start, t1: w.end, text: w.word })) }); break; }
       case 'fx': fx(a, i, world); break;
       case 'prop': if (a.world || a.parent) stage(a.id, a.world ? { t0: t, world: a.world } : { t0: t, parent: a.parent }); if (a.lit !== undefined) litKey(a.id, t, a.lit, a.dur ?? 0.3); break;   // lit: true|false|0..1 ramps the prop's light over dur
@@ -170,6 +170,7 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
       case 'flash': tl.hud.push({ kind: 'flash', t0: t, t1: t + (a.dur ?? 0.2), color: a.color, alpha: a.alpha }); tl.sfx.push({ t, kind: 'hit', gain: 0.6 }); break;
       case 'shake': tl.shakes.push({ t0: t, t1: t + (a.dur ?? 0.4), amp: a.amp ?? 0.012 }); tl.sfx.push({ t, kind: 'hit', gain: 0.8 }); break;
       case 'speedlines': tl.hud.push({ kind: 'speedlines', t0: t, t1: t + (a.dur ?? 0.7) }); tl.sfx.push({ t, kind: 'whoosh', gain: 0.6 }); break;
+      case 'tint': tl.tints.push({ mat: a.mat, t0: t, t1: t + (a.dur ?? 0.6), color: a.color || [1, 0.1, 0.08], i: a.intensity ?? 2.2 }); break;   // a named material (clock_glow, chapel_glow...) fades to a colour: the object itself changes, not the whole frame
       case 'wash': tl.hud.push({ kind: 'wash', t0: t, t1: t + (a.dur ?? 1.4), color: a.color || [1, 0.15, 0.12], alpha: a.alpha ?? 0.55 }); break;   // a sustained colour wash (red at the climax)
       case 'vignette': tl.hud.push({ kind: 'vignette', t0: t, t1: t + (a.dur ?? 1.2), alpha: a.alpha, color: a.color }); break;
       case 'emote': emote(a, i, world); break;
