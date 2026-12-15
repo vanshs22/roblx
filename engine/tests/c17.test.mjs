@@ -26,4 +26,14 @@ const timing = (w, t) => ({ lines: [{ words: [{ word: 'turned', start: t - 0.4, 
   const words = ws => ({ lines: [{ words: ws.map((w, i) => ({ word: w, start: 1 + i * 0.3, end: 1.25 + i * 0.3 })) }] });
   let r = c17(base(), {}, { timing: words(['his', 'eyes', 'were', 'black']) }); assert.ok(!r.errors.some(e => e.rule === 'state_no_change') && r.metrics.state_described === 1, JSON.stringify(r));
   r = c17(base(), {}, { timing: words(['every', 'lamp', 'went', 'dark']) }); assert.ok(r.errors.some(e => e.rule === 'state_no_change'), JSON.stringify(r)); console.log('PASS colour words need a change verb to demand a change'); }
+// 8. a stretch of shots with no character warns; people in between reset it
+{ let r = c17(mk([[['me'], 'face', 'eye'], [['clock'], 'landmark'], [['chapel'], 'wide'], [['lamp4'], 'landmark', 'low'], [['clock'], 'wide', 'ground'], [['juno'], 'face', 'eye'], [['me', 'juno'], 'medium']]));
+  assert.ok(r.warns.some(e => e.rule === 'no_people_run') && r.metrics.longest_no_people_s >= 4, JSON.stringify(r));
+  r = c17(mk([[['me'], 'face', 'eye'], [['clock'], 'landmark'], [['juno'], 'face', 'eye'], [['chapel'], 'wide'], [['me'], 'medium', 'low']])); assert.ok(!r.warns.some(e => e.rule === 'no_people_run'), JSON.stringify(r)); console.log('PASS 3 s of shots without people warns'); }
+// 9. the threat must come back: 12 s away is an ERROR, 8 s a WARN, a shot every 5 s passes
+{ const seq = (ids) => mk(ids.map(i => [[i], i === 'clock' ? 'landmark' : 'face', 'eye']));
+  const bible = { threat: 'juno' }; const L = n => Array.from({ length: n }, (_, i) => (i % 2 ? 'me' : 'clock'));
+  let r = c17(seq(['juno', ...L(12), 'juno']), bible); assert.ok(r.errors.some(e => e.rule === 'threat_absent'), JSON.stringify(r.metrics));
+  r = c17(seq(['juno', ...L(8), 'juno']), bible); assert.ok(r.warns.some(e => e.rule === 'threat_absent') && !r.errors.some(e => e.rule === 'threat_absent'), JSON.stringify(r.metrics));
+  r = c17(seq(['juno', 'me', 'clock', 'me', 'clock', 'juno', 'me', 'clock', 'me', 'clock', 'juno']), bible); assert.ok(!r.errors.some(e => e.rule === 'threat_absent') && !r.warns.some(e => e.rule === 'threat_absent'), JSON.stringify(r.metrics)); console.log('PASS the threat must come back within 10 s'); }
 console.log('c17 ok');

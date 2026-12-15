@@ -9,6 +9,7 @@
  ],
  "metrics": {
   "longest_air_s": 3.9,
+  "longest_no_people_s": 2.6,
   "shots": 24,
   "longest_run": 2,
   "worst_share": 0.15,
