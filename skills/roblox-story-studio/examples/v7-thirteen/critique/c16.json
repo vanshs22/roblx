@@ -3,14 +3,9 @@
  "errors": [],
  "warns": [
   {
-   "shot": "b0s0",
-   "rule": "word_hero_short",
-   "msg": "chapel is up for 0.21 s after \"town\" (min 0.4): too brief to register"
-  },
-  {
    "shot": "b3s0",
    "rule": "word_hero_short",
-   "msg": "chapel is up for 0.33 s after \"chapel\" (min 0.4): too brief to register"
+   "msg": "chapel is up for 0.30 s after \"chapel\" (min 0.4): too brief to register"
   },
   {
    "shot": "b6s2",
@@ -24,39 +19,15 @@
  ],
  "rows": [
   {
-   "word": "town",
-   "nth": 1,
-   "subject": "chapel",
-   "kind": "landmark",
-   "t": 0.29,
-   "shot": "b0s0",
-   "lag": -0.29,
-   "min_h": 0.35,
-   "h": 0.46,
-   "status": "fail"
-  },
-  {
    "word": "clock",
    "nth": 1,
    "subject": "clock",
    "kind": "landmark",
-   "t": 0.54,
+   "t": 1.06,
    "shot": "b0s1",
-   "lag": -0.04,
+   "lag": -0.06,
    "min_h": 0.18,
    "h": 0.41,
-   "status": "ok"
-  },
-  {
-   "word": "twelve",
-   "nth": 1,
-   "subject": "clock",
-   "kind": "landmark",
-   "t": 1.44,
-   "shot": "b0s2",
-   "lag": -0.04,
-   "min_h": 0.18,
-   "h": 0.46,
    "status": "ok"
   },
   {
@@ -64,11 +35,11 @@
    "nth": 1,
    "subject": "clock",
    "kind": "landmark",
-   "t": 2.52,
+   "t": 3.04,
    "shot": "b0s3",
-   "lag": -0.05,
+   "lag": -0.04,
    "min_h": 0.18,
-   "h": 0.36,
+   "h": 0.4,
    "status": "ok"
   },
   {
@@ -76,7 +47,7 @@
    "nth": 2,
    "subject": "clock",
    "kind": "landmark",
-   "t": 5.03,
+   "t": 5.56,
    "shot": "b1s1",
    "lag": -0.06,
    "min_h": 0.18,
@@ -88,7 +59,7 @@
    "nth": 1,
    "subject": "me",
    "kind": "character",
-   "t": 6.01,
+   "t": 6.54,
    "shot": "b1s2",
    "lag": -0.04,
    "min_h": 0.2,
@@ -100,7 +71,7 @@
    "nth": 1,
    "subject": "lamp4",
    "kind": "landmark",
-   "t": 9.41,
+   "t": 9.94,
    "shot": "b2s1",
    "lag": -0.04,
    "min_h": 0.18,
@@ -112,7 +83,7 @@
    "nth": 1,
    "subject": "lamp4",
    "kind": "landmark",
-   "t": 9.87,
+   "t": 10.4,
    "shot": "b2s1",
    "lag": -0.5,
    "min_h": 0.18,
@@ -124,11 +95,11 @@
    "nth": 1,
    "subject": "juno",
    "kind": "character",
-   "t": 11.47,
+   "t": 12,
    "shot": "b2s3",
-   "lag": -0.04,
+   "lag": -0.07,
    "min_h": 0.2,
-   "h": 0.24,
+   "h": 0.25,
    "status": "ok"
   },
   {
@@ -136,7 +107,7 @@
    "nth": 1,
    "subject": "chapel",
    "kind": "landmark",
-   "t": 13.17,
+   "t": 13.7,
    "shot": "b3s0",
    "lag": -0.4,
    "min_h": 0.35,
@@ -148,9 +119,9 @@
    "nth": 1,
    "subject": "chapel_door",
    "kind": "landmark",
-   "t": 13.54,
+   "t": 14.07,
    "shot": "b3s1",
-   "lag": -0.04,
+   "lag": -0.07,
    "min_h": 0.3,
    "h": 0.35,
    "status": "ok"
@@ -160,7 +131,7 @@
    "nth": 1,
    "subject": "boy",
    "kind": "character",
-   "t": 17.18,
+   "t": 17.71,
    "shot": "b4s0",
    "lag": -0.25,
    "min_h": 0.4,
@@ -172,11 +143,11 @@
    "nth": 1,
    "subject": "boy",
    "kind": "character",
-   "t": 18.88,
+   "t": 19.41,
    "shot": "b4s2",
    "lag": -0.05,
    "min_h": 0.3,
-   "h": 0.39,
+   "h": 0.37,
    "status": "ok"
   },
   {
@@ -184,11 +155,11 @@
    "nth": 1,
    "subject": "boy",
    "kind": "character",
-   "t": 20.42,
+   "t": 20.95,
    "shot": "b5s0",
    "lag": -0.52,
    "min_h": 0.2,
-   "h": 0.24,
+   "h": 0.25,
    "status": "ok"
   },
   {
@@ -196,9 +167,9 @@
    "nth": 2,
    "subject": "clock",
    "kind": "landmark",
-   "t": 22.87,
+   "t": 23.4,
    "shot": "b5s2",
-   "lag": -0.04,
+   "lag": -0.03,
    "min_h": 0.18,
    "h": 0.39,
    "status": "ok"
@@ -208,11 +179,11 @@
    "nth": 3,
    "subject": "clock",
    "kind": "landmark",
-   "t": 24.13,
+   "t": 24.66,
    "shot": "b6s0",
    "lag": -0.23,
    "min_h": 0.18,
-   "h": 0.45,
+   "h": 0.41,
    "status": "ok"
   },
   {
@@ -220,11 +191,11 @@
    "nth": 1,
    "subject": "clock",
    "kind": "landmark",
-   "t": 24.67,
-   "shot": "b6s1",
-   "lag": -0.07,
+   "t": 25.2,
+   "shot": "b6s0",
+   "lag": -0.76,
    "min_h": 0.18,
-   "h": 0.38,
+   "h": 0.43,
    "status": "ok"
   },
   {
@@ -232,19 +203,19 @@
    "nth": 2,
    "subject": "juno",
    "kind": "character",
-   "t": 25.93,
+   "t": 27.67,
    "shot": "b6s2",
-   "lag": -0.69,
+   "lag": -0.7,
    "min_h": 0.2,
-   "h": 0.26,
+   "h": 0.25,
    "status": "fail"
   }
  ],
  "metrics": {
-  "rows": 18,
-  "ok": 15,
+  "rows": 16,
+  "ok": 14,
   "undeclared": 1,
   "skipped": [],
-  "coverage": 0.83
+  "coverage": 0.88
  }
 }

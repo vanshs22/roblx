@@ -6,6 +6,11 @@
    "id": "town_square_night",
    "rule": "SET_COMPLETE",
    "msg": "town_square_night (street) has no curb, dashes or crosswalk, sign or shop or bakery: a real street has them (set-realism.md)"
+  },
+  {
+   "id": "town_square_night",
+   "rule": "SET_LAYOUT",
+   "msg": "town_square_night: house_a and lamp overlap 0.40 x 0.19 m: props pass through each other"
   }
  ],
  "metrics": {
@@ -48,7 +53,7 @@
   "sets": {
    "town_square_night": {
     "place": "street",
-    "props": 39,
+    "props": 88,
     "engine_gaps": [
      "traffic_light"
     ]

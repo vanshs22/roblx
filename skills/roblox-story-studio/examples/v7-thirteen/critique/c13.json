@@ -10,13 +10,13 @@
   }
  ],
  "metrics": {
-  "fragments": 18,
-  "fragment_share": 0.94,
+  "fragments": 20,
+  "fragment_share": 0.95,
   "longest_fragment": 7,
-  "mean_fragment": 4.2,
-  "first_person_share": 0.46,
+  "mean_fragment": 4.1,
+  "first_person_share": 0.43,
   "non_past_share": 0,
-  "hook_s": 1.9,
+  "hook_s": 2.4,
   "stages": {
    "hook": 0,
    "rule": 1,

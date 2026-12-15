@@ -3,9 +3,7 @@
  "errors": [],
  "warns": [],
  "metrics": {
-  "skipped": [
-   "GAIT_PACE: no walks"
-  ],
+  "skipped": [],
   "slide": {
    "me": {
     "episodes": 0,
@@ -26,8 +24,12 @@
     }
    }
   },
-  "pace": [],
-  "gait": {},
+  "pace": [
+   0.89
+  ],
+  "gait": {
+   "boy:walk": 1.11
+  },
   "contact": {
    "n": 0,
    "worst_m": 0

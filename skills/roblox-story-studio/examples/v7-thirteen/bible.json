@@ -29,18 +29,8 @@
  "rule": "when the clock strikes thirteen, do not look up",
  "hero": [
   {
-   "word": "town",
-   "subject": "chapel",
-   "part": "full",
-   "min_h": 0.35
-  },
-  {
    "word": "clock",
    "nth": 1,
-   "subject": "clock"
-  },
-  {
-   "word": "twelve",
    "subject": "clock"
   },
   {

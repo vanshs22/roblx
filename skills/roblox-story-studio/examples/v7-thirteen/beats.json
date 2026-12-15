@@ -2,7 +2,7 @@
  {
   "id": "b0",
   "job": "hook",
-  "line": "Our town clock only struck twelve. Never thirteen.",
+  "line": "Every night, our clock only struck twelve. Never thirteen.",
   "pad": 0.3
  },
  {
@@ -38,7 +38,7 @@
  {
   "id": "b6",
   "job": "button",
-  "line": "The clock turned red. Don't look up, Juno whispered.",
+  "line": "The clock turned red. The boy took a step. Don't look up, Juno whispered.",
   "pad": 0.9,
   "withheld": true
  }

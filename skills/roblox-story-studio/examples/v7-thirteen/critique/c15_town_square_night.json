@@ -5,12 +5,12 @@
  "infos": [],
  "metrics": {
   "layers": {
-   "fg": 18,
-   "mid": 6,
-   "bg": 15
+   "fg": 30,
+   "mid": 8,
+   "bg": 50
   },
-  "glb": 29,
-  "pieces": 39,
+  "glb": 72,
+  "pieces": 88,
   "wet": true,
   "score": 100
  },

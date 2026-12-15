@@ -10,19 +10,19 @@
   }
  ],
  "metrics": {
-  "variety": 92,
+  "variety": 100,
   "sizes": 4,
-  "angles": 3,
+  "angles": 4,
   "moves": 3,
-  "repeat_share": 0.17,
-  "line_pairs": 2,
+  "repeat_share": 0,
+  "line_pairs": 5,
   "line_flips": 0,
   "line": 100,
   "dutch": 0,
   "whips": 0,
   "one_point": 1,
   "beat_pushes": 0,
-  "score": 96
+  "score": 100
  },
- "score": 96
+ "score": 100
 }
