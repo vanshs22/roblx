@@ -4,7 +4,7 @@
 //
 // Drawing space: STUDS, origin at the face centre, x right, y DOWN. The head canvas maps 2*pi*R of the circumference to w and the height to h,
 // so one stud is w/(2*pi*R) px wide and h/H px tall. Drawing under that non-uniform scale (strokes included) makes shapes round on the head.
-import { EXPR, FACE_OF } from '../face.js';
+import { EXPR, FACE_OF, FACE_OF_V10, NEW_FACES } from '../face.js';
 const HEAD_R = 0.62, HEAD_H = 1.2, INK = '#17110f', LIP = '#4a0f1c';
 
 const NEUTRAL = { browY: 0, browAng: 0, eyeOpen: 1, eyeW: 1, pupil: 1, mCurve: 0.15, mOpen: 0, mW: 1, mShift: 0, blush: 0, tear: 0, sweat: 0 };
@@ -27,6 +27,7 @@ Object.assign(FACE_PARAMS, {
   tongue: { ...NEUTRAL, mCurve: 0.8, mOpen: 0.5, tongue: 1, browY: 0.3 },
   blank: { ...NEUTRAL, mCurve: 0 },
 });
+for (const n of NEW_FACES) FACE_PARAMS[FACE_OF_V10[n]] = { ...NEUTRAL, ...EXPR[n] };   // v10: every new face is its own entry (smirk no longer shares smug's numbers)
 export const paramsFor = (name, talk, blink) => {
   const p = { ...(FACE_PARAMS[name] || FACE_PARAMS.neutral) };
   if (talk) { p.mOpen = [0, 0.25, 0.5, 0.85][talk.level] ?? 0.4; p.mW = talk.shape === 'wide' ? 1.3 : talk.shape === 'round' ? 0.6 : 1; p.mCurve = Math.min(p.mCurve, 0.3); }
@@ -40,8 +41,8 @@ const strokeP = (g, w, col, f) => { path(g, f); g.lineWidth = w; g.strokeStyle =
 
 function eye(g, x, y, side, p, o) {
   const rx = 0.122 * p.eyeW, ry = 0.158 * Math.min(1.25, p.eyeW), open = Math.max(0, Math.min(1, p.eyeOpen)), lidCol = shade(o.skin, 0.9), iris = o.eyeColor || '#4a3322';
-  if (open < 0.09) { strokeP(g, 0.022, INK, () => { g.moveTo(x - rx * 1.05, y + 0.012); g.quadraticCurveTo(x, y + 0.06, x + rx * 1.05, y + 0.012); }); if (o.lashes) for (const k of [0.6, 1]) strokeP(g, 0.012, INK, () => { g.moveTo(x + side * rx * k, y + 0.03); g.lineTo(x + side * rx * (k + 0.2), y + 0.07); }); return; }
-  if (o.voidEyes) {   // the whole eyeball is black (sclera, iris and pupil), with one small cold highlight so it still reads as wet and round
+  if (open < 0.09) { strokeP(g, 0.022, INK, () => { const up = p.shut > 0.5; g.moveTo(x - rx * 1.05, y + 0.02); g.quadraticCurveTo(x, y + (up ? -0.05 : 0.06), x + rx * 1.05, y + 0.02); }); if (o.lashes) for (const k of [0.6, 1]) strokeP(g, 0.012, INK, () => { g.moveTo(x + side * rx * k, y + 0.03); g.lineTo(x + side * rx * (k + 0.2), y + 0.07); }); return; }
+  if (o.voidEyes || p.void) {   // the whole eyeball is black (sclera, iris and pupil), with one small cold highlight so it still reads as wet and round
     g.save(); path(g, () => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2)); g.fillStyle = '#030305'; g.fill(); g.clip();
     g.fillStyle = 'rgba(150,170,220,0.55)'; g.beginPath(); g.ellipse(x - rx * 0.32, y - ry * 0.38, rx * 0.16, ry * 0.12, 0, 0, Math.PI * 2); g.fill();
     if (open < 0.97) { const cover = (1 - open) * 2 * ry, yl = y - ry + cover; g.fillStyle = lidCol; g.fillRect(x - rx * 1.2, y - ry * 1.3, rx * 2.4, yl - (y - ry * 1.3)); strokeP(g, 0.02, INK, () => { g.moveTo(x - rx * 1.2, yl); g.lineTo(x + rx * 1.2, yl); }); }
@@ -68,6 +69,7 @@ function brow(g, x, y, side, p, col) {   // inner end at the nose: browAng>0 rai
   g.save(); path(g, () => { g.moveTo(xi, inner - thick * 0.5); g.quadraticCurveTo(x, Math.min(inner, outer) - thick * 0.9, xo, outer - thick * 0.2); g.lineTo(xo, outer + thick * 0.25); g.quadraticCurveTo(x, Math.min(inner, outer) + thick * 0.2, xi, inner + thick * 0.55); g.closePath(); }); g.fillStyle = col; g.fill(); g.restore();
 }
 function mouth(g, p, o) {
+  if (p.round > 0.5) { const rx = 0.06 * p.mW * 1.6, ry = 0.05 + 0.05 * p.mOpen, cy = 0.3 + ry * 0.6; path(g, () => g.ellipse(0, cy, rx, ry, 0, 0, Math.PI * 2)); g.fillStyle = LIP; g.fill(); g.fillStyle = '#e2606e'; g.beginPath(); g.ellipse(0, cy + ry * 0.45, rx * 0.6, ry * 0.4, 0, 0, Math.PI * 2); g.fill(); path(g, () => g.ellipse(0, cy, rx, ry, 0, 0, Math.PI * 2)); g.lineWidth = 0.02; g.strokeStyle = INK; g.stroke(); return }
   const cx = p.mShift * 0.09, y = 0.3, w = 0.135 * p.mW, c = p.mCurve, open = p.mOpen, yEnd = y - c * 0.035, ctrl = y + c * 0.095;
   if (open < 0.08) { strokeP(g, 0.022, INK, () => { g.moveTo(cx - w, yEnd); g.quadraticCurveTo(cx, ctrl, cx + w, yEnd); }); if (c > 0.55) { strokeP(g, 0.014, INK, () => { g.moveTo(cx - w, yEnd); g.lineTo(cx - w - 0.012, yEnd - 0.022); }); strokeP(g, 0.014, INK, () => { g.moveTo(cx + w, yEnd); g.lineTo(cx + w + 0.012, yEnd - 0.022); }); } return; }
   const drop = open * 0.3, bottom = y + drop + Math.max(0, c) * 0.02;
@@ -89,7 +91,7 @@ export function drawComicFace(g, w, h, p, o = {}) {
   if (o.stubble) { let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 1800; i++) { const x = (rnd() - 0.5) * 0.7, y = 0.1 + rnd() * 0.42; if (Math.abs(x) > 0.34 - (y - 0.1) * 0.25) continue; g.fillStyle = `rgba(30,22,18,${0.18 + rnd() * 0.25})`; g.fillRect(x, y, 0.006, 0.006); } }
   const left = { ...p }, right = p.wink ? { ...p, eyeOpen: 0.04 } : p;
   eye(g, -E, EY, -1, left, o); eye(g, E, EY, 1, right, o);
-  brow(g, -E, EY - 0.215, -1, p, o.brow); brow(g, E, EY - 0.215, 1, p, o.brow);
+  brow(g, -E, EY - 0.215, -1, p, o.brow); brow(g, E, EY - 0.215, 1, p.skew ? { ...p, browY: p.browY + p.skew * 1.6, browAng: p.browAng - p.skew * 0.3 } : p, o.brow);
   if (p.tear) for (const s of [-1, 1]) for (const k of [0, 1]) { g.fillStyle = `rgba(140,200,255,${0.9 - k * 0.2})`; g.beginPath(); g.ellipse(s * (E + 0.03 + k * 0.03), EY + 0.17 + k * 0.1 * p.tear, 0.017, 0.028, 0, 0, Math.PI * 2); g.fill(); }
   if (p.sweat) for (const k of [0, 1, 2]) { g.fillStyle = 'rgba(120,170,235,0.85)'; g.beginPath(); g.ellipse(0.33 + k * 0.03, -0.26 + k * 0.07, 0.014, 0.027, 0, 0, Math.PI * 2); g.fill(); }
   mouth(g, p, o);

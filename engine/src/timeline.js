@@ -1,7 +1,7 @@
 // Pure timeline sampler: timeline.json + time -> state. No three.js, no DOM, deterministic.
 // Track keys: {t, v, e}. The ease `e` on a key shapes the segment that STARTS at that key. v is a number or an array.
 import { ease, clamp01 } from './ease.js';
-import { mouthAt, wordsToVisemes, blinkAt, FACE_OF, talkShape } from './face.js';
+import { mouthAt, wordsToVisemes, blinkAt, FACE_OF, FACE_OF_V10, talkShape } from './face.js';
 import { walkFrame } from './anim.js';
 import { studM } from './units.js';
 
@@ -38,7 +38,7 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
   const joints = {};
   for (const k of Object.keys(T)) if (k.startsWith(`${id}.j.`)) joints[k.slice(id.length + 3)] = sampleTrack(T[k], t);
   const w = exprWeights(T[`${id}.face`], t), top = w.reduce((a, b) => (b[1] > a[1] ? b : a))[0];   // decal faces swap at the middle of a blend
-  if (!FACE_OF[top]) throw new Error(`unknown expression "${top}"`);
+  if (!(FACE_OF[top] ?? FACE_OF_V10[top])) throw new Error(`unknown expression "${top}"`);
   // only the speaker's own dialogue moves the mouth; narration never does
   const line = (tl.speech || []).find(l => l.who === id && l.mode === 'dialogue' && t >= l.t0 && t <= l.t1);
   const mouth = line ? mouthAt(segsFor(tl, line), t) : null, blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
@@ -68,7 +68,7 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
     if (!walk) { add('shoulderL', [0.06 * s(t * 1.7 + ph), 0, 0.03 * (1 + s(t * 1.1 + ph))]); add('shoulderR', [0.06 * s(t * 1.7 + ph + 1), 0, -0.03 * (1 + s(t * 1.1 + ph + 2))]); }
   }
   pos = [pos[0], pos[1] + lift, pos[2]];
-  return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
+  return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top] ?? FACE_OF_V10[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
 }
 
 // Camera shake as a pure translation (no roll, no rotation): fraction of the camera-to-target distance, decaying. Applied by the player only, so critics see the clean camera.
