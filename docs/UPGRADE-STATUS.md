@@ -51,3 +51,9 @@ Not passed:
 New in the engine and skill this round: `tint` act (named material to a colour), `reach` to a landmark id, critic C17 (`subject_run`, `subject_share`, `near_duplicate`, `hook_no_character`, `state_no_change`, `dead_air`, `no_people_run`, `threat_absent`), C12 `ARM_STUCK_OUT`, `voidEyes` faces, a clock dial cap, a cold open through beat `lead`, an expanded night street set. Lessons are in `references/variety-and-payoff.md`.
 
 Known gaps: flat comic faces and glossy sleeves, monotone navy grade, no haze or real shadows, caption chunks that split sentences, no critic for "the picture shows the action verb", panel viewers only see 1 fps sheets.
+
+## Blender path (FEAT-004 draft notes)
+
+- Worked: Blender 4.2.3 runs headless in the sandbox (needed extra shared libs). `build_set.py` exports 4 original GLB set pieces (lamp row, townhouse, watchtower, market stall) that pass `glb_check.mjs`; set `street_blender.json` loads in the engine.
+- Not done or not proven: no hero still of the new pieces in a story shot, no Cycles plate render (no GPU, no instance launched), blender-mcp not exercised (no display), `onstart.sh` Blender install untested. Look is flat low-poly with vertex AO only.
+- blender-mcp is GPL-3.0; only its README was read. See `skills/roblox-story-studio/references/blender-path.md`.
