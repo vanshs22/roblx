@@ -1,6 +1,6 @@
 // C1 plan critic: story rubric + edit plan + action density. Runs on the compiled timeline BEFORE any camera is solved or frame rendered.
 // Three tiers (critics/rules.mjs): ERROR blocks the render, WARN is a style number (costs score, never blocks), INFO is taste.
-// Pacing numbers come from the pace profile (reel_short | episode | mystery_calm) in data/reference-bands.json, not from constants here.
+// Pacing numbers come from the pace profile (reel_short | episode | mystery_calm | action_burst | fantasy_epic) in data/reference-bands.json, not from constants here.
 // Shots carry a purpose tag (hook, rule, reveal, reaction, payoff, dread, ...): holds and read-time are judged against the tag.
 // A story card may waive ONE named rule with a written reason (bible.waivers); it shows in the report and costs score.
 import { sampleCharacter } from '../src/timeline.js';

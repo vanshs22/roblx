@@ -1,5 +1,5 @@
 {
- "_source": "Measured from 7 reference videos in reference-videos/ by tools/ref_bands.py (scene threshold 0.3, shots under 0.2 s dropped). A profile band is its members' range widened by 10 %. Seven videos is a small sample: treat the bands as ranges, not laws.",
+ "_source": "Measured from 11 reference videos in reference-videos/ by tools/ref_bands.py (scene threshold 0.3, shots under 0.2 s dropped). A profile band is its members' range widened by 10 %. Seven videos is a small sample: treat the bands as ranges, not laws.",
  "method": {
   "scene_threshold": 0.3,
   "min_shot_s": 0.2,
@@ -87,6 +87,46 @@
     180
    ]
   },
+  "action_burst": {
+   "members": [
+    "11015330",
+    "74a293da"
+   ],
+   "n": 2,
+   "duration_s": [
+    60,
+    180
+   ],
+   "cuts_per_10s": [
+    8.6,
+    11.0
+   ],
+   "median_shot_s": [
+    0.74,
+    1.22
+   ],
+   "cuts_per_10s_fine": [
+    7.8,
+    13.8
+   ],
+   "median_shot_fine_s": [
+    0.68,
+    1.19
+   ],
+   "max_hold_s": [
+    0.0,
+    2.8
+   ],
+   "first_shot_s": [
+    0.0,
+    1.9
+   ],
+   "note": "n=2 references each (round 2 of references); ranges, not laws. Burst = median shot under 1 s; epic = fast hook, slow middle, fast climax.",
+   "duration_soft_s": [
+    80,
+    180
+   ]
+  },
   "episode": {
    "members": [
     "2b674a59",
@@ -122,6 +162,46 @@
     0.0,
     4.3
    ],
+   "duration_soft_s": [
+    80,
+    180
+   ]
+  },
+  "fantasy_epic": {
+   "members": [
+    "a69c1be1",
+    "e9f31388"
+   ],
+   "n": 2,
+   "duration_s": [
+    60,
+    180
+   ],
+   "cuts_per_10s": [
+    2.9,
+    5.3
+   ],
+   "median_shot_s": [
+    1.57,
+    2.14
+   ],
+   "cuts_per_10s_fine": [
+    4.8,
+    6.2
+   ],
+   "median_shot_fine_s": [
+    1.15,
+    1.65
+   ],
+   "max_hold_s": [
+    0.0,
+    7.9
+   ],
+   "first_shot_s": [
+    0.0,
+    2.5
+   ],
+   "note": "n=2 references each (round 2 of references); ranges, not laws. Burst = median shot under 1 s; epic = fast hook, slow middle, fast climax.",
    "duration_soft_s": [
     80,
     180
@@ -187,6 +267,25 @@
    "profile": "mystery_calm",
    "look": "dark moody interior, glowing green eyes as the signature, monster crowd in the street, helicopter searchlight, long holds on faces"
   },
+  "11015330": {
+   "file": "11015330.mp4",
+   "duration_s": 177.3,
+   "shots": 179,
+   "cuts_per_10s": 10.2,
+   "median_shot_s": 0.83,
+   "mean_shot_s": 0.99,
+   "first_shot_s": 0.7,
+   "pct_under_1s": 67,
+   "cuts_per_10s_fine": 12.8,
+   "median_shot_fine_s": 0.77,
+   "max_hold_s": 2.2,
+   "max_hold_coarse_s": 3.5,
+   "caption_row": 0.73,
+   "caption_frames": 0.72,
+   "key_colour_frames": 0.0,
+   "profile": "action_burst",
+   "look": "night alley, school courtyard, city street in depth layers; face close-ups about 40 % of shots; blurred arm or fist in the foreground; silver-blue aura on the hero; wall-crack decals and speed lines on hits; hard cuts; last 6 s are 2D anime inserts"
+  },
   "2b674a59": {
    "file": "2b674a59.mp4",
    "duration_s": 173.9,
@@ -225,6 +324,25 @@
    "profile": "mystery_calm",
    "look": "sea scale narrator, flat blue palette, a locker-wall maze as a set piece, one-word captions, 7 s opening hold"
   },
+  "74a293da": {
+   "file": "74a293da.mp4",
+   "duration_s": 94.2,
+   "shots": 79,
+   "cuts_per_10s": 9.4,
+   "median_shot_s": 1.13,
+   "mean_shot_s": 1.19,
+   "first_shot_s": 1.7,
+   "pct_under_1s": 43,
+   "cuts_per_10s_fine": 8.8,
+   "median_shot_fine_s": 1.1,
+   "max_hold_s": 2.5,
+   "max_hold_coarse_s": 4.1,
+   "caption_row": 0.69,
+   "caption_frames": 0.58,
+   "key_colour_frames": 0.53,
+   "profile": "action_burst",
+   "look": "dragon about 8x human height under a very low camera, hard warm sun key and flare behind the dragon, yellow toy-duck creature, floating rank badges and lore cards, pink and yellow key words"
+  },
   "89c5a9dd": {
    "file": "89c5a9dd.mp4",
    "duration_s": 84.8,
@@ -243,6 +361,25 @@
    "key_colour_frames": 0.85,
    "profile": "mystery_calm",
    "look": "dusk pagoda palette, coloured katana as the colour code, red dread interior, 'Angry pink' naming, snow and rain as mood"
+  },
+  "a69c1be1": {
+   "file": "a69c1be1.mp4",
+   "duration_s": 112.0,
+   "shots": 38,
+   "cuts_per_10s": 3.3,
+   "median_shot_s": 1.98,
+   "mean_shot_s": 2.95,
+   "first_shot_s": 1.4,
+   "pct_under_1s": 21,
+   "cuts_per_10s_fine": 5.3,
+   "median_shot_fine_s": 1.53,
+   "max_hold_s": 6.5,
+   "max_hold_coarse_s": 20.2,
+   "caption_row": 0.7,
+   "caption_frames": 0.88,
+   "key_colour_frames": 0.0,
+   "profile": "fantasy_epic",
+   "look": "low angles for villain and dragon, high angles for exposition, foreground silhouettes, whip-pan and white flash transitions, one colour per faction (red hero, ice dragon, purple villain), one-word captions"
   },
   "e0610f62": {
    "file": "e0610f62.mp4",
@@ -272,8 +409,8 @@
    "mean_shot_s": 2.07,
    "first_shot_s": 3.9,
    "pct_under_1s": 11,
-   "cuts_per_10s_fine": 6.7,
-   "median_shot_fine_s": 1.48,
+   "cuts_per_10s_fine": 6.6,
+   "median_shot_fine_s": 1.5,
    "max_hold_s": 3.9,
    "max_hold_coarse_s": 6.1,
    "caption_row": 0.78,
@@ -291,8 +428,8 @@
    "mean_shot_s": 2.68,
    "first_shot_s": 0.4,
    "pct_under_1s": 16,
-   "cuts_per_10s_fine": 6.2,
-   "median_shot_fine_s": 1.07,
+   "cuts_per_10s_fine": 6.0,
+   "median_shot_fine_s": 1.12,
    "max_hold_s": 4.2,
    "max_hold_coarse_s": 6.4,
    "caption_row": 0.62,
@@ -300,6 +437,25 @@
    "key_colour_frames": 0.98,
    "profile": "reel_short",
    "look": "bright day, comedy sketch, two or three avatars, tiny captions, blank sky inserts (flash cuts under 0.2 s are detector noise)"
+  },
+  "e9f31388": {
+   "file": "e9f31388.mp4",
+   "duration_s": 59.5,
+   "shots": 29,
+   "cuts_per_10s": 4.9,
+   "median_shot_s": 1.73,
+   "mean_shot_s": 2.05,
+   "first_shot_s": 2.3,
+   "pct_under_1s": 24,
+   "cuts_per_10s_fine": 5.7,
+   "median_shot_fine_s": 1.27,
+   "max_hold_s": 7.2,
+   "max_hold_coarse_s": 7.4,
+   "caption_row": 0.73,
+   "caption_frames": 0.55,
+   "key_colour_frames": 0.13,
+   "profile": "fantasy_epic",
+   "look": "extreme-wide aerial against macro close-ups, golden hour and storm, eye fire and water, lightning, fire-beam and splash tied to the character, system-UI boxes, REW/FF glitch bars, logo end card 3.5 s"
   }
  }
 }

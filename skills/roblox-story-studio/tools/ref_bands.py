@@ -133,6 +133,10 @@ ASSIGN = {
     "03acc767": "mystery_calm",  # 118 s zombie horror, long holds
     "5d1c237d": "mystery_calm",  # 171 s ocean narrator, scale and place carry it
     "89c5a9dd": "mystery_calm",  # 85 s katana legend, dusk palette, slow
+    "11015330": "action_burst",  # 177 s school-fight serial, median shot 0.8 s, face close-ups, one aura colour per fighter
+    "74a293da": "action_burst",  # 94 s dragon duel, median shot 0.9 s, low camera, rank badges
+    "e9f31388": "fantasy_epic",  # 60 s isekai montage, aerial wides against macro close-ups, glitch REW/FF
+    "a69c1be1": "fantasy_epic",  # 112 s hero/villain/dragon, fast hook, slow middle, 0.2-1 s climax
 }
 NOTES = {
     "e825df4e": "bright day, comedy sketch, two or three avatars, tiny captions, blank sky inserts (flash cuts under 0.2 s are detector noise)",
@@ -141,6 +145,10 @@ NOTES = {
     "e7ebbb62": "'Part N' tag on the first shots, diegetic UI (power scan 1,536), spiky white hair as the hero silhouette, big expressive faces",
     "03acc767": "dark moody interior, glowing green eyes as the signature, monster crowd in the street, helicopter searchlight, long holds on faces",
     "5d1c237d": "sea scale narrator, flat blue palette, a locker-wall maze as a set piece, one-word captions, 7 s opening hold",
+    "11015330": "night alley, school courtyard, city street in depth layers; face close-ups about 40 % of shots; blurred arm or fist in the foreground; silver-blue aura on the hero; wall-crack decals and speed lines on hits; hard cuts; last 6 s are 2D anime inserts",
+    "74a293da": "dragon about 8x human height under a very low camera, hard warm sun key and flare behind the dragon, yellow toy-duck creature, floating rank badges and lore cards, pink and yellow key words",
+    "e9f31388": "extreme-wide aerial against macro close-ups, golden hour and storm, eye fire and water, lightning, fire-beam and splash tied to the character, system-UI boxes, REW/FF glitch bars, logo end card 3.5 s",
+    "a69c1be1": "low angles for villain and dragon, high angles for exposition, foreground silhouettes, whip-pan and white flash transitions, one colour per faction (red hero, ice dragon, purple villain), one-word captions",
     "89c5a9dd": "dusk pagoda palette, coloured katana as the colour code, red dread interior, 'Angry pink' naming, snow and rain as mood",
 }
 MARGIN = 0.10   # a band is the member range widened by 10 % so a film at the edge of the measured range is not a failure
@@ -165,7 +173,7 @@ def build(refdir):
     members = {}
     for id_, r in refs.items():
         members.setdefault(r["profile"], []).append(r)
-    all_ = list(refs.values())
+    all_ = [r for r in refs.values() if r['profile'] not in ('action_burst', 'fantasy_epic')]   # the original 7: reel_short and the global band keep their old meaning
 
     def band(rs, key, nd=1):
         v = [r[key] for r in rs if r.get(key) is not None]
@@ -189,11 +197,13 @@ def build(refdir):
     for k in ("cuts_per_10s", "cuts_per_10s_fine", "median_shot_s", "median_shot_fine_s"):
         profiles["reel_short"][k] = band(all_, k, 2 if "median" in k else 1)
     profiles["reel_short"]["max_hold_s"] = [0.0, round(max(r["max_hold_s"] for r in all_) * 1.1, 1)]
+    for k in ("action_burst", "fantasy_epic"):
+        if k in profiles: profiles[k]["note"] = "n=2 references each (round 2 of references); ranges, not laws. Burst = median shot under 1 s; epic = fast hook, slow middle, fast climax."
     profiles["reel_short"]["note"] = "n=1 reference; pacing band borrowed from all 7"
     # Length windows. The references hold no video between 51.5 s and 84.8 s, so 60-80 s is data-silent: a film there is a WARN, not an ERROR.
     profiles["reel_short"]["duration_s"] = [15, 60]
     profiles["reel_short"]["duration_soft_s"] = [15, 60]
-    for k in ("episode", "mystery_calm"):
+    for k in ("episode", "mystery_calm", "action_burst", "fantasy_epic"):
         profiles[k]["duration_s"] = [60, 180]
         profiles[k]["duration_soft_s"] = [80, 180]
     # global band over all 7: the numbers quoted in the plan
