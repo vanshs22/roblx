@@ -1,0 +1,33 @@
+{
+ "ok": false,
+ "file": "../skills/roblox-story-studio/examples/v11-benchmark/output/bench.mp4",
+ "duration_s": 40.33,
+ "audio": {
+  "integrated_lufs": -15.7,
+  "lra": 2.2,
+  "true_peak_dbfs": -0.5
+ },
+ "silent_gaps": [],
+ "black_at": [],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "bench.mp4 | 30.0 | 40.3 | 33 | 2.9 | 3.79 | 0.45 | 0.93 | 0.15 | 1.81 | 3.82 | 0.31 | 0.886 | 2 | 34 | MOTION GATE PASS"
+ },
+ "tail_rgb": [
+  42.2,
+  42.3,
+  42.3,
+  42.6,
+  42.8,
+  42.3,
+  42.1,
+  42.1,
+  42.3,
+  42.4
+ ],
+ "fails": [
+  "true peak -0.5 dBFS (want <= -1)",
+  "duration 40.3 s outside 60..180 (action_burst)"
+ ]
+}
