@@ -1,0 +1,61 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b8s1",
+   "rule": "SHOT_NO_MOTION_FX",
+   "msg": "shot b8s1 runs 1.7 s with no moving effect, walk or lamp change: add embers, wind or a crowd"
+  }
+ ],
+ "metrics": {
+  "verbs": 8,
+  "shown": 8,
+  "waived": 0,
+  "payoffs": 1,
+  "skipped": [],
+  "evidence": [
+   {
+    "word": "died",
+    "t": 4.23,
+    "by": "face"
+   },
+   {
+    "word": "ran",
+    "t": 9.54,
+    "by": "face"
+   },
+   {
+    "word": "blocked",
+    "t": 14.78,
+    "by": "arm"
+   },
+   {
+    "word": "woke",
+    "t": 20.62,
+    "by": "event"
+   },
+   {
+    "word": "swung",
+    "t": 23.66,
+    "by": "arm"
+   },
+   {
+    "word": "hit",
+    "t": 25.61,
+    "by": "event"
+   },
+   {
+    "word": "grew",
+    "t": 34.7,
+    "by": "event"
+   },
+   {
+    "word": "grew",
+    "t": 35.68,
+    "by": "event"
+   }
+  ],
+  "static_shots": 1
+ }
+}

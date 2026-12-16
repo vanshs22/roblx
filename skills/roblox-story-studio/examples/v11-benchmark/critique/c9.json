@@ -1,0 +1,73 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "id": "town_dusk",
+   "rule": "SET_LAYOUT",
+   "msg": "town_dusk: lamp blocks door at [17.5, -9.33] (keep 0.75 m clear)"
+  },
+  {
+   "id": "town_dusk",
+   "rule": "SET_LAYOUT",
+   "msg": "town_dusk: tree blocks door at [30.5, -11.13] (keep 0.75 m clear)"
+  },
+  {
+   "id": "park_golden",
+   "rule": "SET_LAYOUT",
+   "msg": "park_golden: picnic and wrapper overlap 0.16 x 0.16 m: props pass through each other"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "NOUNS: bible has no nouns"
+  ],
+  "scale": 0,
+  "studs": {
+   "wren": 5,
+   "kip": 5.2,
+   "gran": 5.5
+  },
+  "hues": [
+   {
+    "name": "azure",
+    "deg": 217,
+    "n": 2
+   },
+   {
+    "name": "blue",
+    "deg": 235,
+    "n": 1
+   },
+   {
+    "name": "violet",
+    "deg": 276,
+    "n": 1
+   },
+   {
+    "name": "red",
+    "deg": 9,
+    "n": 3
+   },
+   {
+    "name": "orange",
+    "deg": 38,
+    "n": 6
+   }
+  ],
+  "sets": {
+   "town_dusk": {
+    "place": "street",
+    "props": 59,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   },
+   "park_golden": {
+    "place": "park",
+    "props": 38,
+    "engine_gaps": []
+   }
+  }
+ }
+}

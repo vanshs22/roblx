@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "dead_air",
+   "msg": "nothing in the world changes from 20.6 to 25.6 s (5.0 s, warn above 4 s): give the picture an event"
+  }
+ ],
+ "metrics": {
+  "longest_air_s": 5,
+  "longest_no_people_s": 0,
+  "shots": 33,
+  "longest_run": 2,
+  "worst_share": 0,
+  "worst_subject": null,
+  "near_duplicates": 0,
+  "hook_character_s": 0,
+  "state_words": 0,
+  "state_ok": 0,
+  "skipped": [],
+  "state_described": 1
+ }
+}

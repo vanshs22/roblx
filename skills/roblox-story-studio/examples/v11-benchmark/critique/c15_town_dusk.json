@@ -1,0 +1,34 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "layer_flat",
+   "msg": "background layer uses one colour/material for all 5 pieces",
+   "tier": "warn"
+  },
+  {
+   "rule": "blocky",
+   "msg": "no Sculta GLB props in this set: hand-built boxes read as blocky; add props from props/glb (counter, locker, bench, car_body, lamp, door, window, table)",
+   "tier": "warn"
+  },
+  {
+   "rule": "dry_night",
+   "msg": "a night/dusk set with dry ground: give the road and pavement wet:{} so the lamps and sky reflect (the night references all have wet cobbles)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "metrics": {
+  "layers": {
+   "fg": 36,
+   "mid": 18,
+   "bg": 5
+  },
+  "glb": 0,
+  "pieces": 59,
+  "wet": false,
+  "score": 64
+ },
+ "score": 64
+}

@@ -1,0 +1,80 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "wren's planted foot slides 3.1 cm in one frame (2 frames from 8.67 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "wren",
+   "t": 8.67,
+   "cm": 3.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "wren's planted foot slides 2.8 cm in one frame (2 frames from 9.80 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "wren",
+   "t": 9.8,
+   "cm": 2.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kip's planted foot slides 10.7 cm in one frame (7 frames from 11.70 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kip",
+   "t": 11.7,
+   "cm": 10.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kip's planted foot slides 5.1 cm in one frame (14 frames from 35.37 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kip",
+   "t": 35.37,
+   "cm": 5.1
+  },
+  {
+   "rule": "CONTACT",
+   "msg": "wren's handR is 0.21 m from the pickup point during the hold at 9.36 s (max 0.15 m)",
+   "who": "wren",
+   "t": 9.36,
+   "miss_m": 0.211
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "wren": {
+    "episodes": 2,
+    "worst": {
+     "t": 8.67,
+     "cm": 3.1
+    }
+   },
+   "kip": {
+    "episodes": 2,
+    "worst": {
+     "t": 11.8,
+     "cm": 10.7
+    }
+   },
+   "gran": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   1.2,
+   1.36,
+   1.76,
+   1.1
+  ],
+  "gait": {
+   "wren:run": 1.88,
+   "kip:walk": 1.05
+  },
+  "contact": {
+   "n": 1,
+   "worst_m": 0.211
+  }
+ }
+}

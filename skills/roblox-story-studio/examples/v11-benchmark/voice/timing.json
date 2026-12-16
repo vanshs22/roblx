@@ -1,0 +1,473 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+6",
+ "duration": 41.4,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "The storm came at dusk.",
+   "start": 0,
+   "end": 2.32,
+   "words": [
+    {
+     "word": "The",
+     "start": 0.5,
+     "end": 0.665
+    },
+    {
+     "word": "storm",
+     "start": 0.677,
+     "end": 1.149
+    },
+    {
+     "word": "came",
+     "start": 1.16,
+     "end": 1.373
+    },
+    {
+     "word": "at",
+     "start": 1.384,
+     "end": 1.479
+    },
+    {
+     "word": "dusk",
+     "start": 1.491,
+     "end": 1.974
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "Every lamp in town died.",
+   "start": 3.08,
+   "end": 4.98,
+   "words": [
+    {
+     "word": "Every",
+     "start": 3.18,
+     "end": 3.498
+    },
+    {
+     "word": "lamp",
+     "start": 3.51,
+     "end": 3.793
+    },
+    {
+     "word": "in",
+     "start": 3.805,
+     "end": 3.935
+    },
+    {
+     "word": "town",
+     "start": 3.947,
+     "end": 4.218
+    },
+    {
+     "word": "died",
+     "start": 4.23,
+     "end": 4.619
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "Gran held out the last lantern.",
+   "start": 5.64,
+   "end": 7.75,
+   "words": [
+    {
+     "word": "Gran",
+     "start": 5.74,
+     "end": 6.082
+    },
+    {
+     "word": "held",
+     "start": 6.094,
+     "end": 6.353
+    },
+    {
+     "word": "out",
+     "start": 6.365,
+     "end": 6.483
+    },
+    {
+     "word": "the",
+     "start": 6.495,
+     "end": 6.565
+    },
+    {
+     "word": "last",
+     "start": 6.577,
+     "end": 6.896
+    },
+    {
+     "word": "lantern",
+     "start": 6.907,
+     "end": 7.415
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "b3",
+   "text": "I grabbed it, and ran.",
+   "start": 8.41,
+   "end": 10.28,
+   "words": [
+    {
+     "word": "I",
+     "start": 8.51,
+     "end": 8.734
+    },
+    {
+     "word": "grabbed",
+     "start": 8.746,
+     "end": 9.088
+    },
+    {
+     "word": "it",
+     "start": 9.1,
+     "end": 9.288
+    },
+    {
+     "word": "and",
+     "start": 9.383,
+     "end": 9.524
+    },
+    {
+     "word": "ran",
+     "start": 9.536,
+     "end": 9.913
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "b4",
+   "text": "All the way across town.",
+   "start": 11.34,
+   "end": 13.21,
+   "words": [
+    {
+     "word": "All",
+     "start": 11.44,
+     "end": 11.676
+    },
+    {
+     "word": "the",
+     "start": 11.688,
+     "end": 11.794
+    },
+    {
+     "word": "way",
+     "start": 11.806,
+     "end": 11.947
+    },
+    {
+     "word": "across",
+     "start": 11.959,
+     "end": 12.301
+    },
+    {
+     "word": "town",
+     "start": 12.313,
+     "end": 12.725
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "b5",
+   "text": "Kip blocked the road.",
+   "start": 14.37,
+   "end": 16.24,
+   "words": [
+    {
+     "word": "Kip",
+     "start": 14.47,
+     "end": 14.765
+    },
+    {
+     "word": "blocked",
+     "start": 14.777,
+     "end": 15.083
+    },
+    {
+     "word": "the",
+     "start": 15.095,
+     "end": 15.201
+    },
+    {
+     "word": "road",
+     "start": 15.213,
+     "end": 15.578
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "b6",
+   "text": "He wanted the town dark.",
+   "start": 16.9,
+   "end": 18.77,
+   "words": [
+    {
+     "word": "He",
+     "start": 17,
+     "end": 17.212
+    },
+    {
+     "word": "wanted",
+     "start": 17.224,
+     "end": 17.542
+    },
+    {
+     "word": "the",
+     "start": 17.554,
+     "end": 17.637
+    },
+    {
+     "word": "town",
+     "start": 17.649,
+     "end": 17.908
+    },
+    {
+     "word": "dark",
+     "start": 17.92,
+     "end": 18.368
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "b7",
+   "text": "That was when the lantern woke.",
+   "start": 19.53,
+   "end": 21.4,
+   "words": [
+    {
+     "word": "That",
+     "start": 19.63,
+     "end": 19.866
+    },
+    {
+     "word": "was",
+     "start": 19.878,
+     "end": 20.019
+    },
+    {
+     "word": "when",
+     "start": 20.031,
+     "end": 20.149
+    },
+    {
+     "word": "the",
+     "start": 20.161,
+     "end": 20.255
+    },
+    {
+     "word": "lantern",
+     "start": 20.267,
+     "end": 20.609
+    },
+    {
+     "word": "woke",
+     "start": 20.621,
+     "end": 20.974
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "b8",
+   "text": "Kip wound up, and swung.",
+   "start": 22.56,
+   "end": 24.5,
+   "words": [
+    {
+     "word": "Kip",
+     "start": 22.66,
+     "end": 22.908
+    },
+    {
+     "word": "wound",
+     "start": 22.919,
+     "end": 23.12
+    },
+    {
+     "word": "up",
+     "start": 23.132,
+     "end": 23.379
+    },
+    {
+     "word": "and",
+     "start": 23.485,
+     "end": 23.651
+    },
+    {
+     "word": "swung",
+     "start": 23.662,
+     "end": 24.146
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "b9",
+   "text": "I hit back. Hard.",
+   "start": 25.26,
+   "end": 27.37,
+   "words": [
+    {
+     "word": "I",
+     "start": 25.36,
+     "end": 25.596
+    },
+    {
+     "word": "hit",
+     "start": 25.608,
+     "end": 25.796
+    },
+    {
+     "word": "back",
+     "start": 25.808,
+     "end": 26.174
+    },
+    {
+     "word": "Hard",
+     "start": 26.513,
+     "end": 27.032
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "b10",
+   "text": "Ten seconds later, the park.",
+   "start": 28.53,
+   "end": 30.64,
+   "words": [
+    {
+     "word": "Ten",
+     "start": 28.63,
+     "end": 28.937
+    },
+    {
+     "word": "seconds",
+     "start": 28.948,
+     "end": 29.29
+    },
+    {
+     "word": "later",
+     "start": 29.302,
+     "end": 29.668
+    },
+    {
+     "word": "the",
+     "start": 29.739,
+     "end": 29.833
+    },
+    {
+     "word": "park",
+     "start": 29.845,
+     "end": 30.305
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "b11",
+   "text": "Kip was already there.",
+   "start": 31.6,
+   "end": 33.47,
+   "words": [
+    {
+     "word": "Kip",
+     "start": 31.7,
+     "end": 31.959
+    },
+    {
+     "word": "was",
+     "start": 31.971,
+     "end": 32.101
+    },
+    {
+     "word": "already",
+     "start": 32.113,
+     "end": 32.467
+    },
+    {
+     "word": "there",
+     "start": 32.478,
+     "end": 32.773
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "b12",
+   "text": "Then he grew. And grew.",
+   "start": 34.23,
+   "end": 36.41,
+   "words": [
+    {
+     "word": "Then",
+     "start": 34.33,
+     "end": 34.554
+    },
+    {
+     "word": "he",
+     "start": 34.566,
+     "end": 34.684
+    },
+    {
+     "word": "grew",
+     "start": 34.696,
+     "end": 35.085
+    },
+    {
+     "word": "And",
+     "start": 35.424,
+     "end": 35.672
+    },
+    {
+     "word": "grew",
+     "start": 35.683,
+     "end": 36.061
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "b13",
+   "text": "Kip was the storm.",
+   "start": 37.57,
+   "end": 39.44,
+   "words": [
+    {
+     "word": "Kip",
+     "start": 37.67,
+     "end": 37.906
+    },
+    {
+     "word": "was",
+     "start": 37.918,
+     "end": 38.059
+    },
+    {
+     "word": "the",
+     "start": 38.071,
+     "end": 38.165
+    },
+    {
+     "word": "storm",
+     "start": 38.177,
+     "end": 38.72
+    }
+   ]
+  }
+ ]
+}

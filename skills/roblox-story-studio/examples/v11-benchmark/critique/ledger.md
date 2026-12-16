@@ -1,0 +1,37 @@
+# Continuity ledger: The Last Lantern, Part 1 (v11 benchmark)
+
+| shot | frame | size | characters (x, z) visible face posture | props owner (x, y, z) lit | lamps | C11 flags |
+|---|---|---|---|---|---|---|
+| b0s0 | 0 | wide | wren (-6.50, -6.60) visible worried stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.58, 0.44, -7.00) lit 1.00 | 1.00 | PRESENCE |
+| b0s1 | 40 | face | wren (-6.50, -6.60) visible worried stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.63, 0.45, -6.97) lit 1.00 | 1.00 | PRESENCE |
+| b1s0 | 93 | full | wren (-6.50, -6.60) hidden scared stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern gran.handR (-5.54, 0.46, -7.00) lit 1.00 | 1.00 | PRESENCE |
+| b1s1 | 117 | medium | wren (-6.50, -6.60) visible scared stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.56, 0.45, -7.01) lit 1.00 | 1.00 | PRESENCE |
+| b2s0 | 170 | medium | wren (-6.50, -6.60) hidden v10_gasp stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern gran.handR (-5.64, 0.44, -6.99) lit 1.00 | 0.00 | PRESENCE |
+| b2s1 | 196 | face | wren (-6.50, -6.60) visible v10_gasp stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-6.11, 0.72, -7.16) lit 1.00 | 0.00 | PRESENCE |
+| b2s2 | 209 | medium | wren (-6.50, -6.60) hidden neutral stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern gran.handR (-6.10, 0.71, -7.16) lit 1.00 | 0.00 | PRESENCE |
+| b3s0 | 253 | medium | wren (-6.50, -6.60) visible neutral stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-6.08, 0.78, -7.21) lit 1.00 | 0.00 | PRESENCE |
+| b3s1 | 280 | face | wren (-6.50, -6.60) hidden determined stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern gran.handR (-6.06, 0.76, -7.25) lit 1.00 | 0.00 | PRESENCE |
+| b3s2 | 293 | face | wren (-6.50, -6.60) visible determined stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (-6.28, 0.40, -6.32) lit 1.00 | 0.00 | PRESENCE |
+| b4s0 | 341 | wide | wren (-3.40, -6.60) visible determined run; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (-3.44, 0.41, -6.23) lit 1.00 | 0.00 | PRESENCE |
+| b4s1 | 354 | medium | wren (-2.62, -6.60) hidden determined run; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern wren.handR (-2.19, 0.43, -6.27) lit 1.00 | 0.00 | PRESENCE |
+| b5s0 | 432 | face | wren (3.60, -6.60) hidden determined stand; kip (7.40, -6.60) visible v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.03, 0.67, -6.06) lit 1.00 | 0.00 | - |
+| b5s1 | 455 | medium | wren (3.60, -6.60) visible oh stand; kip (7.40, -6.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.03, 0.64, -6.07) lit 1.00 | 0.00 | - |
+| b6s0 | 507 | face | wren (3.60, -6.60) hidden oh stand; kip (7.40, -6.60) visible v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.07, 0.69, -6.06) lit 1.00 | 0.00 | - |
+| b6s1 | 536 | full | wren (3.60, -6.60) visible oh stand; kip (7.40, -6.60) visible v10_evil_grin stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.05, 0.68, -6.05) lit 1.00 | 0.00 | PRESENCE |
+| b7s0 | 586 | medium | wren (3.60, -6.60) visible angry stand; kip (7.40, -6.60) hidden v10_evil_grin stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (3.99, 0.66, -6.05) lit 1.00 | 0.00 | - |
+| b7s1 | 614 | face | wren (3.60, -6.60) hidden oh stand; kip (7.40, -6.60) visible v10_evil_grin stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.02, 0.67, -6.04) lit 1.00 | 0.00 | - |
+| b7s2 | 628 | full | wren (3.60, -6.60) visible determined stand; kip (7.40, -6.60) hidden scared stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.03, 0.67, -6.04) lit 1.00 | 0.00 | PRESENCE |
+| b8s0 | 677 | medium | wren (3.60, -6.60) hidden determined stand; kip (7.40, -6.60) visible scared stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.03, 0.67, -6.05) lit 1.00 | 0.00 | - |
+| b8s1 | 708 | face | wren (3.60, -6.60) visible determined stand; kip (7.40, -6.60) hidden angry stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.06, 0.68, -6.07) lit 1.00 | 0.00 | - |
+| b9s0 | 758 | full | wren (3.60, -6.60) visible determined stand; kip (7.40, -6.60) visible angry stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.04, 0.68, -6.07) lit 1.00 | 0.00 | PRESENCE |
+| b9s1 | 772 | medium | wren (3.60, -6.60) hidden angry stand; kip (7.40, -6.60) visible angry stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (4.02, 0.66, -6.06) lit 1.00 | 0.00 | - |
+| b9s2 | 794 | face | wren (3.60, -6.60) hidden angry stand; kip (7.40, -6.60) visible oh stand; gran (-5.60, -6.60) hidden determined stand | lantern wren.handR (3.99, 0.64, -6.04) lit 1.00 | 0.00 | - |
+| b10s0 | 856 | wide | wren (2993.00, 1.20) visible angry run; kip (3004.00, 1.20) hidden oh stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2992.96, 0.42, 1.58) lit 1.00 | 0.00 | - |
+| b10s1 | 894 | face | wren (2995.78, 1.20) visible happy run; kip (3004.00, 1.20) hidden oh stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2995.50, 0.54, 1.57) lit 1.00 | 0.00 | - |
+| b11s0 | 948 | full | wren (2997.00, 1.20) hidden happy stand; kip (3004.00, 1.20) visible oh stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.47, 0.69, 1.72) lit 1.00 | 0.00 | - |
+| b11s1 | 962 | face | wren (2997.00, 1.20) visible happy stand; kip (3004.00, 1.20) hidden v10_smirk stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.46, 0.71, 1.73) lit 1.00 | 0.00 | - |
+| b12s0 | 1027 | medium | wren (2997.00, 1.20) hidden worried stand; kip (3004.00, 1.20) visible v10_smirk stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.38, 0.64, 1.79) lit 1.00 | 0.00 | - |
+| b12s1 | 1041 | full | wren (2997.00, 1.20) hidden worried stand; kip (3004.00, 1.20) visible v10_evil_grin stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.40, 0.66, 1.79) lit 1.00 | 0.00 | - |
+| b12s2 | 1061 | face | wren (2997.00, 1.20) visible v10_terror stand; kip (3004.00, 1.20) hidden v10_evil_grin stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.43, 0.69, 1.77) lit 1.00 | 0.00 | - |
+| b13s0 | 1128 | wide | wren (2997.00, 1.20) hidden v10_terror stand; kip (3004.00, 1.20) visible v10_evil_grin stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.45, 0.64, 1.71) lit 1.00 | 0.00 | - |
+| b13s1 | 1144 | face | wren (2997.00, 1.20) hidden v10_terror stand; kip (3004.00, 1.20) visible v10_evil_grin stand; gran (3090.00, 60.00) hidden determined stand | lantern wren.handR (2997.45, 0.67, 1.72) lit 1.00 | 0.00 | PRESENCE |

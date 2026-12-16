@@ -1,0 +1,92 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "length",
+   "msg": "40 s is outside the action_burst length 60-180 s",
+   "tier": "warn"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "tag_unknown",
+   "msg": "tag \"action\" (use hook|rule|example|consequence|twist|reveal|dread|reaction|payoff|establish|insert|button|threat)",
+   "tier": "warn"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "tag_unknown",
+   "msg": "tag \"action\" (use hook|rule|example|consequence|twist|reveal|dread|reaction|payoff|establish|insert|button|threat)",
+   "tier": "warn"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "tag_unknown",
+   "msg": "tag \"action\" (use hook|rule|example|consequence|twist|reveal|dread|reaction|payoff|establish|insert|button|threat)",
+   "tier": "warn"
+  },
+  {
+   "shot": "b9s0",
+   "rule": "tag_unknown",
+   "msg": "tag \"action\" (use hook|rule|example|consequence|twist|reveal|dread|reaction|payoff|establish|insert|button|threat)",
+   "tier": "warn"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "tag_unknown",
+   "msg": "tag \"action\" (use hook|rule|example|consequence|twist|reveal|dread|reaction|payoff|establish|insert|button|threat)",
+   "tier": "warn"
+  },
+  {
+   "rule": "plain_cuts",
+   "msg": "10 plain cuts in a row (max 3): vary the size, add a push, punch-in or effect",
+   "tier": "warn"
+  },
+  {
+   "shot": "b0s0",
+   "rule": "static_subject",
+   "msg": "wren does nothing for 1.3 s (action energy 0.00 < 0.35): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "tier": "warn"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "static_subject",
+   "msg": "wren does nothing for 1.8 s (action energy 0.20 < 0.35): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "tier": "warn"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "static_subject",
+   "msg": "gran does nothing for 1.5 s (action energy 0.00 < 0.35): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 80,
+ "metrics": {
+  "tries": 2,
+  "loop_words": [
+   "storm"
+  ],
+  "peaks": 5,
+  "pace": "action_burst",
+  "shots": 33,
+  "cuts_per_10s": 7.9,
+  "mean_shot": 1.22,
+  "median_shot": 1.03,
+  "devices": {
+   "cut": 24,
+   "snap": 5,
+   "push": 4
+  },
+  "tagged_share": 1,
+  "fx": 8,
+  "snap_punch": 5,
+  "plain_run": 10,
+  "solo_share": 0.94,
+  "unflagged_crowd": 0,
+  "moving_share": 0.88,
+  "waivers": 0
+ }
+}

@@ -1,0 +1,88 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "The storm came at dusk.",
+  "pad": 0.6,
+  "lead": 0.4
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Every lamp in town died.",
+  "pad": 0.5
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "Gran held out the last lantern.",
+  "pad": 0.5
+ },
+ {
+  "id": "b3",
+  "job": "try",
+  "line": "I grabbed it, and ran.",
+  "pad": 0.9
+ },
+ {
+  "id": "b4",
+  "job": "try",
+  "line": "All the way across town.",
+  "pad": 1
+ },
+ {
+  "id": "b5",
+  "job": "obstacle",
+  "line": "Kip blocked the road.",
+  "pad": 0.5
+ },
+ {
+  "id": "b6",
+  "job": "obstacle",
+  "line": "He wanted the town dark.",
+  "pad": 0.6
+ },
+ {
+  "id": "b7",
+  "job": "turn",
+  "line": "That was when the lantern woke.",
+  "pad": 1
+ },
+ {
+  "id": "b8",
+  "job": "clash",
+  "line": "Kip wound up, and swung.",
+  "pad": 0.6
+ },
+ {
+  "id": "b9",
+  "job": "clash",
+  "line": "I hit back. Hard.",
+  "pad": 1
+ },
+ {
+  "id": "b10",
+  "job": "jump",
+  "line": "Ten seconds later, the park.",
+  "pad": 0.8
+ },
+ {
+  "id": "b11",
+  "job": "crisis",
+  "line": "Kip was already there.",
+  "pad": 0.6
+ },
+ {
+  "id": "b12",
+  "job": "reveal",
+  "line": "Then he grew. And grew.",
+  "pad": 1
+ },
+ {
+  "id": "b13",
+  "job": "button",
+  "line": "Kip was the storm.",
+  "pad": 1.8,
+  "withheld": true
+ }
+]

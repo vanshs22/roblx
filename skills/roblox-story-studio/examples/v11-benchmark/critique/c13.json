@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "script_person",
+   "msg": "13 % of sentences are first person (want 35 % or more): the narrator is in the story (\"I ran\", \"my sister\")",
+   "tier": "warn"
+  },
+  {
+   "rule": "script_order",
+   "msg": "the story beats come out of order (hook@0, rule@1, example@2, consequence@11, twist@7, cliffhanger@13)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "metrics": {
+  "fragments": 19,
+  "fragment_share": 0.95,
+  "longest_fragment": 6,
+  "mean_fragment": 3.6,
+  "first_person_share": 0.13,
+  "non_past_share": 0,
+  "hook_s": 2,
+  "stages": {
+   "hook": 0,
+   "rule": 1,
+   "example": 2,
+   "twist": 7,
+   "consequence": 11,
+   "cliffhanger": 13
+  },
+  "cliffhanger": true,
+  "part": 1,
+  "end_card": true,
+  "score": 90
+ },
+ "score": 90
+}

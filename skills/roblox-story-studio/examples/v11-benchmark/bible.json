@@ -1,0 +1,165 @@
+{
+ "title": "The Last Lantern, Part 1 (v11 benchmark)",
+ "profile": "mystery_night",
+ "pace": "action_burst",
+ "look": "teal_night",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+6",
+  "pitch": "+0Hz"
+ },
+ "caption_style": "oneword",
+ "caption_roles": {
+  "danger": [
+   "storm",
+   "dark",
+   "Kip",
+   "hit"
+  ],
+  "emotion": [
+   "woke",
+   "grew"
+  ]
+ },
+ "part": {
+  "n": 1
+ },
+ "end_card": {
+  "text": "Part 2 soon",
+  "sub": "Follow for part 2"
+ },
+ "keys": [
+  "storm",
+  "died",
+  "lantern",
+  "ran",
+  "Kip",
+  "dark",
+  "woke",
+  "hit",
+  "park",
+  "grew"
+ ],
+ "rule": "the last lantern must reach the park before the storm",
+ "hero": [
+  {
+   "word": "Gran",
+   "subject": "gran"
+  },
+  {
+   "word": "Kip",
+   "subject": "kip"
+  }
+ ],
+ "payoffs": [
+  {
+   "subject": "kip",
+   "intro": "Kip",
+   "payoff": "storm",
+   "payoff_nth": 2
+  }
+ ],
+ "verbs": {
+  "blocked": {
+   "arm": true
+  },
+  "swung": {
+   "arm": true
+  },
+  "hit": {
+   "fx": [
+    "poof"
+   ]
+  },
+  "woke": {
+   "fx": [
+    "sparkle",
+    "burst"
+   ]
+  },
+  "grew": {
+   "fx": [
+    "shake"
+   ]
+  },
+  "ran": {
+   "face": [
+    "determined"
+   ]
+  },
+  "died": {
+   "face": [
+    "gasp"
+   ]
+  }
+ },
+ "cast": {
+  "wren": {
+   "height_m": 1.4,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "hoodie",
+     "color": "#f2c230"
+    },
+    "pants": {
+     "color": "#b08a18"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#3a2a1a"
+    }
+   },
+   "name": "Wren",
+   "role": "the narrator, a young lamplighter (yellow)"
+  },
+  "kip": {
+   "height_m": 1.45,
+   "look": {
+    "body": "boy",
+    "top": {
+     "kind": "hoodie",
+     "color": "#d1342b"
+    },
+    "pants": {
+     "color": "#7a1c18"
+    },
+    "hair": {
+     "color": "#1a1a1a"
+    }
+   },
+   "name": "Kip",
+   "role": "the rival who wants the town dark (red)"
+  },
+  "gran": {
+   "height_m": 1.55,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "blouse",
+     "color": "#2f6fc9"
+    },
+    "pants": {
+     "color": "#1f3f7a"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#d6d6dc"
+    }
+   },
+   "name": "Gran",
+   "role": "the old lamp keeper (blue)"
+  }
+ },
+ "props": {
+  "lantern": {
+   "kind": "lantern",
+   "size_m": 0.35,
+   "start": {
+    "char": "gran",
+    "socket": "handR"
+   }
+  }
+ },
+ "facts": []
+}

@@ -1,0 +1,1238 @@
+{
+ "music": {
+  "mood": "tense"
+ },
+ "worlds": {
+  "town": {
+   "set": "town_dusk",
+   "mood": "dusk_town",
+   "origin": [
+    0,
+    0,
+    0
+   ]
+  },
+  "park": {
+   "set": "park_golden",
+   "mood": "golden",
+   "origin": [
+    3000,
+    0,
+    0
+   ]
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {
+    "wren": {
+     "at": [
+      -6.5,
+      -6.6
+     ],
+     "rotY": 1.57
+    },
+    "gran": {
+     "at": [
+      -5.6,
+      -6.6
+     ],
+     "rotY": -1.57
+    },
+    "kip": {
+     "at": [
+      8.6,
+      -9.6
+     ],
+     "rotY": 3.14
+    }
+   },
+   "ir": {
+    "loc": "the town at dusk",
+    "purpose": "hook: the storm came at dusk",
+    "chars": "wind tears down the street; Wren looks up, worried"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 3,
+     "strength": 1,
+     "seed": 1
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "scared",
+     "at": "w:dusk"
+    },
+    {
+     "act": "shake",
+     "at": "w:storm",
+     "amp": 0.01,
+     "dur": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:storm",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk",
+     "tag": "establish",
+     "newPlace": true,
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:at",
+     "purpose": "Wren looks up at the storm, scared",
+     "crop": true,
+     "tag": "hook",
+     "lens": 50,
+     "move": {
+      "kind": "snap",
+      "amount": 0.15,
+      "dur": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the town",
+    "purpose": "every lamp in town died",
+    "chars": "the street lamps flicker out one by one"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.6,
+     "strength": 1,
+     "seed": 2
+    },
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 0,
+     "at": "w:died",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "gasp",
+     "at": "w:died"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:died",
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "gran"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Gran, the old lamp keeper, under the street lamps as the wind rises",
+     "tag": "reveal",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:town",
+     "purpose": "the lamps behind her go dark; Wren gasps",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the town",
+    "purpose": "Gran held out the last lantern",
+    "chars": "Gran holds the glowing lantern out to Wren"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.6,
+     "strength": 1,
+     "seed": 3
+    },
+    {
+     "act": "face",
+     "who": "gran",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "gran",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "neutral",
+     "at": "w:last"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "gran"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Gran holds out the last glowing lantern",
+     "crop": true,
+     "tag": "establish",
+     "foreground": [
+      "lantern"
+     ],
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:last",
+     "purpose": "Wren stares at the lantern",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "gran"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:lantern",
+     "purpose": "the lantern glows in Gran's hand",
+     "crop": true,
+     "tag": "insert",
+     "insert": true,
+     "foreground": [
+      "lantern"
+     ],
+     "lens": 85
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the town",
+    "purpose": "I grabbed it and ran",
+    "chars": "Wren takes the lantern from Gran and bolts"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 3.2,
+     "strength": 1,
+     "seed": 4
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "pickup",
+     "who": "wren",
+     "prop": "lantern",
+     "side": "R",
+     "at": "w:I"
+    },
+    {
+     "act": "arm",
+     "who": "gran",
+     "side": "R",
+     "pose": "down",
+     "at": "w:ran"
+    },
+    {
+     "act": "walk",
+     "who": "wren",
+     "to": [
+      -3.4,
+      -6.6
+     ],
+     "at": "t:1.55",
+     "speed": 3,
+     "run": true
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Wren grabs the lantern from Gran",
+     "crop": true,
+     "tag": "action",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "gran"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:and",
+     "purpose": "Gran nods: go",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:ran",
+     "purpose": "Wren bolts, the lantern swinging by her face",
+     "crop": true,
+     "tag": "action",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the town",
+    "purpose": "all the way across town",
+    "chars": "Wren runs past houses and dead lamps"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.8,
+     "strength": 1,
+     "seed": 5
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "kip",
+     "to": [
+      7.4,
+      -6.6
+     ],
+     "at": "w:across",
+     "speed": 2.4
+    },
+    {
+     "act": "walk",
+     "who": "wren",
+     "to": [
+      3.6,
+      -6.6
+     ],
+     "at": "start",
+     "speed": 3,
+     "run": true
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Wren runs the length of the street, the storm sky behind her",
+     "tag": "establish",
+     "lens": 28
+    },
+    {
+     "subjects": [
+      "gran"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:way",
+     "purpose": "Gran watches her run off into the wind",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 35
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the end of the street",
+    "purpose": "Kip blocked the road",
+    "chars": "Kip steps out of the alley with his hand up"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.6,
+     "strength": 1,
+     "seed": 6
+    },
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "smirk",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "kip",
+     "side": "R",
+     "pose": "stop",
+     "at": "w:blocked"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "shock",
+     "at": "w:blocked"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:Kip",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "face",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Kip steps out of the alley, hand up: stop",
+     "crop": true,
+     "tag": "reveal",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:road",
+     "purpose": "Wren skids to a stop",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 35
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "place": {},
+   "ir": {
+    "loc": "the end of the street",
+    "purpose": "he wanted the town dark",
+    "chars": "Kip grins; Wren glares"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.4,
+     "strength": 1,
+     "seed": 7
+    },
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "evil_grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "angry",
+     "at": "w:dark"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Kip grins",
+     "crop": true,
+     "tag": "dread",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.1
+     }
+    },
+    {
+     "subjects": [
+      "wren",
+      "kip"
+     ],
+     "size": "full",
+     "angle": "ots",
+     "at": "w:dark",
+     "purpose": "over Wren's shoulder: Kip between her and the park",
+     "tag": "dread",
+     "lens": 35
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the end of the street",
+    "purpose": "that is when the lantern woke",
+    "chars": "the lantern flares; a golden aura wraps Wren"
+   },
+   "do": [
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 2.6,
+     "strength": 1,
+     "seed": 8
+    },
+    {
+     "act": "prop",
+     "id": "lantern",
+     "at": "w:woke",
+     "lit": 1,
+     "dur": 0.3
+    },
+    {
+     "act": "fx",
+     "kind": "sparkle",
+     "at": {
+      "prop": "lantern"
+     },
+     "at_t": "w:woke",
+     "dur": 1
+    },
+    {
+     "act": "aura",
+     "who": "wren",
+     "color": "#ffc83a",
+     "scale": 1.6,
+     "at": "w:woke"
+    },
+    {
+     "act": "flash",
+     "at": "w:woke",
+     "color": [
+      1,
+      0.85,
+      0.4
+     ],
+     "alpha": 0.3,
+     "dur": 0.25
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "shock",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "determined",
+     "at": "w:woke"
+    },
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "scared",
+     "at": "w:woke"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the lantern in Wren's hand",
+     "crop": true,
+     "tag": "insert",
+     "foreground": [
+      "lantern"
+     ],
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:woke",
+     "purpose": "gold light bursts out and wraps Wren in an aura",
+     "tag": "reveal",
+     "lens": 28,
+     "move": {
+      "kind": "snap",
+      "amount": 0.18,
+      "dur": 0.25
+     }
+    },
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "t:1.0",
+     "purpose": "Kip flinches from the light",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 8,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the end of the street",
+    "purpose": "Kip wound up and swung",
+    "chars": "Kip winds up and swings"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "angry",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "kip",
+     "side": "R",
+     "pose": "up",
+     "at": "w:wound"
+    },
+    {
+     "act": "arm",
+     "who": "kip",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "w:swung"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "sfx",
+     "kind": "whoosh",
+     "at": "w:swung",
+     "gain": 0.7
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "anticipation: Kip pulls his fist back",
+     "crop": true,
+     "tag": "action",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:swung",
+     "purpose": "Wren sees it coming",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50,
+     "move": {
+      "kind": "snap",
+      "amount": 0.15,
+      "dur": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "beat": 9,
+   "world": "town",
+   "mood": "dusk_town",
+   "grade": "teal_night",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the end of the street",
+    "purpose": "I hit back, hard",
+    "chars": "Wren strikes; dust and speedlines burst off Kip"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "angry",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "wren",
+     "side": "L",
+     "pose": "hold_out",
+     "at": "w:hit"
+    },
+    {
+     "act": "impact",
+     "at": {
+      "who": "kip",
+      "part": "torso"
+     },
+     "at_t": "w:hit",
+     "power": 1.3
+    },
+    {
+     "act": "emote",
+     "kind": "recoil",
+     "who": "kip",
+     "at": "w:back"
+    },
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "shock",
+     "at": "w:back"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren",
+      "kip"
+     ],
+     "size": "full",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "action: Wren lunges at Kip",
+     "tag": "action",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:hit",
+     "purpose": "impact: dust bursts off Kip",
+     "crop": true,
+     "tag": "action",
+     "lens": 35,
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.25
+     }
+    },
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Hard",
+     "purpose": "reaction: Kip staggers back, stunned",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 10,
+   "world": "park",
+   "mood": "golden",
+   "grade": "warm_amber",
+   "place": {
+    "wren": {
+     "at": [
+      -7,
+      1.2
+     ],
+     "rotY": 1.57
+    },
+    "kip": {
+     "at": [
+      4,
+      1.2
+     ],
+     "rotY": -1.57
+    },
+    "gran": {
+     "at": [
+      90,
+      60
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the park at golden hour",
+    "purpose": "ten seconds later, the park",
+    "chars": "Wren runs into the park, glowing"
+   },
+   "do": [
+    {
+     "act": "glitch",
+     "at": "start",
+     "dur": 0.3,
+     "label": "FF"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "wren",
+     "to": [
+      -3,
+      1.2
+     ],
+     "at": "start",
+     "speed": 2.6,
+     "run": true
+    },
+    {
+     "act": "aura",
+     "who": "wren",
+     "color": "#ffc83a",
+     "scale": 1.6,
+     "at": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "embers",
+     "at": "start",
+     "dur": 3,
+     "centre": [
+      -2,
+      1.6,
+      1
+     ],
+     "half": [
+      6,
+      2.4,
+      5
+     ],
+     "seed": 9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "wide",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "the park in warm golden light; Wren runs in, glowing",
+     "tag": "establish",
+     "newPlace": true,
+     "lens": 28,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:park",
+     "purpose": "Wren smiles: she made it",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 11,
+   "world": "park",
+   "mood": "golden",
+   "grade": "warm_amber",
+   "place": {},
+   "ir": {
+    "loc": "the park",
+    "purpose": "Kip was already there",
+    "chars": "Kip waits by the path; Wren stops dead"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "smirk",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "worried",
+     "at": "w:already"
+    },
+    {
+     "act": "fx",
+     "kind": "embers",
+     "at": "start",
+     "dur": 2.6,
+     "centre": [
+      -2,
+      1.6,
+      1
+     ],
+     "half": [
+      6,
+      2.4,
+      5
+     ],
+     "seed": 10
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Kip is waiting on the path",
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.08
+     }
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:already",
+     "purpose": "Wren's smile drops",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 12,
+   "world": "park",
+   "mood": "golden",
+   "grade": "warm_amber",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the park",
+    "purpose": "then he grew, and grew",
+    "chars": "Kip swells upward into a giant"
+   },
+   "do": [
+    {
+     "act": "grow",
+     "who": "kip",
+     "to_m": 9,
+     "at": "w:grew",
+     "dur": 1.2
+    },
+    {
+     "act": "shake",
+     "at": "w:grew",
+     "amp": 0.016,
+     "dur": 0.5
+    },
+    {
+     "act": "shake",
+     "at": "w:And",
+     "amp": 0.016,
+     "dur": 0.5
+    },
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "evil_grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "terror",
+     "at": "w:grew"
+    },
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 3,
+     "strength": 1,
+     "seed": 11
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Kip begins to swell",
+     "crop": true,
+     "tag": "dread",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:grew",
+     "purpose": "low angle at his feet: Kip towers into the sky",
+     "tag": "reveal",
+     "lens": 24
+    },
+    {
+     "subjects": [
+      "wren"
+     ],
+     "size": "face",
+     "angle": "high",
+     "at": "w:And",
+     "purpose": "Wren stares up in terror",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 13,
+   "world": "park",
+   "mood": "golden",
+   "grade": "warm_amber",
+   "peak": true,
+   "place": {},
+   "ir": {
+    "loc": "the park",
+    "purpose": "Kip was the storm",
+    "chars": "the giant Kip grins down; the wind howls"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "kip",
+     "v": "evil_grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "wren",
+     "v": "terror",
+     "at": "start"
+    },
+    {
+     "act": "fx",
+     "kind": "wind",
+     "at": "start",
+     "dur": 3.4,
+     "strength": 1,
+     "seed": 12
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:storm",
+     "gain": 0.9
+    },
+    {
+     "act": "shake",
+     "at": "w:storm",
+     "amp": 0.014,
+     "dur": 0.4
+    },
+    {
+     "act": "flash",
+     "at": "w:storm",
+     "color": [
+      0.7,
+      0.8,
+      1
+     ],
+     "alpha": 0.25,
+     "dur": 0.25
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the giant fills the sky over the park",
+     "tag": "reveal",
+     "lens": 24
+    },
+    {
+     "subjects": [
+      "kip"
+     ],
+     "size": "face",
+     "angle": "low",
+     "at": "w:storm",
+     "purpose": "the giant grins down: he was the storm",
+     "crop": true,
+     "tag": "reveal",
+     "lens": 50,
+     "move": {
+      "kind": "snap",
+      "amount": 0.15,
+      "dur": 0.25
+     }
+    }
+   ]
+  }
+ ]
+}

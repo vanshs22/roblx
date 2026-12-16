@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"lamp\" is spoken but the word plan has no hero row for it (candidate subject: lamp3): declare what the viewer sees when \"lamp\" is said"
+  },
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"lantern\" is spoken but the word plan has no hero row for it (candidate subject: lantern): declare what the viewer sees when \"lantern\" is said"
+  }
+ ],
+ "rows": [
+  {
+   "word": "Gran",
+   "nth": 1,
+   "subject": "gran",
+   "kind": "character",
+   "t": 5.74,
+   "shot": "b2s0",
+   "lag": -0.07,
+   "min_h": 0.4,
+   "h": 0.62,
+   "status": "ok"
+  },
+  {
+   "word": "Kip",
+   "nth": 1,
+   "subject": "kip",
+   "kind": "character",
+   "t": 14.47,
+   "shot": "b5s0",
+   "lag": -0.07,
+   "min_h": 0.2,
+   "h": 0.25,
+   "status": "ok"
+  }
+ ],
+ "metrics": {
+  "rows": 2,
+  "ok": 2,
+  "undeclared": 2,
+  "skipped": [],
+  "coverage": 1
+ }
+}
