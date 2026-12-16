@@ -73,7 +73,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   for (const [id, p] of Object.entries(bible.props || {})) if (p.lit !== undefined && p.start) litKey(id, 0, p.lit, 0);   // bible lit: true | 0..1, a practical light from frame 0
   for (let i = 0; i < beats.length; i++) {
     const b = scene.beats.find(x => x.beat === i); if (!b) fail(`scene has no entry for beat ${i}`);
-    const t0 = beatT0(i), t1 = beatT1(i), world = b.world; tl.beats.push({ i, t0, t1, peak: !!b.peak, job: beats[i].job }); if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
+    const t0 = beatT0(i), t1 = beatT1(i), world = b.world; tl.beats.push({ i, t0, t1, peak: !!b.peak, job: beats[i].job }); { const gr = b.grade ?? beats[i].grade; if (gr) (tl.grades ||= []).push({ beat: i, t0, t1, look: gr }); } if (!scene.worlds[world]) fail(`beat ${i}: unknown world "${world}"`);
     if (world !== curWorld || b.newWorld) { if (curWorld) tl.worlds.at(-1).t1 = t0; tl.worlds.push({ id: world, set: scene.worlds[world].set, mood: b.mood || scene.worlds[world].mood, origin: origin[world], t0, t1: tl.duration, landmarks: scene.worlds[world].landmarks || {} }); curWorld = world; }
     // blocking at the beat start: allowed to move only across a world change; otherwise it must match where they already are
     for (const [id, pl] of Object.entries(b.place || {})) {
@@ -318,6 +318,7 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
   function fx(a, i, world) {
     const e = { kind: a.kind, t0: a.t, t1: a.t + (a.dur ?? 1) }, o = origin[world];
     if (a.kind === 'wind') Object.assign(e, { strength: a.strength ?? 0.8, dir: a.dir ?? [1, 0], centre: [o[0] + (a.centre?.[0] ?? 0), a.centre?.[1] ?? 5, o[2] + (a.centre?.[2] ?? 0)], half: a.half ?? [30, 8, 25], seed: a.seed ?? i }), tl.sfx.push({ t: a.t, kind: 'gust', gain: 0.55 });
+    else if (a.kind === 'embers') Object.assign(e, { centre: [o[0] + (a.centre?.[0] ?? 0), a.centre?.[1] ?? 1.5, o[2] + (a.centre?.[2] ?? 0)], half: a.half ?? [6, 2.5, 8], seed: a.seed ?? i, rise: a.rise });   // looping sparks: a moving effect for the whole window
     else if (a.at?.char) { Object.assign(e, { at: charPoint(tl, a.at.char, a.t, a.at.y ?? 1) }); } else if (a.at?.prop) e.follow = a.at.prop; else if (a.at) e.at = [a.at[0] + o[0], a.at[1], a.at[2] + o[2]];
     for (const k of ['count', 'life', 'size', 'color', 'spread', 'up']) if (a[k] !== undefined) e[k] = a[k];
     if (a.follow) e.follow = a.follow;
@@ -357,11 +358,18 @@ export function captionChunks(L, keysOf = [], palette) {
     return ln.words.map(w => { let word = w.word; for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:\u2026]+$/); if (m && !/[.,?!;:\u2026]$/.test(word)) word += m[0]; j = q + 1; break; } return { ...w, word }; }); };
   for (const [li, ln] of L.entries()) { const W = punct(ln); let k = 0;
     const brk = j => j + 1 >= W.length || /[.,?!;:\u2026]$/.test(W[j].word) || W[j + 1].start - W[j].end > 0.35;   // a chunk ends after punctuation or before a pause over 0.35 s
+    const G = [];   // phrase groups: [start, count]
     while (k < W.length) { let n = 1; if (!brk(k)) n = 2;
       while (n < 3 && !brk(k + n - 1) && FW.has(strip(W[k + n - 1].word))) n++;   // extend over trailing function words (up to 3 words)
+      G.push([k, n]); k += n; }
+    // no sentence scraps: a lone non-key word left behind inside a sentence (no stop after the previous chunk, no pause) joins that chunk, up to 4 words
+    const SENT = /[.?!\u2026]$/;
+    for (let g = G.length - 1; g > 0; g--) { const [k1, n1] = G[g], [k0, n0] = G[g - 1];
+      if (n1 === 1 && n0 <= 3 && !SENT.test(W[k0 + n0 - 1].word) && !/[,;:]$/.test(W[k0 + n0 - 1].word) && W[k1].start - W[k0 + n0 - 1].end <= 0.35 && !keysOf.includes(strip(W[k1].word))) { G[g - 1] = [k0, n0 + 1]; G.splice(g, 1); } }
+    for (const [k, n] of G) {
       const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : Math.min(ln.end + 1.0, L[li + 1]?.words?.[0] ? L[li + 1].words[0].start : 1e9),   // the last chunk of a line stays up through the pause that follows (up to 1 s), so a silent action never looks like a missing caption
          key = grp.findIndex(w => keysOf.includes(strip(w.word)));
-      out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: KEYC[KEYS.indexOf(strip(grp[key].word)) % KEYC.length] }) }); k += n; } }
+      out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: KEYC[KEYS.indexOf(strip(grp[key].word)) % KEYC.length] }) }); } }
   return out;
 }
 export const solveCameras = (tl, worldSets) => { const r = compileCameras(tl, s => ({ lanes: worldSets[s.world].lanes, colliders: worldSets[s.world].colliders }), worldSets); markStill(tl); return r; };

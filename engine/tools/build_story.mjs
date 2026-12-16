@@ -42,6 +42,9 @@ const { c17 } = await import('../critics/c17_variety.mjs'), r17 = bad.length ? {
 fs.writeFileSync(path.join(dir, 'critique/c17.json'), JSON.stringify(r17, null, 1));
 console.log(`C17 variety/hook/payoff: ${r17.ok ? 'PASS' : 'FAIL'}${r17.warns.length ? ` (${r17.warns.length} warnings)` : ''}`, JSON.stringify(r17.metrics)); for (const e of r17.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`); for (const e of r17.warns) console.log(`  warn ${e.shot || ''} ${e.rule}: ${e.msg}`);
 if (!r17.ok && !process.argv.includes('--skip-variety')) process.on('exit', c => { if (!c) process.exitCode = 1; });
+{ const { c18 } = await import('../critics/c18_actionverb.mjs'), r18 = bad.length ? { ok: true, errors: [], warns: [], metrics: { skipped: ['cameras failed'] } } : c18(tl, bible, { timing });
+  fs.writeFileSync(path.join(dir, 'critique/c18.json'), JSON.stringify(r18, null, 1)); console.log(`C18 action verbs/payoff order: ${r18.ok ? 'PASS' : 'FAIL'}`, JSON.stringify(r18.metrics)); for (const e of r18.errors) console.log(`  ERROR ${e.shot || ''} ${e.rule}: ${e.msg}`);
+  if (!r18.ok && !process.argv.includes('--skip-verbs')) process.on('exit', c => { if (!c) process.exitCode = 1; }); }
 // C10: motion (foot slide, gait pace, hand contact) through the rig FK, every frame. Warnings unless --strict-motion (then a finding fails the build at exit).
 const { c10 } = await import('../critics/c10_motion.mjs'), r10 = c10(tl, {}, { strict: process.argv.includes('--strict-motion') }); fs.writeFileSync(path.join(dir, 'critique/c10.json'), JSON.stringify(r10, null, 1)); if (!r10.ok) process.on('exit', c => { if (!c) process.exitCode = 1; });
 console.log(`C10 motion: ${r10.ok ? 'PASS' : 'FAIL'}${r10.warns.length ? ` (${r10.warns.length} warnings)` : ''}`, JSON.stringify(r10.metrics)); for (const e of [...r10.errors.map(e => ['ERROR', e]), ...r10.warns.map(e => ['warn', e])]) console.log(`  ${e[0]} ${e[1].rule}: ${e[1].msg}`);

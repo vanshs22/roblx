@@ -1,0 +1,642 @@
+{
+ "seed": 31,
+ "mood": "dusk_town",
+ "wet": true,
+ "pieces": [
+  {
+   "kind": "ground",
+   "tex": "tex_grass",
+   "rect": [
+    -150,
+    -150,
+    150,
+    150
+   ],
+   "tile": 6,
+   "tint": 10129272
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_cobble",
+   "rect": [
+    -4.2,
+    -110,
+    4.2,
+    40
+   ],
+   "tile": 5,
+   "y": 0.02,
+   "wet": {
+    "roughness": 0.4,
+    "darken": 0.25,
+    "env": 0.14
+   }
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_concrete",
+   "rect": [
+    -9,
+    -110,
+    -4.2,
+    40
+   ],
+   "tile": 3,
+   "y": 0.04,
+   "tint": 14273460,
+   "wet": {
+    "roughness": 0.45,
+    "darken": 0.28,
+    "env": 0.12
+   }
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_concrete",
+   "rect": [
+    4.2,
+    -110,
+    9,
+    40
+   ],
+   "tile": 3,
+   "y": 0.04,
+   "tint": 14273460,
+   "wet": {
+    "roughness": 0.45,
+    "darken": 0.28,
+    "env": 0.12
+   }
+  },
+  {
+   "kind": "curb",
+   "rect": [
+    -4.32,
+    -110,
+    -4.17,
+    40
+   ]
+  },
+  {
+   "kind": "curb",
+   "rect": [
+    4.17,
+    -110,
+    4.32,
+    40
+   ]
+  },
+  {
+   "kind": "lamprow",
+   "id": "row",
+   "from": [
+    0,
+    10
+   ],
+   "to": [
+    0,
+    -78
+   ],
+   "n": 16,
+   "h": 3.4,
+   "offset": 4.9,
+   "flame": 2.2,
+   "haze": {
+    "color": 16757898,
+    "layers": 7,
+    "max": 0.55
+   },
+   "span": 40
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -14.5,
+    4
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    4
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    14.5,
+    4
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    4
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -14.5,
+    -5
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -5
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    14.5,
+    -5
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -5
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -14.5,
+    -14
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -14
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    14.5,
+    -14
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -14
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -14.5,
+    -23
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -23
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    14.5,
+    -23
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -23
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -14.5,
+    -32
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -32
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    14.5,
+    -32
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -32
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -14.5,
+    -41
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -41
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    14.5,
+    -41
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -41
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -14.5,
+    -50
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -50
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    14.5,
+    -50
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -50
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -14.5,
+    -59
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -9.860000000000001,
+    -59
+   ],
+   "rotY": 3.141592653589793,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    14.5,
+    -59
+   ],
+   "rotY": -1.5707963267948966,
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.95
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    9.860000000000001,
+    -59
+   ],
+   "rotY": 0.0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -10.6,
+    -6
+   ],
+   "rotY": -6,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    10.6,
+    -15
+   ],
+   "rotY": -4,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -10.6,
+    -24
+   ],
+   "rotY": -24,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    10.6,
+    -33
+   ],
+   "rotY": -22,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -10.6,
+    -42
+   ],
+   "rotY": -42,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    10.6,
+    -51
+   ],
+   "rotY": -40,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "bench",
+   "at": [
+    -6.4,
+    -2
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "fg"
+  },
+  {
+   "kind": "glb",
+   "file": "bench",
+   "at": [
+    -6.4,
+    -20
+   ],
+   "rotY": 1.5707963267948966,
+   "layer": "fg"
+  }
+ ],
+ "marks": {
+  "street_start": [
+   0,
+   8,
+   3.14
+  ],
+  "street_mid": [
+   0,
+   -18,
+   0
+  ],
+  "far_end": [
+   0,
+   -60,
+   0
+  ],
+  "left_walk": [
+   -6.5,
+   -8,
+   1.57
+  ],
+  "right_walk": [
+   6.5,
+   -8,
+   -1.57
+  ]
+ },
+ "lanes": [
+  {
+   "name": "road",
+   "box": [
+    -4,
+    -100,
+    4,
+    30
+   ],
+   "y": [
+    0.5,
+    3
+   ]
+  },
+  {
+   "name": "left_walk",
+   "box": [
+    -9,
+    -100,
+    -4.2,
+    30
+   ],
+   "y": [
+    0.5,
+    3
+   ]
+  },
+  {
+   "name": "right_walk",
+   "box": [
+    4.2,
+    -100,
+    9,
+    30
+   ],
+   "y": [
+    0.5,
+    3
+   ]
+  },
+  {
+   "name": "anywhere",
+   "box": [
+    -60,
+    -110,
+    60,
+    60
+   ],
+   "y": [
+    0.4,
+    45
+   ]
+  }
+ ],
+ "note": "lamp_row: a 90 m street receding down -z, 16 flame lamps per side (32 total, flame size 2.2, cap 3), haze planes thickening with distance, houses both sides. Moods: dusk_town (magenta dusk) or nocturne (ember night). Landmarks row0..row31 (row0/row1 nearest). Used for long perspective shots."
+}

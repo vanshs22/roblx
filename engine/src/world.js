@@ -414,6 +414,37 @@ P.traffic_light = (p, c) => {   // pole 3 m + signal head with red/amber/green d
 export const signalState = (p, t) => (p.states || []).filter(e => e.t <= t).sort((a, b) => a.t - b.t).at(-1)?.state ?? p.state ?? 'red';
 export function applySignals(set, t) { for (const { p, discs } of set.ctx.signals || []) { const on = ['red', 'amber', 'green'].indexOf(signalState(p, t)); discs.forEach((d, i) => { d.material.color.setHex(i === on ? d.material.emissive.getHex() : 0x2a2a2a); d.material.emissiveIntensity = i === on ? 1.4 : 0; }); } }
 
+
+// ---------- a long row of flame lamps receding into haze (technique from the references: strong perspective lines, many small lights, fog layers)
+// {kind:'lamprow', from:[x,z], to:[x,z], n:14, h:3.4, side:[-1,1] (both kerbs; offset metres each side of the line), flame:2.2 (size 0..3: night flames are capped at 3), haze:{color:0xffc89a, layers:6, max:0.5}, id:'row'}
+// Posts are procedural (no per-post point light: three.js lights are expensive); the warm pool, the additive flame sprite and the haze planes carry the look. Flames flicker in applySignals(t).
+let _flame; const flameTex = () => { if (_flame) return _flame; const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(32, 78, 2, 32, 78, 56); r.addColorStop(0, 'rgba(255,250,210,1)'); r.addColorStop(0.3, 'rgba(255,190,80,0.85)'); r.addColorStop(0.7, 'rgba(255,100,20,0.3)'); r.addColorStop(1, 'rgba(255,80,10,0)'); g.fillStyle = r; g.save(); g.translate(32, 78); g.scale(0.55, 1); g.translate(-32, -78); g.fillRect(0, 0, 64, 128); g.restore(); _flame = new THREE.CanvasTexture(cv); return _flame; };
+let _haze; const hazeTex = () => { if (_haze) return _haze; const cv = document.createElement('canvas'); cv.width = 8; cv.height = 128; const g = cv.getContext('2d'), r = g.createLinearGradient(0, 0, 0, 128); r.addColorStop(0, 'rgba(255,255,255,0)'); r.addColorStop(0.55, 'rgba(255,255,255,0.85)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 8, 128); _haze = new THREE.CanvasTexture(cv); return _haze; };
+const nodeSafe = f => (typeof document === 'undefined' ? null : f());   // node-side critics build the set without a canvas
+export const FLAME_MAX = 3;   // night flames above size 3 blow out the bloom and hide the post (Drive-skill lesson, measured in the v9 compare)
+P.lamprow = (p, c) => {
+  const g = new THREE.Group(); g.userData.absolute = true; c.flames ||= []; c.rowPools ||= [];
+  const [x0, z0] = p.from, [x1, z1] = p.to, n = p.n || 14, h = p.h || 3.4, sides = p.side || [-1, 1], len = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / len, dz = (z1 - z0) / len, nx = -dz, nz = dx, off = p.offset ?? 3.4;
+  const size = Math.min(FLAME_MAX, p.flame ?? 2.2), id = p.id || 'row', metal = M(0x23262c), brass = M(0x8a6a3a);
+  const flameMat = () => new THREE.SpriteMaterial({ map: nodeSafe(flameTex), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffffff });
+  let k = 0;
+  for (let i = 0; i < n; i++) for (const sd of sides) {
+    const f = n === 1 ? 0 : i / (n - 1), px = x0 + (x1 - x0) * f + nx * off * sd, pz = z0 + (z1 - z0) * f + nz * off * sd;
+    cyl(0.07, 0.06, h, metal, g, px, h / 2, pz, 8); cyl(0.17, 0.17, 0.12, metal, g, px, 0.06, pz, 8);
+    bx(0.42, 0.06, 0.42, metal, g, px, h + 0.05, pz); const bowl = cyl(0.26, 0.14, 0.22, brass, g, px, h + 0.17, pz, 10);   // a brazier bowl on the post
+    const fl = new THREE.Sprite(flameMat()); const base = size * 0.28; fl.scale.set(base * 0.7, base, 1); fl.position.set(px, h + 0.3 + base * 0.42, pz); fl.userData = { base, seed: k * 1.7 + 0.3 }; g.add(fl); c.flames.push(fl);
+    const ember = bx(0.3, 0.1, 0.3, new THREE.MeshStandardMaterial({ color: 0xff7a1a, emissive: 0xff6a00, emissiveIntensity: 2.2, roughness: 0.6 }), g, px, h + 0.3, pz); ember.castShadow = false; c.glow.push(ember);
+    if (c.wet || p.pools !== false) { const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: nodeSafe(poolTex), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55 })); pool.rotation.x = -Math.PI / 2; pool.position.set(px - nx * sd * 1.6, 0.07, pz - nz * sd * 1.6); pool.renderOrder = 2; g.add(pool); c.rowPools.push(pool); }
+    c.landmarks[id + k] = { group: g, height_m: h + 0.6, plinth_m: 0, topY: h + 0.6, at: [px, pz], hw: 1.2, noblock: true }; k++;
+  }
+  const hz = p.haze; if (hz) { const layers = hz.layers ?? 6, col = hz.color ?? 0xffc89a, width = p.span ?? 30;
+    for (let j = 1; j <= layers; j++) { const f = j / layers, d = len * (0.15 + 0.85 * f) , cx = x0 + dx * d, cz = z0 + dz * d;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(width, h * 2.4), new THREE.MeshBasicMaterial({ map: nodeSafe(hazeTex), color: col, transparent: true, opacity: (hz.max ?? 0.5) * f * f, depthWrite: false, fog: false }));
+      m.position.set(cx, h * 0.9, cz); m.rotation.y = Math.atan2(dx, dz); m.renderOrder = 3; g.add(m); } }
+  return g;
+};
+export function applyFlames(set, t) { for (const f of set.ctx.flames || []) { const s = f.userData.seed, k = 1 + 0.12 * Math.sin(t * 11 + s) + 0.07 * Math.sin(t * 17.3 + s * 2.1); f.scale.set(f.userData.base * 0.7 * (2 - k), f.userData.base * k, 1); f.material.opacity = 0.85 + 0.15 * Math.sin(t * 13 + s); } }
+
 installEnvKit(P, { THREE, bx, cyl, mesh, M, textTexture });   // story-specific architecture: homes, bakery, alley, park path, doors
 
 // ---------- the builder

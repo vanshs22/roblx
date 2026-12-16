@@ -55,6 +55,14 @@ Logic rules (the critics enforce them; do not work around them):
 8. **Captions** are placed away from heads automatically; a caption on a face fails C3.
 9. Read the contact sheets yourself (C4/C7) after the render: heights readable, wind visible, whole bodies, faces right, badges legible. You cannot hear audio; say so and give the loudness numbers and where the sounds are.
 
+## FEAT-003 additions (backgrounds, grade arc, action verbs)
+- **Set `lamp_row`** (`engine/sets/lamp_row.json`): a 90 m street with 32 flame lamps and haze planes, moods `dusk_town` or `nocturne`. New piece kind `lamprow` in `engine/src/world.js`; flame size is clamped to 3.
+- **Embers:** `{act:'fx', kind:'embers', dur, centre, half, count}` is a looping moving effect for long shots (`engine/src/effects.js`).
+- **Grade arc:** give a beat a `grade` in `beats.json` (`magenta_dusk`, `ember_red`, `teal_night`, `warm_amber`, `cold_horror`, `day_haze`, ...). `tl.grades` blends the looks between beat midpoints, so a film can go from magenta dusk to ember red. Without `grade` the single `bible.look` applies as before.
+- **Shadows:** every character gets a contact blob and a long soft cast blob (blobs, not a shadow map).
+- **Critic C18** (`engine/critics/c18_actionverb.mjs`, runs in `build_story.mjs`, skip with `--skip-verbs` only for diagnosis): ACTION_VERB_SHOWN, PAYOFF_BEFORE_INTRO (`bible.payoffs`), SHOT_NO_MOTION_FX (warn). Details and what is still not enforced: `references/variety-and-payoff.md`, section FEAT-003.
+- **Captions** are phrase chunks of up to 4 words; a lone non-key word no longer becomes its own caption inside a sentence.
+
 ## Hard rules
 
 1. **The engine makes every picture.** Only the v3.8 `render.mjs` draws frames. If it fails, report the exact error; never substitute another tool for a preview.

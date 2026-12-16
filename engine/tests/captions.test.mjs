@@ -18,7 +18,11 @@ drawHud(g, 100, 100, [{ ...plain, color: '#ffd21f' }], plain.t0 + 0.2); assert.d
 assert.ok(txt.includes('go home') && txt.some(t => t.endsWith('out')) && !txt.some(t => /out go|home the/.test(t)), 'punctuation must end a chunk: ' + JSON.stringify(txt));
 const H = captionChunks([line('Home, lamp. Dark sky')], keys).map(c => c.text); assert.deepEqual(H, ['home', 'lamp', 'dark sky'], '"home," must end a chunk even as its first word: ' + JSON.stringify(H));
 const P = captionChunks([line('red lamp glows', 0, { 1: 0.4 })], keys).map(c => c.text); assert.deepEqual(P, ['red', 'lamp glows'], 'pause over 0.35 s must end a chunk: ' + JSON.stringify(P));
-assert.deepEqual(captionChunks([line('red lamp glows', 0, { 1: 0.3 })], keys).map(c => c.text), ['red lamp', 'glows'], 'a 0.32 s pause does not end a chunk');
+assert.deepEqual(captionChunks([line('red lamp glows', 0, { 1: 0.3 })], keys).map(c => c.text), ['red lamp glows'], 'a 0.32 s pause does not end a chunk, and no one-word scrap is left behind (phrase chunks, FEAT-003)');
+// phrase chunks: a lone non-key word after a sentence's chunk joins it (up to 4 words); a stop or a key word keeps its own caption
+assert.ok(captionChunks([line('the kids all ran home')], keys).every(c => c.text.split(' ').length <= 4), 'chunks stay at 4 words or fewer');
+assert.ok(captionChunks([line('we sat by the fire and listened')], keys).every(c => c.text.split(' ').length > 1), 'no one-word scraps inside a sentence');
+assert.ok(captionChunks([line('we ran. Dark')], keys).some(c => c.text === 'dark'), 'a key word after a full stop keeps its own caption');
 // hold and release: a chunk holds until the next one starts; the last chunk of a line holds at most 1 s past the line end
 const lastOfLine0 = C.filter(c => c.t0 < 6).at(-1); assert.ok(Math.abs(lastOfLine0.t1 - (L[0].end + 1 - 0.01)) < 1e-6, 'last chunk of a line holds 1 s then releases: ' + lastOfLine0.t1);
 assert.ok(C.slice(0, -1).filter(c => c.t0 < 6 && c !== lastOfLine0).every((c, i, a) => Math.abs(c.t1 - (C[C.indexOf(c) + 1].t0 - 0.01)) < 1e-6), 'inner chunks hold until the next chunk');

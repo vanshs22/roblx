@@ -1,6 +1,6 @@
 // Browser: draws effects, props and the HUD for frame time t onto the scene. Everything comes from pure functions of t (effects.js, props.js, hud.js).
 import * as THREE from 'three';
-import { wind, burst, trail, sway } from './effects.js';
+import { wind, burst, trail, embers, sway } from './effects.js';
 import { propState, propLit } from './props.js';
 import { drawHud } from './hud.js';
 import { makeProp } from './world.js';
@@ -56,8 +56,8 @@ export class FxRenderer {
     for (const e of ef) {
       if (e.kind === 'wind') continue;
       const origin = e.follow ? at(e) : null;
-      const ps = e.kind === 'trail' ? trail(e, t, origin) : burst(e, t, origin);
-      for (const p of ps) put(p, p.kind === 'hearts' ? TEX.heart : p.kind === 'sparkle' ? TEX.sparkle : TEX.puff, p.size * (p.kind === 'hearts' ? 3 : p.kind === 'sparkle' ? 2.6 : 2.2), p.kind === 'hearts' || p.kind === 'sparkle' ? 0xffffff : p.color, p.alpha);
+      const ps = e.kind === 'trail' ? trail(e, t, origin) : e.kind === 'embers' ? embers(e, t) : burst(e, t, origin);
+      for (const p of ps) put(p, p.kind === 'ember' ? TEX.puff : p.kind === 'hearts' ? TEX.heart : p.kind === 'sparkle' ? TEX.sparkle : TEX.puff, p.size * (p.kind === 'ember' ? 2.4 : p.kind === 'hearts' ? 3 : p.kind === 'sparkle' ? 2.6 : 2.2), p.kind === 'hearts' || p.kind === 'sparkle' ? 0xffffff : p.color, p.alpha);
     }
     for (; n < this.sprites.length; n++) this.sprites[n].visible = false;
     return propPos;

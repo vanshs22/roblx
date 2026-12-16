@@ -9,7 +9,7 @@ import { doorAngle, sampleCharacter, sampleCamera, shakeAt, lampLevel, whipAt, w
 import { Post, lookFor } from './post.js'; import { loadGlbProp } from './glbprops.js';
 import { Telemetry } from './telemetry.js';
 import { FxRenderer } from './fxrender.js';
-import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, applyTints, applySignals, fitSun, MOODS } from './world.js';
+import { loadAssets, buildSet, applyMood, applyLamps, applyDoors, applyTints, applySignals, applyFlames, fitSun, MOODS } from './world.js';
 import { subTime, shutterFor, halton, disc, jitter, shear, LENS, SUN_JITTER } from './subframe.js';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
 const tl = await (await fetch(q.get('tl') || '/data/timeline.json')).json();
@@ -38,7 +38,7 @@ const fx = new FxRenderer(scene, renderer, tl, W, H, { root: scene, landmarks: l
 const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 400), tel = new Telemetry(renderer, scene, W, H);
 const Q = Math.max(1, Math.round(+q.get('q') || 1)), post = tl.look && !q.has('nopost') ? new Post(renderer, W, H, { samples: Q > 1 ? 0 : 4 }) : null;   // tl.look (bible.look) turns the post chain on; old films render as before
 const sunUv = () => { const sun = scene.userData.lights?.sun; if (!sun || !(sun.intensity > 1)) return null; const v = sun.position.clone().project(cam); return v.z < 1 && Math.abs(v.x) < 1.6 && Math.abs(v.y) < 1.6 ? [(v.x + 1) / 2, (v.y + 1) / 2] : null; };
-const postFrame = (src, n, t, wnow, k, dof) => { const look = lookFor(tl, wnow); if (!look) return false; const [wa, wc] = washAt(tl, t); post.finish(src, cam, look, { n, dof, focus: cam.position.distanceTo(new THREE.Vector3(...k.target)), whip: whipAt(tl, n), wash: wa, washColor: wc, lightUv: sunUv() }); return true; };
+const postFrame = (src, n, t, wnow, k, dof) => { const look = lookFor(tl, wnow, t); if (!look) return false; const [wa, wc] = washAt(tl, t); post.finish(src, cam, look, { n, dof, focus: cam.position.distanceTo(new THREE.Vector3(...k.target)), whip: whipAt(tl, n), wash: wa, washColor: wc, lightUv: sunUv() }); return true; };
 const TELN = +q.get('tel') || 1, rim = new THREE.DirectionalLight(0xffffff, 0), key = new THREE.DirectionalLight(0xffe2c4, 0); scene.add(rim, rim.target, key, key.target); const kspot = new THREE.SpotLight(0xffe2c4, 0, 0, 0.32, 1, 0); scene.add(kspot, kspot.target);   // night interiors: the face key is a narrow soft spot, so it lights the subject and not the walls   // key: a soft warm light from the lens side, so faces always read (no shadows)
    // rim light: behind the subject, opposite the lens, so figures separate from the world
 const LENS_R = q.has('lens') ? +q.get('lens') : LENS;   // q=N sub-frames per frame (1 = the plain path below)
@@ -52,9 +52,9 @@ window.frame = Q > 1 ? n => accumulate(n) : n => {
   if (wnow && activeWorld !== wnow.id + '|' + wnow.mood) { activeWorld = wnow.id + '|' + wnow.mood; applyMood(scene, renderer, sets[wnow.id], wnow.mood || 'day', assets, 16); }
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
   if (wnow) { const m = sets[wnow.id].lights?.mood || MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1] * (wnow.rim ?? 1); const spot = m.key?.[2] === 'spot'; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = spot ? 0 : (m.key?.[1] ?? 0.6); key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); kspot.color.setHex(m.key?.[0] ?? 0xffe2c4); kspot.intensity = spot ? m.key[1] : 0; kspot.target.position.copy(tg); kspot.position.copy(key.position); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, t)); }
-  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, t)); applyTints(w, tintsAt(tl, t)); applySignals(w, t); }
+  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, t)); applyTints(w, tintsAt(tl, t)); applySignals(w, t); applyFlames(w, t); }
   const props = fx.update(t, cam, chars); fx.drawHud(t);
-  if (post && lookFor(tl, wnow)) { post.renderScene(scene, cam); postFrame(post.rtScene.texture, n, t, wnow, k, true); } else renderer.render(scene, cam);
+  if (post && lookFor(tl, wnow, t)) { post.renderScene(scene, cam); postFrame(post.rtScene.texture, n, t, wnow, k, true); } else renderer.render(scene, cam);
   fx.renderHud();
   return { n, t, props, characters: n % TELN === 0 ? tel.measure(cam, chars) : undefined, floor: n % TELN === 0 ? tel.floor : undefined };
 };
@@ -69,7 +69,7 @@ const pose = (shot, ts, wnow) => {   // everything that moves, at time ts (wnow 
   const k = sampleCamera(tl, ts); if (scene.userData.dome) scene.userData.dome.material.uniforms.uT.value = ts; cam.position.set(...k.pos); cam.fov = k.fov; cam.updateProjectionMatrix(); cam.lookAt(...k.target); if (k.roll) cam.rotateZ(k.roll); const [sx, sy] = shakeAt(tl, ts); if (sx || sy) { const d = cam.position.distanceTo(new THREE.Vector3(...k.target)); cam.translateX(sx * d); cam.translateY(sy * d); } cam.updateMatrixWorld();
   if (wnow) { const here = chars.filter(c => Math.hypot(c.root.position.x - wnow.origin[0], c.root.position.z - wnow.origin[2]) < 150), p = (here.length ? here : chars).map(c => c.root.position), cx = p.reduce((a, v) => a + v.x, 0) / p.length, cz = p.reduce((a, v) => a + v.z, 0) / p.length, r = Math.max(8, ...p.map(v => Math.hypot(v.x - cx, v.z - cz) + 6)); fitSun(scene, [cx, 0, cz], Math.min(60, r * 1.3)); }
   if (wnow) { const m = sets[wnow.id].lights?.mood || MOODS[wnow.mood || 'day'], tg = new THREE.Vector3(...k.target), back = tg.clone().sub(cam.position).setY(0).normalize(); rim.color.setHex(m.rim[0]); rim.intensity = m.rim[1] * (wnow.rim ?? 1); const spot = m.key?.[2] === 'spot'; key.color.setHex(m.key?.[0] ?? 0xffe2c4); key.intensity = spot ? 0 : (m.key?.[1] ?? 0.6); key.target.position.copy(tg); key.position.copy(cam.position).add(new THREE.Vector3(-1.2, 1.0, 0)); kspot.color.setHex(m.key?.[0] ?? 0xffe2c4); kspot.intensity = spot ? m.key[1] : 0; kspot.target.position.copy(tg); kspot.position.copy(key.position); rim.target.position.copy(tg); rim.position.copy(tg).addScaledVector(back, 12).add(new THREE.Vector3(2.5, 8, 0)); applyLamps(sets[wnow.id], i => lampLevel(tl, i, ts)); }
-  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, ts)); applyTints(w, tintsAt(tl, ts)); applySignals(w, ts); }
+  for (const w of Object.values(sets)) { applyDoors(w, id => doorAngle(tl, id, ts)); applyTints(w, tintsAt(tl, ts)); applySignals(w, ts); applyFlames(w, ts); }
   return { k, props: fx.update(ts, cam, chars) };
 };
 // Fastest screen motion in pixels across a 180-degree shutter: pose at t -/+ half a frame (clamped to the shot), project the hand/foot
