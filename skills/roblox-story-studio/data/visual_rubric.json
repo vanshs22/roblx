@@ -1,0 +1,140 @@
+{
+ "scale": "0-8 per category, evidence required (time + what is visible)",
+ "categories": {
+  "characters": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Faces/bodies flat or inconsistent, blank blocks",
+    "5": "Readable, consistent, some detail",
+    "8": "Polished, distinct silhouettes and clothing, identical across cuts"
+   }
+  },
+  "expression": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Same face in every shot",
+    "5": "Faces change but not always with the beat",
+    "8": "Every beat has a readable expression that fits the line"
+   }
+  },
+  "animation": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Sliding, T-poses, frozen",
+    "5": "Moves, stiff or repetitive",
+    "8": "Weighted, planted feet, anticipation and follow-through"
+   }
+  },
+  "interaction": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Hands float beside props or doors",
+    "5": "Contact mostly right",
+    "8": "Hands touch, hold, release believably"
+   }
+  },
+  "camera": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Same shot repeated, subject cropped or tiny",
+    "5": "Varied but unmotivated",
+    "8": "Each shot has a purpose, clean framing, correct screen direction"
+   }
+  },
+  "continuity": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Props or people pop, flip sides",
+    "5": "Minor slips",
+    "8": "Geography, clothes, props, sides all consistent"
+   }
+  },
+  "environment": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Empty plane with a few boxes",
+    "5": "Some layers and props",
+    "8": "Three depth layers, story-bearing props, recognisable place"
+   }
+  },
+  "materials": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Flat colour, plastic",
+    "5": "Some variation",
+    "8": "Believable surfaces, wear, reflections where wet or metal"
+   }
+  },
+  "lighting": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Flat or blown out, faces dark",
+    "5": "Key light present, mood unclear",
+    "8": "Motivated key/rim/fill, faces readable, mood matches the beat"
+   }
+  },
+  "composition": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Subject centred and cut off",
+    "5": "Acceptable",
+    "8": "Rule of thirds or deliberate symmetry, foreground/mid/back separation"
+   }
+  },
+  "vfx": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Missing or pasted on top",
+    "5": "Present, loosely tied to action",
+    "8": "Attached to the actor or impact, lights nearby surfaces"
+   }
+  },
+  "captions": {
+   "score": null,
+   "evidence": "",
+   "anchors": {
+    "2": "Cover faces or action, unreadable",
+    "5": "Readable",
+    "8": "Readable, in the safe band, key word colour, matched to speech"
+   }
+  }
+ },
+ "must_answer": [
+  {
+   "q": "At each key moment, does the on-screen action match the narration?",
+   "answer": null,
+   "evidence": ""
+  },
+  {
+   "q": "Is any prop or hand floating, detached or clipping?",
+   "answer": null,
+   "evidence": ""
+  },
+  {
+   "q": "Is any frame or shot frozen without reason?",
+   "answer": null,
+   "evidence": ""
+  },
+  {
+   "q": "Does any character or prop pop in, vanish or change shape between cuts?",
+   "answer": null,
+   "evidence": ""
+  },
+  {
+   "q": "Would you post this as is? If not, name the top 3 fixes.",
+   "answer": null,
+   "evidence": ""
+  }
+ ]
+}
