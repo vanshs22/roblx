@@ -1,0 +1,24 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "layer_flat",
+   "msg": "midground layer uses one colour/material for all 6 pieces",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "metrics": {
+  "layers": {
+   "fg": 25,
+   "mid": 6,
+   "bg": 16
+  },
+  "glb": 40,
+  "pieces": 47,
+  "wet": true,
+  "score": 88
+ },
+ "score": 88
+}

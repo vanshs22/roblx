@@ -57,3 +57,30 @@ Known gaps: flat comic faces and glossy sleeves, monotone navy grade, no haze or
 - Worked: Blender 4.2.3 runs headless in the sandbox (needed extra shared libs). `build_set.py` exports 4 original GLB set pieces (lamp row, townhouse, watchtower, market stall) that pass `glb_check.mjs`; set `street_blender.json` loads in the engine.
 - Not done or not proven: no hero still of the new pieces in a story shot, no Cycles plate render (no GPU, no instance launched), blender-mcp not exercised (no display), `onstart.sh` Blender install untested. Look is flat low-poly with vertex AO only.
 - blender-mcp is GPL-3.0; only its README was read. See `skills/roblox-story-studio/references/blender-path.md`.
+
+## v10 "Ember Street" same-story comparison, ours vs the Drive skill (Remotion), 2026-12
+
+Story: 29.9 s, five locations (lamp row at dusk, market with Blender GLB pieces, bakery, lamp row at night, the row again after a cut), narration generated once with `tools/voice.mjs` (en-US-AvaNeural, +6 %, -2 Hz) and reused: the same wav and word times drive both builds. Files: `skills/roblox-story-studio/examples/v10-ember-street/` (story, `output/v10-ember-street.mp4`, `output/sheet_ours.png`, `output/sheet_theirs.png`, `remotion_equivalent/` with the generator for the Remotion project, which lives outside the repo at `/projects/sandbox/blocky-studio/projects/ember-street`). Outputs: `/projects/sandbox/cmp3/out/ours.mp4` (720x1280, 30.1 s), `theirs.mp4` (720x960, 29.6 s, the Drive skill's native size), `sheet_ours.png`, `sheet_theirs.png`.
+
+GPU run (one throwaway Vast instance, RTX 2060, label `kiro-compare-<epoch>`, script `/projects/sandbox/vast_compare3.sh`): ours `GL_BACKEND=gpu` 49 s render (16 chunks, 4 workers, q 4); theirs Remotion `--gl=angle-egl` 81 s (concurrency 2). Blender 4.2.3 installed on the box by `onstart3.sh` (the Blender step now runs in the background after `setup_done`); it was not used for rendering, the GLBs were exported in the sandbox.
+
+Measured on our film: critics C0-C3 and C8-C18 pass with no `--skip-*` (C1 92, C13 100, C14 100, C15 lamp_row 88 / street_blender 100 / bakery_in 64 with warnings); C10 foot slide warn 2.4 cm; ref_bands gate `--profile reel_short` PASS (6.3 cuts/10 s, median 1.37 s, longest hold 2.6 s); video_qa pass (caption coverage 98.9 %); loudness -15.6 LUFS (theirs -20.7 LUFS); `node tests/run.mjs` and `tests/c17.test.mjs` exit 0.
+
+What improved against v9 and the earlier compare (judged from the two contact sheets, not by a viewer panel):
+- Blocky hard-edged limbs and hands, palette-locked outfits, readable expressions (laugh, deadpan, void eyes on "thank you"). The v9 critic failures (arm on "away", void eyes on "thank") are fixed in v10: C18 passes with 8 of 8 verbs shown.
+- Real location changes with a grade arc: magenta dusk, afternoon, warm amber, ember red. The payoff character is only on screen after "stranger".
+- Ours is louder and balanced (-15.6 vs -20.7 LUFS) and has 21 shots against 11.
+
+Where theirs is still better or equal:
+- Their fire-bowl street, ember haze and grade read more cinematic in the establishing shots. Their face and torso close-ups are bolder (big eyes, heavy brows).
+- Their characters are cheaper but more saturated, and the film needed no critic iteration.
+
+Not improved or failing:
+- Market sky is black above the horizon in `street_blender` (the set renders without a sky dome at that world offset; only shots that look down avoid it). The market camera lane forces a road-heavy view, so the two-shot was replaced by Nana medium shots.
+- The "stranger" (`shade`) is the same outfit as Pip with a pale skin, which reads as Pip with a flat face in the night shots. It appears through a cut to a new world (`row3`) to avoid a teleport error, which is a workaround.
+- The theirs `shade` skin override did not take (same skin as Pip), (cause not investigated).
+- C1 warns story_escalation and no_loop; C8 has 24 warnings (LAYERS, LIFE below 10 things per world); bakery_in C15 is 64.
+- No scroll panel was run on v10. The critics pass, which earlier proved necessary but not sufficient.
+- lamp_row had no real lamps (the lamp-row posts are decor); v10 added 6 `lamp` pieces to `sets/lamp_row.json` so lamp acts light something. `street_blender` watchtower was moved out of the BOOKS shop footprint.
+
+Instance deletion check: first attempt (`66186430`) was orphaned when my shell was killed, deleted through the API; a second (`66188116`) was deleted by the script trap when a debug run was interrupted; the final run used `66192663` and the trap deleted it (`{"success": true}`). After the run the instance list through the API is empty; no instance created by this feature remains. Only ids and labels are recorded here, never the key. The two foreign RTX 3060 instances (66094035, 66096157) were not touched and did not appear in this key's list.

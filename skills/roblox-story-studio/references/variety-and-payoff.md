@@ -66,3 +66,11 @@ Technique only; no assets were copied from the third-party skill. Evidence is th
 | Cuts about 1.5 s, push-ins 15-25 %, last frame of a close-up holds the whole head, 6+ locations | authoring guidance only | NOT enforced | C1 reports mean shot, but no critic caps a push at 25 % or checks the last frame of a close-up. `heroShots` still defaults to a 5 % push. Sets for different locations exist (`lamp_row`, `town_square_night`, `park_golden`, `bakery_in`, `cafe_in`) but no critic counts locations. |
 
 What did not improve: the pose variety (front-on standing) is a story-writing problem and still has no critic; the blob shadows are a cheat; none of this has been judged by a viewer panel yet, only by stills and tests. The grade arc has only been proven on the CPU mirror (`gradeRGB`), not measured on rendered frames.
+
+## Lessons from the v10 same-story comparison (generic)
+- Plan the stage for the set's camera lanes before writing shots: in `street_blender` the cameras live on the road, so characters standing 6 m back on the pavement give a frame that is mostly asphalt; stand them at the kerb (z about -4.5) and use medium shots. In `bakery_in` the camera lane is the front strip only, so put both characters in front of the counter.
+- A character that must be hidden until its intro word can be placed in a fresh world (same set, new origin) at the beat that introduces it; this avoids teleport errors and keeps `PAYOFF_BEFORE_INTRO` clean.
+- A turn-in-place plus walk start slides the feet (11 cm in one frame on v10). Face the character down the walk before the beat, or drop the walk and show the verb with an arm and the lamps.
+- Story jobs the C1 critic requires are `hook, rule, want, crisis, turn, payoff, button`, with the payoff and the turn marked as peaks; 21 shots in 30 s (6.7 cuts/10 s) sits inside the reel_short band, 27 does not.
+- Lamp acts only light `lamp` pieces (first six); a `lamprow` post is decor. Add `lamp` pieces if a story needs a lamp that goes out.
+- Not enforced and still open: a sky in `street_blender`, stranger design distinct from the narrator, viewer-panel testing.

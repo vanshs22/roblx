@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "story_escalation",
+   "msg": "0 failed tries; the story needs at least 3 that escalate",
+   "tier": "warn"
+  },
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment",
+   "tier": "warn"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "size_run",
+   "msg": "three medium shots in a row ending at b2s2: vary the size (wide, medium, close) so the cut means something",
+   "tier": "warn"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "static_subject",
+   "msg": "nana does nothing for 1.1 s (action energy 0.00 < 0.3): give them an emote, gesture, walk or hop, or tag the shot reveal/dread/reaction if the stillness is the point",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 92,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [],
+  "payoff_at": 0.77,
+  "peaks": 4,
+  "pace": "reel_short",
+  "shots": 21,
+  "cuts_per_10s": 6.7,
+  "mean_shot": 1.41,
+  "median_shot": 1.37,
+  "devices": {
+   "push": 11,
+   "cut": 8,
+   "snap": 2
+  },
+  "tagged_share": 1,
+  "fx": 7,
+  "snap_punch": 2,
+  "plain_run": 1,
+  "solo_share": 0.76,
+  "unflagged_crowd": 0,
+  "moving_share": 0.95,
+  "waivers": 0
+ }
+}

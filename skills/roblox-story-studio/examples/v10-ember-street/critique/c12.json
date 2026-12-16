@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.47 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 2.1
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.67 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 8.27
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 15
+  },
+  {
+   "shot": "b4s1",
+   "rule": "NO_NEXT",
+   "msg": "nana's act list ends at 16.72 s, before the shot ends at 17.30 s, and no hold is declared: give nana a next act or write \"hold\"",
+   "t": 16.72
+  },
+  {
+   "shot": "b5s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.93 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 17.3
+  },
+  {
+   "shot": "b6s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.70 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 20.8
+  },
+  {
+   "shot": "b8s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 26.07
+  },
+  {
+   "shot": "b8s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.83 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 26.97
+  },
+  {
+   "shot": "b8s2",
+   "rule": "NO_NEXT",
+   "msg": "shade's act list ends at 28.74 s, before the shot ends at 29.70 s, and no hold is declared: give shade a next act or write \"hold\"",
+   "t": 28.74
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 21,
+  "acts": 32
+ }
+}

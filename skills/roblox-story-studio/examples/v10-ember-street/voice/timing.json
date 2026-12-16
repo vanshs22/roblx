@@ -1,0 +1,453 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+6",
+ "duration": 29.87,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "Every dusk, I light the lamps on Ember Street.",
+   "start": 0,
+   "end": 3.63,
+   "words": [
+    {
+     "word": "Every",
+     "start": 0.9,
+     "end": 1.218
+    },
+    {
+     "word": "dusk",
+     "start": 1.23,
+     "end": 1.631
+    },
+    {
+     "word": "I",
+     "start": 1.702,
+     "end": 1.761
+    },
+    {
+     "word": "light",
+     "start": 1.773,
+     "end": 2.044
+    },
+    {
+     "word": "the",
+     "start": 2.056,
+     "end": 2.15
+    },
+    {
+     "word": "lamps",
+     "start": 2.162,
+     "end": 2.48
+    },
+    {
+     "word": "on",
+     "start": 2.492,
+     "end": 2.657
+    },
+    {
+     "word": "Ember Street",
+     "start": 2.681,
+     "end": 3.294
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "Every single one, all the way down the hill.",
+   "start": 3.89,
+   "end": 6.91,
+   "words": [
+    {
+     "word": "Every",
+     "start": 3.99,
+     "end": 4.344
+    },
+    {
+     "word": "single",
+     "start": 4.356,
+     "end": 4.674
+    },
+    {
+     "word": "one",
+     "start": 4.686,
+     "end": 5.028
+    },
+    {
+     "word": "all",
+     "start": 5.452,
+     "end": 5.594
+    },
+    {
+     "word": "the",
+     "start": 5.606,
+     "end": 5.723
+    },
+    {
+     "word": "way",
+     "start": 5.735,
+     "end": 5.889
+    },
+    {
+     "word": "down",
+     "start": 5.9,
+     "end": 6.148
+    },
+    {
+     "word": "the",
+     "start": 6.16,
+     "end": 6.231
+    },
+    {
+     "word": "hill",
+     "start": 6.242,
+     "end": 6.573
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "At the market, Nana says a lit lamp keeps the night away.",
+   "start": 7.17,
+   "end": 11.06,
+   "words": [
+    {
+     "word": "At",
+     "start": 7.27,
+     "end": 7.459
+    },
+    {
+     "word": "the",
+     "start": 7.47,
+     "end": 7.541
+    },
+    {
+     "word": "market",
+     "start": 7.553,
+     "end": 8.001
+    },
+    {
+     "word": "Nana",
+     "start": 8.331,
+     "end": 8.685
+    },
+    {
+     "word": "says",
+     "start": 8.697,
+     "end": 8.897
+    },
+    {
+     "word": "a",
+     "start": 8.909,
+     "end": 8.98
+    },
+    {
+     "word": "lit",
+     "start": 8.992,
+     "end": 9.298
+    },
+    {
+     "word": "lamp",
+     "start": 9.31,
+     "end": 9.652
+    },
+    {
+     "word": "keeps",
+     "start": 9.664,
+     "end": 9.935
+    },
+    {
+     "word": "the",
+     "start": 9.947,
+     "end": 10.053
+    },
+    {
+     "word": "night",
+     "start": 10.065,
+     "end": 10.265
+    },
+    {
+     "word": "away",
+     "start": 10.277,
+     "end": 10.702
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "b3",
+   "text": "Her bakery stays warm till morning, so I laughed.",
+   "start": 11.37,
+   "end": 14.73,
+   "words": [
+    {
+     "word": "Her",
+     "start": 11.47,
+     "end": 11.694
+    },
+    {
+     "word": "bakery",
+     "start": 11.706,
+     "end": 12.071
+    },
+    {
+     "word": "stays",
+     "start": 12.083,
+     "end": 12.425
+    },
+    {
+     "word": "warm",
+     "start": 12.437,
+     "end": 12.779
+    },
+    {
+     "word": "till",
+     "start": 12.791,
+     "end": 12.991
+    },
+    {
+     "word": "morning",
+     "start": 13.003,
+     "end": 13.416
+    },
+    {
+     "word": "so",
+     "start": 13.51,
+     "end": 13.687
+    },
+    {
+     "word": "I",
+     "start": 13.699,
+     "end": 13.793
+    },
+    {
+     "word": "laughed",
+     "start": 13.805,
+     "end": 14.383
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "b4",
+   "text": "I thought she was joking.",
+   "start": 14.99,
+   "end": 16.86,
+   "words": [
+    {
+     "word": "I",
+     "start": 15.09,
+     "end": 15.397
+    },
+    {
+     "word": "thought",
+     "start": 15.408,
+     "end": 15.668
+    },
+    {
+     "word": "she",
+     "start": 15.68,
+     "end": 15.809
+    },
+    {
+     "word": "was",
+     "start": 15.821,
+     "end": 15.974
+    },
+    {
+     "word": "joking",
+     "start": 15.986,
+     "end": 16.505
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "b5",
+   "text": "Tonight, I lit them all, and walked home alone.",
+   "start": 17.27,
+   "end": 20.46,
+   "words": [
+    {
+     "word": "Tonight",
+     "start": 17.37,
+     "end": 17.912
+    },
+    {
+     "word": "I",
+     "start": 18.007,
+     "end": 18.054
+    },
+    {
+     "word": "lit",
+     "start": 18.066,
+     "end": 18.278
+    },
+    {
+     "word": "them",
+     "start": 18.29,
+     "end": 18.467
+    },
+    {
+     "word": "all",
+     "start": 18.49,
+     "end": 18.785
+    },
+    {
+     "word": "and",
+     "start": 18.891,
+     "end": 19.044
+    },
+    {
+     "word": "walked",
+     "start": 19.104,
+     "end": 19.387
+    },
+    {
+     "word": "home",
+     "start": 19.398,
+     "end": 19.599
+    },
+    {
+     "word": "alone",
+     "start": 19.611,
+     "end": 20.118
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "b6",
+   "text": "Then the last lamp went out.",
+   "start": 20.77,
+   "end": 22.64,
+   "words": [
+    {
+     "word": "Then",
+     "start": 20.87,
+     "end": 21.07
+    },
+    {
+     "word": "the",
+     "start": 21.082,
+     "end": 21.177
+    },
+    {
+     "word": "last",
+     "start": 21.188,
+     "end": 21.53
+    },
+    {
+     "word": "lamp",
+     "start": 21.542,
+     "end": 21.802
+    },
+    {
+     "word": "went",
+     "start": 21.813,
+     "end": 21.967
+    },
+    {
+     "word": "out",
+     "start": 21.979,
+     "end": 22.285
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "b7",
+   "text": "A stranger stood in the dark where it died.",
+   "start": 23,
+   "end": 25.64,
+   "words": [
+    {
+     "word": "A",
+     "start": 23.1,
+     "end": 23.253
+    },
+    {
+     "word": "stranger",
+     "start": 23.265,
+     "end": 23.772
+    },
+    {
+     "word": "stood",
+     "start": 23.784,
+     "end": 24.114
+    },
+    {
+     "word": "in",
+     "start": 24.126,
+     "end": 24.197
+    },
+    {
+     "word": "the",
+     "start": 24.209,
+     "end": 24.303
+    },
+    {
+     "word": "dark",
+     "start": 24.315,
+     "end": 24.633
+    },
+    {
+     "word": "where",
+     "start": 24.645,
+     "end": 24.786
+    },
+    {
+     "word": "it",
+     "start": 24.798,
+     "end": 24.869
+    },
+    {
+     "word": "died",
+     "start": 24.881,
+     "end": 25.293
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "b8",
+   "text": "It smiled, and whispered, thank you.",
+   "start": 26.05,
+   "end": 28.81,
+   "words": [
+    {
+     "word": "It",
+     "start": 26.15,
+     "end": 26.35
+    },
+    {
+     "word": "smiled",
+     "start": 26.362,
+     "end": 26.952
+    },
+    {
+     "word": "and",
+     "start": 27.011,
+     "end": 27.211
+    },
+    {
+     "word": "whispered",
+     "start": 27.223,
+     "end": 27.766
+    },
+    {
+     "word": "thank",
+     "start": 27.836,
+     "end": 28.119
+    },
+    {
+     "word": "you",
+     "start": 28.131,
+     "end": 28.45
+    }
+   ]
+  }
+ ]
+}

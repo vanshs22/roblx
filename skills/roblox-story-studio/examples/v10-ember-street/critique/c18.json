@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "verbs": 8,
+  "shown": 8,
+  "payoffs": 1,
+  "skipped": [],
+  "static_shots": 0
+ }
+}

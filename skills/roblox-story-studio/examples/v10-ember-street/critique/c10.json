@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "pip's planted foot slides 2.4 cm in one frame (2 frames from 4.13 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "pip",
+   "t": 4.13,
+   "cm": 2.4
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "pip": {
+    "episodes": 1,
+    "worst": {
+     "t": 4.17,
+     "cm": 2.4
+    }
+   },
+   "nana": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "shade": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   1.22
+  ],
+  "gait": {
+   "pip:walk": 1.05
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

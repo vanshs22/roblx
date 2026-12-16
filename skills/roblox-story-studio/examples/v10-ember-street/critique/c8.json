@@ -1,0 +1,152 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b8s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the pip-shade line (b8s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s2",
+   "rule": "AXIS",
+   "msg": "camera crosses the pip-shade line (b8s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "row1 has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "market has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "bakery has 4 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "row2 has 2 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "row3 has 4 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "row1: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "market: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "bakery: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "row2: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "row3: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "FACING",
+   "msg": "pip is 180 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "FACING",
+   "msg": "pip is 169 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "bakery is spoken at 11.7 s but no shot shows it: add an insert or a wide that includes it"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "button: payoff shows only one of the two (shade, pip) per shot: add a shot with both"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.47 s shot at 2.10 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.67 s shot at 8.27 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.70 s shot at 20.80 s (min 0.8 s): merge it or hold it longer"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 2,
+  "screendir": 0,
+  "face_share": 0.21,
+  "wide_share": 0.19,
+  "rhythm": [
+   1.43,
+   1.27
+  ],
+  "layers": 5,
+  "life": {
+   "row1": 3,
+   "market": 3,
+   "bakery": 4,
+   "row2": 2,
+   "row3": 4
+  },
+  "detail": {
+   "row1": 0,
+   "market": 0,
+   "bakery": 0,
+   "row2": 0,
+   "row3": 0
+  },
+  "facing": 2,
+  "face_read": 0,
+  "named": 1,
+  "two_shot": 1,
+  "min_shot": 3,
+  "jump_cut": 0,
+  "time_pressure": 1
+ }
+}
