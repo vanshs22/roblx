@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { wind, burst, trail, embers, sway } from './effects.js';
 import { propState, propLit } from './props.js';
 import { drawHud } from './hud.js';
-import { makeProp } from './world.js';
+import { makeProp, LANTERN_MAX_E } from './world.js';
 
 const tex = (draw, s = 64) => { const c = document.createElement('canvas'); c.width = c.height = s; draw(c.getContext('2d'), s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 const TEX = {
@@ -11,6 +11,8 @@ const TEX = {
   sparkle: tex((g, s) => { g.fillStyle = '#fff6b0'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, r = i % 2 ? s * 0.12 : s * 0.46; g.lineTo(s / 2 + Math.cos(a) * r, s / 2 + Math.sin(a) * r); } g.closePath(); g.fill(); }),
   puff: tex((g, s) => { const r = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2); r.addColorStop(0, 'rgba(255,255,255,0.95)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s); }),
 };
+const crackTex = seed => tex((g, s) => { const h = k => Math.abs(Math.sin((k + 1) * 12.9898 + seed * 78.233) * 43758.5453) % 1, r = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2); r.addColorStop(0, 'rgba(20,16,12,0.85)'); r.addColorStop(0.35, 'rgba(40,32,24,0.5)'); r.addColorStop(1, 'rgba(40,32,24,0)'); g.fillStyle = r; g.fillRect(0, 0, s, s);
+  g.strokeStyle = 'rgba(10,8,6,0.95)'; g.lineCap = 'round'; for (let i = 0; i < 7; i++) { let a = (i / 7) * 2 * Math.PI + h(i) * 0.6, x = s / 2, y = s / 2; g.lineWidth = s * 0.03; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 4; j++) { a += (h(i * 4 + j + 9) - 0.5) * 0.9; const l = s * (0.06 + 0.07 * h(i * 4 + j + 40)); x += Math.cos(a) * l; y += Math.sin(a) * l; g.lineTo(x, y); g.lineWidth *= 0.7; } g.stroke(); } }, 128);   // seeded crack star: same picture every render
 const _v = new THREE.Vector3(), _h = new THREE.Vector3();
 const nearestHead = (chars, L) => { L.parent.updateMatrixWorld(true); L.getWorldPosition(_v); let d = Infinity; for (const c of chars) if (c.root.visible !== false) d = Math.min(d, c.head.getWorldPosition(_h).distanceTo(_v)); return d; };   // light-to-face distance for a carried practical's irradiance cap (one set down keeps its full room-filling power)
 const NEAR_CULL = 0.8;   // metres from the camera inside which translucent effects are not drawn
@@ -26,6 +28,10 @@ export class FxRenderer {
     this.hc = document.createElement('canvas'); this.hc.width = W; this.hc.height = H; this.hg = this.hc.getContext('2d'); this.ht = new THREE.CanvasTexture(this.hc); this.ht.colorSpace = THREE.SRGBColorSpace;
     this.hs = new THREE.Scene(); this.hcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.hs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: this.ht, transparent: true, depthTest: false }))); this.renderer = renderer;
     this.o = new THREE.Object3D(); this.col = new THREE.Color();
+    // aura: an additive glow sprite at the body's middle (the body itself hides its centre, so it reads as a halo) and a point light, capped like a lantern
+    this.auras = (tl.auras || []).map(a => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.puff, color: a.color, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })), L = new THREE.PointLight(a.color, 0, 12, 1.3); s.visible = false; scene.add(s, L); return { a, s, L }; });
+    // impact decals: a seeded crack/scorch texture on a plane, laid on the surface the compiler chose; it stays for the rest of the film
+    this.decals = (tl.decals || []).map(d => { const m = new THREE.Mesh(new THREE.PlaneGeometry(d.size, d.size), new THREE.MeshBasicMaterial({ map: crackTex(d.seed), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); m.position.set(...d.at); m.lookAt(d.at[0] + d.n[0], d.at[1] + d.n[1], d.at[2] + d.n[2]); m.visible = false; scene.add(m); return { d, m }; });
   }
   resolver(chars, landmarks) {
     return p => {
@@ -60,6 +66,11 @@ export class FxRenderer {
       for (const p of ps) put(p, p.kind === 'ember' ? TEX.puff : p.kind === 'hearts' ? TEX.heart : p.kind === 'sparkle' ? TEX.sparkle : TEX.puff, p.size * (p.kind === 'ember' ? 2.4 : p.kind === 'hearts' ? 3 : p.kind === 'sparkle' ? 2.6 : 2.2), p.kind === 'hearts' || p.kind === 'sparkle' ? 0xffffff : p.color, p.alpha);
     }
     for (; n < this.sprites.length; n++) this.sprites[n].visible = false;
+    for (const { a, s, L } of this.auras) {   // follows the character every frame (walks, growth, cuts); fades in 0.3 s, out 0.4 s
+      const c = chars.find(x => x.id === a.who), k = Math.min(1, Math.max(0, (t - a.t0) / 0.3), Math.max(0, (a.t1 - t) / 0.4)) * a.i, on = k > 0 && t >= a.t0 && t <= a.t1;
+      const base = c.root.position, h = c.topOfHead() - base.y; s.visible = on && c.root.visible; s.position.set(base.x, base.y + h * 0.5, base.z); s.scale.set(h * a.scale * 0.75, h * a.scale, 1); s.material.opacity = k * (0.8 + 0.2 * Math.sin(t * 7));
+      L.position.set(base.x, base.y + h * 0.55, base.z); L.intensity = on ? k * LANTERN_MAX_E * Math.max(0.3, c.head.getWorldPosition(_h).distanceTo(L.position)) ** L.decay : 0; }
+    for (const { d, m } of this.decals) { m.visible = t >= d.t0; m.material.opacity = Math.min(1, (t - d.t0) / 0.1); }
     return propPos;
   }
   drawHud(t) { drawHud(this.hg, this.W, this.H, this.tl.hud || [], t, this.tl.duration); this.ht.needsUpdate = true; }

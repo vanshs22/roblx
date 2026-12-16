@@ -19,6 +19,7 @@ try { Object.assign(GLB_SIZES, JSON.parse(fs.readFileSync(new URL('../props/glb/
 let LIB; const expandLib = s => { if (!s.lib) return s; LIB ||= JSON.parse(fs.readFileSync(new URL('../../skills/roblox-story-studio/data/shot_library.json', import.meta.url))); const r = LIB[s.lib]; if (!r || s.lib.startsWith('_')) fail(`unknown shot lib "${s.lib}" (use ${Object.keys(LIB).filter(k => !k.startsWith('_')).join('|')})`); const { _why, ...rec } = r; return { ...rec, ...s, move: s.move === undefined ? rec.move : (s.move && rec.move && typeof s.move === 'object' ? { ...rec.move, ...s.move } : s.move) }; };
 const strip = w => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 const fail = (m) => { throw new Error('compile: ' + m); };
+const only = (a, i, keys) => { const ok = ['act', 'at', 'at_t', 'after', 't', ...keys]; for (const k in a) if (!ok.includes(k)) fail(`beat ${i}: ${a.act} has unknown field "${k}" (known: ${ok.slice(1).join(', ')})`); };   // the fx acts refuse typos instead of ignoring them
 // A step (teleport between scenes, facing change at a cut) must not be eased into: the previous key holds its value until the new key.
 const step = (tr, ...keys) => { if (tr.length) tr[tr.length - 1] = { ...tr[tr.length - 1], e: 'hold' }; tr.push(...keys); };
 
@@ -175,6 +176,19 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
       case 'vignette': tl.hud.push({ kind: 'vignette', t0: t, t1: t + (a.dur ?? 1.2), alpha: a.alpha, color: a.color }); break;
       case 'emote': emote(a, i, world); break;
       case 'badge': tl.hud.push({ kind: 'badge', t0: t, t1: t + (a.dur ?? 1.6), label: a.label, value: a.value, x: a.x ?? 0.5, y: a.y ?? 0.16 }); tl.sfx.push({ t, kind: 'pop', gain: 0.7 }); break;
+      case 'aura': { only(a, i, ['who', 'dur', 'color', 'scale', 'intensity']); if (!ch) fail(`beat ${i}: aura needs who (a character id)`); if (!(typeof a.color === 'string' && /^#[0-9a-f]{6}$/i.test(a.color))) fail(`beat ${i}: aura color must be "#rrggbb", got ${JSON.stringify(a.color)}`);
+        (tl.auras ||= []).push({ who: id, t0: t, t1: a.dur ? t + a.dur : tl.duration, color: a.color, scale: a.scale ?? 1.5, i: Math.min(1, Math.max(0, a.intensity ?? 1)) }); tl.sfx.push({ t, kind: 'rise', gain: 0.4 }); break; }   // a glow around the body; no dur = to the end of the film
+      case 'impact': { only(a, i, ['power']); const pw = a.power ?? 1, o = origin[world]; let p;
+        if (Array.isArray(a.at)) p = [a.at[0] + o[0], a.at[1], a.at[2] + o[2]];
+        else if (a.at?.who) { const PART = { head: c => c.head, torso: c => c.joints.chest, handL: c => c.sockets.handL, handR: c => c.sockets.handR }; if (!tl.characters[a.at.who]) fail(`beat ${i}: impact on unknown character "${a.at.who}"`); if (!PART[a.at.part ?? 'torso']) fail(`beat ${i}: impact part must be ${Object.keys(PART).join('|')}, got "${a.at.part}"`);
+          const c = makeBoxes(tl, worldSets).chars[a.at.who]; c.apply(sampleCharacter(tl, a.at.who, t)); p = PART[a.at.part ?? 'torso'](c).getWorldPosition(new THREE.Vector3()).toArray(); }
+        else fail(`beat ${i}: impact needs at: [x,y,z] or {who, part}`);
+        tl.effects.push({ kind: 'poof', t0: t, t1: t + 1, at: p, count: Math.round(14 + 8 * pw), life: 0.7, size: 0.22 * pw, color: 0xcdbb9c, spread: 1.6 * pw, up: 1.1 });   // dust
+        tl.hud.push({ kind: 'speedlines', t0: t, t1: t + 0.35 }); tl.shakes.push({ t0: t, t1: t + 5 / FPS, amp: 0.02 * pw }); tl.sfx.push({ t, kind: 'hit', gain: Math.min(1, 0.7 + 0.2 * pw) });   // 5-frame shake
+        let best = { d: p[1], at: [p[0], 0.02, p[2]], n: [0, 1, 0] };   // decal on the nearest face of a set collider within reach, else the ground under the hit
+        for (const b of worldSets[world].colliders) { const q = [Math.min(b.x1, Math.max(b.x0, p[0])), Math.min(b.h ?? 3, Math.max(0, p[1])), Math.min(b.z1, Math.max(b.z0, p[2]))], d = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); if (d < 0.8 && d < best.d) { const f = [[p[0] - b.x0, -1, 0], [b.x1 - p[0], 1, 0], [p[2] - b.z0, -1, 2], [b.z1 - p[2], 1, 2]].sort((x, y) => x[0] - y[0])[0], n = [0, 0, 0]; n[f[2]] = f[1]; q[f[2]] = f[2] ? (f[1] > 0 ? b.z1 : b.z0) + 0.02 * f[1] : (f[1] > 0 ? b.x1 : b.x0) + 0.02 * f[1]; best = { d, at: q, n }; } }
+        (tl.decals ||= []).push({ t0: t, at: best.at, n: best.n, size: 0.9 * pw, seed: tl.decals.length + i }); break; }
+      case 'glitch': { only(a, i, ['dur', 'label']); tl.hud.push({ kind: 'glitch', t0: t, t1: t + (a.dur ?? 0.25), label: a.label ?? 'REW', seed: i }); tl.sfx.push({ t, kind: 'whoosh', gain: 0.5 }); break; }   // time-jump transition: RGB-split bars + REW/FF label
       default: fail(`beat ${i}: unknown action "${a.act}"`);
     }
   }

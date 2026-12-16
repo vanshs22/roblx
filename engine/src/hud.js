@@ -12,6 +12,14 @@ export function drawHud(g, W, H, items, t, end = Infinity) {
       const n = 56, step = Math.floor(t * 15), cx = W / 2, cy = H * 0.45, R = Math.hypot(W, H) / 2; g.save(); g.fillStyle = `rgba(255,255,255,${0.55 * Math.sin(Math.PI * Math.min(1, u * 1.2))})`;
       for (let i = 0; i < n; i++) { const h = Math.abs(Math.sin((i + 1) * 12.9898 + step * 78.233) * 43758.5453) % 1, a = (i / n) * 2 * Math.PI + h * 0.08, r0 = R * (0.35 + 0.25 * h), w = 0.018 + 0.02 * h; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - w) * R, cy + Math.sin(a - w) * R); g.lineTo(cx + Math.cos(a + w) * R, cy + Math.sin(a + w) * R); g.fill(); }
       g.restore(); }
+    else if (it.kind === 'glitch') {   // time-jump: RGB-split bars and a REW/FF label; bars re-roll every frame (30 fps), seeded so every render is identical
+      const step = Math.floor(t * 30 + 1e-6), hs = k => Math.abs(Math.sin((k + 1) * 12.9898 + step * 78.233 + (it.seed || 0) * 39.425) * 43758.5453) % 1, e = Math.sin(Math.PI * u), off = W * 0.025 * e; g.save();
+      for (let i = 0; i < 9; i++) { const y = hs(i) * H, h = H * (0.012 + 0.06 * hs(i + 20)), dx = (hs(i + 40) - 0.5) * 2 * off;
+        g.globalAlpha = 0.55 * e; g.fillStyle = '#ff1e3c'; g.fillRect(dx - off, y, W, h); g.fillStyle = '#00e5ff'; g.fillRect(dx + off, y + h * 0.3, W, h); g.globalAlpha = 0.35 * e; g.fillStyle = hs(i + 60) > 0.5 ? '#fff' : '#000'; g.fillRect(0, y + h * 0.45, W, h * 0.25); }
+      const lab = it.label === 'REW' || it.label === 'FF' ? it.label : String(it.label).toUpperCase(), size = Math.round(W * 0.09), x = W * 0.08, y = H * 0.1, tri = (x0, dir) => { for (let k = 0; k < 2; k++) { const a = x0 + dir * k * size * 0.42; g.beginPath(); g.moveTo(a, y - size * 0.3); g.lineTo(a, y + size * 0.3); g.lineTo(a + dir * size * 0.42, y); g.closePath(); g.fill(); } };
+      g.font = `${size}px Montserrat`; g.textAlign = 'left'; g.globalAlpha = Math.min(1, 3 * e);
+      for (const [c, d] of [['#ff1e3c', -0.006], ['#00e5ff', 0.006], ['#fff', 0]]) { g.save(); g.translate(W * d * (1 + 3 * e), 0); g.fillStyle = c; if (lab === 'REW') { tri(x + size * 0.84, -1); g.fillText('REW', x + size * 1.0, y); } else if (lab === 'FF') { g.fillText('FF', x, y); tri(x + g.measureText('FF ').width, 1); } else g.fillText(lab, x, y); g.restore(); }
+      g.restore(); }
   }
   for (const it of items) {
     if (t < it.t0 || t > it.t1) continue;
