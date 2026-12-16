@@ -11,7 +11,15 @@ const run = (tl, ws, bible = {}) => c18(tl, bible, { timing: timing(ws) }), has 
 { let r = run(mk(), [['joking', 1]]); assert.ok(has(r, 'ACTION_VERB_SHOWN')); const t = mk(); t.tracks['pip.face'] = [{ t: 0, expr: 'worried' }, { t: 0.9, expr: 'cackle' }]; r = run(t, [['joking', 1]]); assert.ok(r.ok, JSON.stringify(r.errors)); console.log('PASS laughing face on "joking"'); }
 { let r = run(mk(), [['thank', 1], ['you', 1.3]]); assert.ok(has(r, 'ACTION_VERB_SHOWN')); const t = mk(); t.tracks['pip.face'] = [{ t: 0.8, expr: 'void' }]; r = run(t, [['thank', 1], ['you', 1.3]]); assert.ok(r.ok, JSON.stringify(r.errors)); console.log('PASS void eyes on "thank you"'); }
 { let r = run(mk(), [['lights', 1], ['the', 1.3], ['lamps', 1.5]]); assert.ok(has(r, 'ACTION_VERB_SHOWN')); const t = mk(); t.lamps = [{ i: 4, t0: 1.0, t1: 1.4, to: 1 }]; r = run(t, [['lights', 1], ['the', 1.3], ['lamps', 1.5]]); assert.ok(r.ok, JSON.stringify(r.errors));
-  const e = mk(); e.effects = [{ kind: 'embers', t0: 0, t1: 5 }]; assert.ok(run(e, [['lamps', 1.5]]).ok); console.log('PASS flame/lamp event on "lights the lamps"'); }
+  const e = mk(); e.effects = [{ kind: 'embers', t0: 0, t1: 5 }]; assert.ok(has(run(e, [['lamps', 1.5]]), 'ACTION_VERB_SHOWN'), 'ambient embers must not light a lamp verb');
+  e.effects = [{ kind: 'flame', t0: 1.2, t1: 3 }]; const fr = run(e, [['lamps', 1.5]]); assert.ok(fr.ok && fr.metrics.evidence[0].by === 'event', 'a flame does'); console.log('PASS flame/lamp event on "lights the lamps"'); }
+// per-beat waiver for a noun use: by word, by word+time, or by word+shot; other uses still fail
+{ const bw = v => ({ verb_waivers: v }); assert.ok(has(run(mk(), [['lamps', 1]]), 'ACTION_VERB_SHOWN'));
+  let r = run(mk(), [['lamps', 1]], bw([{ word: 'lamps', t: 1.1 }])); assert.ok(r.ok && r.metrics.waived === 1, JSON.stringify(r));
+  assert.ok(has(run(mk(), [['lamps', 1], ['lamps', 4]], bw([{ word: 'lamps', t: 1 }])), 'ACTION_VERB_SHOWN'), 'second use at 4 s is not waived');
+  assert.ok(run(mk(), [['away', 4]], bw([{ word: 'away', shot: 's1' }])).ok); assert.ok(has(run(mk(), [['away', 4]], bw([{ word: 'away', shot: 's0' }])), 'ACTION_VERB_SHOWN')); console.log('PASS waivers'); }
+// no timing: skipped is recorded, never a silent pass
+{ const r = c18(mk(), {}, {}); assert.ok(r.metrics.skipped.includes('no voice timing')); }
 // evidence for a character who is not in the shot does not count; a word with no verb row is ignored
 { const t = mk(); t.tracks['shade.face'] = [{ t: 0, expr: 'cackle' }]; assert.ok(has(run(t, [['joking', 1]]), 'ACTION_VERB_SHOWN'), 'shade laughing off screen must not satisfy a shot of pip'); assert.ok(run(mk(), [['the', 1], ['street', 1.3]]).ok); console.log('PASS off-screen evidence ignored'); }
 

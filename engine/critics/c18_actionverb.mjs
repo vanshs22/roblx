@@ -9,11 +9,13 @@
 //   PAYOFF_BEFORE_INTRO ERROR  bible.payoffs = [{subject, intro, payoff, intro_nth?, payoff_nth?}]: the payoff element is on screen (a shot subject) before the
 //                              narrator introduces it, or its payoff word is spoken before its intro word, or the intro word is never spoken
 //
+// Ambient effects (embers, wind, rain) are NOT evidence for a light verb: only a lamp event, a flame or a burst is. Which evidence matched each verb is reported in metrics.evidence.
+// A noun use of a verb word ("the lamps", "far away") can be waived per beat: bible.verb_waivers = [{ word, t? , shot? }] (word alone waives every use; t = spoken time +-0.2 s; shot = shot id). Waivers are counted in metrics.waived.
 // The lexicon is data (VERBS below). A story can add or replace rows in bible.verbs: { word: { arm?: true, face?: [names], fx?: [kinds] } }.
 export const VERBS = {
   // flame / light
-  lamps: { fx: ['lamp', 'embers', 'flame', 'burst', 'sparkle'], why: 'a flame or a lamp that lights' }, lights: { fx: ['lamp', 'embers', 'flame', 'burst'] }, lit: { fx: ['lamp', 'embers', 'flame', 'burst'] }, lighting: { fx: ['lamp', 'embers', 'flame'] },
-  flare: { fx: ['lamp', 'embers', 'flame', 'burst'] }, flares: { fx: ['lamp', 'embers', 'flame', 'burst'] }, burns: { fx: ['lamp', 'embers', 'flame'] },
+  lamps: { fx: ['lamp', 'flame', 'burst', 'sparkle'], why: 'a flame or a lamp that lights' }, lights: { fx: ['lamp', 'flame', 'burst'] }, lit: { fx: ['lamp', 'flame', 'burst'] }, lighting: { fx: ['lamp', 'flame'] },
+  flare: { fx: ['lamp', 'flame', 'burst'] }, flares: { fx: ['lamp', 'flame', 'burst'] }, burns: { fx: ['lamp', 'flame'] },
   // hand and arm
   keeps: { arm: true }, away: { arm: true }, stop: { arm: true }, stops: { arm: true }, points: { arm: true }, waves: { arm: true }, holds: { arm: true }, raised: { arm: true }, reached: { arm: true }, reaches: { arm: true },
   // face
@@ -26,7 +28,7 @@ export const STATIC_S = 1.5, ARM_RAISED = 0.9, WIN_BEFORE = 0.3, WIN_AFTER = 0.8
 const hold = (keys, t) => { let v; for (const k of keys || []) { if (k.t <= t + 1e-9) v = k; else break; } return v; };   // the key in force at t (keys are sorted by time)
 
 export function c18(tl, bible = {}, opts = {}) {
-  const errors = [], warns = [], m = { verbs: 0, shown: 0, payoffs: 0, skipped: [] }, S = tl.shots || [], fps = tl.fps || 30, ch = tl.characters || {}, tr = tl.tracks || {};
+  const errors = [], warns = [], m = { verbs: 0, shown: 0, waived: 0, payoffs: 0, skipped: [], evidence: [] }, S = tl.shots || [], fps = tl.fps || 30, ch = tl.characters || {}, tr = tl.tracks || {};
   const E = (rule, msg, shot) => errors.push({ shot, rule, msg }), lines = opts.timing?.lines;
   const words = (lines || []).flatMap(l => (l.words || []).map(w => ({ w: plain(w.word), t: w.start, e: w.end })));
   if (!lines) { m.skipped.push('no voice timing'); return { ok: true, errors, warns, metrics: m }; }
@@ -40,14 +42,15 @@ export function c18(tl, bible = {}, opts = {}) {
     return kinds.includes('tint') && (tl.tints || []).some(hit) || kinds.includes('door') && (tl.doors || []).some(hit) || kinds.includes('shake') && (tl.shakes || []).some(hit); };
   for (const w of words) {
     const row = lex[w.w]; if (!row) continue; m.verbs++;
-    const a = w.t - WIN_BEFORE, b = w.t + WIN_AFTER, s = shotAt(w.t + 0.02); let ok = false;
+    const a = w.t - WIN_BEFORE, b = w.t + WIN_AFTER, s = shotAt(w.t + 0.02); let ok = false, how = '';
+    if ((bible.verb_waivers || []).some(x => plain(x.word) === w.w && (x.t == null || Math.abs(x.t - w.t) <= 0.2) && (!x.shot || x.shot === s?.id))) { m.waived++; m.evidence.push({ word: w.w, t: +w.t.toFixed(2), by: 'waived' }); continue; }
     const subj = (s?.intent?.subjects || []).filter(x => ch[x]), cast = subj.length ? subj : Object.keys(ch).filter(x => !(s?.hide || []).includes(x));
-    if (row.fx && events(row.fx, a, b)) ok = true;
-    if (!ok && row.arm && cast.some(id => armUp(id, a, b))) ok = true;
-    if (!ok && row.face && cast.some(id => faceIs(id, row.face, a, b))) ok = true;
-    if (ok) { m.shown++; continue; }
+    if (row.fx && events(row.fx, a, b)) { ok = true; how = 'event'; }
+    if (!ok && row.arm && cast.some(id => armUp(id, a, b))) { ok = true; how = 'arm'; }
+    if (!ok && row.face && cast.some(id => faceIs(id, row.face, a, b))) { ok = true; how = 'face'; }
+    if (ok) { m.shown++; m.evidence.push({ word: w.w, t: +w.t.toFixed(2), by: how }); continue; }
     const want = [row.fx && `a ${row.fx.slice(0, 3).join('/')} event`, row.arm && 'a raised arm', row.face && `a ${row.face.slice(0, 3).join('/')} face`].filter(Boolean).join(' or ');
-    E('ACTION_VERB_SHOWN', `"${w.w}" is said at ${w.t.toFixed(2)} s (shot ${s?.id ?? 'none'}) and the picture does not do it: expected ${want} within -${WIN_BEFORE}..+${WIN_AFTER} s. Add the gesture, face or effect at w:${w.w}`, s?.id);
+    E('ACTION_VERB_SHOWN', `"${w.w}" is said at ${w.t.toFixed(2)} s (shot ${s?.id ?? 'none'}) and the picture does not do it: expected ${want} within -${WIN_BEFORE}..+${WIN_AFTER} s. Add the gesture, face or effect at w:${w.w}, or waive a noun use with bible.verb_waivers`, s?.id);
   }
   // payoff order
   const firstSaid = (word, nth = 1) => words.filter(x => x.w === plain(word))[nth - 1];

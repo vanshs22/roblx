@@ -1,12 +1,56 @@
 {
- "ok": true,
- "errors": [],
+ "ok": false,
+ "errors": [
+  {
+   "shot": "b2s2",
+   "rule": "ACTION_VERB_SHOWN",
+   "msg": "\"lit\" is said at 8.99 s (shot b2s2) and the picture does not do it: expected a lamp/flame/burst event within -0.3..+0.8 s. Add the gesture, face or effect at w:lit, or waive a noun use with bible.verb_waivers"
+  }
+ ],
  "warns": [],
  "metrics": {
   "verbs": 8,
-  "shown": 8,
+  "shown": 7,
+  "waived": 0,
   "payoffs": 1,
   "skipped": [],
+  "evidence": [
+   {
+    "word": "lamps",
+    "t": 2.16,
+    "by": "event"
+   },
+   {
+    "word": "keeps",
+    "t": 9.66,
+    "by": "arm"
+   },
+   {
+    "word": "away",
+    "t": 10.28,
+    "by": "arm"
+   },
+   {
+    "word": "laughed",
+    "t": 13.8,
+    "by": "face"
+   },
+   {
+    "word": "joking",
+    "t": 15.99,
+    "by": "face"
+   },
+   {
+    "word": "lit",
+    "t": 18.07,
+    "by": "event"
+   },
+   {
+    "word": "thank",
+    "t": 27.84,
+    "by": "face"
+   }
+  ],
   "static_shots": 0
  }
 }

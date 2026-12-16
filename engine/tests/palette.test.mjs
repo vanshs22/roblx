@@ -20,6 +20,10 @@ for (const look of looks) {
   assert.ok(Object.isFrozen(pal) && ['skin', 'shirt', 'pants', 'shoe', 'hair'].every((k) => /^#[0-9a-f]{6}$/.test(pal[k])), 'palette complete')
   // limbs and hands: geometry types are boxes only
   for (const k of ['armL', 'armR', 'legL', 'legR', 'torso']) assert.ok(!/Capsule|Sphere|Cylinder/.test(shots[0].parts[k].geometry.type), `${look.name}.${k} is a block`)
+  // bevel: the old soft limbs had a larger radius; recover the radius from the corner vertex inset (r * (1 - 1/sqrt3) per axis) and cap it
+  for (const k of ['armL', 'armR', 'legL', 'legR']) { const g = shots[0].parts[k].geometry; g.computeBoundingBox(); const bb = g.boundingBox, pa = g.attributes.position; let best = 1e9
+    for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i); if (x > 0 && y > 0 && z > 0) best = Math.min(best, Math.hypot(bb.max.x - x, bb.max.y - y, bb.max.z - z)) }
+    const r = best / (Math.sqrt(3) * (1 - 1 / Math.sqrt(3))); assert.ok(g.parameters?.widthSegments >= 3, `${look.name}.${k} is bevelled, not a plain box`); assert.ok(r > 0.005 && r <= 0.075, `${look.name}.${k} bevel radius ${r.toFixed(3)} must be small and hard (<= 0.07)`) }
 }
 // hands are the skin material: find meshes sharing the skin material under each shoulder
 const C = Classic({ ...looks[0] }); let skinMeshes = 0; C.root.traverse((m) => { if (m.isMesh && m.material?.userData?.palette === 'skin') skinMeshes++ }); assert.ok(skinMeshes >= 6, 'hands have palm, knuckles, thumb: ' + skinMeshes)

@@ -34,6 +34,6 @@ The headless script above is the reproducible route and needs no GUI. The sandbo
 ## Sandbox status (honest)
 
 - Blender 4.2.3 installed to `/projects/sandbox/.blender` (outside the repo) from the Berkeley mirror. The launcher `/projects/sandbox/.bin/blender` sets `LD_LIBRARY_PATH`. The host lacks `libXxf86vm`, so that library came from a conda-forge package; `libSM`, `libICE` come from `/inner_container/usr/lib64`; `libGL` from Blender's own `lib/mesa`. `blender -b` runs and prints `4.2.3 LTS`.
-- No GPU here, so no Cycles plate render was tried. `onstart.sh` now installs Blender on the Vast box; it is untested because no instance was launched in this feature.
+- No GPU here, so no Cycles plate render was tried. `tools/gpu/onstart3.sh` installs Blender on the Vast box. It ran once in the v10 comparison (Blender 4.2.3 installed, not used for rendering); no Cycles render has been tried.
 - All four GLBs pass `glb_check.mjs` and a stills run with `street_blender` loads without error. The red-car story's cameras did not frame the new pieces clearly, so there is no hero still of them in the street yet.
 - Look limits: boxy low-poly, no textures, flat colours, vertex AO only. Iron reads dark without an environment map. Not a replacement for authored art.
