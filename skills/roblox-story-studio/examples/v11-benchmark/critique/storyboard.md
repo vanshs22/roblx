@@ -4,7 +4,7 @@ C1 PASS  {"tries":2,"loop_words":["storm"],"peaks":5,"pace":"action_burst","shot
 
 | shot | t | dur | who | size | move | device | fx | energy | words | why |
 |---|---|---|---|---|---|---|---|---|---|---|
-| b0s0 | 0.0 | 1.3 | wren | wide | arc | cut | shake | 0.0 | The storm came | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk |
+| b0s0 | 0.0 | 1.3 | wren | full | push | cut | shake | 0.0 | The storm came | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk |
 | b0s1 | 1.3 | 1.8 | wren | face | snap | snap |  | 0.2 | at dusk | Wren looks up at the storm, scared |
 | b1s0 | 3.1 | 0.8 | gran | full | push | cut |  | 0.0 | Every lamp in | Gran, the old lamp keeper, under the street lamps as the wind rises |
 | b1s1 | 3.9 | 1.8 | wren | medium | push | push |  | 0.2 | town died | the lamps behind her go dark; Wren gasps |

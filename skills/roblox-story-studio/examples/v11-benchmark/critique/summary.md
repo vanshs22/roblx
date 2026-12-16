@@ -2,8 +2,7 @@
 
 Duration 40.3 s, 33 shots, 1210 frames.
 
-## C3 storyboard (geometry): FAIL
-- b0s0@38 caption_on_face: caption "came" at y=0.16 sits on wren's head
+## C3 storyboard (geometry): PASS
 - warn b0s0 read_time: 1.3 s is short for 1 new element(s) (reading takes about 1.9 s)
 - warn b4s0 read_time: 0.4 s is short for 1 new element(s) (reading takes about 0.8 s)
 - warn b9s0 read_time: 0.5 s is short for 2 new element(s) (reading takes about 1.2 s)

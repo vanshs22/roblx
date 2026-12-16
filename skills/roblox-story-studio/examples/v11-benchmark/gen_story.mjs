@@ -17,7 +17,7 @@ const TOWN = { world: 'town', mood: 'dusk_town', grade: 'teal_night' }, PARK = {
 B(0, { ...TOWN, place: { wren: { at: [-6.5, Z], rotY: 1.57 }, gran: { at: [-5.6, Z], rotY: -1.57 }, kip: { at: [8.6, -9.6], rotY: 3.14 } /* Kip waits unseen in the alley mouth */ },
   ir: { loc: 'the town at dusk', purpose: 'hook: the storm came at dusk', chars: 'wind tears down the street; Wren looks up, worried' },
   do: [wind('start', 3, 1), face('wren', 'worried', 'start'), face('wren', 'scared', 'w:dusk'), shake('w:storm', 0.01, 0.3), sfx('stinger', 'w:storm', 0.6)],
-  shots: [S('wren', 'wide', 'start', 'the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk', { angle: 'low', tag: 'establish', newPlace: true, lens: 35 }),
+  shots: [S('wren', 'full', 'start', 'the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk', { tag: 'establish', newPlace: true, lens: 50 }),
     S('wren', 'face', 'w:at', 'Wren looks up at the storm, scared', { crop: true, tag: 'hook', lens: 50, move: snap() })] });
 B(1, { ...TOWN, place: {},
   ir: { loc: 'the town', purpose: 'every lamp in town died', chars: 'the street lamps flicker out one by one' },

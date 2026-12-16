@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "shots": 33,
+ "frames_checked": 99,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b10s1",
+   "frame": 921,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 67 (band 45-65), p95 91: too bright for the mood"
+  },
+  {
+   "shot": "b11s0",
+   "frame": 955,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 39 (band 45-65), p95 74: too dark for the mood"
+  },
+  {
+   "shot": "b12s0",
+   "frame": 1034,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 38 (band 45-65), p95 73: too dark for the mood"
+  },
+  {
+   "shot": "b12s2",
+   "frame": 1094,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 70 (band 45-65), p95 91: too bright for the mood"
+  },
+  {
+   "shot": "b13s1",
+   "frame": 1177,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 20 (band 45-65), p95 38: too dark for the mood"
+  },
+  {
+   "shot": "b8s1",
+   "frame": 733,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +22 from b8s0 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 765,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -25 from b8s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b11s0",
+   "frame": 955,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -28 from b10s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b11s1",
+   "frame": 994,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +26 from b11s0 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b12s0",
+   "frame": 1034,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -27 from b11s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b12s2",
+   "frame": 1094,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* +25 from b12s1 with no lamp event or flash between (max 18)"
+  },
+  {
+   "shot": "b13s0",
+   "frame": 1136,
+   "rule": "LIGHT_JUMP",
+   "msg": "mean L* -23 from b12s2 with no lamp event or flash between (max 18)"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/cuts05.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png",
+  "critique/shots3-07.png",
+  "critique/shots3-08.png"
+ ]
+}

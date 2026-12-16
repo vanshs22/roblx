@@ -2,7 +2,7 @@
 
 | shot | frame | size | characters (x, z) visible face posture | props owner (x, y, z) lit | lamps | C11 flags |
 |---|---|---|---|---|---|---|
-| b0s0 | 0 | wide | wren (-6.50, -6.60) visible worried stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.58, 0.44, -7.00) lit 1.00 | 1.00 | PRESENCE |
+| b0s0 | 0 | full | wren (-6.50, -6.60) visible worried stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.58, 0.44, -7.00) lit 1.00 | 1.00 | PRESENCE |
 | b0s1 | 40 | face | wren (-6.50, -6.60) visible worried stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.63, 0.45, -6.97) lit 1.00 | 1.00 | PRESENCE |
 | b1s0 | 93 | full | wren (-6.50, -6.60) hidden scared stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) visible determined stand | lantern gran.handR (-5.54, 0.46, -7.00) lit 1.00 | 1.00 | PRESENCE |
 | b1s1 | 117 | medium | wren (-6.50, -6.60) visible scared stand; kip (8.60, -9.60) hidden v10_smirk stand; gran (-5.60, -6.60) hidden determined stand | lantern gran.handR (-5.56, 0.45, -7.01) lit 1.00 | 1.00 | PRESENCE |

@@ -43,12 +43,7 @@
   },
   {
    "rule": "SIZE_BUDGET",
-   "msg": "9 % of runtime in wide/landmark shots (profile min 30 %): show the place"
-  },
-  {
-   "shot": "b0s0",
-   "rule": "LAYERS",
-   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+   "msg": "6 % of runtime in wide/landmark shots (profile min 30 %): show the place"
   },
   {
    "shot": "b4s0",
@@ -68,6 +63,10 @@
   {
    "rule": "LIFE",
    "msg": "park has 6 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "town: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
   },
   {
    "shot": "b3s2",
@@ -136,18 +135,18 @@
   "axis": 6,
   "screendir": 1,
   "face_share": 0.46,
-  "wide_share": 0.09,
+  "wide_share": 0.06,
   "rhythm": [
    1.2,
    1.31
   ],
-  "layers": 4,
+  "layers": 3,
   "life": {
    "town": 14,
    "park": 6
   },
   "detail": {
-   "town": 1,
+   "town": 0,
    "park": 1
   },
   "facing": 0,

@@ -2,9 +2,9 @@
 
 33 shots, keyframes every 0.5 s. Acts resolved: 40. Columns: body = stance / body pose; arms by nearest named pose (anim/poses.json); look = head target within 35 deg.
 
-## b0s0: 0.00-1.33 s, frames 0-39, wide / low / normal lens
+## b0s0: 0.00-1.33 s, frames 0-39, full / eye / normal lens
 
-Purpose: the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk. Why: the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk. Move: arc (auto, not directed).
+Purpose: the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk. Why: the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk. Move: push (auto, not directed).
 
 | t | who | body | arm L | arm R | legs | look | face | gesture | prop | DOING NOW | NEXT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,11 +14,11 @@ Purpose: the whole street at dusk, wind tearing at the trees, Wren small on the 
 
 | t | move | window (s into shot) | amount | ease | progress | framing | why | props |
 |---|---|---|---|---|---|---|---|---|
-| 0.00 | arc | 0.00-1.33 | 6.7 deg | smootherstep | 0 % | wide | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
-| 0.50 | arc | 0.00-1.33 | 6.7 deg | smootherstep | 38 % | wide | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
-| 1.00 | arc | 0.00-1.33 | 6.7 deg | smootherstep | 75 % | wide | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
+| 0.00 | push | 0.00-1.33 | 3.5 % | smootherstep | 0 % | full | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
+| 0.50 | push | 0.00-1.33 | 3.5 % | smootherstep | 38 % | full | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
+| 1.00 | push | 0.00-1.33 | 3.5 % | smootherstep | 75 % | full | the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk | lantern held by gran (-5.6, -6.6) lit |
 
-**cut to b0s1: wide -> face; n/a (no two characters in both shots); motivated by wren face scared**
+**cut to b0s1: full -> face; n/a (no two characters in both shots); motivated by wren face scared**
 
 ## b0s1: 1.33-3.10 s, frames 40-92, face / eye / normal lens
 

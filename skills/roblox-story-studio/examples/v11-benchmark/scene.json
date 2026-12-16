@@ -95,13 +95,13 @@
      "subjects": [
       "wren"
      ],
-     "size": "wide",
-     "angle": "low",
+     "size": "full",
+     "angle": "eye",
      "at": "start",
      "purpose": "the whole street at dusk, wind tearing at the trees, Wren small on the sidewalk",
      "tag": "establish",
      "newPlace": true,
-     "lens": 35
+     "lens": 50
     },
     {
      "subjects": [

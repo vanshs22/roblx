@@ -1,13 +1,6 @@
 {
- "ok": false,
- "errors": [
-  {
-   "shot": "b0s0",
-   "frame": 38,
-   "rule": "caption_on_face",
-   "msg": "caption \"came\" at y=0.16 sits on wren's head"
-  }
- ],
+ "ok": true,
+ "errors": [],
  "warns": [
   {
    "shot": "b0s0",

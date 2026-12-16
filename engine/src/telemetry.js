@@ -39,6 +39,7 @@ export class Telemetry {
     this.floor = floorShare; return out;
   }
   idMap() { // the last measure()'s occluded ID pass as a top-down label map (byte k = ids[k-1], 0 = no character), base64, for review.mjs
+    if (!this.idcol) return { w: this.rt.width, h: this.rt.height, ids: [], b64: btoa(String.fromCharCode(0).repeat(this.rt.width * this.rt.height)) };   // no character was measured in this frame (e.g. every character hidden by the shot)
     const { width: w, height: h } = this.rt, ids = Object.keys(this.idcol), key = Object.fromEntries(ids.map((id, k) => [this.idcol[id].join(','), k + 1])), lab = new Uint8Array(w * h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = ((h - 1 - y) * w + x) * 4; lab[y * w + x] = key[`${this.idbuf[i]},${this.idbuf[i + 1]},${this.idbuf[i + 2]}`] || 0; }   // GL rows are bottom-up
     let s = ''; for (let i = 0; i < lab.length; i += 8192) s += String.fromCharCode.apply(null, lab.subarray(i, i + 8192));
