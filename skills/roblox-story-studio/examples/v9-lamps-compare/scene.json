@@ -1,0 +1,581 @@
+{
+ "music": {
+  "mood": "dark"
+ },
+ "worlds": {
+  "town": {
+   "set": "town_square_night",
+   "mood": "nocturne",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rim": 0.7
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {
+    "pip": {
+     "at": [
+      -2.6,
+      -8
+     ],
+     "rotY": -0.25
+    },
+    "nana": {
+     "at": [
+      -1,
+      -8
+     ],
+     "rotY": 0.25
+    },
+    "shade": {
+     "at": [
+      0.5,
+      -19.4
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the town square at night",
+    "purpose": "hook: every night Pip lights the lamps",
+    "chars": "Pip lifts a taper to a lamp and lights it; the lamp pool grows"
+   },
+   "do": [
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 0,
+     "at": "start",
+     "dur": 0.01,
+     "sfx": false
+    },
+    {
+     "act": "face",
+     "who": "pip",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pip",
+     "side": "R",
+     "pose": "up",
+     "at": "w:light"
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "w:light",
+     "dur": 0.4
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 1,
+     "at": "w:lamps",
+     "dur": 0.4
+    },
+    {
+     "act": "sfx",
+     "kind": "pop",
+     "at": "w:light",
+     "gain": 0.6
+    },
+    {
+     "act": "lookat",
+     "who": "pip",
+     "at": "lamp4",
+     "at_t": "start",
+     "pitch": -0.45
+    },
+    {
+     "act": "face",
+     "who": "nana",
+     "v": "smile",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pip"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "Pip, every night, lifts a taper to the lamp",
+     "crop": true,
+     "tag": "hook",
+     "newPlace": true,
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:light",
+     "purpose": "the lamp flares alight and its warm pool spreads on the cobbles",
+     "insert": true,
+     "anchor": false,
+     "tag": "insert",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "pip",
+      "nana"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:lamps",
+     "purpose": "both watch the lit lamps",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 35
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "every single one",
+    "chars": "Pip lights lamp after lamp down the street"
+   },
+   "do": [
+    {
+     "act": "arm",
+     "who": "pip",
+     "side": "R",
+     "pose": "down",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 1,
+     "at": "start",
+     "dur": 0.3
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 1,
+     "at": "w:single",
+     "dur": 0.3
+    },
+    {
+     "act": "lamp",
+     "i": 1,
+     "to": 1,
+     "at": "w:one",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "pip",
+     "v": "happy",
+     "at": "start"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp5"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "start",
+     "purpose": "lamp after lamp lights down the street",
+     "insert": true,
+     "anchor": false,
+     "tag": "insert",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "pip"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:single",
+     "purpose": "Pip walks the line of lit lamps",
+     "tag": "reveal",
+     "lens": 28
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "Nana says it keeps the dark away",
+    "chars": "Nana explains with a gentle gesture"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "nana",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 0.5,
+     "at": "w:keeps",
+     "dur": 0.15,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 1,
+     "at": "w:dark",
+     "dur": 0.25,
+     "sfx": false
+    },
+    {
+     "act": "shake",
+     "at": "w:dark",
+     "amp": 0.008,
+     "dur": 0.3
+    },
+    {
+     "act": "arm",
+     "who": "nana",
+     "side": "R",
+     "pose": "hand_on_chest",
+     "at": "w:keeps"
+    },
+    {
+     "act": "face",
+     "who": "nana",
+     "v": "determined",
+     "at": "w:dark"
+    },
+    {
+     "act": "arm",
+     "who": "nana",
+     "side": "R",
+     "pose": "down",
+     "at": "w:away"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "nana"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Nana says it keeps the dark away",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:dark",
+     "purpose": "the dark beyond the last lamp: a pale shape stands very still at the edge of the light",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "I thought she was joking",
+    "chars": "Pip smirks and shrugs"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "pip",
+     "v": "smug",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "pip",
+     "side": "R",
+     "pose": "shrug",
+     "at": "w:joking"
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 0.3,
+     "at": "w:was",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 1,
+     "at": "w:joking",
+     "dur": 0.15,
+     "sfx": false
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pip"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "I thought she was joking: Pip smirks",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "pip",
+      "nana"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:joking",
+     "purpose": "Nana does not smile",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 35
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "then one lamp went out",
+    "chars": "lamp 4 flickers and goes out; the square shakes a little"
+   },
+   "do": [
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.4,
+     "at": "w:one",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "w:lamp",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0,
+     "at": "w:out",
+     "dur": 0.25
+    },
+    {
+     "act": "face",
+     "who": "pip",
+     "v": "worried",
+     "at": "w:Then"
+    },
+    {
+     "act": "face",
+     "who": "nana",
+     "v": "worried",
+     "at": "w:lamp"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:out",
+     "gain": 0.6
+    },
+    {
+     "act": "shake",
+     "at": "w:out",
+     "amp": 0.012,
+     "dur": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "pip"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Pip turns, worried",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:lamp",
+     "purpose": "one lamp flickers and goes out",
+     "insert": true,
+     "anchor": false,
+     "tag": "dread",
+     "lens": 50
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 5,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "something in the dark said thank you",
+    "chars": "a pale figure with black eyes stands in the dark where the lamp died"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "nod",
+     "who": "shade",
+     "at": "w:something"
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "neutral",
+     "at": "w:said"
+    },
+    {
+     "act": "face",
+     "who": "pip",
+     "v": "scared",
+     "at": "w:something"
+    },
+    {
+     "act": "face",
+     "who": "nana",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "shake",
+     "at": "w:said",
+     "amp": 0.012,
+     "dur": 0.3
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:dark",
+     "gain": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "w:thank",
+     "color": [
+      0.5,
+      0.7,
+      1
+     ],
+     "alpha": 0.2,
+     "dur": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:something",
+     "purpose": "something in the dark: a pale figure with black eyes, just beyond the dead lamp",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:said",
+     "purpose": "it said thank you",
+     "insert": false,
+     "anchor": false,
+     "tag": "reveal",
+     "crop": true,
+     "lens": 85,
+     "move": {
+      "kind": "push",
+      "amount": 0.08
+     }
+    }
+   ],
+   "peak": true
+  }
+ ]
+}

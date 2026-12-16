@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "no_loop",
+   "msg": "the last line shares no content word with the hook: a callback or a loop makes people replay and comment",
+   "tier": "warn"
+  },
+  {
+   "rule": "cut_rate",
+   "msg": "8.4 cuts per 10 s is above the reel_short band 4-8: the viewer may not read it",
+   "tier": "warn"
+  },
+  {
+   "rule": "no_punch",
+   "msg": "0 snap/punch-in shots in 14 s (min 0.6): emphasis needs a closer cut or a snap zoom",
+   "tier": "warn"
+  },
+  {
+   "rule": "peak_unmarked",
+   "msg": "peak beat 0 has no snap, flash, shake or speed lines",
+   "tier": "warn"
+  }
+ ],
+ "infos": [],
+ "waived": [],
+ "score": 92,
+ "metrics": {
+  "tries": 0,
+  "loop_words": [],
+  "peaks": 3,
+  "pace": "reel_short",
+  "shots": 13,
+  "cuts_per_10s": 8.4,
+  "mean_shot": 1.1,
+  "median_shot": 1.1,
+  "devices": {
+   "push": 4,
+   "cut": 9
+  },
+  "tagged_share": 1,
+  "fx": 4,
+  "snap_punch": 0,
+  "plain_run": 3,
+  "solo_share": 0.62,
+  "unflagged_crowd": 0,
+  "moving_share": 1,
+  "waivers": 0
+ }
+}
