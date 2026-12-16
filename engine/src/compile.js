@@ -116,7 +116,7 @@ export function compile({ bible, beats, scene, timing }, worldSets) {
   for (const s of tl.shots) if (s.intent.solo !== false) s.hide = Object.keys(tl.characters).filter(x => !s.intent.subjects.includes(x) && !(s.intent.foreground || []).includes(x));   // a shot shows exactly the characters it names; solo:false keeps real bystanders
 
   // ---- captions: 1-3 word chunks from the voice; key words coloured
-  tl.hud.push(...captionChunks(L, keysOf, bible.captionColors));
+  tl.hud.push(...captionChunks(L, keysOf, bible.captionColors, { style: bible.caption_style, roles: bible.caption_roles, colors: bible.caption_colors, speech: tl.speech }));   // style presets: phrase (default) | oneword | caps_dialogue
 
   // ---------------- actions ----------------
   function act(a, i, world) {
@@ -349,27 +349,35 @@ if (a.pose === 'stand' && T[`${id}.fear`]) T[`${id}.fear`].push({ t: Math.max(t,
 
 // ---- build per-world sets once, then solve cameras shot by shot
 // Caption chunks from voice lines [{text, end, words:[{word,start,end}]}]: 1-3 words; a keyword is coloured, the same colour every time it is said; a chunk with no keyword has key null (no accent).
-export function captionChunks(L, keysOf = [], palette) {
-  const KEYC = palette || ['#ffd21f', '#ff8a1f'], out = [];   // the references: one key word per caption in yellow, orange for the second key (red/green/blue only when bible.captionColors asks)
+// opts.style: 'phrase' (default) | 'oneword' (one bigger word per card, timed to the word) | 'caps_dialogue' (a character's spoken words (tl.speech mode dialogue) in caps with no key colour, narration in script case with key colour).
+// opts.roles {danger:[words], emotion:[words]} colour those words by role (opts.colors {default, danger, emotion}); once a story uses roles or colors, every other key word takes the default colour.
+export const CAPTION_STYLES = { phrase: {}, oneword: { size: 0.135 }, caps_dialogue: { size: 0.12 } };   // size: font px as a fraction of frame width; Lilita cap height is 0.704 em, so 0.12-0.135 W is 4.7-5.3 % of a 9:16 frame's height (phrase keeps 0.105 W)
+export function captionChunks(L, keysOf = [], palette, { style = 'phrase', roles, colors, speech = [] } = {}) {
+  if (!CAPTION_STYLES[style]) fail(`bible.caption_style "${style}" (use ${Object.keys(CAPTION_STYLES).join('|')})`);
+  const KEYC = palette || ['#ffd21f', '#ff8a1f'], out = [], RC = { default: '#FFD21F', danger: '#FF8A1E', emotion: '#FF6FAE', ...colors };
+  const roleOf = w => Object.keys(roles || {}).find(r => roles[r].map(strip).includes(w)); if (roles) keysOf = [...keysOf, ...Object.values(roles).flat().map(strip)];
+  const said = w => style === 'caps_dialogue' && speech.some(s => s.mode === 'dialogue' && w.start >= s.t0 - 1e-6 && w.end <= s.t1 + 1e-6);   // the references: one key word per caption in yellow, orange for the second key (red/green/blue only when bible.captionColors asks)
   const FW = new Set("the a an and or but to of in on at for with from by as is was it its his her their my our your you i he she they we that this then so not no".split(' '));   // a chunk never ends on one of these: "AND YOU / INSIDE BEFORE" reads badly
   const KEYS = [...new Set(L.flatMap(ln => (ln.words || []).map(w => strip(w.word))).filter(w => keysOf.includes(w)))];   // story order: a keyword keeps one colour for the whole film
   // the voice timing carries bare words: copy the script's trailing punctuation onto copies of the words so a chunk can end at a clause (timing stays untouched)
   const punct = ln => { const toks = (ln.text || '').split(/\s+/).filter(Boolean), norm = x => x.toLowerCase().replace(/[^a-z0-9']/g, ''); let j = 0;
     return ln.words.map(w => { let word = w.word; for (let q = j; q < Math.min(toks.length, j + 3); q++) if (norm(toks[q]) === norm(w.word)) { const m = toks[q].match(/[.,?!;:\u2026]+$/); if (m && !/[.,?!;:\u2026]$/.test(word)) word += m[0]; j = q + 1; break; } return { ...w, word }; }); };
   for (const [li, ln] of L.entries()) { const W = punct(ln); let k = 0;
-    const brk = j => j + 1 >= W.length || /[.,?!;:\u2026]$/.test(W[j].word) || W[j + 1].start - W[j].end > 0.35;   // a chunk ends after punctuation or before a pause over 0.35 s
+    const brk = j => j + 1 >= W.length || /[.,?!;:\u2026]$/.test(W[j].word) || W[j + 1].start - W[j].end > 0.35 || said(W[j]) !== said(W[j + 1]);   // a chunk ends after punctuation, before a pause over 0.35 s, or where dialogue meets narration
     const G = [];   // phrase groups: [start, count]
+    if (style === 'oneword') { G.push(...W.map((_, j) => [j, 1])); k = W.length; }
     while (k < W.length) { let n = 1; if (!brk(k)) n = 2;
       while (n < 3 && !brk(k + n - 1) && FW.has(strip(W[k + n - 1].word))) n++;   // extend over trailing function words (up to 3 words)
       G.push([k, n]); k += n; }
     // no sentence scraps: a lone non-key word left behind inside a sentence (no stop after the previous chunk, no pause) joins that chunk, up to 4 words
     const SENT = /[.?!\u2026]$/;
-    for (let g = G.length - 1; g > 0; g--) { const [k1, n1] = G[g], [k0, n0] = G[g - 1];
+    for (let g = style === 'oneword' ? 0 : G.length - 1; g > 0; g--) { const [k1, n1] = G[g], [k0, n0] = G[g - 1];
       if (n1 === 1 && n0 <= 3 && !SENT.test(W[k0 + n0 - 1].word) && !/[,;:]$/.test(W[k0 + n0 - 1].word) && W[k1].start - W[k0 + n0 - 1].end <= 0.35 && !keysOf.includes(strip(W[k1].word))) { G[g - 1] = [k0, n0 + 1]; G.splice(g, 1); } }
     for (const [k, n] of G) {
       const grp = W.slice(k, k + n), nextStart = W[k + n] ? W[k + n].start : Math.min(ln.end + 1.0, L[li + 1]?.words?.[0] ? L[li + 1].words[0].start : 1e9),   // the last chunk of a line stays up through the pause that follows (up to 1 s), so a silent action never looks like a missing caption
-         key = grp.findIndex(w => keysOf.includes(strip(w.word)));
-      out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: KEYC[KEYS.indexOf(strip(grp[key].word)) % KEYC.length] }) }); } }
+         spoken = said(grp[0]), key = spoken ? -1 : grp.findIndex(w => keysOf.includes(strip(w.word))), kw = key < 0 ? null : strip(grp[key].word);
+      out.push({ kind: 'caption', t0: grp[0].start, t1: Math.max(grp.at(-1).end, nextStart - 0.01), text: grp.map(w => w.word.replace(/[.,?!"\u2026]/g, '')).join(' '), key: key < 0 ? null : key, ...(key < 0 ? {} : { color: roleOf(kw) ? RC[roleOf(kw)] : roles || colors ? RC.default : KEYC[KEYS.indexOf(kw) % KEYC.length] }),
+        ...(style === 'phrase' ? {} : { style, size: CAPTION_STYLES[style].size }), ...(style === 'caps_dialogue' ? { caps: spoken } : {}) }); } }
   return out;
 }
 export const solveCameras = (tl, worldSets) => { const r = compileCameras(tl, s => ({ lanes: worldSets[s.world].lanes, colliders: worldSets[s.world].colliders }), worldSets); markStill(tl); return r; };

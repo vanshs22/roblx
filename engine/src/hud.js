@@ -1,5 +1,5 @@
 // 2D overlay: word captions and stat badges. Pure drawing from tl.hud items at time t (a canvas 2D context in; nothing else).
-// Items: {kind:'caption', t0, t1, text, key?:wordIndex, color?} | {kind:'badge', t0, t1, label, value, x, y (fractions)}
+// Items: {kind:'caption', t0, t1, text, key?:wordIndex, color?, size?:font px / W (default 0.105), caps?:false keeps the text's case} | {kind:'badge', t0, t1, label, value, x, y (fractions)}
 const pop = (t, t0, d = 0.14) => { const x = Math.min(1, Math.max(0, (t - t0) / d)); return x < 1 ? 0.6 + 0.4 * x + 0.22 * Math.sin(x * Math.PI) : 1; };
 export const CAPTION_Y = 0.68;
 export function drawHud(g, W, H, items, t, end = Infinity) {
@@ -16,7 +16,7 @@ export function drawHud(g, W, H, items, t, end = Infinity) {
   for (const it of items) {
     if (t < it.t0 || t > it.t1) continue;
     if (it.kind === 'caption') {
-      const words = it.text.toUpperCase().split(' '), size = Math.round(W * 0.105), s = pop(t, it.t0); g.save(); g.translate(W / 2, H * (it.y ?? CAPTION_Y)); g.scale(s, s);
+      const words = (it.caps === false ? it.text : it.text.toUpperCase()).split(' '), size = Math.round(W * (it.size ?? 0.105)), s = pop(t, it.t0); g.save(); g.translate(W / 2, H * (it.y ?? CAPTION_Y)); g.scale(s, s);
       g.font = `${size}px Lilita`; const widths = words.map(w => g.measureText(w + ' ').width), total = widths.reduce((a, b) => a + b, 0); let x = -total / 2; const fit = Math.min(1, (W * 0.9) / total); g.scale(fit, fit); x = -total / 2;   // a long chunk shrinks to fit instead of running off the frame
       words.forEach((w, i) => { g.textAlign = 'left'; g.lineWidth = size * 0.24; g.strokeStyle = '#111'; g.strokeText(w, x, 0); g.fillStyle = i === it.key ? (it.color || '#ffd21f') : '#fff'; g.fillText(w, x, 0); x += widths[i]; });
       g.restore();

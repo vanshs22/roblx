@@ -62,6 +62,7 @@ Logic rules (the critics enforce them; do not work around them):
 - **Shadows:** every character gets a contact blob and a long soft cast blob (blobs, not a shadow map).
 - **Critic C18** (`engine/critics/c18_actionverb.mjs`, runs in `build_story.mjs`, skip with `--skip-verbs` only for diagnosis): ACTION_VERB_SHOWN, PAYOFF_BEFORE_INTRO (`bible.payoffs`), SHOT_NO_MOTION_FX (warn). Ambient embers do not count as evidence for light verbs (needs a `lamp`, flame or burst event). A noun use ("the lamps", "far away") is waived per beat with `bible.verb_waivers = [{word, t?, shot?}]`. With no voice timing C18 prints SKIPPED, not PASS. Details and what is still not enforced: `references/variety-and-payoff.md`, section FEAT-003.
 - **Captions** are phrase chunks of up to 4 words; a lone non-key word no longer becomes its own caption inside a sentence.
+- **Caption styles**: `bible.caption_style` = `phrase` (default), `oneword` (one bigger word per card, on its word) or `caps_dialogue` (a character's `speak` words in caps with no key colour, narration in script case with key colour). Key-word roles: `bible.caption_roles {danger:[words], emotion:[words]}` colour those words orange `#FF8A1E` / pink `#FF6FAE`, other keys yellow `#FFD21F`; override with `bible.caption_colors {default, danger, emotion}`.
 
 ## Hard rules
 
