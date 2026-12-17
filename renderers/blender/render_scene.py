@@ -57,17 +57,53 @@ def action_for(clip):
 TOD = {  # sun elevation(deg), azimuth, energy, colour, sky strength
  'golden_hour': (32, 160, 6.0, (1, .78, .55), .9), 'day': (55, 150, 6.5, (1, .95, .88), 1.4),
  'sunny': (48, 200, 3.5, (1, .94, .84), .6),  # sun down the street axis, from camera side: lit faces, clear shadows
- 'dusk': (3, 230, 3.0, (1, .45, .3), .35), 'night': (-8, 200, .0, (.5, .6, 1), .05)}
+ 'dusk': (3, 230, 3.0, (1, .45, .3), .35), 'night': (-8, 200, .0, (.5, .6, 1), .05),
+ 'clear': (50, 200, 3.5, (1, .95, .86), .6), 'cloudy': (45, 200, 3.0, (1, .95, .88), .7), 'overcast': (40, 200, .9, (.9, .93, 1), 1.3),
+ 'sunrise': (8, 110, 2.6, (1, .66, .45), .5), 'sunset': (6, 250, 2.6, (1, .56, .36), .45), 'evening': (14, 240, 2.2, (1, .76, .56), .5)}
+GRAD = {  # camera-visible sky gradient (horizon, zenith), sRGB
+ 'clear': ((.72, .85, .97), (.25, .55, .92)), 'sunny': ((.72, .85, .97), (.25, .55, .92)), 'day': ((.72, .85, .97), (.25, .55, .92)),
+ 'cloudy': ((.74, .84, .94), (.36, .58, .88)), 'overcast': ((.8, .82, .85), (.62, .65, .7)), 'golden_hour': ((1, .85, .65), (.4, .6, .9)),
+ 'sunrise': ((1, .78, .6), (.45, .6, .85)), 'sunset': ((1, .62, .42), (.38, .42, .7)), 'evening': ((.95, .75, .6), (.35, .45, .72)),
+ 'dusk': ((.9, .5, .35), (.2, .22, .45)), 'night': ((.2, .25, .42), (.05, .08, .2))}
+SKY = {  # cloud cover 0..1, haze 0..1 (mist-pass blend, 5.x only), cloud tint, haze colour (linear)
+ 'clear': (.12, .12, (1, 1, 1), (.55, .66, .82)), 'sunny': (.3, .15, (1, 1, 1), (.55, .66, .82)), 'day': (.3, .15, (1, 1, 1), (.55, .66, .82)),
+ 'cloudy': (.85, .2, (1, 1, 1), (.6, .66, .76)), 'overcast': (1., .35, (.72, .74, .78), (.6, .62, .66)),
+ 'sunrise': (.4, .3, (1, .82, .72), (.8, .62, .5)), 'sunset': (.5, .3, (1, .7, .55), (.8, .55, .42)), 'golden_hour': (.35, .25, (1, .88, .75), (.75, .62, .5)),
+ 'evening': (.35, .25, (1, .86, .76), (.6, .55, .6)), 'dusk': (.3, .25, (.9, .6, .55), (.45, .35, .4)), 'night': (.2, .1, (.25, .28, .38), (.05, .07, .12))}
 
 def build_world(tod):
     el, az, en, col, sk = TOD[tod]
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
     for x in list(n): n.remove(x)
-    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA' if bpy.app.version < (5, 0) else 'MULTIPLE_SCATTERING'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False  # the sun lamp is the sun; the disc doubled it and washed scenes out
+    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA' if bpy.app.version < (5, 0) else 'MULTIPLE_SCATTERING'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False; [setattr(t, k, v) for k, v in (('dust_density', .3), ('aerosol_density', .3), ('ozone_density', 2.)) if hasattr(t, k)]  # bluer, less milky; the sun lamp is the sun; the disc doubled it and washed scenes out
     bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld')
     l.new(t.outputs[0], bg.inputs[0]); l.new(bg.outputs[0], o.inputs[0])
+    if tod in GRAD:  # camera sees a stylized horizon->zenith gradient; lighting still comes from the physical sky
+        hz, zn = GRAD[tod]; lin = lambda c: (*(v ** 2.2 for v in c), 1)
+        tc = n.new('ShaderNodeTexCoord'); sp = n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'], sp.inputs[0])
+        rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].color = lin(hz); e[1].position = .55; e[1].color = lin(zn)
+        l.new(sp.outputs['Z'], rp.inputs['Fac'])
+        bg2 = n.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.1; l.new(rp.outputs[0], bg2.inputs[0])
+        lp = n.new('ShaderNodeLightPath'); ms = n.new('ShaderNodeMixShader')
+        l.new(lp.outputs['Is Camera Ray'], ms.inputs[0]); l.new(bg.outputs[0], ms.inputs[1]); l.new(bg2.outputs[0], ms.inputs[2]); l.new(ms.outputs[0], o.inputs[0])
+        if el < 0: l.new(bg2.outputs[0], o.inputs[0]); bg2.inputs['Strength'].default_value = 1.6  # sun below horizon: physical sky is black, light from the gradient
     sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
+    if el < 0:  # moonlight so night is readable
+        moon = bpy.data.objects.new('moon', bpy.data.lights.new('moon', 'SUN')); moon.data.energy = 1.2; moon.data.color = (.6, .7, 1)
+        moon.rotation_euler = (math.radians(45), 0, math.radians(az + 180)); bpy.context.collection.objects.link(moon)
+    cover, haze, tint, hcol = SKY.get(tod, (.3, .15, (1, 1, 1), (.55, .66, .82)))
+    if cover > 0:
+        import rbx_nature; rbx_nature.clouds(cover, tint)
+    if haze and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
+        sc.view_layers[0].use_pass_mist = True; w.mist_settings.start = 12; w.mist_settings.depth = 140; w.mist_settings.falloff = 'QUADRATIC'
+        mm = _n.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = haze
+        mx = _n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*hcol, 1)
+        geo = _n.new('ShaderNodeMath'); geo.operation = 'LESS_THAN'; geo.inputs[1].default_value = .999  # sky has mist 1: keep it clean
+        g2 = _n.new('ShaderNodeMath'); g2.operation = 'MULTIPLY'
+        _l.new(_rl.outputs['Mist'], mm.inputs[0]); _l.new(_rl.outputs['Mist'], geo.inputs[0])
+        _l.new(mm.outputs[0], g2.inputs[0]); _l.new(geo.outputs[0], g2.inputs[1]); _l.new(g2.outputs[0], mx.inputs['Factor'])
+        _l.new(_rl.outputs['Image'], mx.inputs['A']); _l.new(mx.outputs['Result'], _gl.inputs['Image'])
 
 loc_objs = {}
 def build_location(loc):

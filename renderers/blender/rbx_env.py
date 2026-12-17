@@ -3,14 +3,7 @@
 import bpy, math
 from mathutils import Vector
 from rbx_char import box, mat
-
-def _tree(x, y, s, objs, trunk, leaf, rng):
-    objs.append(box('trunk', (x, y, 1.1 * s), (.35 * s, .35 * s, 2.2 * s), trunk, .03))
-    for i in range(5):
-        a = i / 5 * 2 * math.pi + rng() * .5; r = .8 * s
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=(1.0 + rng() * .4) * s,
-                                              location=(x + math.cos(a) * r * .6, y + math.sin(a) * r * .6, (2.8 + rng() * .9) * s))
-        o = bpy.context.object; o.data.materials.append(leaf); o.data.shade_flat(); objs.append(o)
+import rbx_nature
 
 def _block(x0, x1, y_face, depth, floors, facing, objs, M):
     """Building whose facade plane is y=y_face; facing = +1/-1 is the Y direction the facade looks; the body extends the other way."""
@@ -39,7 +32,7 @@ def build(loc):
     M = dict(wall=mat('wall', (.86, .62, .45), .7), trim=mat('trim', (.85, .84, .8), .6), glass=mat('glass', (.08, .2, .3), .1, .6),
              frame=mat('frame', (.9, .9, .9), .4), door=mat('doorred', (.75, .1, .08), .5), rail=mat('rail', (.18, .2, .24), .4),
              court=mat('court', (.27, .55, .82), .55), line=mat('line', (.95, .95, .95), .5), path=mat('pave', (.62, .62, .6), .8),
-             grass=mat('grass', (.25, .55, .2), .9), trunk=mat('trunk', (.35, .22, .12), .8), leaf=mat('leaf', (.2, .55, .18), .7))
+             grass=mat('grass', (.25, .55, .2), .9))
     objs.append(box('ground', (0, 0, -.05), (80, 80, .1), M['path'], 0))
     objs.append(box('court', (0, 3, .005), (16, 12, .02), M['court'], 0))
     for x in (-8, 8): objs.append(box('line', (x, 3, .02), (.12, 12, .01), M['line'], 0))
@@ -51,6 +44,7 @@ def build(loc):
     piv = bpy.data.objects.new('wing', None); bpy.context.collection.objects.link(piv)
     for o in side: o.parent = piv
     piv.location = (11, 3, 0); piv.rotation_euler = (0, 0, math.radians(-90)); objs += side + [piv]
-    for x, y, s in ((-7, 9.4, 1.0), (-9.5, 5, .9), (6.5, 9.6, .8), (-9.2, -1, 1.1)):
-        _tree(x, y, s, objs, M['trunk'], M['leaf'], rng)
+    for x, y, s, kind in ((-7, 9.4, 1.0, 'oak'), (-9.5, 5, .9, 'blossom'), (6.5, 9.6, .8, 'poplar'), (-9.2, -1, 1.1, 'oak'), (9.2, 8.6, .85, 'pine')):
+        objs += rbx_nature.tree(kind, x, y, s, int(x * 10 + y))
+    for x in (-13.5, -3.5, 3.5, 13.5): objs += rbx_nature.tree('bush', x, 10.2, .8, int(x * 10))  # planting along the facade
     return objs
