@@ -4,7 +4,7 @@ base = json.load(open('scenes/style_sheet_auto.json'))
 loc = dict(id='street', kit='env.rbx_school', time_of_day='sunny', layout=[])
 PALE = [0.93, 0.86, 0.78]
 def look(shirt, sleeve, pants, hair, top='jacket', **k):
-    return dict(v=2, seed=4, skin=PALE, eyes='classic', top=top, shirt=shirt, sleeve=sleeve, accent=k.pop('accent', [.96, .94, .86]),
+    return dict(v=2, seed=4, skin=PALE, top=top, shirt=shirt, sleeve=sleeve, accent=k.pop('accent', [.96, .94, .86]),
                 pants=pants, shoes=k.pop('shoes', [.1, .1, .12]), hair=hair, **k)
 chars = [
     dict(id='ace', asset='char.roblox_r15', look=look([.05, .33, .36], [.93, .93, .9], [.06, .1, .22], dict(style='side_part', color=[.16, .1, .07]),

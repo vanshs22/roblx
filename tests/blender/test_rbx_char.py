@@ -26,7 +26,7 @@ for cid in [k for k in cast if not k.startswith('_')]:
     dz = [(o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z for o, _ in rb['arms']]
     check(f'{cid}: arms_down hangs arms straight', all(z < -.99 for z in dz), [round(z, 3) for z in dz])
     rbx_char.arms_down(rb, 0.0)
-    check(f'{cid}: part count plausible', 40 <= len(rb['parts']) <= 400, len(rb['parts']))
+    check(f'{cid}: part count plausible (hair is one mesh)', 30 <= len(rb['parts']) <= 400, len(rb['parts']))
     # proportions: R6-like (hip ~half of the old mannequin), head above shoulders
     hip = (arm.matrix_world @ arm.data.bones['thigh_l'].head_local).z; head = (arm.matrix_world @ arm.data.bones['Head'].head_local).z
     check(f'{cid}: re-proportioned legs', .45 < hip < .6, f'hip {hip:.2f}')

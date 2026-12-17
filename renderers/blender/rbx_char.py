@@ -5,6 +5,7 @@
 # torso edge). Bone directions are kept, so the clips' local rotations play unchanged (retarget by rotation).
 # Face is modelled (eyes, highlights, lids, brows, mouth shapes), not a decal; expressions switch per frame.
 import bpy, bmesh, math
+import rbx_hair
 from mathutils import Vector, Matrix
 
 U = .25
@@ -42,6 +43,16 @@ def mat(name, rgb, rough=.45, coat=.15, sheen=0.0, emit=0.0):
     b.inputs['Coat Weight'].default_value = coat; b.inputs['Sheen Weight'].default_value = sheen
     if emit: b.inputs['Emission Color'].default_value = (*rgb, 1); b.inputs['Emission Strength'].default_value = emit
     return m
+
+def vary(m, socket, scale, amount):
+    """Break up a flat colour: multiply the input by a noise-driven 1 +- amount (object space, so it sticks to the part)."""
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']; base = b.inputs[socket].default_value[:]
+    tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 3
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 1 - amount; mr.inputs['To Max'].default_value = 1 + amount; mr.inputs['From Min'].default_value = .3; mr.inputs['From Max'].default_value = .7
+    nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
+    mx.inputs['A'].default_value = base; nt.links.new(mr.outputs['Result'], mx.inputs['B']); nt.links.new(mx.outputs['Result'], b.inputs[socket])
 
 def _parent(o, arm, bone):
     L = arm.data.bones[bone].length
@@ -168,7 +179,7 @@ def face(arm, hc, hw, hh, hd, look):
     ink = mat('ink', (.02, .02, .025), .3, .3); white = mat('eyewhite', (1, 1, 1), .25, .4, emit=.0)
     lid = mat('lid', look['skin'], .45); mouth_dark = mat('mouthdark', (.25, .03, .04), .5); teeth = mat('teeth', (.97, .97, .95), .3)
     iris = look.get('eyes', 'dot'); ex = hw * .2; ey = hc.z + hh * .05
-    parts = {'pupils': [], 'eyes': [], 'lids': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
+    parts = {'hl2': [], 'lash': [], 'pupils': [], 'eyes': [], 'lids': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
     for sd in (-1, 1):
         if iris == 'anime':
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.03, .012, .042)
@@ -176,14 +187,23 @@ def face(arm, hc, hw, hh, hd, look):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=10); pu = bpy.context.object; pu.scale = (.016, .008, .024)
             pu.location = (hc.x + sd * ex, F - .005, ey - .004); _finish(pu, ink, 0); parts['pupils'].append(pu)
         else:
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.021, .01, .03)
-            e.location = (hc.x + sd * ex, F, ey); _finish(e, ink, 0)
+            # glossy disc set into the face (domes ~2 mm), not a sphere stuck on
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.021, .0035, .03)
+            e.location = (hc.x + sd * ex, F + .001, ey); _finish(e, mat('eyeink', (.03, .025, .03), .12, .8), 0)
         parts['eyes'].append(e)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h = bpy.context.object; h.scale = (.007, .004, .008)
-        h.location = (hc.x + sd * ex - .007, F - .011, ey + .013); _finish(h, white, 0); parts['hl'].append(h)
+        h.scale = (.0065, .002, .0075); h.location = (hc.x + sd * ex - .007, F - .0035, ey + .012); _finish(h, white, 0); parts['hl'].append(h)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h2 = bpy.context.object; h2.scale = (.003, .002, .003)
+        h2.location = (hc.x + sd * ex + .008, F - .0035, ey - .012); _finish(h2, white, 0); parts['hl2'].append(h2)
+        # upper lid / lash line: follows the eye's top edge, thicker at the outer corner; drops with blinks
+        xo = hc.x + sd * ex
+        la = to_mesh(curve_tube('lash', [Vector((xo - sd * .02, F - .002, ey + .018)), Vector((xo, F - .002, ey + .031)), Vector((xo + sd * .024, F - .002, ey + .026))], [.0025, .0035, .0045], ink))
+        bpy.context.view_layer.objects.active = la; la.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['lash'].append(la)
         # upper lid: skin coloured block that slides down to close the eye (blink / squint)
         l = box('lid', (hc.x + sd * ex, F - .003, ey + .055), (.06, .012, .05), lid, .004); parts['lids'].append(l)
-        b = box('brow', (hc.x + sd * ex, F - .009, ey + .062), (.052, .01, .011), ink, .004); parts['brows'].append(b)
+        # brow: tapered, arched stroke (thick inner end, thin outer tail)
+        b = to_mesh(curve_tube('brow', [Vector((xo - sd * .026, F - .003, ey + .058)), Vector((xo, F - .003, ey + .066)), Vector((xo + sd * .028, F - .003, ey + .06))], [.0065, .005, .0022], ink))
+        bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['brows'].append(b)
         t = box('tear', (hc.x + sd * ex, F - .006, ey - .05), (.012, .008, .05), mat('tearm', (.4, .75, 1), .1, .5), .005); parts['tears'].append(t)
     my = hc.z - hh * .2
     def arc(name, depth, width=.07, r=.006, m=ink, y=my):
@@ -202,7 +222,7 @@ def face(arm, hc, hw, hh, hd, look):
     M['open'] = oval('m_open', .034, .022, mouth_dark)
     M['talk'] = oval('m_talk', .026, .014, mouth_dark)
     g = oval('m_grin', .04, .022, mouth_dark); tb = box('m_teeth', (hc.x, F - .006, my + .01), (.06, .006, .012), teeth, .003); M['grin'] = g; M['grin_teeth'] = tb
-    allp = parts['eyes'] + parts['pupils'] + parts['hl'] + parts['lids'] + parts['brows'] + parts['tears'] + list(M.values())
+    allp = parts['eyes'] + parts['pupils'] + parts['hl'] + parts['hl2'] + parts['lash'] + parts['lids'] + parts['brows'] + parts['tears'] + list(M.values())
     for o in allp: _parent(o, arm, 'Head')
     rest = {o.name: (o.location.copy(), o.rotation_euler.copy(), o.scale.copy()) for o in allp}
     return parts, rest, allp
@@ -263,8 +283,8 @@ def build(arm, look, root):
     seed = [look.get('seed', 7)]
     def rng():
         seed[0] = (seed[0] * 1103515245 + 12345) % 2 ** 31; return seed[0] / 2 ** 31
-    hm = mat('hair', look['hair']['color'], .45, .12, .1)
-    for o in hair(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
+    hm = mat('hair', look['hair']['color'], .38, .2, .0); vary(hm, 'Base Color', 60, .25)
+    for o in rbx_hair.build(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
     for a in look.get('accessories', []):
         if a == 'glasses':
             gm = mat('frame', (.05, .05, .06), .3, .5)
@@ -302,6 +322,9 @@ def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
         hl, hr_, hs = R[h.name]; h.location = hl + Vector((look_dir[0] * .008, 0, look_dir[1] * .006)); h.hide_render = blink or o_ < .3 or rb['look'].get('eyes') == 'classic'
         l.hide_render = True; ll, lr_, ls = R[l.name]; l.location = ll + Vector((0, 0, -.03 * (1 - min(1, o_)) - (0 if o_ <= 1 else -.01)))
         bl, br, bs = R[b.name]; b.location = bl + Vector((0, 0, lift)); b.rotation_euler = (0, -sd * math.radians(tilt), 0)
+    for h2, la in zip(F['hl2'], F['lash']):
+        h2.hide_render = blink or o_ < .3 or rb['look'].get('eyes') == 'classic'
+        ll2 = R[la.name][0]; la.location = ll2 + Vector((0, 0, -.026 * (1 - min(1, o_)) + .006 * max(0, o_ - 1)))
     for i, pu in enumerate(F['pupils']):
         loc, rot, sc = R[pu.name]; pu.scale = (sc.x, sc.y, sc.z * min(1.25, max(.05, o_))); pu.location = loc + Vector((look_dir[0] * .01, 0, look_dir[1] * .008))
     for t in F['tears']: t.hide_render = emotion != 'cry'
