@@ -48,7 +48,7 @@ def action_for(clip):
     return a
 
 TOD = {  # sun elevation(deg), azimuth, energy, colour, sky strength
- 'golden_hour': (32, 160, 6.0, (1, .78, .55), .9), 'day': (48, 200, 5.0, (1, .95, .88), 1.0),
+ 'golden_hour': (32, 160, 6.0, (1, .78, .55), .9), 'day': (55, 150, 6.5, (1, .95, .88), 1.4),
  'dusk': (3, 230, 3.0, (1, .45, .3), .35), 'night': (-8, 200, .0, (.5, .6, 1), .05)}
 
 def build_world(tod):
