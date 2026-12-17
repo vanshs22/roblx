@@ -26,6 +26,9 @@ for cid in [k for k in cast if not k.startswith('_')]:
     dz = [(o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z for o, _ in rb['arms']]
     check(f'{cid}: arms_down hangs arms straight', all(z < -.99 for z in dz), [round(z, 3) for z in dz])
     rbx_char.arms_down(rb, 0.0)
+    arm.location.z -= .05; arm.pop('base_z', None); rbx_char.arms_down(rb, 0.0)  # crouched clip: rigid feet would sink
+    low = min((o.matrix_world @ Vector(c)).z for o, _ in rb['legs'] for c in o.bound_box)
+    check(f'{cid}: rigid feet lifted back onto the floor', abs(low) < 1e-3, round(low, 4))
     check(f'{cid}: part count plausible (hair is one mesh)', 30 <= len(rb['parts']) <= 400, len(rb['parts']))
     # proportions: R6-like (hip ~half of the old mannequin), head above shoulders
     hip = (arm.matrix_world @ arm.data.bones['thigh_l'].head_local).z; head = (arm.matrix_world @ arm.data.bones['Head'].head_local).z

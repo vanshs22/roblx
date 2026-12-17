@@ -7,7 +7,7 @@ def look(shirt, sleeve, pants, hair, top='jacket', **k):
     return dict(v=2, seed=4, skin=PALE, top=top, shirt=shirt, sleeve=sleeve, accent=k.pop('accent', [.96, .94, .86]),
                 pants=pants, shoes=k.pop('shoes', [.1, .1, .12]), hair=hair, **k)
 chars = [
-    dict(id='ace', asset='char.roblox_r15', look=look([.05, .33, .36], [.93, .93, .9], [.06, .1, .22], dict(style='side_part', color=[.16, .1, .07]),
+    dict(id='ace', asset='char.roblox_r15', look=look([.05, .33, .36], [.93, .93, .9], [.06, .1, .22], dict(style='side_part', color=[.3, .18, .1]),
          accent=[.05, .33, .36], sleeve_stripes=True, pant_stripes=True, inner=[.95, .95, .95])),
     dict(id='blu', asset='char.roblox_r15', look=look([.12, .45, .7], [.94, .94, .92], [.12, .25, .55], dict(style='swept', color=[.12, .08, .06]),
          accent=[.1, .3, .55], sleeve_stripes=True, inner=[.95, .95, .95])),

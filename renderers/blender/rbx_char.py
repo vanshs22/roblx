@@ -4,8 +4,8 @@
 # The 65-bone UE skeleton (Quaternius UAL clips) is re-proportioned in edit mode (shorter legs, arms moved to the
 # torso edge). Bone directions are kept, so the clips' local rotations play unchanged (retarget by rotation).
 # Face is modelled (eyes, highlights, lids, brows, mouth shapes), not a decal; expressions switch per frame.
-import bpy, bmesh, math
-import rbx_hair
+import bpy, bmesh, math, sys
+import rbx_hair, rbx_cloth
 from mathutils import Vector, Matrix
 
 U = .25
@@ -243,17 +243,16 @@ def build(arm, look, root):
     P(zoned_box('torso', Vector((0, 0, tz0)), Vector((0, 0, 1)), tz1 - tz0, 2 * U, U, [(.07, tmats[0]), (1, top)], .014), TB)
     if style == 'jacket':  # open jacket: inner shirt panel down the front
         P(box('inner', (0, -U / 2 - .002, (tz0 + tz1) / 2 + .02), (U * .62, .006, tz1 - tz0 - .04), mat('inner', look.get('inner', (.95, .95, .95)), .7), .002), TB)
-    if jacket:
-        P(box('collar', (0, .01, tz1 - .005), (U * 1.3, U * .9, .04), acc if style == 'jacket' else top, .012), TB)
-        P(box('zip', (0, -U / 2 - .006, (tz0 + tz1) / 2), (.01, .006, tz1 - tz0 - .05), acc if style != 'jacket' else top, .002), TB)
-        if style != 'jacket':
-            P(box('hood', (0, U * .45, tz1 - .01), (U * 1.5, U * .45, .1), top, .03), TB)
-            for sd in (-1, 1): P(box('string', (sd * .04, -U / 2 - .006, tz1 - .07), (.008, .006, .09), acc, .002), TB)
-        else:
-            for sd in (-1, 1): P(box('lapel', (sd * .06, -U / 2 - .004, tz1 - .06), (.03, .007, .1), acc, .003, (0, sd * .35, 0)), TB)
+    rbx_cloth.fabric(top)
+    rbx_cloth.torso(sys.modules[__name__], P, look, U, tz0, tz1, TB, top)
     if style.startswith('tshirt'):
         P(box('neck_trim', (0, 0, tz1 + .004), (U * .62, U * .62, .018), acc, .006), TB)
-    slv = mat('sleeve', look['sleeve'], .7, 0, .2) if 'sleeve' in look else top
+    # folds: object-space z along the limb from the shoulder / hip (elbow, wrist bunching / hip, knee, ankle)
+    slv = rbx_cloth.fabric(mat('sleeve', look.get('sleeve', look['shirt']), .7, 0, .2), folds=[(.19, .29), (.31, .37)])
+    rbx_cloth.fabric(bot, folds=[(.02, .07), (.2, .3), (.33, .41)])
+    cuff = rbx_cloth.fabric(mat('cuffrib', look.get('accent', (.95, .95, .95)), .75, 0, .25), rib=True)
+    lm = dict(bot=bot, shoe=shoe, acc=acc, thread=mat('thread2', tuple(min(1, c * 1.5 + .08) for c in look['pants']), .8, 0),
+              sole=mat('sole', (.95, .94, .9), .6, 0), lace=mat('lace', (.95, .95, .95), .7, 0))
     arms, legs = [], []
     long_sleeve = style not in ('tshirt', 'tshirt_tucked', 'tank')
     stripes = look.get('sleeve_stripes', False)
@@ -265,12 +264,16 @@ def build(arm, look, root):
             z = [(.6, slv)] + ([(.64, acc), (.68, slv), (.72, acc), (.76, slv)] if stripes else [(.76, slv)]) + [(.8, acc), (1, skin)]
         else:
             z = [(.36, slv), (.41, acc), (1, skin)]
-        armbox = P(zoned_box('arm_' + s, ua - d * e0, d, L, U * .98, U * .98, z, .012), 'upperarm_' + s); arms.append((armbox, e0))
+        armbox = zoned_box('arm_' + s, ua - d * e0, d, L, U * .98, U * .98, z, .012)
+        rbx_cloth.arm(sys.modules[__name__], armbox, ua - d * e0, d, L, U, look, cuff, long_sleeve)
+        P(armbox, 'upperarm_' + s); arms.append((armbox, e0))
         # R6 leg: ONE block from hip to ground (trousers, optional bare shin, shoe band)
         t0, t1 = W('thigh_' + s), W('calf_' + s); d = (t1 - t0).normalized(); L = t0.z
         b = look.get('bottom', 'pants')
-        z = ([(.72, bot), (.74, acc), (.76, bot), (.78, acc), (.86, bot), (1, shoe)] if look.get('pant_stripes') else [(.86, bot), (1, shoe)]) if b == 'pants' else ([(.45, bot), (.86, skin), (1, shoe)] if b == 'shorts' else [(.86, skin), (1, shoe)])
-        legs.append((P(zoned_box('leg_' + s, t0, d, L, U * .98, U * .98, z, .012), 'thigh_' + s), 0.0))
+        z = ([(.68, bot), (.70, acc), (.72, bot), (.74, acc), (.82, bot), (1, shoe)] if look.get('pant_stripes') else [(.82, bot), (1, shoe)]) if b == 'pants' else ([(.45, bot), (.82, skin), (1, shoe)] if b == 'shorts' else [(.82, skin), (1, shoe)])
+        lg = zoned_box('leg_' + s, t0, d, L, U * .98, U * .98, z, .012)
+        rbx_cloth.leg(sys.modules[__name__], lg, t0, d, L, U, look, lm)
+        legs.append((P(lg, 'thigh_' + s), 0.0))
     if look.get('bottom') == 'skirt':
         sk = box('skirt', (0, 0, tz0 - .05), (2 * U + .05, U + .06, .14), bot, .015); P(sk, TB)
         for v in sk.data.vertices:
@@ -345,3 +348,11 @@ def arms_down(rb, k, k_legs=None):
         want = d.lerp(Vector((0, 0, -1)), k).normalized()
         q = d.rotation_difference(want).to_matrix().to_4x4()
         o.matrix_world = Matrix.Translation(pivot) @ q @ Matrix.Translation(-pivot) @ M
+    # rigid R6 legs ignore the clip's knee bend, so a crouched hip pushes the feet into the floor: lift the rig back onto z=0
+    legs = rb.get('legs', [])
+    if legs:
+        arm = legs[0][0].parent
+        arm.location.z = arm.get('base_z', arm.location.z); arm['base_z'] = arm.location.z
+        bpy.context.view_layer.update()
+        low = min((o.matrix_world @ Vector(c)).z for o, _ in legs for c in o.bound_box)
+        if low < 0: arm.location.z -= low; bpy.context.view_layer.update()
