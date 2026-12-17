@@ -7,9 +7,9 @@ chars = {c['id']: c for c in ref['characters']}
 HC = 1.24
 FULL, FACE = [0, 3, .72], [0, 3, HC]
 
-def cam(p, t, lens=40, fstop=None):
+def cam(p, t, lens=40, fstop=None, focus=None):
     c = {"pos": p, "target": t, "lens": lens, "move": "static"}
-    if fstop: c.update(dof=round(math.dist(p, t), 3), fstop=fstop)
+    if fstop: c.update(dof=round(math.dist(p, focus or t), 3), fstop=fstop)  # focus on the surface, not the head/body centre
     return c
 
 A = lambda **k: [dict(dict(who='ace', pos=[0, 3, 0], yaw=180, clip='Idle_Loop', emotion='neutral'), **k)]
@@ -18,12 +18,12 @@ views = [
     ('side', 'wide', cam([2.6, 3, 1.0], FULL), A()),
     ('rear', 'wide', cam([.3, 6.1, 1.0], FULL), A()),
     ('three_q', 'wide', cam([1.6, .6, 1.1], FULL, 38), A(emotion='smile')),
-    ('medium', 'medium', cam([.35, 1.3, 1.15], [0, 3, 1.0], 45, 4.), A(clip='Idle_Talking_Loop', emotion='smile', talk=True)),
-    ('face', 'close', cam([.25, 1.75, 1.3], FACE, 55, 2.8), A()),
-    ('hair', 'close', cam([.55, 2.15, 1.65], [0, 3, 1.36], 60, 2.8), A()),
-    ('clothing', 'close', cam([.3, 2.1, .95], [0, 3, .75], 60, 2.8), A()),
-    ('shoes', 'close', cam([.6, 1.9, .32], [0, 3, .12], 42, 2.8), A()),
-] + [(e, 'close', cam([.25, 1.75, 1.3], FACE, 55, 2.8), A(emotion=e)) for e in ('happy', 'angry', 'shocked', 'sad')] + [
+    ('medium', 'medium', cam([.35, 1.3, 1.15], [0, 3, 1.0], 45, 4., [0, 2.86, 1.26]), A(clip='Idle_Talking_Loop', emotion='smile', talk=True)),
+    ('face', 'close', cam([.25, 1.75, 1.3], FACE, 55, 2.8, [0, 2.86, 1.26]), A()),
+    ('hair', 'close', cam([.55, 2.15, 1.65], [0, 3, 1.36], 60, 2.8, [.05, 2.92, 1.4]), A()),
+    ('clothing', 'close', cam([.3, 2.1, .95], [0, 3, .75], 60, 2.8, [0, 2.86, .8]), A()),
+    ('shoes', 'close', cam([.6, 1.9, .32], [0, 3, .12], 42, 2.8, [.06, 2.82, .06]), A()),
+] + [(e, 'close', cam([.25, 1.75, 1.3], FACE, 55, 2.8, [0, 2.86, 1.26]), A(emotion=e)) for e in ('happy', 'angry', 'shocked', 'sad')] + [
     ('walk', 'wide', cam([2.4, 1.3, 1.0], FULL, 35), A(clip='Walk_Loop', emotion='smile', phase='peak', peak_bone='foot_l')),
     ('run', 'wide', cam([2.4, 1.3, 1.0], FULL, 35), A(clip='Sprint_Loop', emotion='determined', phase='peak', peak_bone='foot_l')),
     ('punch', 'two_shot', cam([.35, .3, 1.0], [0, 3, .8], 30),

@@ -231,7 +231,9 @@ def build(arm, look, root):
     reproportion(arm)
     arm.data.pose_position = 'REST'; bpy.context.view_layer.update()
     W = lambda bn, end='head': arm.matrix_world @ getattr(arm.data.bones[bn], end + '_local')
-    skin = mat('skin', look['skin'], .42, .12); top = mat('top', look['shirt'], .7, 0, .2); bot = mat('bottom', look['pants'], .72, 0, .15)
+    skin = mat('skin', look['skin'], .42, .12)
+    sb = skin.node_tree.nodes['Principled BSDF']  # stylized skin: a little subsurface softens the block edges, warm scatter
+    sb.inputs['Subsurface Weight'].default_value = .12; sb.inputs['Subsurface Radius'].default_value = (1., .45, .3); sb.inputs['Subsurface Scale'].default_value = .02; top = mat('top', look['shirt'], .7, 0, .2); bot = mat('bottom', look['pants'], .72, 0, .15)
     shoe = mat('shoes', look['shoes'], .4, .3); acc = mat('accent', look.get('accent', (.95, .95, .95)), .5)
     style = look.get('top', 'tshirt'); parts = []
     def P(o, bone): _parent(o, arm, bone); parts.append(o); return o

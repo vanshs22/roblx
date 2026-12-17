@@ -282,7 +282,7 @@
     ],
     "lens": 45,
     "move": "static",
-    "dof": 1.742,
+    "dof": 1.603,
     "fstop": 4.0
    },
    "actors": [
@@ -319,7 +319,7 @@
     ],
     "lens": 55,
     "move": "static",
-    "dof": 1.276,
+    "dof": 1.139,
     "fstop": 2.8
    },
    "actors": [
@@ -355,7 +355,7 @@
     ],
     "lens": 60,
     "move": "static",
-    "dof": 1.053,
+    "dof": 0.952,
     "fstop": 2.8
    },
    "actors": [
@@ -391,7 +391,7 @@
     ],
     "lens": 60,
     "move": "static",
-    "dof": 0.97,
+    "dof": 0.831,
     "fstop": 2.8
    },
    "actors": [
@@ -427,7 +427,7 @@
     ],
     "lens": 42,
     "move": "static",
-    "dof": 1.269,
+    "dof": 1.098,
     "fstop": 2.8
    },
    "actors": [
@@ -463,7 +463,7 @@
     ],
     "lens": 55,
     "move": "static",
-    "dof": 1.276,
+    "dof": 1.139,
     "fstop": 2.8
    },
    "actors": [
@@ -499,7 +499,7 @@
     ],
     "lens": 55,
     "move": "static",
-    "dof": 1.276,
+    "dof": 1.139,
     "fstop": 2.8
    },
    "actors": [
@@ -535,7 +535,7 @@
     ],
     "lens": 55,
     "move": "static",
-    "dof": 1.276,
+    "dof": 1.139,
     "fstop": 2.8
    },
    "actors": [
@@ -571,7 +571,7 @@
     ],
     "lens": 55,
     "move": "static",
-    "dof": 1.276,
+    "dof": 1.139,
     "fstop": 2.8
    },
    "actors": [

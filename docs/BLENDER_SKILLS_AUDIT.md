@@ -71,7 +71,7 @@ None added. Uses Blender 4.2.3 bundled Python (bpy, bmesh, mathutils) and existi
   - **Final run:** 14 errors, all of them z-fighting.
     - Mouth shapes (expected: only one mouth is ever visible).
     - Hair locks: 330 tri pairs, same material, not visible in Cycles.
-    - Leg trim: 24 pairs, not yet located.
+    - Leg trim: 24 pairs. Likely the crossed lace boxes, which share a plane.
 - `tests/blender/test_rbx_char.py` passes on 5.3.1 and 4.2.3.
   - New check: rigid R6 feet are lifted back onto the floor when a crouched clip sinks the hips.
   - Negative gate: with the fix set aside it fails at -0.054 m.
@@ -81,7 +81,11 @@ None added. Uses Blender 4.2.3 bundled Python (bpy, bmesh, mathutils) and existi
   - PBR: fabric weave, rib and fold bump; roughness breakup; leaf and bark shaders.
   - Environment kits: `rbx_nature.py` tree library and clouds.
   - Lighting: sky presets and haze.
-  - Camera framing: DOF on close and medium shots.
+  - Rim light opposite the camera.
+  - Stylized skin with light subsurface.
+  - Our own subject-focused DOF on close and medium shots: focus is on the face or garment surface, not the body centre.
+    - Faces were checked sharp at 1:1.
+    - This is not EL4CTEO's camera-framing script, which has not been run.
 - Proof sheets:
   - `poc/blender/out/hero_showcase_sheet.jpg`
   - `poc/blender/out/env_showcase.jpg`

@@ -226,6 +226,11 @@ def fill_light():
     if not FILL:
         l = bpy.data.lights.new('fill', 'AREA'); l.size = 2.0; l.color = (1, .97, .94); o = bpy.data.objects.new('fill', l); bpy.context.collection.objects.link(o); FILL.append(o)
     return FILL[0]
+RIM = []
+def rim_light():
+    if not RIM:
+        l = bpy.data.lights.new('rim', 'AREA'); l.size = 1.0; l.color = (1, .96, .9); o = bpy.data.objects.new('rim', l); bpy.context.collection.objects.link(o); RIM.append(o)
+    return RIM[0]
 EVAL_F = 5000
 def peak_frame(arm, a, bone):
     # frame where the bone is furthest (horizontally, world space) from the chest = full extension of a punch / point
@@ -280,6 +285,10 @@ def render_shot_frame(sh, lf):
     # soft fill from the camera side, above and left: keeps faces readable like the references' even key/fill (no effect on shadows' direction)
     f = fill_light(); f.location = pos + Vector((0, 0, .6)) + (tgt - pos).cross(Vector((0, 0, 1))).normalized() * -.8
     f.rotation_euler = (tgt - f.location).to_track_quat('-Z', 'Y').to_euler(); f.data.energy = S['meta'].get('fill', 60)
+    # rim from behind the subject, opposite the camera and high: a light edge on hair and shoulders separates them from the background
+    r = rim_light(); back = (tgt - pos); back.z = 0; back = back.normalized() if back.length > 1e-6 else Vector((0, 1, 0))
+    r.location = tgt + back * 1.6 + Vector((0, 0, 1.0)) + back.cross(Vector((0, 0, 1))).normalized() * .5
+    r.rotation_euler = (tgt - r.location).to_track_quat('-Z', 'Y').to_euler(); r.data.energy = S['meta'].get('rim', 45)
 
 os.makedirs(out, exist_ok=True)
 if mode == '--stills':
