@@ -36,6 +36,7 @@ def reproportion(arm):
 
 # ---------- materials
 def mat(name, rgb, rough=.45, coat=.15, sheen=0.0, emit=0.0):
+    rgb = tuple(c ** 2.2 for c in rgb)  # looks are picked in sRGB (from reference frames); Principled wants linear
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Roughness'].default_value = rough
     b.inputs['Coat Weight'].default_value = coat; b.inputs['Sheen Weight'].default_value = sheen
@@ -66,6 +67,24 @@ def seg_box(name, a, b, wx, wy, m, ext0=0., ext1=0., bevel=.03):
     o = box(name, (a + b) / 2, (wx, wy, (b - a).length), m, bevel)
     o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); return o
 
+def zoned_box(name, a, d, L, wx, wy, zones, bevel=.012):
+    """One solid block from a along unit dir d, length L; zones = [(t_end 0..1, material)] painted along its length."""
+    bm = bmesh.new(); rings = []; ts = [0] + [t for t, _ in zones]
+    for t in ts:
+        rings.append([bm.verts.new((x * wx / 2, y * wy / 2, t * L)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for i in range(len(zones)):
+        for k in range(4):
+            f = bm.faces.new((rings[i][k], rings[i][(k + 1) % 4], rings[i + 1][(k + 1) % 4], rings[i + 1][k])); f.material_index = i
+    bm.faces.new(list(reversed(rings[0]))).material_index = 0
+    bm.faces.new(rings[-1]).material_index = len(zones) - 1
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
+    o.rotation_euler = Vector(d).to_track_quat('Z', 'Y').to_euler(); o.location = a
+    for _, m in zones: o.data.materials.append(m)
+    bv = o.modifiers.new('bv', 'BEVEL'); bv.width = bevel; bv.segments = 3; bv.limit_method = 'ANGLE'; bv.harden_normals = True
+    o.data.shade_smooth(); return o
+
 def curve_tube(name, pts, radii, m, bevel_res=3):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 1; cu.bevel_resolution = bevel_res; cu.use_fill_caps = True
     sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
@@ -84,9 +103,9 @@ def hair(style, hc, hw, hh, hd, m, rng):
     # front cap stops above the brows; a back slab covers the rear half lower down
     objs.append(box('hair_cap', hc + Vector((0, .006, hh * .42)), (hw + .03, hd + .03, hh * .3), m, bevel=.06))
     objs.append(box('hair_back', hc + Vector((0, hd * .3, hh * .05)), (hw + .028, hd * .45, hh * .95), m, bevel=.06))
-    def clump(root, tip, r0, bend=(0, 0, 0)):
+    def clump(root, tip, r0, bend=(0, 0, 0), taper=.08):
         root, tip = Vector(root), Vector(tip); mid = (root + tip) / 2 + Vector(bend)
-        objs.append(curve_tube('clump', [root, mid, tip], [r0, r0 * .7, r0 * .08], m))
+        objs.append(curve_tube('clump', [root, mid, tip], [r0, r0 * (.7 + taper * .3), r0 * taper], m))
     F = -hd / 2  # face side is -Y
     if style in ('swept', 'side_part', 'short', 'messy', 'spiky', 'long', 'ponytail', 'bangs'):
         # crown clumps radiating from a part line
@@ -105,10 +124,10 @@ def hair(style, hc, hw, hh, hd, m, rng):
         # sides and back
         for sd in (-1, 1):
             for j in range(3):
-                clump(hc + Vector((sd * hw * .38, -.05 + j * .07, hh * .4)), hc + Vector((sd * (hw / 2 + .015), -.06 + j * .08, hh * (.0 if style != 'long' else -.55))), .045)
+                clump(hc + Vector((sd * hw * .38, -.05 + j * .07, hh * .4)), hc + Vector((sd * (hw / 2 + .015), -.06 + j * .08, hh * (.0 if style != 'long' else -.55))), .05, taper=.6)
         for j in range(5):
             x = -hw * .4 + j * hw * .2
-            clump(hc + Vector((x, hd * .3, hh * .45)), hc + Vector((x * 1.05, hd / 2 + .025, hh * (-.05 if style not in ('long', 'ponytail') else -.7))), .05, (0, .04, 0))
+            clump(hc + Vector((x, hd * .3, hh * .45)), hc + Vector((x * 1.05, hd / 2 + .025, hh * (-.05 if style not in ('long', 'ponytail') else -.7))), .06, (0, .04, 0), taper=.6)
     if style == 'spiky':
         for i in range(8):
             a = i / 8 * 2 * math.pi + rng() * .4
@@ -197,39 +216,45 @@ def build(arm, look, root):
     style = look.get('top', 'tshirt'); parts = []
     def P(o, bone): _parent(o, arm, bone); parts.append(o); return o
     pz = W('pelvis').z
-    tz0, tz1 = pz - .02, W('neck_01').z - .01
-    # torso: 2u x 2u x 1u, split at the waist so hips can twist; tucked seam hidden by a belt
-    P(box('torso_low', (0, 0, (tz0 + pz + .17) / 2), (2 * U, U * 1.02, pz + .17 - tz0), top if style != 'tshirt_tucked' else bot, .03), 'pelvis')
-    P(box('torso_up', (0, 0, (pz + .15 + tz1) / 2), (2 * U, U, tz1 - pz - .15), top, .035), 'spine_03')
-    P(box('belt', (0, 0, tz0 + .02), (2 * U + .006, U + .008, .045), bot, .01), 'pelvis')
-    if style in ('hoodie', 'jacket', 'duck_hoodie'):
-        P(box('collar', (0, .01, tz1 - .01), (U * 1.3, U * .9, .05), acc if style == 'jacket' else top, .02), 'spine_03')
-        P(box('zip', (0, -U / 2 - .004, (pz + tz1) / 2), (.012, .006, tz1 - pz - .05), acc, .002), 'spine_03')
+    tz0, tz1 = W('thigh_l').z, W('neck_01').z - .01
+    TB = 'spine_01'  # R6: torso is one rigid block
+    jacket = style in ('hoodie', 'jacket', 'duck_hoodie')
+    tmats = [acc if jacket else top, top]
+    P(zoned_box('torso', Vector((0, 0, tz0)), Vector((0, 0, 1)), tz1 - tz0, 2 * U, U, [(.07, tmats[0]), (1, top)], .014), TB)
+    if style == 'jacket':  # open jacket: inner shirt panel down the front
+        P(box('inner', (0, -U / 2 - .002, (tz0 + tz1) / 2 + .02), (U * .62, .006, tz1 - tz0 - .04), mat('inner', look.get('inner', (.95, .95, .95)), .7), .002), TB)
+    if jacket:
+        P(box('collar', (0, .01, tz1 - .005), (U * 1.3, U * .9, .04), acc if style == 'jacket' else top, .012), TB)
+        P(box('zip', (0, -U / 2 - .006, (tz0 + tz1) / 2), (.01, .006, tz1 - tz0 - .05), acc if style != 'jacket' else top, .002), TB)
         if style != 'jacket':
-            hood = box('hood', (0, U * .45, tz1 - .01), (U * 1.5, U * .45, .1), top, .045); P(hood, 'spine_03')
-            for sd in (-1, 1): P(box('string', (sd * .04, -U / 2 - .006, tz1 - .07), (.008, .006, .09), acc, .002), 'spine_03')
-        if style == 'jacket':
-            for sd in (-1, 1): P(box('lapel', (sd * .045, -U / 2 - .003, tz1 - .07), (.028, .007, .11), acc, .004, (0, sd * .35, 0)), 'spine_03')
+            P(box('hood', (0, U * .45, tz1 - .01), (U * 1.5, U * .45, .1), top, .03), TB)
+            for sd in (-1, 1): P(box('string', (sd * .04, -U / 2 - .006, tz1 - .07), (.008, .006, .09), acc, .002), TB)
+        else:
+            for sd in (-1, 1): P(box('lapel', (sd * .06, -U / 2 - .004, tz1 - .06), (.03, .007, .1), acc, .003, (0, sd * .35, 0)), TB)
     if style.startswith('tshirt'):
-        P(box('neck_trim', (0, 0, tz1 + .004), (U * .62, U * .62, .018), acc, .006), 'spine_03')
+        P(box('neck_trim', (0, 0, tz1 + .004), (U * .62, U * .62, .018), acc, .006), TB)
+    slv = mat('sleeve', look['sleeve'], .7, 0, .2) if 'sleeve' in look else top
+    arms, legs = [], []
+    long_sleeve = style not in ('tshirt', 'tshirt_tucked', 'tank')
+    stripes = look.get('sleeve_stripes', False)
     for s in 'lr':
-        ua, la, hd_, ht = W('upperarm_' + s), W('lowerarm_' + s), W('hand_' + s), W('hand_' + s, 'tail')
-        sleeve_long = style not in ('tshirt', 'tshirt_tucked', 'tank')
-        P(seg_box('uarm_' + s, ua, la, U * .98, U * .98, top, ext0=.12, ext1=.01), 'upperarm_' + s)
-        P(seg_box('larm_' + s, la, hd_, U * .94, U * .94, top if sleeve_long else skin, ext0=.02, ext1=.0), 'lowerarm_' + s)
-        if style.startswith('tshirt'): P(seg_box('cuff_' + s, la + (la - ua).normalized() * -.06, la, U, U, acc, bevel=.01), 'upperarm_' + s)
-        else: P(seg_box('cuff_' + s, hd_ - (hd_ - la).normalized() * .035, hd_, U * .98, U * .98, acc, bevel=.01), 'lowerarm_' + s)
-        P(seg_box('hand_' + s, hd_, hd_ + (ht - hd_).normalized() * .13, U * .86, U * .8, skin, bevel=.035), 'hand_' + s)
-        t0, t1, f0, f1 = W('thigh_' + s), W('calf_' + s), W('foot_' + s), W('ball_' + s, 'tail')
-        P(seg_box('thigh_' + s, t0, t1, U * .98, U * .98, skin if look.get('bottom') == 'skirt' else bot, ext0=.05, ext1=.01), 'thigh_' + s)
-        bare = look.get('bottom') in ('shorts', 'skirt')
-        P(seg_box('calf_' + s, t1, f0, U * .94, U * .94, skin if bare else bot, ext0=.01), 'calf_' + s)
-        P(box('shoe_' + s, (f0.x, f0.y - .03, .045), (U * .98, U * 1.25, .09), shoe, .025), 'foot_' + s)
-        P(box('sole_' + s, (f0.x, f0.y - .03, .01), (U, U * 1.28, .02), acc, .006), 'foot_' + s)
+        # R6 arm: ONE straight block (sleeve, stripes, cuff, hand flush) pivoting at the shoulder; elbow/wrist ignored
+        ua, la = W('upperarm_' + s), W('lowerarm_' + s); d = (la - ua).normalized()
+        e0 = max(.05, tz1 - ua.z); L = 2 * U
+        if long_sleeve:
+            z = [(.6, slv)] + ([(.64, acc), (.68, slv), (.72, acc), (.76, slv)] if stripes else [(.76, slv)]) + [(.8, acc), (1, skin)]
+        else:
+            z = [(.36, slv), (.41, acc), (1, skin)]
+        armbox = P(zoned_box('arm_' + s, ua - d * e0, d, L, U * .98, U * .98, z, .012), 'upperarm_' + s); arms.append((armbox, e0))
+        # R6 leg: ONE block from hip to ground (trousers, optional bare shin, shoe band)
+        t0, t1 = W('thigh_' + s), W('calf_' + s); d = (t1 - t0).normalized(); L = t0.z
+        b = look.get('bottom', 'pants')
+        z = ([(.72, bot), (.74, acc), (.76, bot), (.78, acc), (.86, bot), (1, shoe)] if look.get('pant_stripes') else [(.86, bot), (1, shoe)]) if b == 'pants' else ([(.45, bot), (.86, skin), (1, shoe)] if b == 'shorts' else [(.86, skin), (1, shoe)])
+        legs.append((P(zoned_box('leg_' + s, t0, d, L, U * .98, U * .98, z, .012), 'thigh_' + s), 0.0))
     if look.get('bottom') == 'skirt':
-        sk = box('skirt', (0, 0, tz0 - .06), (2 * U + .05, U + .06, .16), bot, .02); P(sk, 'pelvis')
+        sk = box('skirt', (0, 0, tz0 - .05), (2 * U + .05, U + .06, .14), bot, .015); P(sk, TB)
         for v in sk.data.vertices:
-            if v.co.z < 0: v.co.x *= 1.15; v.co.y *= 1.2
+            if v.co.z < 0: v.co.x *= 1.12; v.co.y *= 1.18
     # head: rounded block ~1.2u, not a cube: generous bevel, slightly deeper than tall
     hw, hh, hd = U * 1.2, U * 1.15, U * 1.15
     hc = Vector((0, 0, tz1 + .02 + hh / 2))
@@ -238,7 +263,7 @@ def build(arm, look, root):
     seed = [look.get('seed', 7)]
     def rng():
         seed[0] = (seed[0] * 1103515245 + 12345) % 2 ** 31; return seed[0] / 2 ** 31
-    hm = mat('hair', look['hair']['color'], .38, .35, .3)
+    hm = mat('hair', look['hair']['color'], .45, .12, .1)
     for o in hair(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
     for a in look.get('accessories', []):
         if a == 'glasses':
@@ -260,7 +285,8 @@ def build(arm, look, root):
     parts += fobjs
     arm.data.pose_position = 'POSE'
     for o in parts: o.parent is None and None
-    return dict(parts=parts, face=fparts, rest=frest, look=look, hc=hc)
+    for o, _ in arms + legs: o['rest_basis'] = [list(r) for r in o.matrix_basis]
+    return dict(parts=parts, arms=arms, legs=legs, face=fparts, rest=frest, look=look, hc=hc)
 
 def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     """Deterministic per-frame facial pose: expression + talking mouth + blinking + eye direction."""
@@ -273,7 +299,7 @@ def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     for i, (e, h, l, b) in enumerate(zip(F['eyes'], F['hl'], F['lids'], F['brows'])):
         sd = -1 if i == 0 else 1
         loc, rot, sc = R[e.name]; e.scale = (sc.x, sc.y, sc.z * min(1.25, max(.05, o_))); e.location = loc + Vector((look_dir[0] * .008, 0, look_dir[1] * .006))
-        hl, hr_, hs = R[h.name]; h.location = hl + Vector((look_dir[0] * .008, 0, look_dir[1] * .006)); h.hide_render = blink or o_ < .3
+        hl, hr_, hs = R[h.name]; h.location = hl + Vector((look_dir[0] * .008, 0, look_dir[1] * .006)); h.hide_render = blink or o_ < .3 or rb['look'].get('eyes') == 'classic'
         l.hide_render = True; ll, lr_, ls = R[l.name]; l.location = ll + Vector((0, 0, -.03 * (1 - min(1, o_)) - (0 if o_ <= 1 else -.01)))
         bl, br, bs = R[b.name]; b.location = bl + Vector((0, 0, lift)); b.rotation_euler = (0, -sd * math.radians(tilt), 0)
     for i, pu in enumerate(F['pupils']):
@@ -281,3 +307,18 @@ def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     for t in F['tears']: t.hide_render = emotion != 'cry'
     for k, o in F['mouths'].items():
         o.hide_render = not (k == mouth or (k == 'grin_teeth' and mouth == 'grin'))
+
+def arms_down(rb, k, k_legs=None):
+    """R6 idle look: swing each rigid limb block about its joint toward hanging straight down (k 0..1). Call after the pose is evaluated."""
+    k_legs = k if k_legs is None else k_legs
+    limbs = [(o, e0, k) for o, e0 in rb['arms']] + [(o, e0, k_legs) for o, e0 in rb.get('legs', [])]
+    for o, e0, _ in limbs:
+        o.matrix_basis = Matrix(o['rest_basis'])
+    bpy.context.view_layer.update()
+    for o, e0, k in limbs:
+        if k <= 0: continue
+        M = o.matrix_world.copy(); d = (M.to_3x3() @ Vector((0, 0, 1))).normalized()
+        pivot = M @ Vector((0, 0, e0))
+        want = d.lerp(Vector((0, 0, -1)), k).normalized()
+        q = d.rotation_difference(want).to_matrix().to_4x4()
+        o.matrix_world = Matrix.Translation(pivot) @ q @ Matrix.Translation(-pivot) @ M

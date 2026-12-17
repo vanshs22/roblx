@@ -19,6 +19,13 @@ for cid in [k for k in cast if not k.startswith('_')]:
     for o in [o for o in new if o.type == 'MESH']: bpy.data.objects.remove(o, do_unlink=True)
     rb = rbx_char.build(arm, cast[cid]['look'], None)
     check(f'{cid}: every part is bone-parented', all(o.parent == arm and o.parent_type == 'BONE' for o in rb['parts']))
+    names = [o.name.split('.')[0] for o in rb['parts']]
+    check(f'{cid}: R6 limbs are single blocks', sorted(n for n in names if n.startswith(('arm_', 'leg_'))) == ['arm_l', 'arm_r', 'leg_l', 'leg_r']
+          and not any(n.startswith(('hand_', 'larm_', 'uarm_', 'calf_', 'thigh_')) for n in names))
+    rbx_char.arms_down(rb, 1.0); bpy.context.view_layer.update()
+    dz = [(o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z for o, _ in rb['arms']]
+    check(f'{cid}: arms_down hangs arms straight', all(z < -.99 for z in dz), [round(z, 3) for z in dz])
+    rbx_char.arms_down(rb, 0.0)
     check(f'{cid}: part count plausible', 40 <= len(rb['parts']) <= 400, len(rb['parts']))
     # proportions: R6-like (hip ~half of the old mannequin), head above shoulders
     hip = (arm.matrix_world @ arm.data.bones['thigh_l'].head_local).z; head = (arm.matrix_world @ arm.data.bones['Head'].head_local).z

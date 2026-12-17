@@ -13,7 +13,7 @@ sc.render.resolution_x, sc.render.resolution_y = S['meta'].get('res', [540, 960]
 sc.render.engine = 'CYCLES' if eng == 'CYCLES' else 'BLENDER_EEVEE_NEXT'
 if eng == 'CYCLES': sc.cycles.samples = samples; sc.cycles.use_denoising = True
 else: sc.eevee.taa_render_samples = samples
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 # bloom: glare node on the render layer
 sc.use_nodes = True; _n = sc.node_tree.nodes; _l = sc.node_tree.links
 for _x in list(_n): _n.remove(_x)
@@ -49,21 +49,24 @@ def action_for(clip):
 
 TOD = {  # sun elevation(deg), azimuth, energy, colour, sky strength
  'golden_hour': (32, 160, 6.0, (1, .78, .55), .9), 'day': (55, 150, 6.5, (1, .95, .88), 1.4),
+ 'sunny': (48, 200, 3.5, (1, .94, .84), .6),  # sun down the street axis, from camera side: lit faces, clear shadows
  'dusk': (3, 230, 3.0, (1, .45, .3), .35), 'night': (-8, 200, .0, (.5, .6, 1), .05)}
 
 def build_world(tod):
     el, az, en, col, sk = TOD[tod]
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
     for x in list(n): n.remove(x)
-    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az)
+    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False  # the sun lamp is the sun; the disc doubled it and washed scenes out
     bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld')
     l.new(t.outputs[0], bg.inputs[0]); l.new(bg.outputs[0], o.inputs[0])
-    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
 
 loc_objs = {}
 def build_location(loc):
     kit = REG[loc['kit']]; objs = []
+    if kit.get('format') == 'procedural':
+        import rbx_env; loc_objs[loc['id']] = rbx_env.build(loc); return
     for p in loc['layout']:
         f = os.path.join(P(kit['path']), p['piece'] + '.gltf')
         if not os.path.exists(f): raise SystemExit(f'ERROR piece {p["piece"]} not in kit {loc["kit"]}')
@@ -175,6 +178,11 @@ def apply_fx(sh, lf):
             o.location = pos + Vector((math.cos(a) * sp, math.sin(a) * sp * .6, math.sin(a * 2.3) * sp * .8 - 0.25 * u * u))
 
 PEAK = {}
+FILL = []
+def fill_light():
+    if not FILL:
+        l = bpy.data.lights.new('fill', 'AREA'); l.size = 2.0; l.color = (1, .97, .94); o = bpy.data.objects.new('fill', l); bpy.context.collection.objects.link(o); FILL.append(o)
+    return FILL[0]
 EVAL_F = 5000
 def peak_frame(arm, a, bone):
     # frame where the bone is furthest (horizontally, world space) from the chest = full extension of a punch / point
@@ -215,6 +223,10 @@ def render_shot_frame(sh, lf):
         ad.action = None; st = ad.nla_tracks.new().strips.new('pin', EVAL_F, a)
         st.action_frame_start = local; st.action_frame_end = local + 1; st.frame_start = EVAL_F; st.extrapolation = 'HOLD'
     sc.frame_set(EVAL_F)
+    for c in S['characters']:  # R6 arms hang straight in idles (UAL idles hold an A-pose)
+        rb = FACE_OF.get(c['id']); ac = next((a for a in sh.get('actors', []) if a['who'] == c['id']), None)
+        if rb and 'arms' in rb and ac:
+            rbx_char.arms_down(rb, ac.get('arms_down', .85 if ac['clip'].startswith('Idle') else 0))
     cm = sh['camera']; cam_data.lens = cm['lens']
     if cm.get('dof'): cam_data.dof.use_dof = True; cam_data.dof.focus_distance = cm['dof']; cam_data.dof.aperture_fstop = cm.get('fstop', 2.0)
     else: cam_data.dof.use_dof = False
@@ -222,6 +234,9 @@ def render_shot_frame(sh, lf):
     if mv in ('dolly', 'track') and 'pos_end' in cm:
         k = lf / max(1, sh['dur'] - 1); pos = pos.lerp(Vector(cm['pos_end']), k); tgt = tgt.lerp(Vector(cm.get('target_end', cm['target'])), k)
     cam.location = pos; cam.rotation_euler = (tgt - pos).to_track_quat('-Z', 'Y').to_euler()
+    # soft fill from the camera side, above and left: keeps faces readable like the references' even key/fill (no effect on shadows' direction)
+    f = fill_light(); f.location = pos + Vector((0, 0, .6)) + (tgt - pos).cross(Vector((0, 0, 1))).normalized() * -.8
+    f.rotation_euler = (tgt - f.location).to_track_quat('-Z', 'Y').to_euler(); f.data.energy = S['meta'].get('fill', 60)
 
 os.makedirs(out, exist_ok=True)
 if mode == '--stills':

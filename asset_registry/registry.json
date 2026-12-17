@@ -829,6 +829,15 @@
    "final_character_ok": true,
    "role": "Roblox-style procedural R15-like character, bone-parented rigid blocks",
    "validation": "built in Blender; visual check pending"
+  },
+  {
+   "id": "env.rbx_school",
+   "category": "environment",
+   "path": "renderers/blender/rbx_env.py",
+   "format": "procedural",
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Roblox-style flat-colour school courtyard matching reference videos 11015330 (frames 55/77/166)"
   }
  ]
 }

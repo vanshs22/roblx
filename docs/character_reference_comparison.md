@@ -25,3 +25,16 @@ Ours before: `poc/blender/out/style_contact_sheet_v2.png` (commit ea082c9). Ours
 4. **Skin**: several reference characters use near-white "Roblox" skin; we use natural tones (data-driven, can be changed per character).
 5. **Lighting**: references use strong rim/bloom and sun flare; ours is daylight street only, no character rim light.
 6. Render is CPU Cycles at 540×960; references are 1080×1920.
+
+## Reference match pass (ref_match_v1)
+
+Side-by-side: `poc/blender/out/ref_match_v1.jpg` (top: reference frames 11015330@55, @166, @77, 74a293da@6; bottom: ours, same framing).
+Scene: `scenes/ref_match.json` (generator `scenes/gen_refmatch.py`).
+
+Changes made to match:
+- **R6 rigid limbs**: each arm and leg is ONE solid block (`rbx_char.zoned_box`): sleeve, stripes, cuff and hand (or trousers, stripes, shoe) are colour zones on the same block, no separate hand/forearm/shoe boxes. Arms pivot at the shoulder only; `arms_down` hangs arms/legs straight in idles like the references.
+- **Background**: `renderers/blender/rbx_env.py` preset school courtyard (registry `env.rbx_school`): flat-colour peach 3-storey blocks with balconies + railings, blue sports court with white lines, low-poly trees — the references' set style, instead of the photoreal brick city kit.
+- **Light / depth**: Nishita sky sun disc disabled (it doubled the sun lamp and washed every scene out), `sunny` time of day with soft-edged shadows, camera-side soft fill so faces read evenly, AgX Punchy.
+- **Colour**: look colours are sRGB picks from reference frames, now converted to linear (were rendering pastel).
+
+Still different: printed clothing detail (logos, piping lines, ribbed hems), hair is chunkier than the references' smooth swoops, duck hood/prop not modelled, our faces are whiter. Showcase sheet `char_showcase_sheet.jpg` predates this pass (jointed limbs).

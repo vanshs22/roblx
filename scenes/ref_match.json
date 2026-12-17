@@ -1,0 +1,366 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "reference match",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ]
+ },
+ "characters": [
+  {
+   "id": "ace",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 4,
+    "skin": [
+     0.93,
+     0.86,
+     0.78
+    ],
+    "eyes": "classic",
+    "top": "jacket",
+    "shirt": [
+     0.05,
+     0.33,
+     0.36
+    ],
+    "sleeve": [
+     0.93,
+     0.93,
+     0.9
+    ],
+    "accent": [
+     0.05,
+     0.33,
+     0.36
+    ],
+    "pants": [
+     0.06,
+     0.1,
+     0.22
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "hair": {
+     "style": "side_part",
+     "color": [
+      0.16,
+      0.1,
+      0.07
+     ]
+    },
+    "sleeve_stripes": true,
+    "pant_stripes": true,
+    "inner": [
+     0.95,
+     0.95,
+     0.95
+    ]
+   }
+  },
+  {
+   "id": "blu",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 4,
+    "skin": [
+     0.93,
+     0.86,
+     0.78
+    ],
+    "eyes": "classic",
+    "top": "jacket",
+    "shirt": [
+     0.12,
+     0.45,
+     0.7
+    ],
+    "sleeve": [
+     0.94,
+     0.94,
+     0.92
+    ],
+    "accent": [
+     0.1,
+     0.3,
+     0.55
+    ],
+    "pants": [
+     0.12,
+     0.25,
+     0.55
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "hair": {
+     "style": "swept",
+     "color": [
+      0.12,
+      0.08,
+      0.06
+     ]
+    },
+    "sleeve_stripes": true,
+    "inner": [
+     0.95,
+     0.95,
+     0.95
+    ]
+   }
+  },
+  {
+   "id": "ora",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 4,
+    "skin": [
+     0.93,
+     0.86,
+     0.78
+    ],
+    "eyes": "classic",
+    "top": "hoodie",
+    "shirt": [
+     0.95,
+     0.45,
+     0.15
+    ],
+    "sleeve": [
+     0.95,
+     0.45,
+     0.15
+    ],
+    "accent": [
+     0.2,
+     0.08,
+     0.04
+    ],
+    "pants": [
+     0.05,
+     0.05,
+     0.06
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "hair": {
+     "style": "swept",
+     "color": [
+      0.08,
+      0.06,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "id": "duk",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 4,
+    "skin": [
+     0.93,
+     0.86,
+     0.78
+    ],
+    "eyes": "classic",
+    "top": "hoodie",
+    "shirt": [
+     0.98,
+     0.82,
+     0.1
+    ],
+    "sleeve": [
+     0.98,
+     0.82,
+     0.1
+    ],
+    "accent": [
+     0.96,
+     0.96,
+     0.96
+    ],
+    "pants": [
+     0.98,
+     0.82,
+     0.1
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.12
+    ],
+    "hair": {
+     "style": "bangs",
+     "color": [
+      0.05,
+      0.05,
+      0.07
+     ]
+    },
+    "sleeve_stripes": true
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "street",
+   "kit": "env.rbx_school",
+   "time_of_day": "sunny",
+   "layout": []
+  }
+ ],
+ "shots": [
+  {
+   "id": "r1",
+   "location": "street",
+   "type": "medium",
+   "start": 0,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     1.35,
+     0.78
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 26,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "ace",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "location": "street",
+   "type": "close",
+   "start": 1,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.55,
+     2.15,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     1.17
+    ],
+    "lens": 32,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "blu",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "location": "street",
+   "type": "ots",
+   "start": 2,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.4,
+     4.0,
+     1.4
+    ],
+    "target": [
+     0.1,
+     2.2,
+     1.1
+    ],
+    "lens": 30,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "ora",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 265,
+     "clip": "Idle_Loop",
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "location": "street",
+   "type": "medium",
+   "start": 3,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     1.75,
+     1.12
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 38,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "duk",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "determined"
+    }
+   ]
+  }
+ ]
+}
