@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "PoC street",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ],
+  "duration_frames": 72
+ },
+ "characters": [
+  {
+   "id": "kip",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.8,
+     0.55,
+     0.35
+    ],
+    "shirt": [
+     0.8,
+     0.08,
+     0.06
+    ],
+    "pants": [
+     0.12,
+     0.12,
+     0.2
+    ],
+    "shoes": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "hair": {
+     "style": "spiky",
+     "color": [
+      0.04,
+      0.025,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "id": "wren",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.9,
+     0.65,
+     0.45
+    ],
+    "shirt": [
+     0.95,
+     0.8,
+     0.1
+    ],
+    "pants": [
+     0.15,
+     0.25,
+     0.55
+    ],
+    "shoes": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "hair": {
+     "style": "long",
+     "color": [
+      0.45,
+      0.22,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "gran",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.75,
+     0.55,
+     0.45
+    ],
+    "shirt": [
+     0.1,
+     0.3,
+     0.8
+    ],
+    "pants": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "hair": {
+     "style": "swept",
+     "color": [
+      0.7,
+      0.7,
+      0.72
+     ]
+    }
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "street",
+   "kit": "env.city_kit",
+   "time_of_day": "golden_hour",
+   "layout": [
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      -12,
+      0
+     ]
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      -3.3,
+      -6,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      3.3,
+      -6,
+      0
+     ],
+     "yaw": -90
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "t1_wide",
+   "location": "street",
+   "type": "wide",
+   "start": 0,
+   "dur": 24,
+   "camera": {
+    "move": "static",
+    "lens": 35,
+    "pos": [
+     0,
+     -8,
+     1.4
+    ],
+    "target": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "smirk"
+    },
+    {
+     "who": "wren",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    },
+    {
+     "who": "gran",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "t2_close",
+   "location": "street",
+   "type": "close",
+   "start": 24,
+   "dur": 24,
+   "camera": {
+    "move": "static",
+    "lens": 70,
+    "pos": [
+     0.2,
+     -3,
+     1.75
+    ],
+    "target": [
+     0,
+     0,
+     1.72
+    ],
+    "dof": 3.0
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "smirk"
+    },
+    {
+     "who": "wren",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    },
+    {
+     "who": "gran",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "t3_side",
+   "location": "street",
+   "type": "medium",
+   "start": 48,
+   "dur": 24,
+   "camera": {
+    "move": "static",
+    "lens": 40,
+    "pos": [
+     2.7,
+     -3,
+     1.2
+    ],
+    "target": [
+     0,
+     0,
+     1.0
+    ]
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Jog_Fwd_Loop",
+     "emotion": "smirk"
+    },
+    {
+     "who": "wren",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Walk_Loop",
+     "emotion": "happy"
+    },
+    {
+     "who": "gran",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "emotion": "angry"
+    }
+   ]
+  }
+ ]
+}

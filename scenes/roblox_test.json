@@ -1,0 +1,555 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "PoC street",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ],
+  "duration_frames": 204
+ },
+ "characters": [
+  {
+   "id": "kip",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.8,
+     0.55,
+     0.35
+    ],
+    "shirt": [
+     0.8,
+     0.08,
+     0.06
+    ],
+    "pants": [
+     0.12,
+     0.12,
+     0.2
+    ],
+    "shoes": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "hair": {
+     "style": "spiky",
+     "color": [
+      0.04,
+      0.025,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "id": "wren",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.9,
+     0.65,
+     0.45
+    ],
+    "shirt": [
+     0.95,
+     0.8,
+     0.1
+    ],
+    "pants": [
+     0.15,
+     0.25,
+     0.55
+    ],
+    "shoes": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "hair": {
+     "style": "long",
+     "color": [
+      0.45,
+      0.22,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "gran",
+   "asset": "char.roblox_r15",
+   "look": {
+    "skin": [
+     0.75,
+     0.55,
+     0.45
+    ],
+    "shirt": [
+     0.1,
+     0.3,
+     0.8
+    ],
+    "pants": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "hair": {
+     "style": "swept",
+     "color": [
+      0.7,
+      0.7,
+      0.72
+     ]
+    }
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "street",
+   "kit": "env.city_kit",
+   "time_of_day": "golden_hour",
+   "layout": [
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      -24,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      -12,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      12,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      -3.3,
+      -30.0,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      -3.3,
+      -12.2,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      -3.3,
+      1.8000000000000016,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      -3.3,
+      18.300000000000004,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      -3.3,
+      36.1,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      3.3,
+      -32.5,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      3.3,
+      -18.5,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      3.3,
+      -1.9999999999999982,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      3.3,
+      15.800000000000002,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      3.3,
+      29.8,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      3.3,
+      46.300000000000004,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      -18,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      -15,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      -6,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      -3,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      6,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      9,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      18,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      21,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1_establish",
+   "location": "street",
+   "type": "establishing",
+   "start": 0,
+   "dur": 72,
+   "camera": {
+    "move": "dolly",
+    "lens": 28,
+    "pos": [
+     -2.4,
+     -34,
+     7
+    ],
+    "pos_end": [
+     -1,
+     -26,
+     5
+    ],
+    "target": [
+     0,
+     0,
+     4
+    ]
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -1.5,
+      -12,
+      0
+     ],
+     "yaw": 0,
+     "vel": [
+      0,
+      1.3,
+      0
+     ],
+     "clip": "Walk_Loop",
+     "emotion": "determined",
+     "talk": false
+    },
+    {
+     "who": "wren",
+     "pos": [
+      1.5,
+      -6,
+      0
+     ],
+     "yaw": 180,
+     "vel": [
+      0,
+      -1.2,
+      0
+     ],
+     "clip": "Walk_Loop",
+     "emotion": "oh",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "s2_two",
+   "location": "street",
+   "type": "two_shot",
+   "start": 72,
+   "dur": 48,
+   "camera": {
+    "move": "static",
+    "lens": 40,
+    "pos": [
+     2.6,
+     -3,
+     1.7
+    ],
+    "target": [
+     0,
+     3,
+     1.3
+    ],
+    "dof": 6.5
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -0.8,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "determined",
+     "talk": true
+    },
+    {
+     "who": "wren",
+     "pos": [
+      0.8,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Idle_Loop",
+     "emotion": "oh",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "s3_punch",
+   "location": "street",
+   "type": "wide",
+   "start": 120,
+   "dur": 36,
+   "camera": {
+    "move": "static",
+    "lens": 24,
+    "pos": [
+     2.4,
+     -1.5,
+     0.6
+    ],
+    "target": [
+     0,
+     3,
+     1.5
+    ]
+   },
+   "actors": [
+    {
+     "who": "kip",
+     "pos": [
+      -0.7,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "emotion": "determined",
+     "talk": false
+    },
+    {
+     "who": "wren",
+     "pos": [
+      0.8,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Hit_Chest",
+     "emotion": "oh",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "s4_run",
+   "location": "street",
+   "type": "medium",
+   "start": 156,
+   "dur": 48,
+   "camera": {
+    "move": "track",
+    "lens": 35,
+    "pos": [
+     2.6,
+     -8,
+     1.4
+    ],
+    "pos_end": [
+     2.6,
+     0,
+     1.4
+    ],
+    "target": [
+     0,
+     -6,
+     1.2
+    ],
+    "target_end": [
+     0,
+     2,
+     1.2
+    ]
+   },
+   "actors": [
+    {
+     "who": "wren",
+     "pos": [
+      0,
+      -6,
+      0
+     ],
+     "yaw": 0,
+     "vel": [
+      0,
+      4,
+      0
+     ],
+     "clip": "Sprint_Loop",
+     "emotion": "oh",
+     "talk": false
+    },
+    {
+     "who": "gran",
+     "pos": [
+      2.5,
+      -14,
+      0
+     ],
+     "yaw": 0,
+     "vel": [
+      0,
+      1.2,
+      0
+     ],
+     "clip": "Walk_Formal_Loop",
+     "emotion": "smile",
+     "talk": false
+    }
+   ]
+  }
+ ]
+}

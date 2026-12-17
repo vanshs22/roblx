@@ -6,3 +6,4 @@ remotion/node_modules/
 remotion/out/
 skills/roblox-story-studio/examples/*/review/
 assets_cache/
+__pycache__/

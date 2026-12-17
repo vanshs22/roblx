@@ -14,6 +14,11 @@ sc.render.engine = 'CYCLES' if eng == 'CYCLES' else 'BLENDER_EEVEE_NEXT'
 if eng == 'CYCLES': sc.cycles.samples = samples; sc.cycles.use_denoising = True
 else: sc.eevee.taa_render_samples = samples
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+# bloom: glare node on the render layer
+sc.use_nodes = True; _n = sc.node_tree.nodes; _l = sc.node_tree.links
+for _x in list(_n): _n.remove(_x)
+_rl = _n.new('CompositorNodeRLayers'); _gl = _n.new('CompositorNodeGlare'); _gl.glare_type = 'FOG_GLOW'; _gl.threshold = 1.2; _gl.size = 7; _gl.quality = 'MEDIUM'; _gl.mix = -0.6
+_co = _n.new('CompositorNodeComposite'); _l.new(_rl.outputs['Image'], _gl.inputs['Image']); _l.new(_gl.outputs['Image'], _co.inputs['Image'])
 P = lambda rel: os.path.join(ROOT, rel)
 
 def neutralize_vertex_color(objs):
@@ -70,8 +75,29 @@ def build_location(loc):
     loc_objs[loc['id']] = objs
 
 chars = {}
+FACE_OF = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import roblox_rig
+FACES = {}
+def face_img(name):
+    if name not in FACES:
+        f = os.path.join(ROOT, 'assets_cache/faces', name + '.png')
+        if not os.path.exists(f): raise SystemExit(f'ERROR face {name} missing (no silent fallback)')
+        FACES[name] = bpy.data.images.load(f)
+    return FACES[name]
+
 def build_char(c):
     base = REG[c['asset']]; new = import_gltf(P(base['path']))
+    if c.get('look'):
+        kill = [o for o in new if o.type == 'MESH']; new = [o for o in new if o.type != 'MESH']
+        for o in kill: bpy.data.objects.remove(o, do_unlink=True)
+        arm = next(o for o in new if o.type == 'ARMATURE'); arm.animation_data_create()
+        root = bpy.data.objects.new('c_' + c['id'], None); bpy.context.collection.objects.link(root)
+        rb = roblox_rig.build(arm, c['look'], root); new += rb['parts']
+        for o in new:
+            if o.parent is None: o.parent = root
+        chars[c['id']] = (root, arm, [o for o in new if o.name in bpy.data.objects])
+        FACE_OF[c['id']] = rb; return
     arm = next(o for o in new if o.type == 'ARMATURE'); arm.animation_data_create()
     root = bpy.data.objects.new('c_' + c['id'], None); bpy.context.collection.objects.link(root)
     for o in new:
@@ -131,6 +157,10 @@ def render_shot_frame(sh, lf):
         # position = start pos + optional velocity (world units/s) * time
         t = lf / fps; v = ac.get('vel', [0, 0, 0])
         root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
+        if c['id'] in FACE_OF:
+            em = ac.get('emotion', 'neutral')
+            if ac.get('talk') and (lf // 4) % 2 == 0: em = 'talk'
+            FACE_OF[c['id']]['facemat'].node_tree.nodes['facetex'].image = face_img(em)
         a = action_for(ac['clip']); arm.animation_data.action = a
         n = a.frame_range[1] - a.frame_range[0] + 1; f0 = a.frame_range[0]
         loopf = (lf - ac.get('t', 0) * 0) * (a.get('fps_scale', 1) if hasattr(a, 'get') else 1)
