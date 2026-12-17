@@ -148,7 +148,34 @@ def show_location(lid):
     for k, v in loc_objs.items():
         for o in v: o.hide_render = o.hide_viewport = (k != lid)
 
+FX = {}
+def fx_objects():
+    if FX: return FX
+    def emit(name, rgb, strength):
+        m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes; n.remove(n['Principled BSDF']); e = n.new('ShaderNodeEmission')
+        e.inputs['Color'].default_value = (*rgb, 1); e.inputs['Strength'].default_value = strength; m.node_tree.links.new(e.outputs[0], n['Material Output'].inputs[0]); return m
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1); f = bpy.context.object; f.data.materials.append(emit('flash', (1, .75, .3), 25))
+    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=.04); r = bpy.context.object; r.data.materials.append(emit('ring', (1, .9, .6), 12)); r.rotation_euler = (math.pi / 2, 0, 0)
+    sparks = []
+    for i in range(14):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.03); o = bpy.context.object; o.data.materials.append(emit('spark', (1, .7, .2), 20)); sparks.append(o)
+    FX.update(flash=f, ring=r, sparks=sparks); return FX
+
+def apply_fx(sh, lf):
+    X = fx_objects()
+    for o in [X['flash'], X['ring']] + X['sparks']: o.hide_render = o.hide_viewport = True
+    for fx in sh.get('fx', []):
+        k = lf - fx['t']
+        if fx['kind'] != 'impact' or not (0 <= k < 10): continue
+        u = k / 9; pos = Vector(fx['pos']); sc_ = fx.get('power', 1)
+        f = X['flash']; f.hide_render = f.hide_viewport = k > 4; f.location = pos; f.scale = [sc_ * (.12 + .5 * u)] * 3
+        r = X['ring']; r.hide_render = r.hide_viewport = False; r.location = pos; r.scale = [sc_ * (.15 + 1.4 * u)] * 3
+        for i, o in enumerate(X['sparks']):
+            a = i / len(X['sparks']) * 2 * math.pi; o.hide_render = o.hide_viewport = False; sp = (.6 + .5 * ((i * 7) % 5) / 5) * sc_ * u
+            o.location = pos + Vector((math.cos(a) * sp, math.sin(a) * sp * .6, math.sin(a * 2.3) * sp * .8 - 0.25 * u * u))
+
 def render_shot_frame(sh, lf):
+    apply_fx(sh, lf)
     show_location(sh['location'])
     for c in S['characters']:
         root, arm, objs = chars[c['id']]; ac = next((a for a in sh.get('actors', []) if a['who'] == c['id']), None)

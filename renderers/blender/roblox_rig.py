@@ -73,7 +73,9 @@ def build(arm, look, root):
     if style == 'spiky':
         for i in range(9):
             a = i / 9 * 2 * math.pi; add('cone', (math.cos(a) * .11, math.sin(a) * .11 + .02, hr * 1.05), (.055, .055, .16), (math.sin(a) * .5, -math.cos(a) * .5, 0))
-    if style == 'long': add('cube', (0, hr * .95, -.1), (hr * 2.2, .08, .5))
+    if style == 'long':
+        add('sphere', (0, hr * .8, -.06), (hr * 1.05, .07, .34))
+        for sd in (-1, 1): add('cube', (sd * hr * 1.0, .0, -.02), (.05, hr * 1.6, .22))   # side locks
     if style == 'swept': add('cube', (-.07, -hr * .98, hr * .55), (.2, .05, .25), (0, 0, .3))
     arm.data.pose_position = 'POSE'
     return dict(face=f, facemat=fm, parts=parts)

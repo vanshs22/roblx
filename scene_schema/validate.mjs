@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SCENE_VERSION = 1;
-const SHOT_TYPES = ['extreme_wide','wide','medium','medium_close','close','extreme_close','ots','two_shot','group','establishing','reaction'];
+const SHOT_TYPES = ['extreme_wide','wide','medium','medium_close','close','extreme_close','ots','two_shot','group','establishing','reaction','low_angle'];
 const MOVES = ['static','dolly','track','orbit','crane','follow','handheld'];
 
 export function loadRegistry(p = path.join(HERE, '../asset_registry/registry.json')) {
@@ -42,7 +42,8 @@ export function validateScene(s, registry = loadRegistry()) {
     if (!locs.has(sh.location)) e(`${w}: unknown location ${sh.location}`);
     if (!SHOT_TYPES.includes(sh.type)) e(`${w}: bad type ${sh.type}`);
     if (!MOVES.includes(sh.camera?.move ?? 'static')) e(`${w}: bad camera.move`);
-    if (!(sh.camera?.lens >= 12 && sh.camera.lens <= 200)) e(`${w}: camera.lens must be 12..200`);
+    if (!sh.camera?.auto && !(sh.camera?.lens >= 12 && sh.camera.lens <= 200)) e(`${w}: camera.lens must be 12..200 (or camera.auto)`);
+    for (const fx of sh.fx ?? []) { if (!['impact', 'dust', 'flash'].includes(fx.kind)) e(`${w}: unknown fx ${fx.kind}`); if (!(fx.t >= 0 && fx.t < sh.dur)) e(`${w}: fx t outside shot`); }
     if (sh.start !== t) e(`${w}: start ${sh.start} != previous end ${t} (timeline must be gap-free, in frames)`);
     if (!Number.isInteger(sh.dur) || sh.dur < 1) e(`${w}: dur must be positive int frames`);
     t = sh.start + sh.dur;
