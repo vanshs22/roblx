@@ -82,13 +82,14 @@ def build(style, hc, hw, hh, hd, m, rng, name='hair'):
         lock(bm, H, root, Vector((math.cos(az), math.sin(az), -1.2)), (.5 if long_ else .36) * (1 + J(.12)), .075 * (1 + J(.2)), .024,
              droop=1.2, off0=.012, lift=.02, taper=.5)
     # 2. top layer: from the parting, sweeping over the crown (the silhouette mass)
-    n_top = 13
+    n_top = 19  # narrower, staggered locks: separate strands on the crown, not wide plates
     for k in range(n_top):
         y = -.85 + 1.7 * k / (n_top - 1)
-        root = Vector((part, y * .9, 1.0))
+        root = Vector((part + J(.06), y * .9, 1.0))
         side = -1 if k % 4 else 1  # most go over to one side, a few to the other: a parting, not a helmet
-        flow = Vector((side * 1.0, .15 * y + J(.15), -.15))
-        lock(bm, H, root, flow, (.24 if side < 0 else .12) * (1 + J(.15)), .085 * (1 + J(.18)), .03, droop=.45, off0=.024, lift=.04, taper=.55)
+        flow = Vector((side * 1.0, .15 * y + J(.2), -.15))
+        lock(bm, H, root, flow, (.24 if side < 0 else .12) * (1 + J(.2)), .062 * (1 + J(.2)), .032, droop=.45,
+             off0=.02 + .012 * (k % 2), lift=.035 + .015 * (k % 3 == 0), taper=.7)
     # 3. fringe: forward then down over the forehead, swept, tips lifted off the skin, stopping above the brows
     n_f = 7 if style != 'short' else 5
     for k in range(n_f):
@@ -116,6 +117,7 @@ def build(style, hc, hw, hh, hd, m, rng, name='hair'):
         for k in range(5):
             root = Vector((J(.2), 1, .1 + J(.1)))
             lock(bm, H, root, Vector((J(.3), .2, -1)), .32 * (1 + J(.1)), .05, .02, droop=1.5, off0=.02, lift=.06)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)  # qa_check found 54 inside-out lock islands
     me = bpy.data.meshes.new(name); bm.normal_update(); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m); me.shade_smooth()
     sd = o.modifiers.new('sd', 'SUBSURF'); sd.levels = sd.render_levels = 1

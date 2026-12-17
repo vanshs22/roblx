@@ -15,7 +15,7 @@ Not inspected: EL4CTEO `blender-export-pipelines` (Roblox cage rules) — not ne
 
 ## Blender version compatibility
 
-- EL4CTEO declares **Blender 5.2 LTS / 5.3**. In 4.2.3 these do not work: engine id `BLENDER_EEVEE` (4.2 = `BLENDER_EEVEE_NEXT`), Grease Pencil v3 (`drawing.add_strokes`, 4.3+), action slots (4.4+), `constraints.new(name=)` and Sky `sun_disc` (5.3), Thin Wall (5.2), `compositor_effects` (5.3). Its scripts are therefore used as **recipes**, not run directly.
+- EL4CTEO declares **Blender 5.2 LTS / 5.3**. In 4.2.3 these do not work: engine id `BLENDER_EEVEE` (4.2 = `BLENDER_EEVEE_NEXT`), Grease Pencil v3 (`drawing.add_strokes`, 4.3+), action slots (4.4+), `constraints.new(name=)` and Sky `sun_disc` (5.3), Thin Wall (5.2), `compositor_effects` (5.3). Under 4.2.3 its scripts were used as **recipes**. The pipeline now runs on **Blender 5.3.1** (hash 6dba84d904e6, Python 3.13.13, CPU only), so they can run directly; `qa_check.py` does (below). 4.2.3 stays installed and `test_rbx_char.py` passes on both.
 - arjun988 states no version; its content is prose/numbers, version-independent.
 - mcp-for-blender: Blender 3.0+, Python 3.10+ → core tools work on 4.2.3, but it needs the GUI sidebar "Start MCP Server" button; not usable headless. Optional dev tool only. Socket has no auth → localhost only.
 
@@ -43,7 +43,7 @@ Not inspected: EL4CTEO `blender-export-pipelines` (Roblox cage rules) — not ne
 | Hair cards with atlas | Needs alpha textures; clump meshes match the chunky reference hair better at our resolution. |
 | Cloth simulation, sculpting, retopology/UV, texture baking, geometry nodes | Not needed for procedural blocky characters; CPU budget. |
 | Grease Pencil, action slots, Thin Wall, compositor_effects | Need Blender 4.3–5.3. |
-| asset-qa `qa_check --profile roblox` | Written for 5.x and for export (UV sets, n-gons); our parts are procedural primitives. Replaced by `tests/blender/test_rbx_char.py`. |
+| asset-qa `--profile roblox` | Requires UVs; our procedural parts have none. The `render` profile with `--no-uv` is run instead (below). |
 | mcp-for-blender | GUI-only server; kept as optional manual dev tool, not in the pipeline. |
 | arjun988 lighting watt values, stylized outline −0.02 m | Scale does not match our scenes. |
 
@@ -55,3 +55,35 @@ None added. Uses Blender 4.2.3 bundled Python (bpy, bmesh, mathutils) and existi
 
 - `blender -b -P tests/blender/test_rbx_char.py` → PASS (4 cast members × 9 checks). Negative gate: reverting the brow-sign fix makes "angry brows slope down to the nose" fail for all 4.
 - Showcase renders: `poc/blender/out/char_showcase_*.png`, film `poc/blender/out/char_showcase_film.mp4`.
+
+### Run on Blender 5.3.1 (2026-12-17)
+
+- EL4CTEO **asset-qa** `qa_check.py` run directly on the built hero:
+  `blender -b hero.blend -P skills/blender-asset-qa/scripts/qa_check.py -- --objects <hero parts> --profile render --no-uv`
+  - **First run:** 20 errors, 54 warnings.
+    - Hair: 54 lock islands had inward-facing normals.
+    - Legs: 730 degenerate faces each, from the limb bevel clamping on the joined shoe and lace trim.
+    - Belt, hem band and torso: coplanar bottom faces.
+  - **Fixed:**
+    - `rbx_hair.build` recalculates normals.
+    - `rbx_cloth.join` applies the block's bevel before joining the trim (also cuts leg tris from 7116 to 780).
+    - The belt and hem are offset.
+  - **Final run:** 14 errors, all of them z-fighting.
+    - Mouth shapes (expected: only one mouth is ever visible).
+    - Hair locks: 330 tri pairs, same material, not visible in Cycles.
+    - Leg trim: 24 pairs, not yet located.
+- `tests/blender/test_rbx_char.py` passes on 5.3.1 and 4.2.3.
+  - New check: rigid R6 feet are lifted back onto the floor when a crouched clip sinks the hips.
+  - Negative gate: with the fix set aside it fails at -0.054 m.
+- Workflows integrated this pass:
+  - Hair grooming: `rbx_hair.py`, stylized lock ribbons, not strand curves.
+  - Clothing: `rbx_cloth.py`, panels, ribbing, zipper, pockets, stitching and shoes.
+  - PBR: fabric weave, rib and fold bump; roughness breakup; leaf and bark shaders.
+  - Environment kits: `rbx_nature.py` tree library and clouds.
+  - Lighting: sky presets and haze.
+  - Camera framing: DOF on close and medium shots.
+- Proof sheets:
+  - `poc/blender/out/hero_showcase_sheet.jpg`
+  - `poc/blender/out/env_showcase.jpg`
+  - `poc/blender/out/env_sky_presets.jpg`
+  - `poc/blender/out/ref_compare_v2.jpg`

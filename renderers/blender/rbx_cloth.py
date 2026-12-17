@@ -76,12 +76,11 @@ def dashes(name, pts, m, cross=.003, dash=.011, gap=.007):
 
 
 def join(target, objs):
-    bpy.ops.object.select_all(action='DESELECT')
+    bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = target
+    if target.modifiers.get('bv'): bpy.ops.object.modifier_apply(modifier='bv')  # bevel the block alone: on tiny trim it clamps into degenerate faces
     for o in objs: o.select_set(True)
     target.select_set(True); bpy.context.view_layer.objects.active = target
     bpy.ops.object.join()
-    bv = target.modifiers.get('bv')
-    if bv: bv.harden_normals = False  # hardened normals across the joined trim boxes shade the sole black
     return target
 
 
@@ -99,14 +98,14 @@ def torso(C, P, look, U, tz0, tz1, TB, top):
         x0, x1 = .072, U + .01
         for sd in (-1, 1):
             out.append(C.box('panel', (sd * (x0 + x1) / 2, yf - .006, (tz0 + .05 + tz1) / 2), (x1 - x0, .02, tz1 - tz0 - .05), top, .006))
-            out.append(C.box('hem', (sd * (x0 + U + .012) / 2, 0, tz0 + .026), (U + .012 - x0, U + .024, .052), rib, .008))
+            out.append(C.box('hem', (sd * (x0 + U + .012) / 2, 0, tz0 + .025), (U + .012 - x0, U + .024, .054), rib, .008))
             teeth = metal(C, 'zipteeth', (.78, .78, .74))
             out.append(dashes('teeth', [(sd * (x0 + .002), yf - .017, tz1 - .035), (sd * (x0 + .002), yf - .017, tz0 + .056)], teeth, .006, .0035, .0022))
             out.append(dashes('stitch', [(sd * (x0 + .014), yf - .0165, tz1 - .04), (sd * (x0 + .014), yf - .0165, tz0 + .06)], thread))
             out.append(dashes('stitch', [(sd * (x0 + .016), yf - .0165, tz0 + .058), (sd * (U + .002), yf - .0165, tz0 + .058)], thread))
             trim = C.mat('welt', look.get('sleeve', (.93, .93, .9)), .55, .1)
             out.append(C.box('welt', (sd * .17, yf - .019, tz0 + .16), (.02, .008, .11), trim, .004, (0, sd * .3, 0)))
-        out.append(C.box('hem', (0, yb - .006, tz0 + .026), (.16, .036, .052), rib, .008))  # back of the split hem band
+        out.append(C.box('hem', (0, yb - .006, tz0 + .025), (.16, .036, .054), rib, .008))  # back of the split hem band
         out.append(dashes('stitch', [(-U + .02, yb + .0015, tz1 - .1), (U - .02, yb + .0015, tz1 - .1)], thread))  # back yoke seam
         # ribbed stand collar wrapping the back of the neck, ends meeting the lapel line in front
         pts = [Vector((.095 * math.cos(a), .02 + .085 * math.sin(a), tz1 + .012)) for a in (math.radians(235 - 290 * i / 14) for i in range(15))]
@@ -131,8 +130,8 @@ def torso(C, P, look, U, tz0, tz1, TB, top):
             out.append(dashes('stitch', [(-U + .02, y, tz0 + .03), (U - .02, y, tz0 + .03)], thread))
     if look.get('bottom', 'pants') == 'pants' and style in ('jacket', 'tshirt_tucked'):
         belt = C.mat('belt', look.get('belt', (.14, .09, .06)), .45, .2)
-        out.append(C.box('belt', (0, 0, tz0 + .017), (2 * U + .012, U + .012, .034), belt, .004))
-        out.append(C.box('buckle', (0, yf - .009, tz0 + .017), (.045, .006, .028), metal(C, 'buckle', (.8, .78, .7)), .003))
+        out.append(C.box('belt', (0, 0, tz0 + .019), (2 * U + .012, U + .012, .03), belt, .004))
+        out.append(C.box('buckle', (0, yf - .009, tz0 + .019), (.045, .006, .028), metal(C, 'buckle', (.8, .78, .7)), .003))
     for o in out: P(o, TB)
     return out
 
@@ -153,8 +152,8 @@ def leg(C, o, t0, d, L, U, look, m):
         parts.append(dashes('seam', [t0 + Vector((sg * (U * .49 + .0015), 0, -.04)), base + Vector((sg * (U * .49 + .0015), 0, .12))], m['thread']))
         parts.append(dashes('pocket', [Vector((t0.x - sg * .01, yf - .0015, t0.z - .02)), Vector((t0.x + sg * U * .47, yf - .0015, t0.z - .11))], m['thread']))
     W = U * .98
-    parts += [C.box('sole', base + Vector((0, -.03, .018)), (W + .02, W + .075, .036), m['sole'], 0),
-              C.box('toe', base + Vector((0, yf - t0.y - .012, .05)), (W - .01, .045, .03), m['shoe'], 0),
+    parts += [C.box('sole', base + Vector((0, -.03, .017)), (W + .02, W + .075, .036), m['sole'], 0),
+              C.box('toe', base + Vector((0, yf - t0.y - .012, .051)), (W - .01, .045, .03), m['shoe'], 0),
               C.box('tongue', base + Vector((0, yf - t0.y - .004, .078)), (U * .42, .008, .03), m['shoe'], 0),
               C.box('heel', base + Vector((0, U * .49 + .004, .066)), (U * .3, .008, .04), m['acc'], 0)]
     for i, z in enumerate((.074, .084)):
