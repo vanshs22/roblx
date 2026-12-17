@@ -1,0 +1,21 @@
+# Production rebuild tracker
+States: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / VISUALLY VERIFIED / BLOCKED
+
+| Phase | Item | State | Evidence |
+|---|---|---|---|
+| 0 | Baseline audit | IMPLEMENTED | `docs/report_ref_vs_bench.md`, `docs/architecture_recommendation.md` (full gap/inventory docs NOT STARTED) |
+| 1 | Scene schema + validator | TESTED | `scene_schema/validate.test.mjs` 7 pass; negative gates in tests |
+| 1 | Blender adapter | IN PROGRESS | `renderers/blender/render_scene.py`; stills VISUALLY VERIFIED (poc5), frames render running |
+| 1 | Three.js adapter from canonical scene | NOT STARTED | old engine still uses bible/beats/scene.json |
+| 2 | Asset sources tested | IMPLEMENTED | Quaternius CC0 via itch.io download flow works (`asset_registry/fetch_itch.sh`); Kenney/Poly Pizza/GitHub org = 403 here |
+| 2 | Registry + validator | TESTED | `asset_registry/validate_assets.mjs` (missing texture negative gate verified) |
+| 3 | Character library | IN PROGRESS | 2 bases (m/f) + outfits + 8 hairstyles composed in Blender; hair tint + body trimming implemented; identity persistence across shots = same build per character id |
+| 3 | Full animation list | IN PROGRESS | 36 clips from UAL1 retarget 65/65 bones; missing: wave, point, cry, laugh, celebrate, block, dodge, pull, drop |
+| 4 | Acting/interaction engine | NOT STARTED | only clip playback + linear root motion |
+| 5 | Environment kits | IN PROGRESS | city street from 153-piece CC0 kit; others NOT STARTED |
+| 6 | Camera director | NOT STARTED | hand-authored cameras in scene JSON |
+| 7 | VFX | NOT STARTED (old three.js acts only) | |
+| 8 | Audio/subtitles | NOT STARTED for Blender path | old engine has them |
+| 9 | GPU rendering | BLOCKED | no GPU here; SSH to Vast blocked; user must run on own machine |
+| 10 | Quality gate | partial (old `visual_review.py`) | |
+| 11 | Benchmark | NOT STARTED | |
