@@ -15,10 +15,17 @@ if eng == 'CYCLES': sc.cycles.samples = samples; sc.cycles.use_denoising = True
 else: sc.eevee.taa_render_samples = samples
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 # bloom: glare node on the render layer
-sc.use_nodes = True; _n = sc.node_tree.nodes; _l = sc.node_tree.links
-for _x in list(_n): _n.remove(_x)
-_rl = _n.new('CompositorNodeRLayers'); _gl = _n.new('CompositorNodeGlare'); _gl.glare_type = 'FOG_GLOW'; _gl.threshold = 1.2; _gl.size = 7; _gl.quality = 'MEDIUM'; _gl.mix = -0.6
-_co = _n.new('CompositorNodeComposite'); _l.new(_rl.outputs['Image'], _gl.inputs['Image']); _l.new(_gl.outputs['Image'], _co.inputs['Image'])
+if bpy.app.version >= (5, 0):  # 5.x: compositor is a node group; glare settings are input sockets
+    _t = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); sc.compositing_node_group = _t; _n, _l = _t.nodes, _t.links
+    _t.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    _rl = _n.new('CompositorNodeRLayers'); _gl = _n.new('CompositorNodeGlare'); _co = _n.new('NodeGroupOutput')
+    _gl.inputs['Type'].default_value = 'Fog Glow'; _gl.inputs['Threshold'].default_value = 1.2; _gl.inputs['Strength'].default_value = .2; _gl.inputs['Size'].default_value = .5
+    _l.new(_rl.outputs['Image'], _gl.inputs['Image']); _l.new(_gl.outputs['Image'], _co.inputs[0])
+else:
+    sc.use_nodes = True; _n = sc.node_tree.nodes; _l = sc.node_tree.links
+    for _x in list(_n): _n.remove(_x)
+    _rl = _n.new('CompositorNodeRLayers'); _gl = _n.new('CompositorNodeGlare'); _gl.glare_type = 'FOG_GLOW'; _gl.threshold = 1.2; _gl.size = 7; _gl.quality = 'MEDIUM'; _gl.mix = -0.6
+    _co = _n.new('CompositorNodeComposite'); _l.new(_rl.outputs['Image'], _gl.inputs['Image']); _l.new(_gl.outputs['Image'], _co.inputs['Image'])
 P = lambda rel: os.path.join(ROOT, rel)
 
 def neutralize_vertex_color(objs):
@@ -43,7 +50,7 @@ for o in carrier: bpy.data.objects.remove(o, do_unlink=True)
 for a in bpy.data.actions: a.use_fake_user = True
 
 def action_for(clip):
-    a = bpy.data.actions.get(clip + '_Armature')
+    a = bpy.data.actions.get(clip + '_Armature') or bpy.data.actions.get(clip)  # 4.x importer suffixes, 5.x does not
     if not a: raise SystemExit(f'ERROR clip {clip} missing (no silent fallback)')
     return a
 
@@ -56,7 +63,7 @@ def build_world(tod):
     el, az, en, col, sk = TOD[tod]
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
     for x in list(n): n.remove(x)
-    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False  # the sun lamp is the sun; the disc doubled it and washed scenes out
+    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA' if bpy.app.version < (5, 0) else 'MULTIPLE_SCATTERING'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False  # the sun lamp is the sun; the disc doubled it and washed scenes out
     bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld')
     l.new(t.outputs[0], bg.inputs[0]); l.new(bg.outputs[0], o.inputs[0])
     sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
