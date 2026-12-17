@@ -6,6 +6,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const SCENE_VERSION = 1;
 const SHOT_TYPES = ['extreme_wide','wide','medium','medium_close','close','extreme_close','ots','two_shot','group','establishing','reaction','low_angle'];
 const MOVES = ['static','dolly','track','orbit','crane','follow','handheld'];
+const V2 = JSON.parse(fs.readFileSync(path.join(HERE, 'char_v2.json'), 'utf8'));
 
 export function loadRegistry(p = path.join(HERE, '../asset_registry/registry.json')) {
   const r = JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -27,6 +28,14 @@ export function validateScene(s, registry = loadRegistry()) {
     if (!a) e(`character ${c.id}: asset ${c.asset} not in registry`);
     else if (a.category !== 'character') e(`character ${c.id}: asset ${c.asset} is ${a.category}`);
     else if (a.final_character_ok === false && s.meta?.quality === 'final') e(`character ${c.id}: asset ${c.asset} is proof_of_concept_only`);
+    const L = c.look;
+    if (L?.v >= 2) {
+      for (const k of ['skin', 'shirt', 'pants', 'shoes']) if (!Array.isArray(L[k]) || L[k].length !== 3) e(`character ${c.id}: look.${k} must be [r,g,b]`);
+      if (!V2.hair_styles.includes(L.hair?.style)) e(`character ${c.id}: hair style ${L.hair?.style} unknown`);
+      if (L.top && !V2.tops.includes(L.top)) e(`character ${c.id}: top ${L.top} unknown`);
+      if (L.bottom && !V2.bottoms.includes(L.bottom)) e(`character ${c.id}: bottom ${L.bottom} unknown`);
+      for (const x of L.accessories ?? []) if (!V2.accessories.includes(x)) e(`character ${c.id}: accessory ${x} unknown`);
+    }
   }
   const locs = new Set();
   for (const l of s.locations ?? []) {
@@ -56,6 +65,14 @@ export function validateScene(s, registry = loadRegistry()) {
       if (ev.target && !chars.has(ev.target) && !(s.props ?? []).some(p => p.id === ev.target)) e(`${w}: target ${ev.target} unknown`);
     }
     for (const w2 of sh.frame ?? []) if (!chars.has(w2)) e(`${w}: framed character ${w2} unknown`);
+    for (const ac of sh.actors ?? []) {
+      const c = chars.get(ac.who);
+      if (!c) { e(`${w}: actor ${ac.who} unknown`); continue; }
+      const a = registry.get(c.asset);
+      if (a && !a.clips?.includes(ac.clip)) e(`${w}: actor ${ac.who} clip ${ac.clip} not available on ${c.asset}`);
+      if (c.look?.v >= 2 && ac.emotion && !V2.expressions.includes(ac.emotion)) e(`${w}: actor ${ac.who} expression ${ac.emotion} unknown`);
+      if (ac.phase !== undefined && ac.phase !== 'peak' && !(ac.phase >= 0 && ac.phase <= 1)) e(`${w}: actor ${ac.who} phase must be 0..1 or 'peak'`);
+    }
   });
   s.meta && (s.meta.duration_frames = t);
   return err;

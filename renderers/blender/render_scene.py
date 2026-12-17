@@ -77,7 +77,7 @@ def build_location(loc):
 chars = {}
 FACE_OF = {}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import roblox_rig
+import roblox_rig, rbx_char
 FACES = {}
 def face_img(name):
     if name not in FACES:
@@ -93,7 +93,7 @@ def build_char(c):
         for o in kill: bpy.data.objects.remove(o, do_unlink=True)
         arm = next(o for o in new if o.type == 'ARMATURE'); arm.animation_data_create()
         root = bpy.data.objects.new('c_' + c['id'], None); bpy.context.collection.objects.link(root)
-        rb = roblox_rig.build(arm, c['look'], root); new += rb['parts']
+        rb = (rbx_char if c['look'].get('v', 1) >= 2 else roblox_rig).build(arm, c['look'], root); new += rb['parts']
         for o in new:
             if o.parent is None: o.parent = root
         chars[c['id']] = (root, arm, [o for o in new if o.name in bpy.data.objects])
@@ -174,6 +174,19 @@ def apply_fx(sh, lf):
             a = i / len(X['sparks']) * 2 * math.pi; o.hide_render = o.hide_viewport = False; sp = (.6 + .5 * ((i * 7) % 5) / 5) * sc_ * u
             o.location = pos + Vector((math.cos(a) * sp, math.sin(a) * sp * .6, math.sin(a * 2.3) * sp * .8 - 0.25 * u * u))
 
+PEAK = {}
+EVAL_F = 5000
+def peak_frame(arm, a, bone):
+    # frame where the bone is furthest (horizontally, world space) from the chest = full extension of a punch / point
+    k = (a.name, bone)
+    if k not in PEAK:
+        best = None; M = arm.matrix_world
+        for f in range(int(a.frame_range[0]), int(a.frame_range[1]) + 1):
+            sc.frame_set(f); d = (M @ arm.pose.bones[bone].tail) - (M @ arm.pose.bones['spine_03'].head); r = d.x * d.x + d.y * d.y
+            if best is None or r > best[0]: best = (r, f)
+        PEAK[k] = best[1]
+    return PEAK[k]
+
 def render_shot_frame(sh, lf):
     apply_fx(sh, lf)
     show_location(sh['location'])
@@ -185,13 +198,23 @@ def render_shot_frame(sh, lf):
         t = lf / fps; v = ac.get('vel', [0, 0, 0])
         root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
         if c['id'] in FACE_OF:
-            em = ac.get('emotion', 'neutral')
-            if ac.get('talk') and (lf // 4) % 2 == 0: em = 'talk'
-            FACE_OF[c['id']]['facemat'].node_tree.nodes['facetex'].image = face_img(em)
-        a = action_for(ac['clip']); arm.animation_data.action = a
+            em = ac.get('emotion', 'neutral'); rb = FACE_OF[c['id']]
+            if 'face' in rb: rbx_char.set_face(rb, em, lf, ac.get('talk', False), sum(map(ord, c['id'])) % 7, ac.get('gaze', (0, 0)))
+            else:
+                if ac.get('talk') and (lf // 4) % 2 == 0: em = 'talk'
+                rb['facemat'].node_tree.nodes['facetex'].image = face_img(em)
+        a = action_for(ac['clip']); ad = arm.animation_data
+        for tr in list(ad.nla_tracks): ad.nla_tracks.remove(tr)
+        ad.action = a
         n = a.frame_range[1] - a.frame_range[0] + 1; f0 = a.frame_range[0]
         loopf = (lf - ac.get('t', 0) * 0) * (a.get('fps_scale', 1) if hasattr(a, 'get') else 1)
-        local = f0 + (loopf % n if ac.get('loop', True) else min(loopf, n - 1)); sc.frame_set(int(local))
+        local = f0 + (loopf % n if ac.get('loop', True) else min(loopf, n - 1))
+        if ac.get('phase') == 'peak': local = peak_frame(arm, a, ac.get('peak_bone', 'hand_r'))
+        elif 'phase' in ac: local = f0 + ac['phase'] * (n - 1)  # freeze a clip at a chosen point (e.g. punch at full extension)
+        # scene frame is global: pin each actor's own clip frame with an NLA strip so actors don't override each other
+        ad.action = None; st = ad.nla_tracks.new().strips.new('pin', EVAL_F, a)
+        st.action_frame_start = local; st.action_frame_end = local + 1; st.frame_start = EVAL_F; st.extrapolation = 'HOLD'
+    sc.frame_set(EVAL_F)
     cm = sh['camera']; cam_data.lens = cm['lens']
     if cm.get('dof'): cam_data.dof.use_dof = True; cam_data.dof.focus_distance = cm['dof']; cam_data.dof.aperture_fstop = cm.get('fstop', 2.0)
     else: cam_data.dof.use_dof = False

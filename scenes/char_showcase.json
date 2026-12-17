@@ -1,0 +1,2192 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "character showcase v2",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ]
+ },
+ "characters": [
+  {
+   "id": "kai",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 3,
+    "skin": [
+     0.85,
+     0.62,
+     0.45
+    ],
+    "top": "hoodie",
+    "shirt": [
+     0.75,
+     0.08,
+     0.06
+    ],
+    "accent": [
+     0.95,
+     0.95,
+     0.95
+    ],
+    "pants": [
+     0.1,
+     0.12,
+     0.22
+    ],
+    "shoes": [
+     0.06,
+     0.06,
+     0.07
+    ],
+    "hair": {
+     "style": "swept",
+     "color": [
+      0.03,
+      0.03,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "id": "mia",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 11,
+    "skin": [
+     0.95,
+     0.76,
+     0.64
+    ],
+    "eyes": "anime",
+    "iris": [
+     0.25,
+     0.45,
+     0.8
+    ],
+    "top": "jacket",
+    "shirt": [
+     0.1,
+     0.45,
+     0.5
+    ],
+    "accent": [
+     0.96,
+     0.94,
+     0.9
+    ],
+    "bottom": "skirt",
+    "pants": [
+     0.12,
+     0.1,
+     0.14
+    ],
+    "shoes": [
+     0.55,
+     0.12,
+     0.16
+    ],
+    "hair": {
+     "style": "ponytail",
+     "color": [
+      0.32,
+      0.15,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "dex",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 5,
+    "skin": [
+     0.55,
+     0.36,
+     0.22
+    ],
+    "top": "tshirt",
+    "shirt": [
+     0.95,
+     0.75,
+     0.1
+    ],
+    "accent": [
+     0.12,
+     0.12,
+     0.14
+    ],
+    "pants": [
+     0.2,
+     0.32,
+     0.6
+    ],
+    "shoes": [
+     0.95,
+     0.95,
+     0.95
+    ],
+    "accessories": [
+     "glasses"
+    ],
+    "hair": {
+     "style": "curly",
+     "color": [
+      0.06,
+      0.04,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "id": "rook",
+   "asset": "char.roblox_r15",
+   "look": {
+    "v": 2,
+    "seed": 9,
+    "skin": [
+     0.9,
+     0.7,
+     0.55
+    ],
+    "top": "jacket",
+    "shirt": [
+     0.08,
+     0.08,
+     0.1
+    ],
+    "accent": [
+     0.6,
+     0.1,
+     0.9
+    ],
+    "pants": [
+     0.3,
+     0.3,
+     0.33
+    ],
+    "shoes": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "accessories": [
+     "headphones",
+     "backpack"
+    ],
+    "bag_color": [
+     0.45,
+     0.1,
+     0.65
+    ],
+    "hair": {
+     "style": "spiky",
+     "color": [
+      0.85,
+      0.85,
+      0.9
+     ]
+    }
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "street",
+   "kit": "env.city_kit",
+   "time_of_day": "day",
+   "layout": [
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      -24,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      -12,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      12,
+      0
+     ]
+    },
+    {
+     "piece": "Street_2Lane",
+     "pos": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      -3.3,
+      -30.0,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      -3.3,
+      -12.2,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      -3.3,
+      1.8000000000000016,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      -3.3,
+      18.300000000000004,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      -3.3,
+      36.1,
+      0
+     ],
+     "yaw": 90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      3.3,
+      -32.5,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      3.3,
+      -18.5,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      3.3,
+      -1.9999999999999982,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Medium_2_001",
+     "pos": [
+      3.3,
+      15.800000000000002,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Small_1",
+     "pos": [
+      3.3,
+      29.8,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Building_Large_2",
+     "pos": [
+      3.3,
+      46.300000000000004,
+      0
+     ],
+     "yaw": -90
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      -18,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      -15,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      -6,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      -3,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      6,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      9,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Bollard",
+     "pos": [
+      -2.5,
+      18,
+      0
+     ]
+    },
+    {
+     "piece": "Prop_Planter_Single",
+     "pos": [
+      2.2,
+      21,
+      0
+     ]
+    }
+   ],
+   "bounds": {
+    "xmin": -2.7,
+    "xmax": 2.7,
+    "ymin": -40,
+    "ymax": 40
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "kai_front",
+   "location": "street",
+   "type": "wide",
+   "start": 0,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     -0.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "kai_side",
+   "location": "street",
+   "type": "wide",
+   "start": 1,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.6,
+     3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "kai_rear",
+   "location": "street",
+   "type": "wide",
+   "start": 2,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.3,
+     6.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "kai_medium",
+   "location": "street",
+   "type": "medium",
+   "start": 3,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.35,
+     1.25,
+     1.15
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 45,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "smile"
+    }
+   ]
+  },
+  {
+   "id": "kai_face",
+   "location": "street",
+   "type": "close",
+   "start": 4,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "kai_happy",
+   "location": "street",
+   "type": "close",
+   "start": 5,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "kai_angry",
+   "location": "street",
+   "type": "close",
+   "start": 6,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "kai_shocked",
+   "location": "street",
+   "type": "close",
+   "start": 7,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "kai_talking",
+   "location": "street",
+   "type": "close",
+   "start": 8,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "id": "kai_walk",
+   "location": "street",
+   "type": "wide",
+   "start": 9,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Walk_Loop",
+     "emotion": "smile",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "kai_run",
+   "location": "street",
+   "type": "wide",
+   "start": 10,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Sprint_Loop",
+     "emotion": "determined",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "kai_punch",
+   "location": "street",
+   "type": "two_shot",
+   "start": 11,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.5,
+     -0.9,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.8
+    ],
+    "lens": 28,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      -0.5,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "phase": "peak",
+     "emotion": "angry"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      0.55,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Hit_Chest",
+     "phase": 0.3,
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "mia_front",
+   "location": "street",
+   "type": "wide",
+   "start": 12,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     -0.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "mia_side",
+   "location": "street",
+   "type": "wide",
+   "start": 13,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.6,
+     3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "mia_rear",
+   "location": "street",
+   "type": "wide",
+   "start": 14,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.3,
+     6.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "mia_medium",
+   "location": "street",
+   "type": "medium",
+   "start": 15,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.35,
+     1.25,
+     1.15
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 45,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "smile"
+    }
+   ]
+  },
+  {
+   "id": "mia_face",
+   "location": "street",
+   "type": "close",
+   "start": 16,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "mia_happy",
+   "location": "street",
+   "type": "close",
+   "start": 17,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "mia_angry",
+   "location": "street",
+   "type": "close",
+   "start": 18,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "mia_shocked",
+   "location": "street",
+   "type": "close",
+   "start": 19,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "mia_talking",
+   "location": "street",
+   "type": "close",
+   "start": 20,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "id": "mia_walk",
+   "location": "street",
+   "type": "wide",
+   "start": 21,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Walk_Loop",
+     "emotion": "smile",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "mia_run",
+   "location": "street",
+   "type": "wide",
+   "start": 22,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Sprint_Loop",
+     "emotion": "determined",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "mia_punch",
+   "location": "street",
+   "type": "two_shot",
+   "start": 23,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.5,
+     -0.9,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.8
+    ],
+    "lens": 28,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      -0.5,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "phase": "peak",
+     "emotion": "angry"
+    },
+    {
+     "who": "dex",
+     "pos": [
+      0.55,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Hit_Chest",
+     "phase": 0.3,
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "dex_front",
+   "location": "street",
+   "type": "wide",
+   "start": 24,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     -0.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "dex_side",
+   "location": "street",
+   "type": "wide",
+   "start": 25,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.6,
+     3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "dex_rear",
+   "location": "street",
+   "type": "wide",
+   "start": 26,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.3,
+     6.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "dex_medium",
+   "location": "street",
+   "type": "medium",
+   "start": 27,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.35,
+     1.25,
+     1.15
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 45,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "smile"
+    }
+   ]
+  },
+  {
+   "id": "dex_face",
+   "location": "street",
+   "type": "close",
+   "start": 28,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "dex_happy",
+   "location": "street",
+   "type": "close",
+   "start": 29,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "dex_angry",
+   "location": "street",
+   "type": "close",
+   "start": 30,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "dex_shocked",
+   "location": "street",
+   "type": "close",
+   "start": 31,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "dex_talking",
+   "location": "street",
+   "type": "close",
+   "start": 32,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "id": "dex_walk",
+   "location": "street",
+   "type": "wide",
+   "start": 33,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Walk_Loop",
+     "emotion": "smile",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "dex_run",
+   "location": "street",
+   "type": "wide",
+   "start": 34,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Sprint_Loop",
+     "emotion": "determined",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "dex_punch",
+   "location": "street",
+   "type": "two_shot",
+   "start": 35,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.5,
+     -0.9,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.8
+    ],
+    "lens": 28,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "dex",
+     "pos": [
+      -0.5,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "phase": "peak",
+     "emotion": "angry"
+    },
+    {
+     "who": "rook",
+     "pos": [
+      0.55,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Hit_Chest",
+     "phase": 0.3,
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "rook_front",
+   "location": "street",
+   "type": "wide",
+   "start": 36,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     -0.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "rook_side",
+   "location": "street",
+   "type": "wide",
+   "start": 37,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.6,
+     3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "rook_rear",
+   "location": "street",
+   "type": "wide",
+   "start": 38,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.3,
+     6.1,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "rook_medium",
+   "location": "street",
+   "type": "medium",
+   "start": 39,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.35,
+     1.25,
+     1.15
+    ],
+    "target": [
+     0,
+     3,
+     1.0
+    ],
+    "lens": 45,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "smile"
+    }
+   ]
+  },
+  {
+   "id": "rook_face",
+   "location": "street",
+   "type": "close",
+   "start": 40,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "rook_happy",
+   "location": "street",
+   "type": "close",
+   "start": 41,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "rook_angry",
+   "location": "street",
+   "type": "close",
+   "start": 42,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "rook_shocked",
+   "location": "street",
+   "type": "close",
+   "start": 43,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "rook_talking",
+   "location": "street",
+   "type": "close",
+   "start": 44,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.25,
+     1.7,
+     1.3
+    ],
+    "target": [
+     0,
+     3,
+     1.24
+    ],
+    "lens": 50,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "talk",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "id": "rook_walk",
+   "location": "street",
+   "type": "wide",
+   "start": 45,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Walk_Loop",
+     "emotion": "smile",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "rook_run",
+   "location": "street",
+   "type": "wide",
+   "start": 46,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     2.4,
+     1.3,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.72
+    ],
+    "lens": 35,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Sprint_Loop",
+     "emotion": "determined",
+     "phase": "peak",
+     "peak_bone": "foot_l"
+    }
+   ]
+  },
+  {
+   "id": "rook_punch",
+   "location": "street",
+   "type": "two_shot",
+   "start": 47,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.5,
+     -0.9,
+     1.0
+    ],
+    "target": [
+     0,
+     3,
+     0.8
+    ],
+    "lens": 28,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "rook",
+     "pos": [
+      -0.5,
+      3,
+      0
+     ],
+     "yaw": -90,
+     "clip": "Punch_Cross",
+     "phase": "peak",
+     "emotion": "angry"
+    },
+    {
+     "who": "kai",
+     "pos": [
+      0.55,
+      3,
+      0
+     ],
+     "yaw": 90,
+     "clip": "Hit_Chest",
+     "phase": 0.3,
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "group",
+   "location": "street",
+   "type": "group",
+   "start": 48,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0,
+     -2.9,
+     1.1
+    ],
+    "target": [
+     0,
+     3.2,
+     0.78
+    ],
+    "lens": 40,
+    "move": "static"
+   },
+   "actors": [
+    {
+     "who": "kai",
+     "pos": [
+      -0.95,
+      2.75,
+      0
+     ],
+     "yaw": 160,
+     "clip": "Idle_Loop",
+     "emotion": "smile"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      -0.42,
+      3.6,
+      0
+     ],
+     "yaw": 172,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "happy"
+    },
+    {
+     "who": "dex",
+     "pos": [
+      0.42,
+      3.6,
+      0
+     ],
+     "yaw": 188,
+     "clip": "Idle_Loop",
+     "emotion": "smirk"
+    },
+    {
+     "who": "rook",
+     "pos": [
+      0.95,
+      2.75,
+      0
+     ],
+     "yaw": 200,
+     "clip": "Idle_Loop",
+     "emotion": "determined"
+    }
+   ]
+  }
+ ]
+}
