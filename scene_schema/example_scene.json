@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "meta": {"title":"schema example","fps":24,"quality":"preview","aspect":"9:16"},
+ "characters": [{"id":"kip","asset":"char.q_male_ranger","outfit":"default","color":"#d83a2a"},{"id":"wren","asset":"char.q_male_ranger","outfit":"default","color":"#2a5ad8"}],
+ "locations": [{"id":"street","kit":"env.test_street","time_of_day":"golden_hour"}],
+ "props": [],
+ "shots": [
+  {"id":"s1","location":"street","type":"wide","start":0,"dur":48,"camera":{"move":"dolly","lens":28},"frame":["kip","wren"],"actions":[{"who":"kip","clip":"Walk_Loop","t":0}]},
+  {"id":"s2","location":"street","type":"ots","start":48,"dur":24,"camera":{"move":"static","lens":50},"frame":["kip","wren"],"actions":[{"who":"kip","clip":"Punch_Cross","t":4,"target":"wren"}]}
+ ]
+}

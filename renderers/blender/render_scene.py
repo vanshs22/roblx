@@ -1,0 +1,158 @@
+# Blender adapter: canonical scene JSON -> frames.  blender -b -P render_scene.py -- scene.json outdir ENGINE SAMPLES [--stills | --frames a:b]
+import bpy, sys, os, json, math
+from mathutils import Vector
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+args = sys.argv[sys.argv.index('--') + 1:]
+scene_path, out, eng, samples = args[0], args[1], args[2], int(args[3])
+mode = args[4] if len(args) > 4 else '--stills'
+S = json.load(open(scene_path)); REG = {a['id']: a for a in json.load(open(os.path.join(ROOT, 'asset_registry/registry.json')))['assets']}
+fps = S['meta']['fps']
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene; sc.render.fps = fps
+sc.render.resolution_x, sc.render.resolution_y = S['meta'].get('res', [540, 960])
+sc.render.engine = 'CYCLES' if eng == 'CYCLES' else 'BLENDER_EEVEE_NEXT'
+if eng == 'CYCLES': sc.cycles.samples = samples; sc.cycles.use_denoising = True
+else: sc.eevee.taa_render_samples = samples
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+P = lambda rel: os.path.join(ROOT, rel)
+
+def neutralize_vertex_color(objs):
+    # Quaternius kits multiply albedo by a vertex-colour wear mask (red in Blender) -> white = unmasked albedo
+    for o in objs:
+        if o.type != 'MESH': continue
+        for sl in o.material_slots:
+            nt = sl.material and sl.material.node_tree
+            if not nt: continue
+            for n in [n for n in nt.nodes if n.type == 'VERTEX_COLOR']:
+                w = nt.nodes.new('ShaderNodeRGB'); w.outputs[0].default_value = (1, 1, 1, 1)
+                for ol in list(n.outputs[0].links): nt.links.new(w.outputs[0], ol.to_socket)
+                for ol in list(n.outputs[1].links): nt.links.new(w.outputs[0], ol.to_socket) if ol.to_socket.type != 'VALUE' else None
+
+def import_gltf(path):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]; neutralize_vertex_color(new); return new
+
+# --- animations: import once, keep actions, drop the carrier objects
+anim = REG['anim.ual1']; carrier = import_gltf(P(anim['path']))
+for o in carrier: bpy.data.objects.remove(o, do_unlink=True)
+for a in bpy.data.actions: a.use_fake_user = True
+
+def action_for(clip):
+    a = bpy.data.actions.get(clip + '_Armature')
+    if not a: raise SystemExit(f'ERROR clip {clip} missing (no silent fallback)')
+    return a
+
+TOD = {  # sun elevation(deg), azimuth, energy, colour, sky strength
+ 'golden_hour': (32, 160, 6.0, (1, .78, .55), .9), 'day': (48, 200, 5.0, (1, .95, .88), 1.0),
+ 'dusk': (3, 230, 3.0, (1, .45, .3), .35), 'night': (-8, 200, .0, (.5, .6, 1), .05)}
+
+def build_world(tod):
+    el, az, en, col, sk = TOD[tod]
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
+    for x in list(n): n.remove(x)
+    t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az)
+    bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld')
+    l.new(t.outputs[0], bg.inputs[0]); l.new(bg.outputs[0], o.inputs[0])
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col
+    sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
+
+loc_objs = {}
+def build_location(loc):
+    kit = REG[loc['kit']]; objs = []
+    for p in loc['layout']:
+        f = os.path.join(P(kit['path']), p['piece'] + '.gltf')
+        if not os.path.exists(f): raise SystemExit(f'ERROR piece {p["piece"]} not in kit {loc["kit"]}')
+        new = import_gltf(f); root = bpy.data.objects.new('r_' + p['piece'], None); bpy.context.collection.objects.link(root)
+        for o in new:
+            if o.parent is None: o.parent = root
+        root.location = p['pos']; root.rotation_euler = (0, 0, math.radians(p.get('yaw', 0))); s = p.get('scale', 1); root.scale = (s, s, s)
+        objs.append(root); objs += new
+    loc_objs[loc['id']] = objs
+
+chars = {}
+def build_char(c):
+    base = REG[c['asset']]; new = import_gltf(P(base['path']))
+    arm = next(o for o in new if o.type == 'ARMATURE'); arm.animation_data_create()
+    root = bpy.data.objects.new('c_' + c['id'], None); bpy.context.collection.objects.link(root)
+    for o in new:
+        if o.parent is None: o.parent = root
+    # modular parts (clothing / hair): rebind to the main armature, drop their own armature (same 65-bone UE skeleton)
+    for pid in c.get('parts', []) + ([c['hair']] if c.get('hair') else []):
+        if pid not in REG: raise SystemExit(f'ERROR part {pid} not in registry')
+        pn = import_gltf(P(REG[pid]['path']))
+        for o in pn:
+            if o.type == 'MESH':
+                for m in o.modifiers:
+                    if m.type == 'ARMATURE': m.object = arm
+                o.parent = root; o.matrix_parent_inverse = root.matrix_world.inverted()
+                if pid == c.get('hair') and c.get('hair_color'):
+                    for sl in o.material_slots:
+                        mm = sl.material.copy(); sl.material = mm; nt = mm.node_tree; b = nt.nodes.get('Principled BSDF')
+                        if not b: continue
+                        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1
+                        mx.inputs[7].default_value = (*c['hair_color'], 1)  # tint multiplies the greyscale hair texture
+                        lk = b.inputs['Base Color'].links
+                        if lk: nt.links.new(lk[0].from_socket, mx.inputs[6])
+                        else: mx.inputs[6].default_value = (1, 1, 1, 1)
+                        nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+                new.append(o)
+        for o in pn:
+            if o.type in ('ARMATURE', 'EMPTY') and o not in new: bpy.data.objects.remove(o, do_unlink=True)
+    for o in new:
+        if o.type == 'MESH' and o.name.startswith('Icosphere'): o.hide_render = True
+    if c.get('parts'):
+        KEEP = ('head', 'neck', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')
+        for o in new:
+            if o.type == 'MESH' and o.name.lower().startswith('superhero'):
+                import bmesh
+                bm = bmesh.new(); bm.from_mesh(o.data); dl = bm.verts.layers.deform.active; names = {g.index: g.name.lower() for g in o.vertex_groups}
+                def keep(v):
+                    if not dl or not v[dl]: return False
+                    gi = max(v[dl].items(), key=lambda kv: kv[1])[0]; return names[gi].startswith(KEEP)
+                kill = [f for f in bm.faces if not all(keep(v) for v in f.verts)]
+                bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
+    chars[c['id']] = (root, arm, [o for o in new if o.name in bpy.data.objects])
+
+for l in S['locations']: build_location(l)
+for c in S['characters']: build_char(c)
+build_world(S['locations'][0]['time_of_day'])
+cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); bpy.context.collection.objects.link(cam); sc.camera = cam
+
+def show_location(lid):
+    for k, v in loc_objs.items():
+        for o in v: o.hide_render = o.hide_viewport = (k != lid)
+
+def render_shot_frame(sh, lf):
+    show_location(sh['location'])
+    for c in S['characters']:
+        root, arm, objs = chars[c['id']]; ac = next((a for a in sh.get('actors', []) if a['who'] == c['id']), None)
+        for o in objs: o.hide_render = o.hide_viewport = ac is None
+        if not ac: continue
+        # position = start pos + optional velocity (world units/s) * time
+        t = lf / fps; v = ac.get('vel', [0, 0, 0])
+        root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
+        a = action_for(ac['clip']); arm.animation_data.action = a
+        n = a.frame_range[1] - a.frame_range[0] + 1; f0 = a.frame_range[0]
+        loopf = (lf - ac.get('t', 0) * 0) * (a.get('fps_scale', 1) if hasattr(a, 'get') else 1)
+        local = f0 + (loopf % n if ac.get('loop', True) else min(loopf, n - 1)); sc.frame_set(int(local))
+    cm = sh['camera']; cam_data.lens = cm['lens']
+    if cm.get('dof'): cam_data.dof.use_dof = True; cam_data.dof.focus_distance = cm['dof']; cam_data.dof.aperture_fstop = cm.get('fstop', 2.0)
+    else: cam_data.dof.use_dof = False
+    mv = cm.get('move', 'static'); pos = Vector(cm['pos']); tgt = Vector(cm['target'])
+    if mv in ('dolly', 'track') and 'pos_end' in cm:
+        k = lf / max(1, sh['dur'] - 1); pos = pos.lerp(Vector(cm['pos_end']), k); tgt = tgt.lerp(Vector(cm.get('target_end', cm['target'])), k)
+    cam.location = pos; cam.rotation_euler = (tgt - pos).to_track_quat('-Z', 'Y').to_euler()
+
+os.makedirs(out, exist_ok=True)
+if mode == '--stills':
+    for sh in S['shots']:
+        if os.environ.get('ONLY') and sh['id'] not in os.environ['ONLY'].split(','): continue
+        lf = sh['dur'] // 2; render_shot_frame(sh, lf); sc.render.filepath = os.path.join(out, sh['id'] + '.png'); bpy.ops.render.render(write_still=True)
+else:
+    a, b = map(int, mode[len('--frames='):].split(':')) if mode.startswith('--frames=') else (0, S['meta'].get('duration_frames', 0))
+    for g in range(a, b):
+        sh = next(s for s in S['shots'] if s['start'] <= g < s['start'] + s['dur'])
+        fn = os.path.join(out, f'f{g:05d}.png')
+        if os.path.exists(fn): continue
+        render_shot_frame(sh, g - sh['start']); sc.render.filepath = fn; bpy.ops.render.render(write_still=True)
+print('DONE')
