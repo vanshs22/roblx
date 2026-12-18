@@ -26,7 +26,7 @@ for cid in [k for k in cast if not k.startswith('_')]:
     dz = [(o.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized().z for o, _ in rb['arms']]
     check(f'{cid}: arms_down hangs arms straight', all(z < -.99 for z in dz), [round(z, 3) for z in dz])
     rbx_char.arms_down(rb, 0.0)
-    arm.location.z -= .05; arm.pop('base_z', None); rbx_char.arms_down(rb, 0.0)  # crouched clip: rigid feet would sink
+    rb['base_z'] -= .05; rbx_char.arms_down(rb, 0.0)  # crouched clip: rigid feet would sink
     low = min((o.matrix_world @ Vector(c)).z for o, _ in rb['legs'] for c in o.bound_box)
     check(f'{cid}: rigid feet lifted back onto the floor', abs(low) < 1e-3, round(low, 4))
     check(f'{cid}: part count plausible (hair is one mesh)', 30 <= len(rb['parts']) <= 400, len(rb['parts']))
@@ -55,6 +55,19 @@ for cid in [k for k in cast if not k.startswith('_')]:
     for lf in range(0, 12, 3):
         rbx_char.set_face(rb, 'neutral', lf, talk=True); mouths.add(next(k for k, o in rb['face']['mouths'].items() if not o.hide_render))
     check(f'{cid}: talking cycles mouth shapes', len(mouths) >= 3, sorted(mouths))
+    # blinking during dialogue, eye tracking, no hidden geometry exposed while talking
+    blink_frames = []
+    for lf in range(0, 90):
+        rbx_char.set_face(rb, 'neutral', lf, True, 0)
+        if rb['face']['eyes'][0].scale.z < .01: blink_frames.append(lf)
+    check(f'{cid}: blinks happen while talking', len(blink_frames) >= 2, blink_frames)
+    shown = []
+    for lf in range(0, 30, 3): rbx_char.set_face(rb, 'neutral', lf, True, 0); shown.append(sum(1 for m in rb['face']['mouths'].values() if not m.hide_render))
+    check(f'{cid}: exactly one mouth shown through speech', set(shown) <= {1}, shown)
+    rbx_char.set_face(rb, 'neutral', 10, False, 0, (0, 0)); e0 = rb['face']['eyes'][0].location.copy(); h0 = rb['face']['hl'][0].location.copy()
+    rbx_char.set_face(rb, 'neutral', 10, False, 0, (1, 0)); e1 = rb['face']['eyes'][0].location.copy(); h1 = rb['face']['hl'][0].location.copy()
+    check(f'{cid}: eye tracking moves eye and highlight together', (e1.x - e0.x) > .005 and abs((h1.x - h0.x) - (e1.x - e0.x)) < 1e-6, round(e1.x - e0.x, 4))
+    check(f'{cid}: lids stay hidden (no exposed geometry)', all(l.hide_render for l in rb['face']['lids']))
     try: rbx_char.set_face(rb, 'not_an_expression', 0); check(f'{cid}: unknown expression fails loudly', False)
     except SystemExit: check(f'{cid}: unknown expression fails loudly', True)
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)

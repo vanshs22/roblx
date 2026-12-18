@@ -156,15 +156,15 @@ def leg(C, o, t0, d, L, U, look, m):
     pants = look.get('bottom', 'pants') == 'pants'
     if pants:
         hem = C.zoned_box('hem', t0 + d * (.79 * L), d, .03 * L, U * .98 + .012, U * .98 + .012, [(1, m['bot'])], .004); hem.modifiers.clear(); parts.append(hem)
-        parts.append(dashes('seam', [t0 + Vector((sg * (U * .49 + .0015), 0, -.04)), base + Vector((sg * (U * .49 + .0015), 0, .12))], m['thread']))
-        parts.append(dashes('pocket', [Vector((t0.x - sg * .01, yf - .0015, t0.z - .02)), Vector((t0.x + sg * U * .47, yf - .0015, t0.z - .11))], m['thread']))
+        parts.append(dashes('seam', [t0 + Vector((sg * (U * .49 + .001), 0, -.04)), base + Vector((sg * (U * .49 + .001), 0, .12))], m['thread']))
+        parts.append(dashes('pocket', [Vector((t0.x - sg * .01, yf - .001, t0.z - .02)), Vector((t0.x + sg * U * .47, yf - .001, t0.z - .11))], m['thread']))
     W = U * .98
-    parts += [C.box('sole', base + Vector((0, -.03, .017)), (W + .02, W + .075, .036), m['sole'], 0),
-              C.box('toe', base + Vector((0, yf - t0.y - .012, .051)), (W - .01, .045, .03), m['shoe'], 0),
-              C.box('tongue', base + Vector((0, yf - t0.y - .004, .078)), (U * .42, .008, .03), m['shoe'], 0),
-              C.box('heel', base + Vector((0, U * .49 + .004, .066)), (U * .3, .008, .04), m['acc'], 0)]
+    parts += [C.box('sole', base + Vector((0, -.03, .014)), (W + .02, W + .075, .036), m['sole'], 0),
+              C.box('toe', base + Vector((0, yf - t0.y - .012, .0525)), (W - .01, .045, .03), m['shoe'], 0),
+              C.box('tongue', base + Vector((0, yf - t0.y - .002, .078)), (U * .42, .008, .03), m['shoe'], 0),
+              C.box('heel', base + Vector((0, U * .49 + .002, .066)), (U * .3, .008, .04), m['acc'], 0)]
     for i, z in enumerate((.074, .084)):
         for s in (-1, 1):
-            parts.append(C.box('lace', base + Vector((0, yf - t0.y - .009, z)), (U * .34, .005, .005), m['lace'], 0, (0, s * .18, 0)))
+            parts.append(C.box('lace', base + Vector((0, yf - t0.y - .009 - s * .0013, z)), (U * .34, .005, .005), m['lace'], 0, (0, s * .18, 0)))
     for p in parts: p.modifiers.clear()
     join(o, parts)

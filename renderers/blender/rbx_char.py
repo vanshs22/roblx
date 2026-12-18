@@ -197,14 +197,14 @@ def face(arm, hc, hw, hh, hd, look):
         h2.location = (hc.x + sd * ex + .008, F - .0035, ey - .012); _finish(h2, white, 0); parts['hl2'].append(h2)
         # upper lid / lash line: follows the eye's top edge, thicker at the outer corner; drops with blinks
         xo = hc.x + sd * ex
-        la = to_mesh(curve_tube('lash', [Vector((xo - sd * .02, F - .002, ey + .018)), Vector((xo, F - .002, ey + .031)), Vector((xo + sd * .024, F - .002, ey + .026))], [.0025, .0035, .0045], ink))
+        la = to_mesh(curve_tube('lash', [Vector((xo - sd * .02, F - .0042, ey + .018)), Vector((xo, F - .0042, ey + .031)), Vector((xo + sd * .024, F - .0042, ey + .026))], [.0025, .0035, .0045], ink))
         bpy.context.view_layer.objects.active = la; la.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['lash'].append(la)
         # upper lid: skin coloured block that slides down to close the eye (blink / squint)
         l = box('lid', (hc.x + sd * ex, F - .003, ey + .055), (.06, .012, .05), lid, .004); parts['lids'].append(l)
         # brow: tapered, arched stroke (thick inner end, thin outer tail)
         b = to_mesh(curve_tube('brow', [Vector((xo - sd * .026, F - .003, ey + .058)), Vector((xo, F - .003, ey + .066)), Vector((xo + sd * .028, F - .003, ey + .06))], [.0065, .005, .0022], ink))
         bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['brows'].append(b)
-        t = box('tear', (hc.x + sd * ex, F - .006, ey - .05), (.012, .008, .05), mat('tearm', (.4, .75, 1), .1, .5), .005); parts['tears'].append(t)
+        t = box('tear', (hc.x + sd * ex, F - .003, ey - .05), (.012, .008, .05), mat('tearm', (.4, .75, 1), .1, .5), .005); parts['tears'].append(t)
     my = hc.z - hh * .2
     def arc(name, depth, width=.07, r=.006, m=ink, y=my):
         pts = [Vector((hc.x + (i / 6 - .5) * width, F - .002, y + depth * (1 - ((i / 6 - .5) * 2) ** 2))) for i in range(7)]
