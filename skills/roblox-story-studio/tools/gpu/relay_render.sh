@@ -12,7 +12,7 @@ import sys,json
 o=[x for x in json.load(sys.stdin).get('offers',[]) if not str(x.get('geolocation','')).endswith(('CN','KR'))]
 print(o[0]['id'] if o else '')")
 [ -z "$OFFER" ] && { echo "no offer under \$$MAX_DPH/h"; exit 2; }
-ONS="export STORY=$STORY NAME=$NAME Q=$Q BRANCH=$BRANCH; curl -fsSL https://raw.githubusercontent.com/vanshs22/roblx/$BRANCH/skills/roblox-story-studio/tools/gpu/${JOB_SCRIPT:-instance_job.sh} | bash"
+ONS="export STORY=$STORY NAME=$NAME Q=$Q BRANCH=$BRANCH FRAMES=${FRAMES:-} FPS=${FPS:-12}; curl -fsSL https://raw.githubusercontent.com/vanshs22/roblx/$BRANCH/skills/roblox-story-studio/tools/gpu/${JOB_SCRIPT:-instance_job.sh} | bash"
 BODY=$(python3 -c "import json,sys;print(json.dumps({'client_id':'me','image':'nvidia/cuda:12.4.1-devel-ubuntu22.04','disk':40,'label':'claude-render-'+sys.argv[2],'runtype':'ssh','onstart':sys.argv[1],'env':{'NVIDIA_DRIVER_CAPABILITIES':'all'}}))" "$ONS" "$T0")
 ID=$(A -X PUT -d "$BODY" $API/asks/$OFFER/ | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract',''))"); [ -z "$ID" ] && { echo create failed; exit 3; }; echo "[created] $ID offer $OFFER"
 python3 - "$ID" "$OUT" "$NAME" "$MAX_MIN" "$KEY" <<'PY'
