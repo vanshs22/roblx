@@ -6,7 +6,7 @@ import rbx_design, rbx_cam, rbx_camdir as CD
 
 # keyword -> candidate kit presets (first group that matches wins per sentence; candidates rotate by hash so repeats vary)
 LOCS = [
- (r'basketball|hoop|court', ['basketball_court']), (r'stadium|colosseum|arena|tournament|duel', ['arena', 'stadium']), (r'stage|concert|performance', ['stage']),
+ (r'basketball|hoop|\bcourt\b', ['basketball_court']), (r'stadium|colosseum|arena|tournament|duel', ['arena', 'stadium']), (r'stage|concert|performance', ['stage']),
  (r'football|soccer|pitch|track|sports? ?(field|ground)|playground', ['sports_ground', 'football_ground']),
  (r'classroom|lesson|teacher|homework', ['classroom']), (r'corridor|hallway|locker', ['corridor']), (r'cafeteria|canteen|lunch ?room', ['cafeteria']),
  (r'library|academy|spellbook|study hall', ['library']), (r'school|courtyard|campus|bell rang', ['school_courtyard']),
@@ -43,17 +43,19 @@ def parse(story):
     sents = [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"])|\n+', story.strip()) if s.strip()]
     names = []
     for s in sents:
+        s = re.sub(r'["“][^"”]+["”]', ' ', s)  # names come from narration, never from inside quoted speech
         for m in re.finditer(r'\b([A-Z][a-z]{2,})\b', s):
             n = m.group(1)
-            if n not in STOP and not re.match(LOCS[0][0][:0] + r'(?!)', n) and n not in names and not _first(LOCS, n.lower()) and not _first(TOD, n.lower()) and m.start() > 0 or (m.start() == 0 and re.match(rf'{n}\b\s*(:|said|asked|ran|walked|looked|smiled|was|had)', s) and n not in STOP and n not in names):
-                names.append(n)
+            if n in STOP or n in names or _first(LOCS, n.lower()) or _first(TOD, n.lower()): continue
+            if m.start() > 0 or re.match(rf'{n}\b\s*(:|said|asked|ran|walked|looked|smiled|was|had|sprinted|waved|jumped|cheered|fought|won)', s): names.append(n)
     names = names[:5] or ['Kai', 'Mia']
     beats = []; loc = None; tod = None; last = None
     for s in sents:
         q = re.findall(r'["“]([^"”]+)["”]', s); plain = re.sub(r'["“][^"”]+["”]', ' ', s)
-        who = [n for n in names if re.search(rf'\b{n}\b', s)]
-        nl = _first(LOCS, plain.lower()); nt = _first(TOD, plain.lower())
-        beats.append(dict(text=s, loc=nl, tod=nt, who=who, act=_first(ACT, plain.lower()), emo=_first(EMO, s.lower()), lines=q, speaker=(who[0] if who else None)))
+        who = [n for n in names if re.search(rf'\b{n}\b', plain)]
+        sp = re.search(r'\b(' + '|'.join(names) + r')\b\s+(said|asked|shouted|yelled|whispered|replied)|(said|asked|shouted|yelled|whispered|replied)\s+(' + '|'.join(names) + r')\b', plain); spk = (sp.group(1) or sp.group(4)) if sp else None
+        nl = next((v for pat, v in LOCS if re.search(pat, plain.lower())), None); nt = _first(TOD, plain.lower())
+        beats.append(dict(text=s, loc=nl, tod=nt, who=who, act=_first(ACT, plain.lower()), emo=_first(EMO, s.lower()), lines=q, speaker=(spk or (who[0] if who else None))))
         if q and not who and last: beats[-1]['speaker'] = last
         if who: last = who[0]
     return names, beats
@@ -112,6 +114,7 @@ def plan(story, seed=1, fps=12, target_s=None, lights=True):
                 other = [n.lower() for n in names if n.lower() not in ids]; ids += other[:1] if b['lines'] else []
             A = ids[0] if ids else chars[0]['id']; B = ids[1] if len(ids) > 1 else None
             pa = pos.get(A, [-1.0, 3.2, 0]); pb = pos.get(B, [1.1, 3.0, 0]) if B else None
+            if B and math.dist(pa[:2], pb[:2]) < 1.6: pa, pb = [-1.0, 3.2, 0], [1.1, 3.0, 0]  # cheated side-by-side marks: never overlap in frame
             flip = len(locs) % 2; 
             if flip and not pos.get(A): pa = [1.0, 3.2, 0]; pb = [-1.1, 3.0, 0] if B else None
             ya = 180 + (35 if (B and pa[0] < pb[0]) else -35 if B else 0); yb = 180 + (35 if (B and pb[0] < pa[0]) else -35)

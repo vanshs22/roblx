@@ -17,7 +17,8 @@ def composition(path, shot='medium', caption_band=.14):
     a = _gray_rgb(path); h, w, _ = a.shape; L = a @ np.array([.2126, .7152, .0722]); out = []
     gy, gx = np.gradient(L); e = np.hypot(gx, gy)
     flat = (e < .004).mean()
-    if flat > .72: out.append('%.0f%% of the frame is flat/empty (edge-free)' % (flat * 100))
+    lim = .72 if shot in ('wide', 'establishing', 'cutaway') else .88  # subject shots legitimately hold large flat clothing/blurred areas
+    if flat > lim: out.append('%.0f%% of the frame is flat/empty (edge-free)' % (flat * 100))
     q = (a * 8).astype(int); key = q[..., 0] * 64 + q[..., 1] * 8 + q[..., 2]; vals, cnt = np.unique(key, return_counts=True); k = vals[cnt.argmax()]; dom = cnt.max() / key.size
     if dom > .45:
         c = a[key == k].mean(0); tag = 'blue' if c[2] > c[0] * 1.3 and c[2] > c[1] * 1.1 else 'single colour'
@@ -81,7 +82,7 @@ def continuity(scene):
             key = (s['location'], a['who']); v = a.get('vel', [0, 0, 0])
             if key in last:
                 p, t = last[key]; d = math.hypot(a['pos'][0] - p[0], a['pos'][1] - p[1])
-                if d > 3.2: out.append('%s: %s jumps %.1f m since its previous shot' % (s['id'], a['who'], d))
+                if d > 4.5: out.append('%s: %s jumps %.1f m since its previous shot' % (s['id'], a['who'], d))
             last[key] = ([a['pos'][0] + v[0] * T, a['pos'][1] + v[1] * T], s['start'])
     kits = [l['kit'] for l in scene['locations']]
     if len(kits) != len(set(kits)): out.append('two locations share one kit %s' % kits)

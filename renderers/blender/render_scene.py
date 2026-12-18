@@ -11,7 +11,19 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = fps
 sc.render.resolution_x, sc.render.resolution_y = S['meta'].get('res', [540, 960])
 sc.render.engine = 'CYCLES' if eng == 'CYCLES' else 'BLENDER_EEVEE_NEXT'
-if eng == 'CYCLES': sc.cycles.samples = samples; sc.cycles.use_denoising = True
+if eng == 'CYCLES':
+    sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
+    if os.environ.get('CYCLES_DEVICE', 'CPU').upper() == 'GPU':  # GPU path (CUDA/OptiX/HIP/oneAPI). CPU stays the default and the fallback.
+        _cp = bpy.context.preferences.addons['cycles'].preferences; _used = None
+        for _t in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI', 'METAL'):
+            try: _cp.compute_device_type = _t; _cp.refresh_devices() if hasattr(_cp, 'refresh_devices') else _cp.get_devices()
+            except Exception: continue
+            _gpus = [d for d in _cp.devices if d.type == _t]
+            if _gpus:
+                for d in _cp.devices: d.use = d.type == _t
+                sc.cycles.device = 'GPU'; _used = (_t, [d.name for d in _gpus]); break
+        print('RENDER_DEVICE', _used or 'NO GPU FOUND - falling back to CPU')
+        if sc.cycles.device == 'GPU': sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 else: sc.eevee.taa_render_samples = samples
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 # bloom: glare node on the render layer
@@ -204,6 +216,7 @@ cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_da
 def show_location(lid):
     if lid in WORLDS:
         sc.world = WORLDS[lid][0]
+        _tod = next((l['time_of_day'] for l in S['locations'] if l['id'] == lid), 'day'); sc.view_settings.exposure = {'night': 1.3, 'dusk': .7, 'sunset': .35, 'evening': .5}.get(_tod, 0.)  # keep night/dusk readable
         if COMPN[0]: _h, _c = HAZE.get(lid, (0., (.5, .6, .8))); COMPN[0][0].inputs[1].default_value = _h; COMPN[0][1].inputs['B'].default_value = (*_c, 1)
         sc.world.mist_settings.start = 12; sc.world.mist_settings.depth = 140; sc.world.mist_settings.falloff = 'QUADRATIC'
         for k, (_w, objs) in WORLDS.items():
@@ -298,6 +311,7 @@ def render_shot_frame(sh, lf):
     mv = cm.get('move', 'static'); pos = Vector(cm['pos']); tgt = Vector(cm['target'])
     if mv in ('dolly', 'track') and 'pos_end' in cm:
         k = lf / max(1, sh['dur'] - 1); pos = pos.lerp(Vector(cm['pos_end']), k); tgt = tgt.lerp(Vector(cm.get('target_end', cm['target'])), k)
+    pos = clear_camera(pos, tgt)
     cam.location = pos; cam.rotation_euler = (tgt - pos).to_track_quat('-Z', 'Y').to_euler()
     # soft fill from the camera side, above and left: keeps faces readable like the references' even key/fill (no effect on shadows' direction)
     f = fill_light(); f.location = pos + Vector((0, 0, .6)) + (tgt - pos).cross(Vector((0, 0, 1))).normalized() * -.8
@@ -320,9 +334,20 @@ def qa_shot(sh):
     r['environment'] = rbx_qa.environment(); r['image'] = rbx_qa.render_image(os.path.join(out, sh['id'] + '.png'))
     QA[sh['id']] = r; json.dump(QA, open(os.path.join(out, 'qa_report.json'), 'w'), indent=1)
 os.makedirs(out, exist_ok=True)
+def clear_camera(pos, tgt, step=.6):
+    """Camera collision: if set geometry sits between camera and target (camera behind/inside a wall), slide the camera toward the target until the view is clear."""
+    dg = bpy.context.evaluated_depsgraph_get(); d = tgt - pos; L = d.length; u = d.normalized(); p = pos.copy(); moved = 0.
+    while moved < L - 2.5:
+        ok, loc, n, i, hit, mw = sc.ray_cast(dg, p, u, distance=L - moved)
+        if not ok or (loc - p).length > .75 * (L - moved) or hit.name.startswith(('head', 'hair', 'torso', 'arm', 'leg', 'eye', 'brow', 'mouth', 'pupil', 'hand', 'foot')): break
+        p = p + u * step; moved += step
+    if moved: print('CAMERA_CLEARED moved %.1f m' % moved)
+    return p
+FAILED = []
 if mode == '--stills':
     for sh in S['shots']:
         if os.environ.get('ONLY') and sh['id'] not in os.environ['ONLY'].split(','): continue
+        if os.path.exists(os.path.join(out, sh['id'] + '.png')) and not os.environ.get('FORCE'): continue
         lf = sh['dur'] // 2; render_shot_frame(sh, lf); sc.render.filepath = os.path.join(out, sh['id'] + '.png'); bpy.ops.render.render(write_still=True)
         if os.environ.get('QA'): qa_shot(sh)
 else:
@@ -330,6 +355,14 @@ else:
     for g in range(a, b):
         sh = next(s for s in S['shots'] if s['start'] <= g < s['start'] + s['dur'])
         fn = os.path.join(out, f'f{g:05d}.png')
-        if os.path.exists(fn): continue
-        render_shot_frame(sh, g - sh['start']); sc.render.filepath = fn; bpy.ops.render.render(write_still=True)
-print('DONE')
+        if os.path.exists(fn) and os.path.getsize(fn) > 500: continue  # resumable: finished frames are never redone
+        ok = False
+        for attempt in range(3):  # failed-frame recovery: retry, then record and move on (rerun the same command to fill gaps)
+            try:
+                render_shot_frame(sh, g - sh['start']); sc.render.filepath = fn + '.part.png'; bpy.ops.render.render(write_still=True)
+                if os.path.exists(fn + '.part.png') and os.path.getsize(fn + '.part.png') > 500: os.replace(fn + '.part.png', fn); ok = True; break
+            except Exception as ex: print('FRAME_RETRY', g, attempt, ex)
+        if not ok: FAILED.append(g)
+        if g % 10 == 0 or not ok: json.dump(dict(done_up_to=g, range=[a, b], failed=FAILED), open(os.path.join(out, 'progress.json'), 'w'))
+    json.dump(dict(done_up_to=b - 1, range=[a, b], failed=FAILED), open(os.path.join(out, 'progress.json'), 'w'))
+print('DONE', 'failed frames: %s' % FAILED if FAILED else 'all frames ok')

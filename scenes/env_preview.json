@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "env_preview",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ]
+ },
+ "characters": [
+  {
+   "id": "p0",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 910,
+    "archetype": "athlete"
+   }
+  },
+  {
+   "id": "p1",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 911,
+    "archetype": "student"
+   }
+  },
+  {
+   "id": "p2",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 912,
+    "archetype": "casual"
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "l0",
+   "kit": "env.rbx_city_street",
+   "time_of_day": "day",
+   "layout": []
+  },
+  {
+   "id": "l1",
+   "kit": "env.rbx_school_courtyard",
+   "time_of_day": "day",
+   "layout": []
+  },
+  {
+   "id": "l2",
+   "kit": "env.rbx_living_room",
+   "time_of_day": "day",
+   "layout": []
+  }
+ ],
+ "shots": [
+  {
+   "id": "city_street_wide",
+   "location": "l0",
+   "type": "wide",
+   "start": 0,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     1.191,
+     1.326
+    ],
+    "target": [
+     0,
+     3,
+     0.924
+    ],
+    "lens": 24,
+    "move": "static",
+    "dof": 1.81
+   },
+   "actors": [
+    {
+     "who": "p0",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "city_street_medium",
+   "location": "l0",
+   "type": "medium",
+   "start": 1,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.778,
+     1.332,
+     1.261
+    ],
+    "target": [
+     0,
+     3,
+     1.181
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.84
+   },
+   "actors": [
+    {
+     "who": "p0",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "school_courtyard_wide",
+   "location": "l1",
+   "type": "wide",
+   "start": 2,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     1.362,
+     1.2
+    ],
+    "target": [
+     0,
+     3,
+     0.836
+    ],
+    "lens": 24,
+    "move": "static",
+    "dof": 1.64
+   },
+   "actors": [
+    {
+     "who": "p1",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "school_courtyard_medium",
+   "location": "l1",
+   "type": "medium",
+   "start": 3,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.704,
+     1.49,
+     1.142
+    ],
+    "target": [
+     0,
+     3,
+     1.069
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.67
+   },
+   "actors": [
+    {
+     "who": "p1",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "living_room_wide",
+   "location": "l2",
+   "type": "wide",
+   "start": 4,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     1.411,
+     1.164
+    ],
+    "target": [
+     0,
+     3,
+     0.811
+    ],
+    "lens": 24,
+    "move": "static",
+    "dof": 1.59
+   },
+   "actors": [
+    {
+     "who": "p2",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "living_room_medium",
+   "location": "l2",
+   "type": "medium",
+   "start": 5,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.683,
+     1.535,
+     1.108
+    ],
+    "target": [
+     0,
+     3,
+     1.037
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.62
+   },
+   "actors": [
+    {
+     "who": "p2",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  }
+ ]
+}

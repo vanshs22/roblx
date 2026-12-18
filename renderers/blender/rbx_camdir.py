@@ -34,7 +34,11 @@ def group(poss, hs, lens=28):
 def dirty_single(sub, fg, hs=1., shot='medium'):
     """Over-the-shoulder style: camera sits behind-and-beside the foreground actor fg, subject sub is framed with fg's shoulder at the frame edge."""
     side = 1 if fg[0] >= sub[0] else -1; c = rbx_cam.frame(sub, _ang(sub, [fg[0], fg[1] - 3]), shot, hs, 0)
-    tz = c['target'][2]; cam = [fg[0] + side * .6, fg[1] - 3.2, tz + .1]
+    tz = c['target'][2]; back = 3.2
+    while True:  # pull the camera back until it looks within 50 deg of +Y (never at the set edge)
+        cam = [fg[0] + side * .6, fg[1] - back, tz + .1]
+        if abs(math.degrees(math.atan2(sub[0] - cam[0], sub[1] - cam[1]))) <= 50 or back > 9: break
+        back += .6
     return dict(pos=[round(v, 2) for v in cam], target=[round(sub[0], 2), round(sub[1], 2), round(tz, 2)], lens=55, move='static', dof=round(math.dist(cam[:2], sub[:2]), 2), fg=True)
 
 def low_angle(pos, yaw, h=1., side=0.):
@@ -46,8 +50,9 @@ def track(pos, vel, dur_s, yaw, h=1., shot='medium', lead=True):
     a = toward_cam(pos, yaw, shot, h, lean=0.); b = toward_cam(p1, yaw, shot, h, lean=0.)
     return dict(pos=a['pos'], target=a['target'], lens=a['lens'], move='track', pos_end=b['pos'], target_end=b['target'], dof=a['dof'])
 
-def cutaway(point, lens=50):
-    return dict(pos=[round(point[0] + .4, 2), round(point[1] - 2.2, 2), round(point[2] + .6, 2)], target=list(point), lens=lens, move='static', dof=2.4)
+def cutaway(point, lens=35):
+    """Set-detail cutaway: looks at the architecture/background (never at bare floor) from the action line."""
+    return dict(pos=[round(point[0] - .5, 2), 0.2, 1.3], target=[round(point[0] + .8, 2), 9.5, 2.4], lens=lens, move='dolly', pos_end=[round(point[0] + .4, 2), 0.2, 1.3], target_end=[round(point[0] + .8, 2), 9.5, 2.4], dof=9.)
 
 # ---------- validator ----------
 def validate(shots, actors_of, hs=None):
