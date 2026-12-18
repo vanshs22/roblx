@@ -311,7 +311,7 @@ def render_shot_frame(sh, lf):
     mv = cm.get('move', 'static'); pos = Vector(cm['pos']); tgt = Vector(cm['target'])
     if mv in ('dolly', 'track') and 'pos_end' in cm:
         k = lf / max(1, sh['dur'] - 1); pos = pos.lerp(Vector(cm['pos_end']), k); tgt = tgt.lerp(Vector(cm.get('target_end', cm['target'])), k)
-    pos = clear_camera(pos, tgt)
+    pos = clear_camera(pos, tgt, establishing=sh.get('type') == 'establishing')  # only establishing shots may slide through set walls; others only escape geometry they sit in
     cam.location = pos; cam.rotation_euler = (tgt - pos).to_track_quat('-Z', 'Y').to_euler()
     # soft fill from the camera side, above and left: keeps faces readable like the references' even key/fill (no effect on shadows' direction)
     f = fill_light(); f.location = pos + Vector((0, 0, .6)) + (tgt - pos).cross(Vector((0, 0, 1))).normalized() * -.8
@@ -334,12 +334,12 @@ def qa_shot(sh):
     r['environment'] = rbx_qa.environment(); r['image'] = rbx_qa.render_image(os.path.join(out, sh['id'] + '.png'))
     QA[sh['id']] = r; json.dump(QA, open(os.path.join(out, 'qa_report.json'), 'w'), indent=1)
 os.makedirs(out, exist_ok=True)
-def clear_camera(pos, tgt, step=.6):
+def clear_camera(pos, tgt, step=.6, establishing=False):
     """Camera collision: if set geometry sits between camera and target (camera behind/inside a wall), slide the camera toward the target until the view is clear."""
     dg = bpy.context.evaluated_depsgraph_get(); d = tgt - pos; L = d.length; u = d.normalized(); p = pos.copy(); moved = 0.
     while moved < L - 2.5:
         ok, loc, n, i, hit, mw = sc.ray_cast(dg, p, u, distance=L - moved)
-        if not ok or (loc - p).length > .75 * (L - moved) or hit.name.startswith(('head', 'hair', 'torso', 'arm', 'leg', 'eye', 'brow', 'mouth', 'pupil', 'hand', 'foot')): break
+        if not ok or (loc - p).length > (.75 * (L - moved) if establishing else .5) or hit.name.startswith(('head', 'hair', 'torso', 'arm', 'leg', 'eye', 'brow', 'mouth', 'pupil', 'hand', 'foot')): break
         p = p + u * step; moved += step
     if moved: print('CAMERA_CLEARED moved %.1f m' % moved)
     return p
