@@ -1,0 +1,145 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 3.5 cm in one frame (4 frames from 3.77 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 3.77,
+   "cm": 3.5
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 2.4 cm in one frame (2 frames from 6.40 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 6.4,
+   "cm": 2.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 15.4 cm in one frame (4 frames from 11.90 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 11.9,
+   "cm": 15.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 11.0 cm in one frame (5 frames from 13.03 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 13.03,
+   "cm": 11
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 6.8 cm in one frame (2 frames from 14.33 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 14.33,
+   "cm": 6.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 4.3 cm in one frame (2 frames from 15.27 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 15.27,
+   "cm": 4.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 5.1 cm in one frame (6 frames from 15.77 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 15.77,
+   "cm": 5.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 6.7 cm in one frame (7 frames from 19.57 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 19.57,
+   "cm": 6.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "kai's planted foot slides 9.4 cm in one frame (6 frames from 21.73 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "kai",
+   "t": 21.73,
+   "cm": 9.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "zoe's planted foot slides 19.7 cm in one frame (8 frames from 13.10 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "zoe",
+   "t": 13.1,
+   "cm": 19.7
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "zoe's planted foot slides 4.3 cm in one frame (4 frames from 18.57 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "zoe",
+   "t": 18.57,
+   "cm": 4.3
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "zoe's planted foot slides 12.1 cm in one frame (7 frames from 24.70 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "zoe",
+   "t": 24.7,
+   "cm": 12.1
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "zoe's planted foot slides 10.9 cm in one frame (5 frames from 26.60 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "zoe",
+   "t": 26.6,
+   "cm": 10.9
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "zoe's planted foot slides 9.0 cm in one frame (6 frames from 34.93 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "zoe",
+   "t": 34.93,
+   "cm": 9
+  },
+  {
+   "rule": "CONTACT",
+   "msg": "zoe's handL is 0.52 m from the pickup point during the hold at 27.35 s (max 0.15 m)",
+   "who": "zoe",
+   "t": 27.35,
+   "miss_m": 0.524
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "kai": {
+    "episodes": 9,
+    "worst": {
+     "t": 11.93,
+     "cm": 15.4
+    }
+   },
+   "zoe": {
+    "episodes": 5,
+    "worst": {
+     "t": 13.23,
+     "cm": 19.7
+    }
+   }
+  },
+  "pace": [
+   1.72,
+   1.84,
+   1.66,
+   1.76,
+   1.62
+  ],
+  "gait": {
+   "zoe:walk": 1.11,
+   "kai:walk": 1.18
+  },
+  "contact": {
+   "n": 1,
+   "worst_m": 0.524
+  }
+ }
+}

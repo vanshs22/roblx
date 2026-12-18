@@ -1,0 +1,1032 @@
+{
+ "music": {
+  "mood": "dark"
+ },
+ "worlds": {
+  "town": {
+   "set": "town_square_night",
+   "mood": "nocturne",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rim": 0.7
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {
+    "ari": {
+     "at": [
+      -2.4,
+      -12.5
+     ],
+     "rotY": 3.141592653589793
+    },
+    "ben": {
+     "at": [
+      -1.2,
+      -12.5
+     ],
+     "rotY": 3.141592653589793
+    },
+    "shade": {
+     "at": [
+      0.5,
+      -19.4
+     ],
+     "rotY": 0
+    }
+   },
+   "ir": {
+    "loc": "the town square at night",
+    "purpose": "hook: in our town the chapel shouts your name back",
+    "chars": "a pale black-eyed girl stares out; two kids stand before the chapel and shout"
+   },
+   "do": [
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "start",
+     "gain": 0.8
+    },
+    {
+     "act": "flash",
+     "at": "start",
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 0.5,
+     "dur": 0.2
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "neutral",
+     "at": "t:0.5"
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "surprise",
+     "at": "w:back"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "lookat",
+     "who": "ari",
+     "at": "chapel",
+     "at_t": "start",
+     "pitch": -0.45
+    },
+    {
+     "act": "lookat",
+     "who": "ben",
+     "at": "chapel",
+     "at_t": "start",
+     "pitch": -0.45
+    },
+    {
+     "act": "tint",
+     "mat": "chapel_glow",
+     "color": [
+      1,
+      0.8,
+      0.45
+     ],
+     "intensity": 2.4,
+     "at": "w:back",
+     "dur": 0.25
+    },
+    {
+     "act": "shake",
+     "at": "w:back",
+     "amp": 0.014,
+     "dur": 0.4
+    },
+    {
+     "act": "sfx",
+     "kind": "thud",
+     "at": "w:back",
+     "gain": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "cold open: the pale girl with black eyes stares straight at us",
+     "insert": false,
+     "anchor": false,
+     "tag": "hook",
+     "newPlace": true,
+     "crop": true,
+     "lens": 85
+    },
+    {
+     "subjects": [
+      "ari",
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "t:1.0",
+     "purpose": "seen from behind, two kids small under the chapel tower",
+     "back": true,
+     "crop": true,
+     "tag": "reveal",
+     "lens": 28,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "chapel"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "w:chapel",
+     "purpose": "the chapel and its clock tower under a cloudy night sky",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "establish",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "ari",
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:shouts",
+     "purpose": "the two of us flinch as the chapel shouts",
+     "back": true,
+     "crop": true,
+     "tag": "reaction",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:back",
+     "purpose": "it shouts back: the pale girl on the steps, mouth wide open",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "rule: Ben shouted and the chapel answered in his voice",
+    "chars": "Ben cups his hands and shouts; the chapel glows and answers"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "happy",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "ben",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "ben",
+     "side": "R",
+     "pose": "down",
+     "at": "w:chapel"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "tint",
+     "mat": "chapel_glow",
+     "color": [
+      1,
+      0.8,
+      0.45
+     ],
+     "intensity": 2.4,
+     "at": "w:answered",
+     "dur": 0.25
+    },
+    {
+     "act": "shake",
+     "at": "w:answered",
+     "amp": 0.014,
+     "dur": 0.4
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:answered",
+     "gain": 0.7
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "smile",
+     "at": "w:exact"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "scared",
+     "at": "w:exact"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Ben shouts his name at the chapel, grinning",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "chapel"
+     ],
+     "size": "wide",
+     "angle": "ground",
+     "at": "w:chapel",
+     "purpose": "the chapel glows and answers",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:exact",
+     "purpose": "in his exact voice: a pale shape in the chapel doorway mouths the words",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "want: I shouted next, it waited, every lamp went dark",
+    "chars": "I cup my hands and shout; nothing answers; the lamps die one by one"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "determined",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0.3,
+     "at": "start",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 1,
+     "at": "w:next",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "shake",
+     "at": "w:shouted",
+     "amp": 0.012,
+     "dur": 0.3
+    },
+    {
+     "act": "arm",
+     "who": "ari",
+     "side": "R",
+     "pose": "on_mouth",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "ari",
+     "side": "R",
+     "pose": "down",
+     "at": "w:waited"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "scared",
+     "at": "w:waited"
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 0.3,
+     "at": "w:waited",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 5,
+     "to": 1,
+     "at": "w:Then",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.5,
+     "at": "w:every",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "w:lamp",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0,
+     "at": "w:dark",
+     "dur": 0.25
+    },
+    {
+     "act": "lamp",
+     "i": "all",
+     "to": 0.12,
+     "at": "w:dark",
+     "dur": 0.5,
+     "sfx": false
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:dark",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ari"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "I shout my name at the chapel",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:waited",
+     "purpose": "it waited: a pale shape stands very still on the chapel steps",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:lamp",
+     "purpose": "every lamp flickers and goes dark",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel",
+    "purpose": "crisis: the chapel door opens and Ben walks toward it",
+    "chars": "the door swings open on its own; Ben goes slack and walks toward the light"
+   },
+   "do": [
+    {
+     "act": "door",
+     "door": "chapel_door",
+     "at": "w:opened",
+     "to": 1.25,
+     "dur": 1.3
+    },
+    {
+     "act": "flash",
+     "at": "w:opened",
+     "color": [
+      1,
+      0.85,
+      0.55
+     ],
+     "alpha": 0.3,
+     "dur": 0.25
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "neutral",
+     "at": "w:Ben"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "walk",
+     "who": "ben",
+     "to": [
+      -1.2,
+      -14.9
+     ],
+     "speed": 1.35,
+     "at": "w:Ben"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:opened",
+     "gain": 0.5
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "ari",
+     "at": "w:toward"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "chapel_door"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "the chapel door opens by itself, warm light spilling out",
+     "insert": true,
+     "anchor": false,
+     "tag": "reveal",
+     "newPlace": true,
+     "lens": 35,
+     "crop": true,
+     "move": {
+      "kind": "push",
+      "amount": 0.07
+     }
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:Ben",
+     "purpose": "Ben walks slowly toward the door",
+     "tag": "dread",
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "ari"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:toward",
+     "purpose": "I watch him go, frozen",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 4,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel steps",
+    "purpose": "reveal: a girl in my teal hoodie stands in the doorway with black eyes",
+    "chars": "a pale girl in a teal hoodie stands in the lit doorway; I stare at her"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "shade",
+     "side": "R",
+     "pose": "down",
+     "at": "start"
+    },
+    {
+     "act": "tint",
+     "mat": "chapel_glow",
+     "color": [
+      1,
+      0.62,
+      0.2
+     ],
+     "intensity": 1.8,
+     "at": "w:girl",
+     "dur": 0.3
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "neutral",
+     "at": "w:eyes"
+    },
+    {
+     "act": "shake",
+     "at": "w:eyes",
+     "amp": 0.012,
+     "dur": 0.3
+    },
+    {
+     "act": "arm",
+     "who": "shade",
+     "side": "R",
+     "pose": "hand_on_chest",
+     "at": "w:hoodie"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "ari",
+     "at": "w:doorway"
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:girl",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "start",
+     "purpose": "a girl stands in the lit chapel doorway",
+     "insert": false,
+     "anchor": false,
+     "tag": "reveal",
+     "crop": false,
+     "lens": 35,
+     "move": {
+      "kind": "push",
+      "amount": 0.05
+     }
+    },
+    {
+     "subjects": [
+      "ari",
+      "shade"
+     ],
+     "size": "full",
+     "angle": "ots",
+     "at": "w:doorway",
+     "purpose": "two-shot: over my shoulder, the girl small and still in the glowing doorway",
+     "back": true,
+     "tag": "dread",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "eye",
+     "at": "w:hoodie",
+     "purpose": "she wears my teal hoodie",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:eyes",
+     "purpose": "her eyes were black: the pale face stares straight at us",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "lens": 85,
+     "move": {
+      "kind": "push",
+      "amount": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the chapel steps",
+    "purpose": "twist: she says my name in my own voice",
+    "chars": "the girl smiles and says my name; Ben sways like he is dreaming"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "grin",
+     "at": "w:smiled"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "shake_head",
+     "who": "ari",
+     "at": "w:said"
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "smile",
+     "at": "w:own"
+    },
+    {
+     "act": "shake",
+     "at": "w:said",
+     "amp": 0.01,
+     "dur": 0.3
+    },
+    {
+     "act": "tint",
+     "mat": "clock_glow",
+     "color": [
+      1,
+      0.79,
+      0.34
+     ],
+     "intensity": 1.6,
+     "at": "w:said",
+     "dur": 0.4
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:said",
+     "gain": 0.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "ari"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "she smiled at me: my frozen face",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:said",
+     "purpose": "she says my name, grinning",
+     "insert": false,
+     "anchor": false,
+     "tag": "reveal",
+     "crop": true,
+     "lens": 85
+    },
+    {
+     "subjects": [
+      "ben"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:own",
+     "purpose": "Ben smiles dreamily, walking toward her",
+     "tag": "dread",
+     "crop": true,
+     "lens": 50
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "world": "town",
+   "mood": "nocturne",
+   "place": {},
+   "ir": {
+    "loc": "the square",
+    "purpose": "cliffhanger: the clock turns blue, Ben takes her hand, I whisper do not answer",
+    "chars": "the clock glows blue; Ben takes the girl by the hand; I whisper"
+   },
+   "do": [
+    {
+     "act": "tint",
+     "mat": "clock_glow",
+     "color": [
+      0.2,
+      0.5,
+      1
+     ],
+     "intensity": 3,
+     "at": "w:turned",
+     "dur": 0.4
+    },
+    {
+     "act": "tint",
+     "mat": "chapel_glow",
+     "color": [
+      0.3,
+      0.55,
+      1
+     ],
+     "intensity": 2.4,
+     "at": "w:turned",
+     "dur": 0.5
+    },
+    {
+     "act": "wash",
+     "at": "w:turned",
+     "color": [
+      0.15,
+      0.35,
+      0.9
+     ],
+     "alpha": 0.2,
+     "dur": 2.2
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:turned",
+     "gain": 0.8
+    },
+    {
+     "act": "shake",
+     "at": "w:took",
+     "amp": 0.012,
+     "dur": 0.35
+    },
+    {
+     "act": "flash",
+     "at": "w:whispered",
+     "color": [
+      0.4,
+      0.6,
+      1
+     ],
+     "alpha": 0.25,
+     "dur": 0.3
+    },
+    {
+     "act": "reach",
+     "who": "ben",
+     "side": "R",
+     "target": "chapel_door",
+     "at": "w:took"
+    },
+    {
+     "act": "face",
+     "who": "ben",
+     "v": "smile",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "shade",
+     "v": "grin",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "ari",
+     "v": "worried",
+     "at": "w:Don't"
+    },
+    {
+     "act": "arm",
+     "who": "ben",
+     "side": "R",
+     "pose": "down",
+     "at": "w:Don't"
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "wide",
+     "angle": "ground",
+     "at": "start",
+     "purpose": "the town clock, still",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "clock"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:turned",
+     "purpose": "the clock turns blue",
+     "insert": true,
+     "anchor": false,
+     "pitchUp": 55,
+     "tag": "dread",
+     "lens": 50,
+     "move": {
+      "kind": "push",
+      "amount": 0.06
+     }
+    },
+    {
+     "subjects": [
+      "ben",
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:Ben",
+     "purpose": "over Ben's shoulder: he takes the girl by the hand, grinning in the blue light",
+     "back": true,
+     "tag": "dread",
+     "crop": true,
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "ari"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:Don't",
+     "purpose": "I whisper do not answer, eyes huge",
+     "crop": true,
+     "tag": "reaction",
+     "lens": 50,
+     "symmetric": true
+    },
+    {
+     "subjects": [
+      "shade"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "w:whispered",
+     "purpose": "the girl turns her black eyes to me",
+     "insert": false,
+     "anchor": false,
+     "tag": "dread",
+     "crop": true,
+     "hold": true,
+     "lens": 50
+    }
+   ],
+   "peak": true
+  }
+ ]
+}

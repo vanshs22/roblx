@@ -1,0 +1,592 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 37.3,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "Dad's red car was about to leave. With my lunchbox in it.",
+   "start": 0,
+   "end": 3.77,
+   "words": [
+    {
+     "word": "Dad's",
+     "start": 0.1,
+     "end": 0.447
+    },
+    {
+     "word": "red",
+     "start": 0.459,
+     "end": 0.679
+    },
+    {
+     "word": "car",
+     "start": 0.69,
+     "end": 0.98
+    },
+    {
+     "word": "was",
+     "start": 0.991,
+     "end": 1.107
+    },
+    {
+     "word": "about",
+     "start": 1.119,
+     "end": 1.304
+    },
+    {
+     "word": "to",
+     "start": 1.315,
+     "end": 1.408
+    },
+    {
+     "word": "leave",
+     "start": 1.419,
+     "end": 1.871
+    },
+    {
+     "word": "With",
+     "start": 2.203,
+     "end": 2.4
+    },
+    {
+     "word": "my",
+     "start": 2.411,
+     "end": 2.538
+    },
+    {
+     "word": "lunchbox",
+     "start": 2.55,
+     "end": 3.082
+    },
+    {
+     "word": "in",
+     "start": 3.094,
+     "end": 3.187
+    },
+    {
+     "word": "it",
+     "start": 3.198,
+     "end": 3.43
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "Dad has one rule. When that light turns green, he drives.",
+   "start": 4.33,
+   "end": 8.53,
+   "words": [
+    {
+     "word": "Dad",
+     "start": 4.43,
+     "end": 4.696
+    },
+    {
+     "word": "has",
+     "start": 4.708,
+     "end": 4.893
+    },
+    {
+     "word": "one",
+     "start": 4.905,
+     "end": 5.148
+    },
+    {
+     "word": "rule",
+     "start": 5.159,
+     "end": 5.495
+    },
+    {
+     "word": "When",
+     "start": 5.827,
+     "end": 6.035
+    },
+    {
+     "word": "that",
+     "start": 6.047,
+     "end": 6.232
+    },
+    {
+     "word": "light",
+     "start": 6.243,
+     "end": 6.452
+    },
+    {
+     "word": "turns",
+     "start": 6.463,
+     "end": 6.741
+    },
+    {
+     "word": "green",
+     "start": 6.753,
+     "end": 7.169
+    },
+    {
+     "word": "he",
+     "start": 7.47,
+     "end": 7.598
+    },
+    {
+     "word": "drives",
+     "start": 7.609,
+     "end": 8.176
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "want",
+   "text": "So I ran for it, as fast as I could.",
+   "start": 9.09,
+   "end": 11.61,
+   "words": [
+    {
+     "word": "So",
+     "start": 9.19,
+     "end": 9.502
+    },
+    {
+     "word": "I",
+     "start": 9.514,
+     "end": 9.618
+    },
+    {
+     "word": "ran",
+     "start": 9.63,
+     "end": 9.873
+    },
+    {
+     "word": "for",
+     "start": 9.884,
+     "end": 10.023
+    },
+    {
+     "word": "it",
+     "start": 10.035,
+     "end": 10.174
+    },
+    {
+     "word": "as",
+     "start": 10.255,
+     "end": 10.428
+    },
+    {
+     "word": "fast",
+     "start": 10.44,
+     "end": 10.787
+    },
+    {
+     "word": "as",
+     "start": 10.799,
+     "end": 10.868
+    },
+    {
+     "word": "I",
+     "start": 10.88,
+     "end": 10.961
+    },
+    {
+     "word": "could",
+     "start": 10.972,
+     "end": 11.273
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "try1",
+   "text": "Then Pru from next door stepped out to say hello.",
+   "start": 12.07,
+   "end": 14.83,
+   "words": [
+    {
+     "word": "Then",
+     "start": 12.17,
+     "end": 12.436
+    },
+    {
+     "word": "Pru",
+     "start": 12.448,
+     "end": 12.691
+    },
+    {
+     "word": "from",
+     "start": 12.702,
+     "end": 12.864
+    },
+    {
+     "word": "next",
+     "start": 12.876,
+     "end": 13.107
+    },
+    {
+     "word": "door",
+     "start": 13.119,
+     "end": 13.362
+    },
+    {
+     "word": "stepped",
+     "start": 13.374,
+     "end": 13.675
+    },
+    {
+     "word": "out",
+     "start": 13.686,
+     "end": 13.802
+    },
+    {
+     "word": "to",
+     "start": 13.814,
+     "end": 13.895
+    },
+    {
+     "word": "say",
+     "start": 13.906,
+     "end": 14.057
+    },
+    {
+     "word": "hello",
+     "start": 14.068,
+     "end": 14.496
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "try2",
+   "text": "I tried to get past her. She stepped right in front of me.",
+   "start": 15.29,
+   "end": 18.94,
+   "words": [
+    {
+     "word": "I",
+     "start": 15.39,
+     "end": 15.633
+    },
+    {
+     "word": "tried",
+     "start": 15.645,
+     "end": 15.98
+    },
+    {
+     "word": "to",
+     "start": 15.992,
+     "end": 16.061
+    },
+    {
+     "word": "get",
+     "start": 16.073,
+     "end": 16.223
+    },
+    {
+     "word": "past",
+     "start": 16.235,
+     "end": 16.536
+    },
+    {
+     "word": "her",
+     "start": 16.547,
+     "end": 16.802
+    },
+    {
+     "word": "She",
+     "start": 17.134,
+     "end": 17.389
+    },
+    {
+     "word": "stepped",
+     "start": 17.4,
+     "end": 17.689
+    },
+    {
+     "word": "right",
+     "start": 17.701,
+     "end": 17.921
+    },
+    {
+     "word": "in",
+     "start": 17.933,
+     "end": 18.048
+    },
+    {
+     "word": "front",
+     "start": 18.06,
+     "end": 18.257
+    },
+    {
+     "word": "of",
+     "start": 18.268,
+     "end": 18.326
+    },
+    {
+     "word": "me",
+     "start": 18.338,
+     "end": 18.592
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "crisis",
+   "text": "The light turned amber.",
+   "start": 19.4,
+   "end": 21.27,
+   "words": [
+    {
+     "word": "The",
+     "start": 19.5,
+     "end": 19.685
+    },
+    {
+     "word": "light",
+     "start": 19.697,
+     "end": 19.94
+    },
+    {
+     "word": "turned",
+     "start": 19.951,
+     "end": 20.218
+    },
+    {
+     "word": "amber",
+     "start": 20.229,
+     "end": 20.692
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "try3",
+   "text": "I yelled, Dad! He shut his door.",
+   "start": 21.73,
+   "end": 24.47,
+   "words": [
+    {
+     "word": "I",
+     "start": 21.83,
+     "end": 22.027
+    },
+    {
+     "word": "yelled",
+     "start": 22.038,
+     "end": 22.467
+    },
+    {
+     "word": "Dad",
+     "start": 22.49,
+     "end": 22.837
+    },
+    {
+     "word": "He",
+     "start": 23.169,
+     "end": 23.342
+    },
+    {
+     "word": "shut",
+     "start": 23.354,
+     "end": 23.574
+    },
+    {
+     "word": "his",
+     "start": 23.586,
+     "end": 23.736
+    },
+    {
+     "word": "door",
+     "start": 23.748,
+     "end": 24.118
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "turn",
+   "text": "So I ducked under Pru's arm and ran for the car.",
+   "start": 24.93,
+   "end": 27.88,
+   "words": [
+    {
+     "word": "So",
+     "start": 25.03,
+     "end": 25.331
+    },
+    {
+     "word": "I",
+     "start": 25.342,
+     "end": 25.423
+    },
+    {
+     "word": "ducked",
+     "start": 25.435,
+     "end": 25.724
+    },
+    {
+     "word": "under",
+     "start": 25.736,
+     "end": 25.933
+    },
+    {
+     "word": "Pru's",
+     "start": 25.944,
+     "end": 26.187
+    },
+    {
+     "word": "arm",
+     "start": 26.199,
+     "end": 26.488
+    },
+    {
+     "word": "and",
+     "start": 26.558,
+     "end": 26.72
+    },
+    {
+     "word": "ran",
+     "start": 26.743,
+     "end": 26.986
+    },
+    {
+     "word": "for",
+     "start": 26.998,
+     "end": 27.09
+    },
+    {
+     "word": "the",
+     "start": 27.102,
+     "end": 27.183
+    },
+    {
+     "word": "car",
+     "start": 27.194,
+     "end": 27.542
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "payoff",
+   "text": "Dad opened the door and held out my lunchbox.",
+   "start": 28.44,
+   "end": 31.32,
+   "words": [
+    {
+     "word": "Dad",
+     "start": 28.54,
+     "end": 28.829
+    },
+    {
+     "word": "opened",
+     "start": 28.864,
+     "end": 29.107
+    },
+    {
+     "word": "the",
+     "start": 29.119,
+     "end": 29.2
+    },
+    {
+     "word": "door",
+     "start": 29.211,
+     "end": 29.582
+    },
+    {
+     "word": "and",
+     "start": 29.628,
+     "end": 29.744
+    },
+    {
+     "word": "held",
+     "start": 29.755,
+     "end": 29.998
+    },
+    {
+     "word": "out",
+     "start": 30.01,
+     "end": 30.114
+    },
+    {
+     "word": "my",
+     "start": 30.126,
+     "end": 30.23
+    },
+    {
+     "word": "lunchbox",
+     "start": 30.241,
+     "end": 30.982
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "button",
+   "text": "Got it, just as the light turned green. My lunchbox made it.",
+   "start": 32.08,
+   "end": 36.14,
+   "words": [
+    {
+     "word": "Got",
+     "start": 32.18,
+     "end": 32.446
+    },
+    {
+     "word": "it",
+     "start": 32.458,
+     "end": 32.62
+    },
+    {
+     "word": "just",
+     "start": 32.805,
+     "end": 33.094
+    },
+    {
+     "word": "as",
+     "start": 33.106,
+     "end": 33.21
+    },
+    {
+     "word": "the",
+     "start": 33.222,
+     "end": 33.326
+    },
+    {
+     "word": "light",
+     "start": 33.337,
+     "end": 33.534
+    },
+    {
+     "word": "turned",
+     "start": 33.546,
+     "end": 33.754
+    },
+    {
+     "word": "green",
+     "start": 33.766,
+     "end": 34.182
+    },
+    {
+     "word": "My",
+     "start": 34.514,
+     "end": 34.711
+    },
+    {
+     "word": "lunchbox",
+     "start": 34.723,
+     "end": 35.324
+    },
+    {
+     "word": "made",
+     "start": 35.336,
+     "end": 35.544
+    },
+    {
+     "word": "it",
+     "start": 35.556,
+     "end": 35.799
+    }
+   ]
+  }
+ ]
+}

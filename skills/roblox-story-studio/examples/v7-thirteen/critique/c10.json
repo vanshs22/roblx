@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "me": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "juno": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "boy": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   0.92
+  ],
+  "gait": {
+   "boy:walk": 1.11
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

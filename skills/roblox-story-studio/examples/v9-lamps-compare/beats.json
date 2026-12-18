@@ -1,0 +1,39 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Every night, I light the lamps.",
+  "pad": 0.12
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Every single one.",
+  "pad": 0.12
+ },
+ {
+  "id": "b2",
+  "job": "example",
+  "line": "Nana says it keeps the dark away.",
+  "pad": 0.12
+ },
+ {
+  "id": "b3",
+  "job": "consequence",
+  "line": "I thought she was joking.",
+  "pad": 0.12
+ },
+ {
+  "id": "b4",
+  "job": "twist",
+  "line": "Then one lamp went out.",
+  "pad": 0.12
+ },
+ {
+  "id": "b5",
+  "job": "button",
+  "line": "And something in the dark said thank you",
+  "pad": 0.6,
+  "withheld": true
+ }
+]

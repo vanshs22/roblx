@@ -1,6 +1,6 @@
 import assert from 'node:assert'; import fs from 'node:fs';
 import { buildCharacter } from '../src/rig.js'; import { sampleTrack, sampleCharacter, exprWeights } from '../src/timeline.js';
-import { EXPRESSIONS, FACE_OF, blinkAt } from '../src/face.js'; import { ease } from '../src/ease.js';
+import { EXPRESSIONS, FACE_OF, FACE_OF_V10, NEW_FACES, blinkAt } from '../src/face.js'; import { ease } from '../src/ease.js';
 const tl = JSON.parse(fs.readFileSync(new URL('./fixtures/p1.json', import.meta.url)));
 const near = (a, b, tol, m) => assert.ok(Math.abs(a - b) <= tol, `${m}: ${a} vs ${b}`);
 
@@ -15,7 +15,7 @@ for (const [n, f] of Object.entries(ease)) { near(f(0), 0, 1e-9, n + '(0)'); nea
 const keys = [{ t: 0, v: 0, e: 'linear' }, { t: 1, v: 10, e: 'hold' }, { t: 2, v: 20 }];
 near(sampleTrack(keys, 0.5), 5, 1e-9, 'linear'); near(sampleTrack(keys, 1.5), 10, 1e-9, 'hold'); near(sampleTrack(keys, -1), 0, 0, 'clamp lo'); near(sampleTrack(keys, 9), 20, 0, 'clamp hi');
 assert.throws(() => sampleTrack([{ t: 0, v: 0, e: 'nope' }, { t: 1, v: 1 }], 0.5));
-assert.equal(EXPRESSIONS.length, 24); assert.ok(EXPRESSIONS.every(e => FACE_OF[e]), 'every expression maps to a face-pack face');
+assert.equal(EXPRESSIONS.length - NEW_FACES.length, 24); assert.ok(EXPRESSIONS.every(e => FACE_OF[e] ?? FACE_OF_V10[e]), 'every expression maps to a face-pack face');
 
 // face: smile -> shock swaps once, on the beat (no flicker); the weights always sum to 1
 const fk = tl.tracks['adult.face'], names = []; for (let n = 40; n < 80; n++) { const w = exprWeights(fk, n / 30); near(w.reduce((a, b) => a + b[1], 0), 1, 1e-9, 'weights'); names.push(sampleCharacter(tl, 'adult', n / 30).faceName); }

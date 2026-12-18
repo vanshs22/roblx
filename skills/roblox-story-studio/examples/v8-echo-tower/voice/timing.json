@@ -1,0 +1,465 @@
+{
+ "voice": "en-US-JennyNeural",
+ "rate": "+22",
+ "duration": 33.69,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "In our town, you shout your name at the chapel, and it shouts back.",
+   "start": 0,
+   "end": 4.72,
+   "words": [
+    {
+     "word": "In",
+     "start": 1.091,
+     "end": 1.204
+    },
+    {
+     "word": "our",
+     "start": 1.214,
+     "end": 1.316
+    },
+    {
+     "word": "town",
+     "start": 1.327,
+     "end": 1.685
+    },
+    {
+     "word": "you",
+     "start": 1.839,
+     "end": 1.921
+    },
+    {
+     "word": "shout",
+     "start": 1.931,
+     "end": 2.157
+    },
+    {
+     "word": "your",
+     "start": 2.167,
+     "end": 2.259
+    },
+    {
+     "word": "name",
+     "start": 2.269,
+     "end": 2.433
+    },
+    {
+     "word": "at",
+     "start": 2.443,
+     "end": 2.505
+    },
+    {
+     "word": "the",
+     "start": 2.515,
+     "end": 2.577
+    },
+    {
+     "word": "chapel",
+     "start": 2.587,
+     "end": 3.007
+    },
+    {
+     "word": "and",
+     "start": 3.181,
+     "end": 3.253
+    },
+    {
+     "word": "it",
+     "start": 3.263,
+     "end": 3.335
+    },
+    {
+     "word": "shouts",
+     "start": 3.345,
+     "end": 3.622
+    },
+    {
+     "word": "back",
+     "start": 3.632,
+     "end": 4.011
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "Ben shouted first. The chapel answered, in his exact voice.",
+   "start": 5.18,
+   "end": 9.72,
+   "words": [
+    {
+     "word": "Ben",
+     "start": 5.271,
+     "end": 5.476
+    },
+    {
+     "word": "shouted",
+     "start": 5.486,
+     "end": 5.773
+    },
+    {
+     "word": "first",
+     "start": 5.783,
+     "end": 6.255
+    },
+    {
+     "word": "The",
+     "start": 6.953,
+     "end": 7.065
+    },
+    {
+     "word": "chapel",
+     "start": 7.076,
+     "end": 7.424
+    },
+    {
+     "word": "answered",
+     "start": 7.434,
+     "end": 7.813
+    },
+    {
+     "word": "in",
+     "start": 7.936,
+     "end": 8.039
+    },
+    {
+     "word": "his",
+     "start": 8.049,
+     "end": 8.162
+    },
+    {
+     "word": "exact",
+     "start": 8.172,
+     "end": 8.53
+    },
+    {
+     "word": "voice",
+     "start": 8.541,
+     "end": 8.991
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "I shouted next. It waited. Then every lamp went dark.",
+   "start": 10.13,
+   "end": 15.05,
+   "words": [
+    {
+     "word": "I",
+     "start": 10.221,
+     "end": 10.334
+    },
+    {
+     "word": "shouted",
+     "start": 10.344,
+     "end": 10.682
+    },
+    {
+     "word": "next",
+     "start": 10.692,
+     "end": 11.174
+    },
+    {
+     "word": "It",
+     "start": 11.872,
+     "end": 12.015
+    },
+    {
+     "word": "waited",
+     "start": 12.026,
+     "end": 12.394
+    },
+    {
+     "word": "Then",
+     "start": 13.101,
+     "end": 13.316
+    },
+    {
+     "word": "every",
+     "start": 13.327,
+     "end": 13.521
+    },
+    {
+     "word": "lamp",
+     "start": 13.532,
+     "end": 13.788
+    },
+    {
+     "word": "went",
+     "start": 13.798,
+     "end": 13.931
+    },
+    {
+     "word": "dark",
+     "start": 13.941,
+     "end": 14.331
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "b3",
+   "text": "The door opened, and Ben started walking toward it.",
+   "start": 15.26,
+   "end": 18.26,
+   "words": [
+    {
+     "word": "The",
+     "start": 15.351,
+     "end": 15.474
+    },
+    {
+     "word": "door",
+     "start": 15.484,
+     "end": 15.689
+    },
+    {
+     "word": "opened",
+     "start": 15.699,
+     "end": 16.027
+    },
+    {
+     "word": "and",
+     "start": 16.171,
+     "end": 16.283
+    },
+    {
+     "word": "Ben",
+     "start": 16.294,
+     "end": 16.488
+    },
+    {
+     "word": "started",
+     "start": 16.499,
+     "end": 16.775
+    },
+    {
+     "word": "walking",
+     "start": 16.785,
+     "end": 17.083
+    },
+    {
+     "word": "toward",
+     "start": 17.093,
+     "end": 17.308
+    },
+    {
+     "word": "it",
+     "start": 17.318,
+     "end": 17.544
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "b4",
+   "text": "A girl stood in the doorway, wearing my teal hoodie. Her eyes were black.",
+   "start": 18.67,
+   "end": 23.3,
+   "words": [
+    {
+     "word": "A",
+     "start": 18.761,
+     "end": 18.863
+    },
+    {
+     "word": "girl",
+     "start": 18.874,
+     "end": 19.068
+    },
+    {
+     "word": "stood",
+     "start": 19.079,
+     "end": 19.263
+    },
+    {
+     "word": "in",
+     "start": 19.273,
+     "end": 19.345
+    },
+    {
+     "word": "the",
+     "start": 19.355,
+     "end": 19.437
+    },
+    {
+     "word": "doorway",
+     "start": 19.447,
+     "end": 19.837
+    },
+    {
+     "word": "wearing",
+     "start": 19.96,
+     "end": 20.165
+    },
+    {
+     "word": "my",
+     "start": 20.175,
+     "end": 20.277
+    },
+    {
+     "word": "teal",
+     "start": 20.288,
+     "end": 20.554
+    },
+    {
+     "word": "hoodie",
+     "start": 20.564,
+     "end": 20.933
+    },
+    {
+     "word": "Her",
+     "start": 21.631,
+     "end": 21.826
+    },
+    {
+     "word": "eyes",
+     "start": 21.836,
+     "end": 22.01
+    },
+    {
+     "word": "were",
+     "start": 22.02,
+     "end": 22.123
+    },
+    {
+     "word": "black",
+     "start": 22.133,
+     "end": 22.584
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "b5",
+   "text": "She smiled, and said my name, in my own voice.",
+   "start": 23.66,
+   "end": 26.85,
+   "words": [
+    {
+     "word": "She",
+     "start": 23.751,
+     "end": 23.946
+    },
+    {
+     "word": "smiled",
+     "start": 23.956,
+     "end": 24.366
+    },
+    {
+     "word": "and",
+     "start": 24.478,
+     "end": 24.612
+    },
+    {
+     "word": "said",
+     "start": 24.622,
+     "end": 24.776
+    },
+    {
+     "word": "my",
+     "start": 24.786,
+     "end": 24.878
+    },
+    {
+     "word": "name",
+     "start": 24.888,
+     "end": 25.175
+    },
+    {
+     "word": "in",
+     "start": 25.267,
+     "end": 25.349
+    },
+    {
+     "word": "my",
+     "start": 25.36,
+     "end": 25.523
+    },
+    {
+     "word": "own",
+     "start": 25.534,
+     "end": 25.667
+    },
+    {
+     "word": "voice",
+     "start": 25.677,
+     "end": 26.128
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "b6",
+   "text": "The clock turned blue. Ben took her hand. Don't answer, I whispered.",
+   "start": 27.21,
+   "end": 32.63,
+   "words": [
+    {
+     "word": "The",
+     "start": 27.301,
+     "end": 27.424
+    },
+    {
+     "word": "clock",
+     "start": 27.434,
+     "end": 27.752
+    },
+    {
+     "word": "turned",
+     "start": 27.762,
+     "end": 27.998
+    },
+    {
+     "word": "blue",
+     "start": 28.008,
+     "end": 28.377
+    },
+    {
+     "word": "Ben",
+     "start": 29.075,
+     "end": 29.259
+    },
+    {
+     "word": "took",
+     "start": 29.269,
+     "end": 29.423
+    },
+    {
+     "word": "her",
+     "start": 29.433,
+     "end": 29.526
+    },
+    {
+     "word": "hand",
+     "start": 29.536,
+     "end": 29.915
+    },
+    {
+     "word": "Don't",
+     "start": 30.622,
+     "end": 30.837
+    },
+    {
+     "word": "answer",
+     "start": 30.847,
+     "end": 31.237
+    },
+    {
+     "word": "I",
+     "start": 31.37,
+     "end": 31.421
+    },
+    {
+     "word": "whispered",
+     "start": 31.431,
+     "end": 31.913
+    }
+   ]
+  }
+ ]
+}

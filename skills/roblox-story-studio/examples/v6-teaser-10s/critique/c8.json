@@ -1,0 +1,68 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b2s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-juno line (b2s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 4 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "button: payoff shows only one of the two (juno, me, lamplighter) per shot: add a shot with both"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.53 s shot at 1.53 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.60 s shot at 8.30 s (min 0.8 s): merge it or hold it longer"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 1,
+  "screendir": 0,
+  "face_share": 0.22,
+  "wide_share": 0.36,
+  "rhythm": [
+   1.35,
+   1.13
+  ],
+  "layers": 2,
+  "life": {
+   "town": 4
+  },
+  "detail": {
+   "town": 1
+  },
+  "facing": 0,
+  "face_read": 0,
+  "named": 0,
+  "two_shot": 1,
+  "min_shot": 2,
+  "jump_cut": 0,
+  "time_pressure": 0
+ }
+}

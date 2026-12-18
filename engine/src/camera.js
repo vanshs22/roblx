@@ -18,9 +18,10 @@ const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l,
 const lerp = (a, b, k) => a.map ? a.map((x, i) => x + (b[i] - x) * k) : a + (b - a) * k;
 export const smoother = t => { t = clamp(t, 0, 1); return t * t * t * (t * (6 * t - 15) + 10); };   // quintic: C2 continuous at both ends
 
-export function camFrame(pos, target, fov) {
+export function camFrame(pos, target, fov, roll = 0) {   // roll (radians) tilts the frame about the view axis: same convention as three's camera.rotateZ(roll), so the critics see the drawn picture
   const f = norm(sub(target, pos)); let r = cross(f, [0, 1, 0]); if (Math.hypot(...r) < 1e-6) r = [1, 0, 0]; r = norm(r);
-  const u = cross(r, f), tanV = Math.tan((fov * D2R) / 2); return { pos, f, r, u, tanV, tanH: tanV * ASPECT, fov };
+  let u = cross(r, f); if (roll) { const c = Math.cos(roll), sn = Math.sin(roll), r2 = r.map((v, i) => v * c + u[i] * sn), u2 = u.map((v, i) => v * c - r[i] * sn); r = r2; u = u2; }
+  const tanV = Math.tan((fov * D2R) / 2); return { pos, f, r, u, tanV, tanH: tanV * ASPECT, fov, roll };
 }
 export const proj = (c, p) => { const d = sub(p, c.pos), z = dot(d, c.f); return [dot(d, c.r) / (z * c.tanH), dot(d, c.u) / (z * c.tanV), z]; };
 export const corners = b => { const o = []; for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) o.push([x, y, z]); return o; };
@@ -64,7 +65,7 @@ function fitPose({ pts, headPts, A0, h, yc, fov, size, bias = 0 }) {
   return { pos, target: [...A], fov, d, sb: screenBox(cf, pts) };
 }
 
-const faceAngleDeg = (facing, headC, camPos) => { const v = norm([camPos[0] - headC[0], 0, camPos[2] - headC[2]]); return (Math.acos(clamp(facing[0] * v[0] + facing[1] * v[2], -1, 1)) * 180) / Math.PI; };
+export const faceAngleDeg = (facing, headC, camPos) => { const v = norm([camPos[0] - headC[0], 0, camPos[2] - headC[2]]); return (Math.acos(clamp(facing[0] * v[0] + facing[1] * v[2], -1, 1)) * 180) / Math.PI; };
 
 function segBoxHit(a, b, mn, mx) {   // segment a->b against AABB (slab test)
   let t0 = 0, t1 = 1;
@@ -132,6 +133,7 @@ function solveOnce(intent, ctx) {
   const lenses = intent.lens ? [intent.lens] : [LENS[size], ...[28, 24].filter(l => l < LENS[size])];
   const base = Math.atan2(facing[0], facing[1]);
   const offsets = [25, -25, 40, -40, 12, -12, 0, 55, -55, 70, -70, 90, -90, 120, -120, 150, -150, 180].map(o => o * (intent.side || 1));
+  if (intent.symmetric) offsets.splice(0, offsets.length, ...[0, 2, -2, 4, -4]);   // one-point framing: the camera sits on the subject's own axis, facing it, so the frame is symmetric
   if (intent.profile) offsets.splice(0, offsets.length, ...[75, -75, 60, -60, 90, -90, 45, -45, 110, -110]);
   if (intent.back) offsets.splice(0, offsets.length, ...[180, 168, 192, 156, 204, 144, 216, 132, 228, 120, 240]);
   const tried = [];
@@ -139,7 +141,7 @@ function solveOnce(intent, ctx) {
     const fov = vfovOf(mm);
     for (const off of offsets) {
       const yaw = base + off * D2R, h = [Math.sin(yaw), Math.cos(yaw)];
-      const yc = intent.angle === 'low' ? clamp(0.9, 0.3, eyeY) : intent.angle === 'high' ? Math.max(eyeY + 1.2, topY + 0.8) : clamp(eyeY + (size === 'wide' || size === 'landmark' ? 0 : 0), 0.5, 40);
+      const yc = intent.angle === 'ground' ? clamp(0.45, 0.2, eyeY) : intent.angle === 'low' ? clamp(0.9, 0.3, eyeY) : intent.angle === 'high' ? Math.max(eyeY + 1.2, topY + 0.8) : clamp(eyeY + (size === 'wide' || size === 'landmark' ? 0 : 0), 0.5, 40);
       const dyn = move.kind === 'follow' || move.kind === 'grow';
       if (dyn) {
         const r = followPath(intent, ctx, { yaw, h, yc, fov, mm, size, eyeFollow: intent.angle !== 'low' && intent.angle !== 'high' }, []);
@@ -216,7 +218,7 @@ function validatePose(pose, intent, ctx, all, S, fg, size) {
   const why = [], cf = camFrame(pose.pos, pose.target, pose.fov);
   if (!inLane(ctx, pose.pos)) why.push(`camera ${pose.pos.map(v => v.toFixed(1))} outside every camera lane`);
   const g = insideGeometry(ctx, pose.pos); if (g) why.push(`camera inside ${g.id}`);
-  const pitch = (Math.asin(cf.f[1]) * 180) / Math.PI, lim = ctx.pitchLimits || { up: 25, down: -35 };
+  const pitch = (Math.asin(cf.f[1]) * 180) / Math.PI, lim = { ...(ctx.pitchLimits || { up: 25, down: -35 }), ...(intent.pitchUp ? { up: Math.min(60, intent.pitchUp) } : {}) };   // pitchUp: a shot may declare a steeper look-up (max 60 deg) for a tower or a looming figure
   if (intent.angle !== 'high' && pitch > lim.up + 1e-6) why.push(`looks up ${pitch.toFixed(0)} deg (limit ${lim.up})`);
   if (pitch < lim.down) why.push(`looks down ${pitch.toFixed(0)} deg (limit ${-lim.down})`);
   for (let i = 0; i < all.length; i += 2) {
@@ -240,7 +242,7 @@ function finish(intent, ctx, pose, lens_mm, notes, move) {
   if (kind === 'push' || kind === 'pull') {
     a = Math.min(move.amount ?? 0.08, 0.06 * dur); if (a < (move.amount ?? 0.08) - 1e-9) notes.push(`${kind} amount reduced to ${(a * 100).toFixed(1)} % to stay at or under 6 %/s`);
     const far = { ...pose, pos: [A[0] + dirv[0] * dist / (1 - a), A[1] + dirv[1] * dist / (1 - a), A[2] + dirv[2] * dist / (1 - a)] };
-    start = kind === 'push' ? far : pose; return poses(kind === 'push' ? far : pose, kind === 'push' ? pose : far);
+    start = kind === 'push' ? far : pose; return poses(kind === 'push' ? far : pose, kind === 'push' ? pose : far, move.land);   // move.land: the move finishes this many seconds into the shot (on a word), then holds
   }
   if (kind === 'snap') {   // a planned punch-in (or punch-out): starts wider, lands on the solved pose in `dur` s (fast out, soft landing). Not subject to the 6 %/s limit.
     const am = Math.min(move.amount ?? 0.22, 0.4), T = move.dur ?? 0.35, d0 = move.delay ?? 0, far = { ...pose, pos: A.map((x, i) => x + dirv[i] * dist / (1 - am)) }, p0 = move.out ? pose : far, p1 = move.out ? far : pose;
@@ -259,8 +261,8 @@ function finish(intent, ctx, pose, lens_mm, notes, move) {
     return poses(up(-0.5), up(0.5));
   }
   return poses(pose, end);
-  function poses(p0, p1) {
-    const frames = fr.map((f, i) => { const k = n > 1 ? smoother(i / (n - 1)) : 0; return { f, pos: lerp(p0.pos, p1.pos, k), target: lerp(p0.target, p1.target, k), fov: lerp(p0.fov, p1.fov, k) }; });
+  function poses(p0, p1, land) {
+    const frames = fr.map((f, i) => { const k = n > 1 ? smoother(land ? Math.min(1, i / ctx.fps / land) : i / (n - 1)) : 0; return { f, pos: lerp(p0.pos, p1.pos, k), target: lerp(p0.target, p1.target, k), fov: lerp(p0.fov, p1.fov, k) }; });
     return { ok: true, lens_mm, frames, notes, kind };
   }
 }

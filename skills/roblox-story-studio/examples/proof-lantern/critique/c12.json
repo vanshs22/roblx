@@ -1,0 +1,59 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.53 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 3.83
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.73 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 13.3
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 16.2
+  },
+  {
+   "shot": "b5s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 23.3
+  },
+  {
+   "shot": "b8s2",
+   "rule": "ZOOM_UNMOTIVATED",
+   "msg": "snap zoom at 36.57 s with no sfx, flash or emote within 0.3 s (the compiler's own whoosh does not count): put it on a beat",
+   "t": 36.57
+  },
+  {
+   "shot": "b9s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.60 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 41.2
+  },
+  {
+   "shot": "b10s0",
+   "rule": "NO_NEXT",
+   "msg": "tess's act list ends at 45.25 s, before the shot ends at 45.73 s, and no hold is declared: give tess a next act or write \"hold\"",
+   "t": 45.25
+  },
+  {
+   "shot": "b10s1",
+   "rule": "NO_NEXT",
+   "msg": "ottie's act list ends at 46.70 s, before the shot ends at 47.07 s, and no hold is declared: give ottie a next act or write \"hold\"",
+   "t": 46.7
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 32,
+  "acts": 50
+ }
+}

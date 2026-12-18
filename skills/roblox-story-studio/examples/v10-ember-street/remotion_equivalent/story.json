@@ -1,0 +1,1078 @@
+{
+ "audio": "audio/ember-street.wav",
+ "names": [
+  "Nana",
+  "Pip",
+  "Ember",
+  "Street"
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "1_light",
+   "cue": 0,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -8
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -2
+     ],
+     "yaw": 25,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 3
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 5,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.2,
+       11
+      ],
+      "target": [
+       -3.2,
+       3.8,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.2,
+       9.6
+      ],
+      "target": [
+       -3.2,
+       3.8,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -3,
+      6,
+      -10
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ]
+  },
+  {
+   "id": "2_every_one",
+   "cue": 9,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 70
+   },
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -2
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4,
+       8
+      ],
+      "target": [
+       -5,
+       3.5,
+       -20
+      ]
+     },
+     {
+      "u": 0.5,
+      "pos": [
+       6,
+       12,
+       26
+      ],
+      "target": [
+       -6,
+       3,
+       -40
+      ],
+      "ease": "easeOutQuad"
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.3,
+       12.3,
+       27
+      ],
+      "target": [
+       -6,
+       3,
+       -40
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sound": "hit",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -4,
+      6,
+      -25
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ]
+  },
+  {
+   "id": "3_market",
+   "cue": 18,
+   "set": "fireCourtyard",
+   "look": "FIRE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "actors": [
+    {
+     "character": "nana",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    },
+    {
+     "character": "pip",
+     "pos": [
+      2.2,
+      -3
+     ],
+     "yaw": -50,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       4.5,
+       10
+      ],
+      "target": [
+       0,
+       3.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2,
+       4.4,
+       8.6
+      ],
+      "target": [
+       0,
+       3.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3b_keeps",
+   "cue": 24,
+   "set": "fireCourtyard",
+   "look": "FIRE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 30
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 120,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      0,
+      5,
+      -4
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "character": "nana",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 25,
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 26
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 26,
+       "v": "angryTalk"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       4.2,
+       4.5
+      ],
+      "target": [
+       -1.5,
+       4.0,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.8,
+       4.2,
+       3.6
+      ],
+      "target": [
+       -1.5,
+       4.0,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "4_bakery",
+   "cue": 30,
+   "shadow": {
+    "focus": [
+     -4,
+     3,
+     -3
+    ],
+    "extent": 26
+   },
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.9
+     },
+     "key": {
+      "color": "#fff0dc",
+      "intensity": 1.8,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "setParams": {
+    "chairs": []
+   },
+   "actors": [
+    {
+     "character": "nana",
+     "pos": [
+      -4,
+      -3
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    },
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -5.8
+     ],
+     "yaw": -70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.6,
+       4.5,
+       2.6
+      ],
+      "target": [
+       -3,
+       4.0,
+       -3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.4,
+       4.5,
+       2.1
+      ],
+      "target": [
+       -3,
+       4.0,
+       -3.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "5_laughed",
+   "cue": 35,
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "shadow": {
+    "focus": [
+     -3.5,
+     3,
+     -5.8
+    ],
+    "extent": 26
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.9
+     },
+     "key": {
+      "color": "#fff0dc",
+      "intensity": 1.8,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -5.8
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 38,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 38
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       3.0,
+       4.2,
+       -1.6
+      ],
+      "target": [
+       -3.5,
+       4,
+       -12
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       3.0,
+       4.2,
+       -1.7
+      ],
+      "target": [
+       -3.5,
+       4.1,
+       -5.8
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3,
+       4.2,
+       -2.1
+      ],
+      "target": [
+       -3.5,
+       4.1,
+       -5.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "setParams": {
+    "chairs": []
+   }
+  },
+  {
+   "id": "6_joking",
+   "cue": 39,
+   "shadow": {
+    "focus": [
+     -4,
+     3,
+     -3
+    ],
+    "extent": 26
+   },
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.9
+     },
+     "key": {
+      "color": "#fff0dc",
+      "intensity": 1.8,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "setParams": {
+    "chairs": []
+   },
+   "actors": [
+    {
+     "character": "nana",
+     "pos": [
+      -4,
+      -3
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ]
+    },
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -5.8
+     ],
+     "yaw": -70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 43,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.2,
+       4.6,
+       0.5
+      ],
+      "target": [
+       -4,
+       4.2,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.2,
+       4.6,
+       0.2
+      ],
+      "target": [
+       -4,
+       4.2,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7_walk_home",
+   "cue": 44,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -8
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -3,
+      6,
+      -10
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -2
+     ],
+     "yaw": 180,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 20
+      }
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 52,
+       "v": "worried"
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -3.5,
+        -2
+       ]
+      },
+      {
+       "f": 20,
+       "pos": [
+        -3.5,
+        -2
+       ]
+      },
+      {
+       "f": 95,
+       "pos": [
+        -3.5,
+        -9
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       4.6,
+       6
+      ],
+      "target": [
+       -3.5,
+       4,
+       -14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2,
+       4.6,
+       5
+      ],
+      "target": [
+       -3.5,
+       4,
+       -14
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "8_lamp_out",
+   "cue": 53,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "shadow": {
+    "focus": [
+     -2,
+     0,
+     -8
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "flames": false,
+    "houses": {
+     "lit": 0.05
+    }
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -2
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 58,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.5,
+       5,
+       13
+      ],
+      "target": [
+       -3.4,
+       3.6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2,
+       5,
+       12
+      ],
+      "target": [
+       -3.4,
+       3.6,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sound": "hit",
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -3,
+      6,
+      -10
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ]
+  },
+  {
+   "id": "9_stranger",
+   "cue": 59,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -8
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -3,
+      6,
+      -8
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      -3.5,
+      -2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "shade",
+     "pos": [
+      -3.5,
+      -11
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 45,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5,
+       3.4,
+       8
+      ],
+      "target": [
+       -3.5,
+       4,
+       -11
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5,
+       3.6,
+       6.4
+      ],
+      "target": [
+       -3.5,
+       4,
+       -11
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10_smiled",
+   "cue": 68,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "setParams": {
+    "houses": {
+     "lit": 0.6
+    }
+   },
+   "shadow": {
+    "focus": [
+     -3.5,
+     0,
+     -6
+    ],
+    "extent": 30
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 160,
+     "box": [
+      40,
+      16,
+      40
+     ],
+     "centre": [
+      -3,
+      6,
+      -8
+     ],
+     "size": 0.16,
+     "gain": 1.2
+    }
+   ],
+   "actors": [
+    {
+     "character": "shade",
+     "pos": [
+      -3.5,
+      -6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 72,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       4.4,
+       3.5
+      ],
+      "target": [
+       -3.5,
+       4.2,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.2,
+       4.3,
+       1.2
+      ],
+      "target": [
+       -3.5,
+       4.2,
+       -6
+      ],
+      "ease": "easeOutCubic"
+     }
+    ]
+   }
+  }
+ ]
+}

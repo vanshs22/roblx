@@ -1,0 +1,89 @@
+{
+ "title": "Lamps (comparison story)",
+ "profile": "horror",
+ "pace": "reel_short",
+ "look": "teal_night",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+12",
+  "pitch": "-2Hz"
+ },
+ "threat": "shade",
+ "keys": [
+  "lamps",
+  "dark",
+  "lamp",
+  "thank"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a1f"
+ ],
+ "rule": "every night the lamps are lit",
+ "hero": [],
+ "cast": {
+  "pip": {
+   "height_m": 1.4,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "hoodie",
+     "color": "#f2c230"
+    },
+    "pants": {
+     "color": "#2b3a67"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    }
+   },
+   "name": "Pip",
+   "role": "the narrator who lights the lamps"
+  },
+  "nana": {
+   "height_m": 1.55,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "blouse",
+     "color": "#c9532f"
+    },
+    "pants": {
+     "color": "#4a3a5a"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#cfcfd6"
+    }
+   },
+   "name": "Nana",
+   "role": "her grandmother"
+  },
+  "shade": {
+   "height_m": 1.4,
+   "look": {
+    "body": "girl",
+    "skin": "#d8d0c4",
+    "skinKeep": true,
+    "eyeColor": "#050505",
+    "voidEyes": true,
+    "top": {
+     "kind": "hoodie",
+     "color": "#f2c230"
+    },
+    "pants": {
+     "color": "#2b3a67"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    }
+   },
+   "name": "The thing in the dark",
+   "role": "pale, black eyes"
+  }
+ },
+ "props": {},
+ "facts": []
+}

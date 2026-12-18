@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.83 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 0
+  },
+  {
+   "shot": "b0s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.43 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 0.83
+  },
+  {
+   "shot": "b1s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.47 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 2.3
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.87 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 6.8
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.53 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 8.93
+  },
+  {
+   "shot": "b5s1",
+   "rule": "NO_NEXT",
+   "msg": "shade's act list ends at 13.16 s, before the shot ends at 14.27 s, and no hold is declared: give shade a next act or write \"hold\"",
+   "t": 13.16
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 13,
+  "acts": 19
+ }
+}

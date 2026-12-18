@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"nana\" is spoken but the word plan has no hero row for it (candidate subject: nana): declare what the viewer sees when \"nana\" is said"
+  },
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"lamp\" is spoken but the word plan has no hero row for it (candidate subject: lamp13): declare what the viewer sees when \"lamp\" is said"
+  }
+ ],
+ "rows": [],
+ "metrics": {
+  "rows": 0,
+  "ok": 0,
+  "undeclared": 2,
+  "skipped": [],
+  "coverage": null
+ }
+}

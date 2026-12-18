@@ -1,0 +1,94 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 5.5 cm in one frame (5 frames from 4.20 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 4.2,
+   "cm": 5.5
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 6.4 cm in one frame (7 frames from 6.10 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 6.1,
+   "cm": 6.4
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 9.2 cm in one frame (7 frames from 8.50 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 8.5,
+   "cm": 9.2
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 5.8 cm in one frame (3 frames from 23.93 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 23.93,
+   "cm": 5.8
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 6.6 cm in one frame (5 frames from 26.07 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 26.07,
+   "cm": 6.6
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "tess's planted foot slides 7.3 cm in one frame (4 frames from 28.80 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "tess",
+   "t": 28.8,
+   "cm": 7.3
+  },
+  {
+   "rule": "GAIT_PACE",
+   "msg": "tess walks 4.1 m in 1.77 s from 22.02 s: 2.21x the rig's gait (1.05 m/s; want 0.8 to 2.2): change the speed or the distance",
+   "who": "tess",
+   "t": 22.02,
+   "ratio": 2.21
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "tess": {
+    "episodes": 6,
+    "worst": {
+     "t": 8.6,
+     "cm": 9.2
+    }
+   },
+   "ottie": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   },
+   "keeper": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   1.07,
+   1.49,
+   1.31,
+   2.21,
+   1.81
+  ],
+  "gait": {
+   "tess:walk": 1.05,
+   "tess:run": 1.88
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

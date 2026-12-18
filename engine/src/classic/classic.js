@@ -3,6 +3,7 @@
 // 2 tall, 1 deep; arms and legs are 1 x 2 x 1; the head is 1.24 across. three.js axes: Y up, the character faces +Z.
 // Works with the collision check (parts: torso, head, armL, armR, legL, legR, soleL, soleR).
 import { resolvePair, isPair, talkFor, faceFor } from './facepair.js'
+import { drawComicFace, paramsFor } from './comic.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { T, D } from './core.js'
 
@@ -28,6 +29,15 @@ const shade = (hex, k) => { const c = new T.Color(hex); c.multiplyScalar(k); ret
 // smooth toy plastic: a clear coat gives the small bright highlight on edges without greying the colour
 const mat = (map) => new T.MeshPhysicalMaterial({ map, roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3 })   // v3.8: glossy toy plastic (catches the window light and the room)
 const flat = (color) => new T.MeshPhysicalMaterial({ color, roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3 })
+/** One palette per character, resolved once from the look and used by every body part in every shot: skin, shirt, pants,
+ * shoes, hair. Same input gives the same palette, so hands, arms and the face can never disagree. */
+export function lockPalette(o) {
+  if (o.__palette) return o.__palette
+  const hx = (c, d) => { try { return '#' + new T.Color(c ?? d).getHexString() } catch { return d } }
+  const pants = hx(o.pants?.color, '#2b3a67'), shirt = hx(o.top?.color, '#c41e2c')
+  const pal = Object.freeze({ skin: hx(o.skin, '#f0c39a'), shirt, pants, shoe: hx(o.shoes?.color ?? o.shoe, shade(pants, 0.38)), sole: '#15151a', hair: hx(o.hair?.color, '#3a2a20') })
+  Object.defineProperty(o, '__palette', { value: pal, enumerable: false }); return pal
+}
 /** Soft light and dark patches: the washed, slightly shiny look of the printed clothes. */
 function mottle(g, w, h, color, r, n = 26, amt = 0.3) {
   g.fillStyle = color; g.fillRect(0, 0, w, h)
@@ -87,8 +97,16 @@ function topTextures(top, skin) {
     else if (top.kind === 'argyle') { mottle(g, w, h, c, r, 20, 0.04); const dc = top.inner ?? shade(c, 0.72); for (let y = -40; y < h + 80; y += 96) for (let x = (Math.round(y / 96) % 2) * 48 - 48; x < w + 96; x += 96) { g.fillStyle = dc; g.beginPath(); g.moveTo(x, y - 48); g.lineTo(x + 48, y); g.lineTo(x, y + 48); g.lineTo(x - 48, y); g.closePath(); g.fill() } g.strokeStyle = top.line ?? 'rgba(255,255,255,0.55)'; g.lineWidth = 3; for (let x = -h; x < w + h; x += 96) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); g.beginPath(); g.moveTo(x + h, 0); g.lineTo(x, h); g.stroke() } }   // argyle: diamonds and thin crossing lines
     else if (top.kind === 'sweater') { mottle(g, w, h, c, r, 20, 0.04); g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 3; for (let x = 8; x < w; x += 18) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke() } }   // knit ribs
     else if (top.kind === 'plaid') {
+      // woven tartan: a base, a wide dark band, a thin light band and a thin accent band in both directions (they cross to darker squares), then a diagonal twill.
+      // 128 px repeat divides 512, 256 and 64, so it tiles across torso, sides and sleeves.
       g.fillStyle = c; g.fillRect(0, 0, w, h)
-      for (let i = 0; i < w; i += 64) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(i, 0, 26, h); g.fillRect(0, i, w, 26); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(i + 40, 0, 6, h); g.fillRect(0, i + 40, w, 6) }
+      const acc = top.accent ?? top.inner ?? '#f2e6c8', band = (x, y, bw, bh, col, al) => { g.globalAlpha = al; g.fillStyle = col; g.fillRect(x, y, bw, bh); g.globalAlpha = 1 }
+      for (let i = 0; i < Math.max(w, h) + 128; i += 128) {
+        band(i, 0, 44, h, '#000', 0.34); band(0, i, w, 44, '#000', 0.34)          // wide dark bands (cross = darkest square)
+        band(i + 60, 0, 8, h, acc, 0.62); band(0, i + 60, w, 8, acc, 0.62)         // thin light stripe
+        band(i + 84, 0, 4, h, '#fff', 0.2); band(0, i + 84, w, 4, '#fff', 0.2)
+      }
+      g.globalAlpha = 0.1; g.strokeStyle = '#000'; g.lineWidth = 1; for (let k = -h; k < w + h; k += 4) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + h, h); g.stroke() } g.globalAlpha = 1
     } else mottle(g, w, h, c, r, 20, top.kind === 'jacket' ? 0.05 : 0.025)
   }
   const crop = (g, w, h) => { if (top.crop) { g.fillStyle = skin; g.fillRect(0, h * 0.58, w, h); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(0, h * 0.58 - 6, w, 6) } } // crop: true shows the waist
@@ -121,8 +139,10 @@ function topTextures(top, skin) {
     } else if (top.kind === 'tee') {
       g.strokeStyle = shade(c, 0.7); g.lineWidth = 12; g.beginPath(); g.arc(256, -20, 86, 0.25, Math.PI - 0.25); g.stroke()
     } else if (top.kind === 'plaid') {
-      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 5; g.beginPath(); g.moveTo(256, 0); g.lineTo(256, h); g.stroke()
-      g.fillStyle = '#e8e8e8'; for (let y = 70; y < h; y += 90) { g.beginPath(); g.arc(256, y, 8, 0, 7); g.fill() }
+      g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(234, 0, 44, h)                 // button placket
+      g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 4; g.beginPath(); g.moveTo(234, 0); g.lineTo(234, h); g.moveTo(278, 0); g.lineTo(278, h); g.stroke()
+      g.fillStyle = '#efe9da'; for (let y = 96; y < h; y += 92) { g.beginPath(); g.arc(256, y, 9, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 2; g.stroke() }
+      g.fillStyle = shade(c, 0.62); g.beginPath(); g.moveTo(196, 0); g.lineTo(256, 70); g.lineTo(256, 0); g.closePath(); g.fill(); g.beginPath(); g.moveTo(316, 0); g.lineTo(256, 70); g.lineTo(256, 0); g.closePath(); g.fill()   // collar flaps
     } else if (top.kind === 'zip') {
       // a zip hoodie: the inner shirt at the neck, drawstrings, a zip, two pockets
       g.fillStyle = inner; g.beginPath(); g.moveTo(190, 0); g.lineTo(322, 0); g.lineTo(256, 120); g.closePath(); g.fill()
@@ -315,7 +335,7 @@ function pantsTextures(pants, skin = '#c09670') {
 // oval eyes, thin mouths, white ring eyes for shock, cyan tears. Everything is rasterised by hand at decal size (no
 // smoothing), then scaled up, so the edges show hard pixel steps like a real face decal.
 // Positions are in studs from the head's centre (x to the viewer's right, y up); the head is 1.24 across and 1.2 tall.
-const FACE_W = 1024, FACE_H = 512, HEAD_R = 0.62, HEAD_H = 1.2, DPX = 100 // decal pixels per stud
+const FACE_W = 2048, FACE_H = 1024, HEAD_R = 0.62, HEAD_H = 1.2, DPX = 100 // decal pixels per stud
 const ON_BODY = ['necklace', 'scarf', 'bowtie', 'bag', 'backpack', 'cape', 'wings', 'badge', 'pet', 'nametag', 'tail', 'tutu'], IN_HAND = ['hammer', 'sword', 'wand', 'phone', 'book', 'balloon', 'lollipop', 'cane']
 /** Everything c.wear() knows, by where it goes. */
 export const WEAR = {
@@ -500,6 +520,7 @@ function faceTexture(skin, name, talk, fx = {}) {
     for (const n of [eyes, mouth, over]) if (n && FP.img[n]) g.drawImage(inked(FP, n, skin), x0, 0, fw, h)
     if (fx.freckles) { const r = rng(7); g.fillStyle = 'rgba(150,92,60,0.85)'; for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(w / 2 + s * (0.16 + r() * 0.15) * w / (2 * Math.PI * HEAD_R), h / 2 + (0.08 + r() * 0.1) * h / HEAD_H, 4, 0, 7); g.fill() } }
   })
+  if (!fx.pixel) return canvas(FACE_W, FACE_H, (g, w, h) => drawComicFace(g, w, h, paramsFor(name, talk, fx.blink), { skin, eyeColor: fx.eyeColor, voidEyes: fx.voidEyes, brow: fx.brow, freckles: fx.freckles, lashes: fx.lashes, stubble: fx.stubble }))   // comic faces: drawn eyes, brows, teeth (comic.js); fx.pixel keeps the old pixel faces
   const P = pixelPad(); drawFace(P, name, talk)
   const ink = [40, 28, 24], freckle = [150, 92, 60]
   if (fx.lashes) for (const s of [-1, 1]) for (const k of [-1, 0, 1]) P.line([[s * 0.165 + k * 0.04, 0.23], [s * 0.165 + k * 0.06 + s * 0.02, 0.29]], 0.012, ink)   // lashes over each eye
@@ -670,12 +691,11 @@ function ogLook(o) {
   if (!o.skinKeep && o.skin) { const c = new T.Color(o.skin), hsl = {}; c.getHSL(hsl)
     if (hsl.s > 0.12 && hsl.h > 0.02 && hsl.h < 0.14 && c.r >= c.g && c.g >= c.b) o.skin = OG_SKIN[[...String(o.name ?? 'x')].reduce((h, ch) => h + ch.charCodeAt(0), 0) % OG_SKIN.length] }
   if (!o.skin) o.skin = OG_SKIN[[...String(o.name ?? 'x')].reduce((h, ch) => h + ch.charCodeAt(0), 0) % OG_SKIN.length]
-  if (o.top?.kind === 'plaid') o.top = { ...o.top, kind: 'tee' }
   return o
 }
 export function Classic(o) {
   o = ogLook(o)
-  const skin = o.skin, root = new T.Group(); root.scale.setScalar(o.scale ?? 1); root.userData.person = true   /* the cutaway opens a building only for a person inside it */
+  const PAL = lockPalette(o), skin = PAL.skin, root = new T.Group(); root.scale.setScalar(o.scale ?? 1); root.userData.person = true   /* the cutaway opens a building only for a person inside it */
   const BD = BODIES[o.body ?? 'normal'] ?? BODIES.normal, TW = BD.tw, TD = BD.td, AW = BD.aw, LW = BD.lw, SX = TW / 2 + AW / 2, HUNCH = D(BD.hunch ?? 0)
   const tt = topTextures({ seed: o.seed, ...(o.top ?? { kind: 'tee', color: '#c41e2c' }) }, skin), pt = pantsTextures({ seed: (o.seed ?? 1) + 1, ...(o.pants ?? { kind: 'jeans' }) }, skin)
   if (o.template?.shirt || o.template?.pants) {   // a classic Roblox outfit: the template's regions on the same faces Roblox puts them
@@ -684,16 +704,23 @@ export function Classic(o) {
     if (S || Pn) { tt.front = tplTex(under(), TPL.torso.front, 512, 512, skin); tt.back = tplTex(under(), TPL.torso.back, 512, 512, skin); tt.plain = tplTex(under(), TPL.torso.right, 256, 512, skin); tt.cap = tplTex(under(), TPL.torso.up, 256, 128, skin) }
     if (S) tt.arm = tplTex([S], TPL.armR.front, 256, 512, skin)
     if (Pn) { pt.front = tplTex([Pn], TPL.armR.front, 256, 512, skin); pt.side = tplTex([Pn], TPL.armR.right, 256, 512, skin) } }
-  const box = (w, h, d, mats, rr = 0.12) => { const m = new T.Mesh(new RoundedBoxGeometry(w, h, d, 3, rr), mats); // rounded edges catch the light, like moulded plastic
+  const box = (w, h, d, mats, rr = 0.12) => { const m = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(rr, 0.07)), mats); // a small hard bevel catches the light like moulded blocks (never a round limb)
     m.castShadow = true; m.receiveShadow = true; return m }
   const narrow = (m, k, top) => { if (!k || k === 1) return; const pa = m.geometry.attributes.position, h = m.geometry.parameters?.height ?? 2; for (let i = 0; i < pa.count; i++) { const t = Math.min(1, Math.max(0, pa.getY(i) / h + 0.5)), f = top ? k + (1 - k) * t : 1 - (1 - k) * (1 - t) * 0 - (1 - k) * (1 - t); pa.setX(i, pa.getX(i) * f); pa.setZ(i, pa.getZ(i) * f) } pa.needsUpdate = true; m.geometry.computeVertexNormals() }   // a limb narrowing toward the wrist or ankle
+  const skinMat = new T.MeshPhysicalMaterial({ color: PAL.skin, roughness: 0.62, metalness: 0 }); skinMat.userData.palette = 'skin'   // the one skin material: matte, so no clearcoat can wash a hand white
+  const shoeMat = new T.MeshPhysicalMaterial({ color: PAL.shoe, roughness: 0.55, metalness: 0 }), soleMat = new T.MeshPhysicalMaterial({ color: PAL.sole, roughness: 0.8, metalness: 0 })
+  const trim = (c) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.6, metalness: 0 })
   const parts = {}
   // legs: pivot at the hip
   const hip = {}
   for (const [s, x] of [['L', LW / 2], ['R', -LW / 2]]) {
     const g = new T.Group(); g.position.set(x, 2, 0); root.add(g); hip[s] = g
     const leg = box(0.99 * LW, 2, 0.99 * LW, [mat(pt.side), mat(pt.side), mat(pt.cap), mat(pt.cap), mat(pt.front), mat(pt.side)], BD.round ?? 0.12); leg.position.y = -1; g.add(leg); parts['leg' + s] = leg; narrow(leg, BD.limb, true)
-    if (BD.feet) { const ft = box(0.86 * LW, 0.34, 1.12 * LW, mat(pt.cap), 0.15); ft.position.set(0, -1.83, 0.14 * LW); g.add(ft) }   // a foot that sticks out a little at the front
+    { const sw = 1.02 * 0.99 * LW * (BD.limb ? 0.93 : 1), shoe = box(sw, 0.42, 1.18 * LW, shoeMat, 0.07); shoe.position.set(0, -1.79, 0.1 * LW); g.add(shoe)   // a blocky shoe that sticks out at the front
+      const sole = box(sw * 1.02, 0.1, 1.22 * LW, soleMat, 0.04); sole.position.set(0, -1.96, 0.1 * LW); g.add(sole)
+      const toe = box(sw * 0.96, 0.16, 0.08, trim(shade(PAL.shoe, 1.5)), 0.03); toe.position.set(0, -1.74, 0.1 * LW + 0.6 * LW); g.add(toe)   // toe cap line
+      const hem = box(sw * 0.98, 0.07, 1.02 * LW * 0.99, trim(shade(PAL.pants, 0.6)), 0.03); hem.position.set(0, -1.52, 0); g.add(hem)   // hem seam
+    }
     const sole = new T.Mesh(new T.BoxGeometry(0.9 * LW, 0.06, 0.9 * LW), new T.MeshBasicMaterial({ visible: false })); sole.position.y = -1.97; g.add(sole); parts['sole' + s] = sole
   }
   // body: torso, arms and head turn together around the waist
@@ -703,15 +730,29 @@ export function Classic(o) {
   const sh = {}
   for (const [s, x] of [['L', SX], ['R', -SX]]) {
     const g = new T.Group(); g.position.set(x, 1.5, 0); body.add(g); sh[s] = g
-    const arm = box(0.99 * AW, BD.hands ? 1.66 : 2, 0.99 * AW, [mat(tt.arm), mat(tt.arm), mat(tt.cap), flat(skin), mat(tt.arm), mat(tt.arm)], BD.round ?? 0.12); arm.position.y = BD.hands ? -0.33 : -0.5; g.add(arm); parts['arm' + s] = arm; narrow(arm, BD.limb, true)
-    if (BD.hands) { const hk = BD.limb ?? 1, hand = box(0.96 * AW * hk, 0.5, 0.86 * AW * hk, flat(skin), 0.2); hand.position.set(0, -1.38, 0.04); hand.rotation.x = 0.25; g.add(hand) }   // a separate hand under the sleeve (the jointed body)
+    const arm = box(0.99 * AW, BD.hands ? 1.66 : 2, 0.99 * AW, [mat(tt.arm), mat(tt.arm), mat(tt.cap), skinMat, mat(tt.arm), mat(tt.arm)], BD.round ?? 0.12); arm.position.y = BD.hands ? -0.33 : -0.5; g.add(arm); parts['arm' + s] = arm; narrow(arm, BD.limb ? Math.max(BD.limb, 0.94) : 1, true)
+    const armEnd = BD.hands ? -1.16 : -1.5, aw = 0.99 * AW * (BD.limb ? 0.96 : 1)
+    if (BD.hands) { const cuff = box(aw * 1.03, 0.12, aw * 1.03, trim(shade(PAL.shirt, 0.62)), 0.03); cuff.position.y = armEnd + 0.07; g.add(cuff) }   // sleeve cuff
+    const sleeveSeam = box(aw * 1.03, 0.05, aw * 1.03, trim(shade(PAL.shirt, 0.78)), 0.02); sleeveSeam.position.y = 0.34; g.add(sleeveSeam)   // shoulder seam
+    if (BD.hands) {   // a blocky mitten hand: palm block, a thumb block, a knuckle ridge and finger grooves (all in the one skin material)
+      const hk = BD.limb ?? 1, hw = 0.9 * AW * hk, hand = new T.Group(); hand.position.set(0, -1.4, 0.03); g.add(hand)
+      const palm = box(hw, 0.44, 0.78 * AW * hk, skinMat, 0.05); hand.add(palm)
+      const knuck = box(hw * 1.02, 0.1, 0.8 * AW * hk, skinMat, 0.04); knuck.position.set(0, -0.2, 0.01); hand.add(knuck)
+      const thumb = box(0.24 * AW, 0.3, 0.28 * AW, skinMat, 0.04); thumb.position.set((s === 'L' ? -1 : 1) * (hw / 2 + 0.07 * AW), 0.02, 0.2 * AW); thumb.rotation.z = (s === 'L' ? 1 : -1) * 0.25; hand.add(thumb)
+      for (const k of [-1, 0, 1]) { const gr = box(0.03, 0.16, 0.03, trim(shade(PAL.skin, 0.62)), 0.01); gr.position.set(k * hw * 0.22, -0.06, 0.385 * AW * hk); hand.add(gr) }   // finger grooves
+    }
   }
+  // torso details: collar, hem and a belt that follows the waist taper
+  { const waist = TW * (BD.taper ? (BD.taper + (1 - BD.taper) * 0.08) : 1)
+    if (!/skirt|dress/.test(o.pants?.kind ?? '')) { const belt = box(waist * 1.02, 0.15, TD * 1.02, trim(shade(PAL.pants, 0.5)), 0.03); belt.position.y = 0.2; body.add(belt)
+      const buckle = box(0.28, 0.17, 0.05, trim('#cdb25a'), 0.02); buckle.position.set(0, 0.2, TD * 0.52); body.add(buckle) }
+    const collar = box(Math.min(1.0, TW * 0.5), 0.12, TD * 0.72, trim(shade(PAL.shirt, 0.7)), 0.03); collar.position.y = 1.97; body.add(collar) }
   const neck = new T.Group(); neck.position.y = 2; neck.scale.setScalar(BD.head ?? 1); body.add(neck)
   const faces = {}, headMat = new T.MeshStandardMaterial({ roughness: o.hair?.style === 'bald' ? 0.5 : 0.95, metalness: 0 })   // matte like the body: a sheen on the flat face plate washed the skin out (a bald head keeps a little shine)
   let talkKey = '', blinkOn = false
   const show = () => {
-    const talk = talkKey && (LIPSYNC.has(C.face) || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
-    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn }); headMat.map = faces[k]; headMat.needsUpdate = true
+    const talk = talkKey && (!(o.pixelFace || globalThis.FK_FACEPACK?.pack?.faces?.[C.face]) || LIPSYNC.has(C.face) || globalThis.FK_FACEPACK?.pack?.faces?.[C.face] || (typeof C.face === 'string' && C.face.includes('+') && !/^(ClosedEyes|Blink|HardBlink|squintblink)/.test(C.face))) ? { level: Number(talkKey[0]), shape: talkKey.slice(1) } : null, k = C.face + (talk ? '|' + talkKey : '') + (blinkOn ? '|b' : '')
+    faces[k] ??= faceTexture(skin, C.face, talk, { freckles: o.freckles, lashes: o.lashes, stubble: o.stubble, blink: blinkOn, pixel: o.pixelFace, eyeColor: o.eyeColor, voidEyes: o.voidEyes, brow: o.hair?.color }); headMat.map = faces[k]; headMat.needsUpdate = true
   }
   const head = new T.Mesh(headGeometry(), headMat); head.rotation.y = Math.PI; head.position.y = 0.56; head.castShadow = true; neck.add(head); parts.head = head
   const hairG = buildHair(o.hair); hairG.position.y = 0.56; neck.add(hairG)
@@ -824,7 +865,8 @@ export function Classic(o) {
       if (ON_BODY.includes(kind)) { g.scale.set(TW / 2, 1, TD); body.add(g) } else if (kind === 'bracelet') parts.armL.add(g); else if (IN_HAND.includes(kind)) { g.scale.setScalar(1.5); g.position.set(0, -0.9, 0.5); g.rotation.x = Math.PI / 2; parts.armR.add(g) } else { g.position.y = 0.56; neck.add(g) }
       return g },
     root, parts, name: o.name ?? 'someone', standing: true, airborne: false, allow: [], face: null,
-    setFace(name) { const n = faceFor(C.identity ?? 'classic', name); if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
+    // an identity pair needs faces/catalog.json; without it (make_chars.py's pack) the pair drew the fallback two-dot face, so draw the named face
+    setFace(name) { const FP = globalThis.FK_FACEPACK, id = faceFor(C.identity ?? 'classic', name), n = id === name || (FP?.cat && isPair(id, FP.cat)) ? id : name; if (n !== C.face) { C.face = n; C.emotion = name; show() } },   // v3.8: through the character's face identity (facepair.js): the same face design in every shot
     /** eyes shut for a moment (the acting layer blinks everyone on their own rhythm) */
     blink(on) { if (on !== blinkOn) { blinkOn = on; show() } },
     /**
@@ -858,7 +900,7 @@ export function Classic(o) {
       if (W.bounce) root.position.y += Math.abs(Math.sin(phase)) * W.bounce * root.scale.x },
     idle(t) { const b = Math.sin(t * 1.7 + (o.seed ?? 0)) * 1.4; C.pose({ armL: [b], armR: [-b], head: [0, Math.sin(t * 0.9 + (o.seed ?? 0)) * 4, 0] }) },
   }
-  C.body = o.body ?? 'normal'
+  C.body = o.body ?? 'normal'; C.palette = PAL
   for (const w of o.wear ?? []) C.wear(...[].concat(w))   // wear: ['shades', ['cap', '#d8322c']]
   C.setFace(o.face ?? 'neutral')
   return C

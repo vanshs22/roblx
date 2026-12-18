@@ -1,0 +1,206 @@
+{
+ "ok": false,
+ "shots": 31,
+ "frames_checked": 93,
+ "errors": [
+  {
+   "shot": "b9s2",
+   "frame": 1305,
+   "rule": "exposure",
+   "msg": "mean brightness 16/255 is outside the readable range"
+  }
+ ],
+ "warns": [
+  {
+   "shot": "b2s0",
+   "frame": 311,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 83: too dark for the mood"
+  },
+  {
+   "shot": "b2s1",
+   "frame": 364,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 81: too dark for the mood"
+  },
+  {
+   "shot": "b3s0",
+   "frame": 412,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 36 (band 45-65), p95 70: too dark for the mood"
+  },
+  {
+   "shot": "b4s1",
+   "frame": 596,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 42 (band 45-65), p95 86: too dark for the mood"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 638,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 88: too dark for the mood"
+  },
+  {
+   "shot": "b5s1",
+   "frame": 674,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 41 (band 45-65), p95 85: too dark for the mood"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 711,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 44 (band 45-65), p95 81: too dark for the mood"
+  },
+  {
+   "shot": "b5s3",
+   "frame": 748,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 45 (band 45-65), p95 89: too dark for the mood"
+  },
+  {
+   "shot": "b6s1",
+   "frame": 821,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 75: too dark for the mood"
+  },
+  {
+   "shot": "b7s0",
+   "frame": 903,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 80: too dark for the mood"
+  },
+  {
+   "shot": "b7s1",
+   "frame": 945,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 44 (band 45-65), p95 77: too dark for the mood"
+  },
+  {
+   "shot": "b8s0",
+   "frame": 1032,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 83: too dark for the mood"
+  },
+  {
+   "shot": "b8s1",
+   "frame": 1069,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 42 (band 45-65), p95 80: too dark for the mood"
+  },
+  {
+   "shot": "b8s3",
+   "frame": 1147,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 45 (band 45-65), p95 86: too dark for the mood"
+  },
+  {
+   "shot": "b9s0",
+   "frame": 1190,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 43 (band 45-65), p95 84: too dark for the mood"
+  },
+  {
+   "shot": "b9s1",
+   "frame": 1234,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 40 (band 45-65), p95 78: too dark for the mood"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1283,
+   "rule": "exposure_band",
+   "msg": "golden: mean L* 35 (band 45-65), p95 88: too dark for the mood"
+  },
+  {
+   "shot": "b0s1",
+   "frame": 61,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b0s0: L* 47->40, chroma 21->17 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b0s2",
+   "frame": 105,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b0s1: L* 40->44, chroma 17->25 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b1s0",
+   "frame": 146,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b0s2: L* 44->44, chroma 25->18 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b2s0",
+   "frame": 311,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b1s2: L* 38->52, chroma 18->26 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b3s0",
+   "frame": 412,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b2s1: L* 52->48, chroma 25->17 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b3s1",
+   "frame": 454,
+   "rule": "COLOR_DRIFT",
+   "msg": "gus's face changes colour from b0s2: L* 64->72, chroma 17->20 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s0",
+   "frame": 638,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b4s1: L* 54->68, chroma 20->23 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s2",
+   "frame": 711,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b5s0: L* 68->54, chroma 23->21 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b5s3",
+   "frame": 748,
+   "rule": "COLOR_DRIFT",
+   "msg": "lia's face changes colour from b5s1: L* 51->35, chroma 27->33 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b6s0",
+   "frame": 785,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b5s2: L* 54->64, chroma 21->26 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1283,
+   "rule": "COLOR_DRIFT",
+   "msg": "ben's face changes colour from b9s0: L* 62->43, chroma 22->19 (max 15 %) with no lamp event between"
+  },
+  {
+   "shot": "b9s2",
+   "frame": 1283,
+   "rule": "COLOR_DRIFT",
+   "msg": "lia's face changes colour from b9s1: L* 66->42, chroma 34->25 (max 15 %) with no lamp event between"
+  }
+ ],
+ "sheets": [
+  "critique/preview00.png",
+  "critique/preview10.png",
+  "critique/cuts00.png",
+  "critique/cuts01.png",
+  "critique/cuts02.png",
+  "critique/cuts03.png",
+  "critique/cuts04.png",
+  "critique/shots3-00.png",
+  "critique/shots3-01.png",
+  "critique/shots3-02.png",
+  "critique/shots3-03.png",
+  "critique/shots3-04.png",
+  "critique/shots3-05.png",
+  "critique/shots3-06.png",
+  "critique/shots3-07.png"
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b6s0",
+   "rule": "word_hero_short",
+   "msg": "clock is up for 0.27 s after \"clock\" (min 0.4): too brief to register"
+  },
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"ben\" is spoken but the word plan has no hero row for it (candidate subject: ben): declare what the viewer sees when \"ben\" is said"
+  }
+ ],
+ "rows": [
+  {
+   "word": "chapel",
+   "nth": 1,
+   "subject": "chapel",
+   "kind": "landmark",
+   "t": 2.59,
+   "shot": "b0s2",
+   "lag": -0.05,
+   "min_h": 0.35,
+   "h": 0.44,
+   "status": "ok"
+  },
+  {
+   "word": "chapel",
+   "nth": 2,
+   "subject": "chapel",
+   "kind": "landmark",
+   "t": 7.08,
+   "shot": "b1s1",
+   "lag": -0.04,
+   "min_h": 0.35,
+   "h": 0.43,
+   "status": "ok"
+  },
+  {
+   "word": "lamp",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 13.53,
+   "shot": "b2s2",
+   "lag": -0.07,
+   "min_h": 0.18,
+   "h": 0.27,
+   "status": "ok"
+  },
+  {
+   "word": "dark",
+   "nth": 1,
+   "subject": "lamp4",
+   "kind": "landmark",
+   "t": 13.94,
+   "shot": "b2s2",
+   "lag": -0.47,
+   "min_h": 0.18,
+   "h": 0.27,
+   "status": "ok"
+  },
+  {
+   "word": "door",
+   "nth": 1,
+   "subject": "chapel_door",
+   "kind": "landmark",
+   "t": 15.48,
+   "shot": "b3s0",
+   "lag": -0.22,
+   "min_h": 0.3,
+   "h": 0.37,
+   "status": "ok"
+  },
+  {
+   "word": "girl",
+   "nth": 1,
+   "subject": "shade",
+   "kind": "character",
+   "t": 18.87,
+   "shot": "b4s0",
+   "lag": -0.17,
+   "min_h": 0.4,
+   "h": 0.68,
+   "status": "ok"
+  },
+  {
+   "word": "hoodie",
+   "nth": 1,
+   "subject": "shade",
+   "kind": "character",
+   "t": 20.56,
+   "shot": "b4s2",
+   "lag": -0.06,
+   "min_h": 0.3,
+   "h": 0.39,
+   "status": "ok"
+  },
+  {
+   "word": "eyes",
+   "nth": 1,
+   "subject": "shade",
+   "kind": "character",
+   "t": 21.84,
+   "shot": "b4s3",
+   "lag": -0.04,
+   "min_h": 0.2,
+   "h": 0.23,
+   "status": "ok"
+  },
+  {
+   "word": "clock",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 27.43,
+   "shot": "b6s0",
+   "lag": -0.2,
+   "min_h": 0.18,
+   "h": 0.46,
+   "status": "fail"
+  },
+  {
+   "word": "blue",
+   "nth": 1,
+   "subject": "clock",
+   "kind": "landmark",
+   "t": 28.01,
+   "shot": "b6s1",
+   "lag": -0.31,
+   "min_h": 0.18,
+   "h": 0.37,
+   "status": "ok"
+  }
+ ],
+ "metrics": {
+  "rows": 10,
+  "ok": 9,
+  "undeclared": 1,
+  "skipped": [],
+  "coverage": 0.9
+ }
+}

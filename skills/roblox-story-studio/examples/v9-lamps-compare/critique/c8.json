@@ -1,0 +1,82 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "town: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "FACE_READ",
+   "msg": "pip's head is 9 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b3s1",
+   "rule": "FACE_READ",
+   "msg": "pip's head is 8 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.43 s shot at 0.83 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.47 s shot at 2.30 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.53 s shot at 8.93 s (min 0.8 s): merge it or hold it longer"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 0,
+  "screendir": 0,
+  "face_share": 0.32,
+  "wide_share": 0.18,
+  "rhythm": [
+   0.93,
+   1.58
+  ],
+  "layers": 3,
+  "life": {
+   "town": 3
+  },
+  "detail": {
+   "town": 0
+  },
+  "facing": 0,
+  "face_read": 2,
+  "named": 0,
+  "two_shot": 0,
+  "min_shot": 3,
+  "jump_cut": 0,
+  "time_pressure": 0
+ }
+}

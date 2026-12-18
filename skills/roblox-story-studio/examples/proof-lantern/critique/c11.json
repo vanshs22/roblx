@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [
+   "PRESENCE: no solved camera or no rigs"
+  ],
+  "presence": 0,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 0
+ }
+}

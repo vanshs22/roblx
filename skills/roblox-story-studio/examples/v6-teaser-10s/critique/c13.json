@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "infos": [
+  {
+   "rule": "script_end_card",
+   "msg": "no end card (bible.end_card = {\"text\": \"Part 2 soon\"}): ask for the next part on the last 2 s",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "fragments": 8,
+  "fragment_share": 1,
+  "longest_fragment": 6,
+  "mean_fragment": 3.1,
+  "first_person_share": 0.5,
+  "non_past_share": 0,
+  "hook_s": 0.7,
+  "stages": {
+   "hook": 0,
+   "rule": 1,
+   "cliffhanger": 2
+  },
+  "cliffhanger": true,
+  "part": 1,
+  "end_card": false,
+  "score": 100
+ },
+ "score": 100
+}

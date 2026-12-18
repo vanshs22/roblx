@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "hue azure (221 deg) has no meaning in bible.palette"
+  },
+  {
+   "id": "park_golden",
+   "rule": "SET_LAYOUT",
+   "msg": "park_golden: picnic and wrapper overlap 0.16 x 0.16 m: props pass through each other"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "PALETTE: lia look has no colour (outfit id)",
+   "PALETTE: gus look has no colour (outfit id)"
+  ],
+  "scale": 0,
+  "studs": {
+   "ben": 4.3,
+   "lia": 5,
+   "gus": 6.2
+  },
+  "hues": [
+   {
+    "name": "azure",
+    "deg": 221,
+    "n": 1
+   },
+   {
+    "name": "orange",
+    "deg": 39,
+    "n": 4
+   }
+  ],
+  "sets": {
+   "park_golden": {
+    "place": "park",
+    "props": 38,
+    "engine_gaps": []
+   }
+  }
+ }
+}

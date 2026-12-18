@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "hue orange (35 deg) has no meaning in bible.palette"
+  },
+  {
+   "rule": "PALETTE",
+   "msg": "hue azure (222 deg) has no meaning in bible.palette"
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "scale": 1,
+  "studs": {
+   "kai": 5.7,
+   "zoe": 5.5
+  },
+  "hues": [
+   {
+    "name": "orange",
+    "deg": 35,
+    "n": 1
+   },
+   {
+    "name": "green",
+    "deg": 123,
+    "n": 2
+   },
+   {
+    "name": "azure",
+    "deg": 222,
+    "n": 2
+   }
+  ],
+  "sets": {
+   "school_hall": {
+    "place": "classroom",
+    "props": 24,
+    "engine_gaps": [
+     "whiteboard"
+    ]
+   }
+  }
+ }
+}

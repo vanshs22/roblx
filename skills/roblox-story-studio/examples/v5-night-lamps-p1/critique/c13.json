@@ -1,0 +1,58 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "script_person",
+   "msg": "33 % of sentences are first person (want 35 % or more): the narrator is in the story (\"I ran\", \"my sister\")",
+   "tier": "warn"
+  },
+  {
+   "rule": "script_hook_late",
+   "msg": "the first sentence ends at 5.1 s (aim for 3 s)",
+   "tier": "warn"
+  },
+  {
+   "rule": "script_structure",
+   "msg": "no beat does the \"twist\" job (hook > rule > example > consequence > twist > cliffhanger; beat jobs: hook, rule, cost, consequence, love, want, example, crisis, try, push, turn, twist, payoff, button, cliffhanger, reveal)",
+   "tier": "warn"
+  },
+  {
+   "rule": "script_structure",
+   "msg": "no beat does the \"cliffhanger\" job (hook > rule > example > consequence > twist > cliffhanger; beat jobs: hook, rule, cost, consequence, love, want, example, crisis, try, push, turn, twist, payoff, button, cliffhanger, reveal)",
+   "tier": "warn"
+  },
+  {
+   "rule": "script_order",
+   "msg": "the story beats come out of order (hook@0, rule@1, example@3, consequence@2)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [
+  {
+   "rule": "script_cliffhanger",
+   "msg": "the last line closes the story; a withheld reveal or an open threat gives people a reason to watch the next part (set beat.withheld:true if it is intended)",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "fragments": 16,
+  "fragment_share": 0.75,
+  "longest_fragment": 10,
+  "mean_fragment": 5.4,
+  "first_person_share": 0.33,
+  "non_past_share": 0.25,
+  "hook_s": 5.1,
+  "stages": {
+   "hook": 0,
+   "rule": 1,
+   "consequence": 2,
+   "example": 3
+  },
+  "cliffhanger": false,
+  "part": 1,
+  "end_card": true,
+  "score": 75
+ },
+ "score": 75
+}

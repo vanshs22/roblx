@@ -1,0 +1,27 @@
+# two-storey brick shopfront with a striped canvas awning, 6 x 4 x 7 m (front faces -y, exported Y-up so the front faces +z):
+# brick body, big emissive shop window with mullions, door with glass, red-and-cream awning strips, sign board, upper warm windows with sills, cornice, chimney pots.
+units("m")
+body = box(6.0, 4.0, 6.4) | move(0, 0, 3.2) | bevel(vertical, 0.04, segs=2) | mat("brick_wall", color=(0.52, 0.27, 0.2), roughness=0.9)
+courses = [box(6.02, 4.02, 0.03) | move(0, 0, 0.3 + 0.22 * i) | mat("mortar", color=(0.74, 0.7, 0.62), roughness=0.95) for i in range(28)]
+cornice = box(6.3, 4.3, 0.28) | move(0, 0, 6.5) | bevel(top_rim, 0.03) | mat("shop_trim", color=(0.93, 0.9, 0.82), roughness=0.6)
+pots = [cyl(0.16, 0.5) | move(px, 0.8, 6.9) | mat("chimney_pot", color=(0.6, 0.3, 0.2), roughness=0.8) for px in (-1.8, 0.0, 1.8)]
+# ground floor: big shop window (left) and door (right)
+shopwin = box(2.9, 0.06, 1.9) | move(-1.2, -2.12, 1.65) | mat("shop_glow", color=(1.0, 0.88, 0.58), emissive=(1.0, 0.72, 0.3), roughness=0.15)
+wframe = box(3.2, 0.12, 2.15) | move(-1.2, -2.0, 1.65) | mat("shop_trim", color=(0.2, 0.17, 0.15), roughness=0.5)
+mullions = [box(0.06, 0.1, 1.9) | move(-1.2 + 0.72 * k, -2.07, 1.65) | mat("shop_dark", color=(0.15, 0.12, 0.1), roughness=0.5) for k in (-1, 0, 1)]
+door = box(1.1, 0.1, 2.3) | move(1.9, -2.03, 1.2) | mat("shop_door", color=(0.18, 0.28, 0.24), roughness=0.55)
+doorglass = box(0.7, 0.06, 1.2) | move(1.9, -2.09, 1.55) | mat("shop_glow", color=(1.0, 0.88, 0.58), emissive=(1.0, 0.72, 0.3), roughness=0.15)
+# awning: eight alternating red and cream strips, sloping out from above the window, with a scalloped front edge
+red = [box(0.38, 1.35, 0.05) | move(0, 0.675, 0) | rot(-18, 0, 0) | move(-2.55 + 0.76 * i, -2.55, 2.75) | mat("awn_red", color=(0.72, 0.12, 0.1), roughness=0.8) for i in range(4)]
+cream = [box(0.38, 1.35, 0.05) | move(0, 0.675, 0) | rot(-18, 0, 0) | move(-2.17 + 0.76 * i, -2.55, 2.75) | mat("awn_cream", color=(0.95, 0.92, 0.82), roughness=0.8) for i in range(4)]
+scallop_r = [box(0.38, 0.05, 0.22) | move(-2.55 + 0.76 * i, -3.18, 2.62) | mat("awn_red", color=(0.72, 0.12, 0.1), roughness=0.8) for i in range(4)]
+scallop_c = [box(0.38, 0.05, 0.22) | move(-2.17 + 0.76 * i, -3.18, 2.62) | mat("awn_cream", color=(0.95, 0.92, 0.82), roughness=0.8) for i in range(4)]
+sign = box(3.6, 0.12, 0.7) | move(0, -2.06, 3.7) | bevel(vertical, 0.02) | mat("sign_board", color=(0.12, 0.2, 0.17), roughness=0.5)
+signglow = box(3.0, 0.05, 0.4) | move(0, -2.14, 3.7) | mat("sign_glow", color=(1.0, 0.9, 0.6), emissive=(1.0, 0.75, 0.32), roughness=0.4)
+# upper floor: three warm windows with trim and sills
+upwin = [box(0.9, 0.06, 1.35) | move(ux, -2.03, 5.2) | mat("up_glow", color=(1.0, 0.84, 0.5), emissive=(1.0, 0.66, 0.24), roughness=0.2) for ux in (-1.8, 0.0, 1.8)]
+upfr = [box(1.15, 0.12, 1.6) | move(ux, -2.0, 5.2) | mat("shop_trim", color=(0.93, 0.9, 0.82), roughness=0.6) for ux in (-1.8, 0.0, 1.8)]
+upsill = [box(1.3, 0.3, 0.07) | move(ux, -2.1, 4.45) | mat("shop_trim", color=(0.93, 0.9, 0.82), roughness=0.6) for ux in (-1.8, 0.0, 1.8)]
+curb = box(6.4, 0.9, 0.12) | move(0, -2.45, 0.06) | mat("shop_step", color=(0.55, 0.55, 0.57), roughness=0.95)
+shop = body | add(courses) | add(cornice) | add(pots) | add(wframe) | add(shopwin) | add(mullions) | add(door) | add(doorglass) | add(red) | add(cream) | add(scallop_r) | add(scallop_c) | add(sign) | add(signglow) | add(upfr) | add(upwin) | add(upsill) | add(curb)
+shop

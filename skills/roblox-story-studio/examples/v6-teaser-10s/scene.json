@@ -1,0 +1,362 @@
+{
+ "music": {
+  "mood": "dark"
+ },
+ "worlds": {
+  "town": {
+   "set": "street_night_v3",
+   "mood": "horror",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "rim": 0.4
+  }
+ },
+ "beats": [
+  {
+   "beat": 0,
+   "world": "town",
+   "mood": "horror",
+   "place": {
+    "me": {
+     "at": [
+      -8,
+      -6.6
+     ],
+     "rotY": 0
+    },
+    "juno": {
+     "at": [
+      -6.6,
+      -6.6
+     ],
+     "rotY": 0
+    },
+    "lamplighter": {
+     "at": [
+      24.6,
+      -7.4
+     ],
+     "rotY": -1.57
+    }
+   },
+   "ir": {
+    "loc": "the town street at nine o'clock",
+    "purpose": "hook: the lamplighter under the far lamp, which dies",
+    "chars": "the lamplighter holds his lantern under lamp4; it flickers and goes out"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "lamplighter",
+     "v": "sleepy",
+     "at": "start"
+    },
+    {
+     "act": "arm",
+     "who": "lamplighter",
+     "side": "R",
+     "pose": "hold_out",
+     "at": "start"
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0.6,
+     "at": "t:0.35",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 1,
+     "at": "t:0.6",
+     "dur": 0.1,
+     "sfx": false
+    },
+    {
+     "act": "badge",
+     "label": "Time",
+     "value": "9:00 PM",
+     "at": "start",
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "act": "lamp",
+     "i": 4,
+     "to": 0,
+     "at": "w:die",
+     "dur": 0.25
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:die",
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamp4",
+      "lamplighter"
+     ],
+     "size": "wide",
+     "angle": "low",
+     "at": "start",
+     "purpose": "frame 1: a tall figure in a top hat under the far lamp, holding a lantern",
+     "move": {
+      "kind": "snap",
+      "amount": 0.2,
+      "dur": 0.4
+     },
+     "newPlace": true,
+     "tag": "hook",
+     "foreground": [
+      "me",
+      "juno"
+     ]
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "full",
+     "angle": "ground",
+     "at": "w:first",
+     "purpose": "he looks down the street: the lamp above him flickers",
+     "tag": "dread"
+    },
+    {
+     "subjects": [
+      "lamp4"
+     ],
+     "size": "landmark",
+     "angle": "low",
+     "at": "w:die",
+     "purpose": "the first lamp dies",
+     "insert": true,
+     "anchor": false
+    }
+   ],
+   "peak": true
+  },
+  {
+   "beat": 1,
+   "world": "town",
+   "mood": "horror",
+   "place": {},
+   "ir": {
+    "loc": "the street",
+    "purpose": "rule: each lamp that dies, the lamplighter walks closer to the kids",
+    "chars": "the two kids stand under lamp1 and watch; lamps 3 and 2 die in turn while the lamplighter walks toward them"
+   },
+   "do": [
+    {
+     "act": "face",
+     "who": "me",
+     "v": "worried",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "lookat",
+     "who": "me",
+     "at": "lamp3",
+     "at_t": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "lookat",
+     "who": "juno",
+     "at": "lamp3",
+     "at_t": "start",
+     "dur": 0.4
+    },
+    {
+     "act": "lamp",
+     "i": 3,
+     "to": 0,
+     "at": "w:after",
+     "dur": 0.2
+    },
+    {
+     "act": "lamp",
+     "i": 2,
+     "to": 0,
+     "at": "w:closer",
+     "dur": 0.2
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:closer",
+     "gain": 0.4
+    },
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      14.5,
+      -7.4
+     ],
+     "at": "start",
+     "speed": 3.6
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "medium",
+     "angle": "low",
+     "at": "start",
+     "purpose": "he walks toward the kids under the dying lamps, tall in the dark",
+     "tag": "dread",
+     "move": {
+      "kind": "follow",
+      "amount": 1
+     },
+     "lens": 35
+    },
+    {
+     "subjects": [
+      "me",
+      "juno"
+     ],
+     "size": "wide",
+     "angle": "ground",
+     "at": "w:closer",
+     "purpose": "two small kids on an empty street as the lamps go out",
+     "newPlace": true
+    }
+   ],
+   "peak": false
+  },
+  {
+   "beat": 2,
+   "world": "town",
+   "mood": "horror",
+   "place": {},
+   "ir": {
+    "loc": "under lamp1",
+    "purpose": "cliffhanger: Juno whispers; the lamp above them dies",
+    "chars": "Juno grips my hand and whispers; I freeze"
+   },
+   "do": [
+    {
+     "act": "walk",
+     "who": "lamplighter",
+     "to": [
+      1,
+      -7.4
+     ],
+     "at": "start",
+     "speed": 4.2
+    },
+    {
+     "act": "arm",
+     "who": "juno",
+     "side": "R",
+     "pose": "point",
+     "at": "start"
+    },
+    {
+     "act": "face",
+     "who": "juno",
+     "v": "scared",
+     "at": "start"
+    },
+    {
+     "act": "emote",
+     "kind": "gulp",
+     "who": "me",
+     "at": "w:look"
+    },
+    {
+     "act": "face",
+     "who": "me",
+     "v": "scared",
+     "at": "w:look"
+    },
+    {
+     "act": "lamp",
+     "i": 1,
+     "to": 0,
+     "at": "w:whispered",
+     "dur": 0.2
+    },
+    {
+     "act": "sfx",
+     "kind": "stinger",
+     "at": "w:whispered",
+     "gain": 0.6
+    },
+    {
+     "act": "wash",
+     "at": "w:whispered",
+     "color": [
+      0.9,
+      0.18,
+      0.15
+     ],
+     "alpha": 0.38,
+     "dur": 1.4
+    }
+   ],
+   "shots": [
+    {
+     "subjects": [
+      "juno"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "start",
+     "purpose": "Juno grips his hand, eyes on the dark",
+     "symmetric": true,
+     "tag": "reveal",
+     "crop": true,
+     "lens": 50
+    },
+    {
+     "subjects": [
+      "me"
+     ],
+     "size": "face",
+     "angle": "eye",
+     "at": "w:look",
+     "purpose": "he freezes: he knows what is behind them",
+     "crop": true,
+     "whip": true,
+     "tag": "threat"
+    },
+    {
+     "subjects": [
+      "lamplighter"
+     ],
+     "size": "full",
+     "angle": "low",
+     "at": "w:whispered",
+     "purpose": "the last lamp goes out, the lamplighter looms right behind them",
+     "hold": true,
+     "lens": 35,
+     "insert": true,
+     "anchor": false,
+     "roll": 5,
+     "tag": "dread"
+    }
+   ],
+   "peak": true
+  }
+ ]
+}

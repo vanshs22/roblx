@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "script_person",
+   "msg": "33 % of sentences are first person (want 35 % or more): the narrator is in the story (\"I ran\", \"my sister\")",
+   "tier": "warn"
+  }
+ ],
+ "infos": [
+  {
+   "rule": "script_part_tag",
+   "msg": "no \"Part N\" tag (bible.part = {\"n\": 1}): series Shorts open with it",
+   "tier": "info"
+  },
+  {
+   "rule": "script_end_card",
+   "msg": "no end card (bible.end_card = {\"text\": \"Part 2 soon\"}): ask for the next part on the last 2 s",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "fragments": 7,
+  "fragment_share": 0.71,
+  "longest_fragment": 8,
+  "mean_fragment": 4.9,
+  "first_person_share": 0.33,
+  "non_past_share": 0.25,
+  "hook_s": 1.7,
+  "stages": {
+   "hook": 0,
+   "rule": 1,
+   "example": 2,
+   "consequence": 3,
+   "twist": 4,
+   "cliffhanger": 5
+  },
+  "cliffhanger": true,
+  "part": null,
+  "end_card": false,
+  "score": 95
+ },
+ "score": 95
+}

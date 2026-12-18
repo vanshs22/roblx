@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b3s2",
+   "rule": "ZOOM_UNMOTIVATED",
+   "msg": "snap zoom at 15.90 s with no sfx, flash or emote within 0.3 s (the compiler's own whoosh does not count): put it on a beat",
+   "t": 15.9
+  },
+  {
+   "shot": "b8s3",
+   "rule": "NO_NEXT",
+   "msg": "gus's act list ends at 38.18 s, before the shot ends at 38.97 s, and no hold is declared: give gus a next act or write \"hold\"",
+   "t": 38.18
+  },
+  {
+   "shot": "b9s1",
+   "rule": "NO_NEXT",
+   "msg": "lia's act list ends at 41.27 s, before the shot ends at 41.90 s, and no hold is declared: give lia a next act or write \"hold\"",
+   "t": 41.27
+  },
+  {
+   "shot": "b3s1",
+   "rule": "FACE_UNDIRECTED",
+   "msg": "gus keeps the face smile for 4.8 s from 14.50 s in face/medium shots (limit 4 s): add a face change on a word",
+   "t": 14.5
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 31,
+  "acts": 46
+ }
+}

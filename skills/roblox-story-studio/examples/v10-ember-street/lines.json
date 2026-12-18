@@ -1,0 +1,58 @@
+[
+ {
+  "id": "b0",
+  "job": "hook",
+  "line": "Every dusk, I light the lamps on Ember Street.",
+  "pad": 0.1,
+  "lead": 0.8
+ },
+ {
+  "id": "b1",
+  "job": "rule",
+  "line": "Every single one, all the way down the hill.",
+  "pad": 0.1
+ },
+ {
+  "id": "b2",
+  "job": "want",
+  "line": "At the market, Nana says a lit lamp keeps the night away.",
+  "pad": 0.15
+ },
+ {
+  "id": "b3",
+  "job": "example",
+  "line": "Her bakery stays warm till morning, so I laughed.",
+  "pad": 0.1
+ },
+ {
+  "id": "b4",
+  "job": "consequence",
+  "line": "I thought she was joking.",
+  "pad": 0.25
+ },
+ {
+  "id": "b5",
+  "job": "crisis",
+  "line": "Tonight, I lit them all, and walked home alone.",
+  "pad": 0.15
+ },
+ {
+  "id": "b6",
+  "job": "turn",
+  "line": "Then the last lamp went out.",
+  "pad": 0.2
+ },
+ {
+  "id": "b7",
+  "job": "payoff",
+  "line": "A stranger stood in the dark where it died.",
+  "pad": 0.25
+ },
+ {
+  "id": "b8",
+  "job": "button",
+  "line": "It smiled, and whispered, thank you.",
+  "pad": 0.9,
+  "withheld": true
+ }
+]

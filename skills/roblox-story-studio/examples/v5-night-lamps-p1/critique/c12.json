@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "NO_NEXT",
+   "msg": "lamplighter's act list ends at 0.90 s, before the shot ends at 1.10 s, and no hold is declared: give lamplighter a next act or write \"hold\"",
+   "t": 0.9
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_UNDECIDED",
+   "msg": "3.1 s shot with an auto push and no declared hold: decide the move (camera_moves.json) or write \"hold\": \"<why>\"",
+   "t": 3.1
+  },
+  {
+   "shot": "b2s0",
+   "rule": "MOVE_UNDECIDED",
+   "msg": "2.9 s shot with an auto arc and no declared hold: decide the move (camera_moves.json) or write \"hold\": \"<why>\"",
+   "t": 12.2
+  },
+  {
+   "shot": "b2s2",
+   "rule": "MOVE_UNDECIDED",
+   "msg": "2.6 s shot with an auto arc and no declared hold: decide the move (camera_moves.json) or write \"hold\": \"<why>\"",
+   "t": 16.53
+  },
+  {
+   "shot": "b3s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.87 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 21.5
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.10 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 24.27
+  },
+  {
+   "shot": "b4s2",
+   "rule": "MOVE_TOO_LONG",
+   "msg": "push runs 4.63 s, over 4 s for push_in_slow: cut sooner or split the move",
+   "t": 27.27
+  },
+  {
+   "shot": "b5s0",
+   "rule": "NO_NEXT",
+   "msg": "juno's act list ends at 26.93 s, before the shot ends at 33.63 s, and no hold is declared: give juno a next act or write \"hold\"",
+   "t": 31.9
+  },
+  {
+   "shot": "b0s2",
+   "rule": "BODY_FROZEN",
+   "msg": "juno holds one pose (stand|down|down|standing) with no gesture for 10.3 s from 4.75 s while speaking or listening (limit 3 s): add an emote, a shift, a look",
+   "t": 4.75
+  },
+  {
+   "shot": "b1s1",
+   "rule": "BODY_FROZEN",
+   "msg": "me holds one pose (stand|down|down|standing) with no gesture for 7.0 s from 8.25 s while speaking or listening (limit 3 s): add an emote, a shift, a look",
+   "t": 8.25
+  },
+  {
+   "shot": "b4s1",
+   "rule": "BODY_FROZEN",
+   "msg": "me holds one pose (sit|shrug|shrug|sitting) with no gesture for 3.3 s from 26.50 s while speaking or listening (limit 3 s): add an emote, a shift, a look",
+   "t": 26.5
+  },
+  {
+   "shot": "b4s2",
+   "rule": "FACE_UNDIRECTED",
+   "msg": "me keeps the face sad for 4.5 s from 27.50 s in face/medium shots (limit 4 s): add a face change on a word",
+   "t": 27.5
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 18,
+  "acts": 23
+ }
+}

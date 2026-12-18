@@ -1,0 +1,485 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+22",
+ "duration": 29.76,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "Every night, Juno and I watched our clock strike twelve. Never thirteen.",
+   "start": 0,
+   "end": 5.34,
+   "words": [
+    {
+     "word": "Every",
+     "start": 1.1,
+     "end": 1.366
+    },
+    {
+     "word": "night",
+     "start": 1.377,
+     "end": 1.663
+    },
+    {
+     "word": "Juno",
+     "start": 1.766,
+     "end": 2.217
+    },
+    {
+     "word": "and",
+     "start": 2.237,
+     "end": 2.422
+    },
+    {
+     "word": "I",
+     "start": 2.442,
+     "end": 2.504
+    },
+    {
+     "word": "watched",
+     "start": 2.514,
+     "end": 2.801
+    },
+    {
+     "word": "our",
+     "start": 2.811,
+     "end": 2.914
+    },
+    {
+     "word": "clock",
+     "start": 2.924,
+     "end": 3.17
+    },
+    {
+     "word": "strike",
+     "start": 3.18,
+     "end": 3.426
+    },
+    {
+     "word": "twelve",
+     "start": 3.436,
+     "end": 3.877
+    },
+    {
+     "word": "Never",
+     "start": 4.165,
+     "end": 4.493
+    },
+    {
+     "word": "thirteen",
+     "start": 4.503,
+     "end": 5.036
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "Last night, it struck thirteen.",
+   "start": 5.8,
+   "end": 7.82,
+   "words": [
+    {
+     "word": "Last",
+     "start": 5.9,
+     "end": 6.218
+    },
+    {
+     "word": "night",
+     "start": 6.228,
+     "end": 6.484
+    },
+    {
+     "word": "it",
+     "start": 6.648,
+     "end": 6.73
+    },
+    {
+     "word": "struck",
+     "start": 6.74,
+     "end": 6.996
+    },
+    {
+     "word": "thirteen",
+     "start": 7.007,
+     "end": 7.509
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "Every lamp went dark, and I had to get Juno home.",
+   "start": 8.23,
+   "end": 10.89,
+   "words": [
+    {
+     "word": "Every",
+     "start": 8.33,
+     "end": 8.617
+    },
+    {
+     "word": "lamp",
+     "start": 8.627,
+     "end": 8.873
+    },
+    {
+     "word": "went",
+     "start": 8.883,
+     "end": 9.016
+    },
+    {
+     "word": "dark",
+     "start": 9.027,
+     "end": 9.293
+    },
+    {
+     "word": "and",
+     "start": 9.385,
+     "end": 9.478
+    },
+    {
+     "word": "I",
+     "start": 9.488,
+     "end": 9.549
+    },
+    {
+     "word": "had",
+     "start": 9.559,
+     "end": 9.713
+    },
+    {
+     "word": "to",
+     "start": 9.723,
+     "end": 9.775
+    },
+    {
+     "word": "get",
+     "start": 9.785,
+     "end": 9.918
+    },
+    {
+     "word": "Juno",
+     "start": 9.928,
+     "end": 10.195
+    },
+    {
+     "word": "home",
+     "start": 10.205,
+     "end": 10.594
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "b3",
+   "text": "Then the chapel door creaked open. Nobody ever opened that door.",
+   "start": 11.25,
+   "end": 15.02,
+   "words": [
+    {
+     "word": "Then",
+     "start": 11.35,
+     "end": 11.565
+    },
+    {
+     "word": "the",
+     "start": 11.575,
+     "end": 11.657
+    },
+    {
+     "word": "chapel",
+     "start": 11.668,
+     "end": 12.026
+    },
+    {
+     "word": "door",
+     "start": 12.036,
+     "end": 12.282
+    },
+    {
+     "word": "creaked",
+     "start": 12.293,
+     "end": 12.559
+    },
+    {
+     "word": "open",
+     "start": 12.569,
+     "end": 12.948
+    },
+    {
+     "word": "Nobody",
+     "start": 13.236,
+     "end": 13.749
+    },
+    {
+     "word": "ever",
+     "start": 13.769,
+     "end": 14.015
+    },
+    {
+     "word": "opened",
+     "start": 14.025,
+     "end": 14.241
+    },
+    {
+     "word": "that",
+     "start": 14.251,
+     "end": 14.374
+    },
+    {
+     "word": "door",
+     "start": 14.384,
+     "end": 14.702
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "b4",
+   "text": "A boy stood in the doorway, wearing my yellow hoodie. His eyes were black.",
+   "start": 15.43,
+   "end": 19.39,
+   "words": [
+    {
+     "word": "A",
+     "start": 15.53,
+     "end": 15.673
+    },
+    {
+     "word": "boy",
+     "start": 15.684,
+     "end": 15.848
+    },
+    {
+     "word": "stood",
+     "start": 15.858,
+     "end": 16.094
+    },
+    {
+     "word": "in",
+     "start": 16.104,
+     "end": 16.155
+    },
+    {
+     "word": "the",
+     "start": 16.165,
+     "end": 16.237
+    },
+    {
+     "word": "doorway",
+     "start": 16.247,
+     "end": 16.616
+    },
+    {
+     "word": "wearing",
+     "start": 16.719,
+     "end": 16.954
+    },
+    {
+     "word": "my",
+     "start": 16.964,
+     "end": 17.057
+    },
+    {
+     "word": "yellow",
+     "start": 17.067,
+     "end": 17.374
+    },
+    {
+     "word": "hoodie",
+     "start": 17.384,
+     "end": 17.723
+    },
+    {
+     "word": "His",
+     "start": 18.011,
+     "end": 18.257
+    },
+    {
+     "word": "eyes",
+     "start": 18.267,
+     "end": 18.574
+    },
+    {
+     "word": "were",
+     "start": 18.584,
+     "end": 18.687
+    },
+    {
+     "word": "black",
+     "start": 18.697,
+     "end": 19.097
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "b5",
+   "text": "He had my face. He smiled at me, and pointed up at the clock.",
+   "start": 19.75,
+   "end": 23.4,
+   "words": [
+    {
+     "word": "He",
+     "start": 19.85,
+     "end": 20.014
+    },
+    {
+     "word": "had",
+     "start": 20.024,
+     "end": 20.157
+    },
+    {
+     "word": "my",
+     "start": 20.168,
+     "end": 20.28
+    },
+    {
+     "word": "face",
+     "start": 20.291,
+     "end": 20.721
+    },
+    {
+     "word": "He",
+     "start": 21.009,
+     "end": 21.163
+    },
+    {
+     "word": "smiled",
+     "start": 21.173,
+     "end": 21.614
+    },
+    {
+     "word": "at",
+     "start": 21.624,
+     "end": 21.685
+    },
+    {
+     "word": "me",
+     "start": 21.695,
+     "end": 21.88
+    },
+    {
+     "word": "and",
+     "start": 21.962,
+     "end": 22.126
+    },
+    {
+     "word": "pointed",
+     "start": 22.146,
+     "end": 22.464
+    },
+    {
+     "word": "up",
+     "start": 22.474,
+     "end": 22.587
+    },
+    {
+     "word": "at",
+     "start": 22.597,
+     "end": 22.648
+    },
+    {
+     "word": "the",
+     "start": 22.659,
+     "end": 22.73
+    },
+    {
+     "word": "clock",
+     "start": 22.741,
+     "end": 23.099
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "b6",
+   "text": "The clock turned red. The boy took a step, then another. Don't look up, Juno whispered.",
+   "start": 23.76,
+   "end": 28.7,
+   "words": [
+    {
+     "word": "The",
+     "start": 23.86,
+     "end": 23.993
+    },
+    {
+     "word": "clock",
+     "start": 24.003,
+     "end": 24.301
+    },
+    {
+     "word": "turned",
+     "start": 24.311,
+     "end": 24.526
+    },
+    {
+     "word": "red",
+     "start": 24.536,
+     "end": 24.864
+    },
+    {
+     "word": "The",
+     "start": 25.152,
+     "end": 25.296
+    },
+    {
+     "word": "boy",
+     "start": 25.306,
+     "end": 25.449
+    },
+    {
+     "word": "took",
+     "start": 25.46,
+     "end": 25.623
+    },
+    {
+     "word": "a",
+     "start": 25.634,
+     "end": 25.685
+    },
+    {
+     "word": "step",
+     "start": 25.695,
+     "end": 26.044
+    },
+    {
+     "word": "then",
+     "start": 26.197,
+     "end": 26.3
+    },
+    {
+     "word": "another",
+     "start": 26.31,
+     "end": 26.669
+    },
+    {
+     "word": "Don't",
+     "start": 26.966,
+     "end": 27.181
+    },
+    {
+     "word": "look",
+     "start": 27.191,
+     "end": 27.324
+    },
+    {
+     "word": "up",
+     "start": 27.335,
+     "end": 27.498
+    },
+    {
+     "word": "Juno",
+     "start": 27.611,
+     "end": 27.919
+    },
+    {
+     "word": "whispered",
+     "start": 27.929,
+     "end": 28.41
+    }
+   ]
+  }
+ ]
+}

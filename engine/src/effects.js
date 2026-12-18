@@ -35,6 +35,18 @@ export function burst(e, t, originAt) {
   }
   return out;
 }
+
+// ---------- embers: sparks that rise from flames and drift, looping for the whole effect (a moving effect in every long shot).
+// e: {kind:'embers', t0, t1, centre:[x,y,z], half:[hx,hy,hz], count (<=200), rise? (m/s), life? (s), size? (m), seed?, color?}
+export function embers(e, t) {
+  if (t < e.t0 || t > e.t1) return [];
+  const n = Math.min(200, e.count ?? 80), life = e.life ?? 3.2, rise = e.rise ?? 0.9, [hx, hy, hz] = e.half, seed = e.seed || 0, out = [], fade = env(e, t, 0.5, 0.5);
+  for (let i = 0; i < n; i++) {
+    const ph = (((t - e.t0) / life + h01(i, seed + 11)) % 1 + 1) % 1, x = (h01(i, seed + 1) - 0.5) * 2 * hx + 0.35 * Math.sin(t * 1.7 + i) + 0.4 * ph, z = (h01(i, seed + 2) - 0.5) * 2 * hz + 0.3 * Math.cos(t * 1.3 + i * 0.7);
+    out.push({ p: [e.centre[0] + x, e.centre[1] - hy + rise * life * ph * (0.6 + 0.8 * h01(i, seed + 3)), e.centre[2] + z], size: (e.size ?? 0.07) * (0.6 + 0.8 * h01(i, seed + 4)) * (1 - 0.5 * ph), alpha: Math.min(1, ph * 6) * (1 - ph) * 1.4 * fade, color: e.color ?? (h01(i, seed + 5) > 0.35 ? 0xffa43a : 0xffd27a), kind: 'ember' });
+  }
+  return out;
+}
 // ---------- trail behind a moving thing (rocket): particles born along the path, then drift down and fade
 export function trail(e, t, originAt) {
   const out = [], n = e.count ?? 30, life = e.life ?? 0.7;

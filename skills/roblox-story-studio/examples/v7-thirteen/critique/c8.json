@@ -1,0 +1,133 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-boy line (b4s3 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-boy line (b5s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s4",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "FACING",
+   "msg": "me is 173 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "FACE_READ",
+   "msg": "me's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b6s3",
+   "rule": "FACE_READ",
+   "msg": "boy's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b6s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "button: payoff shows only one of the two (boy, juno) per shot: add a shot with both"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.53 s shot at 2.87 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.73 s shot at 11.27 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.77 s shot at 13.20 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.77 s shot at 15.43 s (min 0.8 s): merge it or hold it longer"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 2,
+  "screendir": 0,
+  "face_share": 0.32,
+  "wide_share": 0.35,
+  "rhythm": [
+   1.23,
+   1.4
+  ],
+  "layers": 9,
+  "life": {
+   "town": 3
+  },
+  "detail": {
+   "town": 1
+  },
+  "facing": 1,
+  "face_read": 2,
+  "named": 0,
+  "two_shot": 1,
+  "min_shot": 4,
+  "jump_cut": 0,
+  "time_pressure": 0
+ }
+}

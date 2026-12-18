@@ -1,5 +1,6 @@
 // C3 Storyboard critic: geometry only, runs on the compiled timeline before any pixel is rendered. Independent of the solver.
-import { makeBoxes } from '../src/boxes.js'; import { sampleCamera } from '../src/timeline.js';
+import { makeBoxes } from '../src/boxes.js'; import { sampleCamera, MAX_ROLL_DEG } from '../src/timeline.js';
+import { readNeed, NO_READ_TAGS } from './rules.mjs';
 import { camFrame, screenBox, corners, requiredBox, SAFE, BAND, occluded, insideGeometry, faceLimit, overlapFraction, bodyClear } from '../src/camera.js';
 const R2D = 180 / Math.PI;
 export function c3(tl, set = {}) {
@@ -9,10 +10,12 @@ export function c3(tl, set = {}) {
     const I = shot.intent, size = I.size || 'medium', fg = new Set(I.foreground || []); let last = null, nChar = 0;
     for (let f = shot.f0; f <= shot.f1; f++) {
       const k = sampleCamera(tl, f / tl.fps); if (!k.pos) { E(shot, f, 'camera', 'no camera key'); break; }
-      const c = camFrame(k.pos, k.target, k.fov), boxes = B.at(f);
+      const c = camFrame(k.pos, k.target, k.fov, k.roll), boxes = B.at(f);
       if (Object.values(boxes).some(e => !e.landmark && (q => q.valid && q.x1 > -1 && q.x0 < 1 && q.y1 > -1 && q.y0 < 1)(screenBox(c, corners(e.full))))) nChar++;
-      if (Math.abs(c.r[1]) > 1e-6) E(shot, f, 'roll', `camera rolls (right vector y = ${c.r[1].toExponential(1)})`);
+      // roll is allowed only when the shot declares intent.roll (a dutch tilt), and never above MAX_ROLL_DEG: a tilt nobody asked for, or a runaway one, is a bug
+      { const deg = Math.abs(k.roll || 0) * R2D, declared = Math.abs(I.roll || 0); if (deg > declared + 1e-6) E(shot, f, 'roll', `camera rolls ${deg.toFixed(1)} deg but the shot declares ${declared}`); if (declared > MAX_ROLL_DEG) E(shot, f, 'roll', `roll ${declared} deg is above the ${MAX_ROLL_DEG} deg limit`); }
       const pitch = Math.asin(c.f[1]) * R2D;
+      const pf = last && last.feet;   // feet of the previous frame (last is replaced below; the teleport check below used to compare a frame with itself and never fired)
       if (last) {   // speed and acceleration limits between consecutive frames
         const dpos = Math.hypot(k.pos[0] - last.k.pos[0], k.pos[1] - last.k.pos[1], k.pos[2] - last.k.pos[2]) * tl.fps, dp = Math.abs(pitch - last.pitch) * tl.fps, dfov = Math.abs(k.fov - last.k.fov) * tl.fps;
         if (dp > 20 + 1e-6 && I.move?.kind !== 'grow') E(shot, f, 'pitch_speed', `pitch changes ${dp.toFixed(0)} deg/s (limit 20)`);
@@ -23,10 +26,14 @@ export function c3(tl, set = {}) {
       } else last = { k, pitch };
       last.feet = Object.fromEntries(Object.entries(boxes).map(([i, e]) => [i, e.feet]));
       const g = insideGeometry(set, k.pos); if (g) E(shot, f, 'inside_geometry', `camera is inside ${g.id}`);
-      if (last && last.feet) for (const [id, e] of Object.entries(boxes)) { const a = last.feet[id]; if (a && Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps > 7) E(shot, f, 'teleport', `${id} moves ${(Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]) * tl.fps).toFixed(1)} m/s (more than a sprint): missing position key?`); }
-      if (!I.subjects.some(id => !boxes[id] || boxes[id].landmark || id === "statue") && I.move?.kind !== 'grow') {   // the biggest person in the shot must read: 30 % of the frame height, wide shots 12 % (a portrait frame is narrow: two people side by side need to stand under 1 m apart)
-        const minH = size === 'wide' ? 0.1 : 0.25, hs = I.subjects.filter(id => boxes[id]).map(id => { const q = screenBox(c, corners(boxes[id].full)); return (q.y1 - q.y0) / 2; }), best = Math.max(...hs);
-        if (hs.length && best < minH) E(shot, f, 'too_small', `the biggest character is only ${(best * 100).toFixed(0)} % of the frame height (minimum ${minH * 100} %): put the characters closer together or use fewer`); }
+      if (pf) for (const [id, e] of Object.entries(boxes)) { const a = pf[id]; if (!a) continue; const dm = Math.hypot(e.feet[0] - a[0], e.feet[2] - a[2]), v = dm * tl.fps;
+        if (dm > 1.0) E(shot, f, 'teleport', `${id} jumps ${dm.toFixed(1)} m in one frame (${v.toFixed(0)} m/s): missing position key?`);   // nothing moves 1 m in 1/30 s: always wrong
+        else if (v > 7 && dm >= 0.15 && !warns.some(w => w.shot === shot.id && w.rule === 'pop')) W(shot, 'pop', `${id} steps ${(dm * 100).toFixed(0)} cm in one frame (${v.toFixed(1)} m/s, a sprint is 7): the end of a walk or a stance change snaps to its spot`); }
+      if (!I.subjects.some(id => !boxes[id] || boxes[id].landmark || id === "statue") && I.move?.kind !== 'grow' && !I.scale) {   // scale:true (a scale-reference shot: a whale in an empty sea) is exempt. The biggest person in the shot must read: 30 % of the frame height, wide shots 12 % (a portrait frame is narrow: two people side by side need to stand under 1 m apart)
+        // A wide shot exists to show the place, so people in it are small on purpose (the references open on a street with a clock tower and specks of people).
+        // Wide/landmark/establish/reveal/dread shots: a WARN under 4 % (a character you cannot find at all); every other shot: an ERROR under 25 %.
+        const wideLike = size === 'wide' || size === 'landmark' || ['establish', 'reveal', 'dread'].includes(shot.tag), minH = wideLike ? 0.04 : 0.25, hs = I.subjects.filter(id => boxes[id]).map(id => { const q = screenBox(c, corners(boxes[id].full)); return (q.y1 - q.y0) / 2; }), best = Math.max(...hs);
+        if (hs.length && best < minH) { const msg = `the biggest character is only ${(best * 100).toFixed(1)} % of the frame height (minimum ${minH * 100} %): put the characters closer together or use fewer`; if (wideLike) { if (!warns.some(w => w.shot === shot.id && w.rule === 'too_small')) W(shot, 'too_small', msg); } else E(shot, f, 'too_small', msg); } }
       for (const [id, e] of Object.entries(boxes)) {
         const subject = I.subjects.includes(id);
         if (subject) {
@@ -56,8 +63,9 @@ export function c3(tl, set = {}) {
     if (I.line) { const key = I.line.slice().sort().join('|'), b = B.at(shot.f0), a = b[I.line[0]].feet, z = b[I.line[1]].feet, k = sampleCamera(tl, shot.f0 / tl.fps);
       const s = Math.sign((z[0] - a[0]) * (k.pos[2] - a[2]) - (z[2] - a[2]) * (k.pos[0] - a[0])); if (sideOf[key] && sideOf[key].s !== s && sideOf[key].scene === (shot.scene || 0)) E(shot, shot.f0, 'line_180', `camera crosses the ${I.line.join('-')} line (shot ${sideOf[key].shot} was on the other side)`); else sideOf[key] ??= { s, shot: shot.id, scene: shot.scene || 0 }; }
     // duration vs read time
-    const dur = (shot.f1 - shot.f0 + 1) / tl.fps, need = 0.5 + 0.35 * (I.elements ?? I.subjects.length) + (I.newPlace ? 1 : 0);
-    if (dur < Math.min(need, 6) - 0.3 && !I.reaction) W(shot, 'read_time', `${dur.toFixed(1)} s is short for ${I.elements ?? I.subjects.length} new element(s) (reading takes about ${need.toFixed(1)} s)`);
+    // read time: the same formula C1 uses (rules.mjs). The pace profile sets how patient the audience is; reaction, hook, insert and button shots are not judged on it.
+    const dur = (shot.f1 - shot.f0 + 1) / tl.fps, need = readNeed(I, tl.pace === 'reel_short' ? 0.85 : 1);
+    if (dur < Math.min(need, 6) - 0.3 && !I.reaction && !NO_READ_TAGS.has(shot.tag) && !I.insert) W(shot, 'read_time', `${dur.toFixed(1)} s is short for ${I.elements ?? I.subjects.length} new element(s) (reading takes about ${need.toFixed(1)} s)`);
     if (prev && I.line && prev.intent.line && prev.intent.size === size && I.subjects.join() === prev.intent.subjects.join() && I.angle === prev.intent.angle && !I.move) W(shot, 'jump_cut', 'same subjects, size and angle as the previous shot: change the size or angle, or merge');
     prev = shot;
   }
@@ -67,7 +75,7 @@ export function c3(tl, set = {}) {
     for (let i = 0; i + 1 < keys.length; i++) { const a = keys[i], b = keys[i + 1]; if (b.t - a.t < 1.5 || a.e === 'hold') continue; const d = Array.isArray(a.v) ? Math.hypot(...a.v.map((x, k) => x - b.v[k])) : Math.abs(a.v - b.v); if (d > (name.endsWith('.scale') ? 0.2 : 0.35) && !name.endsWith('.lift')) errors.push({ shot: 'timeline', frame: Math.round(a.t * tl.fps), rule: 'slow_drift', msg: `${name} changes by ${d.toFixed(2)} over ${(b.t - a.t).toFixed(1)} s with a smooth ease (t=${a.t.toFixed(1)}..${b.t.toFixed(1)}): make it a planned gesture or hold the value` }); } }
   // captions must not sit on any face: every caption is checked against every head that is in frame at its middle
   for (const cap of (tl.hud || []).filter(h => h.kind === 'caption')) {
-    const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);
+    const f = Math.min(Math.round(((cap.t0 + cap.t1) / 2) * tl.fps), tl.shots.at(-1).f1), c = camFrame(...(k => [k.pos, k.target, k.fov, k.roll])(sampleCamera(tl, f / tl.fps))), boxes = B.at(f), yc = 1 - 2 * (cap.y ?? 0.70), shot = tl.shots.find(s => f >= s.f0 && f <= s.f1);
     for (const [id, e] of Object.entries(boxes)) { if (e.landmark) continue; const hb = screenBox(c, corners(e.head)); if (!hb.valid) continue; if (hb.x1 < -1 || hb.x0 > 1) continue; if (hb.y1 > yc - 0.09 && hb.y0 < yc + 0.09 && hb.y1 > -1 && hb.y0 < 1) errors.push({ shot: shot?.id, frame: f, rule: 'caption_on_face', msg: `caption "${cap.text}" at y=${cap.y ?? 0.7} sits on ${id}'s head` }); }
   }
   return { ok: errors.length === 0, errors, warns, shots: tl.shots.length, frames: tl.shots.reduce((n, s) => n + s.f1 - s.f0 + 1, 0) };

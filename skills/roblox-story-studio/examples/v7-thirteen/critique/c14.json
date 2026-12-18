@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b1s1",
+   "rule": "line_180",
+   "msg": "juno and me swap screen sides between b0s1 and b1s1 (the camera crossed the line)",
+   "tier": "warn"
+  }
+ ],
+ "infos": [
+  {
+   "rule": "library",
+   "msg": "1 one-point, 0 beat-timed pushes, 0 dutch, 0 whips",
+   "tier": "info"
+  }
+ ],
+ "metrics": {
+  "variety": 100,
+  "sizes": 4,
+  "angles": 4,
+  "moves": 3,
+  "repeat_share": 0,
+  "line_pairs": 4,
+  "line_flips": 1,
+  "line": 0,
+  "dutch": 0,
+  "whips": 0,
+  "one_point": 1,
+  "beat_pushes": 0,
+  "score": 50
+ },
+ "score": 50
+}

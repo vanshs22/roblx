@@ -1,0 +1,130 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "PALETTE",
+   "msg": "6 hues (cyan, azure, blue, violet, red, orange; max 5): drop or merge colours"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 2.36 x 4.72 m: props pass through each other"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 2.45 x 5.68 m: props pass through each other"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 2.16 x 5.64 m: props pass through each other"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 1.98 x 3.54 m: props pass through each other"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 2.12 x 5.63 m: props pass through each other"
+  },
+  {
+   "id": "lamp_row",
+   "rule": "SET_LAYOUT",
+   "msg": "lamp_row: house_a and tree overlap 2.47 x 5.68 m: props pass through each other"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: bench and stall overlap 0.40 x 0.60 m: props pass through each other"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: crate and bl_house1 overlap 0.80 x 0.25 m: props pass through each other"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: crate and bl_house1 overlap 0.60 x 0.15 m: props pass through each other"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: bench_g1 and bl_stall overlap 0.30 x 0.67 m: props pass through each other"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: car blocks door at [5.749995966544394, -1.3800006634028] (keep 0.75 m clear)"
+  },
+  {
+   "id": "street_blender",
+   "rule": "SET_LAYOUT",
+   "msg": "street_blender: car blocks car_door at [5.75, -1.38] (keep 0.75 m clear)"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "NOUNS: bible has no nouns",
+   "SET_COMPLETE: lamp_row has no place type (give scene.worlds.row1.place)"
+  ],
+  "scale": 0,
+  "studs": {
+   "pip": 5,
+   "nana": 5.5,
+   "shade": 5
+  },
+  "hues": [
+   {
+    "name": "cyan",
+    "deg": 176,
+    "n": 2
+   },
+   {
+    "name": "azure",
+    "deg": 218,
+    "n": 8
+   },
+   {
+    "name": "blue",
+    "deg": 235,
+    "n": 2
+   },
+   {
+    "name": "violet",
+    "deg": 273,
+    "n": 3
+   },
+   {
+    "name": "red",
+    "deg": 15,
+    "n": 3
+   },
+   {
+    "name": "orange",
+    "deg": 40,
+    "n": 3
+   }
+  ],
+  "sets": {
+   "street_blender": {
+    "place": "street",
+    "props": 38,
+    "engine_gaps": []
+   },
+   "bakery_in": {
+    "place": "bakery",
+    "props": 12,
+    "engine_gaps": [
+     "register",
+     "pastry_case",
+     "door"
+    ]
+   }
+  }
+ }
+}

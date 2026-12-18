@@ -1,0 +1,159 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+32",
+ "duration": 10.74,
+ "lines": [
+  {
+   "index": 0,
+   "id": "b0",
+   "text": "Nine o'clock. I watched the first lamp die.",
+   "start": 0,
+   "end": 2.69,
+   "words": [
+    {
+     "word": "Nine",
+     "start": 0.1,
+     "end": 0.337
+    },
+    {
+     "word": "o'clock",
+     "start": 0.346,
+     "end": 0.725
+    },
+    {
+     "word": "I",
+     "start": 0.988,
+     "end": 1.177
+    },
+    {
+     "word": "watched",
+     "start": 1.186,
+     "end": 1.48
+    },
+    {
+     "word": "the",
+     "start": 1.489,
+     "end": 1.575
+    },
+    {
+     "word": "first",
+     "start": 1.584,
+     "end": 1.887
+    },
+    {
+     "word": "lamp",
+     "start": 1.897,
+     "end": 2.105
+    },
+    {
+     "word": "die",
+     "start": 2.114,
+     "end": 2.398
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "b1",
+   "text": "I counted. Lamp after lamp, he came closer.",
+   "start": 3.15,
+   "end": 6.17,
+   "words": [
+    {
+     "word": "I",
+     "start": 3.25,
+     "end": 3.411
+    },
+    {
+     "word": "counted",
+     "start": 3.42,
+     "end": 3.828
+    },
+    {
+     "word": "Lamp",
+     "start": 4.09,
+     "end": 4.336
+    },
+    {
+     "word": "after",
+     "start": 4.346,
+     "end": 4.583
+    },
+    {
+     "word": "lamp",
+     "start": 4.592,
+     "end": 4.886
+    },
+    {
+     "word": "he",
+     "start": 5.084,
+     "end": 5.198
+    },
+    {
+     "word": "came",
+     "start": 5.208,
+     "end": 5.435
+    },
+    {
+     "word": "closer",
+     "start": 5.444,
+     "end": 5.889
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "b2",
+   "text": "Juno gripped my hand. Don't look back, she whispered.",
+   "start": 6.58,
+   "end": 9.68,
+   "words": [
+    {
+     "word": "Juno",
+     "start": 6.68,
+     "end": 7.087
+    },
+    {
+     "word": "gripped",
+     "start": 7.097,
+     "end": 7.324
+    },
+    {
+     "word": "my",
+     "start": 7.333,
+     "end": 7.438
+    },
+    {
+     "word": "hand",
+     "start": 7.447,
+     "end": 7.883
+    },
+    {
+     "word": "Don't",
+     "start": 8.145,
+     "end": 8.335
+    },
+    {
+     "word": "look",
+     "start": 8.344,
+     "end": 8.477
+    },
+    {
+     "word": "back",
+     "start": 8.486,
+     "end": 8.732
+    },
+    {
+     "word": "she",
+     "start": 8.799,
+     "end": 8.931
+    },
+    {
+     "word": "whispered",
+     "start": 8.941,
+     "end": 9.386
+    }
+   ]
+  }
+ ]
+}

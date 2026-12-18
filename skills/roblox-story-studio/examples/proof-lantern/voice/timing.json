@@ -1,0 +1,771 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 49.27,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "In this town, every window keeps a lantern lit until the whole family is home.",
+   "start": 0,
+   "end": 5.18,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.1,
+     "end": 0.297
+    },
+    {
+     "word": "this",
+     "start": 0.308,
+     "end": 0.505
+    },
+    {
+     "word": "town",
+     "start": 0.517,
+     "end": 0.922
+    },
+    {
+     "word": "every",
+     "start": 1.327,
+     "end": 1.605
+    },
+    {
+     "word": "window",
+     "start": 1.616,
+     "end": 2.01
+    },
+    {
+     "word": "keeps",
+     "start": 2.021,
+     "end": 2.322
+    },
+    {
+     "word": "a",
+     "start": 2.334,
+     "end": 2.392
+    },
+    {
+     "word": "lantern",
+     "start": 2.403,
+     "end": 2.924
+    },
+    {
+     "word": "lit",
+     "start": 2.936,
+     "end": 3.156
+    },
+    {
+     "word": "until",
+     "start": 3.271,
+     "end": 3.503
+    },
+    {
+     "word": "the",
+     "start": 3.514,
+     "end": 3.595
+    },
+    {
+     "word": "whole",
+     "start": 3.607,
+     "end": 3.873
+    },
+    {
+     "word": "family",
+     "start": 3.885,
+     "end": 4.313
+    },
+    {
+     "word": "is",
+     "start": 4.325,
+     "end": 4.417
+    },
+    {
+     "word": "home",
+     "start": 4.429,
+     "end": 4.845
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "The lamp keeper fills one lantern for each family, and only before dark.",
+   "start": 5.94,
+   "end": 10.84,
+   "words": [
+    {
+     "word": "The",
+     "start": 6.04,
+     "end": 6.225
+    },
+    {
+     "word": "lamp",
+     "start": 6.237,
+     "end": 6.503
+    },
+    {
+     "word": "keeper",
+     "start": 6.515,
+     "end": 6.862
+    },
+    {
+     "word": "fills",
+     "start": 6.873,
+     "end": 7.244
+    },
+    {
+     "word": "one",
+     "start": 7.255,
+     "end": 7.521
+    },
+    {
+     "word": "lantern",
+     "start": 7.533,
+     "end": 7.984
+    },
+    {
+     "word": "for",
+     "start": 7.996,
+     "end": 8.135
+    },
+    {
+     "word": "each",
+     "start": 8.158,
+     "end": 8.366
+    },
+    {
+     "word": "family",
+     "start": 8.378,
+     "end": 8.887
+    },
+    {
+     "word": "and",
+     "start": 9.107,
+     "end": 9.281
+    },
+    {
+     "word": "only",
+     "start": 9.362,
+     "end": 9.651
+    },
+    {
+     "word": "before",
+     "start": 9.663,
+     "end": 9.998
+    },
+    {
+     "word": "dark",
+     "start": 10.01,
+     "end": 10.484
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "want",
+   "text": "Ours was the last one, and our house is at the far end of the street.",
+   "start": 11.5,
+   "end": 15.63,
+   "words": [
+    {
+     "word": "Ours",
+     "start": 11.6,
+     "end": 11.901
+    },
+    {
+     "word": "was",
+     "start": 11.912,
+     "end": 12.04
+    },
+    {
+     "word": "the",
+     "start": 12.051,
+     "end": 12.121
+    },
+    {
+     "word": "last",
+     "start": 12.132,
+     "end": 12.422
+    },
+    {
+     "word": "one",
+     "start": 12.433,
+     "end": 12.7
+    },
+    {
+     "word": "and",
+     "start": 13,
+     "end": 13.151
+    },
+    {
+     "word": "our",
+     "start": 13.232,
+     "end": 13.336
+    },
+    {
+     "word": "house",
+     "start": 13.348,
+     "end": 13.706
+    },
+    {
+     "word": "is",
+     "start": 13.776,
+     "end": 13.903
+    },
+    {
+     "word": "at",
+     "start": 13.915,
+     "end": 13.973
+    },
+    {
+     "word": "the",
+     "start": 13.984,
+     "end": 14.077
+    },
+    {
+     "word": "far",
+     "start": 14.088,
+     "end": 14.482
+    },
+    {
+     "word": "end",
+     "start": 14.494,
+     "end": 14.632
+    },
+    {
+     "word": "of",
+     "start": 14.644,
+     "end": 14.713
+    },
+    {
+     "word": "the",
+     "start": 14.725,
+     "end": 14.794
+    },
+    {
+     "word": "street",
+     "start": 14.806,
+     "end": 15.281
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "crisis",
+   "text": "The sun was going down.",
+   "start": 16.19,
+   "end": 18.06,
+   "words": [
+    {
+     "word": "The",
+     "start": 16.29,
+     "end": 16.452
+    },
+    {
+     "word": "sun",
+     "start": 16.464,
+     "end": 16.799
+    },
+    {
+     "word": "was",
+     "start": 16.811,
+     "end": 16.95
+    },
+    {
+     "word": "going",
+     "start": 16.961,
+     "end": 17.181
+    },
+    {
+     "word": "down",
+     "start": 17.193,
+     "end": 17.598
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "try1",
+   "text": "So I ran, and I did not stop once.",
+   "start": 18.52,
+   "end": 21.26,
+   "words": [
+    {
+     "word": "So",
+     "start": 18.62,
+     "end": 18.933
+    },
+    {
+     "word": "I",
+     "start": 18.944,
+     "end": 19.037
+    },
+    {
+     "word": "ran",
+     "start": 19.048,
+     "end": 19.546
+    },
+    {
+     "word": "and",
+     "start": 19.604,
+     "end": 19.766
+    },
+    {
+     "word": "I",
+     "start": 19.824,
+     "end": 19.87
+    },
+    {
+     "word": "did",
+     "start": 19.882,
+     "end": 20.02
+    },
+    {
+     "word": "not",
+     "start": 20.032,
+     "end": 20.206
+    },
+    {
+     "word": "stop",
+     "start": 20.217,
+     "end": 20.507
+    },
+    {
+     "word": "once",
+     "start": 20.518,
+     "end": 20.923
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "try2",
+   "text": "When I got home, Ottie was sitting by the window in the dark.",
+   "start": 22.02,
+   "end": 25.52,
+   "words": [
+    {
+     "word": "When",
+     "start": 22.12,
+     "end": 22.317
+    },
+    {
+     "word": "I",
+     "start": 22.328,
+     "end": 22.398
+    },
+    {
+     "word": "got",
+     "start": 22.409,
+     "end": 22.571
+    },
+    {
+     "word": "home",
+     "start": 22.583,
+     "end": 22.93
+    },
+    {
+     "word": "Ottie",
+     "start": 23.358,
+     "end": 23.601
+    },
+    {
+     "word": "was",
+     "start": 23.613,
+     "end": 23.752
+    },
+    {
+     "word": "sitting",
+     "start": 23.764,
+     "end": 24.03
+    },
+    {
+     "word": "by",
+     "start": 24.041,
+     "end": 24.169
+    },
+    {
+     "word": "the",
+     "start": 24.18,
+     "end": 24.284
+    },
+    {
+     "word": "window",
+     "start": 24.296,
+     "end": 24.574
+    },
+    {
+     "word": "in",
+     "start": 24.585,
+     "end": 24.655
+    },
+    {
+     "word": "the",
+     "start": 24.666,
+     "end": 24.736
+    },
+    {
+     "word": "dark",
+     "start": 24.747,
+     "end": 25.176
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "try3",
+   "text": "I thought my little brother was scared.",
+   "start": 26.28,
+   "end": 28.44,
+   "words": [
+    {
+     "word": "I",
+     "start": 26.38,
+     "end": 26.635
+    },
+    {
+     "word": "thought",
+     "start": 26.646,
+     "end": 26.878
+    },
+    {
+     "word": "my",
+     "start": 26.889,
+     "end": 27.005
+    },
+    {
+     "word": "little",
+     "start": 27.017,
+     "end": 27.271
+    },
+    {
+     "word": "brother",
+     "start": 27.283,
+     "end": 27.572
+    },
+    {
+     "word": "was",
+     "start": 27.584,
+     "end": 27.688
+    },
+    {
+     "word": "scared",
+     "start": 27.699,
+     "end": 28.105
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "turn",
+   "text": "I set the lantern on the counter, and the room lit up.",
+   "start": 29.2,
+   "end": 32.32,
+   "words": [
+    {
+     "word": "I",
+     "start": 29.3,
+     "end": 29.485
+    },
+    {
+     "word": "set",
+     "start": 29.497,
+     "end": 29.694
+    },
+    {
+     "word": "the",
+     "start": 29.705,
+     "end": 29.786
+    },
+    {
+     "word": "lantern",
+     "start": 29.798,
+     "end": 30.122
+    },
+    {
+     "word": "on",
+     "start": 30.133,
+     "end": 30.214
+    },
+    {
+     "word": "the",
+     "start": 30.226,
+     "end": 30.295
+    },
+    {
+     "word": "counter",
+     "start": 30.307,
+     "end": 30.793
+    },
+    {
+     "word": "and",
+     "start": 30.955,
+     "end": 31.094
+    },
+    {
+     "word": "the",
+     "start": 31.175,
+     "end": 31.256
+    },
+    {
+     "word": "room",
+     "start": 31.268,
+     "end": 31.534
+    },
+    {
+     "word": "lit",
+     "start": 31.545,
+     "end": 31.673
+    },
+    {
+     "word": "up",
+     "start": 31.684,
+     "end": 31.985
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "payoff",
+   "text": "He said, I was never scared of the dark. I was scared you would not come home.",
+   "start": 33.08,
+   "end": 37.9,
+   "words": [
+    {
+     "word": "He",
+     "start": 33.18,
+     "end": 33.365
+    },
+    {
+     "word": "said",
+     "start": 33.377,
+     "end": 33.747
+    },
+    {
+     "word": "I",
+     "start": 34.06,
+     "end": 34.106
+    },
+    {
+     "word": "was",
+     "start": 34.118,
+     "end": 34.291
+    },
+    {
+     "word": "never",
+     "start": 34.303,
+     "end": 34.627
+    },
+    {
+     "word": "scared",
+     "start": 34.638,
+     "end": 34.962
+    },
+    {
+     "word": "of",
+     "start": 34.974,
+     "end": 35.043
+    },
+    {
+     "word": "the",
+     "start": 35.055,
+     "end": 35.124
+    },
+    {
+     "word": "dark",
+     "start": 35.136,
+     "end": 35.599
+    },
+    {
+     "word": "I",
+     "start": 35.931,
+     "end": 36.128
+    },
+    {
+     "word": "was",
+     "start": 36.139,
+     "end": 36.29
+    },
+    {
+     "word": "scared",
+     "start": 36.301,
+     "end": 36.614
+    },
+    {
+     "word": "you",
+     "start": 36.625,
+     "end": 36.695
+    },
+    {
+     "word": "would",
+     "start": 36.706,
+     "end": 36.822
+    },
+    {
+     "word": "not",
+     "start": 36.834,
+     "end": 37.019
+    },
+    {
+     "word": "come",
+     "start": 37.03,
+     "end": 37.181
+    },
+    {
+     "word": "home",
+     "start": 37.193,
+     "end": 37.551
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "answer",
+   "text": "That night, our window was the last one to glow.",
+   "start": 39.26,
+   "end": 42.62,
+   "words": [
+    {
+     "word": "That",
+     "start": 39.36,
+     "end": 39.615
+    },
+    {
+     "word": "night",
+     "start": 39.626,
+     "end": 39.985
+    },
+    {
+     "word": "our",
+     "start": 40.332,
+     "end": 40.517
+    },
+    {
+     "word": "window",
+     "start": 40.529,
+     "end": 40.957
+    },
+    {
+     "word": "was",
+     "start": 40.969,
+     "end": 41.131
+    },
+    {
+     "word": "the",
+     "start": 41.142,
+     "end": 41.247
+    },
+    {
+     "word": "last",
+     "start": 41.258,
+     "end": 41.605
+    },
+    {
+     "word": "one",
+     "start": 41.617,
+     "end": 41.756
+    },
+    {
+     "word": "to",
+     "start": 41.767,
+     "end": 41.848
+    },
+    {
+     "word": "glow",
+     "start": 41.86,
+     "end": 42.288
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "button",
+   "text": "In this town, a lantern is not for the dark. It is for the walk home.",
+   "start": 43.38,
+   "end": 48.11,
+   "words": [
+    {
+     "word": "In",
+     "start": 43.48,
+     "end": 43.677
+    },
+    {
+     "word": "this",
+     "start": 43.688,
+     "end": 43.897
+    },
+    {
+     "word": "town",
+     "start": 43.908,
+     "end": 44.325
+    },
+    {
+     "word": "a",
+     "start": 44.394,
+     "end": 44.441
+    },
+    {
+     "word": "lantern",
+     "start": 44.452,
+     "end": 45.008
+    },
+    {
+     "word": "is",
+     "start": 45.066,
+     "end": 45.228
+    },
+    {
+     "word": "not",
+     "start": 45.239,
+     "end": 45.552
+    },
+    {
+     "word": "for",
+     "start": 45.563,
+     "end": 45.679
+    },
+    {
+     "word": "the",
+     "start": 45.691,
+     "end": 45.783
+    },
+    {
+     "word": "dark",
+     "start": 45.795,
+     "end": 46.258
+    },
+    {
+     "word": "It",
+     "start": 46.59,
+     "end": 46.74
+    },
+    {
+     "word": "is",
+     "start": 46.752,
+     "end": 46.879
+    },
+    {
+     "word": "for",
+     "start": 46.891,
+     "end": 47.006
+    },
+    {
+     "word": "the",
+     "start": 47.018,
+     "end": 47.099
+    },
+    {
+     "word": "walk",
+     "start": 47.111,
+     "end": 47.319
+    },
+    {
+     "word": "home",
+     "start": 47.33,
+     "end": 47.759
+    }
+   ]
+  }
+ ]
+}

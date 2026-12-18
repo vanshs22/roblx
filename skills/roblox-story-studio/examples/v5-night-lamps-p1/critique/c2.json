@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Juno is seven and smaller than her big brother (1.15 m vs 1.45 m)",
+   "measured": {
+    "ok": true,
+    "evidence": "me is taller than juno by at least 30 cm"
+   },
+   "shown": {
+    "ok": true,
+    "evidence": "me + juno whole in frame for 53 frames in b1s0"
+   }
+  }
+ ],
+ "failed": []
+}

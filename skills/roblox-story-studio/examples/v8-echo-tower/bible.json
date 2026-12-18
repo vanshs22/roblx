@@ -1,0 +1,163 @@
+{
+ "title": "The Echo Tower (Part 1)",
+ "profile": "horror",
+ "pace": "reel_short",
+ "look": "teal_night",
+ "part": {
+  "n": 1
+ },
+ "voice": {
+  "name": "en-US-JennyNeural",
+  "rate": "+22",
+  "pitch": "-2Hz"
+ },
+ "threat": "shade",
+ "keys": [
+  "shout",
+  "chapel",
+  "answered",
+  "dark",
+  "door",
+  "girl",
+  "eyes",
+  "name",
+  "blue",
+  "answer"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a1f"
+ ],
+ "rule": "never answer when the chapel shouts your name",
+ "hero": [
+  {
+   "word": "chapel",
+   "nth": 1,
+   "subject": "chapel",
+   "part": "full",
+   "min_h": 0.35
+  },
+  {
+   "word": "chapel",
+   "nth": 2,
+   "subject": "chapel",
+   "part": "full",
+   "min_h": 0.35
+  },
+  {
+   "word": "lamp",
+   "subject": "lamp4"
+  },
+  {
+   "word": "dark",
+   "subject": "lamp4"
+  },
+  {
+   "word": "door",
+   "nth": 1,
+   "subject": "chapel_door",
+   "part": "full",
+   "min_h": 0.3
+  },
+  {
+   "word": "girl",
+   "subject": "shade"
+  },
+  {
+   "word": "hoodie",
+   "subject": "shade",
+   "part": "upper"
+  },
+  {
+   "word": "eyes",
+   "subject": "shade",
+   "part": "head"
+  },
+  {
+   "word": "clock",
+   "nth": 1,
+   "subject": "clock"
+  },
+  {
+   "word": "blue",
+   "subject": "clock"
+  }
+ ],
+ "cast": {
+  "ari": {
+   "height_m": 1.5,
+   "look": {
+    "body": "girl",
+    "top": {
+     "kind": "hoodie",
+     "color": "#2fb8a6"
+    },
+    "pants": {
+     "color": "#2a2f45"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#4a2f1e"
+    },
+    "wear": [
+     [
+      "beanie",
+      "#2fb8a6"
+     ]
+    ]
+   },
+   "name": "Ari",
+   "role": "the narrator, teal hoodie and beanie"
+  },
+  "ben": {
+   "height_m": 1.7,
+   "look": {
+    "body": "boy",
+    "top": {
+     "kind": "jacket",
+     "color": "#c9532f"
+    },
+    "pants": {
+     "color": "#2b2f3a"
+    },
+    "hair": {
+     "style": "buzz",
+     "color": "#262626"
+    }
+   },
+   "name": "Ben",
+   "role": "her friend, rust jacket, who answers the chapel"
+  },
+  "shade": {
+   "height_m": 1.5,
+   "look": {
+    "body": "girl",
+    "skin": "#d8d0c4",
+    "skinKeep": true,
+    "eyeColor": "#050505",
+    "voidEyes": true,
+    "top": {
+     "kind": "hoodie",
+     "color": "#2fb8a6"
+    },
+    "pants": {
+     "color": "#2a2f45"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#4a2f1e"
+    },
+    "wear": [
+     [
+      "beanie",
+      "#2fb8a6"
+     ]
+    ]
+   },
+   "name": "The girl",
+   "role": "pale, black eyes, wears Ari's teal hoodie, has her face and voice"
+  }
+ },
+ "props": {},
+ "facts": []
+}

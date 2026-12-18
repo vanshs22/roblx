@@ -1,0 +1,12 @@
+# school locker 0.32 x 0.5 x 1.85 m: hollow cabinet, louvre vents in the door, door ajar, shelf inside
+units("m")
+shell_ = box(0.32, 0.5, 1.85) | move(0, 0, 0.925) | bevel(vertical, 0.01) | mat("locker_steel", color=(0.16, 0.34, 0.62), metallic=0.6, roughness=0.45)
+inner = box(0.28, 0.46, 1.81) | move(0, -0.03, 0.925)
+cabinet = shell_ | cut(inner)
+shelf = box(0.28, 0.44, 0.015) | move(0, -0.02, 1.35) | mat("locker_steel", color=(0.16, 0.34, 0.62), metallic=0.6, roughness=0.45)
+vents = [box(0.2, 0.05, 0.012) | move(0, 0.0, 1.55 + 0.04*i) for i in range(5)]
+door = box(0.31, 0.02, 1.8) | move(0, 0, 0.9) | cut(vents) | mat("locker_door", color=(0.19, 0.4, 0.72), metallic=0.6, roughness=0.4)
+door = door | move(0.155, 0, 0) | rot(0, 0, -62) | move(-0.155, -0.26, 0)
+handle = box(0.03, 0.03, 0.12) | move(-0.08, -0.29, 1.0) | mat("handle", color=(0.8, 0.8, 0.82), metallic=0.9, roughness=0.3)
+locker = cabinet | add(shelf) | add(door) | add(handle)
+locker

@@ -1,0 +1,8 @@
+{
+  "name": "blockcine-remotion",
+  "private": true,
+  "type": "module",
+  "description": "Compositor layer (plan option A): cards, transitions and captions over the blockcine three.js frames. See ../skills/roblox-story-studio/PLAN-CINEMATIC.md",
+  "scripts": { "test": "node --test test/*.test.mjs", "still": "remotion still src/index.jsx Spike out/spike.png --frame=30 --gl=swangle" },
+  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1", "remotion": "^4.0.0", "@remotion/cli": "^4.0.0" }
+}

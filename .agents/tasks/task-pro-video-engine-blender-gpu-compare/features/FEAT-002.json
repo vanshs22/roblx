@@ -1,0 +1,25 @@
+{
+ "id": "FEAT-002",
+ "type": "feat",
+ "description": "Characters: replace capsule hands/limbs in engine/src/classic/classic.js with Roblox-style blocky, detailed parts (box torso/arms/legs with bevels, separate blocky hands with fingers hint or mitten block, wrist cuffs, shoes with soles, sleeve/pants seams, collars, belts, clothing layers, hair pieces in rbxhair.js). Single locked palette per character (skin, shirt, pants, shoes, hair) resolved once from identity and used by every body part and every shot (fix white hands next to skin-toned). Expand face set in facepair.js/faces.js: laugh, shock, grin, smirk, worry, sad, angry, void/black eyes, eyes closed, mouth O, with blink, brow motion and eye-look. Keep rig joint names and animation compatibility.",
+ "status": "completed",
+ "steps": [
+  "Read classic.js, rbxlook.js, facepair.js, faces.js, identities-gen.js and trace where hands/limbs/skin colours are made",
+  "Rebuild limb and hand geometry as blocky parts with bevel and detail; add palette lock helper so all parts read one resolved palette",
+  "Add >=8 new faces/expressions and map them in the face vocab used by the director/compile, extend schema validation and critics where face names are checked",
+  "Add tests in engine/tests for palette lock (hands equal skin colour across shots) and face vocab",
+  "Render stills of 4 characters in neutral/laugh/shock/void and several arm poses with tools/stills.mjs; look at them and iterate until limbs read blocky and detailed"
+ ],
+ "acceptance_criteria": [
+  "No capsule/sphere geometry remains for hands or limbs",
+  "Hand and arm material colours equal in all shots for a test character (automated test)",
+  "At least 8 new face expressions render distinctly in a stills sheet",
+  "node tests/run.mjs and node tests/c17.test.mjs pass"
+ ],
+ "verification": [
+  "cd engine && node tests/run.mjs && node tests/c17.test.mjs",
+  "node tools/stills.mjs on a character test story and view the sheet"
+ ],
+ "blocked_reason": null,
+ "findings": "Limbs were RoundedBoxGeometry (not capsules); now 2-segment hard bevel (radius<=0.07), torso/limbs/hands all boxes. Hands: palm+knuckle ridge+thumb block+finger grooves, sleeve cuff, shoulder seam, belt+buckle, collar, shoes with sole/toe cap, pant hem seam. lockPalette(o) in classic.js (frozen skin/shirt/pants/shoe/sole/hair, exposed as C.palette); one matte skin material (userData.palette='skin', no clearcoat so hands cannot wash white) shared by arm ends and hands. Shade's pale skin #d8d0c4 is intentional (void character) and now consistent on face and hands. 16 new faces in face.js (NEW_FACES: void, void_grin, closed, closed_smile, mouth_o, gasp, smirk, evil_grin, deadpan, wince, terror, cackle, sideeye, look_up, look_down, pout) with new params gx/gy (eye look), skew (raised brow), void, shut, round; drawn by comic.js. FACE_OF unchanged (c11 test requires pack faces); new map FACE_OF_V10 used by timeline.js. EXPRESSIONS now 40 (p1 test updated to 24 base + NEW_FACES). Not done: rbxhair.js (real hair meshes) does not take the palette hair colour yet; procedural hair already uses o.hair.color. Hair/face pack (assets/chars/faces) is absent in this checkout so the comic face path is the live one. New: tests/palette.test.mjs, tools/char_test.mjs (node tools/char_test.mjs <out> faces <char>|body renders sheets). Verified: node tests/run.mjs exit 0, c17 ok, build_story v9-lamps-compare exit 0 with C2/C14/C15 pass. Stills viewed in /projects/sandbox/f2 (a/sheet.png, cf/sheet_faces.png, cb/sheet_body.png). Face sheet close-up camera crops short characters (shade) at the top; cosmetic only in the test tool."
+}

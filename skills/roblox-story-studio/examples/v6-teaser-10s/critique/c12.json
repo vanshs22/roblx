@@ -1,0 +1,41 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.53 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 1.53
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.10 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 2.07
+  },
+  {
+   "shot": "b1s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 1.20 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 5.4
+  },
+  {
+   "shot": "b2s0",
+   "rule": "NO_NEXT",
+   "msg": "juno's act list ends at 7.48 s, before the shot ends at 8.30 s, and no hold is declared: give juno a next act or write \"hold\"",
+   "t": 7.48
+  },
+  {
+   "shot": "b2s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.60 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 8.3
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 8,
+  "acts": 12
+ }
+}

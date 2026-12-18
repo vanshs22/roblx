@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "word_hero_undeclared",
+   "msg": "\"nana\" is spoken but the word plan has no hero row for it (candidate subject: nana): declare what the viewer sees when \"nana\" is said"
+  }
+ ],
+ "rows": [
+  {
+   "word": "lamps",
+   "nth": 1,
+   "subject": "lamp0",
+   "kind": "landmark",
+   "t": 2.16,
+   "shot": "b0s1",
+   "lag": -0.06,
+   "min_h": 0.18,
+   "h": 0.24,
+   "status": "ok"
+  },
+  {
+   "word": "lamp",
+   "nth": 2,
+   "subject": "lamp1",
+   "kind": "landmark",
+   "t": 21.54,
+   "shot": "b6s1",
+   "lag": -0.04,
+   "min_h": 0.18,
+   "h": 0.24,
+   "status": "ok"
+  },
+  {
+   "word": "stranger",
+   "nth": 1,
+   "subject": "shade",
+   "kind": "character",
+   "t": 23.27,
+   "shot": "b7s0",
+   "lag": -0.27,
+   "min_h": 0.4,
+   "h": 0.66,
+   "status": "ok"
+  }
+ ],
+ "metrics": {
+  "rows": 3,
+  "ok": 3,
+  "undeclared": 1,
+  "skipped": [],
+  "coverage": 1
+ }
+}

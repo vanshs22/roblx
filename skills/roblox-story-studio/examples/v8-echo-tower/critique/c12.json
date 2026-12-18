@@ -1,0 +1,77 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 0
+  },
+  {
+   "shot": "b0s2",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.77 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 2.53
+  },
+  {
+   "shot": "b0s3",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.43 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 3.3
+  },
+  {
+   "shot": "b3s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.97 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 15.27
+  },
+  {
+   "shot": "b3s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 16.23
+  },
+  {
+   "shot": "b4s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.70 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 18.7
+  },
+  {
+   "shot": "b5s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.90 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 23.67
+  },
+  {
+   "shot": "b5s1",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.93 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 24.57
+  },
+  {
+   "shot": "b6s0",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "arc runs 0.47 s, under 1.2 s for arc_orbit: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 27.23
+  },
+  {
+   "shot": "b6s2",
+   "rule": "NO_NEXT",
+   "msg": "shade's act list ends at 28.11 s, before the shot ends at 30.57 s, and no hold is declared: give shade a next act or write \"hold\"",
+   "t": 29.03
+  },
+  {
+   "shot": "b6s3",
+   "rule": "MOVE_TOO_SHORT",
+   "msg": "push runs 0.80 s, under 1 s for push_in_slow: it reads as a bump, not a move (hold it, or lengthen the shot)",
+   "t": 30.57
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "shots": 26,
+  "acts": 36
+ }
+}

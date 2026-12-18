@@ -19,6 +19,11 @@ export function buildCharacter(spec) {
   C.root.updateMatrixWorld(true); const studs = new THREE.Box3().setFromObject(C.parts.head).max.y, u = height_m / studs;   // calibrate: head top is exactly height_m
   if (look.hairModel) attachHair(C, look.hairModel);
   const root = new THREE.Group(), inner = C.root; inner.scale.setScalar(u); root.add(inner);
+  // blob shadows: a tight contact shadow under the feet and a long soft cast shadow thrown along the key-light direction (the sun shadow map is too dim at dusk and night to read)
+  const shadows = []; if (typeof document !== 'undefined') {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g2 = cv.getContext('2d'), rg = g2.createRadialGradient(32, 32, 2, 32, 32, 32); rg.addColorStop(0, 'rgba(0,0,0,0.9)'); rg.addColorStop(0.55, 'rgba(0,0,0,0.5)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = rg; g2.fillRect(0, 0, 64, 64); const tx = new THREE.CanvasTexture(cv);
+    for (const [r, sx, sz, off, op] of [[0.5, 1, 0.9, 0, 0.95], [0.5, 0.8, 3.2, 1, 0.75]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r * height_m, 2 * r * height_m), new THREE.MeshBasicMaterial({ map: tx, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz, 1); m.position.y = 0.045; m.renderOrder = 1; m.userData = { off, noBounds: true }; shadows.push(m); } }
+  for (const m of shadows) root.add(m);
   const { sh, hip, neck, body } = C.joints, BD = BODIES[look.body ?? 'normal'] ?? BODIES.normal, HUNCH = ((BD.hunch ?? 0) * Math.PI) / 180;
   const SX = sh.L.position.x, AWm = BD.aw, handL = new THREE.Group(), handR = new THREE.Group(), footL = C.parts.soleL, footR = C.parts.soleR;
   handL.position.set(0, -ARM, 0); sh.L.add(handL); handR.position.set(0, -ARM, 0); sh.R.add(handR);
@@ -51,7 +56,7 @@ export function buildCharacter(spec) {
     },
     // state: {pos, rotY, scale, stretch, pelvisY (metres above the feet, root-local), joints, ik:{handL:{target,w}, footL:{target}}, faceName, blinkOn, mouth, breath}
     apply(st) {
-      root.position.set(...st.pos); root.rotation.y = st.rotY;
+      root.position.set(...st.pos); root.rotation.y = st.rotY; for (const m of shadows) { const k = m.userData.off * height_m * 0.55, a = -st.rotY; m.position.x = k * (0.55 * Math.cos(a) + 0.83 * Math.sin(a)) / (st.scale || 1); m.position.z = k * (-0.55 * Math.sin(a) + 0.83 * Math.cos(a)) / (st.scale || 1); m.rotation.z = Math.atan2(0.55, 0.83) - st.rotY; }
       const sc = st.scale, sq = st.stretch ?? 1; root.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq));
       const py = (st.pelvisY ?? LEG * u) / u; hip.L.position.y = hip.R.position.y = body.position.y = py;
       const J = st.joints || {}, r = n => J[n] || [0, 0, 0];

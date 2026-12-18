@@ -1,0 +1,221 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationInFrames": 360,
+ "frames": null,
+ "cards": [
+  {
+   "kind": "title",
+   "from": 20,
+   "dur": 54,
+   "title": "Mill Street"
+  },
+  {
+   "kind": "counter",
+   "from": 105,
+   "dur": 60,
+   "label": "lamps lit",
+   "value": 12,
+   "start": 0
+  }
+ ],
+ "transitions": [
+  {
+   "kind": "whip",
+   "at": 80,
+   "dur": 8
+  }
+ ],
+ "captions": {
+  "preset": "punch",
+  "words": {
+   "voice": "fake",
+   "rate": "+0",
+   "duration": 12.0,
+   "lines": [
+    {
+     "index": 0,
+     "id": "b0",
+     "text": "Every night the lamps on Mill Street went out at nine.",
+     "start": 0.133,
+     "end": 3.624,
+     "words": [
+      {
+       "word": "Every",
+       "start": 0.133,
+       "end": 0.449
+      },
+      {
+       "word": "night",
+       "start": 0.485,
+       "end": 0.8
+      },
+      {
+       "word": "the",
+       "start": 0.836,
+       "end": 1.089
+      },
+      {
+       "word": "lamps",
+       "start": 1.125,
+       "end": 1.441
+      },
+      {
+       "word": "on",
+       "start": 1.476,
+       "end": 1.698
+      },
+      {
+       "word": "Mill",
+       "start": 1.734,
+       "end": 2.019
+      },
+      {
+       "word": "Street",
+       "start": 2.054,
+       "end": 2.401
+      },
+      {
+       "word": "went",
+       "start": 2.436,
+       "end": 2.721
+      },
+      {
+       "word": "out",
+       "start": 2.757,
+       "end": 3.01
+      },
+      {
+       "word": "at",
+       "start": 3.046,
+       "end": 3.268
+      },
+      {
+       "word": "nine",
+       "start": 3.303,
+       "end": 3.588
+      }
+     ]
+    },
+    {
+     "index": 1,
+     "id": "b1",
+     "text": "Nobody knew why, so Tess started counting.",
+     "start": 4.024,
+     "end": 6.558,
+     "words": [
+      {
+       "word": "Nobody",
+       "start": 4.024,
+       "end": 4.371
+      },
+      {
+       "word": "knew",
+       "start": 4.406,
+       "end": 4.691
+      },
+      {
+       "word": "why",
+       "start": 4.726,
+       "end": 4.98
+      },
+      {
+       "word": "so",
+       "start": 5.122,
+       "end": 5.344
+      },
+      {
+       "word": "Tess",
+       "start": 5.38,
+       "end": 5.664
+      },
+      {
+       "word": "started",
+       "start": 5.7,
+       "end": 6.078
+      },
+      {
+       "word": "counting",
+       "start": 6.113,
+       "end": 6.522
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "id": "b2",
+     "text": "Twelve lamps, then eleven, then only seven.",
+     "start": 6.958,
+     "end": 9.599,
+     "words": [
+      {
+       "word": "Twelve",
+       "start": 6.958,
+       "end": 7.305
+      },
+      {
+       "word": "lamps",
+       "start": 7.341,
+       "end": 7.656
+      },
+      {
+       "word": "then",
+       "start": 7.799,
+       "end": 8.083
+      },
+      {
+       "word": "eleven",
+       "start": 8.119,
+       "end": 8.465
+      },
+      {
+       "word": "then",
+       "start": 8.608,
+       "end": 8.892
+      },
+      {
+       "word": "only",
+       "start": 8.928,
+       "end": 9.212
+      },
+      {
+       "word": "seven",
+       "start": 9.248,
+       "end": 9.564
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "id": "b3",
+     "text": "She found the switch.",
+     "start": 9.999,
+     "end": 11.275,
+     "words": [
+      {
+       "word": "she",
+       "start": 9.999,
+       "end": 10.253
+      },
+      {
+       "word": "found",
+       "start": 10.288,
+       "end": 10.604
+      },
+      {
+       "word": "the",
+       "start": 10.64,
+       "end": 10.893
+      },
+      {
+       "word": "switch",
+       "start": 10.929,
+       "end": 11.275
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

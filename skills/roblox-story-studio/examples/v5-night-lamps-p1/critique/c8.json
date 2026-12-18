@@ -1,0 +1,145 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b1s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-juno line (b0s2 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "AXIS",
+   "msg": "camera crosses the juno-me line (b1s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the me-juno line (b5s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s3",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b3s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 5 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "park has 2 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "town has 3 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "town: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "park: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "town: 0 place-detail-person sequences (want 1, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "FACING",
+   "msg": "me is 180 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "f1 is listed in shows but is not inside the frame: move the camera or the f1"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "NAMED_IN_FRAME",
+   "msg": "home is spoken at 34.8 s but no shot shows it: add an insert or a wide that includes it"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 3,
+  "screendir": 0,
+  "face_share": 0.15,
+  "wide_share": 0.53,
+  "rhythm": [
+   1.74,
+   2.77
+  ],
+  "layers": 11,
+  "life": {
+   "town": 3,
+   "park": 2
+  },
+  "detail": {
+   "town": 0,
+   "park": 0
+  },
+  "facing": 1,
+  "face_read": 0,
+  "named": 2,
+  "two_shot": 0,
+  "min_shot": 0,
+  "jump_cut": 0,
+  "time_pressure": 0
+ }
+}

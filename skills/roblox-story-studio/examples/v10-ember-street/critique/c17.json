@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "longest_air_s": 2.8,
+  "longest_no_people_s": 1.5,
+  "shots": 21,
+  "longest_run": 2,
+  "worst_share": 0.05,
+  "worst_subject": "lamp1",
+  "near_duplicates": 0,
+  "hook_character_s": 0,
+  "state_words": 0,
+  "state_ok": 0,
+  "skipped": [],
+  "state_described": 1
+ }
+}

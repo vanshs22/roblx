@@ -1,0 +1,206 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 82-127): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 82
+  },
+  {
+   "shot": "b1s3",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 243-284): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 243
+  },
+  {
+   "shot": "b1s3",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 243-284): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 243
+  },
+  {
+   "shot": "b2s0",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 330-336): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 330
+  },
+  {
+   "shot": "b2s1",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 337-391): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 337
+  },
+  {
+   "shot": "b3s0",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 392-431): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 392
+  },
+  {
+   "shot": "b3s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 432-476): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 432
+  },
+  {
+   "shot": "b3s2",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 477-524): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 477
+  },
+  {
+   "shot": "b4s0",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 525-570): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 525
+  },
+  {
+   "shot": "b4s1",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 571-620): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 571
+  },
+  {
+   "shot": "b5s0",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 621-655): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 621
+  },
+  {
+   "shot": "b5s0",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 645-655): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 645
+  },
+  {
+   "shot": "b5s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 656-692): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 656
+  },
+  {
+   "shot": "b5s2",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 693-728): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 693
+  },
+  {
+   "shot": "b5s3",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 729-766): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 729
+  },
+  {
+   "shot": "b6s0",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 767-802): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 767
+  },
+  {
+   "shot": "b6s1",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 803-839): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 803
+  },
+  {
+   "shot": "b6s2",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 840-882): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 840
+  },
+  {
+   "shot": "b7s0",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 883-922): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 883
+  },
+  {
+   "shot": "b7s1",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 923-967): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 923
+  },
+  {
+   "shot": "b7s1",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 923-967): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 923
+  },
+  {
+   "shot": "b7s2",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 968-1014): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 968
+  },
+  {
+   "shot": "b8s0",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 1015-1049): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1015
+  },
+  {
+   "shot": "b8s0",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 1015-1049): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1015
+  },
+  {
+   "shot": "b8s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 1050-1087): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1050
+  },
+  {
+   "shot": "b8s1",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 1050-1087): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1050
+  },
+  {
+   "shot": "b8s2",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 1088-1124): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1088
+  },
+  {
+   "shot": "b9s0",
+   "rule": "PRESENCE",
+   "msg": "lia is hidden in this shot but stands inside the frame (frames 1169-1211): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1169
+  },
+  {
+   "shot": "b9s0",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 1169-1211): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1169
+  },
+  {
+   "shot": "b9s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 1212-1256): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1212
+  },
+  {
+   "shot": "b9s1",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 1212-1256): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1212
+  },
+  {
+   "shot": "b9s2",
+   "rule": "PRESENCE",
+   "msg": "gus is hidden in this shot but stands inside the frame (frames 1257-1308): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 1257
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "presence": 32,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 0
+ }
+}

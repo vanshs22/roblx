@@ -16,7 +16,7 @@ export function installEnvKit(P, h) {
     const f = frame(p), fc = 0xf4efe6, t = 0.2;
     bx(dw + 2 * t, t, 0.34, M(fc), g, cx, dh + t / 2, wallZ + 0.04); bx(t, dh, 0.34, M(fc), g, cx - dw / 2 - t / 2, dh / 2, wallZ + 0.04); bx(t, dh, 0.34, M(fc), g, cx + dw / 2 + t / 2, dh / 2, wallZ + 0.04);   // frame
     bx(dw + 0.3, 0.05, 0.26, M(0x6e665c), g, cx, 0.03, wallZ + 0.1);                                                      // threshold
-    bx(dw, dh - 0.04, 0.02, emissive(0xffd9a0, 1.1), g, cx, dh / 2, wallZ + 0.012);                                     // the lit hall behind the door: a bright doorway that shows when the door swings open
+    bx(dw, dh - 0.04, 0.02, emissive(p.hall ?? 0xffd9a0, p.hallI ?? 1.1), g, cx, dh / 2, wallZ + 0.012);                                     // the lit hall behind the door: a bright doorway that shows when the door swings open
     const hinge = new THREE.Group(); hinge.position.set(cx - dw / 2, 0, wallZ + 0.02); g.add(hinge);
     const slab = bx(dw, dh - 0.04, 0.1, M(color), hinge, dw / 2, dh / 2, 0); slab.castShadow = true;
     for (const [py, ph] of [[dh * 0.28, dh * 0.3], [dh * 0.72, dh * 0.3]]) bx(dw * 0.62, ph, 0.04, M(new THREE.Color(color).multiplyScalar(0.8).getHex()), hinge, dw / 2, py, 0.06);   // raised panels
@@ -61,6 +61,15 @@ export function installEnvKit(P, h) {
   };
 
   // ---------------- bakery: brick base, display window with bread, awning, hinged glass door, sign. Side alley is its own piece.
+  // A free-standing hinged door for a GLB building (the chapel): {kind:'gate', id:'chapel', at:[x,z], rotY, dw, dh, color, lit}. Registers `${id}_door` (a door the timeline can open and a framable landmark).
+  // Put it flush with the GLB's door opening; a bright hall sits behind it, so a character or glow shows in the doorway when it opens.
+  P.gate = (p, c) => {
+    const { id = 'gate', dw = 1.7, dh = 2.3 } = p, g = new THREE.Group(); c.points ||= {}; c.doors ||= {};
+    bx(dw + 0.2, dh, 0.1, new THREE.MeshStandardMaterial({ color: 0x0a0806, roughness: 1 }), g, 0, dh / 2, -0.04);   // the dark hall behind the door
+    if (p.lit) bx(dw - 0.1, dh - 0.1, 0.02, emissive(p.lit, p.litI ?? 1.4), g, 0, dh / 2, -0.02);
+    door(g, c, { ...p, hall: p.hall ?? 0xff9a3c, hallI: p.hallI ?? 0.55 }, { id: id + '_door', cx: 0, wallZ: 0, dw, dh, color: p.color ?? 0x4a1c16 });
+    return g;
+  };
   P.bakery = (p, c) => {
     const { w = 9, d = 8, h = 4.6, id = 'bakery' } = p, g = new THREE.Group(); c.points ||= {}; c.doors ||= {};
     bx(w, h, d, M(p.wall ?? 0xf6d9a8), g, 0, h / 2, 0); bx(w + 0.1, 1.0, d + 0.1, M(0xa5533a), g, 0, 0.5, 0); bx(w + 0.6, 0.5, d + 0.6, M(0x7a4a2a), g, 0, h + 0.25, 0);

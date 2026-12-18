@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "file": "../skills/roblox-story-studio/examples/v5-red-car/output/red-car.mp4",
+ "duration_s": 37.03,
+ "audio": {
+  "integrated_lufs": -15.7,
+  "lra": 1.8,
+  "true_peak_dbfs": -1.4
+ },
+ "silent_gaps": [],
+ "black_at": [
+  36.833333
+ ],
+ "frozen_at": [],
+ "motion": {
+  "pass": true,
+  "line": "red-car.mp4 | 30.0 | 37.0 | 25 | 3.0 | 4.77 | 0.62 | 1.34 | 0.19 | 1.91 | 3.37 | 0.9 | 1.103 | 1 | 24 | MOTION GATE PASS"
+ },
+ "tail_rgb": [
+  42.4,
+  32.7,
+  23.5,
+  13.2,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "fails": []
+}

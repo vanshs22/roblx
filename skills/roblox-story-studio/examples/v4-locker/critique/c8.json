@@ -1,0 +1,172 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s2",
+   "rule": "AXIS",
+   "msg": "camera crosses the kai-zoe line (b5s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the kai-zoe line (b6s2 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "AXIS",
+   "msg": "camera crosses the kai-zoe line (b7s1 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s1",
+   "rule": "AXIS",
+   "msg": "camera crosses the kai-zoe line (b8s0 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b8s3",
+   "rule": "AXIS",
+   "msg": "camera crosses the kai-zoe line (b8s2 was on the other side): the two swap screen sides"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b1s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b4s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b6s1",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b10s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "LIFE",
+   "msg": "hall has 5 moving or alive things (characters, effects, animated props; min 10): fill the world"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "hall: 1 place-detail-person sequences (want 2, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b4s3",
+   "rule": "FACE_READ",
+   "msg": "zoe's head is 8 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b5s0",
+   "rule": "FACE_READ",
+   "msg": "kai's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "FACE_READ",
+   "msg": "zoe's head is 18 % of frame height in a face shot (min 18 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b6s2",
+   "rule": "FACE_READ",
+   "msg": "kai's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b7s0",
+   "rule": "FACING",
+   "msg": "zoe is 170 deg off the camera (median over the shot; limit 100): we see the back of the head. Turn them toward the lens (rotY, lookat) or move the camera; a deliberate profile/back view needs why + profile:true"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "FACE_READ",
+   "msg": "zoe's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "FACE_READ",
+   "msg": "kai's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "FACE_READ",
+   "msg": "zoe's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b9s2",
+   "rule": "FACE_READ",
+   "msg": "kai's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "payoff: payoff shows only one of the two (kai, zoe) per shot: add a shot with both"
+  },
+  {
+   "shot": "b4s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.70 s shot at 14.23 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b4s2",
+   "rule": "MIN_SHOT",
+   "msg": "0.60 s shot at 14.93 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b9s0",
+   "rule": "MIN_SHOT",
+   "msg": "0.43 s shot at 35.20 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b9s1",
+   "rule": "MIN_SHOT",
+   "msg": "0.63 s shot at 35.63 s (min 0.8 s): merge it or hold it longer"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "JUMP_CUT",
+   "msg": "same subject (kai) and size (medium) as b1s2, camera turns only 1 deg: change the size or angle (25 deg+), or put a snap/effect on the cut"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "JUMP_CUT",
+   "msg": "same subject (kai) and size (full) as b2s2, camera turns only 0 deg: change the size or angle (25 deg+), or put a snap/effect on the cut"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 5,
+  "screendir": 0,
+  "face_share": 0.25,
+  "wide_share": 0.17,
+  "rhythm": [
+   1.29,
+   1.25
+  ],
+  "layers": 5,
+  "life": {
+   "hall": 5
+  },
+  "detail": {
+   "hall": 1
+  },
+  "facing": 1,
+  "face_read": 8,
+  "named": 0,
+  "two_shot": 1,
+  "min_shot": 4,
+  "jump_cut": 2,
+  "time_pressure": 0
+ }
+}

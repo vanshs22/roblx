@@ -1,0 +1,10 @@
+# small hatchback 4.0 x 1.7 x 1.45 m: bevelled lower body, cabin with glass cut-outs, wheel arches, four wheels
+units("m")
+lower = box(4.0, 1.7, 0.62) | bevel(vertical, 0.18, segs=3) | move(0, 0, 0.55) | cut(cyl(0.42, 2.0, axis="y") | move(1.25, 0, 0.36)) | cut(cyl(0.42, 2.0, axis="y") | move(-1.25, 0, 0.36)) | mat("car_paint", color=(0.78, 0.08, 0.08), metallic=0.5, roughness=0.3)
+cabin = box(2.2, 1.55, 0.58) | bevel(vertical, 0.2, segs=3) | bevel(top_rim, 0.06, segs=2) | move(-0.1, 0, 1.15) | mat("car_paint", color=(0.78, 0.08, 0.08), metallic=0.5, roughness=0.3)
+side_glass = [box(0.55, 1.58, 0.36) | move(-0.1 + 0.62*i, 0, 1.17) | mat("car_glass", color=(0.2, 0.28, 0.34, 0.6), metallic=0.1, roughness=0.05, alpha=0.6) for i in range(-1, 2)]
+wheels = [cyl(0.34, 0.22, axis="y") | move(px, py, 0.34) | mat("tyre", color=(0.04, 0.04, 0.045), roughness=0.9) for (px, py) in [(1.25, -0.8), (1.25, 0.8), (-1.25, -0.8), (-1.25, 0.8)]]
+hubs = [cyl(0.18, 0.24, axis="y") | move(px, py, 0.34) | mat("hub", color=(0.75, 0.75, 0.78), metallic=0.9, roughness=0.3) for (px, py) in [(1.25, -0.8), (1.25, 0.8), (-1.25, -0.8), (-1.25, 0.8)]]
+lights = [box(0.05, 0.28, 0.12) | move(2.0, ly, 0.7) | mat("headlight", color=(1.0, 0.95, 0.75), emissive=(0.9, 0.85, 0.55), roughness=0.2) for ly in (-0.55, 0.55)]
+car = lower | add(cabin) | add(side_glass) | add(wheels) | add(hubs) | add(lights)
+car

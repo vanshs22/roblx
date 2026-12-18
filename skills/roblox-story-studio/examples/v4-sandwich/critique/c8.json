@@ -1,0 +1,83 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b5s0",
+   "rule": "SCREENDIR",
+   "msg": "ben walks screen-left in b4s1 and screen-right here"
+  },
+  {
+   "shot": "b0s2",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "shot": "b2s0",
+   "rule": "LAYERS",
+   "msg": "wide shot with nothing in front of the subject: add a foreground prop or character for depth, or flag scale:true"
+  },
+  {
+   "rule": "DETAIL_INSERT",
+   "msg": "park: 0 place-detail-person sequences (want 2, one per 20 s): cut wide, then a detail, then the person"
+  },
+  {
+   "shot": "b0s1",
+   "rule": "FACE_READ",
+   "msg": "ben's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b3s0",
+   "rule": "FACE_READ",
+   "msg": "ben's head is 12 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b5s1",
+   "rule": "FACE_READ",
+   "msg": "lia's head is 11 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b7s1",
+   "rule": "FACE_READ",
+   "msg": "ben's head is 10 % of frame height in a medium shot (min 12 %): the face cannot be read. Bring the camera closer (shorter walk, staging near the camera lane) or change the size"
+  },
+  {
+   "shot": "b8s0",
+   "rule": "TWO_SHOT_PAYOFF",
+   "msg": "payoff: payoff shows only one of the two (ben, lia, gus) per shot: add a shot with both"
+  },
+  {
+   "shot": "b4s0",
+   "rule": "JUMP_CUT",
+   "msg": "same subject (gus) and size (face) as b3s2, camera turns only 0 deg: change the size or angle (25 deg+), or put a snap/effect on the cut"
+  }
+ ],
+ "metrics": {
+  "skipped": [
+   "SIZE_BUDGET: profile has no size_budget"
+  ],
+  "motive": 0,
+  "axis": 0,
+  "screendir": 1,
+  "face_share": 0.29,
+  "wide_share": 0.21,
+  "rhythm": [
+   1.45,
+   1.42
+  ],
+  "layers": 2,
+  "life": {
+   "park": 10
+  },
+  "detail": {
+   "park": 0
+  },
+  "facing": 0,
+  "face_read": 4,
+  "named": 0,
+  "two_shot": 1,
+  "min_shot": 0,
+  "jump_cut": 1,
+  "time_pressure": 1
+ }
+}

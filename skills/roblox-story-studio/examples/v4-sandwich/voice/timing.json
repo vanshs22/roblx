@@ -1,0 +1,587 @@
+{
+ "voice": "en-US-AvaNeural",
+ "rate": "+8",
+ "duration": 43.9,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "Somebody ate my sandwich. And the sun was going down.",
+   "start": 0,
+   "end": 3.6,
+   "words": [
+    {
+     "word": "Somebody",
+     "start": 0.1,
+     "end": 0.621
+    },
+    {
+     "word": "ate",
+     "start": 0.632,
+     "end": 0.748
+    },
+    {
+     "word": "my",
+     "start": 0.76,
+     "end": 0.875
+    },
+    {
+     "word": "sandwich",
+     "start": 0.887,
+     "end": 1.5
+    },
+    {
+     "word": "And",
+     "start": 1.832,
+     "end": 2.029
+    },
+    {
+     "word": "the",
+     "start": 2.041,
+     "end": 2.133
+    },
+    {
+     "word": "sun",
+     "start": 2.145,
+     "end": 2.469
+    },
+    {
+     "word": "was",
+     "start": 2.481,
+     "end": 2.608
+    },
+    {
+     "word": "going",
+     "start": 2.619,
+     "end": 2.839
+    },
+    {
+     "word": "down",
+     "start": 2.851,
+     "end": 3.256
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "I am Ben, park detective. I solve every case before the lamps come on.",
+   "start": 4.26,
+   "end": 8.94,
+   "words": [
+    {
+     "word": "I",
+     "start": 4.36,
+     "end": 4.568
+    },
+    {
+     "word": "am",
+     "start": 4.58,
+     "end": 4.696
+    },
+    {
+     "word": "Ben",
+     "start": 4.707,
+     "end": 5.054
+    },
+    {
+     "word": "park",
+     "start": 5.147,
+     "end": 5.413
+    },
+    {
+     "word": "detective",
+     "start": 5.425,
+     "end": 6.027
+    },
+    {
+     "word": "I",
+     "start": 6.359,
+     "end": 6.567
+    },
+    {
+     "word": "solve",
+     "start": 6.579,
+     "end": 6.868
+    },
+    {
+     "word": "every",
+     "start": 6.891,
+     "end": 7.122
+    },
+    {
+     "word": "case",
+     "start": 7.134,
+     "end": 7.458
+    },
+    {
+     "word": "before",
+     "start": 7.47,
+     "end": 7.736
+    },
+    {
+     "word": "the",
+     "start": 7.747,
+     "end": 7.829
+    },
+    {
+     "word": "lamps",
+     "start": 7.84,
+     "end": 8.106
+    },
+    {
+     "word": "come",
+     "start": 8.118,
+     "end": 8.28
+    },
+    {
+     "word": "on",
+     "start": 8.291,
+     "end": 8.592
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "try1",
+   "text": "Clue one: crumbs, leading right to the bench.",
+   "start": 9.5,
+   "end": 12.5,
+   "words": [
+    {
+     "word": "Clue",
+     "start": 9.6,
+     "end": 9.855
+    },
+    {
+     "word": "one",
+     "start": 9.866,
+     "end": 10.19
+    },
+    {
+     "word": "crumbs",
+     "start": 10.248,
+     "end": 10.711
+    },
+    {
+     "word": "leading",
+     "start": 10.931,
+     "end": 11.301
+    },
+    {
+     "word": "right",
+     "start": 11.313,
+     "end": 11.498
+    },
+    {
+     "word": "to",
+     "start": 11.51,
+     "end": 11.591
+    },
+    {
+     "word": "the",
+     "start": 11.602,
+     "end": 11.695
+    },
+    {
+     "word": "bench",
+     "start": 11.707,
+     "end": 12.146
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "try2",
+   "text": "Suspect one: Grandpa Gus, sitting there with his tea.",
+   "start": 13.06,
+   "end": 16.92,
+   "words": [
+    {
+     "word": "Suspect",
+     "start": 13.16,
+     "end": 13.762
+    },
+    {
+     "word": "one",
+     "start": 13.773,
+     "end": 14.051
+    },
+    {
+     "word": "Grandpa",
+     "start": 14.364,
+     "end": 14.78
+    },
+    {
+     "word": "Gus",
+     "start": 14.792,
+     "end": 15.22
+    },
+    {
+     "word": "sitting",
+     "start": 15.521,
+     "end": 15.787
+    },
+    {
+     "word": "there",
+     "start": 15.799,
+     "end": 15.949
+    },
+    {
+     "word": "with",
+     "start": 15.961,
+     "end": 16.077
+    },
+    {
+     "word": "his",
+     "start": 16.088,
+     "end": 16.239
+    },
+    {
+     "word": "tea",
+     "start": 16.25,
+     "end": 16.574
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "push",
+   "text": "He shook his head. He only eats soup.",
+   "start": 17.48,
+   "end": 20.14,
+   "words": [
+    {
+     "word": "He",
+     "start": 17.58,
+     "end": 17.754
+    },
+    {
+     "word": "shook",
+     "start": 17.765,
+     "end": 17.95
+    },
+    {
+     "word": "his",
+     "start": 17.962,
+     "end": 18.078
+    },
+    {
+     "word": "head",
+     "start": 18.089,
+     "end": 18.436
+    },
+    {
+     "word": "He",
+     "start": 18.768,
+     "end": 18.988
+    },
+    {
+     "word": "only",
+     "start": 19.012,
+     "end": 19.255
+    },
+    {
+     "word": "eats",
+     "start": 19.266,
+     "end": 19.474
+    },
+    {
+     "word": "soup",
+     "start": 19.486,
+     "end": 19.81
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "try3",
+   "text": "Suspect two: Lia, with a sandwich wrapper in her pocket.",
+   "start": 20.7,
+   "end": 25,
+   "words": [
+    {
+     "word": "Suspect",
+     "start": 20.8,
+     "end": 21.506
+    },
+    {
+     "word": "two",
+     "start": 21.518,
+     "end": 21.842
+    },
+    {
+     "word": "Lia",
+     "start": 22.143,
+     "end": 22.513
+    },
+    {
+     "word": "with",
+     "start": 22.802,
+     "end": 22.953
+    },
+    {
+     "word": "a",
+     "start": 22.964,
+     "end": 23.034
+    },
+    {
+     "word": "sandwich",
+     "start": 23.045,
+     "end": 23.555
+    },
+    {
+     "word": "wrapper",
+     "start": 23.566,
+     "end": 23.925
+    },
+    {
+     "word": "in",
+     "start": 23.937,
+     "end": 24.029
+    },
+    {
+     "word": "her",
+     "start": 24.041,
+     "end": 24.145
+    },
+    {
+     "word": "pocket",
+     "start": 24.157,
+     "end": 24.654
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "crisis",
+   "text": "The sun was almost gone. The lamps came on.",
+   "start": 25.56,
+   "end": 28.85,
+   "words": [
+    {
+     "word": "The",
+     "start": 25.66,
+     "end": 25.81
+    },
+    {
+     "word": "sun",
+     "start": 25.822,
+     "end": 26.146
+    },
+    {
+     "word": "was",
+     "start": 26.158,
+     "end": 26.285
+    },
+    {
+     "word": "almost",
+     "start": 26.308,
+     "end": 26.632
+    },
+    {
+     "word": "gone",
+     "start": 26.644,
+     "end": 27.049
+    },
+    {
+     "word": "The",
+     "start": 27.381,
+     "end": 27.578
+    },
+    {
+     "word": "lamps",
+     "start": 27.589,
+     "end": 27.936
+    },
+    {
+     "word": "came",
+     "start": 27.948,
+     "end": 28.168
+    },
+    {
+     "word": "on",
+     "start": 28.179,
+     "end": 28.504
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "turn",
+   "text": "Then I saw it. One crust, with tiny tooth marks.",
+   "start": 29.41,
+   "end": 33.15,
+   "words": [
+    {
+     "word": "Then",
+     "start": 29.51,
+     "end": 29.707
+    },
+    {
+     "word": "I",
+     "start": 29.718,
+     "end": 29.799
+    },
+    {
+     "word": "saw",
+     "start": 29.811,
+     "end": 30.019
+    },
+    {
+     "word": "it",
+     "start": 30.031,
+     "end": 30.239
+    },
+    {
+     "word": "One",
+     "start": 30.571,
+     "end": 30.86
+    },
+    {
+     "word": "crust",
+     "start": 30.872,
+     "end": 31.289
+    },
+    {
+     "word": "with",
+     "start": 31.37,
+     "end": 31.59
+    },
+    {
+     "word": "tiny",
+     "start": 31.601,
+     "end": 32.006
+    },
+    {
+     "word": "tooth",
+     "start": 32.018,
+     "end": 32.319
+    },
+    {
+     "word": "marks",
+     "start": 32.33,
+     "end": 32.805
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "payoff",
+   "text": "And there, licking his nose, was the real thief. Her dog.",
+   "start": 33.81,
+   "end": 37.99,
+   "words": [
+    {
+     "word": "And",
+     "start": 33.91,
+     "end": 34.118
+    },
+    {
+     "word": "there",
+     "start": 34.142,
+     "end": 34.454
+    },
+    {
+     "word": "licking",
+     "start": 34.5,
+     "end": 34.79
+    },
+    {
+     "word": "his",
+     "start": 34.801,
+     "end": 34.952
+    },
+    {
+     "word": "nose",
+     "start": 34.963,
+     "end": 35.392
+    },
+    {
+     "word": "was",
+     "start": 35.565,
+     "end": 35.739
+    },
+    {
+     "word": "the",
+     "start": 35.75,
+     "end": 35.866
+    },
+    {
+     "word": "real",
+     "start": 35.878,
+     "end": 36.167
+    },
+    {
+     "word": "thief",
+     "start": 36.178,
+     "end": 36.641
+    },
+    {
+     "word": "Her",
+     "start": 36.973,
+     "end": 37.17
+    },
+    {
+     "word": "dog",
+     "start": 37.182,
+     "end": 37.633
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "button",
+   "text": "Case closed. Next time, I am bringing two sandwiches.",
+   "start": 38.95,
+   "end": 42.74,
+   "words": [
+    {
+     "word": "Case",
+     "start": 39.05,
+     "end": 39.386
+    },
+    {
+     "word": "closed",
+     "start": 39.397,
+     "end": 39.941
+    },
+    {
+     "word": "Next",
+     "start": 40.273,
+     "end": 40.551
+    },
+    {
+     "word": "time",
+     "start": 40.563,
+     "end": 40.875
+    },
+    {
+     "word": "I",
+     "start": 40.956,
+     "end": 41.014
+    },
+    {
+     "word": "am",
+     "start": 41.025,
+     "end": 41.153
+    },
+    {
+     "word": "bringing",
+     "start": 41.164,
+     "end": 41.465
+    },
+    {
+     "word": "two",
+     "start": 41.477,
+     "end": 41.685
+    },
+    {
+     "word": "sandwiches",
+     "start": 41.697,
+     "end": 42.403
+    }
+   ]
+  }
+ ]
+}

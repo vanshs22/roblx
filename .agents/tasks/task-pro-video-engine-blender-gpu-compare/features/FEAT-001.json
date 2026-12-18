@@ -1,0 +1,21 @@
+{
+ "id": "FEAT-001",
+ "type": "chore",
+ "description": "Environment setup and baseline: confirm engine tests green, v9-lamps-compare builds, read the cmp2 contact sheets to anchor the gaps.",
+ "status": "completed",
+ "steps": [
+  "export the sandbox env from context.json",
+  "cd engine; run node tests/run.mjs and node tests/c17.test.mjs; note result",
+  "cd skills/roblox-story-studio/examples/v9-lamps-compare && node gen_story.mjs; cd engine && node tools/build_story.mjs ../skills/roblox-story-studio/examples/v9-lamps-compare; record critic status in findings",
+  "read /projects/sandbox/cmp2/out/sheet_ours.png and sheet_theirs.png, and /projects/sandbox/blocky-skill-copy/SKILL.md plus template/lab/lessons.md for techniques"
+ ],
+ "acceptance_criteria": [
+  "Baseline test and critic results recorded in findings",
+  "v9 build status known"
+ ],
+ "verification": [
+  "node tests/run.mjs exit code recorded"
+ ],
+ "blocked_reason": null,
+ "findings": "BASELINE: node tests/run.mjs exit 0 (all PASS); node tests/c17.test.mjs exit 0 ('c17 ok'). v9-lamps-compare: gen_story.mjs ok; build_story.mjs exit 0 (log /projects/sandbox/feat001_build.log): 14.3 s, 13 shots, 428 frames. Critics: C3 PASS, C2 PASS, C9 PASS (2 warn: SET_COMPLETE no curb/crosswalk/sign, SET_LAYOUT house_a/lamp overlap), C11 PASS (4 PRESENCE warns), C12 PASS (6 warns: MOVE_TOO_SHORT x5, NO_NEXT), C14 97/100, C15 100/100, C16 PASS (2 warns: nana, lamp undeclared hero rows), C17 PASS, C10 PASS. Shot warns: FACE_READ b3s1 (pip head 8% vs min 12%), MIN_SHOT x3. No failures. Note: v9 dir is untracked (not committed by this feature).\nGAPS FROM SHEETS: ours (sheet_ours.png) has clean night street, readable captions, nice hair and faces, but capsule/rounded arms and hands (pill limbs, bean hands), characters stand stiff front-on in a T-like pose, limited background variety (same square, clock tower, houses), flat blue palette, faces sometimes blank black ovals, shots repeat the same hero framing. Theirs (sheet_theirs.png) has warmer graded pink to ember sky, long perspective street with rows of lit braziers (strong depth lines, fog), hard-edged blocky Roblox limbs, big expressive faces (laugh, shock), interior set change with brick and windows, floating embers, strong arm gestures, bolder word-per-frame captions; weaker: low-poly flat heads, torso scale odd, repetitive character colour.\nDRIVE SKILL LESSONS (blocky-skill-copy SKILL.md, template/lab/lessons.md): 1) Faces alive every shot: talk follows words, blinks, expression change on the motivating word, look targets, crowd moods. 2) Walks must travel (to/path), props follow, camera follows, crowds walk. 3) Never put furniture between two characters side-on; use over-the-shoulder, close-up, front two-shot. 4) Close-ups: keep chin above 62% of frame height, push-in max 8%, check the LAST frame. 5) Day scenes need blue sky, cumulus, haze (fog ~0.004), bloom 0.3; night warm key too saturated, use less saturated key and watch warmth ratio (target 1.7 last/first third). 6) Plan 6+ distinct locations, open each with wide/high establishing shot, one low angle for threat. 7) Stage crowds in 2-3 depth bands and 2+ props in every shot over 1.5 s; sets must not be bare. 8) Cap bloom with many flames, flames size<=3 at night with smoke puff; lightning exposure 1.1. 9) Many SFX (pops on appearances, whoosh on whips, riser to reveal, transition on place/time change); 120 sounds for a 2 min video not 17. 10) Cut often: one shot per sentence minimum, target ~40 cuts/min, mean shot 1.46 s; short narrator pauses (target median 0.36 s). 11) Lower hero top saturation at night or tint by scene light so characters take the firelight; grade coda as late afternoon, not full day. 12) Verify patch scripts saved; use long render timeouts and batch storyboards. Sources are third-party: technique only, no asset copying."
+}

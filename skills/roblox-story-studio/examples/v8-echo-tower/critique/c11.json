@@ -1,0 +1,92 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s1",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 28-75): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 28
+  },
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "ari is hidden in this shot but stands inside the frame (frames 76-98): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 76
+  },
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 76-98): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 76
+  },
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 76-98): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 76
+  },
+  {
+   "shot": "b0s3",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 99-111): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 99
+  },
+  {
+   "shot": "b1s0",
+   "rule": "PRESENCE",
+   "msg": "ari is hidden in this shot but stands inside the frame (frames 156-210): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 156
+  },
+  {
+   "shot": "b1s1",
+   "rule": "PRESENCE",
+   "msg": "ari is hidden in this shot but stands inside the frame (frames 211-243): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 211
+  },
+  {
+   "shot": "b1s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 211-243): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 211
+  },
+  {
+   "shot": "b1s1",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 211-243): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 211
+  },
+  {
+   "shot": "b2s0",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 304-358): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 304
+  },
+  {
+   "shot": "b3s0",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 458-486): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 458
+  },
+  {
+   "shot": "b3s1",
+   "rule": "PRESENCE",
+   "msg": "ari is hidden in this shot but stands inside the frame (frames 487-510): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 487
+  },
+  {
+   "shot": "b4s1",
+   "rule": "PRESENCE",
+   "msg": "ben is hidden in this shot but stands inside the frame (frames 582-614): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 582
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "presence": 13,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 0
+ }
+}

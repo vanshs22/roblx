@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "lamplighter is hidden in this shot but stands inside the frame (frames 62-94): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 62
+  },
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "lantern (held by lamplighter) is hidden in this shot but stands inside the frame (frames 62-94): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 62
+  },
+  {
+   "shot": "b2s0",
+   "rule": "PRESENCE",
+   "msg": "me is hidden in this shot but stands inside the frame (frames 198-248): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 198
+  },
+  {
+   "shot": "b2s1",
+   "rule": "PRESENCE",
+   "msg": "juno is hidden in this shot but stands inside the frame (frames 249-266): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 249
+  },
+  {
+   "shot": "b1s0",
+   "rule": "SIZE_DOWNGRADE",
+   "msg": "written size medium was compiled as full (no crop:true): add crop:true to get the medium shot, or write full",
+   "frame": 95
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "presence": 4,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 1
+ }
+}

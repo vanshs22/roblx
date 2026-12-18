@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "me's planted foot slides 2.9 cm in one frame (3 frames from 3.40 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "me",
+   "t": 3.4,
+   "cm": 2.9
+  },
+  {
+   "rule": "FOOT_SLIDE",
+   "msg": "juno's planted foot slides 2.1 cm in one frame (1 frames from 3.43 s; max 2 cm): walk the move, or plant the feet before turning",
+   "who": "juno",
+   "t": 3.43,
+   "cm": 2.1
+  },
+  {
+   "rule": "GAIT_PACE",
+   "msg": "lamplighter walks 13.5 m in 3.61 s from 6.58 s: 2.24x the rig's gait (1.67 m/s; want 0.8 to 2.2): change the speed or the distance",
+   "who": "lamplighter",
+   "t": 6.58,
+   "ratio": 2.24
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "slide": {
+   "me": {
+    "episodes": 1,
+    "worst": {
+     "t": 3.43,
+     "cm": 2.9
+    }
+   },
+   "juno": {
+    "episodes": 1,
+    "worst": {
+     "t": 3.43,
+     "cm": 2.1
+    }
+   },
+   "lamplighter": {
+    "episodes": 0,
+    "worst": {
+     "cm": 0
+    }
+   }
+  },
+  "pace": [
+   1.89,
+   2.24
+  ],
+  "gait": {
+   "lamplighter:walk": 1.67
+  },
+  "contact": {
+   "n": 0,
+   "worst_m": 0
+  }
+ }
+}

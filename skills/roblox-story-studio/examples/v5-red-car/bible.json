@@ -1,0 +1,127 @@
+{
+ "title": "The Red Car",
+ "profile": "comedy",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "When the traffic light turns green, Dad drives. No waiting.",
+ "keys": [
+  "lunchbox",
+  "car",
+  "light",
+  "green",
+  "amber",
+  "ran",
+  "door",
+  "Pru"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "rae": {
+   "height_m": 1.2,
+   "look": {
+    "body": "boy",
+    "top": {
+     "kind": "hoodie",
+     "color": "#2f7fe0"
+    },
+    "pants": {
+     "color": "#2d3340"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#3a2a1c"
+    },
+    "wear": [
+     [
+      "cap",
+      "#2f7fe0"
+     ]
+    ]
+   },
+   "name": "Rae (narrator)",
+   "role": "kid who forgot her lunchbox"
+  },
+  "sam": {
+   "height_m": 1.8,
+   "look": {
+    "top": {
+     "kind": "zip",
+     "color": "#3c6e47"
+    },
+    "pants": {
+     "color": "#2a2c33"
+    },
+    "hair": {
+     "style": "buzz",
+     "color": "#262626"
+    },
+    "wear": [
+     "shades"
+    ]
+   },
+   "name": "Sam (Dad)",
+   "role": "about to drive off with the lunchbox"
+  },
+  "pru": {
+   "height_m": 1.6,
+   "look": {
+    "body": "woman",
+    "top": {
+     "kind": "blouse",
+     "color": "#f0c030"
+    },
+    "pants": {
+     "color": "#5a4a7a"
+    },
+    "hair": {
+     "style": "bun",
+     "color": "#b8863c"
+    }
+   },
+   "name": "Pru",
+   "role": "chatty neighbour from next door"
+  }
+ },
+ "props": {
+  "lunchbox": {
+   "kind": "lunchbox",
+   "size_m": 0.28,
+   "height_m": 0.2,
+   "start": {
+    "char": "sam",
+    "socket": "handL"
+   }
+  }
+ },
+ "nouns": [
+  {
+   "noun": "lunchbox",
+   "id": "lunchbox"
+  },
+  {
+   "noun": "Pru",
+   "id": "pru"
+  },
+  {
+   "noun": "light",
+   "id": "lamp5"
+  }
+ ],
+ "palette": {
+  "red": "the car and the stop light: Dad is leaving",
+  "yellow": "sunny morning",
+  "green": "the light: time is up"
+ },
+ "facts": [],
+ "look": "day_clean",
+ "pace": "reel_short"
+}

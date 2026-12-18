@@ -36,7 +36,7 @@ export function c0(tl, worldSets, { beats = [], sceneBeats = [] } = {}) {
       if (t < list[i].t + 0.7 || list[i].pose === 'stand') { bad = 0; continue; }   // let the transition finish; a standing character may crouch inside a jump or emote
       const st = sampleCharacter(tl, id, t, { idle: false }); if (!placed(st)) continue;
       const r = (st.pelvisY ?? LEG * u) / (LEG * u), want = RATIO[list[i].pose];
-      if (Math.abs(r - want) > 0.14) { if (!bad++) first = { t, saw: nearest(r), want: list[i].pose }; if (bad === 4) { E('posture_reset', `${id} should be ${first.want} from ${list[i].t.toFixed(1)} s but is ${first.saw} at ${first.t.toFixed(1)} s (a later clip reset the posture)`); break; } } else bad = 0;
+      if (list[i].pose === 'sit' ? r < want - 0.14 : Math.abs(r - want) > 0.14) { if (!bad++) first = { t, saw: nearest(r), want: list[i].pose }; if (bad === 4) { E('posture_reset', `${id} should be ${first.want} from ${list[i].t.toFixed(1)} s but is ${first.saw} at ${first.t.toFixed(1)} s (a later clip reset the posture)`); break; } } else bad = 0;
     }
   }
 
@@ -59,6 +59,7 @@ export function c0(tl, worldSets, { beats = [], sceneBeats = [] } = {}) {
   }
 
   // 3. teleports and walking through geometry
+  const seatedAt = (id, t) => (tl.posture?.[id] || []).reduce((p, e) => (e.t <= t ? e.pose : p), 'stand') === 'sit';   // a seated character rests on the seat collider, not in it
   const hit = {}, jump = (st, prev) => Math.hypot(st.pos[0] - prev.x, st.pos[2] - prev.z);
   for (const id of Object.keys(tl.characters)) {
     let prev = null;
@@ -66,7 +67,7 @@ export function c0(tl, worldSets, { beats = [], sceneBeats = [] } = {}) {
       const t = f / fps, st = sampleCharacter(tl, id, t, { idle: false }); if (!placed(st)) { prev = null; continue; }
       const w = worldAt(t); if (prev && prev.w === w.id && jump(st, prev) > 0.5 && jump(st, prev) < 50 && !hit[id + 'tp']) { hit[id + 'tp'] = 1; E('teleport', `${id} jumps ${jump(st, prev).toFixed(1)} m in one frame at ${t.toFixed(2)} s`); }
       prev = { w: w.id, x: st.pos[0], z: st.pos[2] };
-      for (const c of worldSets[w.id]?.colliders || []) if (st.pos[0] > c.x0 + 0.05 && st.pos[0] < c.x1 - 0.05 && st.pos[2] > c.z0 + 0.05 && st.pos[2] < c.z1 - 0.05 && !hit[id + c.id]) { hit[id + c.id] = 1; E('through_geometry', `${id} stands inside ${c.id} at ${t.toFixed(2)} s`); }
+      for (const c of worldSets[w.id]?.colliders || []) if (!seatedAt(id, t) && st.pos[0] > c.x0 + 0.05 && st.pos[0] < c.x1 - 0.05 && st.pos[2] > c.z0 + 0.05 && st.pos[2] < c.z1 - 0.05 && !hit[id + c.id]) { hit[id + c.id] = 1; E('through_geometry', `${id} stands inside ${c.id} at ${t.toFixed(2)} s`); }
     }
   }
 

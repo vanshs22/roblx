@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [
+   "NOUNS: bible has no nouns"
+  ],
+  "scale": 0,
+  "studs": {
+   "me": 5.4,
+   "juno": 3.9,
+   "lamplighter": 8.2
+  },
+  "hues": [
+   {
+    "name": "blue",
+    "deg": 228,
+    "n": 7
+   },
+   {
+    "name": "red",
+    "deg": 349,
+    "n": 1
+   },
+   {
+    "name": "orange",
+    "deg": 24,
+    "n": 2
+   },
+   {
+    "name": "orange",
+    "deg": 41,
+    "n": 2
+   }
+  ],
+  "sets": {
+   "street_night_v3": {
+    "place": "street",
+    "props": 39,
+    "engine_gaps": [
+     "traffic_light"
+    ]
+   }
+  }
+ }
+}

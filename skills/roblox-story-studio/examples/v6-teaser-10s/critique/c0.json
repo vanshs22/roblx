@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "narration_unshown",
+   "msg": "beat 1 says \"counted\" (pointing) but no action in the beat shows it. Add the action, or set ir.not_literal:[\"pointing\"] if the line is figurative",
+   "beat": 1
+  }
+ ],
+ "facts": []
+}

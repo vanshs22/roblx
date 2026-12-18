@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "skipped": [
+   "all: cameras failed"
+  ]
+ }
+}

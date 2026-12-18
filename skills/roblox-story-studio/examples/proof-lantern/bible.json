@@ -1,0 +1,96 @@
+{
+ "title": "The Last Lantern",
+ "profile": "mystery_night",
+ "voice": {
+  "name": "en-US-AvaNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "Every window keeps a lantern lit until the whole family is home. The lamp keeper fills one lantern per house, only before dark.",
+ "keys": [
+  "lantern",
+  "window",
+  "home",
+  "dark",
+  "ran",
+  "scared",
+  "lit",
+  "house"
+ ],
+ "captionColors": [
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff",
+  "#b8ff8a"
+ ],
+ "cast": {
+  "tess": {
+   "height_m": 1.4,
+   "look": {
+    "outfit": "3xnp5p8svd"
+   },
+   "name": "Tess (narrator)",
+   "role": "big sister, carries the lantern home"
+  },
+  "ottie": {
+   "height_m": 1.1,
+   "look": {
+    "outfit": "qd84s3gh36"
+   },
+   "name": "Ottie",
+   "role": "her little brother, waits by the window"
+  },
+  "keeper": {
+   "height_m": 1.8,
+   "look": {
+    "outfit": "bk6hbfjth5"
+   },
+   "name": "the lamp keeper",
+   "role": "fills one lantern per house before dark"
+  }
+ },
+ "props": {
+  "lantern": {
+   "kind": "lantern",
+   "size_m": 0.35,
+   "height_m": 0.35,
+   "start": {
+    "char": "tess",
+    "socket": "handR"
+   },
+   "lit": true
+  },
+  "crate": {
+   "kind": "crate",
+   "seat": 0.45,
+   "height_m": 0.45,
+   "note": "the bakery_in set crate Ottie sits on: drawn by the set, never placed as a prop"
+  }
+ },
+ "nouns": [
+  {
+   "noun": "lantern",
+   "id": "lantern"
+  },
+  {
+   "noun": "lamp keeper",
+   "id": "keeper"
+  },
+  {
+   "noun": "house",
+   "id": "home_c"
+  },
+  {
+   "noun": "Ottie",
+   "id": "ottie"
+  }
+ ],
+ "palette": {
+  "orange": "late sun and lantern flame: warmth, someone is coming home",
+  "yellow": "lantern glow: home is safe",
+  "blue": "night: the wait in the dark",
+  "azure": "night sky outside the window"
+ },
+ "facts": []
+}

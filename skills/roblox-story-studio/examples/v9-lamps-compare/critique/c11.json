@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [
+  {
+   "shot": "b0s2",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 38-68): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 38
+  },
+  {
+   "shot": "b1s0",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 69-82): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 69
+  },
+  {
+   "shot": "b2s0",
+   "rule": "PRESENCE",
+   "msg": "pip is hidden in this shot but stands inside the frame (frames 134-166): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 134
+  },
+  {
+   "shot": "b3s1",
+   "rule": "PRESENCE",
+   "msg": "shade is hidden in this shot but stands inside the frame (frames 230-267): on this angle they vanish. Name them in subjects or foreground, or set solo:false",
+   "frame": 230
+  }
+ ],
+ "metrics": {
+  "skipped": [],
+  "presence": 4,
+  "prop_teleport": 0,
+  "prop_touch": 0,
+  "prop_state": 0,
+  "size_downgrade": 0
+ }
+}

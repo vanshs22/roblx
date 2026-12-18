@@ -1,0 +1,622 @@
+{
+ "seed": 11,
+ "mood": "horror",
+ "pieces": [
+  {
+   "kind": "ground",
+   "tex": "tex_grass",
+   "rect": [
+    -150,
+    -150,
+    150,
+    150
+   ],
+   "tile": 6,
+   "tint": 11065464
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_asphalt",
+   "rect": [
+    -80,
+    -4,
+    80,
+    4
+   ],
+   "tile": 4,
+   "y": 0.02,
+   "wet": {
+    "roughness": 0.42,
+    "darken": 0.3,
+    "env": 0.12
+   }
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_concrete",
+   "rect": [
+    -80,
+    -9,
+    80,
+    -4
+   ],
+   "tile": 3,
+   "y": 0.04,
+   "tint": 15328474,
+   "wet": {
+    "roughness": 0.42,
+    "darken": 0.3,
+    "env": 0.12
+   }
+  },
+  {
+   "kind": "ground",
+   "tex": "tex_concrete",
+   "rect": [
+    -80,
+    4,
+    80,
+    9
+   ],
+   "tile": 3,
+   "y": 0.04,
+   "tint": 15328474,
+   "wet": {
+    "roughness": 0.42,
+    "darken": 0.3,
+    "env": 0.12
+   }
+  },
+  {
+   "kind": "grass",
+   "rect": [
+    -30,
+    10,
+    30,
+    30
+   ],
+   "count": 15750,
+   "seed": 5,
+   "avoid": [
+    [
+     -80,
+     -9.5,
+     80,
+     9.5
+    ]
+   ]
+  },
+  {
+   "kind": "curb",
+   "rect": [
+    -80,
+    -4.12,
+    80,
+    -3.97
+   ]
+  },
+  {
+   "kind": "curb",
+   "rect": [
+    -80,
+    3.97,
+    80,
+    4.12
+   ]
+  },
+  {
+   "kind": "dashes",
+   "x": [
+    -80,
+    80
+   ],
+   "z": 0
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -2.2,
+    -14.4
+   ],
+   "rotY": 0,
+   "id": "home_a",
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.8
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -4.4,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    0.0,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    4,
+    -14.4
+   ],
+   "rotY": 0,
+   "id": "home_b",
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.8
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    1.7999999999999998,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    6.2,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "alley",
+   "id": "alley",
+   "at": [
+    9.4,
+    -14
+   ],
+   "w": 5,
+   "d": 7,
+   "crateDepth": 3.3
+  },
+  {
+   "kind": "bakery",
+   "id": "bakery",
+   "at": [
+    15.4,
+    -14
+   ],
+   "w": 7,
+   "d": 8,
+   "h": 4.6,
+   "layer": "bg"
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    23.5,
+    -14.4
+   ],
+   "rotY": 0,
+   "id": "home_c",
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.8
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    21.3,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    25.7,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -9.6,
+    -14.4
+   ],
+   "rotY": 0,
+   "id": "home_d",
+   "layer": "bg",
+   "collider_h": 5,
+   "s": 0.8
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -11.8,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "fence",
+   "at": [
+    -7.3999999999999995,
+    -10.6
+   ],
+   "rotY": 0,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    -14,
+    -9.2
+   ],
+   "h": 4.2
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    -7,
+    -9.2
+   ],
+   "h": 4.2
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    1,
+    -9.2
+   ],
+   "h": 4.2
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    7.2,
+    -9.2
+   ],
+   "h": 4.2
+  },
+  {
+   "kind": "lamp",
+   "at": [
+    26,
+    -9.2
+   ],
+   "h": 4.2
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -20,
+    -9.9
+   ],
+   "rotY": -7.4,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    30,
+    -9.9
+   ],
+   "rotY": 11.1,
+   "layer": "mid"
+  },
+  {
+   "kind": "bench",
+   "at": [
+    -13.5,
+    -9.6
+   ],
+   "layer": "fg"
+  },
+  {
+   "kind": "glb",
+   "file": "mailbox",
+   "at": [
+    2,
+    -9.6
+   ],
+   "rotY": 3.1416,
+   "layer": "fg"
+  },
+  {
+   "kind": "glb",
+   "file": "bush",
+   "at": [
+    -16,
+    -11.3
+   ],
+   "rotY": -16,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "bush",
+   "at": [
+    -4.6,
+    -11.3
+   ],
+   "rotY": -4.6,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "bush",
+   "at": [
+    6.2,
+    -11.3
+   ],
+   "rotY": 6.2,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "bush",
+   "at": [
+    20.6,
+    -11.3
+   ],
+   "rotY": 20.6,
+   "layer": "fg",
+   "collider": false
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -24,
+    10.5
+   ],
+   "rotY": -8.879999999999999,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    -6,
+    10.5
+   ],
+   "rotY": -2.2199999999999998,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "tree",
+   "at": [
+    12,
+    10.5
+   ],
+   "rotY": 4.4399999999999995,
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    -22,
+    22
+   ],
+   "rotY": 3.14159,
+   "layer": "bg",
+   "collider_h": 5
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    -8,
+    22
+   ],
+   "rotY": 3.14159,
+   "layer": "bg",
+   "collider_h": 5
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    6,
+    22
+   ],
+   "rotY": 3.14159,
+   "layer": "bg",
+   "collider_h": 5
+  },
+  {
+   "kind": "glb",
+   "file": "house_b",
+   "at": [
+    20,
+    22
+   ],
+   "rotY": 3.14159,
+   "layer": "bg",
+   "collider_h": 5
+  },
+  {
+   "kind": "glb",
+   "file": "house_a",
+   "at": [
+    34,
+    22
+   ],
+   "rotY": 3.14159,
+   "layer": "bg",
+   "collider_h": 5
+  },
+  {
+   "kind": "glb",
+   "file": "car_body",
+   "at": [
+    -13.5,
+    -2.9
+   ],
+   "rotY": 0,
+   "id": "car1",
+   "layer": "mid"
+  },
+  {
+   "kind": "glb",
+   "file": "bench",
+   "at": [
+    3.5,
+    5.4
+   ],
+   "rotY": 3.1416,
+   "id": "bench_glb",
+   "layer": "fg"
+  },
+  {
+   "kind": "glb",
+   "file": "lamp",
+   "at": [
+    -2.0,
+    4.6
+   ],
+   "rotY": 3.1416,
+   "id": "lamp_glb",
+   "light": [
+    0.5,
+    3.24,
+    0
+   ],
+   "layer": "fg"
+  },
+  {
+   "kind": "glb",
+   "file": "table",
+   "at": [
+    12.0,
+    5.7
+   ],
+   "rotY": 0.3,
+   "id": "table_out",
+   "layer": "mid",
+   "width_m": 1.2
+  }
+ ],
+ "marks": {
+  "sidewalk_start": [
+   -8,
+   -6.6,
+   0
+  ],
+  "sidewalk_mid": [
+   4,
+   -6.6,
+   0
+  ],
+  "far_east": [
+   40,
+   -6,
+   3.14
+  ]
+ },
+ "lanes": [
+  {
+   "name": "road",
+   "box": [
+    -34,
+    -3,
+    60,
+    3
+   ],
+   "y": [
+    0.5,
+    3
+   ]
+  },
+  {
+   "name": "opposite_walk",
+   "box": [
+    -34,
+    5,
+    60,
+    8
+   ],
+   "y": [
+    0.6,
+    3
+   ]
+  },
+  {
+   "name": "anywhere",
+   "box": [
+    -60,
+    -9.6,
+    70,
+    60
+   ],
+   "y": [
+    0.4,
+    45
+   ]
+  },
+  {
+   "name": "alley_mouth",
+   "box": [
+    7,
+    -13,
+    11.8,
+    -9
+   ],
+   "y": [
+    0.5,
+    2.2
+   ]
+  },
+  {
+   "name": "yard",
+   "box": [
+    -12,
+    -11.55,
+    30,
+    -9
+   ],
+   "y": [
+    0.6,
+    2.6
+   ]
+  }
+ ],
+ "note": "street_night_v3: wet night street dressed entirely with Sculta GLB backgrounds (houses with emissive windows, trees, fences, bushes, mailbox) + the bakery/alley kit; lamps stay procedural (they carry the lamp lights and landmarks).",
+ "wet": true
+}

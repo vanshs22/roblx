@@ -1,7 +1,7 @@
 // Face parameters (pure) and the canvas drawing of them (browser only).
 // Params: browY -1..1 (raise), browAng -1..1 (+ inner ends up = worried, - = angry), eyeOpen 0..1, eyeW scale, pupil scale,
 // mCurve -1..1 (frown..smile), mOpen 0..1, mW scale, mShift -1..1 (smirk), blush/tear/sweat 0..1.
-export const NEUTRAL = { browY: 0, browAng: 0, eyeOpen: 1, eyeW: 1, pupil: 1, mCurve: 0.15, mOpen: 0, mW: 1, mShift: 0, blush: 0, tear: 0, sweat: 0 };
+export const NEUTRAL = { browY: 0, browAng: 0, eyeOpen: 1, eyeW: 1, pupil: 1, mCurve: 0.15, mOpen: 0, mW: 1, mShift: 0, blush: 0, tear: 0, sweat: 0, gx: 0, gy: 0, skew: 0, void: 0, shut: 0, round: 0 };
 export const EXPR = {
   neutral: {},
   happy: { mCurve: 0.8, eyeOpen: 0.85, browY: 0.2, blush: 0.2 },
@@ -27,11 +27,31 @@ export const EXPR = {
   sly: { mCurve: 0.5, mShift: 0.5, browAng: -0.7, eyeOpen: 0.55 },
   determined: { mCurve: -0.05, browAng: -0.6, browY: -0.1, eyeOpen: 0.9, pupil: 0.9 },
   love: { mCurve: 0.8, eyeOpen: 0.7, blush: 0.9, browY: 0.3, pupil: 1.2 },
+  // v10 range: black void eyes, shut eyes, an O mouth, and eye-look / skewed-brow faces
+  void: { void: 1, mCurve: -0.05, browY: -0.1, browAng: -0.15 },
+  void_grin: { void: 1, mCurve: 1, mOpen: 0.5, mW: 1.45, browAng: -0.5, browY: 0.1 },
+  closed: { eyeOpen: 0, shut: 0, mCurve: 0, browY: 0 },
+  closed_smile: { eyeOpen: 0, shut: 1, mCurve: 0.85, browY: 0.25, blush: 0.4 },
+  mouth_o: { mCurve: 0, mOpen: 0.9, mW: 0.4, browY: 0.35, round: 1 },
+  gasp: { round: 1, mCurve: 0, mOpen: 1, mW: 0.7, browY: 1, eyeW: 1.3, pupil: 0.35, gy: -0.2 },
+  smirk: { mCurve: 0.6, mShift: 0.8, skew: 0.8, browY: 0.05, browAng: -0.2, eyeOpen: 0.75, gx: 0.5 },
+  evil_grin: { mCurve: 1, mOpen: 0.45, mW: 1.4, browAng: -1, browY: -0.25, eyeOpen: 0.65, pupil: 0.7 },
+  deadpan: { mCurve: -0.05, eyeOpen: 0.5, browY: -0.1, pupil: 0.8 },
+  wince: { eyeOpen: 0, shut: 0, mCurve: -0.6, mOpen: 0.3, mW: 1.1, browAng: 1, browY: -0.1, sweat: 0.5 },
+  terror: { mCurve: -0.3, mOpen: 1, mW: 1.2, browY: 1, browAng: 0.9, eyeW: 1.35, pupil: 0.25, sweat: 1 },
+  cackle: { eyeOpen: 0, shut: 1, mCurve: 1, mOpen: 1, mW: 1.4, browY: 0.5, blush: 0.5 },
+  sideeye: { gx: 1, eyeOpen: 0.65, mCurve: -0.1, mShift: -0.3, browAng: -0.3, skew: 0.4 },
+  look_up: { gy: -1, mCurve: 0.1, browY: 0.4, eyeOpen: 0.9 },
+  look_down: { gy: 1, mCurve: -0.2, browY: -0.1, eyeOpen: 0.8, browAng: 0.3 },
+  pout: { mCurve: -0.9, mW: 0.6, browAng: 0.5, browY: -0.15, blush: 0.4, eyeOpen: 0.8 },
 };
+export const NEW_FACES = ['void', 'void_grin', 'closed', 'closed_smile', 'mouth_o', 'gasp', 'smirk', 'evil_grin', 'deadpan', 'wince', 'terror', 'cackle', 'sideeye', 'look_up', 'look_down', 'pout']
 export const EXPRESSIONS = Object.keys(EXPR);
 // Our 24 expression names -> the vendored face pack's names (decal faces: they swap on the beat, like the reference shorts)
 export const FACE_OF = { neutral: 'neutral', happy: 'happy', smile: 'smile', grin: 'grin', laugh: 'laugh', sad: 'sad', cry: 'tear', worried: 'worried', scared: 'scared', shock: 'oh', surprise: 'oh',
-  angry: 'angry', annoyed: 'determined', smug: 'smirk', proud: 'cool', embarrassed: 'shy', confused: 'worried', thinking: 'neutral', sleepy: 'sleep', bored: 'bored', disgust: 'frown', sly: 'smirk', determined: 'determined', love: 'love' };
+  angry: 'angry', annoyed: 'determined', smug: 'smirk', proud: 'smile', embarrassed: 'shy', confused: 'worried', thinking: 'neutral', sleepy: 'sleep', bored: 'bored', disgust: 'frown', sly: 'smirk', determined: 'determined', love: 'love' };
+// v10 faces are drawn by the comic face painter only (no face-pack decal), so they live in their own map
+export const FACE_OF_V10 = Object.fromEntries(NEW_FACES.map((n) => [n, 'v10_' + n]));
 // speech mouth -> the avatar's speak({open, wide, round})
 export const talkShape = m => (m ? { open: m.mOpen, wide: m.mW > 1.15 ? 1 : 0, round: m.mW < 0.7 ? 1 : 0 } : null);
 export const VIS = { rest: { mOpen: 0 }, A: { mOpen: 0.85, mW: 1, mCurve: 0 }, E: { mOpen: 0.35, mW: 1.35, mCurve: 0.2 }, O: { mOpen: 0.7, mW: 0.55, mCurve: 0 }, M: { mOpen: 0, mW: 0.9, mCurve: -0.05 } };
@@ -41,7 +61,7 @@ export function faceParams(weights, { mouth = null, blink = 0, gaze = [0, 0] } =
   const p = { ...NEUTRAL };
   for (const [name, w] of weights) { const e = EXPR[name]; if (!e) throw new Error(`unknown expression "${name}"`); for (const k in e) p[k] += w * (e[k] - NEUTRAL[k]); }
   if (mouth) for (const k of MOUTH) p[k] = mouth[k] ?? p[k];     // speech overrides the mouth only; brows and eyes keep the emotion
-  p.eyeOpen *= 1 - blink; p.gx = gaze[0]; p.gy = gaze[1];
+  p.eyeOpen *= 1 - blink; p.gx += gaze[0]; p.gy += gaze[1];
   return p;
 }
 

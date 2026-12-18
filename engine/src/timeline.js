@@ -1,7 +1,7 @@
 // Pure timeline sampler: timeline.json + time -> state. No three.js, no DOM, deterministic.
 // Track keys: {t, v, e}. The ease `e` on a key shapes the segment that STARTS at that key. v is a number or an array.
 import { ease, clamp01 } from './ease.js';
-import { mouthAt, wordsToVisemes, blinkAt, FACE_OF, talkShape } from './face.js';
+import { mouthAt, wordsToVisemes, blinkAt, FACE_OF, FACE_OF_V10, talkShape } from './face.js';
 import { walkFrame } from './anim.js';
 import { studM } from './units.js';
 
@@ -38,7 +38,7 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
   const joints = {};
   for (const k of Object.keys(T)) if (k.startsWith(`${id}.j.`)) joints[k.slice(id.length + 3)] = sampleTrack(T[k], t);
   const w = exprWeights(T[`${id}.face`], t), top = w.reduce((a, b) => (b[1] > a[1] ? b : a))[0];   // decal faces swap at the middle of a blend
-  if (!FACE_OF[top]) throw new Error(`unknown expression "${top}"`);
+  if (!(FACE_OF[top] ?? FACE_OF_V10[top])) throw new Error(`unknown expression "${top}"`);
   // only the speaker's own dialogue moves the mouth; narration never does
   const line = (tl.speech || []).find(l => l.who === id && l.mode === 'dialogue' && t >= l.t0 && t <= l.t1);
   const mouth = line ? mouthAt(segsFor(tl, line), t) : null, blinkOff = (T[`${id}.noblink`] || []).some(r => t >= r.t0 && t <= r.t1);
@@ -68,12 +68,14 @@ export function sampleCharacter(tl, id, t, { idle = true } = {}) {
     if (!walk) { add('shoulderL', [0.06 * s(t * 1.7 + ph), 0, 0.03 * (1 + s(t * 1.1 + ph))]); add('shoulderR', [0.06 * s(t * 1.7 + ph + 1), 0, -0.03 * (1 + s(t * 1.1 + ph + 2))]); }
   }
   pos = [pos[0], pos[1] + lift, pos[2]];
-  return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
+  return { pos, rotY: ry, scale, stretch: get('stretch') ?? 1, pelvisY: pelvisY === undefined ? undefined : (walk ? pelvisY : pelvisY * u), joints, ik, faceName: FACE_OF[top] ?? FACE_OF_V10[top], blinkOn: !blinkOff && blinkAt(hash(id), t) > 0.5, mouth: talkShape(mouth), breath };
 }
 
 // Camera shake as a pure translation (no roll, no rotation): fraction of the camera-to-target distance, decaying. Applied by the player only, so critics see the clean camera.
 export function shakeAt(tl, t) {
-  let x = 0, y = 0; for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
+  let x = 0, y = 0;
+  // A locked-off shot (shot.still, marked after the camera solve) gets a hint of handheld breathing so it never reads as a frozen picture: two slow sines, ~1 % of the frame width.
+  if (tl.look) { const s = (tl.shots || []).find(q => q.still && t >= q.f0 / tl.fps && t < (q.f1 + 1) / tl.fps); if (s) { x += 0.0035 * Math.sin(t * 1.9 + s.f0) + 0.0012 * Math.sin(t * 4.3 + 1.1); y += 0.0018 * Math.sin(t * 1.5 + 0.7 + s.f0) + 0.0008 * Math.sin(t * 3.7); } } for (const s of tl.shakes || []) { if (t < s.t0 || t > s.t1) continue; const k = (1 - (t - s.t0) / (s.t1 - s.t0)) ** 2 * s.amp; x += k * Math.sin(t * 61 + s.t0 * 7); y += k * Math.sin(t * 47 + s.t0 * 3 + 1.3); }
   return [x, y];
 }
 // Level 0..1 of street lamp i at time t from tl.lamps [{i:number|'all', t0, t1, to}] (linear fade to `to`, later events build on earlier ones).
@@ -81,13 +83,38 @@ export function lampLevel(tl, i, t) {
   let lv = 1; for (const e of (tl.lamps || []).filter(e => e.i === 'all' || e.i === i).sort((a, b) => a.t0 - b.t0)) { if (t >= e.t1) lv = e.to; else if (t > e.t0) lv += (e.to - lv) * ((t - e.t0) / (e.t1 - e.t0)); }
   return lv;
 }
+// Dutch tilt: a shot with intent.roll (degrees, at most 8) tilts the camera, eased in over the first half second of the shot so the cut itself is level; radians out.
+// Pure function of t; critics read it through sampleCamera().roll so they judge the picture that is drawn.
+export const MAX_ROLL_DEG = 8;
+export function rollAt(tl, t) {
+  const s = (tl.shots || []).find(x => t >= x.f0 / tl.fps - 1e-9 && t < (x.f1 + 1) / tl.fps - 1e-9); if (!s || !s.intent?.roll) return 0;
+  const t0 = s.f0 / tl.fps, d = Math.min(0.5, ((s.f1 + 1) / tl.fps - t0) * 0.5), u = Math.min(1, Math.max(0, (t - t0) / (d || 1))); return s.intent.roll * Math.PI / 180 * u * u * (3 - 2 * u);
+}
+// Whip blur at a cut (tl.whips [{f, dir:[dx,dy], len}], f = first frame of the incoming shot): the last 3 frames of the outgoing shot and the first 3 of the incoming one are
+// smeared along dir (len = fraction of the frame width at the peak). Returns the blur vector in uv units for frame n, [0,0] when none.
+const WHIP_RAMP = { '-3': 0.3, '-2': 0.65, '-1': 1.0, '0': 1.0, '1': 0.55, '2': 0.2 };
+export function whipAt(tl, n) {
+  for (const w of tl.whips || []) { const a = WHIP_RAMP[n - w.f]; if (a) return [w.dir[0] * w.len * a, w.dir[1] * w.len * a]; }
+  return [0, 0];
+}
+// Colour wash (tl.hud kind 'wash' {t0,t1,color:[r,g,b],alpha}): rises and falls with a sine; returns [amount 0..1, color].
+export function washAt(tl, t) {
+  let a = 0, color = [1, 0.2, 0.2]; for (const h of tl.hud || []) if (h.kind === 'wash' && t >= h.t0 && t <= h.t1) { const k = (h.alpha ?? 0.5) * Math.sin(Math.PI * (t - h.t0) / (h.t1 - h.t0 || 1)); if (k > a) { a = k; color = h.color || color; } }
+  return [a, color];
+}
 export function sampleCamera(tl, t) {
   const g = n => sampleTrack(tl.tracks[`cam.${n}`], t);
-  return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35 };   // no roll channel exists on purpose
+  return { pos: g('pos'), target: g('target'), fov: g('fov') ?? 35, roll: rollAt(tl, t) };
 }
 
 // Door angle (radians) of door `id` at time t from tl.doors [{id,t0,t1,to}]: eased swing from the previous angle to `to` (positive = into the building).
 export function doorAngle(tl, id, t) {
   let a = 0; for (const e of (tl.doors || []).filter(e => e.id === id).sort((x, y) => x.t0 - y.t0)) { if (t >= e.t1) a = e.to; else if (t > e.t0) { const k = (t - e.t0) / (e.t1 - e.t0), s = k * k * (3 - 2 * k); a += (e.to - a) * s; } }
   return a + (tl.doorShake || []).reduce((z, s) => (s.id === id && t >= s.t0 && t < s.t1 ? z + s.amp * Math.sin((t - s.t0) * 60) * (1 - (t - s.t0) / (s.t1 - s.t0)) : z), 0);
+}
+
+// Material tints (tl.tints [{mat,t0,t1,color,i}]): returns {mat: {k, color, i}} with k 0..1 eased, the latest tint per material that has started by t.
+export function tintsAt(tl, t) {
+  const out = {}; for (const e of (tl.tints || []).slice().sort((a, b) => a.t0 - b.t0)) { if (t < e.t0) continue; const k = Math.min(1, (t - e.t0) / Math.max(1e-3, e.t1 - e.t0)); out[e.mat] = { k: k * k * (3 - 2 * k), color: e.color, i: e.i }; }
+  return out;
 }

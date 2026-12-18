@@ -1,0 +1,691 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+8",
+ "duration": 42.86,
+ "lines": [
+  {
+   "index": 0,
+   "id": "hook",
+   "text": "First day at a new school, and my locker would not open.",
+   "start": 0,
+   "end": 2.88,
+   "words": [
+    {
+     "word": "First",
+     "start": 0.1,
+     "end": 0.447
+    },
+    {
+     "word": "day",
+     "start": 0.459,
+     "end": 0.575
+    },
+    {
+     "word": "at",
+     "start": 0.586,
+     "end": 0.679
+    },
+    {
+     "word": "a",
+     "start": 0.69,
+     "end": 0.713
+    },
+    {
+     "word": "new",
+     "start": 0.725,
+     "end": 0.91
+    },
+    {
+     "word": "school",
+     "start": 0.922,
+     "end": 1.292
+    },
+    {
+     "word": "and",
+     "start": 1.362,
+     "end": 1.419
+    },
+    {
+     "word": "my",
+     "start": 1.431,
+     "end": 1.524
+    },
+    {
+     "word": "locker",
+     "start": 1.535,
+     "end": 1.929
+    },
+    {
+     "word": "would",
+     "start": 1.94,
+     "end": 2.056
+    },
+    {
+     "word": "not",
+     "start": 2.068,
+     "end": 2.253
+    },
+    {
+     "word": "open",
+     "start": 2.264,
+     "end": 2.542
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "rule",
+   "text": "Here, every locker sticks, and nobody tells the new kid where to hit it.",
+   "start": 3.54,
+   "end": 7.33,
+   "words": [
+    {
+     "word": "Here",
+     "start": 3.64,
+     "end": 3.964
+    },
+    {
+     "word": "every",
+     "start": 4.277,
+     "end": 4.427
+    },
+    {
+     "word": "locker",
+     "start": 4.439,
+     "end": 4.786
+    },
+    {
+     "word": "sticks",
+     "start": 4.797,
+     "end": 5.191
+    },
+    {
+     "word": "and",
+     "start": 5.318,
+     "end": 5.446
+    },
+    {
+     "word": "nobody",
+     "start": 5.457,
+     "end": 5.804
+    },
+    {
+     "word": "tells",
+     "start": 5.816,
+     "end": 6.059
+    },
+    {
+     "word": "the",
+     "start": 6.071,
+     "end": 6.14
+    },
+    {
+     "word": "new",
+     "start": 6.152,
+     "end": 6.29
+    },
+    {
+     "word": "kid",
+     "start": 6.302,
+     "end": 6.487
+    },
+    {
+     "word": "where",
+     "start": 6.499,
+     "end": 6.615
+    },
+    {
+     "word": "to",
+     "start": 6.626,
+     "end": 6.672
+    },
+    {
+     "word": "hit",
+     "start": 6.684,
+     "end": 6.846
+    },
+    {
+     "word": "it",
+     "start": 6.858,
+     "end": 6.996
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "want",
+   "text": "I just needed my book inside before the bell.",
+   "start": 7.89,
+   "end": 10.39,
+   "words": [
+    {
+     "word": "I",
+     "start": 7.99,
+     "end": 8.129
+    },
+    {
+     "word": "just",
+     "start": 8.14,
+     "end": 8.36
+    },
+    {
+     "word": "needed",
+     "start": 8.372,
+     "end": 8.615
+    },
+    {
+     "word": "my",
+     "start": 8.627,
+     "end": 8.742
+    },
+    {
+     "word": "book",
+     "start": 8.754,
+     "end": 8.985
+    },
+    {
+     "word": "inside",
+     "start": 8.997,
+     "end": 9.39
+    },
+    {
+     "word": "before",
+     "start": 9.402,
+     "end": 9.691
+    },
+    {
+     "word": "the",
+     "start": 9.703,
+     "end": 9.772
+    },
+    {
+     "word": "bell",
+     "start": 9.784,
+     "end": 10.039
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "try1",
+   "text": "I pulled with both hands.",
+   "start": 10.95,
+   "end": 12.82,
+   "words": [
+    {
+     "word": "I",
+     "start": 11.05,
+     "end": 11.189
+    },
+    {
+     "word": "pulled",
+     "start": 11.2,
+     "end": 11.478
+    },
+    {
+     "word": "with",
+     "start": 11.49,
+     "end": 11.571
+    },
+    {
+     "word": "both",
+     "start": 11.582,
+     "end": 11.814
+    },
+    {
+     "word": "hands",
+     "start": 11.825,
+     "end": 12.277
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "crisis",
+   "text": "Then my book hit the floor, right in front of her.",
+   "start": 13.38,
+   "end": 16.14,
+   "words": [
+    {
+     "word": "Then",
+     "start": 13.48,
+     "end": 13.712
+    },
+    {
+     "word": "my",
+     "start": 13.723,
+     "end": 13.827
+    },
+    {
+     "word": "book",
+     "start": 13.839,
+     "end": 14.012
+    },
+    {
+     "word": "hit",
+     "start": 14.024,
+     "end": 14.163
+    },
+    {
+     "word": "the",
+     "start": 14.174,
+     "end": 14.255
+    },
+    {
+     "word": "floor",
+     "start": 14.267,
+     "end": 14.672
+    },
+    {
+     "word": "right",
+     "start": 14.985,
+     "end": 15.135
+    },
+    {
+     "word": "in",
+     "start": 15.147,
+     "end": 15.228
+    },
+    {
+     "word": "front",
+     "start": 15.239,
+     "end": 15.482
+    },
+    {
+     "word": "of",
+     "start": 15.494,
+     "end": 15.575
+    },
+    {
+     "word": "her",
+     "start": 15.587,
+     "end": 15.806
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "try2",
+   "text": "I said hi. She stopped. Then she kept walking.",
+   "start": 16.7,
+   "end": 20.13,
+   "words": [
+    {
+     "word": "I",
+     "start": 16.8,
+     "end": 16.962
+    },
+    {
+     "word": "said",
+     "start": 16.974,
+     "end": 17.194
+    },
+    {
+     "word": "hi",
+     "start": 17.205,
+     "end": 17.506
+    },
+    {
+     "word": "She",
+     "start": 17.838,
+     "end": 18.046
+    },
+    {
+     "word": "stopped",
+     "start": 18.058,
+     "end": 18.451
+    },
+    {
+     "word": "Then",
+     "start": 18.787,
+     "end": 18.995
+    },
+    {
+     "word": "she",
+     "start": 19.007,
+     "end": 19.157
+    },
+    {
+     "word": "kept",
+     "start": 19.169,
+     "end": 19.401
+    },
+    {
+     "word": "walking",
+     "start": 19.412,
+     "end": 19.794
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "try3",
+   "text": "I banged on it. Then I sat down, one minute to the bell.",
+   "start": 20.79,
+   "end": 24.29,
+   "words": [
+    {
+     "word": "I",
+     "start": 20.89,
+     "end": 21.064
+    },
+    {
+     "word": "banged",
+     "start": 21.075,
+     "end": 21.353
+    },
+    {
+     "word": "on",
+     "start": 21.365,
+     "end": 21.503
+    },
+    {
+     "word": "it",
+     "start": 21.515,
+     "end": 21.631
+    },
+    {
+     "word": "Then",
+     "start": 21.963,
+     "end": 22.159
+    },
+    {
+     "word": "I",
+     "start": 22.171,
+     "end": 22.24
+    },
+    {
+     "word": "sat",
+     "start": 22.252,
+     "end": 22.53
+    },
+    {
+     "word": "down",
+     "start": 22.541,
+     "end": 22.831
+    },
+    {
+     "word": "one",
+     "start": 23.085,
+     "end": 23.247
+    },
+    {
+     "word": "minute",
+     "start": 23.259,
+     "end": 23.479
+    },
+    {
+     "word": "to",
+     "start": 23.49,
+     "end": 23.571
+    },
+    {
+     "word": "the",
+     "start": 23.583,
+     "end": 23.664
+    },
+    {
+     "word": "bell",
+     "start": 23.676,
+     "end": 23.953
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "turn",
+   "text": "She came back, picked up my book, and hit the locker once, low.",
+   "start": 24.95,
+   "end": 28.98,
+   "words": [
+    {
+     "word": "She",
+     "start": 25.05,
+     "end": 25.27
+    },
+    {
+     "word": "came",
+     "start": 25.281,
+     "end": 25.513
+    },
+    {
+     "word": "back",
+     "start": 25.525,
+     "end": 25.849
+    },
+    {
+     "word": "picked",
+     "start": 26.092,
+     "end": 26.277
+    },
+    {
+     "word": "up",
+     "start": 26.288,
+     "end": 26.358
+    },
+    {
+     "word": "my",
+     "start": 26.369,
+     "end": 26.485
+    },
+    {
+     "word": "book",
+     "start": 26.497,
+     "end": 26.798
+    },
+    {
+     "word": "and",
+     "start": 27.099,
+     "end": 27.18
+    },
+    {
+     "word": "hit",
+     "start": 27.191,
+     "end": 27.342
+    },
+    {
+     "word": "the",
+     "start": 27.353,
+     "end": 27.434
+    },
+    {
+     "word": "locker",
+     "start": 27.446,
+     "end": 27.781
+    },
+    {
+     "word": "once",
+     "start": 27.793,
+     "end": 28.082
+    },
+    {
+     "word": "low",
+     "start": 28.383,
+     "end": 28.638
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "payoff",
+   "text": "It opened. Zoe said, they all stick. You just have to know where.",
+   "start": 29.64,
+   "end": 34.01,
+   "words": [
+    {
+     "word": "It",
+     "start": 29.74,
+     "end": 29.914
+    },
+    {
+     "word": "opened",
+     "start": 29.937,
+     "end": 30.296
+    },
+    {
+     "word": "Zoe",
+     "start": 30.628,
+     "end": 30.975
+    },
+    {
+     "word": "said",
+     "start": 30.986,
+     "end": 31.299
+    },
+    {
+     "word": "they",
+     "start": 31.623,
+     "end": 31.727
+    },
+    {
+     "word": "all",
+     "start": 31.739,
+     "end": 31.878
+    },
+    {
+     "word": "stick",
+     "start": 31.889,
+     "end": 32.236
+    },
+    {
+     "word": "You",
+     "start": 32.572,
+     "end": 32.734
+    },
+    {
+     "word": "just",
+     "start": 32.746,
+     "end": 32.965
+    },
+    {
+     "word": "have",
+     "start": 32.977,
+     "end": 33.116
+    },
+    {
+     "word": "to",
+     "start": 33.127,
+     "end": 33.197
+    },
+    {
+     "word": "know",
+     "start": 33.209,
+     "end": 33.371
+    },
+    {
+     "word": "where",
+     "start": 33.382,
+     "end": 33.671
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "answer",
+   "text": "The bell rang, and she handed me my book.",
+   "start": 35.17,
+   "end": 37.52,
+   "words": [
+    {
+     "word": "The",
+     "start": 35.27,
+     "end": 35.432
+    },
+    {
+     "word": "bell",
+     "start": 35.444,
+     "end": 35.652
+    },
+    {
+     "word": "rang",
+     "start": 35.663,
+     "end": 35.976
+    },
+    {
+     "word": "and",
+     "start": 36.103,
+     "end": 36.161
+    },
+    {
+     "word": "she",
+     "start": 36.173,
+     "end": 36.3
+    },
+    {
+     "word": "handed",
+     "start": 36.312,
+     "end": 36.566
+    },
+    {
+     "word": "me",
+     "start": 36.578,
+     "end": 36.659
+    },
+    {
+     "word": "my",
+     "start": 36.67,
+     "end": 36.821
+    },
+    {
+     "word": "book",
+     "start": 36.833,
+     "end": 37.168
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "button",
+   "text": "New school. I knew one locker, and one person.",
+   "start": 38.18,
+   "end": 41.3,
+   "words": [
+    {
+     "word": "New",
+     "start": 38.28,
+     "end": 38.5
+    },
+    {
+     "word": "school",
+     "start": 38.511,
+     "end": 38.893
+    },
+    {
+     "word": "I",
+     "start": 39.225,
+     "end": 39.364
+    },
+    {
+     "word": "knew",
+     "start": 39.376,
+     "end": 39.503
+    },
+    {
+     "word": "one",
+     "start": 39.515,
+     "end": 39.665
+    },
+    {
+     "word": "locker",
+     "start": 39.677,
+     "end": 40.07
+    },
+    {
+     "word": "and",
+     "start": 40.29,
+     "end": 40.394
+    },
+    {
+     "word": "one",
+     "start": 40.406,
+     "end": 40.568
+    },
+    {
+     "word": "person",
+     "start": 40.58,
+     "end": 40.95
+    }
+   ]
+  }
+ ]
+}

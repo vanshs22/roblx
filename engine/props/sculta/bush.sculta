@@ -1,0 +1,8 @@
+# garden bush 1.1 m: four overlapping icospheres
+units("m")
+a = icosphere(0.55, 1) | move(0, 0, 0.5) | mat("bush_a", color=(0.2, 0.5, 0.22), roughness=0.9)
+b = icosphere(0.42, 1) | move(0.45, 0.1, 0.4) | mat("bush_b", color=(0.26, 0.56, 0.26), roughness=0.9)
+c = icosphere(0.4, 1) | move(-0.42, -0.1, 0.38) | mat("bush_c", color=(0.17, 0.42, 0.2), roughness=0.9)
+d = icosphere(0.35, 1) | move(0.05, 0.3, 0.8) | mat("bush_a", color=(0.2, 0.5, 0.22), roughness=0.9)
+bush = a | add(b) | add(c) | add(d)
+bush

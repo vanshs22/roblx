@@ -40,6 +40,10 @@ Pipeline: `bible.json` (facts ledger, cast with `height_m`, landmarks) → `beat
 
 Direction rules: a shot shows exactly the characters in its `subjects` (everyone else is hidden for that shot; `solo:false` keeps real bystanders); the person a line is about is alone in the frame; every shot of a second or more has its subject doing something (`emote`, gesture, walk, hop); effects (flash, shake, speed lines, vignette, snap zoom) go on peaks and are planned, not sprinkled.
 
+**Word plan (new, blocks the build).** Before shots are written, declare `bible.hero`: for every spoken noun the viewer must picture, the subject that is on screen when the word is said (`references/word-plan.md`). Generate the shots with `heroShots()` from `engine/tools/wordplan.mjs`. C16 measures, on the compiled timeline, that the subject is in the shot running on the word, fills enough of the frame (person 40 %, face 20 %, landmark 18 %, prop 15 % of the frame height) and that the shot starts within 0.25 s of the word. A failing row is an ERROR; a spoken character, landmark or prop name with no row is a WARN. Never narrate a thing the picture does not show at that moment.
+
+**Variety, hook and payoff (new, blocks the build).** C17 fails a cut list with more than 2 shots in a row on one subject, one object on screen for over 25 % of the film, or a state word ("turned red", "went dark") with no `tint`, `lamp` or `door` act on the object. It warns on a hook with no character in the first 3 s and on two adjacent shots that are the same picture. Point at things with `{act:'reach', target:<landmark id>}`, not the fixed `point` arm pose. See `references/variety-and-payoff.md`.
+
 Logic rules (the critics enforce them; do not work around them):
 1. **Every claim is a measured fact.** Each stated height, speed, number or event is a fact `F#` in the bible with a check, and at least one shot lists it in `shows`. C2 measures it in the compiled timeline and confirms a shot shows it whole. A stated height is a `height_m`, never a guess.
 2. **Landmarks come from the bible** (`height_m`, `plinth_m`). Never random. If the text says a statue, wind, crown or door, it is on screen.
@@ -50,6 +54,14 @@ Logic rules (the critics enforce them; do not work around them):
 7. **People must be readable.** The biggest person in a shot is at least 25 % of the frame height (wide shots 10 %). A portrait frame is narrow: two people side by side must stand under about 1 m apart, or the shot is `wide`. Single shots need neighbours at least 2 m away, or list the neighbour in `subjects`.
 8. **Captions** are placed away from heads automatically; a caption on a face fails C3.
 9. Read the contact sheets yourself (C4/C7) after the render: heights readable, wind visible, whole bodies, faces right, badges legible. You cannot hear audio; say so and give the loudness numbers and where the sounds are.
+
+## FEAT-003 additions (backgrounds, grade arc, action verbs)
+- **Set `lamp_row`** (`engine/sets/lamp_row.json`): a 90 m street with 32 flame lamps and haze planes, moods `dusk_town` or `nocturne`. New piece kind `lamprow` in `engine/src/world.js`; flame size is clamped to 3.
+- **Embers:** `{act:'fx', kind:'embers', dur, centre, half, count}` is a looping moving effect for long shots (`engine/src/effects.js`).
+- **Grade arc:** give a beat a `grade` in `beats.json` (`magenta_dusk`, `ember_red`, `teal_night`, `warm_amber`, `cold_horror`, `day_haze`, ...). `tl.grades` blends the looks between beat midpoints, so a film can go from magenta dusk to ember red. Without `grade` the single `bible.look` applies as before.
+- **Shadows:** every character gets a contact blob and a long soft cast blob (blobs, not a shadow map).
+- **Critic C18** (`engine/critics/c18_actionverb.mjs`, runs in `build_story.mjs`, skip with `--skip-verbs` only for diagnosis): ACTION_VERB_SHOWN, PAYOFF_BEFORE_INTRO (`bible.payoffs`), SHOT_NO_MOTION_FX (warn). Ambient embers do not count as evidence for light verbs (needs a `lamp`, flame or burst event). A noun use ("the lamps", "far away") is waived per beat with `bible.verb_waivers = [{word, t?, shot?}]`. With no voice timing C18 prints SKIPPED, not PASS. Details and what is still not enforced: `references/variety-and-payoff.md`, section FEAT-003.
+- **Captions** are phrase chunks of up to 4 words; a lone non-key word no longer becomes its own caption inside a sentence.
 
 ## Hard rules
 
@@ -169,6 +181,9 @@ It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `
 
 ## Files
 
+- `references/word-plan.md`: every spoken noun gets its picture on the word (`bible.hero`, C16, `engine/tools/wordplan.mjs`).
+- `references/variety-and-payoff.md`: C17 rules (subject runs and share, hook, state changes shown on the object), acting and reveal rules from the first full-render review.
+
 | File | Read it when |
 |---|---|
 | `references/story-craft.md` | steps 2 and 3 |
@@ -177,6 +192,9 @@ It prints cuts per 10 s, mean/median/max shot and words per minute, and writes `
 | `references/emotion-and-gesture.md` | step 6: faces, gestures, lips, camera per feeling |
 | `references/reference-videos.md` | any step: what the viral videos do |
 | `references/upstream-index.md` | custom effects, captions in Remotion, three.js look work |
+| `references/3d-craft.md` | steps 6 and 7: why frames look flat, light, lens, weight, sub-frame quality |
+| `references/scroll-test.md` | before render and after: ten simulated viewers, drop-off, fixes (`engine/tools/scroll_timeline.mjs`, `scroll_moderator.mjs`) |
+| `references/set-realism.md` | step 5 and any set you build or edit: real parts, sizes and layout per place type, engine gaps (C9 SET_COMPLETE, SET_LAYOUT) |
 | `data/profiles.json` | the numbers the checks use |
 | `template/lessons.md` | copied into every workspace; holds what the first test story taught |
 | `examples/taller/story.json` | a complete original story that passes every check |

@@ -1,0 +1,102 @@
+{
+ "title": "The Stuck Locker",
+ "profile": "drama",
+ "voice": {
+  "name": "en-US-AndrewNeural",
+  "rate": "+8",
+  "pitch": "+0Hz"
+ },
+ "unit_note": "all heights in metres",
+ "rule": "Every locker in this school sticks; you open it with one hit, low, in the right place.",
+ "keys": [
+  "locker",
+  "book",
+  "bell",
+  "open",
+  "stick",
+  "minute"
+ ],
+ "captionColors": [
+  "#5fd35f",
+  "#ffd21f",
+  "#ff8a5f",
+  "#7fd0ff"
+ ],
+ "cast": {
+  "kai": {
+   "height_m": 1.6,
+   "look": {
+    "outfit": "qd84s3gh36",
+    "template": {},
+    "top": {
+     "kind": "stripes",
+     "color": "#2f9a3c",
+     "inner": "#141414"
+    },
+    "pants": {
+     "color": "#2b2f3a"
+    },
+    "hair": {
+     "style": "messy",
+     "color": "#3fbf3a"
+    }
+   },
+   "name": "Kai (narrator)",
+   "role": "the new kid: spiky green hair, green and black striped sweater"
+  },
+  "zoe": {
+   "height_m": 1.55,
+   "look": {
+    "outfit": "3xnp5p8svd",
+    "template": {},
+    "top": {
+     "kind": "tee",
+     "color": "#161616",
+     "crop": true
+    },
+    "pants": {
+     "color": "#3a4a6a"
+    },
+    "hair": {
+     "style": "long",
+     "color": "#1f1c20"
+    }
+   },
+   "name": "Zoe",
+   "role": "black hair, black crop top; knows the lockers"
+  }
+ },
+ "props": {
+  "book": {
+   "kind": "book",
+   "size_m": 0.25,
+   "height_m": 0.04,
+   "start": {
+    "char": "kai",
+    "socket": "handL"
+   }
+  },
+  "bench": {
+   "kind": "bench",
+   "seat": 0.48,
+   "height_m": 0.8,
+   "note": "the school_hall set bench: drawn by the set, never placed as a prop"
+  }
+ },
+ "nouns": [
+  {
+   "noun": "book",
+   "id": "book"
+  },
+  {
+   "noun": "Zoe",
+   "id": "zoe"
+  }
+ ],
+ "palette": {
+  "green": "Kai: the new kid (sweater and caption key word)",
+  "red": "the lockers: the obstacle",
+  "yellow": "hallway daylight"
+ },
+ "facts": []
+}

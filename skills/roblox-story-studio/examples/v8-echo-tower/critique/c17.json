@@ -1,0 +1,20 @@
+{
+ "ok": true,
+ "errors": [],
+ "warns": [],
+ "metrics": {
+  "longest_air_s": 3.8,
+  "longest_no_people_s": 2.8,
+  "shots": 26,
+  "longest_run": 2,
+  "worst_share": 0.06,
+  "worst_subject": "chapel",
+  "near_duplicates": 0,
+  "hook_character_s": 0,
+  "state_words": 3,
+  "state_ok": 3,
+  "skipped": [],
+  "threat_gap_s": 6.7,
+  "state_described": 1
+ }
+}
