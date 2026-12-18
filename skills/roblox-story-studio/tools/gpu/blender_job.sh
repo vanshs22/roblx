@@ -6,9 +6,9 @@ J() { echo "JOB $(date +%T) $*"; }
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq && apt-get install -y -qq git curl ca-certificates xz-utils unzip ffmpeg python3 python3-pip libxxf86vm1 libxi6 libxrender1 libsm6 libice6 libxkbcommon0 libgl1 libegl1 libxfixes3 libgomp1 >/var/log/apt.log 2>&1; J apt_done
 mkdir -p /root/bl && cd /root/bl
-for U in https://mirrors.ocf.berkeley.edu/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz https://mirror.freedif.org/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz; do curl -fsSL -o b.tar.xz $U && break; done; [ -s b.tar.xz ] || { J BLENDER_DOWNLOAD_FAILED; sleep 3000; exit 1; }
+for U in https://mirrors.ocf.berkeley.edu/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz https://mirror.freedif.org/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz; do curl -fsSL --max-time 400 -o b.tar.xz $U && break; done; [ -s b.tar.xz ] || { J BLENDER_DOWNLOAD_FAILED; sleep 3000; exit 1; }
 tar xf b.tar.xz && rm b.tar.xz; BL=$(ls -d /root/bl/blender-*/)blender; J "blender $($BL --version | head -1)"
-git clone -q --depth 1 -b "$BRANCH" https://github.com/vanshs22/roblx /root/roblx && cd /root/roblx || { J CLONE_FAILED; sleep 3000; exit 1; }
+for i in 1 2 3 4; do rm -rf /root/roblx; timeout 90 git clone -q --depth 1 -b "$BRANCH" https://github.com/vanshs22/roblx /root/roblx && break; J "clone retry $i"; done; cd /root/roblx || { J CLONE_FAILED; sleep 3000; exit 1; }; J clone_done
 bash asset_registry/fetch_itch.sh quaternius universal-animation-library /root/ual_dl 2>&1 | tail -2; mkdir -p /root/ual_x assets_cache && for z in /root/ual_dl/*.zip; do unzip -qo "$z" -d /root/ual_x; done; cp -r /root/ual_x/*/Unreal-Godot assets_cache/ual; ls assets_cache/ual | head -3
 [ -d engine/assets/chars/faces ] && cp -r engine/assets/chars/faces assets_cache/faces
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | sed 's/^/GPU /'

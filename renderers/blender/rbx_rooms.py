@@ -14,7 +14,7 @@ def _light(x, pos, energy, col=(1, .85, .6), size=1.2):
 
 def shell(x, W=12., D=12., H=3.4, floor=('wood', (.62, .44, .28)), wall=(.92, .86, .76), win=2, night=None):
     night = x.night if night is None else night; y0, y1 = -5.5, D - 5.5
-    TB(x, 'floor', (0, (y0 + y1) / 2, -.05), (W, D, .1), floor[0], floor[1], 'xy', 1., bevel=0, role='ground')
+    TB(x, 'floor', (0, (y0 + y1) / 2 - 7, -.05), (W + 6, D + 14, .1), floor[0], floor[1], 'xy', 1., bevel=0, role='ground')  # floor continues past the cut-away side so establishing cameras never see the void
     for nm, c, s in (('back', (0, y1 + .15, H / 2), (W, .3, H)), ('left', (-W / 2 - .15, (y0 + y1) / 2, H / 2), (.3, D, H)), ('right', (W / 2 + .15, (y0 + y1) / 2, H / 2), (.3, D, H))):  # no front wall: cut-away so cameras can sit outside the room
         TB(x, nm, c, s, 'plaster', wall, 'xz', 1., bevel=0)
     x.B('ceiling', (0, (y0 + y1) / 2, H + .1), (W, D, .2), 'ceiling', (.95, .94, .9), .8, bevel=0)
