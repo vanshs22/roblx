@@ -40,11 +40,27 @@ def traits(look):
 def different(a, b):
     ta, tb = traits(a), traits(b); return [k for k in ta if ta[k] != tb[k]]
 
+import colorsys
+HAIR_FAMILY = dict(buzz='flat', short='flat', side_part='flat', swept='flat', bangs='flat', messy='volume', curly='volume', spiky='volume', long='long', ponytail='long', bun='long')
+def hue_family(rgb):
+    h, s_, v = colorsys.rgb_to_hsv(*[min(1, max(0, c)) for c in rgb[:3]]); h *= 360
+    if s_ < .2 or v < .2: return 'dark' if v < .35 else 'neutral'
+    return 'pink' if (h >= 320 or h < 8) and v > .75 else 'red' if (h >= 340 or h < 20) else 'orange' if h < 42 else 'yellow' if h < 70 else 'green' if h < 160 else 'teal' if h < 200 else 'blue' if h < 260 else 'purple'
+
+def roster_clash(L, o):
+    """Palette/silhouette bias rules between two roster members (part of distinct_roster)."""
+    if hue_family(L['shirt']) == hue_family(o['shirt']) and hue_family(L['shirt']) not in ('neutral', 'dark'): return 'same shirt hue family'
+    if HAIR_FAMILY[L['hair']['style']] == HAIR_FAMILY[o['hair']['style']] and hue_family(L['hair']['color']) == hue_family(o['hair']['color']): return 'same hair family+colour'
+    return None
+
 def distinct_roster(n, seed0=100, archetypes=None):
     """n looks, every pair differs in >= min_traits_different traits INCLUDING a silhouette trait (hair/top/bottom/acc/height/head). Re-rolls on collision."""
     out, s = [], seed0; need = C['min_traits_different']; sil = {'hair', 'top', 'bottom', 'acc', 'height', 'head'}
     while len(out) < n:
         arch = (archetypes or list(ARCHETYPES))[len(out) % len(archetypes or ARCHETYPES)]; L = design(s, arch); s += 1
+        pinks = sum('pink' in (hue_family(o['shirt']), hue_family(o['hair']['color'])) for o in out)
+        if pinks and 'pink' in (hue_family(L['shirt']), hue_family(L['hair']['color'])) and n <= 8: continue  # pink bias: at most one pink item per roster
+        if s - seed0 < 300 and any(roster_clash(L, o) for o in out): continue
         if all(len(different(L, o)) >= need and sil & set(different(L, o)) for o in out): out.append(L)
         if s > seed0 + 500: raise RuntimeError('cannot build a distinct roster')
     return out

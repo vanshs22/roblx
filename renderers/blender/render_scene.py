@@ -96,7 +96,8 @@ def build_world(tod, layer=8, comp=True):  # layer: 8-stage build gate (1-5 clay
     cover, haze, tint, hcol = SKY.get(tod, (.3, .15, (1, 1, 1), (.55, .66, .82)))
     if cover > 0 and layer >= 6:
         import rbx_nature; rbx_nature.clouds(cover, tint)
-    if haze and comp and layer >= 8 and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
+    global LAST_HAZE; LAST_HAZE = (haze if layer >= 8 else 0., hcol)
+    if haze and layer >= 8 and COMPN[0] is None and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
         sc.view_layers[0].use_pass_mist = True; w.mist_settings.start = 12; w.mist_settings.depth = 140; w.mist_settings.falloff = 'QUADRATIC'
         mm = _n.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = haze
         mx = _n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*hcol, 1)
@@ -104,8 +105,9 @@ def build_world(tod, layer=8, comp=True):  # layer: 8-stage build gate (1-5 clay
         g2 = _n.new('ShaderNodeMath'); g2.operation = 'MULTIPLY'
         _l.new(_rl.outputs['Mist'], mm.inputs[0]); _l.new(_rl.outputs['Mist'], geo.inputs[0])
         _l.new(mm.outputs[0], g2.inputs[0]); _l.new(geo.outputs[0], g2.inputs[1]); _l.new(g2.outputs[0], mx.inputs['Factor'])
-        _l.new(_rl.outputs['Image'], mx.inputs['A']); _l.new(mx.outputs['Result'], _gl.inputs['Image'])
+        _l.new(_rl.outputs['Image'], mx.inputs['A']); _l.new(mx.outputs['Result'], _gl.inputs['Image']); COMPN[0] = (mm, mx)
 
+COMPN = [None]; LAST_HAZE = (0., (.5, .6, .8)); HAZE = {}  # compositor haze nodes are shared; strength/colour are switched per location in show_location
 loc_objs = {}
 def build_location(loc):
     kit = REG[loc['kit']]; objs = []
@@ -196,12 +198,14 @@ for l in S['locations']:
 for c in S['characters']: build_char(c)
 WORLDS = {}  # per-location sky/sun/moon/clouds so each location keeps its own time of day (haze compositing only for the first location)
 for _i, _loc in enumerate(S['locations']):
-    _before = set(bpy.data.objects); build_world(_loc['time_of_day'], _loc.get('layer', 8), comp=(_i == 0)); WORLDS[_loc['id']] = (sc.world, [o for o in bpy.data.objects if o not in _before])
+    _before = set(bpy.data.objects); build_world(_loc['time_of_day'], _loc.get('layer', 8), comp=True); HAZE[_loc['id']] = LAST_HAZE; WORLDS[_loc['id']] = (sc.world, [o for o in bpy.data.objects if o not in _before])
 cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); bpy.context.collection.objects.link(cam); sc.camera = cam
 
 def show_location(lid):
     if lid in WORLDS:
         sc.world = WORLDS[lid][0]
+        if COMPN[0]: _h, _c = HAZE.get(lid, (0., (.5, .6, .8))); COMPN[0][0].inputs[1].default_value = _h; COMPN[0][1].inputs['B'].default_value = (*_c, 1)
+        sc.world.mist_settings.start = 12; sc.world.mist_settings.depth = 140; sc.world.mist_settings.falloff = 'QUADRATIC'
         for k, (_w, objs) in WORLDS.items():
             for o in objs: o.hide_render = o.hide_viewport = (k != lid)
     for k, v in loc_objs.items():

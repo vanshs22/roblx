@@ -59,7 +59,8 @@ def clothing(rb, look, qa_dir=None):
     """Garment geometry: no unclassified z-fighting / inside-out islands (EL4CTEO asset-qa), every garment piece parented to a bone."""
     out = []
     qa_dir = qa_dir or os.environ.get('BLENDER_QA_DIR') or '/home/user/ext/EL4CTEO_blender-skills/skills/blender-asset-qa/scripts'
-    if os.path.isdir(qa_dir):
+    if not os.path.isdir(qa_dir): out.append('BLOCKED: EL4CTEO qa_check directory not found (%s) - garment z-fight/inside-out checks did NOT run; set BLENDER_QA_DIR' % qa_dir)
+    else:
         sys.path.insert(0, qa_dir); import qa_check
         vis = [o for o in meshes(rb) if not o.hide_render and not any(k in o.name.lower() for k in ('mouth_', 'brow_', 'eye_', 'lid', 'tear', 'lash', 'hair', 'stitch'))]
         r = qa_check.run([o.name for o in vis], profile='render', uv=False); bad = [e for e in r.get('errors', []) if 'inside' in str(e).lower() or 'degenerate' in str(e).lower() or 'non-manifold' in str(e).lower() and False]

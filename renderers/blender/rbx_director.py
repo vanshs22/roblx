@@ -70,7 +70,7 @@ def plan(story, seed=1, fps=12, target_s=None, lights=True):
         return dict(id=f'L{len(locs)}', kit=reg[k], preset=k, time_of_day=tod, seed=1 + _h(story, seed, k) % 997, layout=[], paths=[[-4, 1, 4, 5, 3]])
     def add(sh, dur_s, acts, typ, cam, extra=None):
         nonlocal t
-        sh = dict(id=f's{len(shots)}_{typ}', location=cur['id'], type=typ, start=round(t * fps), dur=max(2, round(dur_s * fps)), camera=cam, actors=acts); shots.append(sh); t += dur_s; return sh
+        st = shots[-1]['start'] + shots[-1]['dur'] if shots else 0; dd = max(2, round(dur_s * fps)); sh = dict(id=f's{len(shots)}_{typ}', location=cur['id'], type=typ, start=st, dur=dd, camera=cam, actors=acts); shots.append(sh); t = (st + dd) / fps; return sh
     for bi, b in enumerate(beats):
         nl = b['loc']; ntod = b['tod'] or curtod; first = cur is None
         if nl and (first or nl[0] not in (cur['preset'], ) and nl[0] not in [k for k in used[-1:]]):

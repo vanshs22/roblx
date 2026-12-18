@@ -172,9 +172,9 @@
     0.95
    ],
    [
-    0.55,
-    0.1,
-    0.15
+    0.4,
+    0.12,
+    0.06
    ],
    [
     0.1,
@@ -356,5 +356,116 @@
    1920
   ],
   "min_contrast": 0.12
+ },
+ "environment_looks": {
+  "urban": {
+   "ground": [
+    "asphalt",
+    "pavers",
+    "concrete"
+   ],
+   "facade": [
+    "brick",
+    "plaster",
+    "timber"
+   ],
+   "accent": [
+    "awning",
+    "sign",
+    "traffic_light"
+   ],
+   "sky": "blue cumulus / dusk / neon night",
+   "density_min": 25
+  },
+  "school": {
+   "ground": [
+    "pavers",
+    "concrete",
+    "court"
+   ],
+   "facade": [
+    "brick"
+   ],
+   "accent": [
+    "banner",
+    "bench",
+    "hoop"
+   ],
+   "sky": "blue cumulus",
+   "density_min": 25
+  },
+  "residential": {
+   "ground": [
+    "wood",
+    "tile",
+    "grass"
+   ],
+   "facade": [
+    "plaster",
+    "timber"
+   ],
+   "accent": [
+    "rug",
+    "lamp",
+    "window_glow"
+   ],
+   "sky": "warm",
+   "density_min": 20
+  },
+  "commercial": {
+   "ground": [
+    "tile",
+    "wood",
+    "pavers"
+   ],
+   "facade": [
+    "plaster",
+    "brick"
+   ],
+   "accent": [
+    "sign",
+    "menu",
+    "candle"
+   ],
+   "sky": "warm",
+   "density_min": 20
+  },
+  "sports": {
+   "ground": [
+    "court",
+    "grass",
+    "dirt"
+   ],
+   "facade": [
+    "concrete"
+   ],
+   "accent": [
+    "scoreboard",
+    "banner",
+    "bleachers"
+   ],
+   "sky": "blue cumulus",
+   "density_min": 15
+  },
+  "fantasy": {
+   "ground": [
+    "cobble",
+    "grass",
+    "dirt",
+    "stone_block"
+   ],
+   "facade": [
+    "sandstone",
+    "timber",
+    "stone_block"
+   ],
+   "accent": [
+    "banner",
+    "torch",
+    "mushroom"
+   ],
+   "sky": "dusk / stormy",
+   "density_min": 20
+  }
  }
 }

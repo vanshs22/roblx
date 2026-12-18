@@ -5,12 +5,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); sys
 fails = []
 def check(n, ok, i=''): (print('PASS', n) if ok else (print('FAIL', n, i), fails.append(n)))
 SEC = ['## Required inputs', '## Workflow', '## Technical constraints', '## Reusable modules', '## Expected outputs', '## Validation', '## Common failure modes', '## Quality acceptance', '## Blender compatibility', '## Source workflows']
-WANT = 'character-design stylized-character-modeling character-face-modeling stylized-hair-modeling clothing-and-garment-modeling character-rigging character-animation character-interactions environment-modeling procedural-vegetation sky-and-atmosphere props-and-asset-creation pbr-materials cinematic-lighting camera-cinematography scene-assembly blender-rendering visual-quality-assurance'.split()
+WANT = 'cinematic-scene-design environment-art-direction procedural-environment-modeling procedural-vegetation-and-landscaping environmental-props-and-set-dressing stylized-sky-and-atmosphere cinematic-environment-lighting cinematic-scene-composition environment-continuity cinematic-scene-qa character-design stylized-character-modeling character-face-modeling stylized-hair-modeling clothing-and-garment-modeling character-rigging character-animation character-interactions environment-modeling procedural-vegetation sky-and-atmosphere props-and-asset-creation pbr-materials cinematic-lighting camera-cinematography scene-assembly blender-rendering visual-quality-assurance'.split()
 idx = json.load(open(os.path.join(ROOT, 'skills/blender/INDEX.json'))); names = [s['name'] for s in idx]
 check('all requested skills present', all(w in names for w in WANT), [w for w in WANT if w not in names])
 fn = lambda f: {n.name for n in ast.walk(ast.parse(open(os.path.join(ROOT, 'renderers/blender', f)).read())) if isinstance(n, ast.FunctionDef)}
-VAL = {'silhouette': 'silhouette', 'hair': 'hair', 'face': 'face', 'clothing': 'clothing', 'rig': 'rig', 'grounding': 'grounding', 'animation': 'animation', 'materials': 'materials', 'environment': 'environment', 'framing': 'subject_in_frame', 'render': 'render_image'}
-qa = fn('rbx_qa.py'); wired = open(os.path.join(ROOT, 'renderers/blender/rbx_qa.py')).read()
+VAL = {**{k: k for k in ('camera_clearance', 'composition', 'shot_variety', 'continuity', 'set_density', 'ground_material', 'scene_render_frames')}, 'silhouette': 'silhouette', 'hair': 'hair', 'face': 'face', 'clothing': 'clothing', 'rig': 'rig', 'grounding': 'grounding', 'animation': 'animation', 'materials': 'materials', 'environment': 'environment', 'framing': 'subject_in_frame', 'render': 'render_image'}
+qa = fn('rbx_qa.py') | fn('rbx_scene_qa.py') | {'camera_clearance': 'camera_clearance'}.keys() & fn('rbx_scene_qa.py'); wired = open(os.path.join(ROOT, 'renderers/blender/rbx_qa.py')).read()
 for s in idx:
     t = open(os.path.join(ROOT, s['path'])).read()
     check(s['name'] + ' sections', all(x in t for x in SEC) and t.startswith('---\nname: ' + s['name']) and len(t) > 900, [x for x in SEC if x not in t])
