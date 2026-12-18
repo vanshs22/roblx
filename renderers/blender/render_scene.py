@@ -253,7 +253,7 @@ def render_shot_frame(sh, lf):
         if not ac: continue
         # position = start pos + optional velocity (world units/s) * time
         t = lf / fps; v = ac.get('vel', [0, 0, 0])
-        root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
+        root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.scale = [c.get('look', {}).get('height', 1.)] * 3; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
         if c['id'] in FACE_OF:
             em = ac.get('emotion', 'neutral'); rb = FACE_OF[c['id']]
             if 'face' in rb: rbx_char.set_face(rb, em, lf, ac.get('talk', False), sum(map(ord, c['id'])) % 7, ac.get('gaze', (0, 0)))

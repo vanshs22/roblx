@@ -5,7 +5,7 @@
 # torso edge). Bone directions are kept, so the clips' local rotations play unchanged (retarget by rotation).
 # Face is modelled (eyes, highlights, lids, brows, mouth shapes), not a decal; expressions switch per frame.
 import bpy, bmesh, math, sys
-import rbx_hair, rbx_cloth
+import rbx_hair, rbx_cloth, rbx_acc
 from mathutils import Vector, Matrix
 
 U = .25
@@ -178,17 +178,17 @@ def face(arm, hc, hw, hh, hd, look):
     F = hc.y - hd / 2 - .002
     ink = mat('ink', (.02, .02, .025), .3, .3); white = mat('eyewhite', (1, 1, 1), .25, .4, emit=.0)
     lid = mat('lid', look['skin'], .45); mouth_dark = mat('mouthdark', (.25, .03, .04), .5); teeth = mat('teeth', (.97, .97, .95), .3)
-    iris = look.get('eyes', 'dot'); ex = hw * .2; ey = hc.z + hh * .05
+    iris = look.get('eyes', 'dot'); ex = hw * .2 * look.get('eye_gap', 1); ey = hc.z + hh * .05; es = look.get('eye_s', 1); bt = look.get('brow_t', 1); mw = look.get('mouth_w', 1)
     parts = {'hl2': [], 'lash': [], 'pupils': [], 'eyes': [], 'lids': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
     for sd in (-1, 1):
         if iris == 'anime':
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.03, .012, .042)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.03 * es, .012, .042 * es)
             e.location = (hc.x + sd * ex, F, ey); _finish(e, mat('iris', look.get('iris', (.65, .42, .1)), .2, .5), 0)
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=10); pu = bpy.context.object; pu.scale = (.016, .008, .024)
             pu.location = (hc.x + sd * ex, F - .005, ey - .004); _finish(pu, ink, 0); parts['pupils'].append(pu)
         else:
             # glossy disc set into the face (domes ~2 mm), not a sphere stuck on
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.021, .0035, .03)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.021 * es, .0035, .03 * es)
             e.location = (hc.x + sd * ex, F + .001, ey); _finish(e, mat('eyeink', (.03, .025, .03), .12, .8), 0)
         parts['eyes'].append(e)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h = bpy.context.object; h.scale = (.007, .004, .008)
@@ -202,11 +202,12 @@ def face(arm, hc, hw, hh, hd, look):
         # upper lid: skin coloured block that slides down to close the eye (blink / squint)
         l = box('lid', (hc.x + sd * ex, F - .003, ey + .055), (.06, .012, .05), lid, .004); parts['lids'].append(l)
         # brow: tapered, arched stroke (thick inner end, thin outer tail)
-        b = to_mesh(curve_tube('brow', [Vector((xo - sd * .026, F - .003, ey + .058)), Vector((xo, F - .003, ey + .066)), Vector((xo + sd * .028, F - .003, ey + .06))], [.0065, .005, .0022], ink))
+        b = to_mesh(curve_tube('brow', [Vector((xo - sd * .026, F - .003, ey + .058)), Vector((xo, F - .003, ey + .066)), Vector((xo + sd * .028, F - .003, ey + .06))], [.0065 * bt, .005 * bt, .0022 * bt], ink))
         bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['brows'].append(b)
         t = box('tear', (hc.x + sd * ex, F - .003, ey - .05), (.012, .008, .05), mat('tearm', (.4, .75, 1), .1, .5), .005); parts['tears'].append(t)
     my = hc.z - hh * .2
     def arc(name, depth, width=.07, r=.006, m=ink, y=my):
+        width *= mw
         pts = [Vector((hc.x + (i / 6 - .5) * width, F - .002, y + depth * (1 - ((i / 6 - .5) * 2) ** 2))) for i in range(7)]
         return to_mesh(curve_tube(name, pts, [r] * 7, m))
     M = parts['mouths']
@@ -258,6 +259,7 @@ def build(arm, look, root):
     arms, legs = [], []
     long_sleeve = style not in ('tshirt', 'tshirt_tucked', 'tank')
     stripes = look.get('sleeve_stripes', False)
+    lk = look.get('limb', (1, 1))
     for s in 'lr':
         # R6 arm: ONE straight block (sleeve, stripes, cuff, hand flush) pivoting at the shoulder; elbow/wrist ignored
         ua, la = W('upperarm_' + s), W('lowerarm_' + s); d = (la - ua).normalized()
@@ -266,14 +268,14 @@ def build(arm, look, root):
             z = [(.6, slv)] + ([(.64, acc), (.68, slv), (.72, acc), (.76, slv)] if stripes else [(.76, slv)]) + [(.8, acc), (1, skin)]
         else:
             z = [(.36, slv), (.41, acc), (1, skin)]
-        armbox = zoned_box('arm_' + s, ua - d * e0, d, L, U * .98, U * .98, z, .012)
+        armbox = zoned_box('arm_' + s, ua - d * e0, d, L, U * .98 * lk[0], U * .98 * lk[1], z, .012)
         rbx_cloth.arm(sys.modules[__name__], armbox, ua - d * e0, d, L, U, look, cuff, long_sleeve)
         P(armbox, 'upperarm_' + s); arms.append((armbox, e0))
         # R6 leg: ONE block from hip to ground (trousers, optional bare shin, shoe band)
         t0, t1 = W('thigh_' + s), W('calf_' + s); d = (t1 - t0).normalized(); L = t0.z
         b = look.get('bottom', 'pants')
         z = ([(.68, bot), (.70, acc), (.72, bot), (.74, acc), (.82, bot), (1, shoe)] if look.get('pant_stripes') else [(.82, bot), (1, shoe)]) if b == 'pants' else ([(.45, bot), (.82, skin), (1, shoe)] if b == 'shorts' else [(.82, skin), (1, shoe)])
-        lg = zoned_box('leg_' + s, t0, d, L, U * .98, U * .98, z, .012)
+        lg = zoned_box('leg_' + s, t0, d, L, U * .98 * lk[0], U * .98 * lk[1], z, .012)
         rbx_cloth.leg(sys.modules[__name__], lg, t0, d, L, U, look, lm)
         legs.append((P(lg, 'thigh_' + s), 0.0))
     if look.get('bottom') == 'skirt':
@@ -281,7 +283,7 @@ def build(arm, look, root):
         for v in sk.data.vertices:
             if v.co.z < 0: v.co.x *= 1.12; v.co.y *= 1.18
     # head: rounded block ~1.2u, not a cube: generous bevel, slightly deeper than tall
-    hw, hh, hd = U * 1.2, U * 1.15, U * 1.15
+    hs = look.get('head', (1, 1, 1)); hw, hh, hd = U * 1.2 * hs[0], U * 1.15 * hs[1], U * 1.15 * hs[2]
     hc = Vector((0, 0, tz1 + .02 + hh / 2))
     h = box('head', hc, (hw, hd, hh), skin, .085); h.modifiers['bv'].segments = 8; P(h, 'Head')
     P(seg_box('neck', Vector((0, 0, tz1 - .03)), Vector((0, 0, hc.z - hh / 2 + .02)), .11, .11, skin, bevel=.02), 'neck_01')
@@ -291,9 +293,10 @@ def build(arm, look, root):
     hm = mat('hair', look['hair']['color'], .55, .05, .15); vary(hm, 'Base Color', 60, .25)  # matte-ish: stylized, not plastic
     for o in rbx_hair.build(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
     for a in look.get('accessories', []):
+        if rbx_acc.apply(sys.modules[__name__], P, look, hc, hw, hh, hd, U, tz1, a): continue
         if a == 'glasses':
             gm = mat('frame', (.05, .05, .06), .3, .5)
-            for sd in (-1, 1): P(to_mesh(curve_tube('lens', [Vector((sd * hw * .2 + .036 * math.cos(t / 16 * 2 * math.pi), hc.y - hd / 2 - .012, hc.z + hh * .05 + .028 * math.sin(t / 16 * 2 * math.pi))) for t in range(17)], [.0065] * 17, gm)), 'Head')
+            for sd in (-1, 1): P(to_mesh(curve_tube('lens', [Vector((sd * hw * .2 * look.get('eye_gap', 1) + .036 * math.cos(t / 16 * 2 * math.pi), hc.y - hd / 2 - .012, hc.z + hh * .05 + .028 * math.sin(t / 16 * 2 * math.pi))) for t in range(17)], [.0065] * 17, gm)), 'Head')
             P(box('bridge', (0, hc.y - hd / 2 - .012, hc.z + hh * .05 + .01), (hw * .4 - .064, .008, .008), gm, .003), 'Head')
         if a == 'cap':
             cm = mat('capm', look.get('cap_color', (.1, .2, .7)), .6)
