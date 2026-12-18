@@ -10,11 +10,11 @@ trap '[ -n "$ID" ] && echo "[cleanup] deleting $ID: $(A -X DELETE $API/instances
 OFFER=$(A -X POST -d "{\"verified\":{\"eq\":true},\"rentable\":{\"eq\":true},\"rented\":{\"eq\":false},\"gpu_name\":{\"eq\":\"RTX 3060\"},\"num_gpus\":{\"eq\":1},\"type\":\"on-demand\",\"dph_total\":{\"lte\":$MAX_DPH},\"cpu_cores_effective\":{\"gte\":6},\"cpu_ram\":{\"gte\":15000},\"disk_space\":{\"gte\":50},\"inet_down\":{\"gte\":300},\"reliability2\":{\"gte\":0.97},\"order\":[[\"dph_total\",\"asc\"]],\"limit\":5}" $API/bundles/ | python3 -c "
 import sys,json
 o=[x for x in json.load(sys.stdin).get('offers',[]) if not str(x.get('geolocation','')).endswith(('CN','KR'))]
-print(o[0]['id'] if o else '')")
+print(' '.join(str(x['id']) for x in o))")
 [ -z "$OFFER" ] && { echo "no offer under \$$MAX_DPH/h"; exit 2; }
 ONS="export STORY=$STORY NAME=$NAME Q=$Q BRANCH=$BRANCH FRAMES=${FRAMES:-} FPS=${FPS:-12}; curl -fsSL https://raw.githubusercontent.com/vanshs22/roblx/$BRANCH/skills/roblox-story-studio/tools/gpu/${JOB_SCRIPT:-instance_job.sh} | bash"
 BODY=$(python3 -c "import json,sys;print(json.dumps({'client_id':'me','image':'nvidia/cuda:12.4.1-devel-ubuntu22.04','disk':40,'label':'claude-render-'+sys.argv[2],'runtype':'ssh','onstart':sys.argv[1],'env':{'NVIDIA_DRIVER_CAPABILITIES':'all'}}))" "$ONS" "$T0")
-ID=$(A -X PUT -d "$BODY" $API/asks/$OFFER/ | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract',''))"); [ -z "$ID" ] && { echo create failed; exit 3; }; echo "[created] $ID offer $OFFER"
+ID=""; for O in $OFFER; do R=$(A -X PUT -d "$BODY" $API/asks/$O/); ID=$(echo "$R" | python3 -c "import sys,json;print(json.load(sys.stdin).get('new_contract',''))" 2>/dev/null); [ -n "$ID" ] && { echo "[created] $ID offer $O"; break; }; echo "offer $O failed: $(echo $R | head -c 150)"; done; [ -z "$ID" ] && { echo create failed; exit 3; }
 python3 - "$ID" "$OUT" "$NAME" "$MAX_MIN" "$KEY" <<'PY'
 import sys,re,json,time,base64,hashlib,subprocess
 ID,OUT,NAME,MAXM,KEY=sys.argv[1:6]; API="https://console.vast.ai/api/v0"; t0=time.time(); lines={}; end=None; last_job=""
