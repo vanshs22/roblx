@@ -1,0 +1,1423 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "story",
+  "fps": 12,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ],
+  "story": "Early in the morning Rex walked into the school courtyard, nervous. \"Today is the big match,\" Rex said. Mia waved, happy. \"You can do it, Rex!\" Mia said, smiling. Zed ran in, angry. \"Give me the trophy!\" Zed shouted. Rex was scared and ran away. At sunset Rex sprinted down the city street. Zed chased Rex, furious. \"Stop right there!\" Zed yelled. Rex jumped onto the basketball court, determined. Rex and Zed fought, determined. \"Enough!\" Rex shouted. Rex won and cheered, happy. \"We did it!\" Mia said, smiling.\n",
+  "seed": 7,
+  "duration_frames": 608
+ },
+ "characters": [
+  {
+   "id": "rex",
+   "name": "Rex",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 2883,
+    "archetype": "athlete"
+   }
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 2884,
+    "archetype": "student"
+   }
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 2885,
+    "archetype": "casual"
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "L0",
+   "kit": "env.rbx_school_courtyard",
+   "preset": "school_courtyard",
+   "time_of_day": "golden_hour",
+   "seed": 550,
+   "layout": [],
+   "paths": [
+    [
+     -4,
+     1,
+     4,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "L1",
+   "kit": "env.rbx_commercial_street",
+   "preset": "commercial_street",
+   "time_of_day": "sunset",
+   "seed": 837,
+   "layout": [],
+   "paths": [
+    [
+     -4,
+     1,
+     4,
+     5,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "L2",
+   "kit": "env.rbx_basketball_court",
+   "preset": "basketball_court",
+   "time_of_day": "sunset",
+   "seed": 144,
+   "layout": [],
+   "paths": [
+    [
+     -4,
+     1,
+     4,
+     5,
+     3
+    ]
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "s0_establishing",
+   "location": "L0",
+   "type": "establishing",
+   "start": 0,
+   "dur": 24,
+   "camera": {
+    "pos": [
+     0.0,
+     -11.0,
+     2.2
+    ],
+    "target": [
+     0,
+     4.5,
+     1.4
+    ],
+    "lens": 24,
+    "move": "dolly",
+    "pos_end": [
+     0.8,
+     -9.2,
+     2.0
+    ],
+    "target_end": [
+     0,
+     4.5,
+     1.4
+    ],
+    "dof": 10.0
+   },
+   "actors": []
+  },
+  {
+   "id": "s1_tracking",
+   "location": "L0",
+   "type": "tracking",
+   "start": 24,
+   "dur": 36,
+   "camera": {
+    "pos": [
+     -2.6,
+     0.87,
+     1.288
+    ],
+    "target": [
+     -2.6,
+     2.75,
+     1.206
+    ],
+    "lens": 40,
+    "move": "track",
+    "pos_end": [
+     0.76,
+     0.24,
+     1.288
+    ],
+    "target_end": [
+     0.76,
+     2.12,
+     1.206
+    ],
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -2.6,
+      2.749833348341962,
+      0
+     ],
+     "yaw": 220,
+     "vel": [
+      1.1199999999999999,
+      -0.21,
+      0
+     ],
+     "clip": "Walk_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s2_group",
+   "location": "L0",
+   "type": "group",
+   "start": 60,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     0.05,
+     -2.67,
+     1.12
+    ],
+    "target": [
+     0.05,
+     3.1,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 5.77
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s3_ots",
+   "location": "L0",
+   "type": "ots",
+   "start": 74,
+   "dur": 28,
+   "camera": {
+    "pos": [
+     1.7,
+     -0.2,
+     1.31
+    ],
+    "target": [
+     -1.0,
+     3.2,
+     1.21
+    ],
+    "lens": 55,
+    "move": "static",
+    "dof": 4.34,
+    "fg": true
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s4_medium",
+   "location": "L0",
+   "type": "medium",
+   "start": 102,
+   "dur": 26,
+   "camera": {
+    "pos": [
+     1.5,
+     1.394,
+     1.134
+    ],
+    "target": [
+     1.1,
+     3.0,
+     1.062
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.66
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy",
+     "gesture": "wave"
+    }
+   ]
+  },
+  {
+   "id": "s5_group",
+   "location": "L0",
+   "type": "group",
+   "start": 128,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     0.05,
+     -2.67,
+     1.12
+    ],
+    "target": [
+     0.05,
+     3.1,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 5.77
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s6_ots",
+   "location": "L0",
+   "type": "ots",
+   "start": 142,
+   "dur": 28,
+   "camera": {
+    "pos": [
+     -1.6,
+     0.0,
+     1.16
+    ],
+    "target": [
+     1.1,
+     3.0,
+     1.06
+    ],
+    "lens": 55,
+    "move": "static",
+    "dof": 4.04,
+    "fg": true
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s7_tracking",
+   "location": "L0",
+   "type": "tracking",
+   "start": 170,
+   "dur": 31,
+   "camera": {
+    "pos": [
+     2.6,
+     1.705,
+     1.146
+    ],
+    "target": [
+     2.6,
+     3.377,
+     1.073
+    ],
+    "lens": 40,
+    "move": "track",
+    "pos_end": [
+     -4.888,
+     0.301,
+     1.146
+    ],
+    "target_end": [
+     -4.888,
+     1.973,
+     1.073
+    ],
+    "dof": 1.67
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      2.6,
+      3.377383690950169,
+      0
+     ],
+     "yaw": 140,
+     "vel": [
+      -2.8800000000000003,
+      -0.54,
+      0
+     ],
+     "clip": "Jog_Fwd_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "s8_group",
+   "location": "L0",
+   "type": "group",
+   "start": 201,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     -2.94,
+     -6.01,
+     1.12
+    ],
+    "target": [
+     -2.94,
+     2.59,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 8.6
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -4.888000000000002,
+      1.973383690950169,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s9_ots",
+   "location": "L0",
+   "type": "ots",
+   "start": 215,
+   "dur": 23,
+   "camera": {
+    "pos": [
+     -0.4,
+     -1.8,
+     1.17
+    ],
+    "target": [
+     -4.89,
+     1.97,
+     1.07
+    ],
+    "lens": 55,
+    "move": "static",
+    "dof": 5.86,
+    "fg": true
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -4.888000000000002,
+      1.973383690950169,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "angry"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s10_reaction",
+   "location": "L0",
+   "type": "reaction",
+   "start": 238,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     -1.717,
+     -0.869,
+     1.575
+    ],
+    "target": [
+     -1.0,
+     3.2,
+     1.493
+    ],
+    "lens": 85,
+    "move": "static",
+    "dof": 4.13
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -4.888000000000002,
+      1.973383690950169,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s11_tracking",
+   "location": "L0",
+   "type": "tracking",
+   "start": 252,
+   "dur": 31,
+   "camera": {
+    "pos": [
+     2.6,
+     1.236,
+     1.288
+    ],
+    "target": [
+     2.6,
+     3.116,
+     1.206
+    ],
+    "lens": 40,
+    "move": "track",
+    "pos_end": [
+     -4.888,
+     -0.168,
+     1.288
+    ],
+    "target_end": [
+     -4.888,
+     1.712,
+     1.206
+    ],
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      2.6,
+      3.1157527161217438,
+      0
+     ],
+     "yaw": 140,
+     "vel": [
+      -2.8800000000000003,
+      -0.54,
+      0
+     ],
+     "clip": "Jog_Fwd_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "s12_establishing",
+   "location": "L1",
+   "type": "establishing",
+   "start": 283,
+   "dur": 24,
+   "camera": {
+    "pos": [
+     0.0,
+     -11.0,
+     4.5
+    ],
+    "target": [
+     0,
+     4.5,
+     1.4
+    ],
+    "lens": 24,
+    "move": "dolly",
+    "pos_end": [
+     0.8,
+     -9.2,
+     4.3
+    ],
+    "target_end": [
+     0,
+     4.5,
+     1.4
+    ],
+    "dof": 10.0
+   },
+   "actors": []
+  },
+  {
+   "id": "s13_tracking",
+   "location": "L1",
+   "type": "tracking",
+   "start": 307,
+   "dur": 31,
+   "camera": {
+    "pos": [
+     2.6,
+     1.35,
+     1.288
+    ],
+    "target": [
+     2.6,
+     3.23,
+     1.206
+    ],
+    "lens": 40,
+    "move": "track",
+    "pos_end": [
+     -4.888,
+     -0.054,
+     1.288
+    ],
+    "target_end": [
+     -4.888,
+     1.826,
+     1.206
+    ],
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      2.6,
+      3.229726251850949,
+      0
+     ],
+     "yaw": 140,
+     "vel": [
+      -2.8800000000000003,
+      -0.54,
+      0
+     ],
+     "clip": "Jog_Fwd_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s14_tracking",
+   "location": "L1",
+   "type": "tracking",
+   "start": 338,
+   "dur": 31,
+   "camera": {
+    "pos": [
+     -2.6,
+     1.462,
+     1.288
+    ],
+    "target": [
+     -2.6,
+     3.342,
+     1.206
+    ],
+    "lens": 40,
+    "move": "track",
+    "pos_end": [
+     4.888,
+     0.058,
+     1.288
+    ],
+    "target_end": [
+     4.888,
+     1.938,
+     1.206
+    ],
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -2.6,
+      3.3420133466987982,
+      0
+     ],
+     "yaw": 220,
+     "vel": [
+      2.8800000000000003,
+      -0.54,
+      0
+     ],
+     "clip": "Jog_Fwd_Loop",
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "s15_group",
+   "location": "L1",
+   "type": "group",
+   "start": 369,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     1.94,
+     -9.19,
+     1.12
+    ],
+    "target": [
+     1.94,
+     2.57,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 11.76
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      4.888000000000002,
+      1.938013346698798,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s16_medium",
+   "location": "L1",
+   "type": "medium",
+   "start": 383,
+   "dur": 22,
+   "camera": {
+    "pos": [
+     -0.652,
+     1.564,
+     1.146
+    ],
+    "target": [
+     -1.0,
+     3.2,
+     1.073
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.67
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "angry"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      4.888000000000002,
+      1.938013346698798,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s17_reaction",
+   "location": "L1",
+   "type": "reaction",
+   "start": 405,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     5.605,
+     -2.131,
+     1.575
+    ],
+    "target": [
+     4.888,
+     1.938,
+     1.493
+    ],
+    "lens": 85,
+    "move": "static",
+    "dof": 4.13
+   },
+   "actors": [
+    {
+     "who": "zed",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      4.888000000000002,
+      1.938013346698798,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s18_establishing",
+   "location": "L2",
+   "type": "establishing",
+   "start": 419,
+   "dur": 24,
+   "camera": {
+    "pos": [
+     0.0,
+     -11.0,
+     2.2
+    ],
+    "target": [
+     0,
+     4.5,
+     1.4
+    ],
+    "lens": 24,
+    "move": "dolly",
+    "pos_end": [
+     0.8,
+     -9.2,
+     2.0
+    ],
+    "target_end": [
+     0,
+     4.5,
+     1.4
+    ],
+    "dof": 10.0
+   },
+   "actors": []
+  },
+  {
+   "id": "s19_medium",
+   "location": "L2",
+   "type": "medium",
+   "start": 443,
+   "dur": 26,
+   "camera": {
+    "pos": [
+     -1.455,
+     1.176,
+     1.288
+    ],
+    "target": [
+     -1.0,
+     3.0,
+     1.206
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Jump_Loop",
+     "emotion": "determined"
+    }
+   ]
+  },
+  {
+   "id": "s20_group",
+   "location": "L2",
+   "type": "group",
+   "start": 469,
+   "dur": 24,
+   "camera": {
+    "pos": [
+     0.05,
+     -2.77,
+     1.12
+    ],
+    "target": [
+     0.05,
+     3.0,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 5.77
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "zed",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s21_ots",
+   "location": "L2",
+   "type": "ots",
+   "start": 493,
+   "dur": 22,
+   "camera": {
+    "pos": [
+     1.7,
+     -0.2,
+     1.31
+    ],
+    "target": [
+     -1.0,
+     3.0,
+     1.21
+    ],
+    "lens": 55,
+    "move": "static",
+    "dof": 4.19,
+    "fg": true
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "angry"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s22_reaction",
+   "location": "L2",
+   "type": "reaction",
+   "start": 515,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     0.468,
+     -0.583,
+     1.387
+    ],
+    "target": [
+     1.1,
+     3.0,
+     1.315
+    ],
+    "lens": 85,
+    "move": "static",
+    "dof": 3.64
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  },
+  {
+   "id": "s23_medium",
+   "location": "L2",
+   "type": "medium",
+   "start": 529,
+   "dur": 26,
+   "camera": {
+    "pos": [
+     -1.455,
+     1.176,
+     1.288
+    ],
+    "target": [
+     -1.0,
+     3.0,
+     1.206
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.88
+   },
+   "actors": [
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "id": "s24_group",
+   "location": "L2",
+   "type": "group",
+   "start": 555,
+   "dur": 14,
+   "camera": {
+    "pos": [
+     0.05,
+     -2.77,
+     1.12
+    ],
+    "target": [
+     0.05,
+     3.0,
+     0.9
+    ],
+    "lens": 32,
+    "move": "static",
+    "dof": 5.77
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s25_medium",
+   "location": "L2",
+   "type": "medium",
+   "start": 569,
+   "dur": 22,
+   "camera": {
+    "pos": [
+     0.756,
+     1.381,
+     1.134
+    ],
+    "target": [
+     1.1,
+     3.0,
+     1.062
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.66
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "yaw": 145,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "neutral"
+    },
+    {
+     "who": "rex",
+     "pos": [
+      -1.0,
+      3.0,
+      0
+     ],
+     "yaw": 215,
+     "clip": "Idle_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s26_cutaway",
+   "location": "L2",
+   "type": "cutaway",
+   "start": 591,
+   "dur": 17,
+   "camera": {
+    "pos": [
+     -1.5,
+     0.2,
+     1.3
+    ],
+    "target": [
+     -0.2,
+     9.5,
+     2.4
+    ],
+    "lens": 35,
+    "move": "dolly",
+    "pos_end": [
+     -0.6,
+     0.2,
+     1.3
+    ],
+    "target_end": [
+     -0.2,
+     9.5,
+     2.4
+    ],
+    "dof": 9.0
+   },
+   "actors": []
+  }
+ ],
+ "subtitles": [
+  {
+   "t0": 6.3,
+   "t1": 8.4,
+   "who": "rex",
+   "text": "Today is the big match,"
+  },
+  {
+   "t0": 11.97,
+   "t1": 14.07,
+   "who": "mia",
+   "text": "You can do it, Rex!"
+  },
+  {
+   "t0": 17.99,
+   "t1": 19.73,
+   "who": "zed",
+   "text": "Give me the trophy!"
+  },
+  {
+   "t0": 32.05,
+   "t1": 33.65,
+   "who": "zed",
+   "text": "Stop right there!"
+  },
+  {
+   "t0": 41.22,
+   "t1": 42.82,
+   "who": "rex",
+   "text": "Enough!"
+  },
+  {
+   "t0": 47.55,
+   "t1": 49.15,
+   "who": "mia",
+   "text": "We did it!"
+  }
+ ],
+ "audio": {
+  "voice": [
+   {
+    "t": 6.35,
+    "who": "rex",
+    "text": "Today is the big match,",
+    "emotion": "neutral"
+   },
+   {
+    "t": 12.02,
+    "who": "mia",
+    "text": "You can do it, Rex!",
+    "emotion": "neutral"
+   },
+   {
+    "t": 18.04,
+    "who": "zed",
+    "text": "Give me the trophy!",
+    "emotion": "angry"
+   },
+   {
+    "t": 32.1,
+    "who": "zed",
+    "text": "Stop right there!",
+    "emotion": "angry"
+   },
+   {
+    "t": 41.27,
+    "who": "rex",
+    "text": "Enough!",
+    "emotion": "angry"
+   },
+   {
+    "t": 47.6,
+    "who": "mia",
+    "text": "We did it!",
+    "emotion": "neutral"
+   }
+  ],
+  "sfx": [
+   {
+    "t": 0.0,
+    "kind": "ambience",
+    "loc": "school_courtyard"
+   },
+   {
+    "t": 2.0,
+    "kind": "footsteps_walk",
+    "dur": 3.0
+   },
+   {
+    "t": 14.15,
+    "kind": "footsteps_run",
+    "dur": 2.6
+   },
+   {
+    "t": 14.15,
+    "kind": "whoosh"
+   },
+   {
+    "t": 20.98,
+    "kind": "footsteps_run",
+    "dur": 2.6
+   },
+   {
+    "t": 20.98,
+    "kind": "whoosh"
+   },
+   {
+    "t": 23.58,
+    "kind": "ambience",
+    "loc": "commercial_street"
+   },
+   {
+    "t": 25.57,
+    "kind": "footsteps_run",
+    "dur": 2.6
+   },
+   {
+    "t": 25.57,
+    "kind": "whoosh"
+   },
+   {
+    "t": 28.15,
+    "kind": "footsteps_run",
+    "dur": 2.6
+   },
+   {
+    "t": 28.15,
+    "kind": "whoosh"
+   },
+   {
+    "t": 34.92,
+    "kind": "ambience",
+    "loc": "basketball_court"
+   }
+  ],
+  "music": {
+   "mood": "bright",
+   "bpm": 124,
+   "seed": 7
+  }
+ }
+}
