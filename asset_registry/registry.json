@@ -908,6 +908,534 @@
    "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
    "license": "original",
    "notes": "Fantasy: castle towers, wall, glowing crystals, mushrooms, banners, pines"
+  },
+  {
+   "id": "env.rbx_city_street",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "city_street",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "City street: brick/apartment/shop rows, crossings, signals, parked vans"
+  },
+  {
+   "id": "env.rbx_commercial_street",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "commercial_street",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Shopping street with awnings, signs, benches, planters"
+  },
+  {
+   "id": "env.rbx_alley",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "alley",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Narrow alley between tall facades, bins, AC units, string lights"
+  },
+  {
+   "id": "env.rbx_intersection",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "intersection",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Four-way intersection, zebra crossings, traffic lights"
+  },
+  {
+   "id": "env.rbx_building_entrance",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "building_entrance",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Building entrance with steps, canopy, doors, planters"
+  },
+  {
+   "id": "env.rbx_parking_area",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "parking_area",
+   "env_category": "urban",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Parking lot with bay markings, cars, lamps"
+  },
+  {
+   "id": "env.rbx_school_courtyard",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "school_courtyard",
+   "env_category": "educational",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Brick school block with balconies, courtyard, benches, trees"
+  },
+  {
+   "id": "env.rbx_basketball_court",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "basketball_court",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Teal court with orange key and white lines, hoops, bleachers"
+  },
+  {
+   "id": "env.rbx_sports_ground",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "sports_ground",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Running track and field with goals and stands"
+  },
+  {
+   "id": "env.rbx_football_ground",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "football_ground",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Football pitch"
+  },
+  {
+   "id": "env.rbx_stadium",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "stadium",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Bowl stadium with crowd stands and scoreboard"
+  },
+  {
+   "id": "env.rbx_arena",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "arena",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Sandstone arena with crowd tiers and banners"
+  },
+  {
+   "id": "env.rbx_stage",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "stage",
+   "env_category": "sports",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Stage with truss, lights, backdrop"
+  },
+  {
+   "id": "env.rbx_medieval_village",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "medieval_village",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Half-timbered houses, market stalls, bunting, cobbles"
+  },
+  {
+   "id": "env.rbx_castle",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "castle",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Sandstone castle with towers, gate arch, banners"
+  },
+  {
+   "id": "env.rbx_fantasy_forest",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "fantasy_forest",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Mixed-species forest with mushrooms and rocks"
+  },
+  {
+   "id": "env.rbx_mountain",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "mountain",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Rocky mountain pass"
+  },
+  {
+   "id": "env.rbx_cave",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "cave",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Cave interior"
+  },
+  {
+   "id": "env.rbx_creature_den",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "creature_den",
+   "env_category": "fantasy",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Creature den with bones and rocks"
+  },
+  {
+   "id": "env.rbx_garden",
+   "category": "environment",
+   "path": "renderers/blender/rbx_world.py",
+   "format": "procedural",
+   "preset": "garden",
+   "env_category": "residential",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Garden with hedges, flower beds, bench"
+  },
+  {
+   "id": "env.rbx_living_room",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "living_room",
+   "env_category": "residential",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Living room: sofa, rug, shelves, window light"
+  },
+  {
+   "id": "env.rbx_bedroom",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "bedroom",
+   "env_category": "residential",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Bedroom: bed, desk, shelf, poster"
+  },
+  {
+   "id": "env.rbx_kitchen",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "kitchen",
+   "env_category": "residential",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Kitchen: counters, table, fridge, hood"
+  },
+  {
+   "id": "env.rbx_apartment_interior",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "apartment_interior",
+   "env_category": "residential",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Apartment living space"
+  },
+  {
+   "id": "env.rbx_classroom",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "classroom",
+   "env_category": "educational",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Classroom: board, desk grid, shelf"
+  },
+  {
+   "id": "env.rbx_corridor",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "corridor",
+   "env_category": "educational",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "School corridor with lockers and ceiling lights"
+  },
+  {
+   "id": "env.rbx_cafeteria",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "cafeteria",
+   "env_category": "educational",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Cafeteria: tables, counter, menu board"
+  },
+  {
+   "id": "env.rbx_library",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "library",
+   "env_category": "educational",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Library / academy hall with shelves and candles"
+  },
+  {
+   "id": "env.rbx_restaurant",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "restaurant",
+   "env_category": "commercial",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Restaurant with candle tables"
+  },
+  {
+   "id": "env.rbx_cafe",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "cafe",
+   "env_category": "commercial",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Cafe with counter and cups"
+  },
+  {
+   "id": "env.rbx_office",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "office",
+   "env_category": "commercial",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Office desks, monitors"
+  },
+  {
+   "id": "env.rbx_shop_interior",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "shop_interior",
+   "env_category": "commercial",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Shop interior with shelves and goods"
+  },
+  {
+   "id": "env.rbx_mall",
+   "category": "environment",
+   "path": "renderers/blender/rbx_rooms.py",
+   "format": "procedural",
+   "preset": "mall",
+   "env_category": "commercial",
+   "variations": [
+    "seed",
+    "time_of_day",
+    "layer"
+   ],
+   "author": "this repo (original procedural build)",
+   "license": "original",
+   "notes": "Mall concourse with storefronts"
   }
  ]
 }

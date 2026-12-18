@@ -13,8 +13,8 @@ KITS = {}
 def kit(f): KITS[f.__name__] = f; return f
 
 class Ctx:
-    def __init__(s, stage, seed):
-        s.stage, s.seed, s.objs, s._m = stage, seed, [], {}
+    def __init__(s, stage, seed, tod='day', loc=None):
+        s.stage, s.seed, s.objs, s._m = stage, seed, [], {}; s.tod = tod; s.loc = loc or {}; s.night = tod in ('night', 'dusk', 'evening', 'sunset')
     def r(s, a=0., b=1.):
         s.seed = (s.seed * 1103515245 + 12345) % 2 ** 31; return a + (b - a) * s.seed / 2 ** 31
     def pick(s, seq): return seq[int(s.r(0, len(seq)) - 1e-9)]
@@ -291,5 +291,7 @@ def fantasy(x, loc):
         if abs(tx) < 14: tx += 28 * (1 if tx >= 0 else -1)  # keep the approach to the gate open
         tree_at(x, tx, x.r(-2, 14), x.pick(['pine', 'pine', 'poplar', 'oak']), x.r(.9, 1.5))
 
-def build(preset, stage=8, seed=1):
-    x = Ctx(stage, seed); KITS[preset](x, None); return x.objs
+def build(preset, stage=8, seed=1, tod='day', loc=None):
+    x = Ctx(stage, seed, tod, loc); KITS[preset](x, loc); return x.objs
+
+import rbx_world, rbx_rooms  # noqa: E402,F401  (register the extended kit library)

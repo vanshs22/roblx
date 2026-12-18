@@ -306,5 +306,184 @@
    "tests/blender/test_generalization.py",
    "tests/blender/qa_character.py"
   ]
+ },
+ {
+  "name": "cinematic-scene-design",
+  "path": "skills/blender/cinematic-scene-design/SKILL.md",
+  "description": "Turn a story prompt into a structured scene spec: location, time of day, kit, characters, staging, paths, props, interactions, camera sequence, audio and subtitles. Use for every new story.",
+  "modules": [
+   "renderers/blender/rbx_director.py",
+   "renderers/blender/rbx_camdir.py"
+  ],
+  "validators": [
+   "camera_clearance",
+   "shot_variety"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_director.py"
+  ]
+ },
+ {
+  "name": "environment-art-direction",
+  "path": "skills/blender/environment-art-direction/SKILL.md",
+  "description": "Palette, material and density rules per environment category (urban, school, residential, commercial, sports, fantasy). Use before building or restyling any set.",
+  "modules": [
+   "renderers/blender/art_direction.json",
+   "renderers/blender/rbx_tex.py",
+   "renderers/blender/rbx_arch.py"
+  ],
+  "validators": [
+   "environment",
+   "ground_material"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "procedural-environment-modeling",
+  "path": "skills/blender/procedural-environment-modeling/SKILL.md",
+  "description": "Build facades, buildings, rooms and sets from reusable builders: recessed windows, frames, balconies, railings, doors, stairs, roofs, rows, towers, room shells. Use for any new environment kit.",
+  "modules": [
+   "renderers/blender/rbx_arch.py",
+   "renderers/blender/rbx_world.py",
+   "renderers/blender/rbx_rooms.py",
+   "renderers/blender/rbx_kits.py"
+  ],
+  "validators": [
+   "environment",
+   "set_density"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "procedural-vegetation-and-landscaping",
+  "path": "skills/blender/procedural-vegetation-and-landscaping/SKILL.md",
+  "description": "Trees (oak, pine, poplar, blossom, bush), hedges, grass, flower beds, rocks, mushrooms, forests and terrain. Use for any outdoor environment.",
+  "modules": [
+   "renderers/blender/rbx_nature.py",
+   "renderers/blender/rbx_world.py",
+   "renderers/blender/rbx_dress.py"
+  ],
+  "validators": [
+   "environment"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "environmental-props-and-set-dressing",
+  "path": "skills/blender/environmental-props-and-set-dressing/SKILL.md",
+  "description": "Prop catalog (benches, hydrants, lamps, desks, beds, stalls, banners, hoops, vans...) and the Dresser that places props by tag, free space, actor paths and camera corridors. Use to fill any set.",
+  "modules": [
+   "renderers/blender/rbx_props.py",
+   "renderers/blender/rbx_dress.py",
+   "renderers/blender/rbx_clear.py"
+  ],
+  "validators": [
+   "camera_clearance",
+   "set_density"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "stylized-sky-and-atmosphere",
+  "path": "skills/blender/stylized-sky-and-atmosphere/SKILL.md",
+  "description": "Gradient sky, clouds, horizon, haze and time-of-day colour for every location. Use for each location world.",
+  "modules": [
+   "renderers/blender/render_scene.py",
+   "renderers/blender/rbx_nature.py"
+  ],
+  "validators": [
+   "environment",
+   "composition"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "cinematic-environment-lighting",
+  "path": "skills/blender/cinematic-environment-lighting/SKILL.md",
+  "description": "Sun/key/fill/rim and interior area lights per time of day, with window glow and shadow softness. Use for every location.",
+  "modules": [
+   "renderers/blender/rbx_rooms.py",
+   "renderers/blender/render_scene.py"
+  ],
+  "validators": [
+   "composition",
+   "scene_render_frames"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "cinematic-scene-composition",
+  "path": "skills/blender/cinematic-scene-composition/SKILL.md",
+  "description": "Camera director: shot grammar, framing, coverage. Use for every shot list.",
+  "modules": [
+   "renderers/blender/rbx_camdir.py",
+   "renderers/blender/rbx_cam.py"
+  ],
+  "validators": [
+   "camera_clearance",
+   "composition",
+   "shot_variety"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_director.py"
+  ]
+ },
+ {
+  "name": "environment-continuity",
+  "path": "skills/blender/environment-continuity/SKILL.md",
+  "description": "Keep a location identical across cuts (kit, seed, time of day, dressing) and actors consistent between shots. Use when one location appears more than once.",
+  "modules": [
+   "renderers/blender/rbx_scene_qa.py",
+   "renderers/blender/render_scene.py"
+  ],
+  "validators": [
+   "continuity"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
+ },
+ {
+  "name": "cinematic-scene-qa",
+  "path": "skills/blender/cinematic-scene-qa/SKILL.md",
+  "description": "Evaluate real rendered images and real geometry: camera clearance ray-casts, sky/empty-space/colour/edge metrics, black/missing/flicker frame checks, shot variety. Use after every render.",
+  "modules": [
+   "renderers/blender/rbx_scene_qa.py",
+   "renderers/blender/rbx_qa.py"
+  ],
+  "validators": [
+   "camera_clearance",
+   "composition",
+   "scene_render_frames",
+   "shot_variety",
+   "continuity",
+   "set_density",
+   "ground_material"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_environment.py"
+  ]
  }
 ]

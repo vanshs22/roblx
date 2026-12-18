@@ -187,7 +187,12 @@ def build_char(c):
                 bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
     chars[c['id']] = (root, arm, [o for o in new if o.name in bpy.data.objects])
 
-for l in S['locations']: build_location(l)
+import rbx_clear
+for l in S['locations']:
+    _c, _t, _p = rbx_clear.shots_geometry(S, l['id']); l.setdefault('cams', [c[:2] for c in _c]); l['paths'] = (l.get('paths') or []) + _p
+    build_location(l)
+    _hid = rbx_clear.clear_view(loc_objs.get(l['id'], []), _c, _t) if loc_objs.get(l['id']) else []
+    print('clearance', l['id'], 'hid', len(_hid), _hid[:6])
 for c in S['characters']: build_char(c)
 WORLDS = {}  # per-location sky/sun/moon/clouds so each location keeps its own time of day (haze compositing only for the first location)
 for _i, _loc in enumerate(S['locations']):
