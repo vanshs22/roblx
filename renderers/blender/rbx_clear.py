@@ -2,19 +2,20 @@
 shots_geometry(S, lid) -> (cams, targets, paths) used before the build for dressing keep-outs; clear_view(objs, cams, targets) after the build."""
 import math
 def shots_geometry(S, lid):
-    cams, tg, paths = [], [], []
+    """-> (cams, targets, paths, segs): segs = per-shot (camera, subject) pairs only (not all cams x all targets)."""
+    cams, tg, paths, segs = [], [], [], []
     for sh in S['shots']:
         if sh['location'] != lid: continue
-        c = sh['camera']
-        for k in ('pos', 'pos_end'):
-            if k in c: cams.append([c[k][0], c[k][1], c[k][2]])
-        for k in ('target', 'target_end'):
-            if k in c: tg.append(list(c[k]))
+        c = sh['camera']; T = sh['dur'] / S['meta'].get('fps', 24); ends = []
         for a in sh.get('actors', []):
-            v = a.get('vel', [0, 0, 0]); T = sh['dur'] / S['meta'].get('fps', 24); p1 = [a['pos'][0] + v[0] * T, a['pos'][1] + v[1] * T]
-            tg.append([a['pos'][0], a['pos'][1], 1.]); tg.append([p1[0], p1[1], 1.])
+            v = a.get('vel', [0, 0, 0]); p1 = [a['pos'][0] + v[0] * T, a['pos'][1] + v[1] * T]
+            ends.append(([a['pos'][0], a['pos'][1], 1.], [p1[0], p1[1], 1.]))
             if math.hypot(p1[0] - a['pos'][0], p1[1] - a['pos'][1]) > .3: paths.append([a['pos'][0], a['pos'][1], p1[0], p1[1], 2.0])
-    return cams, tg, paths
+        for k, tk, ei in (('pos', 'target', 0), ('pos_end', 'target_end', 1)):
+            if k in c:
+                cams.append(list(c[k])); tg.append(list(c.get(tk, c['target']))); segs.append((list(c[k]), list(c.get(tk, c['target']))))
+                for e in ends: tg.append(e[ei]); segs.append((list(c[k]), e[ei]))
+    return cams, tg, paths, segs
 
 def _seg_box(a, b, lo, hi, m):
     t0, t1 = 0., 1.
@@ -29,12 +30,12 @@ def _seg_box(a, b, lo, hi, m):
             if t0 > t1: return False
     return True
 
-def clear_view(objs, cams, targets, margin=.35):
+def clear_view(objs, cams, targets, margin=.35, segs=None):
     """Hide meshes whose world bbox is crossed by any camera->target segment. Skips ground-scale (>14 m) and overhead objects. Returns names hidden."""
     import bpy
     from mathutils import Vector
     hid = []
-    segs = [(c, t) for c in cams for t in targets if math.dist(c[:2], t[:2]) < 30]
+    segs = segs if segs is not None else [(c, t) for c in cams for t in targets if math.dist(c[:2], t[:2]) < 30]
     for o in objs:
         if o.type != 'MESH' or o.hide_render: continue
         bb = [o.matrix_world @ Vector(v) for v in o.bound_box]; lo = [min(p[i] for p in bb) for i in range(3)]; hi = [max(p[i] for p in bb) for i in range(3)]
