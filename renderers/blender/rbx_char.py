@@ -185,16 +185,16 @@ def face(arm, hc, hw, hh, hd, look):
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.03 * es, .012, .042 * es)
             e.location = (hc.x + sd * ex, F, ey); _finish(e, mat('iris', look.get('iris', (.65, .42, .1)), .2, .5), 0)
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=10); pu = bpy.context.object; pu.scale = (.016, .008, .024)
-            pu.location = (hc.x + sd * ex, F - .005, ey - .004); _finish(pu, ink, 0); parts['pupils'].append(pu)
+            pu.location = (hc.x + sd * ex, F - .005, ey - .004); _finish(pu, ink, 0); pu.name = 'pupil'; parts['pupils'].append(pu)
         else:
             # glossy disc set into the face (domes ~2 mm), not a sphere stuck on
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.021 * es, .0035, .03 * es)
             e.location = (hc.x + sd * ex, F + .001, ey); _finish(e, mat('eyeink', (.03, .025, .03), .12, .8), 0)
-        parts['eyes'].append(e)
+        e.name = 'eye'; parts['eyes'].append(e)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h = bpy.context.object; h.scale = (.007, .004, .008)
-        h.scale = (.0065, .002, .0075); h.location = (hc.x + sd * ex - .007, F - .0035, ey + .012); _finish(h, white, 0); parts['hl'].append(h)
+        h.scale = (.0065, .002, .0075); h.location = (hc.x + sd * ex - .007, F - .0035, ey + .012); _finish(h, white, 0); h.name = 'eyehl'; parts['hl'].append(h)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h2 = bpy.context.object; h2.scale = (.003, .002, .003)
-        h2.location = (hc.x + sd * ex + .008, F - .0035, ey - .012); _finish(h2, white, 0); parts['hl2'].append(h2)
+        h2.location = (hc.x + sd * ex + .008, F - .0035, ey - .012); _finish(h2, white, 0); h2.name = 'eyehl'; parts['hl2'].append(h2)
         # upper lid / lash line: follows the eye's top edge, thicker at the outer corner; drops with blinks
         xo = hc.x + sd * ex
         la = to_mesh(curve_tube('lash', [Vector((xo - sd * .02, F - .0042, ey + .018)), Vector((xo, F - .0042, ey + .031)), Vector((xo + sd * .024, F - .0042, ey + .026))], [.0025, .0035, .0045], ink))
@@ -339,7 +339,7 @@ def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     for k, o in F['mouths'].items():
         o.hide_render = not (k == mouth or (k == 'grin_teeth' and mouth == 'grin'))
 
-def arms_down(rb, k, k_legs=None):
+def arms_down(rb, k, k_legs=None, pose=None):
     """R6 idle look: swing each rigid limb block about its joint toward hanging straight down (k 0..1). Call after the pose is evaluated."""
     k_legs = k if k_legs is None else k_legs
     limbs = [(o, e0, k) for o, e0 in rb['arms']] + [(o, e0, k_legs) for o, e0 in rb.get('legs', [])]
@@ -347,10 +347,16 @@ def arms_down(rb, k, k_legs=None):
         o.matrix_basis = Matrix(o['rest_basis'])
     bpy.context.view_layer.update()
     for o, e0, k in limbs:
-        if k <= 0: continue
+        if k <= 0 and not (pose and o.name[4:5] in pose): continue
         M = o.matrix_world.copy(); d = (M.to_3x3() @ Vector((0, 0, 1))).normalized()
         pivot = M @ Vector((0, 0, e0))
         want = d.lerp(Vector((0, 0, -1)), k).normalized()
+        side = o.name[4:5] if o.name.startswith('arm_') else ''
+        if pose and side in pose:  # procedural arm pose (rbx_anim): pitch deg (0 down, 90 forward, 180 up) and spread deg (outward from the body)
+            pitch, spread = (pose[side] + (0,))[:2] if not isinstance(pose[side], (int, float)) else (pose[side], 0)
+            fwd = (rb['parts'][0].parent.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized(); lat = fwd.cross(Vector((0, 0, 1))).normalized() * (1 if side == 'l' else -1)
+            pr, sr = math.radians(pitch), math.radians(spread)
+            want = (fwd * math.sin(pr) + Vector((0, 0, -1)) * math.cos(pr) + lat * math.sin(sr)).normalized()
         q = d.rotation_difference(want).to_matrix().to_4x4()
         o.matrix_world = Matrix.Translation(pivot) @ q @ Matrix.Translation(-pivot) @ M
     # rigid R6 legs ignore the clip's knee bend, so a crouched hip pushes the feet into the floor: lift the rig back onto z=0

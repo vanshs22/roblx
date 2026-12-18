@@ -1,0 +1,312 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "generalization",
+  "fps": 24,
+  "quality": "final",
+  "res": [
+   540,
+   960
+  ]
+ },
+ "characters": [
+  {
+   "id": "u0",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 900,
+    "archetype": "athlete"
+   }
+  },
+  {
+   "id": "u1",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 901,
+    "archetype": "student"
+   }
+  },
+  {
+   "id": "u2",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 902,
+    "archetype": "casual"
+   }
+  },
+  {
+   "id": "u3",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 903,
+    "archetype": "nerd"
+   }
+  },
+  {
+   "id": "u4",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 904,
+    "archetype": "cool"
+   }
+  },
+  {
+   "id": "u5",
+   "asset": "char.roblox_r15",
+   "design": {
+    "seed": 905,
+    "archetype": "kid"
+   }
+  }
+ ],
+ "locations": [
+  {
+   "id": "loc0",
+   "kit": "env.rbx_school",
+   "time_of_day": "sunny",
+   "layout": []
+  },
+  {
+   "id": "loc1",
+   "kit": "env.rbx_residential",
+   "time_of_day": "sunset",
+   "layout": []
+  },
+  {
+   "id": "loc2",
+   "kit": "env.rbx_park",
+   "time_of_day": "golden_hour",
+   "layout": []
+  },
+  {
+   "id": "loc3",
+   "kit": "env.rbx_urban",
+   "time_of_day": "night",
+   "layout": []
+  },
+  {
+   "id": "loc4",
+   "kit": "env.rbx_sports",
+   "time_of_day": "cloudy",
+   "layout": []
+  },
+  {
+   "id": "loc5",
+   "kit": "env.rbx_shops",
+   "time_of_day": "day",
+   "layout": []
+  }
+ ],
+ "shots": [
+  {
+   "id": "u0_medium",
+   "location": "loc0",
+   "type": "medium",
+   "start": 0,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     1.873,
+     1.264
+    ],
+    "target": [
+     0,
+     3,
+     1.183
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.13
+   },
+   "actors": [
+    {
+     "who": "u0",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "u1_medium",
+   "location": "loc1",
+   "type": "medium",
+   "start": 1,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.608,
+     2.132,
+     1.188
+    ],
+    "target": [
+     0,
+     3,
+     1.113
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.06
+   },
+   "actors": [
+    {
+     "who": "u1",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "smirk"
+    }
+   ]
+  },
+  {
+   "id": "u2_wide",
+   "location": "loc2",
+   "type": "wide",
+   "start": 2,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.408,
+     1.88,
+     1.283
+    ],
+    "target": [
+     0,
+     3,
+     0.894
+    ],
+    "lens": 24,
+    "move": "static",
+    "dof": 1.19
+   },
+   "actors": [
+    {
+     "who": "u2",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Walk_Loop",
+     "emotion": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "u3_medium",
+   "location": "loc3",
+   "type": "medium",
+   "start": 3,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     2.003,
+     1.118
+    ],
+    "target": [
+     0,
+     3,
+     1.047
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 1.0
+   },
+   "actors": [
+    {
+     "who": "u3",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "determined"
+    }
+   ]
+  },
+  {
+   "id": "u4_close",
+   "location": "loc4",
+   "type": "close",
+   "start": 4,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     -0.0,
+     1.681,
+     1.577
+    ],
+    "target": [
+     0,
+     3,
+     1.495
+    ],
+    "lens": 85,
+    "move": "static",
+    "dof": 1.32
+   },
+   "actors": [
+    {
+     "who": "u4",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Talking_Loop",
+     "emotion": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "u5_medium",
+   "location": "loc5",
+   "type": "medium",
+   "start": 5,
+   "dur": 1,
+   "camera": {
+    "pos": [
+     0.987,
+     3.0,
+     1.106
+    ],
+    "target": [
+     0,
+     3,
+     1.036
+    ],
+    "lens": 40,
+    "move": "static",
+    "dof": 0.99
+   },
+   "actors": [
+    {
+     "who": "u5",
+     "pos": [
+      0,
+      3,
+      0
+     ],
+     "yaw": 180,
+     "clip": "Idle_Loop",
+     "emotion": "worried"
+    }
+   ]
+  }
+ ]
+}

@@ -1,8 +1,1 @@
-{
-  "_doc": "Look-v2 vocabulary shared by scene_schema/validate.mjs and renderers/blender/rbx_char.py (tests/blender/test_rbx_char.py asserts they match).",
-  "expressions": ["neutral", "happy", "smile", "sad", "angry", "determined", "shocked", "oh", "scared", "worried", "laugh", "cry", "scream", "smirk", "talk"],
-  "hair_styles": ["swept", "side_part", "short", "messy", "spiky", "long", "ponytail", "bangs", "curly", "bun"],
-  "tops": ["tshirt", "tshirt_tucked", "tank", "hoodie", "duck_hoodie", "jacket"],
-  "bottoms": ["pants", "shorts", "skirt"],
-  "accessories": ["glasses", "cap", "headphones", "backpack"]
-}
+{"_doc": "Look-v2 vocabulary shared by scene_schema/validate.mjs and renderers/blender/rbx_char.py (tests/blender/test_rbx_char.py asserts they match).", "expressions": ["neutral", "happy", "smile", "sad", "angry", "determined", "shocked", "oh", "scared", "worried", "laugh", "cry", "scream", "smirk", "talk"], "hair_styles": ["swept", "side_part", "short", "messy", "spiky", "long", "ponytail", "bangs", "curly", "bun", "buzz"], "tops": ["tshirt", "tshirt_tucked", "tank", "hoodie", "duck_hoodie", "jacket"], "bottoms": ["pants", "shorts", "skirt"], "accessories": ["glasses", "cap", "headphones", "backpack", "duck_hood", "duck_pendant", "scarf", "headband", "bow", "tie", "bowtie", "beanie", "earrings"]}

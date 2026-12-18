@@ -124,7 +124,7 @@ def build_location(loc):
 chars = {}
 FACE_OF = {}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import roblox_rig, rbx_char
+import roblox_rig, rbx_char, rbx_design, rbx_qa, rbx_anim
 FACES = {}
 def face_img(name):
     if name not in FACES:
@@ -134,6 +134,7 @@ def face_img(name):
     return FACES[name]
 
 def build_char(c):
+    if 'design' in c or c.get('look', {}).get('v', 1) >= 2: c['look'] = rbx_design.resolve(c)  # design seed -> look; explicit looks are art-direction clamped
     base = REG[c['asset']]; new = import_gltf(P(base['path']))
     if c.get('look'):
         kill = [o for o in new if o.type == 'MESH']; new = [o for o in new if o.type != 'MESH']
@@ -253,7 +254,7 @@ def render_shot_frame(sh, lf):
         if not ac: continue
         # position = start pos + optional velocity (world units/s) * time
         t = lf / fps; v = ac.get('vel', [0, 0, 0])
-        root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.scale = [c.get('look', {}).get('height', 1.)] * 3; root.rotation_euler = (0, 0, math.radians(ac.get('yaw', 0) + 180))  # yaw 0 = facing +Y (assets face -Y)
+        root.location = [ac['pos'][i] + v[i] * t for i in range(3)]; root.scale = [c.get('look', {}).get('height', 1.)] * 3; root.rotation_euler = (0, 0, math.radians((rbx_anim.yaw_at(ac.get('yaw', 0), ac['yaw_end'], lf / max(1, sh['dur'] - 1)) if 'yaw_end' in ac else ac.get('yaw', 0)) + 180))  # yaw 0 = facing +Y (assets face -Y)
         if c['id'] in FACE_OF:
             em = ac.get('emotion', 'neutral'); rb = FACE_OF[c['id']]
             if 'face' in rb: rbx_char.set_face(rb, em, lf, ac.get('talk', False), sum(map(ord, c['id'])) % 7, ac.get('gaze', (0, 0)))
@@ -275,7 +276,7 @@ def render_shot_frame(sh, lf):
     for c in S['characters']:  # R6 arms hang straight in idles (UAL idles hold an A-pose)
         rb = FACE_OF.get(c['id']); ac = next((a for a in sh.get('actors', []) if a['who'] == c['id']), None)
         if rb and 'arms' in rb and ac:
-            rbx_char.arms_down(rb, ac.get('arms_down', .85 if ac['clip'].startswith('Idle') else 0))
+            rbx_char.arms_down(rb, ac.get('arms_down', .85 if ac['clip'].startswith('Idle') else 0), pose=rbx_anim.pose_for(ac.get('gesture')))
     cm = sh['camera']; cam_data.lens = cm['lens']
     if cm.get('dof'): cam_data.dof.use_dof = True; cam_data.dof.focus_distance = cm['dof']; cam_data.dof.aperture_fstop = cm.get('fstop', 2.0)
     else: cam_data.dof.use_dof = False
@@ -291,11 +292,24 @@ def render_shot_frame(sh, lf):
     r.location = tgt + back * 1.6 + Vector((0, 0, 1.0)) + back.cross(Vector((0, 0, 1))).normalized() * .5
     r.rotation_euler = (tgt - r.location).to_track_quat('-Z', 'Y').to_euler(); r.data.energy = S['meta'].get('rim', 45)
 
+QA = {}
+def qa_shot(sh):
+    """QA=1: run the reusable validators on the real posed scene + the rendered pixels; report -> out/qa_report.json"""
+    r = {}
+    for ac in sh.get('actors', []):
+        cid = ac['who']; rb = FACE_OF.get(cid)
+        if rb and 'arms' in rb:
+            c = next(x for x in S['characters'] if x['id'] == cid); res = rbx_qa.run_character(chars[cid][1], rb, c['look'])
+            res['framing'] = rbx_qa.subject_in_frame([o for o in rb['parts'] if o.type == 'MESH'] if sh['camera']['lens'] >= 0 and sh.get('type') != 'close' else [o for o in rb['parts'] if o.type == 'MESH' and o.name.lower().startswith('head')])
+            r[cid] = res
+    r['environment'] = rbx_qa.environment(); r['image'] = rbx_qa.render_image(os.path.join(out, sh['id'] + '.png'))
+    QA[sh['id']] = r; json.dump(QA, open(os.path.join(out, 'qa_report.json'), 'w'), indent=1)
 os.makedirs(out, exist_ok=True)
 if mode == '--stills':
     for sh in S['shots']:
         if os.environ.get('ONLY') and sh['id'] not in os.environ['ONLY'].split(','): continue
         lf = sh['dur'] // 2; render_shot_frame(sh, lf); sc.render.filepath = os.path.join(out, sh['id'] + '.png'); bpy.ops.render.render(write_still=True)
+        if os.environ.get('QA'): qa_shot(sh)
 else:
     a, b = map(int, mode[len('--frames='):].split(':')) if mode.startswith('--frames=') else (0, S['meta'].get('duration_frames', 0))
     for g in range(a, b):

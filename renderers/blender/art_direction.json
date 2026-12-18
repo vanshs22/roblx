@@ -1,0 +1,360 @@
+{
+ "_doc": "Single source of truth for the stylized Roblox-cinematic look. Read by rbx_art.py; consumed by rbx_design (generator), rbx_qa (validators), rbx_cam (cinematography), render_scene (rendering). Derived from the four reference videos (chunky R6 blocks, semi-gloss plastic skin, ink eyes, volumetric clumpy hair, saturated daylight).",
+ "character": {
+  "head_to_body": [
+   0.17,
+   0.3
+  ],
+  "height_m": [
+   1.25,
+   1.75
+  ],
+  "head_scale": {
+   "w": [
+    0.88,
+    1.12
+   ],
+   "h": [
+    0.94,
+    1.08
+   ],
+   "d": [
+    0.9,
+    1.06
+   ]
+  },
+  "limb_scale": [
+   1.0,
+   1.14
+  ],
+  "height_scale": [
+   0.88,
+   1.12
+  ],
+  "bevel_m": 0.012,
+  "skin_roughness": [
+   0.3,
+   0.6
+  ],
+  "cloth_roughness": [
+   0.5,
+   0.9
+  ],
+  "hair_roughness": [
+   0.4,
+   0.75
+  ],
+  "eye_gap": [
+   0.88,
+   1.08
+  ],
+  "eye_scale": [
+   0.9,
+   1.3
+  ],
+  "brow_thickness": [
+   0.9,
+   1.8
+  ],
+  "mouth_width": [
+   0.8,
+   1.1
+  ],
+  "min_traits_different": 3
+ },
+ "vocab": {
+  "hair_styles": [
+   "swept",
+   "side_part",
+   "short",
+   "messy",
+   "spiky",
+   "long",
+   "ponytail",
+   "bangs",
+   "curly",
+   "bun",
+   "buzz"
+  ],
+  "tops": [
+   "tshirt",
+   "tshirt_tucked",
+   "tank",
+   "hoodie",
+   "jacket"
+  ],
+  "bottoms": [
+   "pants",
+   "shorts",
+   "skirt"
+  ],
+  "eyes": [
+   "classic",
+   "anime",
+   "dot"
+  ],
+  "accessories": [
+   "glasses",
+   "cap",
+   "headphones",
+   "backpack",
+   "duck_hood",
+   "duck_pendant",
+   "scarf",
+   "headband",
+   "bow",
+   "tie",
+   "bowtie",
+   "beanie",
+   "earrings"
+  ],
+  "skin": [
+   [
+    0.97,
+    0.9,
+    0.84
+   ],
+   [
+    0.93,
+    0.86,
+    0.78
+   ],
+   [
+    0.95,
+    0.76,
+    0.64
+   ],
+   [
+    0.78,
+    0.58,
+    0.42
+   ],
+   [
+    0.62,
+    0.42,
+    0.28
+   ],
+   [
+    0.45,
+    0.29,
+    0.18
+   ]
+  ],
+  "hair_colors": [
+   [
+    0.03,
+    0.03,
+    0.05
+   ],
+   [
+    0.1,
+    0.07,
+    0.05
+   ],
+   [
+    0.3,
+    0.18,
+    0.1
+   ],
+   [
+    0.5,
+    0.25,
+    0.1
+   ],
+   [
+    0.75,
+    0.55,
+    0.25
+   ],
+   [
+    0.92,
+    0.92,
+    0.95
+   ],
+   [
+    0.55,
+    0.1,
+    0.15
+   ],
+   [
+    0.1,
+    0.3,
+    0.55
+   ]
+  ],
+  "palette": [
+   [
+    0.75,
+    0.08,
+    0.06
+   ],
+   [
+    0.95,
+    0.45,
+    0.15
+   ],
+   [
+    0.95,
+    0.75,
+    0.1
+   ],
+   [
+    0.1,
+    0.55,
+    0.3
+   ],
+   [
+    0.1,
+    0.45,
+    0.5
+   ],
+   [
+    0.12,
+    0.45,
+    0.7
+   ],
+   [
+    0.45,
+    0.1,
+    0.7
+   ],
+   [
+    0.08,
+    0.08,
+    0.1
+   ],
+   [
+    0.9,
+    0.9,
+    0.9
+   ],
+   [
+    0.9,
+    0.35,
+    0.55
+   ]
+  ],
+  "bottom_colors": [
+   [
+    0.06,
+    0.1,
+    0.22
+   ],
+   [
+    0.05,
+    0.05,
+    0.06
+   ],
+   [
+    0.2,
+    0.32,
+    0.6
+   ],
+   [
+    0.3,
+    0.3,
+    0.33
+   ],
+   [
+    0.35,
+    0.25,
+    0.15
+   ],
+   [
+    0.12,
+    0.1,
+    0.14
+   ]
+  ]
+ },
+ "material": {
+  "base_color_linear_range": [
+   0.01,
+   0.95
+  ],
+  "roughness": [
+   0.15,
+   0.95
+  ],
+  "exempt": [
+   "eye",
+   "tear",
+   "thread",
+   "lens",
+   "teeth",
+   "pupil"
+  ],
+  "_exempt_doc": "intentional: ink-eye white/gloss, tear water, saturated stitch thread, lens glass"
+ },
+ "lighting": {
+  "tod": [
+   "day",
+   "sunny",
+   "cloudy",
+   "sunset",
+   "evening",
+   "night",
+   "golden_hour"
+  ],
+  "key_to_fill_min": 1.5,
+  "shadow": "soft sun 2.5-25deg, contact shadows on",
+  "exposure": [
+   0.15,
+   0.85
+  ]
+ },
+ "environment": {
+  "layers": [
+   "foreground",
+   "midground",
+   "background"
+  ],
+  "min_objects_per_layer": 3,
+  "min_distinct_tree_shapes": 3,
+  "sky_required": true,
+  "ground_required": true,
+  "tree_style": "bent trunk, branching limbs, displaced foliage clusters with per-cluster colour variation; never a stack of spheres",
+  "stages": [
+   "blockout",
+   "model",
+   "colour",
+   "texture",
+   "materials",
+   "sky",
+   "sun",
+   "air"
+  ]
+ },
+ "camera": {
+  "lens_mm": {
+   "wide": 24,
+   "medium": 40,
+   "close": 85,
+   "ots": 50
+  },
+  "head_room": [
+   0.04,
+   0.3
+  ],
+  "safe_margin": 0.05,
+  "subject_min_height_frac": {
+   "wide": 0.12,
+   "medium": 0.4,
+   "close": 0.55
+  },
+  "dof_fstop": 2.0
+ },
+ "render": {
+  "engine": "CYCLES",
+  "samples_draft": 16,
+  "samples_final": 128,
+  "denoise": "OPENIMAGEDENOISE",
+  "view_transform": "AgX",
+  "look": "AgX - Punchy",
+  "res": [
+   1080,
+   1920
+  ],
+  "min_contrast": 0.12
+ }
+}

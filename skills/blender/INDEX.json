@@ -1,0 +1,310 @@
+[
+ {
+  "name": "character-design",
+  "path": "skills/blender/character-design/SKILL.md",
+  "description": "Generate a distinct, art-direction-bound character identity (proportions, face, hair, outfit, accessories, palette). Use for every new character or cast.",
+  "modules": [
+   "renderers/blender/rbx_design.py",
+   "renderers/blender/rbx_art.py",
+   "renderers/blender/art_direction.json"
+  ],
+  "validators": [
+   "silhouette",
+   "face"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_generalization.py",
+   "tests/blender/test_cast.py"
+  ]
+ },
+ {
+  "name": "stylized-character-modeling",
+  "path": "skills/blender/stylized-character-modeling/SKILL.md",
+  "description": "Build the blocky R6 stylized body: bevelled rigid limbs, torso, head superellipsoid, retargetable rig proportions. Use when changing body construction.",
+  "modules": [
+   "renderers/blender/rbx_char.py"
+  ],
+  "validators": [
+   "silhouette",
+   "rig",
+   "grounding"
+  ],
+  "tests": [
+   "tests/blender/test_rbx_char.py",
+   "tests/blender/test_grounding.py",
+   "tests/blender/test_cast.py"
+  ]
+ },
+ {
+  "name": "character-face-modeling",
+  "path": "skills/blender/character-face-modeling/SKILL.md",
+  "description": "Modelled ink face (eyes, brows, mouth, lids, tears) with 15 expressions, blinking, speech and gaze. Use for faces and expressions.",
+  "modules": [
+   "renderers/blender/rbx_char.py"
+  ],
+  "validators": [
+   "face"
+  ],
+  "tests": [
+   "tests/blender/test_rbx_char.py",
+   "tests/blender/qa_character.py"
+  ]
+ },
+ {
+  "name": "stylized-hair-modeling",
+  "path": "skills/blender/stylized-hair-modeling/SKILL.md",
+  "description": "Layered lens-ribbon hair with volume, lock variation and per-style silhouettes. Use for any hairstyle.",
+  "modules": [
+   "renderers/blender/rbx_hair.py"
+  ],
+  "validators": [
+   "hair",
+   "materials"
+  ],
+  "tests": [
+   "tests/blender/test_rbx_char.py",
+   "tests/blender/test_generalization.py",
+   "tests/blender/qa_character.py"
+  ]
+ },
+ {
+  "name": "clothing-and-garment-modeling",
+  "path": "skills/blender/clothing-and-garment-modeling/SKILL.md",
+  "description": "Garments with thickness, seams, stitching, collars, cuffs, pockets, zippers, folds and fabric shaders. Use for any top/bottom/shoe.",
+  "modules": [
+   "renderers/blender/rbx_cloth.py"
+  ],
+  "validators": [
+   "clothing",
+   "materials"
+  ],
+  "tests": [
+   "tests/blender/qa_character.py",
+   "tests/blender/test_rbx_char.py"
+  ]
+ },
+ {
+  "name": "character-accessories",
+  "path": "skills/blender/character-accessories/SKILL.md",
+  "description": "Parametric accessories: glasses, headphones, backpack, caps, duck hood/pendant, scarf, headband, bow, tie, beanie, earrings. Use when adding props to a character.",
+  "modules": [
+   "renderers/blender/rbx_acc.py"
+  ],
+  "validators": [
+   "hair",
+   "clothing"
+  ],
+  "tests": [
+   "tests/blender/test_cast.py",
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "character-rigging",
+  "path": "skills/blender/character-rigging/SKILL.md",
+  "description": "Retarget-safe rig: UAL 65-bone skeleton re-proportioned, rigid R6 limb blocks parented to bones. Use for rig changes and rig QA.",
+  "modules": [
+   "renderers/blender/rbx_char.py",
+   "renderers/blender/roblox_rig.py"
+  ],
+  "validators": [
+   "rig"
+  ],
+  "tests": [
+   "tests/blender/test_rbx_char.py"
+  ]
+ },
+ {
+  "name": "character-animation",
+  "path": "skills/blender/character-animation/SKILL.md",
+  "description": "Clip playback, per-actor NLA pin, rigid-limb pose correction and grounding. Use for any motion.",
+  "modules": [
+   "renderers/blender/rbx_char.py",
+   "renderers/blender/render_scene.py"
+  ],
+  "validators": [
+   "grounding",
+   "animation"
+  ],
+  "tests": [
+   "tests/blender/test_grounding.py",
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "character-interactions",
+  "path": "skills/blender/character-interactions/SKILL.md",
+  "description": "Procedural gestures and turns for actions missing from the clip set: block, point, carry, give/receive, wave, cheer, fall, guard, shrug, shortest-arc turn.",
+  "modules": [
+   "renderers/blender/rbx_anim.py",
+   "renderers/blender/rbx_char.py"
+  ],
+  "validators": [
+   "animation"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py",
+   "tests/blender/test_skills.py"
+  ]
+ },
+ {
+  "name": "environment-modeling",
+  "path": "skills/blender/environment-modeling/SKILL.md",
+  "description": "Staged (8-layer) procedural environments and reusable kits: school, residential, urban, shops, interior, park, sports, fantasy. Use for any location.",
+  "modules": [
+   "renderers/blender/rbx_kits.py",
+   "renderers/blender/rbx_env.py"
+  ],
+  "validators": [
+   "environment"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "procedural-vegetation",
+  "path": "skills/blender/procedural-vegetation/SKILL.md",
+  "description": "Organic trees (oak, blossom, poplar, pine, bush) with bent trunks, branches and displaced foliage clusters. Use for any tree/bush.",
+  "modules": [
+   "renderers/blender/rbx_nature.py"
+  ],
+  "validators": [
+   "environment"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "sky-and-atmosphere",
+  "path": "skills/blender/sky-and-atmosphere/SKILL.md",
+  "description": "Sky presets (day, sunset, night...), clouds, sun/moon, haze. Use for world setup and time of day.",
+  "modules": [
+   "renderers/blender/render_scene.py",
+   "renderers/blender/rbx_nature.py"
+  ],
+  "validators": [
+   "environment",
+   "render"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "props-and-asset-creation",
+  "path": "skills/blender/props-and-asset-creation/SKILL.md",
+  "description": "Registry-driven assets and props (GLB/procedural) with licence tracking. Use when adding or looking up an asset.",
+  "modules": [
+   "asset_registry/registry.json",
+   "asset_registry/validate_assets.mjs"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/blender/test_skills.py"
+  ]
+ },
+ {
+  "name": "pbr-materials",
+  "path": "skills/blender/pbr-materials/SKILL.md",
+  "description": "Principled materials with sRGB->linear colour, bounded roughness, subsurface skin, sheen cloth, noise/bump variation. Use for any material.",
+  "modules": [
+   "renderers/blender/rbx_char.py",
+   "renderers/blender/rbx_cloth.py"
+  ],
+  "validators": [
+   "materials"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "cinematic-lighting",
+  "path": "skills/blender/cinematic-lighting/SKILL.md",
+  "description": "Key/fill/rim light rig and time-of-day lighting per shot. Use for lighting changes.",
+  "modules": [
+   "renderers/blender/render_scene.py"
+  ],
+  "validators": [
+   "render"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "camera-cinematography",
+  "path": "skills/blender/camera-cinematography/SKILL.md",
+  "description": "Character-aware camera framing: shot type -> position, target, lens, DOF; framing validator. Use for every shot.",
+  "modules": [
+   "renderers/blender/rbx_cam.py",
+   "renderers/blender/rbx_qa.py"
+  ],
+  "validators": [
+   "framing"
+  ],
+  "tests": [
+   "tests/blender/test_skills.py",
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "scene-assembly",
+  "path": "skills/blender/scene-assembly/SKILL.md",
+  "description": "Canonical scene JSON -> Blender scene (characters, locations, shots, lights, cameras). Use for composing scenes.",
+  "modules": [
+   "renderers/blender/render_scene.py",
+   "scene_schema/validate.mjs"
+  ],
+  "validators": [
+   "environment",
+   "framing"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "blender-rendering",
+  "path": "skills/blender/blender-rendering/SKILL.md",
+  "description": "Cycles render settings, denoise, samples, CPU/GPU. Use to render or benchmark.",
+  "modules": [
+   "renderers/blender/render_scene.py"
+  ],
+  "validators": [
+   "render"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py"
+  ]
+ },
+ {
+  "name": "visual-quality-assurance",
+  "path": "skills/blender/visual-quality-assurance/SKILL.md",
+  "description": "Reusable validators on real geometry, rigs, scenes and pixels (silhouette, hair, face, clothing, rig, grounding, animation, materials, environment, framing, render). Use after building anything.",
+  "modules": [
+   "renderers/blender/rbx_qa.py",
+   "tests/blender/qa_character.py"
+  ],
+  "validators": [
+   "silhouette",
+   "hair",
+   "face",
+   "clothing",
+   "rig",
+   "grounding",
+   "animation",
+   "materials",
+   "environment",
+   "framing",
+   "render"
+  ],
+  "tests": [
+   "tests/blender/test_generalization.py",
+   "tests/blender/qa_character.py"
+  ]
+ }
+]
