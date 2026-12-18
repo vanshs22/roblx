@@ -71,14 +71,15 @@ SKY = {  # cloud cover 0..1, haze 0..1 (mist-pass blend, 5.x only), cloud tint, 
  'sunrise': (.4, .3, (1, .82, .72), (.8, .62, .5)), 'sunset': (.5, .3, (1, .7, .55), (.8, .55, .42)), 'golden_hour': (.35, .25, (1, .88, .75), (.75, .62, .5)),
  'evening': (.35, .25, (1, .86, .76), (.6, .55, .6)), 'dusk': (.3, .25, (.9, .6, .55), (.45, .35, .4)), 'night': (.2, .1, (.25, .28, .38), (.05, .07, .12))}
 
-def build_world(tod):
+def build_world(tod, layer=8):  # layer: 8-stage build gate (1-5 clay/model/colour/texture/materials, 6 sky, 7 sun, 8 air)
     el, az, en, col, sk = TOD[tod]
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
     for x in list(n): n.remove(x)
     t = n.new('ShaderNodeTexSky'); t.sky_type = 'NISHITA' if bpy.app.version < (5, 0) else 'MULTIPLE_SCATTERING'; t.sun_elevation = math.radians(max(el, -2)); t.sun_rotation = math.radians(az); t.sun_disc = False; [setattr(t, k, v) for k, v in (('dust_density', .3), ('aerosol_density', .3), ('ozone_density', 2.)) if hasattr(t, k)]  # bluer, less milky; the sun lamp is the sun; the disc doubled it and washed scenes out
     bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld')
     l.new(t.outputs[0], bg.inputs[0]); l.new(bg.outputs[0], o.inputs[0])
-    if tod in GRAD:  # camera sees a stylized horizon->zenith gradient; lighting still comes from the physical sky
+    if layer < 6: bg.inputs['Color'].default_value = (.45, .46, .48, 1); l.remove(bg.inputs[0].links[0]); bg.inputs['Strength'].default_value = .8
+    elif tod in GRAD:  # camera sees a stylized horizon->zenith gradient; lighting still comes from the physical sky
         hz, zn = GRAD[tod]; lin = lambda c: (*(v ** 2.2 for v in c), 1)
         tc = n.new('ShaderNodeTexCoord'); sp = n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'], sp.inputs[0])
         rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].color = lin(hz); e[1].position = .55; e[1].color = lin(zn)
@@ -87,15 +88,15 @@ def build_world(tod):
         lp = n.new('ShaderNodeLightPath'); ms = n.new('ShaderNodeMixShader')
         l.new(lp.outputs['Is Camera Ray'], ms.inputs[0]); l.new(bg.outputs[0], ms.inputs[1]); l.new(bg2.outputs[0], ms.inputs[2]); l.new(ms.outputs[0], o.inputs[0])
         if el < 0: l.new(bg2.outputs[0], o.inputs[0]); bg2.inputs['Strength'].default_value = 1.6  # sun below horizon: physical sky is black, light from the gradient
-    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5 if layer >= 7 else 25)  # stage 6: soft sky light only
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
     if el < 0:  # moonlight so night is readable
         moon = bpy.data.objects.new('moon', bpy.data.lights.new('moon', 'SUN')); moon.data.energy = 1.2; moon.data.color = (.6, .7, 1)
         moon.rotation_euler = (math.radians(45), 0, math.radians(az + 180)); bpy.context.collection.objects.link(moon)
     cover, haze, tint, hcol = SKY.get(tod, (.3, .15, (1, 1, 1), (.55, .66, .82)))
-    if cover > 0:
+    if cover > 0 and layer >= 6:
         import rbx_nature; rbx_nature.clouds(cover, tint)
-    if haze and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
+    if haze and layer >= 8 and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
         sc.view_layers[0].use_pass_mist = True; w.mist_settings.start = 12; w.mist_settings.depth = 140; w.mist_settings.falloff = 'QUADRATIC'
         mm = _n.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = haze
         mx = _n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*hcol, 1)
@@ -109,7 +110,7 @@ loc_objs = {}
 def build_location(loc):
     kit = REG[loc['kit']]; objs = []
     if kit.get('format') == 'procedural':
-        import rbx_env; loc_objs[loc['id']] = rbx_env.build(loc); return
+        import rbx_env; loc_objs[loc['id']] = rbx_env.build(loc, kit); return
     for p in loc['layout']:
         f = os.path.join(P(kit['path']), p['piece'] + '.gltf')
         if not os.path.exists(f): raise SystemExit(f'ERROR piece {p["piece"]} not in kit {loc["kit"]}')
@@ -187,7 +188,7 @@ def build_char(c):
 
 for l in S['locations']: build_location(l)
 for c in S['characters']: build_char(c)
-build_world(S['locations'][0]['time_of_day'])
+build_world(S['locations'][0]['time_of_day'], S['locations'][0].get('layer', 8))
 cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); bpy.context.collection.objects.link(cam); sc.camera = cam
 
 def show_location(lid):

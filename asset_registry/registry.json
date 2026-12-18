@@ -838,6 +838,76 @@
    "author": "this repo (original procedural build)",
    "license": "original",
    "notes": "Roblox-style flat-colour school courtyard matching reference videos 11015330 (frames 55/77/166)"
+  },
+  {
+   "id": "env.rbx_residential",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "residential_street",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Suburban street: varied houses (gable/hip/flat), fences, lawns, trees, cars, lamps"
+  },
+  {
+   "id": "env.rbx_urban",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "urban_street",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Downtown street: 4-9 storey varied facades, awnings, crosswalk, traffic light, cars"
+  },
+  {
+   "id": "env.rbx_shops",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "shops",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Shopfront row with signs, awnings, market stalls"
+  },
+  {
+   "id": "env.rbx_house_interior",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "house_interior",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Open-front living room: furniture, window, rug, TV, room light"
+  },
+  {
+   "id": "env.rbx_park",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "park",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Park: winding path, pond, varied trees, benches, flower beds, swings"
+  },
+  {
+   "id": "env.rbx_sports",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "sports",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Sports ground: pitch with mowing stripes, goals, track, bleachers with crowd, floodlights"
+  },
+  {
+   "id": "env.rbx_fantasy",
+   "category": "environment",
+   "path": "renderers/blender/rbx_kits.py",
+   "format": "procedural",
+   "preset": "fantasy",
+   "author": "this repo (original procedural build; 8-stage layering workflow from InvincibleXray/blender-3d-asset, MIT)",
+   "license": "original",
+   "notes": "Fantasy: castle towers, wall, glowing crystals, mushrooms, banners, pines"
   }
  ]
 }

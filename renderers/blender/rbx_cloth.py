@@ -53,7 +53,9 @@ def fabric(m, rib=False, folds=(), fold_scale=11.):
     L(nrm, b.inputs['Normal'])
     r0 = b.inputs['Roughness'].default_value
     rn = _n(nt, 'ShaderNodeTexNoise', Scale=25.); L(oc, rn.inputs['Vector'])
-    rr = _n(nt, 'ShaderNodeMapRange', **{'To Min': r0 - .08, 'To Max': r0 + .08}); L(rn.outputs['Fac'], rr.inputs['Value'])
+    rr = _n(nt, 'ShaderNodeMapRange', **{'To Min': r0 - .12, 'To Max': min(1., r0 + .12)}); L(rn.outputs['Fac'], rr.inputs['Value'])
+    if not b.inputs['Base Color'].links:  # soft dye/wear variation so large panels are not flat colour
+        import rbx_char; rbx_char.vary(m, 'Base Color', 7, .06)
     L(rr.outputs['Result'], b.inputs['Roughness'])
     return m
 
@@ -140,7 +142,12 @@ def arm(C, o, start, d, L, U, look, cuff_m, long_sleeve):
     """Ribbed cuff / sleeve hem as a proud ring, joined into the arm block."""
     t0, t1 = (.74, .8) if long_sleeve else (.355, .41)
     ring = C.zoned_box('cuff', start + d * (t0 * L), d, (t1 - t0) * L, U * .98 + .014, U * .98 + .014, [(1, cuff_m)], .005)
-    ring.modifiers.clear(); join(o, [ring])
+    ring.modifiers.clear(); trim = [ring]
+    if long_sleeve:  # shoulder seam: a stitch ring just below the shoulder pivot
+        R = Vector(d).to_track_quat('Z', 'Y').to_matrix(); ax, ay = R.col[0], R.col[1]; h = U * .49 + .0015
+        c = start + d * (.06 * L); sq = [c + ax * sx * h + ay * sy * h for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+        trim.append(dashes('seam', sq, C.mat('thread_s', _lighter(look.get('sleeve', look['shirt']), 1.1), .8, 0)))
+    join(o, trim)
 
 
 def leg(C, o, t0, d, L, U, look, m):

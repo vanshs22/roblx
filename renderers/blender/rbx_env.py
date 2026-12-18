@@ -25,7 +25,9 @@ def _block(x0, x1, y_face, depth, floors, facing, objs, M):
             for k in range(int(W / .35)):
                 objs.append(box('bar', (x0 + .17 + k * .35, y_face + facing * 1.45, z + .55), (.035, .035, .9), M['rail'], 0))
 
-def build(loc):
+def build(loc, kit=None):
+    import rbx_kits
+    if kit and kit.get('preset') in rbx_kits.KITS: return rbx_kits.build(kit['preset'], loc.get('layer', 8), loc.get('seed', 1))
     objs = []; seed = [5]
     def rng():
         seed[0] = (seed[0] * 1103515245 + 12345) % 2 ** 31; return seed[0] / 2 ** 31

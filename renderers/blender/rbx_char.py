@@ -250,7 +250,7 @@ def build(arm, look, root):
     if style.startswith('tshirt'):
         P(box('neck_trim', (0, 0, tz1 + .004), (U * .62, U * .62, .018), acc, .006), TB)
     # folds: object-space z along the limb from the shoulder / hip (elbow, wrist bunching / hip, knee, ankle)
-    slv = rbx_cloth.fabric(mat('sleeve', look.get('sleeve', look['shirt']), .7, 0, .2), folds=[(.19, .29), (.31, .37)])
+    slv = rbx_cloth.fabric(mat('sleeve', look.get('sleeve', look['shirt']), .7, 0, .2), folds=[(.02, .08), (.19, .29), (.31, .37)])
     rbx_cloth.fabric(bot, folds=[(.02, .07), (.2, .3), (.33, .41)])
     cuff = rbx_cloth.fabric(mat('cuffrib', look.get('accent', (.95, .95, .95)), .75, 0, .25), rib=True)
     lm = dict(bot=bot, shoe=shoe, acc=acc, thread=mat('thread2', tuple(min(1, c * 1.5 + .08) for c in look['pants']), .8, 0),
@@ -288,7 +288,7 @@ def build(arm, look, root):
     seed = [look.get('seed', 7)]
     def rng():
         seed[0] = (seed[0] * 1103515245 + 12345) % 2 ** 31; return seed[0] / 2 ** 31
-    hm = mat('hair', look['hair']['color'], .38, .2, .0); vary(hm, 'Base Color', 60, .25)
+    hm = mat('hair', look['hair']['color'], .55, .05, .15); vary(hm, 'Base Color', 60, .25)  # matte-ish: stylized, not plastic
     for o in rbx_hair.build(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
     for a in look.get('accessories', []):
         if a == 'glasses':
@@ -311,7 +311,7 @@ def build(arm, look, root):
     arm.data.pose_position = 'POSE'
     for o in parts: o.parent is None and None
     for o, _ in arms + legs: o['rest_basis'] = [list(r) for r in o.matrix_basis]
-    return dict(parts=parts, arms=arms, legs=legs, face=fparts, rest=frest, look=look, hc=hc)
+    return dict(parts=parts, arms=arms, legs=legs, face=fparts, rest=frest, look=look, hc=hc, base_z=arm.location.z)
 
 def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     """Deterministic per-frame facial pose: expression + talking mouth + blinking + eye direction."""
@@ -351,10 +351,11 @@ def arms_down(rb, k, k_legs=None):
         q = d.rotation_difference(want).to_matrix().to_4x4()
         o.matrix_world = Matrix.Translation(pivot) @ q @ Matrix.Translation(-pivot) @ M
     # rigid R6 legs ignore the clip's knee bend, so a crouched hip pushes the feet into the floor: lift the rig back onto z=0
+    # floor = the scene placement height (the rig's parent/root), height recomputed from the current pose every call
     legs = rb.get('legs', [])
     if legs:
         arm = legs[0][0].parent
-        arm.location.z = arm.get('base_z', arm.location.z); arm['base_z'] = arm.location.z
-        bpy.context.view_layer.update()
+        arm.location.z = rb['base_z']; bpy.context.view_layer.update()
+        floor = arm.parent.matrix_world.translation.z if arm.parent else 0.
         low = min((o.matrix_world @ Vector(c)).z for o, _ in legs for c in o.bound_box)
-        if low < 0: arm.location.z -= low; bpy.context.view_layer.update()
+        if low < floor: arm.location.z += floor - low; bpy.context.view_layer.update()

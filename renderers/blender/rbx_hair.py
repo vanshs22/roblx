@@ -68,19 +68,22 @@ def scalp(bm, H, off):
                 try: bm.faces.new([grid[x] for x in k])
                 except ValueError: pass
 
-STYLES = ('side_part', 'swept', 'messy', 'spiky', 'bangs', 'short', 'long', 'ponytail', 'curly', 'bun')
+STYLES = ('side_part', 'swept', 'messy', 'spiky', 'bangs', 'short', 'long', 'ponytail', 'curly', 'bun', 'buzz')
 
 def build(style, hc, hw, hh, hd, m, rng, name='hair'):
     H = Head(hc, hw, hh, hd); bm = bmesh.new(); J = lambda a: (rng() - .5) * 2 * a
     scalp(bm, H, .006)
     part = .35 if style in ('side_part', 'swept') else 0.
     long_ = style in ('long', 'ponytail')
+    if style == 'buzz':  # close crop: just the shell, slightly proud
+        scalp(bm, H, .01)
+        return _finish(bm, m, name)
     # 1. underlayer: broad locks all round the back and sides, flowing down to the hairline
     for k in range(22):
         az = math.radians(-60 + k * 300 / 21 + J(5)) - math.pi / 2  # skip the face (-Y)
         root = Vector((math.cos(az) * .45, math.sin(az) * .45, .9))
-        lock(bm, H, root, Vector((math.cos(az), math.sin(az), -1.2)), (.5 if long_ else .36) * (1 + J(.12)), .075 * (1 + J(.2)), .024,
-             droop=1.2, off0=.012, lift=.02, taper=.5)
+        lock(bm, H, root, Vector((math.cos(az), math.sin(az), -1.2)), (.5 if long_ else .36) * (1 + J(.12)), .075 * (1 + J(.3)), .024,
+             droop=1.2 + J(.2), off0=.012, lift=.02, taper=.5, curl=J(.25))
     # 2. top layer: from the parting, sweeping over the crown (the silhouette mass)
     n_top = 19  # narrower, staggered locks: separate strands on the crown, not wide plates
     for k in range(n_top):
@@ -88,8 +91,13 @@ def build(style, hc, hw, hh, hd, m, rng, name='hair'):
         root = Vector((part + J(.06), y * .9, 1.0))
         side = -1 if k % 4 else 1  # most go over to one side, a few to the other: a parting, not a helmet
         flow = Vector((side * 1.0, .15 * y + J(.2), -.15))
-        lock(bm, H, root, flow, (.24 if side < 0 else .12) * (1 + J(.2)), .062 * (1 + J(.2)), .032, droop=.45,
-             off0=.02 + .012 * (k % 2), lift=.035 + .015 * (k % 3 == 0), taper=.7)
+        lock(bm, H, root, flow, (.24 if side < 0 else .12) * (1 + J(.2)), .062 * (1 + J(.35)), .032, droop=.45 + J(.15),
+             off0=.02 + .012 * (k % 2), lift=.035 + .015 * (k % 3 == 0), taper=.7, curl=J(.3) + (.9 * J(1) if style == 'curly' else 0))
+    # 2b. temple bridge: top layer flows into the side locks (no hard step between the crown and the sides)
+    for sx in (-1, 1):
+        for k in range(3):
+            root = Vector((sx * .72, -.3 + k * .3 + J(.05), .78))
+            lock(bm, H, root, Vector((sx * .5, .1 * k, -1)), .17 * (1 + J(.2)), .065 * (1 + J(.25)), .026, droop=1., off0=.018, lift=.03, taper=.6, curl=J(.3))
     # 3. fringe: forward then down over the forehead, swept, tips lifted off the skin, stopping above the brows
     n_f = 7 if style != 'short' else 5
     for k in range(n_f):
@@ -112,11 +120,24 @@ def build(style, hc, hw, hh, hd, m, rng, name='hair'):
         for k in range(9):
             a = 2 * math.pi * k / 9 + J(.3); root = Vector((math.cos(a) * .5, math.sin(a) * .5 + .1, .9))
             lock(bm, H, root, Vector((math.cos(a) * .7, math.sin(a) * .7 + .3, 1.2)), .12 * (1 + J(.25)), .06, .022, droop=-.4, off0=.02, lift=.08)
+    if style == 'curly':  # extra volume: short curled locks all over the crown
+        for k in range(16):
+            a = 2 * math.pi * k / 16 + J(.2); root = Vector((math.cos(a) * .55, math.sin(a) * .55 + .05, .85))
+            lock(bm, H, root, Vector((math.cos(a), math.sin(a), .3)), .1 * (1 + J(.3)), .055, .03, droop=.3, off0=.035, lift=.05, curl=1.4 * (1 if k % 2 else -1))
+    if style == 'bun':  # hair pulled up into a bun on top-back
+        top = H.c + Vector((0, H.b * .45, H.cz * 1.05))
+        for k in range(10):
+            a = 2 * math.pi * k / 10; d = Vector((math.cos(a), math.sin(a), .4)).normalized()
+            q = top + d * .045; pts_r = Vector((0, .4, 1)) + d * .3
+            lock(bm, H, pts_r, Vector((-math.sin(a), math.cos(a), .2)), .12, .05, .03, droop=-.2, off0=.05 + .01 * (k % 2), lift=.04, curl=1.6)
     if style == 'ponytail':
         base = H.c + Vector((0, H.b + .01, H.cz * .1))
         for k in range(5):
             root = Vector((J(.2), 1, .1 + J(.1)))
             lock(bm, H, root, Vector((J(.3), .2, -1)), .32 * (1 + J(.1)), .05, .02, droop=1.5, off0=.02, lift=.06)
+    return _finish(bm, m, name)
+
+def _finish(bm, m, name):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)  # qa_check found 54 inside-out lock islands
     me = bpy.data.meshes.new(name); bm.normal_update(); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m); me.shade_smooth()
