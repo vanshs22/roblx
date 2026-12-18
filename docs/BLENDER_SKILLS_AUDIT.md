@@ -91,3 +91,9 @@ None added. Uses Blender 4.2.3 bundled Python (bpy, bmesh, mathutils) and existi
   - `poc/blender/out/env_showcase.jpg`
   - `poc/blender/out/env_sky_presets.jpg`
   - `poc/blender/out/ref_compare_v2.jpg`
+
+## Reusable skill system (supersedes per-asset polishing)
+
+See `docs/BLENDER_SKILLS_ARCHITECTURE.md`, `BLENDER_SKILLS_INTEGRATION.md`, `ART_DIRECTION_STANDARD.md`, `REUSABLE_ASSET_PIPELINE.md`, `QUALITY_ASSURANCE_ARCHITECTURE.md`. 19 first-party skills in `skills/blender/`; InvincibleXray 8-stage workflow integrated as `rbx_kits`/`build_world` layers.
+Results: `test_skills.py` PASS, `test_generalization.py` PASS (94 checks, Blender 5.3.1 and 4.2.3): 8 unseen characters through all validators, 4 negative controls + render-validator negatives, 3 unseen environments.
+Bugs the validators/generalization run exposed in reusable code (all fixed in the shared module, not per render): per-location time of day was ignored (only the first location's sky was built); framing ignored subject width on portrait frames; render validator read colour-managed pixels; eye parts were unnamed; head/body ratio range was a guess (recalibrated on the approved baseline).

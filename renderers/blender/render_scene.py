@@ -71,7 +71,7 @@ SKY = {  # cloud cover 0..1, haze 0..1 (mist-pass blend, 5.x only), cloud tint, 
  'sunrise': (.4, .3, (1, .82, .72), (.8, .62, .5)), 'sunset': (.5, .3, (1, .7, .55), (.8, .55, .42)), 'golden_hour': (.35, .25, (1, .88, .75), (.75, .62, .5)),
  'evening': (.35, .25, (1, .86, .76), (.6, .55, .6)), 'dusk': (.3, .25, (.9, .6, .55), (.45, .35, .4)), 'night': (.2, .1, (.25, .28, .38), (.05, .07, .12))}
 
-def build_world(tod, layer=8):  # layer: 8-stage build gate (1-5 clay/model/colour/texture/materials, 6 sky, 7 sun, 8 air)
+def build_world(tod, layer=8, comp=True):  # layer: 8-stage build gate (1-5 clay/model/colour/texture/materials, 6 sky, 7 sun, 8 air)
     el, az, en, col, sk = TOD[tod]
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
     for x in list(n): n.remove(x)
@@ -96,7 +96,7 @@ def build_world(tod, layer=8):  # layer: 8-stage build gate (1-5 clay/model/colo
     cover, haze, tint, hcol = SKY.get(tod, (.3, .15, (1, 1, 1), (.55, .66, .82)))
     if cover > 0 and layer >= 6:
         import rbx_nature; rbx_nature.clouds(cover, tint)
-    if haze and layer >= 8 and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
+    if haze and comp and layer >= 8 and bpy.app.version >= (5, 0):  # atmospheric depth: blend distant pixels toward the haze colour by the mist pass
         sc.view_layers[0].use_pass_mist = True; w.mist_settings.start = 12; w.mist_settings.depth = 140; w.mist_settings.falloff = 'QUADRATIC'
         mm = _n.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = haze
         mx = _n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['B'].default_value = (*hcol, 1)
@@ -189,10 +189,16 @@ def build_char(c):
 
 for l in S['locations']: build_location(l)
 for c in S['characters']: build_char(c)
-build_world(S['locations'][0]['time_of_day'], S['locations'][0].get('layer', 8))
+WORLDS = {}  # per-location sky/sun/moon/clouds so each location keeps its own time of day (haze compositing only for the first location)
+for _i, _loc in enumerate(S['locations']):
+    _before = set(bpy.data.objects); build_world(_loc['time_of_day'], _loc.get('layer', 8), comp=(_i == 0)); WORLDS[_loc['id']] = (sc.world, [o for o in bpy.data.objects if o not in _before])
 cam_data = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_data); bpy.context.collection.objects.link(cam); sc.camera = cam
 
 def show_location(lid):
+    if lid in WORLDS:
+        sc.world = WORLDS[lid][0]
+        for k, (_w, objs) in WORLDS.items():
+            for o in objs: o.hide_render = o.hide_viewport = (k != lid)
     for k, v in loc_objs.items():
         for o in v: o.hide_render = o.hide_viewport = (k != lid)
 
@@ -300,7 +306,7 @@ def qa_shot(sh):
         cid = ac['who']; rb = FACE_OF.get(cid)
         if rb and 'arms' in rb:
             c = next(x for x in S['characters'] if x['id'] == cid); res = rbx_qa.run_character(chars[cid][1], rb, c['look'])
-            res['framing'] = rbx_qa.subject_in_frame([o for o in rb['parts'] if o.type == 'MESH'] if sh['camera']['lens'] >= 0 and sh.get('type') != 'close' else [o for o in rb['parts'] if o.type == 'MESH' and o.name.lower().startswith('head')])
+            res['framing'] = rbx_qa.subject_in_frame([o for o in rb['parts'] if o.type == 'MESH'], shot=sh.get('type', 'medium'))
             r[cid] = res
     r['environment'] = rbx_qa.environment(); r['image'] = rbx_qa.render_image(os.path.join(out, sh['id'] + '.png'))
     QA[sh['id']] = r; json.dump(QA, open(os.path.join(out, 'qa_report.json'), 'w'), indent=1)

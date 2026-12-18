@@ -122,7 +122,7 @@ def environment(objs=None, cam=None):
     for name, sel in (('foreground', [v for v in d if v <= q[0]]), ('midground', [v for v in d if q[0] < v <= q[1]]), ('background', [v for v in d if v > q[1]])):
         if len(sel) < E['min_objects_per_layer']: out.append(name + ' empty')
     w = sc.world
-    if E['sky_required'] and (not w or not w.use_nodes or not any(n.type in ('TEX_SKY', 'BACKGROUND') for n in w.node_tree.nodes)): out.append('no sky')
+    if E['sky_required'] and (not w or not w.use_nodes or not any(n.type in ('TEX_SKY', 'VALTORGB') for n in w.node_tree.nodes)): out.append('no sky')
     if E['ground_required'] and not any(('ground' in x.name.lower() or 'road' in x.name.lower() or 'floor' in x.name.lower() or 'court' in x.name.lower()) for x in o): out.append('no ground')
     trees = [x for x in o if x.name.lower().startswith(('tree', 'trunk'))]
     if trees:
@@ -134,10 +134,12 @@ def render_image(path, min_contrast=None):
     """Final render validator: file exists, not blank/black/blown, has contrast and edge detail, no NaN/white-out fireflies. Uses PIL+numpy if present."""
     out = []
     if not os.path.exists(path): return ['missing ' + path]
+    import numpy as np
     try:
-        import numpy as np; from PIL import Image
-    except ImportError: return ['PIL/numpy unavailable']
-    a = np.asarray(Image.open(path).convert('L'), dtype=float) / 255.; mc = min_contrast or AD['render']['min_contrast']; lo, hi = AD['lighting']['exposure']
+        from PIL import Image; a = np.asarray(Image.open(path).convert('L'), dtype=float) / 255.
+    except ImportError:  # inside Blender (no PIL): use its image loader
+        import bpy; im = bpy.data.images.load(path); im.colorspace_settings.name = 'Non-Color'; w, h = im.size; px = np.array(im.pixels[:], dtype=float).reshape(h, w, 4); a = (px[..., 0] * .2126 + px[..., 1] * .7152 + px[..., 2] * .0722)[::-1]; a = np.clip(a, 0, 1); bpy.data.images.remove(im)
+    mc = min_contrast or AD['render']['min_contrast']; lo, hi = AD['lighting']['exposure']
     if not (lo <= a.mean() <= hi): out.append('mean exposure %.2f outside [%.2f, %.2f]' % (a.mean(), lo, hi))
     if np.percentile(a, 95) - np.percentile(a, 5) < mc: out.append('flat contrast %.2f' % (np.percentile(a, 95) - np.percentile(a, 5)))
     if (a > .99).mean() > .08: out.append('%.0f%% blown pixels' % ((a > .99).mean() * 100))
@@ -146,16 +148,17 @@ def render_image(path, min_contrast=None):
     if np.hypot(gx, gy).mean() < .004: out.append('no edge detail (blank/blurred)')
     return out
 
-def subject_in_frame(char_objs, margin=None):
+def subject_in_frame(char_objs, margin=None, shot='medium'):
     """Rendered-scene framing validator: projects the real character mesh through the real scene camera; head fully inside, subject not clipped by frame."""
     import bpy; from bpy_extras.object_utils import world_to_camera_view; from mathutils import Vector
     sc = bpy.context.scene; cam = sc.camera; m = margin if margin is not None else AD['camera']['safe_margin'] * .2; out = []
+    if shot != 'wide': char_objs = [o for o in char_objs if o.name.lower().startswith(('head', 'hair'))]  # tighter shots may crop the body, never the head/hair
     pts = [world_to_camera_view(sc, cam, o.matrix_world @ Vector(c)) for o in char_objs for c in o.bound_box]
     if not pts: return ['no geometry']
     if any(p.z <= 0 for p in pts): return ['subject behind camera']
     top = max(p.y for p in pts); xs = [p.x for p in pts]
     if top > 1 - m: out.append('head cropped (%.2f)' % top)
-    if min(xs) < -.2 or max(xs) > 1.2: out.append('subject mostly out of frame')
+    if min(xs) < 0 or max(xs) > 1: out.append('subject cropped at the sides (x %.2f..%.2f)' % (min(xs), max(xs)))
     return out
 
 def run_character(arm, rb, look):

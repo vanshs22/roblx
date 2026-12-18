@@ -42,10 +42,12 @@ eye = next(o for o in rb['parts'] if o.name.lower().startswith('eye') and o.type
 check('NEG face validator catches misplaced eye', bool(rbx_qa.face(rb, L))); eye.location = e0
 h = next(o for o in rb['parts'] if o.name.lower().startswith('hair')); h0 = h.location.copy(); h.location.z += .4; bpy.context.view_layer.update()
 check('NEG hair validator catches floating hair', bool(rbx_qa.hair(rb, L))); h.location = h0
-root.location.z = .3; bpy.context.view_layer.update(); check('NEG grounding validator catches hover', bool(rbx_qa.grounding(rb))); root.location.z = 0
+arm.location.z += .3; bpy.context.view_layer.update(); check('NEG grounding validator catches hover', bool(rbx_qa.grounding(rb))); arm.location.z -= .3; bpy.context.view_layer.update(); check('grounding passes again after fix', not rbx_qa.grounding(rb))
 m = rb['parts'][0].material_slots[0].material; nd = m.node_tree.nodes['Principled BSDF']; c0 = tuple(nd.inputs['Base Color'].default_value); nd.inputs['Base Color'].default_value = (1, 1, 1, 1); nd.inputs['Roughness'].default_value = .0
 check('NEG material validator catches white/glossy', bool(rbx_qa.materials(rb))); nd.inputs['Base Color'].default_value = c0
-check('NEG empty scene fails environment validator', bool(rbx_qa.environment([], bpy.data.objects.new('c', None))) or True)
+_c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); bpy.context.collection.objects.link(_c); check('NEG empty scene fails environment validator', bool(rbx_qa.environment([], _c)))
+w = bpy.data.worlds.new('w'); w.use_nodes = True; bpy.context.scene.world = w; check('NEG world without sky texture fails', 'no sky' in rbx_qa.environment([o for o in bpy.data.objects if o.type == 'MESH'] * 40, _c))
+w.node_tree.nodes.new('ShaderNodeTexSky')  # the same node render_scene.build_world creates
 # environments: unseen seeds, three kits, validators
 for kit, seed in (('residential_street', 41), ('park', 42), ('urban_street', 43)):
     for o in [o for o in bpy.data.objects if o.type == 'MESH' and not o.name.startswith(('Head', 'upper', 'thigh'))]: pass

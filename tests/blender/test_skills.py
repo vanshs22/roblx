@@ -38,4 +38,16 @@ check('turn takes shortest arc', abs(An.yaw_at(350, 10, 1) - 370) < 1e-6 and An.
 # char_v2 vocabulary matches art direction
 v = json.load(open(os.path.join(ROOT, 'scene_schema/char_v2.json')))
 check('char_v2 vocab covers art direction', set(A.AD['vocab']['hair_styles']) <= set(v['hair_styles']) and set(A.AD['vocab']['accessories']) <= set(v['accessories']) and set(A.AD['vocab']['tops']) <= set(v['tops']), [set(A.AD['vocab']['accessories']) - set(v['accessories'])])
+# render validator: real pixels, negative controls
+import tempfile, numpy as np
+from PIL import Image
+import rbx_qa as Q
+td = tempfile.mkdtemp(); sv = lambda n, arr: (Image.fromarray(arr.astype('uint8')).save(os.path.join(td, n)), os.path.join(td, n))[1]
+rng = np.random.default_rng(1); noise = (rng.random((96, 54, 3)) * 255)
+check('render NEG black frame caught', bool(Q.render_image(sv('b.png', np.zeros((96, 54, 3))))))
+check('render NEG white-out caught', bool(Q.render_image(sv('w.png', np.full((96, 54, 3), 255)))))
+check('render NEG flat grey caught', bool(Q.render_image(sv('g.png', np.full((96, 54, 3), 120)))))
+check('render NEG missing file caught', bool(Q.render_image(os.path.join(td, 'none.png'))))
+yy, xx = np.mgrid[0:192, 0:108]; good = np.stack([60 + 120 * (xx > 54) + 40 * np.sin(yy / 9.), 90 + 80 * (yy > 100), 110 + 50 * np.cos(xx / 7.)], -1)
+check('render good frame passes', not Q.render_image(sv('ok.png', good)), Q.render_image(sv('ok.png', good)))
 print('RESULT', 'FAIL' if fails else 'PASS'); sys.exit(1 if fails else 0)

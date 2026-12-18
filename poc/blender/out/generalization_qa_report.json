@@ -1,0 +1,92 @@
+{
+ "u0_medium": {
+  "u0": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": []
+ },
+ "u1_medium": {
+  "u1": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": []
+ },
+ "u2_wide": {
+  "u2": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": [
+   "no edge detail (blank/blurred)"
+  ]
+ },
+ "u3_medium": {
+  "u3": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": []
+ },
+ "u4_close": {
+  "u4": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": [
+   "no edge detail (blank/blurred)"
+  ]
+ },
+ "u5_medium": {
+  "u5": {
+   "silhouette": [],
+   "hair": [],
+   "face": [],
+   "clothing": [],
+   "rig": [],
+   "grounding": [],
+   "materials": [],
+   "framing": []
+  },
+  "environment": [],
+  "image": [
+   "no edge detail (blank/blurred)"
+  ]
+ }
+}
