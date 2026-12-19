@@ -19,6 +19,9 @@ One idea in, one finished 9:16 Short out. It combines the best parts of nine ref
 
 The person only makes choices. You run every command and write every file. Explain in plain words; show code only if asked. Never ask for a key in chat.
 
+## Newer pipeline (v2): use this for Blender-rendered films
+`scenes/produce2.py` replaces the old director for 3D Blender output: gated story, screenplay, persistent world, cinematography, storyboard and animatic approval before render, audio/subtitle checks and full-video QA. Commands: `../../docs/PRODUCTION_PIPELINE_V2.md`. Known quality gap vs the reference videos and the fix list: `../../docs/REFERENCE_COMPARISON.md`, `../../docs/SKILL_FIXES_NEEDED.md`. The 15 v2 skills are under `../blender/`.
+
 ## Start here: story director (character state)
 Before writing `scene.json`, read `references/story-director.md`: the IR, the action library (run, hide, peek, persistent stance), the
 cover and camera rules and the C0 state critic. Characters hold a posture until an explicit `stance`; a line that says "hid" or "ran"

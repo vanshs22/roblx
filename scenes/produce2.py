@@ -100,18 +100,18 @@ def analyse_animatic(A, O, X, step):
         rows = [frame_stats(i) for i in range(s['f0'] + 2, s['f1'] - 1, step)]; rows = [r for r in rows if r]
         if not rows: continue
         subj = [c for c in s['subjects'] if c in ids]
-        per_shot[s['id']] = dict(flat=round(float(np.max([r['_flat'] for r in rows])), 2), maxarea=round(float(np.max([max(r[c] for c in ids) for r in rows])), 3), type=s['type'], subjects=s['subjects'], visible={c: round(sum(r[c] > .0015 for r in rows) / len(rows), 2) for c in ids}, area={c: round(float(np.mean([r[c] for r in rows])), 4) for c in ids}, prop=round(float(np.mean([r['_prop'] for r in rows])), 4))
+        per_shot[s['id']] = dict(flat=round(float(np.max([r['_flat'] for r in rows])), 2), maxarea=round(float(np.max([max(r[c] for c in ids) for r in rows])), 3), over_share=round(float(np.mean([max(r[c] for c in ids) > .62 for r in rows])), 2), type=s['type'], subjects=s['subjects'], visible={c: round(sum(r[c] > .0015 for r in rows) / len(rows), 2) for c in ids}, area={c: round(float(np.mean([r[c] for r in rows])), 4) for c in ids}, prop=round(float(np.mean([r['_prop'] for r in rows])), 4))
     bad = []; empties = []
     for sid, d in per_shot.items():
         s = next(x for x in shots if x['id'] == sid); subj = [c for c in d['subjects'] if c in ids]
         if s['type'] in ('establishing', 'payoff_wide', 'follow') : continue
         if subj and max(d['visible'][c] for c in subj) < .7: bad.append((sid, 'subject not visible in rendered pixels', {c: d['visible'][c] for c in subj}))
         if not any(d['visible'][c] > .5 for c in ids): empties.append(sid)
-    blocked = [(sid, d['flat']) for sid, d in per_shot.items() if d['flat'] > .97]; toobig = [(sid, d['maxarea']) for sid, d in per_shot.items() if d['maxarea'] > .62 and d['type'] not in ('insert',)]
+    blocked = [(sid, d['flat']) for sid, d in per_shot.items() if d['flat'] > .97]; toobig = [(sid, d['over_share']) for sid, d in per_shot.items() if d['over_share'] > .15 and d['type'] not in ('insert',)]   # a body may wipe past the lens for a few frames; a shot may not be filled by one for >15 % of its length
     ok_vis = not bad; json.dump(per_shot, open(os.path.join(O, 'animatic_visibility.json'), 'w'), indent=1)
     # assemble animatic video: stepped frames held to 24 fps, temp audio = dialogue + footstep ticks
     mk_animatic_video(A, O, X, step)
-    ani = dict(view_not_blocked=dict(ok=not blocked, value=blocked, need='no shot is one flat surface (camera in foliage / against a wall): <=97% of pixels within +-18 luminance of the median'), subject_not_overfilling=dict(ok=not toobig, value=toobig, need='a character fills <=62% of the frame at its biggest'), rendered_visibility=dict(ok=ok_vis, value=bad[:5], need='the subject of every shot is visible in >=70% of its rendered frames'), no_empty_shots=dict(ok=not empties, value=empties, need='no shot without a main character in the rendered pixels'))
+    ani = dict(view_not_blocked=dict(ok=not blocked, value=blocked, need='no shot is one flat surface (camera in foliage / against a wall): <=97% of pixels within +-18 luminance of the median'), subject_not_overfilling=dict(ok=not toobig, value=toobig, need='no character fills >62% of the frame for more than 15% of a shot (brief wipes past the lens are allowed)'), rendered_visibility=dict(ok=ok_vis, value=bad[:5], need='the subject of every shot is visible in >=70% of its rendered frames'), no_empty_shots=dict(ok=not empties, value=empties, need='no shot without a main character in the rendered pixels'))
     rv = stage_storyboard(A, O, X, animatic=ani); print('ANIMATIC', 'APPROVED' if rv['approved'] else 'REJECTED %s' % rv['failed']); return rv
 
 def mk_animatic_video(A, O, X, step):
@@ -191,7 +191,7 @@ def stage_qa(A, O, X):
     cu = json.load(open(os.path.join(O, 'captions.json'))); r['captions'] = dict(cues=len(cu['cues']), problems=cu['problems'])
     r['gates'] = dict(storyboard=gate_ok(O, 'storyboard_review.json'), animatic=gate_ok(O, 'animatic_review.json'))
     r['verdict_automated'] = dict(dup_ratio_ok=r['motion']['dup_ratio'] < .05, no_flat_frames=r['color']['flat_frames'] <= 3, loudness_ok=abs(r['audio']['lufs'] + 16) < 1.5, true_peak_ok=r['audio']['true_peak_db'] <= -1.0, no_clipping=r['audio']['clipped_samples'] == 0,
-                                  asr_wer_ok=r['asr']['mean_wer'] <= .05, sync_ok=max(abs(x['offset']) for x in r['line_sync'] if x['offset'] is not None) <= .05, captions_ok=not r['captions']['problems'], gates_ok=all(r['gates'].values()))
+                                  asr_wer_ok=r['asr']['mean_wer'] <= .05, sync_ok=max(abs(x['offset']) for x in r['line_sync'] if x['offset'] is not None) <= .05, captions_ok=not r['captions']['problems'], no_blocked_lens=r['blocked']['blocked_frames'] == 0, gates_ok=all(r['gates'].values()))
     r['visual_inspection'] = 'NOT AUTOMATED: see docs/FINAL_VIDEO_QA.md (frames were viewed by the agent; this field must be filled by a person for sign-off)'
     json.dump(r, open(os.path.join(O, 'final_qa.json'), 'w'), indent=1, default=float); print('QA', json.dumps(r['verdict_automated']))
 

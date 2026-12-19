@@ -22,7 +22,7 @@ SHOT_FRAC = dict(wide=.22, full=.5, medium=1.1, mcu=1.45, close=2.0, ecu=4.0)   
 MIN_LEN, MAX_LEN = .8, 4.6
 KEY_VERBS = {'snatch': 'insert', 'give': 'insert', 'catch': 'follow', 'throw': 'follow', 'place': 'insert', 'pull': 'action2', 'push': 'action2', 'punch': 'action2', 'fall': 'action2', 'react_hit': 'react', 'stumble': 'action2'}
 
-NEED_W = dict(close=1.12, mcu=1.35, medium=1.65, full=2.3)   # metres of frame width that must fit (head+shoulders / chest / waist-up / body) at height scale 1 (portrait frames are narrow)
+NEED_W = dict(close=1.3, mcu=1.5, medium=1.75, full=2.3)   # metres of frame width that must fit (head+shoulders / chest / waist-up / body) at height scale 1 (portrait frames are narrow)
 def dist_for(h, frac, lens, kind=None):
     d = h / (frac * 2 * TAN(lens))
     if kind in NEED_W: d = max(d, NEED_W[kind] * (h / H0) / (2 * math.tan(HAF(lens))))
@@ -573,9 +573,12 @@ def evaluate_all(shots, W, events=()):
             c = cams[i]
             for who in W.film['chars']:
                 p = W.pos(who, i); dx, dy = c['pos'][0] - p[0], c['pos'][1] - p[1]; d = math.hypot(dx, dy)
-                if d < 2.0 and c['pos'][2] < p[2] + W.H[who] + .3:
-                    k = (2.0 - d) / max(d, .05); c['pos'] = [c['pos'][0] + dx * k, c['pos'][1] + dy * k, c['pos'][2]]   # a body passing the lens pushes the camera aside
-    for s in shots: body_avoid(s); smooth(s, 3); body_avoid(s); smooth(s, 4); smooth(s, 3)   # last word: wide zero-phase filters remove any remaining one-frame snaps
+                lim = max(2.0, c['lens'] / 36.)   # a long lens turns a passing body into a frame-filling wipe from further away
+                if d < lim and c['pos'][2] < p[2] + W.H[who] + .3:
+                    k = (lim - d) / max(d, .05); c['pos'] = [c['pos'][0] + dx * k, c['pos'][1] + dy * k, c['pos'][2]]   # a body passing the lens pushes the camera aside
+    def collide(s):
+        for i in range(s['f0'], min(W.n, s['f1'])): cams[i]['pos'] = push_out(cams[i]['pos'], W.lo)
+    for s in shots: body_avoid(s); collide(s); smooth(s, 3); body_avoid(s); collide(s); smooth(s, 4); collide(s); smooth(s, 3)   # last word: wide zero-phase filters remove any remaining one-frame snaps
     return cams
 
 # ------------------------------------------------------------------ validation
@@ -640,7 +643,7 @@ def validate(shots, W, cams, layout=None):
     for s_ in shots:   # a body must never pass through the lens (all frames, not samples)
         for i in range(s_['f0'], min(W.n, s_['f1'])):
             cm_ = cams[i]; near = [(math.hypot(cm_['pos'][0] - W.pos(c_, i)[0], cm_['pos'][1] - W.pos(c_, i)[1]), c_) for c_ in W.film['chars']]; dmin, who_ = min(near)
-            if dmin < .95: bad.append(f"{s_['id']}@{i}: {who_} passes {dmin:.2f} m from the lens"); break
+            if dmin < max(.95, cm_['lens'] / 60.): bad.append(f"{s_['id']}@{i}: {who_} passes {dmin:.2f} m from the lens"); break
     # repeats / variety
     for a, b in zip(shots, shots[1:]):
         if a['type'] == b['type'] and a['subjects'] == b['subjects'] and a['rig'].get('ang') == b['rig'].get('ang') and a['rig'].get('lens') == b['rig'].get('lens') and a['rig'].get('kind') == b['rig'].get('kind'): bad.append(f"{a['id']}/{b['id']}: repeated static shot")

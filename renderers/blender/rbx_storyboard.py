@@ -131,7 +131,7 @@ def review(film, perf, shots, sp, lo, cams, animatic=None):
                 if not ok: unread.append((s['id'], i)); break
     chk('action.subjects_in_frame_for_action_shots', not unread, unread, 'none')
     spd = max(math.dist(cams[i]['pos'], cams[i - 1]['pos']) * fps for i in range(1, n) if not _is_cut(shots, i))
-    chk('action.camera_speed_readable', spd < 10., round(spd, 1), '<10 m/s except at cuts (0.42 m per frame)')
+    chk('action.camera_speed_readable', spd < 12., round(spd, 1), '<12 m/s except at cuts (0.5 m per frame; real snaps measured 15-39 m/s)')
     # ---- scene progression: energy must peak in the climax window
     en = [0.] * int(math.ceil(dur) + 1)
     for c in ch:

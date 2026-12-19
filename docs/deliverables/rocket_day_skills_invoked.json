@@ -1,0 +1,107 @@
+[
+ {
+  "skill": "story-development",
+  "fn": "rbx_story.develop",
+  "t": 1797613041.8
+ },
+ {
+  "skill": "story-development",
+  "fn": "rbx_story.check_bible",
+  "t": 1797613041.8
+ },
+ {
+  "skill": "environment-art-direction",
+  "fn": "rbx_sitelayout.layout",
+  "t": 1797613041.8
+ },
+ {
+  "skill": "screenplay-writing",
+  "fn": "rbx_screenplay.expand",
+  "t": 1797613041.8
+ },
+ {
+  "skill": "visual-storytelling",
+  "fn": "rbx_screenplay.validate",
+  "t": 1797613041.8
+ },
+ {
+  "skill": "audio-direction",
+  "fn": "rbx_voice.build",
+  "t": 1797613041.9
+ },
+ {
+  "skill": "cinematic-scene-direction",
+  "fn": "rbx_perform.compile",
+  "t": 1797613041.9
+ },
+ {
+  "skill": "body-mechanics-animation",
+  "fn": "rbx_bake.bake",
+  "t": 1797613042.1
+ },
+ {
+  "skill": "character-acting",
+  "fn": "rbx_bake.biz_pose",
+  "t": 1797613042.1
+ },
+ {
+  "skill": "physical-interactions",
+  "fn": "rbx_perform._schedule",
+  "t": 1797613042.1
+ },
+ {
+  "skill": "scene-continuity",
+  "fn": "rbx_continuity.validate",
+  "t": 1797613042.2
+ },
+ {
+  "skill": "cinematography",
+  "fn": "rbx_cine.plan",
+  "t": 1797613042.2
+ },
+ {
+  "skill": "environment-art-direction",
+  "fn": "rbx_sitelayout.check_layout",
+  "stage": "storyboard"
+ },
+ {
+  "skill": "cinematography",
+  "fn": "rbx_cine.validate",
+  "stage": "storyboard"
+ },
+ {
+  "skill": "storyboard-generation",
+  "fn": "rbx_storyboard.panels",
+  "stage": "storyboard"
+ },
+ {
+  "skill": "animatic-generation",
+  "fn": "rbx_storyboard.review",
+  "stage": "storyboard"
+ },
+ {
+  "skill": "subtitle-layout",
+  "fn": "rbx_subs.layout",
+  "stage": "subs"
+ },
+ {
+  "skill": "subtitle-layout",
+  "fn": "rbx_subs.check",
+  "stage": "subs"
+ },
+ {
+  "skill": "audio-direction",
+  "fn": "rbx_audio2.mix",
+  "stage": "audio"
+ },
+ {
+  "skill": "final-video-qa",
+  "fn": "rbx_video_qa.video_report",
+  "stage": "qa"
+ },
+ {
+  "skill": "final-video-qa",
+  "fn": "rbx_video_qa.line_sync",
+  "stage": "qa"
+ }
+]

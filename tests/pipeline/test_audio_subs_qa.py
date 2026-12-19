@@ -30,4 +30,7 @@ fr2 = fr.copy(); fr2[24:] = 255 - fr2[24:]; check('NEG: a hard cut is detected',
 check('WER: identical text 0, one wrong word of five 0.2', Q.wer('give me the trophy now', 'give me the trophy now') == 0 and abs(Q.wer('give me the trophy now', 'give me the cup now') - .2) < 1e-9)
 sync = Q.line_sync(os.path.join(tmp, 'mix.wav'), [dict(id=s['id'], t=s['t0'], wav=V[s['id']]['wav']) for s in film['speech'][:4]]); check('line_sync measures 0 offset on a correctly placed mix', all(abs(x['offset']) < .05 for x in sync), sync)
 shifted = [dict(id=s['id'], t=s['t0'] + .5, wav=V[s['id']]['wav']) for s in film['speech'][:4]]; check('NEG: line_sync detects a 0.5 s displacement', all(abs(abs(x['offset']) - .5) < .06 for x in Q.line_sync(os.path.join(tmp, 'mix.wav'), shifted)))
+# NEG: a lens covered by a flat white/black object must be caught; a textured frame must not
+tx = np.random.RandomState(2).randint(0, 255, (40, 240, 135, 3), np.uint8); tx[20] = 245; tx[25] = 3
+bf = Q.blocked_frames(tx); check('NEG: fully covered lens frames (white and black) are detected, textured ones are not', bf['blocked_frames'] == 2 and bf['blocked_runs'] == [(20, 20), (25, 25)], bf)
 done()

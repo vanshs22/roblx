@@ -125,9 +125,31 @@ def color_variety(frames):
         h = np.bincount(row, minlength=64) / row.size; p = h[h > 0]; ent.append(float(-(p * np.log2(p)).sum())); dom.append(float(h.max()))
     return dict(mean_entropy=round(float(np.mean(ent)), 2), dominant_share_mean=round(float(np.mean(dom)), 3), flat_frames=int(sum(e < 1.6 for e in ent)))
 
+def _runs(idx):
+    out, s0, p0 = [], None, None
+    for i in idx:
+        if s0 is None: s0 = p0 = i
+        elif i == p0 + 1: p0 = i
+        else: out.append((s0, p0)); s0 = p0 = i
+    if s0 is not None: out.append((s0, p0))
+    return out
+
+def blocked_frames(frames, edge=12):
+    """Every-frame scan for a lens blocked by scenery: more than 85 % of the pixels are locally flat (gradient < 3 grey levels), i.e. a pillar, wall or black cutaway fills the frame.
+    The first and last `edge` frames are skipped (fades). Calibrated on Rocket Day: real blocks scored 0.90-0.97 flat; bare-pavement wides 0.67-0.74 and sky/grass wides 0.6-0.7, so a lower threshold flags 700 ordinary frames and cannot detect 'empty' compositions.
+    The scan only catches fully covered frames; the half-covered frames next to a block (0.66) are missed.
+    Run it on the encoded video so captions are included (caption pixels are not flat)."""
+    blocked = []
+    for i, f in enumerate(frames):
+        if i < edge or i >= len(frames) - edge: continue
+        l = f.astype(np.float32).mean(2); g = np.abs(np.diff(l, axis=0))[:, :-1] + np.abs(np.diff(l, axis=1))[:-1, :]
+        if float((g < 3).mean()) > .85: blocked.append(i)
+    return dict(blocked_frames=len(blocked), blocked_runs=_runs(blocked))
+
 def video_report(path, script=None, fps=None, with_asr=True):
     p = probe(path); fr = decode(path, fps=fps or p['fps'], size=(135, 240)); rep = dict(probe=p, motion=motion_report(fr, fps or p['fps']), color=color_variety(fr[::6]))
     rep['motion'].pop('diff', None)
+    rep['blocked'] = blocked_frames(fr)
     if p['has_audio']:
         rep['audio'] = audio_report(path)
         if script is not None and with_asr:

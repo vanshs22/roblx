@@ -1,0 +1,1848 @@
+{
+ "version": 2,
+ "title": "Rocket Day",
+ "logline": "Maya built a rocket for the rocket launch; rival Bruno snatches it, and only Leo's courage gets it back.",
+ "bible": {
+  "version": 2,
+  "title": "Rocket Day",
+  "topic": "Rocket Day",
+  "seed": 3,
+  "premise": "object_recovery",
+  "logline": "Maya built a rocket for the rocket launch; rival Bruno snatches it, and only Leo's courage gets it back.",
+  "theme": "real talent needs no shortcuts, and forgiveness beats winning",
+  "location": "event_field",
+  "time_of_day": "sunny",
+  "object": {
+   "id": "rocket",
+   "name": "rocket",
+   "prop": "rocket",
+   "adjective": "homemade",
+   "owner": "maya",
+   "meaning": "built with grandpa; Maya's only chance at the rocket launch"
+  },
+  "characters": [
+   {
+    "id": "maya",
+    "name": "Maya",
+    "role": "protagonist",
+    "gender": "f",
+    "age": "kid",
+    "personality": [
+     "determined",
+     "proud",
+     "kind"
+    ],
+    "motivation": "win the rocket launch with the homemade rocket she built with her own hands",
+    "fear": "losing the rocket and all the work it holds",
+    "knows": [],
+    "relationships": {
+     "bruno": "rival who mocks her work",
+     "leo": "best friend, always loyal"
+    },
+    "arc": [
+     "hopeful",
+     "forgiving"
+    ],
+    "voice": "f_bright",
+    "design": {
+     "archetype": "student"
+    }
+   },
+   {
+    "id": "bruno",
+    "name": "Bruno",
+    "role": "antagonist",
+    "gender": "m",
+    "age": "kid",
+    "personality": [
+     "cocky",
+     "insecure",
+     "competitive"
+    ],
+    "motivation": "win the rocket launch at any cost because he is afraid of being second-best",
+    "fear": "being exposed as less talented than the girl he teases",
+    "knows": [],
+    "relationships": {
+     "maya": "envies her real talent",
+     "leo": "dismisses him as a sidekick"
+    },
+    "arc": [
+     "smug",
+     "ashamed"
+    ],
+    "voice": "m_deep",
+    "design": {
+     "archetype": "cool"
+    }
+   },
+   {
+    "id": "leo",
+    "name": "Leo",
+    "role": "ally",
+    "gender": "m",
+    "age": "kid",
+    "personality": [
+     "nervous",
+     "loyal",
+     "quick"
+    ],
+    "motivation": "help Maya succeed and stop the bullying without a fight",
+    "fear": "conflict, and letting a friend down",
+    "knows": [],
+    "relationships": {
+     "maya": "would do anything for her",
+     "bruno": "scared of him"
+    },
+    "arc": [
+     "anxious",
+     "brave"
+    ],
+    "voice": "m_boy",
+    "design": {
+     "archetype": "casual"
+    }
+   }
+  ],
+  "stages": [
+   {
+    "stage": "hook",
+    "goal": "show the rocket and the busy field on launch day",
+    "who": [
+     "maya",
+     "leo"
+    ],
+    "emotion": {
+     "maya": "happy",
+     "leo": "excited"
+    },
+    "intensity": 0.35,
+    "object_state": "maya carries it"
+   },
+   {
+    "stage": "introduction",
+    "goal": "meet Bruno: showy, confident, mocking",
+    "who": [
+     "bruno",
+     "maya"
+    ],
+    "emotion": {
+     "bruno": "confident",
+     "maya": "worried"
+    },
+    "intensity": 0.35,
+    "object_state": "maya holds it"
+   },
+   {
+    "stage": "motivation",
+    "goal": "Maya makes clear what the rocket means: built with grandpa, her one chance",
+    "who": [
+     "maya",
+     "bruno"
+    ],
+    "emotion": {
+     "maya": "determined",
+     "bruno": "smirk"
+    },
+    "intensity": 0.45,
+    "object_state": "maya protects it"
+   },
+   {
+    "stage": "conflict",
+    "goal": "Bruno snatches the rocket and holds it out of reach",
+    "who": [
+     "bruno",
+     "maya",
+     "leo"
+    ],
+    "emotion": {
+     "bruno": "smirk",
+     "maya": "angry",
+     "leo": "shocked"
+    },
+    "intensity": 0.65,
+    "object_state": "bruno holds it"
+   },
+   {
+    "stage": "rising_tension",
+    "goal": "Bruno runs, Maya and Leo chase across the field",
+    "who": [
+     "bruno",
+     "maya",
+     "leo"
+    ],
+    "emotion": {
+     "bruno": "excited",
+     "maya": "angry",
+     "leo": "worried"
+    },
+    "intensity": 0.8,
+    "object_state": "bruno carries it"
+   },
+   {
+    "stage": "complication",
+    "goal": "Bruno is cornered; tug-of-war; Maya begs, Bruno panics",
+    "who": [
+     "bruno",
+     "maya"
+    ],
+    "emotion": {
+     "bruno": "scared",
+     "maya": "determined"
+    },
+    "intensity": 0.9,
+    "object_state": "contested"
+   },
+   {
+    "stage": "climax",
+    "goal": "the rocket flies loose; Leo overcomes fear and catches it",
+    "who": [
+     "leo",
+     "bruno",
+     "maya"
+    ],
+    "emotion": {
+     "leo": "determined",
+     "bruno": "shocked",
+     "maya": "scared"
+    },
+    "intensity": 1.0,
+    "object_state": "leo catches it"
+   },
+   {
+    "stage": "resolution",
+    "goal": "Bruno breaks down; Maya chooses forgiveness",
+    "who": [
+     "bruno",
+     "maya",
+     "leo"
+    ],
+    "emotion": {
+     "bruno": "sad",
+     "maya": "smile",
+     "leo": "happy"
+    },
+    "intensity": 0.5,
+    "object_state": "maya holds it"
+   },
+   {
+    "stage": "ending",
+    "goal": "all three launch the rocket together",
+    "who": [
+     "maya",
+     "bruno",
+     "leo"
+    ],
+    "emotion": {
+     "maya": "excited",
+     "bruno": "happy",
+     "leo": "excited"
+    },
+    "intensity": 0.4,
+    "object_state": "flying"
+   }
+  ],
+  "event": "the rocket launch",
+  "slots": {
+   "P": "Maya",
+   "A": "Bruno",
+   "F": "Leo",
+   "O": "rocket",
+   "E": "the rocket launch"
+  }
+ },
+ "site": "event_field",
+ "props": [
+  {
+   "id": "rocket",
+   "kind": "rocket",
+   "owner": "maya",
+   "style": {
+    "body": [
+     0.92,
+     0.92,
+     0.95
+    ],
+    "accent": [
+     0.85,
+     0.12,
+     0.1
+    ],
+    "name": "homemade"
+   },
+   "start": {
+    "held_by": "maya"
+   }
+  },
+  {
+   "id": "big_rocket",
+   "kind": "rocket",
+   "owner": "bruno",
+   "style": {
+    "body": [
+     0.95,
+     0.78,
+     0.1
+    ],
+    "accent": [
+     0.1,
+     0.2,
+     0.6
+    ],
+    "name": "big",
+    "scale": 1.6
+   },
+   "start": {
+    "at": "table",
+    "on": "table"
+   }
+  }
+ ],
+ "characters": [
+  {
+   "id": "maya",
+   "name": "Maya",
+   "role": "protagonist",
+   "gender": "f",
+   "age": "kid",
+   "personality": [
+    "determined",
+    "proud",
+    "kind"
+   ],
+   "motivation": "win the rocket launch with the homemade rocket she built with her own hands",
+   "fear": "losing the rocket and all the work it holds",
+   "knows": [],
+   "relationships": {
+    "bruno": "rival who mocks her work",
+    "leo": "best friend, always loyal"
+   },
+   "arc": [
+    "hopeful",
+    "forgiving"
+   ],
+   "voice": "f_bright",
+   "design": {
+    "archetype": "student"
+   }
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "role": "antagonist",
+   "gender": "m",
+   "age": "kid",
+   "personality": [
+    "cocky",
+    "insecure",
+    "competitive"
+   ],
+   "motivation": "win the rocket launch at any cost because he is afraid of being second-best",
+   "fear": "being exposed as less talented than the girl he teases",
+   "knows": [],
+   "relationships": {
+    "maya": "envies her real talent",
+    "leo": "dismisses him as a sidekick"
+   },
+   "arc": [
+    "smug",
+    "ashamed"
+   ],
+   "voice": "m_deep",
+   "design": {
+    "archetype": "cool"
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "role": "ally",
+   "gender": "m",
+   "age": "kid",
+   "personality": [
+    "nervous",
+    "loyal",
+    "quick"
+   ],
+   "motivation": "help Maya succeed and stop the bullying without a fight",
+   "fear": "conflict, and letting a friend down",
+   "knows": [],
+   "relationships": {
+    "maya": "would do anything for her",
+    "bruno": "scared of him"
+   },
+   "arc": [
+    "anxious",
+    "brave"
+   ],
+   "voice": "m_boy",
+   "design": {
+    "archetype": "casual"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1_gate",
+   "stage": "hook",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "maya": "carry the rocket to the exhibition table before launch",
+    "leo": "find Maya and get her to the pad",
+    "bruno": "look unbeatable at the table"
+   },
+   "emotions": {
+    "maya": {
+     "start": "happy",
+     "end": "determined"
+    },
+    "leo": {
+     "start": "excited",
+     "end": "excited"
+    },
+    "bruno": {
+     "start": "confident",
+     "end": "confident"
+    }
+   },
+   "cast_start": {
+    "maya": {
+     "mark": "gate",
+     "emotion": "happy",
+     "holds": "rocket"
+    },
+    "leo": {
+     "pos": [
+      -11.5,
+      1.2
+     ],
+     "yaw": -90,
+     "emotion": "excited"
+    },
+    "bruno": {
+     "pos": [
+      1.0,
+      7.9
+     ],
+     "emotion": "confident",
+     "yaw": 140
+    }
+   },
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b1",
+     "stage": "hook",
+     "min_dur": 3.4,
+     "lines": [
+      {
+       "who": "leo",
+       "text": "Maya! Ten minutes to launch!",
+       "emotion": "excited",
+       "intent": "alert",
+       "id": "l_f1",
+       "at": "start+2.1",
+       "_t0": 2.1
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "walk_to",
+       "to": "entry",
+       "prop": "rocket",
+       "emotion": "happy",
+       "id": "a_walk",
+       "_t0": 0.0
+      },
+      {
+       "who": "leo",
+       "do": "sprint_to",
+       "to": "meet_f",
+       "id": "a_run",
+       "at": "start+0.5",
+       "emotion": "excited",
+       "_t0": 0.5
+      },
+      {
+       "who": "bruno",
+       "do": "hands_hips",
+       "id": "a_pose",
+       "at": "start+0.5",
+       "emotion": "confident",
+       "_t0": 0.5
+      },
+      {
+       "who": "maya",
+       "do": "turn_to",
+       "target": "leo",
+       "id": "a_turn",
+       "at": "l_f1.start",
+       "_t0": 2.1
+      },
+      {
+       "who": "leo",
+       "do": "point",
+       "target": "rocket",
+       "id": "a_fpt",
+       "at": "l_f1.end-0.2",
+       "_t0": 3.745
+      },
+      {
+       "who": "maya",
+       "do": "wave",
+       "id": "a_wave",
+       "at": "l_f1.end",
+       "_t0": 3.9450000000000003
+      }
+     ],
+     "reactions": [
+      {
+       "who": "maya",
+       "do": "look_at",
+       "target": "leo",
+       "at": "l_f1.start",
+       "id": "_b1_0",
+       "_t0": 2.1
+      }
+     ],
+     "env": [
+      {
+       "kind": "banner_flap",
+       "at": "start"
+      },
+      {
+       "kind": "crowd_cheer",
+       "at": "start+1.0"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "crowd_murmur",
+       "at": "start"
+      }
+     ],
+     "camera": {
+      "coverage": "establish",
+      "focus": "maya",
+      "note": "open on the festival field with life in it, find the hero carrying the rocket, friend sprints in"
+     }
+    },
+    {
+     "id": "b3",
+     "stage": "introduction",
+     "lines": [
+      {
+       "who": "maya",
+       "text": "Grandpa and I built this rocket!",
+       "emotion": "happy",
+       "intent": "show_off",
+       "id": "l_p1",
+       "at": "start+0.1",
+       "_t0": 5.285
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "hold_up",
+       "prop": "rocket",
+       "id": "a_up",
+       "at": "l_p1.start",
+       "_t0": 5.285
+      },
+      {
+       "who": "leo",
+       "do": "look_at",
+       "target": "rocket",
+       "id": "a_look",
+       "at": "l_p1.start+0.2",
+       "_t0": 5.485
+      },
+      {
+       "who": "leo",
+       "do": "nod",
+       "id": "a_nod",
+       "at": "l_p1.end-0.4",
+       "_t0": 6.984999999999999
+      }
+     ],
+     "camera": {
+      "coverage": "hero_object",
+      "focus": "rocket",
+      "note": "close on the rocket and her proud face; the object is the subject"
+     }
+    }
+   ],
+   "environment_events": [
+    {
+     "kind": "banner_flap"
+    },
+    {
+     "kind": "crowd_cheer"
+    }
+   ],
+   "camera_requirements": {
+    "opening": "establish"
+   },
+   "sound_requirements": [
+    "festival ambience",
+    "distant crowd",
+    "footsteps on gravel"
+   ],
+   "duration": 7.0,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s2_table",
+   "stage": "introduction",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "maya": "show the rocket without trouble",
+    "bruno": "make Maya doubt herself",
+    "leo": "stay calm"
+   },
+   "emotions": {
+    "maya": {
+     "start": "determined",
+     "end": "worried"
+    },
+    "bruno": {
+     "start": "confident",
+     "end": "smirk"
+    },
+    "leo": {
+     "start": "excited",
+     "end": "worried"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b4",
+     "stage": "introduction",
+     "lines": [
+      {
+       "who": "bruno",
+       "text": "That toy? Mine's a real rocket.",
+       "emotion": "smirk",
+       "intent": "taunt",
+       "id": "l_a1",
+       "at": "start+0.3",
+       "_t0": 7.984999999999999
+      }
+     ],
+     "actions": [
+      {
+       "who": "bruno",
+       "do": "walk_to",
+       "to": "duel_a",
+       "id": "a_aw",
+       "emotion": "confident",
+       "_t0": 7.685
+      },
+      {
+       "who": "maya",
+       "do": "protect",
+       "prop": "rocket",
+       "id": "a_pw",
+       "at": "start+0.6",
+       "emotion": "worried",
+       "_t0": 8.285
+      },
+      {
+       "who": "bruno",
+       "do": "point",
+       "target": "big_rocket",
+       "id": "a_ap",
+       "at": "l_a1.start+0.9",
+       "_t0": 8.885
+      },
+      {
+       "who": "bruno",
+       "do": "hands_hips",
+       "id": "a_ah",
+       "at": "a_aw.end",
+       "_t0": 11.116321411215036
+      }
+     ],
+     "reactions": [
+      {
+       "who": "maya",
+       "do": "look_at",
+       "target": "big_rocket",
+       "at": "l_a1.start+0.5",
+       "id": "_b4_0",
+       "_t0": 8.485
+      },
+      {
+       "who": "leo",
+       "do": "cower",
+       "id": "a_fc",
+       "at": "l_a1.end-0.6",
+       "_t0": 9.1
+      }
+     ],
+     "env": [
+      {
+       "kind": "npc_turn_heads",
+       "at": "l_a1.start"
+      }
+     ],
+     "camera": {
+      "coverage": "confrontation_open",
+      "focus": "bruno",
+      "note": "establish both, show distance, then rival over her shoulder"
+     }
+    },
+    {
+     "id": "b5",
+     "stage": "motivation",
+     "lines": [
+      {
+       "who": "maya",
+       "text": "Size isn't everything.",
+       "emotion": "determined",
+       "intent": "refuse",
+       "id": "l_p2",
+       "at": "start+0.1",
+       "_t0": 12.256321411215035
+      },
+      {
+       "who": "bruno",
+       "text": "Let me see it.",
+       "emotion": "smirk",
+       "intent": "demand",
+       "id": "l_a2",
+       "at": "l_p2.end+0.2",
+       "_t0": 14.143321411215034
+      },
+      {
+       "who": "maya",
+       "text": "No.",
+       "emotion": "angry",
+       "intent": "refuse",
+       "id": "l_p3",
+       "at": "l_a2.end+0.1",
+       "_t0": 14.897321411215033
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "protect",
+       "prop": "rocket",
+       "id": "a_pp",
+       "at": "l_p2.start",
+       "_t0": 12.256321411215035
+      },
+      {
+       "who": "bruno",
+       "do": "reach",
+       "target": "rocket",
+       "id": "a_ar",
+       "at": "l_a2.start+0.1",
+       "_t0": 14.243321411215033
+      },
+      {
+       "who": "maya",
+       "do": "step_to",
+       "to": "duel_p",
+       "id": "a_pb",
+       "at": "l_p3.start-0.2",
+       "prop": "rocket",
+       "_t0": 14.697321411215034
+      },
+      {
+       "who": "maya",
+       "do": "shake_head",
+       "id": "a_ps",
+       "at": "l_p3.start",
+       "_t0": 14.897321411215033
+      }
+     ],
+     "reactions": [
+      {
+       "who": "leo",
+       "do": "look_at",
+       "target": "bruno",
+       "at": "l_a2.start",
+       "id": "_b5_0",
+       "_t0": 14.143321411215034
+      }
+     ],
+     "camera": {
+      "coverage": "confrontation",
+      "focus": "rocket",
+      "note": "alternate over-shoulders, insert on the rocket held away from his hand"
+     }
+    }
+   ],
+   "environment_events": [],
+   "camera_requirements": {
+    "line_of_action": [
+     "maya",
+     "bruno"
+    ]
+   },
+   "sound_requirements": [
+    "festival ambience",
+    "tension underscore starts"
+   ],
+   "duration": 10.4,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s3_snatch",
+   "stage": "conflict",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "bruno": "take the rocket to prove he is better",
+    "maya": "keep the rocket",
+    "leo": "stop it without a fight"
+   },
+   "emotions": {
+    "maya": {
+     "start": "worried",
+     "end": "angry"
+    },
+    "bruno": {
+     "start": "smirk",
+     "end": "excited"
+    },
+    "leo": {
+     "start": "worried",
+     "end": "shocked"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b6",
+     "stage": "conflict",
+     "lines": [
+      {
+       "who": "bruno",
+       "text": "Give it here!",
+       "emotion": "angry",
+       "intent": "demand",
+       "id": "l_a3",
+       "at": "start+0.1",
+       "_t0": 17.42135413689602
+      },
+      {
+       "who": "leo",
+       "text": "Bruno, stop!",
+       "emotion": "shocked",
+       "intent": "warn",
+       "id": "l_f2",
+       "at": "a_snatch.contact+0.5",
+       "_t0": 19.75379900775669
+      },
+      {
+       "who": "bruno",
+       "text": "Catch me if you can!",
+       "emotion": "smirk",
+       "intent": "taunt",
+       "id": "l_a4",
+       "at": "l_f2.end+0.4",
+       "_t0": 20.98579900775669
+      }
+     ],
+     "actions": [
+      {
+       "who": "bruno",
+       "do": "step_to",
+       "to": "snatch_a",
+       "id": "a_lunge",
+       "at": "l_a3.start-0.3",
+       "_t0": 17.12135413689602
+      },
+      {
+       "who": "bruno",
+       "do": "snatch",
+       "prop": "rocket",
+       "target": "maya",
+       "id": "a_snatch",
+       "at": "a_lunge.end-0.25",
+       "from": "maya",
+       "_t0": 18.93379900775669
+      },
+      {
+       "who": "maya",
+       "do": "react_hit",
+       "id": "a_hit",
+       "at": "a_snatch.contact",
+       "target": "bruno",
+       "_t0": 19.25379900775669
+      },
+      {
+       "who": "leo",
+       "do": "step_to",
+       "to": "table_front",
+       "id": "a_fs",
+       "at": "l_f2.start-0.5",
+       "_t0": 19.25379900775669
+      },
+      {
+       "who": "leo",
+       "do": "point",
+       "target": "bruno",
+       "id": "a_fp",
+       "at": "l_f2.start",
+       "_t0": 19.75379900775669
+      },
+      {
+       "who": "bruno",
+       "do": "hold_up",
+       "prop": "rocket",
+       "id": "a_hu",
+       "at": "a_snatch.end",
+       "_t0": 19.73379900775669
+      },
+      {
+       "who": "maya",
+       "do": "reach",
+       "target": "bruno",
+       "id": "a_pr",
+       "at": "a_hit.end-0.1",
+       "_t0": 19.853799007756688
+      },
+      {
+       "who": "bruno",
+       "do": "turn_to",
+       "to": "chase_1",
+       "id": "a_tr",
+       "at": "l_a4.end-0.3",
+       "_t0": 21.75979900775669
+      }
+     ],
+     "env": [
+      {
+       "kind": "npc_gasp",
+       "at": "a_snatch.contact"
+      }
+     ],
+     "reactions": [
+      {
+       "who": "leo",
+       "do": "emote",
+       "emotion": "shocked",
+       "at": "a_snatch.contact",
+       "id": "_b6_0",
+       "_t0": 19.25379900775669
+      }
+     ],
+     "camera": {
+      "coverage": "action",
+      "focus": "rocket",
+      "note": "cover the snatch with the hand contact, then her reaction, then him lifting it"
+     }
+    }
+   ],
+   "environment_events": [],
+   "camera_requirements": {},
+   "sound_requirements": [
+    "impact when hands meet",
+    "gasp from friend"
+   ],
+   "duration": 7.6,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s4_chase",
+   "stage": "rising_tension",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "bruno": "get away with the rocket",
+    "maya": "catch Bruno",
+    "leo": "keep up and help Maya"
+   },
+   "emotions": {
+    "maya": {
+     "start": "angry",
+     "end": "determined"
+    },
+    "bruno": {
+     "start": "excited",
+     "end": "scared"
+    },
+    "leo": {
+     "start": "shocked",
+     "end": "worried"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b7",
+     "stage": "rising_tension",
+     "lines": [
+      {
+       "who": "maya",
+       "text": "Bring it back!",
+       "emotion": "angry",
+       "intent": "demand",
+       "id": "l_p4",
+       "at": "start+0.5",
+       "_t0": 22.80979900775669
+      },
+      {
+       "who": "leo",
+       "text": "Wait for me!",
+       "emotion": "worried",
+       "intent": "alert",
+       "id": "l_f3",
+       "at": "l_p4.end+0.3",
+       "_t0": 24.07079900775669
+      }
+     ],
+     "actions": [
+      {
+       "who": "bruno",
+       "do": "sprint_to",
+       "to": "chase_1",
+       "prop": "rocket",
+       "id": "a_c1",
+       "emotion": "excited",
+       "_t0": 22.30979900775669
+      },
+      {
+       "who": "bruno",
+       "do": "sprint_to",
+       "to": "corner_a",
+       "prop": "rocket",
+       "id": "a_c2",
+       "at": "a_c1.end",
+       "_t0": 25.491795526757997
+      },
+      {
+       "who": "maya",
+       "do": "sprint_to",
+       "to": "chase_1m",
+       "id": "a_p1",
+       "at": "start+0.5",
+       "emotion": "angry",
+       "_t0": 22.80979900775669
+      },
+      {
+       "who": "maya",
+       "do": "sprint_to",
+       "to": "corner_p",
+       "id": "a_p2",
+       "at": "a_p1.end",
+       "_t0": 25.70904566635665
+      },
+      {
+       "who": "leo",
+       "do": "sprint_to",
+       "to": "chase_1l",
+       "id": "a_f1",
+       "at": "start+0.7",
+       "_t0": 23.00979900775669
+      },
+      {
+       "who": "leo",
+       "do": "sprint_to",
+       "to": "corner_f",
+       "id": "a_f2",
+       "at": "a_f1.end",
+       "_t0": 26.10608738973836
+      }
+     ],
+     "env": [
+      {
+       "kind": "npc_turn_heads",
+       "at": "start+0.3"
+      },
+      {
+       "kind": "dust_trail",
+       "at": "start+0.3"
+      }
+     ],
+     "min_dur": 5.0,
+     "camera": {
+      "coverage": "chase",
+      "focus": "bruno",
+      "note": "lead the runner, then trail the chasers, consistent screen direction left to right"
+     }
+    },
+    {
+     "id": "b8",
+     "stage": "complication",
+     "lines": [
+      {
+       "who": "bruno",
+       "text": "Stay back! I'll drop it in the pond!",
+       "emotion": "scared",
+       "intent": "warn",
+       "id": "l_a5",
+       "at": "start+0.2",
+       "_t0": 27.88349050631601
+      },
+      {
+       "who": "maya",
+       "text": "Please! Grandpa and I built it!",
+       "emotion": "sad",
+       "intent": "plead",
+       "id": "l_p5",
+       "at": "l_a5.end+0.15",
+       "_t0": 29.76849050631601
+      }
+     ],
+     "actions": [
+      {
+       "who": "bruno",
+       "do": "turn_to",
+       "target": "maya",
+       "id": "a_ct",
+       "at": "start",
+       "_t0": 27.683490506316012
+      },
+      {
+       "who": "bruno",
+       "do": "hold_up",
+       "prop": "rocket",
+       "id": "a_ch",
+       "at": "l_a5.start+0.4",
+       "to": "pond_edge",
+       "_t0": 28.28349050631601
+      },
+      {
+       "who": "maya",
+       "do": "plead",
+       "id": "a_pl",
+       "at": "l_p5.start",
+       "emotion": "sad",
+       "_t0": 29.76849050631601
+      },
+      {
+       "who": "maya",
+       "do": "step_to",
+       "to": "corner_p",
+       "id": "a_ps2",
+       "at": "l_p5.start+0.6",
+       "_t0": 30.36849050631601
+      },
+      {
+       "who": "leo",
+       "do": "cower",
+       "id": "a_fcw",
+       "at": "l_a5.start+0.2",
+       "_t0": 28.08349050631601
+      }
+     ],
+     "reactions": [
+      {
+       "who": "bruno",
+       "do": "look_at",
+       "target": "maya",
+       "at": "l_p5.start+0.3",
+       "id": "_b8_0",
+       "_t0": 30.06849050631601
+      }
+     ],
+     "camera": {
+      "coverage": "confrontation",
+      "focus": "bruno",
+      "note": "stakes: rocket over the water, her pleading face, his shaking hands"
+     }
+    }
+   ],
+   "environment_events": [
+    {
+     "kind": "npc_turn_heads"
+    }
+   ],
+   "camera_requirements": {},
+   "sound_requirements": [
+    "running footsteps on grass",
+    "panting",
+    "tension underscore rises"
+   ],
+   "duration": 13.0,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s5_catch",
+   "stage": "climax",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "bruno": "stop her taking the rocket... and escape his own shame",
+    "maya": "rescue the rocket",
+    "leo": "catch the rocket"
+   },
+   "emotions": {
+    "maya": {
+     "start": "determined",
+     "end": "scared"
+    },
+    "bruno": {
+     "start": "scared",
+     "end": "shocked"
+    },
+    "leo": {
+     "start": "worried",
+     "end": "determined"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b9",
+     "stage": "climax",
+     "lines": [
+      {
+       "who": "bruno",
+       "text": "Stop looking at me like that!",
+       "emotion": "scared",
+       "intent": "panic",
+       "id": "l_a6",
+       "at": "start+0.2",
+       "_t0": 33.179490506316014
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "step_to",
+       "to": "tug_p",
+       "id": "a_st",
+       "at": "start",
+       "_t0": 32.97949050631601
+      },
+      {
+       "who": "maya",
+       "do": "reach",
+       "target": "bruno",
+       "id": "a_rr",
+       "at": "a_st.end-0.25",
+       "_t0": 35.553240704109456
+      },
+      {
+       "who": "maya",
+       "do": "pull",
+       "target": "bruno",
+       "prop": "rocket",
+       "id": "a_pull",
+       "at": "a_st.end+0.1",
+       "_t0": 35.90324070410946
+      },
+      {
+       "who": "bruno",
+       "do": "protect",
+       "prop": "rocket",
+       "id": "a_prot",
+       "at": "start",
+       "_t0": 32.97949050631601
+      },
+      {
+       "who": "bruno",
+       "do": "stumble",
+       "id": "a_trip",
+       "at": "a_pull.contact-0.1",
+       "_t0": 36.163240704109455
+      },
+      {
+       "who": "bruno",
+       "do": "throw",
+       "prop": "rocket",
+       "to": "catch_f",
+       "id": "a_toss",
+       "at": "a_trip.start+0.15",
+       "accident": true,
+       "flight": 1.15,
+       "_t0": 36.313240704109454
+      },
+      {
+       "who": "bruno",
+       "do": "fall",
+       "id": "a_fall",
+       "at": "a_trip.end-0.2",
+       "to": "fall_a",
+       "_t0": 36.86324070410945
+      },
+      {
+       "who": "maya",
+       "do": "react_hit",
+       "id": "a_prx",
+       "at": "a_trip.start+0.2",
+       "target": "bruno",
+       "_t0": 36.36324070410946
+      },
+      {
+       "who": "leo",
+       "do": "jump",
+       "id": "a_dive",
+       "at": "a_toss.release-0.15",
+       "to": "catch_f",
+       "_t0": 36.61324070410946
+      },
+      {
+       "who": "leo",
+       "do": "catch",
+       "prop": "rocket",
+       "id": "a_catch",
+       "at": "a_toss.release+0.75",
+       "to": "catch_f",
+       "_t0": 37.51324070410946
+      }
+     ],
+     "env": [
+      {
+       "kind": "water_splash_hint",
+       "at": "a_toss.release"
+      }
+     ],
+     "camera": {
+      "coverage": "action_peak",
+      "focus": "rocket",
+      "note": "the rocket leaves his hands: follow it through the air to the friend who dives for it"
+     },
+     "min_dur": 4.5
+    },
+    {
+     "id": "b10",
+     "stage": "climax",
+     "lines": [
+      {
+       "who": "leo",
+       "text": "I've got it!",
+       "emotion": "excited",
+       "intent": "celebrate",
+       "id": "l_f4",
+       "at": "start+0.2",
+       "_t0": 38.65324070410946
+      }
+     ],
+     "actions": [
+      {
+       "who": "leo",
+       "do": "cheer",
+       "id": "a_fc2",
+       "at": "l_f4.start",
+       "prop": "rocket",
+       "_t0": 38.65324070410946
+      },
+      {
+       "who": "maya",
+       "do": "run_to",
+       "to": "meet_catch",
+       "id": "a_pr2",
+       "at": "start+0.2",
+       "emotion": "scared",
+       "_t0": 38.65324070410946
+      },
+      {
+       "who": "bruno",
+       "do": "slump",
+       "id": "a_as2",
+       "at": "start+0.8",
+       "_t0": 39.25324070410945
+      }
+     ],
+     "reactions": [
+      {
+       "who": "bruno",
+       "do": "emote",
+       "emotion": "shocked",
+       "at": "start",
+       "id": "_b10_0",
+       "_t0": 38.453240704109454
+      }
+     ],
+     "camera": {
+      "coverage": "payoff",
+      "focus": "leo",
+      "note": "friend holds the rocket up; reaction of protagonist; antagonist on the ground"
+     }
+    }
+   ],
+   "environment_events": [],
+   "camera_requirements": {},
+   "sound_requirements": [
+    "impact: grass thump",
+    "gasp",
+    "music hits the peak and drops"
+   ],
+   "duration": 6.9,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s6_forgive",
+   "stage": "resolution",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "maya": "get the rocket back and understand Bruno",
+    "bruno": "stop pretending",
+    "leo": "make peace"
+   },
+   "emotions": {
+    "maya": {
+     "start": "scared",
+     "end": "smile"
+    },
+    "bruno": {
+     "start": "shocked",
+     "end": "happy"
+    },
+    "leo": {
+     "start": "excited",
+     "end": "happy"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b11",
+     "stage": "resolution",
+     "lines": [
+      {
+       "who": "leo",
+       "text": "Here, Maya. Safe and sound.",
+       "emotion": "happy",
+       "intent": "inform",
+       "id": "l_f5",
+       "at": "start+0.3",
+       "_t0": 40.884157715926314
+      }
+     ],
+     "actions": [
+      {
+       "who": "leo",
+       "do": "give",
+       "prop": "rocket",
+       "to": "maya",
+       "id": "a_give",
+       "at": "l_f5.start-0.3",
+       "_t0": 40.58415771592632
+      },
+      {
+       "who": "maya",
+       "do": "reach",
+       "target": "leo",
+       "id": "a_rec",
+       "at": "a_give.start+0.2",
+       "_t0": 40.78415771592632
+      },
+      {
+       "who": "maya",
+       "do": "emote",
+       "emotion": "smile",
+       "id": "a_sm",
+       "at": "a_give.end",
+       "_t0": 41.78415771592632
+      }
+     ],
+     "reactions": [
+      {
+       "who": "maya",
+       "do": "look_at",
+       "target": "rocket",
+       "at": "a_give.receive",
+       "id": "_b11_0",
+       "_t0": 41.32815771592632
+      }
+     ],
+     "env": [
+      {
+       "kind": "crowd_cheer",
+       "at": "start"
+      }
+     ],
+     "camera": {
+      "coverage": "exchange",
+      "focus": "rocket",
+      "note": "hands pass the rocket: the object transfers on screen"
+     }
+    },
+    {
+     "id": "b12",
+     "stage": "resolution",
+     "lines": [
+      {
+       "who": "bruno",
+       "text": "Mine doesn't even have an engine.",
+       "emotion": "sad",
+       "intent": "confess",
+       "id": "l_a7",
+       "at": "start+0.25",
+       "_t0": 43.527157715926315
+      },
+      {
+       "who": "maya",
+       "text": "Then launch with us.",
+       "emotion": "smile",
+       "intent": "comfort",
+       "id": "l_p6",
+       "at": "l_a7.end+0.15",
+       "_t0": 45.548157715926315
+      }
+     ],
+     "actions": [
+      {
+       "who": "bruno",
+       "do": "slump",
+       "id": "a_sl",
+       "at": "start",
+       "emotion": "sad",
+       "_t0": 43.277157715926315
+      },
+      {
+       "who": "maya",
+       "do": "walk_to",
+       "to": "corner_a",
+       "id": "a_pw2",
+       "at": "start+0.6",
+       "prop": "rocket",
+       "_t0": 43.877157715926316
+      },
+      {
+       "who": "maya",
+       "do": "reach",
+       "target": "bruno",
+       "id": "a_ph",
+       "at": "l_p6.start+0.3",
+       "_t0": 45.84815771592631
+      },
+      {
+       "who": "bruno",
+       "do": "look_at",
+       "target": "maya",
+       "id": "a_al",
+       "at": "l_p6.start+0.4",
+       "_t0": 45.948157715926314
+      },
+      {
+       "who": "bruno",
+       "do": "get_up",
+       "id": "a_gu",
+       "at": "l_p6.end-0.2",
+       "_t0": 46.877157715926316
+      },
+      {
+       "who": "bruno",
+       "do": "emote",
+       "emotion": "surprised",
+       "id": "a_su",
+       "at": "l_p6.start+0.4",
+       "_t0": 45.948157715926314
+      },
+      {
+       "who": "leo",
+       "do": "step_to",
+       "to": "leo_hold",
+       "id": "a_fst",
+       "at": "start+0.5",
+       "_t0": 43.777157715926315
+      }
+     ],
+     "camera": {
+      "coverage": "emotional_turn",
+      "focus": "bruno",
+      "note": "slow push-in on the rival's face as he confesses; her answer in a two-shot"
+     },
+     "min_dur": 3.4
+    }
+   ],
+   "environment_events": [],
+   "camera_requirements": {},
+   "sound_requirements": [
+    "music softens",
+    "wind"
+   ],
+   "duration": 9.6,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  },
+  {
+   "id": "s7_launch",
+   "stage": "ending",
+   "location": "event_field",
+   "time_of_day": "sunny",
+   "characters": [
+    "maya",
+    "bruno",
+    "leo"
+   ],
+   "objectives": {
+    "maya": "launch the rocket with friends",
+    "bruno": "belong",
+    "leo": "enjoy the moment"
+   },
+   "emotions": {
+    "maya": {
+     "start": "smile",
+     "end": "excited"
+    },
+    "bruno": {
+     "start": "happy",
+     "end": "excited"
+    },
+    "leo": {
+     "start": "happy",
+     "end": "excited"
+    }
+   },
+   "cast_start": {},
+   "props": [
+    "rocket",
+    "big_rocket"
+   ],
+   "beats": [
+    {
+     "id": "b13",
+     "stage": "ending",
+     "lines": [
+      {
+       "who": "leo",
+       "text": "Three!",
+       "emotion": "excited",
+       "intent": "count",
+       "id": "l_c3",
+       "at": "start+0.6",
+       "_t0": 48.57715771592632
+      },
+      {
+       "who": "bruno",
+       "text": "Two!",
+       "emotion": "excited",
+       "intent": "count",
+       "id": "l_c2",
+       "at": "l_c3.end+0.15",
+       "_t0": 49.201157715926314
+      },
+      {
+       "who": "maya",
+       "text": "One!",
+       "emotion": "excited",
+       "intent": "count",
+       "id": "l_c1",
+       "at": "l_c2.end+0.15",
+       "_t0": 49.62615771592631
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "walk_to",
+       "to": "pad_p",
+       "prop": "rocket",
+       "id": "a_w1",
+       "at": "start",
+       "_t0": 47.97715771592632
+      },
+      {
+       "who": "bruno",
+       "do": "walk_to",
+       "to": "pad_a",
+       "id": "a_w2",
+       "at": "start+0.3",
+       "_t0": 48.277157715926315
+      },
+      {
+       "who": "leo",
+       "do": "walk_to",
+       "to": "pad_f",
+       "id": "a_w3",
+       "at": "start+0.2",
+       "_t0": 48.17715771592632
+      },
+      {
+       "who": "maya",
+       "do": "place",
+       "prop": "rocket",
+       "to": "pad",
+       "id": "a_place",
+       "at": "a_w1.end",
+       "_t0": 52.16104614197567
+      },
+      {
+       "who": "bruno",
+       "do": "look_at",
+       "target": "rocket",
+       "at": "a_place.start",
+       "id": "_b13_0",
+       "_t0": 52.16104614197567
+      },
+      {
+       "who": "leo",
+       "do": "look_at",
+       "target": "rocket",
+       "at": "a_place.start",
+       "id": "_b13_1",
+       "_t0": 52.16104614197567
+      }
+     ],
+     "env": [
+      {
+       "kind": "crowd_gather",
+       "at": "start"
+      }
+     ],
+     "camera": {
+      "coverage": "ritual",
+      "focus": "rocket",
+      "note": "three friends and the object on the pad: a symmetrical, calm frame before the launch"
+     },
+     "min_dur": 2.4
+    },
+    {
+     "id": "b14",
+     "stage": "ending",
+     "lines": [
+      {
+       "who": "maya",
+       "text": "Launch!",
+       "emotion": "excited",
+       "intent": "celebrate",
+       "id": "l_go",
+       "at": "start+0.3",
+       "_t0": 53.501046141975664
+      }
+     ],
+     "actions": [
+      {
+       "who": "maya",
+       "do": "cheer",
+       "id": "a_c1b",
+       "at": "l_go.start",
+       "dur": 3.6,
+       "_t0": 53.501046141975664
+      },
+      {
+       "who": "bruno",
+       "do": "cheer",
+       "id": "a_c2b",
+       "at": "l_go.start+0.4",
+       "dur": 3.3,
+       "_t0": 53.90104614197566
+      },
+      {
+       "who": "leo",
+       "do": "cheer",
+       "id": "a_c3b",
+       "at": "l_go.start+0.6",
+       "dur": 3.2,
+       "_t0": 54.101046141975665
+      }
+     ],
+     "env": [
+      {
+       "kind": "launch",
+       "prop": "rocket",
+       "at": "start+0.6"
+      },
+      {
+       "kind": "crowd_cheer",
+       "at": "start+1.0"
+      }
+     ],
+     "sfx": [
+      {
+       "kind": "rocket_launch",
+       "at": "start+0.6"
+      },
+      {
+       "kind": "crowd_cheer",
+       "at": "start+1.2"
+      }
+     ],
+     "camera": {
+      "coverage": "payoff_wide",
+      "focus": "rocket",
+      "note": "follow the rocket up from the three of them, then hold the wide of the whole field cheering"
+     },
+     "min_dur": 3.8
+    }
+   ],
+   "environment_events": [],
+   "camera_requirements": {},
+   "sound_requirements": [
+    "music swells and resolves",
+    "rocket launch",
+    "crowd cheer"
+   ],
+   "duration": 8.6,
+   "transition": {
+    "type": "cut",
+    "dur": 0
+   }
+  }
+ ]
+}

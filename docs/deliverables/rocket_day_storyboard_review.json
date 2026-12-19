@@ -1,0 +1,158 @@
+{
+ "checks": {
+  "story.stages_present": {
+   "ok": true,
+   "value": [
+    "hook",
+    "introduction",
+    "motivation",
+    "conflict",
+    "rising_tension",
+    "complication",
+    "climax",
+    "resolution",
+    "ending"
+   ],
+   "need": [
+    "hook",
+    "introduction",
+    "motivation",
+    "conflict",
+    "rising_tension",
+    "complication",
+    "climax",
+    "resolution",
+    "ending"
+   ]
+  },
+  "story.every_line_has_physical_business": {
+   "ok": true,
+   "value": [],
+   "need": "none"
+  },
+  "story.key_actions_visible_in_frame": {
+   "ok": true,
+   "value": [],
+   "need": "every snatch/throw/catch/give contact is on screen"
+  },
+  "story.central_object_visible": {
+   "ok": true,
+   "value": {
+    "rocket": 0.67,
+    "big_rocket": 0.06
+   },
+   "need": ">=50% of film time"
+  },
+  "continuity.cinematography_validator": {
+   "ok": true,
+   "value": [],
+   "need": "no problems"
+  },
+  "continuity.no_jump_cuts": {
+   "ok": true,
+   "value": [],
+   "need": "none"
+  },
+  "character.continuity_validator": {
+   "ok": true,
+   "value": [],
+   "need": "no problems"
+  },
+  "character.each_main_character_featured": {
+   "ok": true,
+   "value": {
+    "maya": 21,
+    "bruno": 14,
+    "leo": 13
+   },
+   "need": ">=4 shots each"
+  },
+  "action.subjects_in_frame_for_action_shots": {
+   "ok": true,
+   "value": [],
+   "need": "none"
+  },
+  "action.camera_speed_readable": {
+   "ok": true,
+   "value": 10.1,
+   "need": "<12 m/s except at cuts (0.5 m per frame; real snaps measured 15-39 m/s)"
+  },
+  "progression.energy_peaks_in_rising_to_climax": {
+   "ok": true,
+   "value": {
+    "peak_s": 24,
+    "window": [
+     22.3,
+     40.6
+    ]
+   },
+   "need": "peak inside rising..climax"
+  },
+  "progression.ending_returns_to_opening_place": {
+   "ok": true,
+   "value": [
+    "event_field",
+    "event_field"
+   ],
+   "need": "same place, changed people"
+  },
+  "timing.duration_45_60s": {
+   "ok": true,
+   "value": 57.8,
+   "need": "45-60 s"
+  },
+  "timing.median_shot_length": {
+   "ok": true,
+   "value": 1.79,
+   "need": "1.0-3.2 s"
+  },
+  "timing.no_shot_over_5s": {
+   "ok": true,
+   "value": 3.83,
+   "need": "<=5.2 s"
+  },
+  "timing.no_dead_air": {
+   "ok": true,
+   "value": [],
+   "need": "no 2.5 s window without speech, travel or action"
+  },
+  "camera.variety_types": {
+   "ok": true,
+   "value": {
+    "establishing": 1,
+    "medium": 4,
+    "group": 5,
+    "insert": 4,
+    "ots": 1,
+    "tracking": 7,
+    "close": 5,
+    "follow": 3,
+    "reaction": 1,
+    "payoff_wide": 1
+   },
+   "need": ">=7 distinct shot types"
+  },
+  "camera.no_type_over_35pct": {
+   "ok": true,
+   "value": 0.21875,
+   "need": "<=36%"
+  },
+  "camera.shot_count": {
+   "ok": true,
+   "value": 32,
+   "need": "22-42 for a 45-60 s film"
+  },
+  "empty.every_shot_shows_a_character": {
+   "ok": true,
+   "value": [],
+   "need": ">=85% of frames show a main character"
+  },
+  "empty.few_non_character_shots": {
+   "ok": true,
+   "value": 1,
+   "need": "<=2 establishing"
+  }
+ },
+ "approved": true,
+ "failed": []
+}

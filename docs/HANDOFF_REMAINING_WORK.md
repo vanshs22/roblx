@@ -1,3 +1,5 @@
+> **Superseded for the Blender pipeline by pipeline v2.** See `docs/PRODUCTION_PIPELINE_V2.md`, `docs/FINAL_VIDEO_QA.md` and `docs/SKILL_FIXES_NEEDED.md`. The text below describes the old trophy-video pipeline.
+
 # Handoff: what is done, what is left, what to fix
 
 Branch `claude/pro-engine-upgrade`. Repro: `docs/PRODUCTION_PIPELINE.md`.
