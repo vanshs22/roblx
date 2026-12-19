@@ -177,7 +177,7 @@ EXPR = {  # brow tilt (deg, + = inner end down = angry), brow lift (m), eye open
 def face(arm, hc, hw, hh, hd, look):
     F = hc.y - hd / 2 - .002
     ink = mat('ink', (.02, .02, .025), .3, .3); white = mat('eyewhite', (1, 1, 1), .25, .4, emit=.0)
-    lid = mat('lid', look['skin'], .45); mouth_dark = mat('mouthdark', (.25, .03, .04), .5); teeth = mat('teeth', (.97, .97, .95), .3)
+    lid = mat('lid', look['skin'], .45); mouth_dark = mat('mouthdark', (.1, .01, .02), .5); teeth = mat('teeth', (.97, .97, .95), .3)
     iris = look.get('eyes', 'dot'); ex = hw * .2 * look.get('eye_gap', 1); ey = hc.z + hh * .05; es = look.get('eye_s', 1); bt = look.get('brow_t', 1); mw = look.get('mouth_w', 1)
     parts = {'hl2': [], 'lash': [], 'pupils': [], 'eyes': [], 'lids': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
     for sd in (-1, 1):

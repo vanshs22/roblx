@@ -25,6 +25,7 @@ if eng == 'CYCLES':
         print('RENDER_DEVICE', _used or 'NO GPU FOUND - falling back to CPU')
         if sc.cycles.device == 'GPU': sc.cycles.denoiser = 'OPENIMAGEDENOISE'
 else: sc.eevee.taa_render_samples = samples
+if hasattr(sc.render, 'compositor_device'): sc.render.compositor_device = 'CPU'  # 5.x default is GPU: segfaults headless without a GL device
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
 # bloom: glare node on the render layer
 if bpy.app.version >= (5, 0):  # 5.x: compositor is a node group; glare settings are input sockets

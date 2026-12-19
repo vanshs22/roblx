@@ -327,20 +327,31 @@
  {
   "name": "environment-art-direction",
   "path": "skills/blender/environment-art-direction/SKILL.md",
-  "description": "Palette, material and density rules per environment category (urban, school, residential, commercial, sports, fantasy). Use before building or restyling any set.",
+  "description": "Site layout + builder: named marks, purposeful dressing with a reason, background people, story clusters, density map, lane keep-outs, 360-degree coverage, ground never a flat colour.",
   "modules": [
    "renderers/blender/art_direction.json",
-   "renderers/blender/rbx_tex.py",
-   "renderers/blender/rbx_arch.py"
+   "renderers/blender/rbx_arch.py",
+   "renderers/blender/rbx_kits.py",
+   "renderers/blender/rbx_nature.py",
+   "renderers/blender/rbx_prop3d.py",
+   "renderers/blender/rbx_sitebuild.py",
+   "renderers/blender/rbx_sitelayout.py",
+   "renderers/blender/rbx_tex.py"
   ],
   "validators": [
    "environment",
    "ground_material"
   ],
   "tests": [
+   "tests/blender/test_environment.py",
    "tests/blender/test_skills.py",
-   "tests/blender/test_environment.py"
-  ]
+   "tests/pipeline/test_story_screenplay.py"
+  ],
+  "entry": [
+   "rbx_sitelayout.layout",
+   "rbx_sitelayout.check_layout"
+  ],
+  "pipeline_stage": true
  },
  {
   "name": "procedural-environment-modeling",
@@ -485,5 +496,271 @@
    "tests/blender/test_skills.py",
    "tests/blender/test_environment.py"
   ]
+ },
+ {
+  "name": "story-development",
+  "path": "skills/blender/story-development/SKILL.md",
+  "description": "Turn a topic into a story bible: nine-stage structure, 3+ characters with motivation/fear/relationships/arc, one visible central object. Use before any scene is written.",
+  "modules": [
+   "renderers/blender/rbx_story.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_story_screenplay.py"
+  ],
+  "entry": [
+   "rbx_story.develop",
+   "rbx_story.check_bible"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "screenplay-writing",
+  "path": "skills/blender/screenplay-writing/SKILL.md",
+  "description": "Expand a story bible into structured scenes (id, location, time, cast, objectives, emotions, dialogue, actions, props, interactions, environment events, camera and sound requirements, duration, transition) before any Blender scene exists.",
+  "modules": [
+   "renderers/blender/rbx_actions.py",
+   "renderers/blender/rbx_screenplay.py",
+   "renderers/blender/rbx_timing.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_story_screenplay.py"
+  ],
+  "entry": [
+   "rbx_screenplay.expand",
+   "rbx_screenplay.validate",
+   "rbx_timing.resolve"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "visual-storytelling",
+  "path": "skills/blender/visual-storytelling/SKILL.md",
+  "description": "Gate that every important dialogue line has a visible action or reaction, objects named in dialogue are on screen, and fear has body language and a noticing character.",
+  "modules": [
+   "renderers/blender/rbx_screenplay.py",
+   "renderers/blender/rbx_storyboard.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_story_screenplay.py",
+   "tests/pipeline/test_storyboard_gate.py"
+  ],
+  "entry": [
+   "rbx_screenplay.validate",
+   "rbx_storyboard.review"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "storyboard-generation",
+  "path": "skills/blender/storyboard-generation/SKILL.md",
+  "description": "Produce a per-shot storyboard (id, times, shot type, camera, character positions/facing/actions/expressions, dialogue, props, background, focus, transition) and drawn panels from the real baked world.",
+  "modules": [
+   "renderers/blender/rbx_storyboard.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_storyboard_gate.py"
+  ],
+  "entry": [
+   "rbx_storyboard.panels",
+   "rbx_storyboard.draw_panel",
+   "rbx_storyboard.sheet"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "animatic-generation",
+  "path": "skills/blender/animatic-generation/SKILL.md",
+  "description": "Review gate before the final render: storyboard checks + a clay render of the real timeline with per-character flat colours, measured on pixels, with temporary audio.",
+  "modules": [
+   "renderers/blender/rbx_storyboard.py",
+   "renderers/blender/render_film.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_storyboard_gate.py"
+  ],
+  "entry": [
+   "rbx_storyboard.review"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "cinematic-scene-direction",
+  "path": "skills/blender/cinematic-scene-direction/SKILL.md",
+  "description": "Compile the screenplay with real voice lengths into ONE persistent performance timeline (positions, gaits, facing, business, emotions, prop custody) so every shot is a camera on the same world.",
+  "modules": [
+   "renderers/blender/rbx_bake.py",
+   "renderers/blender/rbx_perform.py",
+   "renderers/blender/rbx_timing.py",
+   "renderers/blender/rbx_voice.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_perform_bake.py"
+  ],
+  "entry": [
+   "rbx_perform.compile",
+   "rbx_bake.bake",
+   "rbx_voice.build"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "character-acting",
+  "path": "skills/blender/character-acting/SKILL.md",
+  "description": "Emotion-driven performance: face expression pair + body language (lean, head, idle arms, tempo, stance), gaze, blinks and lip-sync from the voice envelope.",
+  "modules": [
+   "renderers/blender/rbx_actions.py",
+   "renderers/blender/rbx_bake.py",
+   "renderers/blender/rbx_char.py",
+   "renderers/blender/rbx_motion.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_perform_bake.py"
+  ],
+  "entry": [
+   "rbx_bake.biz_pose",
+   "rbx_motion.set_face2"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "body-mechanics-animation",
+  "path": "skills/blender/body-mechanics-animation/SKILL.md",
+  "description": "Body motion rules: anticipation, action, follow-through, weight shift, momentum, foot planting, turn-in-place before moving, phase-aligned gait crossfades, spring-driven secondary motion.",
+  "modules": [
+   "renderers/blender/clip_meta.json",
+   "renderers/blender/rbx_bake.py",
+   "renderers/blender/rbx_motion.py",
+   "renderers/blender/rbx_perform.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_perform_bake.py"
+  ],
+  "entry": [
+   "rbx_bake.bake",
+   "rbx_perform.profile"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "physical-interactions",
+  "path": "skills/blender/physical-interactions/SKILL.md",
+  "description": "Real object custody and contact: pickup, hold, give/receive, snatch, throw (flight), catch, drop, place, push/pull, react, fall. The object is attached, released and transferred at animation events.",
+  "modules": [
+   "renderers/blender/rbx_bake.py",
+   "renderers/blender/rbx_continuity.py",
+   "renderers/blender/rbx_perform.py",
+   "renderers/blender/rbx_prop3d.py",
+   "renderers/blender/render_film.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_cine_continuity.py",
+   "tests/pipeline/test_perform_bake.py"
+  ],
+  "entry": [
+   "rbx_perform._schedule",
+   "rbx_continuity.validate"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "cinematography",
+  "path": "skills/blender/cinematography/SKILL.md",
+  "description": "Story-aware coverage planner and camera evaluator: establishing, tracking, over-the-shoulder, inserts, reactions, follow, group, payoff wide; motivated moves; occlusion, face-visibility and screen-direction rules.",
+  "modules": [
+   "renderers/blender/rbx_cam.py",
+   "renderers/blender/rbx_cine.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_cine_continuity.py"
+  ],
+  "entry": [
+   "rbx_cine.plan",
+   "rbx_cine.evaluate_all",
+   "rbx_cine.validate"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "scene-continuity",
+  "path": "skills/blender/scene-continuity/SKILL.md",
+  "description": "Persistent-world validator: no teleports, no overlapping bodies, nothing walks through blockers, contact is physically possible, props always exist and follow their holder, time of day consistent, emotions change only with a cause.",
+  "modules": [
+   "renderers/blender/rbx_cine.py",
+   "renderers/blender/rbx_continuity.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_cine_continuity.py"
+  ],
+  "entry": [
+   "rbx_continuity.validate"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "audio-direction",
+  "path": "skills/blender/audio-direction/SKILL.md",
+  "description": "Everything audible is tied to the timeline: per-character TTS delivery, foley from clip-phase foot contacts and action events, ambience, stage-based music, sidechain ducking, true-peak limiting and measured loudness.",
+  "modules": [
+   "renderers/blender/rbx_audio2.py",
+   "renderers/blender/rbx_video_qa.py",
+   "renderers/blender/rbx_voice.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_audio_subs_qa.py"
+  ],
+  "entry": [
+   "rbx_audio2.mix",
+   "rbx_voice.build"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "subtitle-layout",
+  "path": "skills/blender/subtitle-layout/SKILL.md",
+  "description": "Word-timed captions in the reference style, placed in a lane that never covers a head box (projected from the real cameras), max two lines, safe margins, highlight of the spoken word.",
+  "modules": [
+   "renderers/blender/rbx_subs.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_audio_subs_qa.py"
+  ],
+  "entry": [
+   "rbx_subs.cues",
+   "rbx_subs.layout",
+   "rbx_subs.check"
+  ],
+  "pipeline_stage": true
+ },
+ {
+  "name": "final-video-qa",
+  "path": "skills/blender/final-video-qa/SKILL.md",
+  "description": "Measure the finished MP4: duplicate frames/judder, cut statistics, flat frames, loudness/true peak/clipping/silence, ASR word error, matched-filter dialogue sync, caption problems, gate status. A person must still watch and listen.",
+  "modules": [
+   "renderers/blender/rbx_storyboard.py",
+   "renderers/blender/rbx_video_qa.py"
+  ],
+  "validators": [],
+  "tests": [
+   "tests/pipeline/test_audio_subs_qa.py"
+  ],
+  "entry": [
+   "rbx_video_qa.video_report",
+   "rbx_video_qa.line_sync",
+   "rbx_video_qa.asr_report"
+  ],
+  "pipeline_stage": true
  }
 ]

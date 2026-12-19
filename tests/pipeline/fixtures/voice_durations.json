@@ -1,0 +1,112 @@
+{
+"l_f1": {
+"dur": 1.845,
+"who": "leo",
+"emotion": "excited"
+},
+"l_p1": {
+"dur": 2.1,
+"who": "maya",
+"emotion": "happy"
+},
+"l_a1": {
+"dur": 1.715,
+"who": "bruno",
+"emotion": "smirk"
+},
+"l_p2": {
+"dur": 1.687,
+"who": "maya",
+"emotion": "determined"
+},
+"l_a2": {
+"dur": 0.654,
+"who": "bruno",
+"emotion": "smirk"
+},
+"l_p3": {
+"dur": 0.5,
+"who": "maya",
+"emotion": "angry"
+},
+"l_a3": {
+"dur": 0.636,
+"who": "bruno",
+"emotion": "angry"
+},
+"l_f2": {
+"dur": 0.832,
+"who": "leo",
+"emotion": "shocked"
+},
+"l_a4": {
+"dur": 1.074,
+"who": "bruno",
+"emotion": "smirk"
+},
+"l_p4": {
+"dur": 0.961,
+"who": "maya",
+"emotion": "angry"
+},
+"l_f3": {
+"dur": 0.75,
+"who": "leo",
+"emotion": "worried"
+},
+"l_a5": {
+"dur": 1.735,
+"who": "bruno",
+"emotion": "scared"
+},
+"l_p5": {
+"dur": 3.211,
+"who": "maya",
+"emotion": "sad"
+},
+"l_a6": {
+"dur": 1.226,
+"who": "bruno",
+"emotion": "scared"
+},
+"l_f4": {
+"dur": 0.554,
+"who": "leo",
+"emotion": "excited"
+},
+"l_f5": {
+"dur": 2.353,
+"who": "leo",
+"emotion": "happy"
+},
+"l_a7": {
+"dur": 1.871,
+"who": "bruno",
+"emotion": "sad"
+},
+"l_p6": {
+"dur": 1.529,
+"who": "maya",
+"emotion": "smile"
+},
+"l_c3": {
+"dur": 0.474,
+"who": "leo",
+"emotion": "excited"
+},
+"l_c2": {
+"dur": 0.275,
+"who": "bruno",
+"emotion": "excited"
+},
+"l_c1": {
+"dur": 0.446,
+"who": "maya",
+"emotion": "excited"
+},
+"l_go": {
+"dur": 0.581,
+"who": "maya",
+"emotion": "excited"
+}
+}

@@ -1,0 +1,58 @@
+{
+ "Walk_Loop": {
+  "frames": 32,
+  "fps": 30,
+  "cycle_s": 1.0667,
+  "left_plant_phase": 0.0,
+  "stance_speed": 0.64,
+  "residual_contact_slide": 0.225
+ },
+ "Jog_Fwd_Loop": {
+  "frames": 22,
+  "fps": 30,
+  "cycle_s": 0.7333,
+  "left_plant_phase": 0.0909,
+  "stance_speed": 3.48,
+  "residual_contact_slide": 0.04
+ },
+ "Sprint_Loop": {
+  "frames": 16,
+  "fps": 30,
+  "cycle_s": 0.5333,
+  "left_plant_phase": 0.0625,
+  "stance_speed": 5.36,
+  "residual_contact_slide": 0.325
+ },
+ "Idle_Loop": {
+  "frames": 60,
+  "fps": 30,
+  "cycle_s": 2.0,
+  "left_plant_phase": 0.7667,
+  "stance_speed": 0.0,
+  "residual_contact_slide": 0.0
+ },
+ "Idle_Talking_Loop": {
+  "frames": 70,
+  "fps": 30,
+  "cycle_s": 2.3333,
+  "left_plant_phase": 0.7,
+  "stance_speed": 0.0,
+  "residual_contact_slide": 0.0
+ },
+ "Sitting_Idle_Loop": {
+  "frames": 40,
+  "fps": 30,
+  "cycle_s": 1.3333,
+  "left_plant_phase": 0.0,
+  "stance_speed": 0.0,
+  "residual_contact_slide": 0.0
+ },
+ "Sitting_Talking_Loop": {
+  "frames": 70,
+  "fps": 30,
+  "cycle_s": 2.3333,
+  "left_plant_phase": 0.0,
+  "stance_speed": 0.0,
+  "residual_contact_slide": 0.0
+ }
+}
