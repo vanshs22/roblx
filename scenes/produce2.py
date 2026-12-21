@@ -164,7 +164,8 @@ def stage_subs(A, O, X):
     print('SUBS', len(cu), 'cues; problems:', bad[:6]); return cu, bad
 
 def stage_encode(A, O, X):
-    import rbx_subs as SU
+    import rbx_subs as SU, rbx_look as LK
+    GRADE = not os.environ.get('NO_GRADE')
     from PIL import Image
     film = X['film']; fr = os.path.join(O, 'frames'); miss = [i for i in range(film['n']) if not os.path.exists(os.path.join(fr, f'f{i:05d}.png'))]
     if miss: sys.exit('%d frames missing, e.g. %s' % (len(miss), miss[:5]))
@@ -176,6 +177,7 @@ def stage_encode(A, O, X):
     for i in range(film['n']):
         im = Image.open(os.path.join(fr, f'f{i:05d}.png')).convert('RGB'); ov = SU.overlay_for(cu, i / film['fps'], size)
         if ov is not None: im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
+        if GRADE: im = Image.fromarray(LK.grade(np.asarray(im), LK.mood_for(next((x for x in film['shots'] if x['f0'] <= i < x['f1']), None), A.tod, None)))
         a = np.asarray(im).astype(np.float32)
         if i < fade: a *= i / fade
         if i >= film['n'] - fade: a *= max(0., (film['n'] - 1 - i) / fade)

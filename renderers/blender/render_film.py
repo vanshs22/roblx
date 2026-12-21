@@ -45,7 +45,7 @@ def build_world(tod):
     sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
     rbx_nature.clouds(.35, (1, .9, .8) if tod == 'golden_hour' else (1, 1, 1), center=(10, 12))
     return sun
-sun = build_world(F['time_of_day']); log('world', F['time_of_day'])
+sun = build_world(F['time_of_day']); SUN_E = sun.data.energy; log('world', F['time_of_day'])
 
 # ------------------------------------------------------------ site
 site_objs = rbx_sitebuild.build(F['layout'], F['time_of_day']); log('site built', len(site_objs), 'objects')
@@ -112,14 +112,18 @@ CAMS = F['cams']; mains = [c['id'] for c in F['characters']]
 def project(p, c):
     return rbx_cam.project(dict(pos=c['pos'], target=c['target'], lens=c['lens']), p)
 
+def mood_of(i):
+    sh = next((x for x in F.get('shots', []) if x.get('f0', 0) <= i < x.get('f1', 1 << 30)), None)
+    return rbx_look.mood_for(sh, F['time_of_day'], (sh or {}).get('emotion'))
+
 def set_cam(i):
-    c = CAMS[i]; cam_data.lens = c['lens']; cam.location = c['pos']
+    c = CAMS[i]; mood = mood_of(i); cam_data.lens = c['lens']; cam.location = c['pos']
     q = (Vector(c['target']) - Vector(c['pos'])).to_track_quat('-Z', 'Y'); cam.rotation_euler = q.to_euler()
     if c.get('roll'): cam.rotation_euler = (q @ Quaternion((0, 0, -1), math.radians(c['roll']))).to_euler() if False else cam.rotation_euler
-    d = c['dof']; cam_data.dof.use_dof = True; cam_data.dof.focus_distance = d; cam_data.dof.aperture_fstop = 8. if (d < 3 and c['lens'] >= 60) else 5.6 if d < 4.5 else 8. if d < 9 else 11.
+    d = c['dof']; cam_data.dof.use_dof = True; cam_data.dof.focus_distance = d; cam_data.dof.aperture_fstop = rbx_look.fstop(d, c['lens'], mood)
     pos = Vector(c['pos']); tgt = Vector(c['target']); f = (tgt - pos).normalized(); side = f.cross(Vector((0, 0, 1))).normalized()
-    FILL.location = pos + Vector((0, 0, .8)) - side * .8; FILL.rotation_euler = (tgt - FILL.location).to_track_quat('-Z', 'Y').to_euler(); FILL.data.energy = F.get('fill', 70)
-    back = Vector((f.x, f.y, 0)); back = back.normalized() if back.length > 1e-6 else Vector((0, 1, 0)); RIM.location = tgt + back * 1.8 + Vector((0, 0, 1.2)) + side * .6; RIM.rotation_euler = (tgt - RIM.location).to_track_quat('-Z', 'Y').to_euler(); RIM.data.energy = F.get('rim', 40)
+    FILL.location = pos + Vector((0, 0, .8)) - side * .8; FILL.rotation_euler = (tgt - FILL.location).to_track_quat('-Z', 'Y').to_euler(); FILL.data.energy = F.get('fill', 70) * mood['fill']; FILL.data.color = (1, .96, .9); sun.data.energy = SUN_E * mood['key']
+    back = Vector((f.x, f.y, 0)); back = back.normalized() if back.length > 1e-6 else Vector((0, 1, 0)); RIM.location = tgt + back * 1.8 + Vector((0, 0, 1.2)) + side * .6; RIM.rotation_euler = (tgt - RIM.location).to_track_quat('-Z', 'Y').to_euler(); RIM.data.energy = F.get('rim', 40) * mood['rim']; RIM.data.color = mood['rim_col']
 
 def in_view(i, p, margin=.35):
     c = CAMS[i]; q = project(p, c); return q is not None and -margin < q[0] < 1 + margin and -margin < q[1] < 1 + margin
