@@ -8,14 +8,14 @@ Mimics the Roblox post stack the references use: ColorCorrection + Bloom + SunRa
 import numpy as np
 
 MOODS = {   # key = sun scale, fill/rim scale, rim colour, aperture multiplier (<1 = shallower focus), grade
- 'neutral': dict(key=1.0, fill=1.0, rim=1.0, rim_col=(1, .93, .8), fmul=.8, contrast=1.12, sat=1.45, shadow=(.93, 1.0, 1.06), high=(1.04, 1.0, .94), vig=.20, exp=0.0, gamma=1.5, bloom=.10),
- 'joy':     dict(key=1.1, fill=1.1, rim=1.2, rim_col=(1, .9, .7), fmul=.8, contrast=1.10, sat=1.5, shadow=(.97, 1.0, 1.03), high=(1.06, 1.0, .9), vig=.14, exp=.1, gamma=1.4, bloom=.16),
- 'tense':   dict(key=.7, fill=.55, rim=1.9, rim_col=(.7, .85, 1), fmul=.55, contrast=1.30, sat=1.25, shadow=(.82, .98, 1.14), high=(1.08, .98, .86), vig=.40, exp=-.3, gamma=1.75, bloom=.12),
- 'angry':   dict(key=.75, fill=.5, rim=2.0, rim_col=(1, .55, .4), fmul=.55, contrast=1.32, sat=1.4, shadow=(1.04, .9, .9), high=(1.1, .96, .82), vig=.42, exp=-.25, gamma=1.75, bloom=.14),
- 'sad':     dict(key=.7, fill=.8, rim=1.2, rim_col=(.75, .85, 1), fmul=.6, contrast=1.08, sat=1.0, shadow=(.9, .98, 1.1), high=(.96, 1.0, 1.04), vig=.32, exp=-.2, gamma=1.65, bloom=.08),
- 'action':  dict(key=1.1, fill=.8, rim=1.6, rim_col=(1, .85, .6), fmul=.9, contrast=1.24, sat=1.45, shadow=(.88, .99, 1.1), high=(1.08, 1.0, .88), vig=.26, exp=0.0, gamma=1.55, bloom=.16),
- 'dusk':    dict(key=.9, fill=.7, rim=2.2, rim_col=(1, .6, .35), fmul=.7, contrast=1.22, sat=1.5, shadow=(.82, .94, 1.16), high=(1.12, .98, .8), vig=.34, exp=-.1, gamma=1.6, bloom=.2),
- 'night':   dict(key=1.0, fill=.9, rim=2.4, rim_col=(.55, .7, 1), fmul=.6, contrast=1.2, sat=1.2, shadow=(.8, .95, 1.2), high=(1.0, .98, 1.02), vig=.45, exp=.2, gamma=1.45, bloom=.22),
+ 'neutral': dict(key=1.0, fill=1.0, rim=1.0, rim_col=(1, .93, .8), fmul=.8, contrast=1.12, sat=1.22, shadow=(.93, 1.0, 1.06), high=(1.04, 1.0, .94), vig=.20, exp=0.0, gamma=1.2, bloom=.10),
+ 'joy':     dict(key=1.1, fill=1.1, rim=1.2, rim_col=(1, .9, .7), fmul=.8, contrast=1.10, sat=1.28, shadow=(.97, 1.0, 1.03), high=(1.06, 1.0, .9), vig=.14, exp=.1, gamma=1.2, bloom=.16),
+ 'tense':   dict(key=.7, fill=.55, rim=1.9, rim_col=(.7, .85, 1), fmul=.55, contrast=1.30, sat=1.25, shadow=(.82, .98, 1.14), high=(1.08, .98, .86), vig=.40, exp=-.3, gamma=1.4, bloom=.12),
+ 'angry':   dict(key=.75, fill=.5, rim=2.0, rim_col=(1, .55, .4), fmul=.55, contrast=1.32, sat=1.4, shadow=(1.04, .9, .9), high=(1.1, .96, .82), vig=.42, exp=-.25, gamma=1.4, bloom=.14),
+ 'sad':     dict(key=.7, fill=.8, rim=1.2, rim_col=(.75, .85, 1), fmul=.6, contrast=1.08, sat=1.0, shadow=(.9, .98, 1.1), high=(.96, 1.0, 1.04), vig=.32, exp=-.2, gamma=1.35, bloom=.08),
+ 'action':  dict(key=1.1, fill=.8, rim=1.6, rim_col=(1, .85, .6), fmul=.9, contrast=1.24, sat=1.25, shadow=(.88, .99, 1.1), high=(1.08, 1.0, .88), vig=.26, exp=0.0, gamma=1.25, bloom=.16),
+ 'dusk':    dict(key=.9, fill=.7, rim=2.2, rim_col=(1, .6, .35), fmul=.7, contrast=1.22, sat=1.3, shadow=(.82, .94, 1.16), high=(1.12, .98, .8), vig=.34, exp=-.1, gamma=1.3, bloom=.2),
+ 'night':   dict(key=1.0, fill=.9, rim=2.4, rim_col=(.55, .7, 1), fmul=.6, contrast=1.2, sat=1.2, shadow=(.8, .95, 1.2), high=(1.0, .98, 1.02), vig=.45, exp=.2, gamma=1.3, bloom=.22),
 }
 EMO = {'happy': 'joy', 'excited': 'joy', 'proud': 'joy', 'determined': 'action', 'scared': 'tense', 'afraid': 'tense', 'nervous': 'tense', 'worried': 'tense', 'angry': 'angry', 'furious': 'angry', 'sad': 'sad', 'surprised': 'tense'}
 CLOSE = ('close', 'reaction', 'mcu', 'cu', 'ots', 'insert')   # tighter shots: stronger vignette, shallower focus

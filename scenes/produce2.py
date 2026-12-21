@@ -40,7 +40,9 @@ def build_all(A, O, voice_cache=True):
     film['_beats'] = perf['beats']
     cbad = CO.validate(perf, film, lo, sp); used('scene-continuity', 'rbx_continuity.validate')
     if cbad: sys.exit('continuity rejected: %s' % cbad[:8])
-    shots = CN.plan(perf, film, lo); used('cinematography', 'rbx_cine.plan'); W = CN.World(film, perf, lo); cams = CN.evaluate_all(shots, W, film['events']); kbad = CN.validate(shots, W, cams, lo); used('cinematography', 'rbx_cine.validate')
+    shots = CN.plan(perf, film, lo); used('cinematography', 'rbx_cine.plan'); W = CN.World(film, perf, lo)
+    import rbx_direct as DR; shots = DR.direct(shots, perf, film, W, A.seed); used('cinematic-scene-direction', 'rbx_direct.direct'); shots, _dbad = DR.repair(shots, perf, film, W, lo, CN); used('cinematic-scene-direction', 'rbx_direct.repair')
+    cams = CN.evaluate_all(shots, W, film['events']); kbad = CN.validate(shots, W, cams, lo) + _dbad; used('cinematography', 'rbx_cine.validate')
     if kbad: sys.exit('cinematography rejected: %s' % kbad[:8])
     looks = {c['id']: rbx_design.design(CAST_LOOKS[c['role']]['seed'], CAST_LOOKS[c['role']]['archetype'], **CAST_LOOKS[c['role']]['override']) for c in bible['characters']}
     npc_looks = [rbx_design.design(5000 + k * 17, ['student', 'casual', 'kid', 'nerd', 'athlete', 'cool'][k % 6]) for k in range(len(lo['npcs']))]

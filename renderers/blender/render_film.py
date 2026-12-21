@@ -8,7 +8,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); sys
 args = sys.argv[sys.argv.index('--') + 1:]; film_path, out, SPP = args[0], args[1], int(args[2]); mode = next((a for a in args[3:] if a.startswith('--frames') or a.startswith('--stills')), '--frames=0:0')
 ANIMATIC = '--animatic' in args; SCALE = float(args[args.index('--scale') + 1]) if '--scale' in args else (.5 if ANIMATIC else 1.)
 F = json.load(open(film_path)); fps = F['fps']; os.makedirs(out, exist_ok=True)
-import rbx_char, rbx_design, rbx_nature, rbx_motion as M, rbx_sitebuild, rbx_prop3d, rbx_cam
+import rbx_look, rbx_char, rbx_design, rbx_nature, rbx_motion as M, rbx_sitebuild, rbx_prop3d, rbx_cam
 REG = {a['id']: a for a in json.load(open(os.path.join(ROOT, 'asset_registry/registry.json')))['assets']}
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.fps = fps
 sc.render.resolution_x, sc.render.resolution_y = [int(v * SCALE) for v in F.get('res', [540, 960])]; sc.render.resolution_percentage = 100
@@ -119,7 +119,7 @@ def mood_of(i):
 def set_cam(i):
     c = CAMS[i]; mood = mood_of(i); cam_data.lens = c['lens']; cam.location = c['pos']
     q = (Vector(c['target']) - Vector(c['pos'])).to_track_quat('-Z', 'Y'); cam.rotation_euler = q.to_euler()
-    if c.get('roll'): cam.rotation_euler = (q @ Quaternion((0, 0, -1), math.radians(c['roll']))).to_euler() if False else cam.rotation_euler
+    if c.get('roll'): cam.rotation_euler = (q @ Quaternion((0, 0, 1), math.radians(c['roll']))).to_euler()   # roll about the view axis: dutch tilt + shake
     d = c['dof']; cam_data.dof.use_dof = True; cam_data.dof.focus_distance = d; cam_data.dof.aperture_fstop = rbx_look.fstop(d, c['lens'], mood)
     pos = Vector(c['pos']); tgt = Vector(c['target']); f = (tgt - pos).normalized(); side = f.cross(Vector((0, 0, 1))).normalized()
     FILL.location = pos + Vector((0, 0, .8)) - side * .8; FILL.rotation_euler = (tgt - FILL.location).to_track_quat('-Z', 'Y').to_euler(); FILL.data.energy = F.get('fill', 70) * mood['fill']; FILL.data.color = (1, .96, .9); sun.data.energy = SUN_E * mood['key']
@@ -209,8 +209,33 @@ if ANIMATIC: make_animatic()
 
 F['layout_tables'] = [(d['x'], d['y']) for d in F['layout']['dressing'] if d['kind'] == 'table']
 
+FXO = []
+def fx_objs():
+    if FXO: return FXO
+    def emit(rgb, st):
+        m = bpy.data.materials.new('fx'); m.use_nodes = True; n = m.node_tree.nodes; n.remove(n['Principled BSDF']); e = n.new('ShaderNodeEmission'); e.inputs['Color'].default_value = (*rgb, 1); e.inputs['Strength'].default_value = st; m.node_tree.links.new(e.outputs[0], n['Material Output'].inputs[0]); return m
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1); f = bpy.context.object; f.data.materials.append(emit((1, .8, .35), 30))
+    bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=.05); r = bpy.context.object; r.data.materials.append(emit((1, .95, .7), 14))
+    sp = []
+    for k in range(16): bpy.ops.mesh.primitive_cube_add(size=.06); o = bpy.context.object; o.data.materials.append(emit((1, .7, .2), 25)); sp.append(o)
+    FXO.extend([f, r] + sp)
+    for o in FXO: o.hide_render = o.hide_viewport = True
+    return FXO
+def apply_fx(i):
+    X = fx_objs()
+    for o in X: o.hide_render = o.hide_viewport = True
+    sh = next((x for x in F.get('shots', []) if x.get('f0', 0) <= i < x.get('f1', 1 << 30)), None)
+    for fx in (sh or {}).get('fx', []):
+        k = i - fx['frame']
+        if fx['kind'] != 'impact' or not (0 <= k < 10) or fx.get('who') not in F['chars']: continue
+        p = F['chars'][fx['who']]['pos'][i]; ctr = Vector((p[0], p[1], p[2] + 1.1)); u = k / 9.
+        X[0].hide_render = X[0].hide_viewport = k > 3; X[0].location = ctr; X[0].scale = [.1 + .35 * u] * 3
+        X[1].hide_render = X[1].hide_viewport = False; X[1].location = ctr; X[1].scale = [.2 + 1.3 * u] * 3; X[1].rotation_euler = (math.pi / 2 - cam.rotation_euler.x * 0, 0, 0)
+        for j, o in enumerate(X[2:]):
+            a = j / 16 * 2 * math.pi; r_ = (.4 + .5 * ((j * 7) % 5) / 5) * u * 1.4; o.hide_render = o.hide_viewport = False; o.location = ctr + Vector((math.cos(a) * r_, math.sin(a) * r_ * .6, math.sin(a * 2.3) * r_ * .8 - .3 * u * u))
+
 def render_frame(i, path):
-    apply_frame(i); sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+    apply_frame(i); apply_fx(i); sc.render.filepath = path; bpy.ops.render.render(write_still=True)
 
 if mode.startswith('--stills'):
     for tok in mode.split('=')[1].split(','):

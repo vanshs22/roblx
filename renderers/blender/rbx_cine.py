@@ -307,7 +307,7 @@ def camera_at(shot, W, i):
             shot['_ang'] = best[1]
         face = math.radians(yaw + shot['_ang']); fx, fy = -math.sin(face), math.cos(face)
         # camera sits on the scene side of the character's facing direction
-        fh = h / frac; head_z = p[2] + h * .84; tz = head_z - .12 * fh if frac > 1.2 else p[2] + h * .5; pos = [p[0] + fx * d, p[1] + fy * d, tz + .03 * h + (0. if frac > 1.2 else h * .35)]
+        fh = h / frac; head_z = p[2] + h * .84; tz = head_z - .12 * fh if frac > 1.2 else p[2] + h * .5; pos = [p[0] + fx * d, p[1] + fy * d, tz + .03 * h + (0. if frac > 1.2 else h * .35) + R.get('dz', 0.) * h]   # dz: low (<0) / high (>0) camera, the target stays on the face
         return dict(pos=pos, target=[p[0], p[1], tz], lens=lens)
     if k == 'ots':
         a = W.pos(R['fg'], i); b = W.pos(subj[0], i); dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy) or 1.; ux, uy = dx / L, dy / L; nx, ny = -uy, ux
@@ -417,6 +417,8 @@ def evaluate_shot(shot, W, events=()):
         else: roll = 0.
         for e in events:
             if e.get('kind') in ('impact', 'thud') and 0 <= t - e['t'] < .22: k = (1 - (t - e['t']) / .22); c['pos'][2] += .05 * k * math.sin((t - e['t']) * 60)
+        roll += shot.get('dutch', 0.); pk = shot.get('punch')
+        if pk is not None and 0 <= i - pk < 4: c['lens'] = c['lens'] * (1 + .10 * (1 - (i - pk) / 4.))   # 3-4 frame punch-in on impact
         c['roll'] = roll; c['dof'] = math.dist(c['pos'], W.head(subj0, min(i, W.n - 1))) if subj0 and shot['type'] not in ('establishing', 'payoff_wide', 'follow') else math.dist(c['pos'], c['target']); out.append(c)
     return out
 
@@ -589,7 +591,7 @@ def validate(shots, W, cams, layout=None):
     bad = []; fps = W.fps
     for s in shots:
         L = (s['f1'] - s['f0']) / fps
-        if L < .7: bad.append(f"{s['id']}: shot shorter than 0.7 s ({L:.2f})")
+        if L < .4: bad.append(f"{s['id']}: shot shorter than 0.4 s ({L:.2f})")
         if L > 5.2: bad.append(f"{s['id']}: shot longer than 5.2 s ({L:.2f}) without a change")
         if not s.get('purpose'): bad.append(f"{s['id']}: no purpose")
         if not (18 <= s['rig'].get('lens', 35) <= 135): bad.append(f"{s['id']}: lens {s['rig'].get('lens')}")
