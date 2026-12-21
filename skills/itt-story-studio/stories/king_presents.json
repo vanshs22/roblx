@@ -1,0 +1,480 @@
+{
+ "name": "king_presents",
+ "title": "The King Who Hated Presents",
+ "logline": "A king throws away every present until a girl gives back the toy duck he lost as a boy.",
+ "want": "Mia wants the sad king to smile.",
+ "obstacle": "A guard laughs at her small box and blocks the way.",
+ "stakes": "If the king hates it, she is thrown out too.",
+ "twist": "The box holds his own lost toy duck, not a treasure.",
+ "payoff": "The guard who laughed now brings a duck himself.",
+ "narrator": {
+  "model": "en_US-lessac-medium"
+ },
+ "cast": {
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.94
+   }
+  },
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.14
+   }
+  },
+  "guard": {
+   "look": "knight",
+   "voice": {
+    "model": "en_US-ryan-medium",
+    "pitch": 0.97
+   }
+  },
+  "rich": {
+   "look": "rival",
+   "change": {
+    "hat": {
+     "kind": "top_hat",
+     "colour": "#3b3f55",
+     "trim": "#ffd24a"
+    },
+    "top": {
+     "kind": "blazer",
+     "colour": "#c93434",
+     "trim": "#ffffff"
+    }
+   }
+  }
+ },
+ "props": {
+  "trophy": {
+   "thing": "trophy",
+   "build": "parcel"
+  },
+  "gift": {
+   "thing": "gift",
+   "build": "parcel"
+  },
+  "box": {
+   "thing": "gift",
+   "build": "parcel"
+  },
+  "duck": {
+   "thing": "rubber_duck",
+   "scale": 1.5
+  }
+ },
+ "scenes": {
+  "court": {
+   "place": "keep",
+   "time": "noon",
+   "spots": {
+    "king": [
+     0.95,
+     1.0
+    ],
+    "rich": [
+     -0.95,
+     1.0
+    ],
+    "mia": [
+     -0.95,
+     1.0
+    ],
+    "guard": [
+     2.3,
+     -0.4
+    ]
+   }
+  },
+  "gate": {
+   "place": "market",
+   "time": "morning",
+   "spots": {
+    "mia": [
+     -0.95,
+     4.2
+    ],
+    "guard": [
+     0.95,
+     3.6
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "hook",
+   "scene": "court",
+   "shot": "impact",
+   "on": "king",
+   "with": [
+    "rich"
+   ],
+   "prop": {
+    "gift": "king"
+   },
+   "say": [
+    "narrator",
+    "This king hated presents."
+   ],
+   "do": {
+    "king": [
+     "throw"
+    ],
+    "rich": [
+     "duck"
+    ]
+   },
+   "feel": {
+    "king": "anger",
+    "rich": "shock"
+   },
+   "why": "Start on the strangest thing: a king throwing a gift."
+  },
+  {
+   "part": "setup",
+   "scene": "court",
+   "shot": "talk",
+   "on": "king",
+   "prop": {
+    "trophy": "king"
+   },
+   "say": [
+    "king",
+    "Gold? No. Cake? No!"
+   ],
+   "do": {
+    "king": [
+     "hold_up",
+     "shake_head"
+    ]
+   },
+   "feel": {
+    "king": "annoyed"
+   },
+   "why": "A joke that shows it is every present, not one."
+  },
+  {
+   "part": "setup",
+   "scene": "court",
+   "shot": "power",
+   "on": "king",
+   "say": [
+    "king",
+    "Boring! Next!"
+   ],
+   "do": {
+    "king": [
+     "point left"
+    ]
+   },
+   "feel": {
+    "king": "anger"
+   },
+   "why": "He is big and frightening, seen from below.",
+   "prop": {
+    "trophy": null
+   }
+  },
+  {
+   "part": "setup",
+   "scene": "gate",
+   "shot": "intro",
+   "on": "mia",
+   "prop": {
+    "box": "mia"
+   },
+   "say": [
+    "narrator",
+    "Then Mia came, with one tiny box."
+   ],
+   "do": {
+    "mia": [
+     "walk in"
+    ]
+   },
+   "feel": {
+    "mia": "happy"
+   },
+   "why": "Meet the hero and the box we must remember.",
+   "time": "noon"
+  },
+  {
+   "part": "problem",
+   "scene": "gate",
+   "shot": "two",
+   "on": "guard",
+   "with": [
+    "mia"
+   ],
+   "say": [
+    "guard",
+    "That? Go home, kid."
+   ],
+   "do": {
+    "guard": [
+     "point mia"
+    ],
+    "mia": [
+     "recoil"
+    ]
+   },
+   "feel": {
+    "guard": "mock",
+    "mia": "worried"
+   },
+   "why": "The obstacle stands in her way; we see both sizes."
+  },
+  {
+   "part": "problem",
+   "scene": "gate",
+   "shot": "react",
+   "on": "mia",
+   "say": [
+    "narrator",
+    "But she knew his secret."
+   ],
+   "do": {
+    "mia": [
+     "shake_head"
+    ]
+   },
+   "feel": {
+    "mia": "brave"
+   },
+   "from": {
+    "mia": "sad"
+   },
+   "why": "Her face turns from hurt to brave; the choice is made.",
+   "time": "noon"
+  },
+  {
+   "part": "try",
+   "scene": "gate",
+   "shot": "action",
+   "on": "mia",
+   "with": [
+    "guard"
+   ],
+   "say": [
+    "guard",
+    "Hey! Stop!"
+   ],
+   "do": {
+    "mia": [
+     "run away_right"
+    ],
+    "guard": [
+     "recoil"
+    ]
+   },
+   "feel": {
+    "mia": "brave",
+    "guard": "shock"
+   },
+   "why": "She runs past him: the whole body tells it."
+  },
+  {
+   "part": "try",
+   "scene": "court",
+   "shot": "two",
+   "on": "mia",
+   "with": [
+    "king"
+   ],
+   "say": [
+    "narrator",
+    "She gave it to him."
+   ],
+   "do": {
+    "mia": [
+     "give king"
+    ]
+   },
+   "feel": {
+    "mia": "worried",
+    "king": "cold"
+   },
+   "why": "The box changes hands; both faces visible."
+  },
+  {
+   "part": "try",
+   "scene": "court",
+   "shot": "power",
+   "on": "king",
+   "say": [
+    "king",
+    "Another box?"
+   ],
+   "do": {
+    "king": [
+     "hold_up"
+    ]
+   },
+   "feel": {
+    "king": "anger"
+   },
+   "why": "He lifts it to throw it: we think she has lost."
+  },
+  {
+   "part": "try",
+   "scene": "court",
+   "shot": "react",
+   "on": "mia",
+   "say": [
+    "mia",
+    "Wait! Open it!"
+   ],
+   "do": {
+    "mia": [
+     "shout"
+    ]
+   },
+   "feel": {
+    "mia": "fear"
+   },
+   "why": "Her one chance; the stakes on a face."
+  },
+  {
+   "part": "turn",
+   "scene": "court",
+   "shot": "tension",
+   "on": "king",
+   "say": [
+    "narrator",
+    "And the king stopped."
+   ],
+   "do": {
+    "king": [
+     "shift"
+    ]
+   },
+   "feel": {
+    "king": "shock"
+   },
+   "from": {
+    "king": "cold"
+   },
+   "hold": 2.4,
+   "why": "Hold the breath before the secret."
+  },
+  {
+   "part": "turn",
+   "scene": "court",
+   "shot": "reveal",
+   "on": "king",
+   "prop": {
+    "duck": "king",
+    "box": null
+   },
+   "say": [
+    "king",
+    "My duck! You found him!"
+   ],
+   "do": {
+    "king": [
+     "hold_up"
+    ]
+   },
+   "feel": {
+    "king": "cry"
+   },
+   "why": "Open up from his face to the duck: the twist."
+  },
+  {
+   "part": "turn",
+   "scene": "court",
+   "shot": "reverse",
+   "on": "mia",
+   "say": [
+    "mia",
+    "My grandpa kept him safe."
+   ],
+   "do": {
+    "mia": [
+     "nod"
+    ]
+   },
+   "feel": {
+    "mia": "happy"
+   },
+   "why": "Answers how she knew the secret."
+  },
+  {
+   "part": "climax",
+   "scene": "court",
+   "shot": "triumph",
+   "on": "king",
+   "with": [
+    "mia"
+   ],
+   "say": [
+    "narrator",
+    "Lost for fifty years. And the king danced."
+   ],
+   "do": {
+    "king": [
+     "dance"
+    ],
+    "mia": [
+     "cheer"
+    ]
+   },
+   "feel": {
+    "king": "joy",
+    "mia": "joy"
+   },
+   "fx": [
+    "confetti king"
+   ],
+   "why": "The whole story released in one dance."
+  },
+  {
+   "part": "payoff",
+   "scene": "court",
+   "shot": "finale",
+   "on": "guard",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "at": {
+    "guard": [
+     -0.95,
+     1.0
+    ],
+    "mia": [
+     -2.3,
+     1.3
+    ]
+   },
+   "prop": {
+    "duck": "guard"
+   },
+   "say": [
+    "narrator",
+    "Now everyone brings him ducks."
+   ],
+   "do": {
+    "guard": [
+     "give king"
+    ],
+    "king": [
+     "laugh"
+    ],
+    "mia": [
+     "cheer"
+    ]
+   },
+   "feel": {
+    "guard": "happy",
+    "king": "joy",
+    "mia": "joy"
+   },
+   "why": "The guard who laughed now gives a duck himself."
+  }
+ ]
+}

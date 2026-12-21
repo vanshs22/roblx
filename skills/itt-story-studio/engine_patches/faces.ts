@@ -837,8 +837,9 @@ const drawFace = (area: FaceArea, style: FaceStyle, name: FaceName, seen?: Watch
 	const at = (p: Point): Point => [(p[0] + area.w / 2) * scale, (area.h - p[1]) * scale];
 	const s = (v: number) => v * scale;
 	const pen = FACE_PARTS.every((part) => wanted.includes(part)) ? whole : drawingOnly(whole, partOfFace(style, at, s), wanted);
-	const [face, mouth] = name.startsWith('talk-') ? ['talk', name.slice(5)] : [name, null];
-	FACES[face in FACES ? face : 'smile'](handFor(pen, style, at, s, face, seen));
+	const [face, mouth, mood] = name.startsWith('talk-') ? ['talk', ...name.slice(5).split('~')] : [name, null, null]; // talk-C~angry: angry eyes and brows, talking mouth
+	if (mood && mood in FACES) FACES[mood](handFor(drawingOnly(whole, partOfFace(style, at, s), wanted.filter((part) => part !== 'mouth')), style, at, s, mood, seen));
+	else FACES[face in FACES ? face : 'smile'](handFor(pen, style, at, s, face, seen));
 	if (mouth && MOUTHS[mouth]) MOUTHS[mouth](handFor(pen, {...style, mouthWidth: style.mouthWidth * TALK_SIZE}, at, s, name));
 	return {canvas, pen};
 };

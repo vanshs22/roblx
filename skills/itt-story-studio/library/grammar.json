@@ -1,0 +1,132 @@
+{
+ "_about": "Shot grammar: pick by WHY. a/b = framing at start/end (engine framings), side deg, rise m, min seconds, cut = transition INTO the shot, slow = slow motion on the action.",
+ "establish": {
+  "why": "where are we",
+  "a": "far",
+  "b": "wide",
+  "side": -12,
+  "rise": 1.0,
+  "min": 1.8,
+  "cut": "cut"
+ },
+ "intro": {
+  "why": "meet someone: whole outfit, then face",
+  "a": "whole_body",
+  "b": "waist_up",
+  "side": -16,
+  "rise": 0,
+  "min": 1.8,
+  "cut": "cut"
+ },
+ "talk": {
+  "why": "a line is spoken",
+  "a": "waist_up",
+  "b": "chest_up",
+  "side": 14,
+  "rise": 0,
+  "min": 1.4,
+  "cut": "cut"
+ },
+ "reverse": {
+  "why": "the listener answers (shot/reverse-shot)",
+  "a": "waist_up",
+  "b": "chest_up",
+  "side": -14,
+  "rise": 0,
+  "min": 1.4,
+  "cut": "cut"
+ },
+ "react": {
+  "why": "a feeling lands: snap zoom on the face",
+  "a": "waist_up",
+  "b": "chest_up",
+  "snap": true,
+  "side": 0,
+  "rise": 0,
+  "min": 1.1,
+  "cut": "cut"
+ },
+ "tension": {
+  "why": "something is about to happen: slow creep, low lens",
+  "a": "waist_up",
+  "b": "chest_up",
+  "side": 10,
+  "rise": -0.3,
+  "min": 2.0,
+  "cut": "cut"
+ },
+ "two": {
+  "why": "a relation between two people: give, block, argue",
+  "a": "wide",
+  "b": "whole_body",
+  "side": 0,
+  "rise": 0,
+  "min": 1.8,
+  "cut": "cut"
+ },
+ "action": {
+  "why": "a body moves: keep all of it in frame",
+  "a": "wide",
+  "b": "wide",
+  "side": 8,
+  "rise": 0,
+  "min": 1.6,
+  "cut": "whip"
+ },
+ "impact": {
+  "why": "the hit, throw or fall everybody waits for",
+  "a": "wide",
+  "b": "whole_body",
+  "side": 0,
+  "rise": -0.2,
+  "min": 2.2,
+  "cut": "flash",
+  "slow": true
+ },
+ "power": {
+  "why": "someone is strong or frightening: look up at them",
+  "a": "whole_body",
+  "b": "waist_up",
+  "side": 12,
+  "rise": -0.7,
+  "min": 1.6,
+  "cut": "cut"
+ },
+ "lonely": {
+  "why": "someone is small or has lost: look down, drift away",
+  "a": "whole_body",
+  "b": "wide",
+  "side": -10,
+  "rise": 1.6,
+  "min": 2.0,
+  "cut": "dip"
+ },
+ "reveal": {
+  "why": "the secret: start close, open up",
+  "a": "chest_up",
+  "b": "whole_body",
+  "side": 0,
+  "rise": 0,
+  "min": 2.2,
+  "cut": "cut"
+ },
+ "triumph": {
+  "why": "joy: travel round them",
+  "a": "whole_body",
+  "b": "whole_body",
+  "side": -24,
+  "to_side": 24,
+  "rise": 0,
+  "min": 2.4,
+  "cut": "flash"
+ },
+ "finale": {
+  "why": "let go of the story: leave them small in their world",
+  "a": "whole_body",
+  "b": "far",
+  "side": 0,
+  "rise": 0.8,
+  "min": 2.6,
+  "cut": "cut"
+ }
+}

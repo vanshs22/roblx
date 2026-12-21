@@ -2,11 +2,13 @@
 name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
-# ITT story studio (notes + projects)
+# ITT story studio
+**Start here: write one story sheet (`STORY_SHEET.md`), then run its 7 steps.** The plan and its limits: `PLAN.md`. Everything below is reference for when you build new props, looks or places.
+
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
-`engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy over `render/src/`.
+`engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy the `.ts` files over `render/src/`, `resolve.mjs` over `render/`, `audio.mjs` over `sound/`.
 Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place needs ~60-90 s; run in background, don't pipe through a short timeout).
 
 ## 0. GATES - nothing is shown to the user until all pass
