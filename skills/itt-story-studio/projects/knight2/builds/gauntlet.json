@@ -1,0 +1,22 @@
+{
+ "about": "hand guard",
+ "ground": false,
+ "parts": [
+  {
+   "name": "fist",
+   "size": [
+    0.38,
+    0.17,
+    0.38
+   ],
+   "at": [
+    0,
+    0.0,
+    0.0
+   ],
+   "colour": "#8e99a9",
+   "look": "metal",
+   "round": 0.4
+  }
+ ]
+}

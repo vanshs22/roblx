@@ -1,0 +1,12 @@
+{
+ "name": "vintage1",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "car",
+   "file": "shots/car.json",
+   "starts_on": "Halt!"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "knight2",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "knight",
+   "file": "shots/knight.json",
+   "starts_on": "Halt!"
+  }
+ ]
+}

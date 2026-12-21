@@ -1,0 +1,61 @@
+{
+ "place": "../places/keep.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "sir",
+   "at": [
+    0,
+    2.2
+   ],
+   "facing": -25,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "determined"
+    ]
+   ]
+  }
+ ],
+ "builds": [],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     1.6,
+     1.4,
+     8.2
+    ],
+    "look": [
+     0,
+     1.05,
+     2.2
+    ],
+    "fov": 30,
+    "focus": "sir"
+   },
+   {
+    "at": "end",
+    "from": [
+     1.4,
+     1.4,
+     8.0
+    ],
+    "look": [
+     0,
+     1.05,
+     2.2
+    ],
+    "fov": 30,
+    "focus": "sir"
+   }
+  ]
+ }
+}

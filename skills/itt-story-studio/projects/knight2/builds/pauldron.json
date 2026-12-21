@@ -1,0 +1,22 @@
+{
+ "about": "rounded shoulder plate with gold rim",
+ "ground": false,
+ "parts": [
+  {
+   "name": "cap",
+   "size": [
+    0.4,
+    0.2,
+    0.44
+   ],
+   "at": [
+    0,
+    0.0,
+    0.0
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "round": 0.4
+  }
+ ]
+}

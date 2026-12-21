@@ -1,0 +1,183 @@
+{
+ "place": "../places/keep.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "sir",
+   "at": [
+    0,
+    3.5
+   ],
+   "facing": 180,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "determined"
+    ]
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "breastplate",
+   "name": "chest",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.42,
+    0.04
+   ]
+  },
+  {
+   "build": "helmet",
+   "name": "helm",
+   "on": "sir.head",
+   "at": [
+    0,
+    0.36,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pl",
+   "on": "sir.arm_left",
+   "at": [
+    0.1,
+    0.22,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pr",
+   "on": "sir.arm_right",
+   "at": [
+    -0.1,
+    0.22,
+    0
+   ]
+  },
+  {
+   "build": "gauntlet",
+   "name": "gl",
+   "on": "sir.arm_left",
+   "at": [
+    0,
+    -0.25,
+    0
+   ]
+  },
+  {
+   "build": "gauntlet",
+   "name": "gr",
+   "on": "sir.arm_right",
+   "at": [
+    0,
+    -0.25,
+    0
+   ]
+  },
+  {
+   "build": "greave",
+   "name": "shl",
+   "on": "sir.leg_left",
+   "at": [
+    0,
+    -0.5,
+    0.03
+   ]
+  },
+  {
+   "build": "greave",
+   "name": "shr",
+   "on": "sir.leg_right",
+   "at": [
+    0,
+    -0.5,
+    0.03
+   ]
+  },
+  {
+   "build": "cape",
+   "name": "cape",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.3,
+    -0.32
+   ]
+  },
+  {
+   "build": "sword",
+   "name": "sword",
+   "on": "sir.hand_right",
+   "at": [
+    0,
+    0.1,
+    0.28
+   ]
+  },
+  {
+   "build": "shield",
+   "name": "shield",
+   "on": "sir.hand_left",
+   "at": [
+    0.12,
+    -0.4,
+    0.28
+   ],
+   "facing": 90
+  },
+  {
+   "build": "tabard",
+   "name": "tab",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.0,
+    0.36
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     -5,
+     1.2,
+     12
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 42,
+    "focus": "sir"
+   },
+   {
+    "at": "end",
+    "from": [
+     -2.5,
+     1.4,
+     9
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 42,
+    "focus": "sir"
+   }
+  ]
+ }
+}

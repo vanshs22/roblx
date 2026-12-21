@@ -1,0 +1,456 @@
+{
+ "about": "Sunlit meadow in front of a stone keep. Dirt road runs from the camera to the castle gate (x -1.6..1.6). Figures stand between x -3 and x 3, z -3 to z 5.",
+ "ambience": "birds",
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    240,
+    240
+   ],
+   "colour": "#5f8a3c"
+  },
+  {
+   "surface": "sand",
+   "size": [
+    3.6,
+    120
+   ],
+   "at": [
+    0,
+    -40
+   ],
+   "lift": 0.012,
+   "colour": "#b59a6a"
+  },
+  {
+   "surface": "rock",
+   "size": [
+    3.0,
+    70
+   ],
+   "at": [
+    0,
+    -34
+   ],
+   "lift": 0.02,
+   "colour": "#9a9486"
+  },
+  {
+   "surface": "paving",
+   "size": [
+    16,
+    12
+   ],
+   "at": [
+    0,
+    -62
+   ],
+   "lift": 0.02,
+   "colour": "#a39b8a"
+  }
+ ],
+ "far": "grass",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -120
+   ]
+  },
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -85
+   ]
+  }
+ ],
+ "things": [
+  {
+   "thing": "castle",
+   "at": [
+    0,
+    -72
+   ],
+   "scale": 1.15
+  },
+  {
+   "thing": "flag",
+   "at": [
+    -9,
+    -58
+   ],
+   "scale": 0.33,
+   "colour": "#a31d2a"
+  },
+  {
+   "thing": "flag",
+   "at": [
+    9,
+    -58
+   ],
+   "scale": 0.33,
+   "colour": "#2a4aa8"
+  },
+  {
+   "thing": "timber_house",
+   "at": [
+    -26,
+    -38
+   ],
+   "turn": 50
+  },
+  {
+   "thing": "timber_house",
+   "at": [
+    24,
+    -44
+   ],
+   "turn": -40,
+   "colour": "#f0d9a8"
+  },
+  {
+   "thing": "pine",
+   "at": [
+    -9,
+    -10
+   ],
+   "repeat": {
+    "count": 6,
+    "step": [
+     -1.1,
+     -6.5
+    ]
+   },
+   "scale": 1.3,
+   "colour": "#3f7a46"
+  },
+  {
+   "thing": "pine",
+   "at": [
+    9,
+    -14
+   ],
+   "repeat": {
+    "count": 6,
+    "step": [
+     1.3,
+     -7.5
+    ]
+   },
+   "scale": 1.5,
+   "colour": "#386f45"
+  },
+  {
+   "thing": "pine",
+   "at": [
+    -18,
+    -8
+   ],
+   "repeat": {
+    "count": 5,
+    "step": [
+     -3,
+     -8
+    ]
+   },
+   "scale": 1.9,
+   "colour": "#3c7a4a"
+  },
+  {
+   "thing": "pine",
+   "at": [
+    19,
+    -9
+   ],
+   "repeat": {
+    "count": 5,
+    "step": [
+     3,
+     -8
+    ]
+   },
+   "scale": 2.0,
+   "colour": "#356d44"
+  },
+  {
+   "thing": "tree",
+   "at": [
+    -6.8,
+    -4
+   ],
+   "scale": 1.5,
+   "colour": "#5b9a3a"
+  },
+  {
+   "thing": "tree",
+   "at": [
+    7.4,
+    -7
+   ],
+   "scale": 1.7,
+   "colour": "#4f8f34"
+  },
+  {
+   "thing": "tree",
+   "at": [
+    -11,
+    3
+   ],
+   "scale": 1.9,
+   "colour": "#5b9a3a"
+  },
+  {
+   "thing": "fence",
+   "at": [
+    -2.5,
+    -3
+   ],
+   "repeat": {
+    "count": 10,
+    "step": [
+     0,
+     -4.2
+    ]
+   },
+   "turn": 90
+  },
+  {
+   "thing": "fence",
+   "at": [
+    2.5,
+    -3
+   ],
+   "repeat": {
+    "count": 10,
+    "step": [
+     0,
+     -4.2
+    ]
+   },
+   "turn": 90
+  },
+  {
+   "thing": "wall_low",
+   "at": [
+    -15,
+    -52
+   ],
+   "repeat": {
+    "count": 4,
+    "step": [
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "thing": "wall_low",
+   "at": [
+    6,
+    -52
+   ],
+   "repeat": {
+    "count": 4,
+    "step": [
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "thing": "lamp_post",
+   "at": [
+    -2.2,
+    -9
+   ]
+  },
+  {
+   "thing": "lamp_post",
+   "at": [
+    2.2,
+    -17
+   ]
+  },
+  {
+   "thing": "sign",
+   "at": [
+    3.2,
+    -1.2
+   ],
+   "turn": -18,
+   "text": "KINGSDALE\n2 MILES"
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    -4.2,
+    -2.4
+   ],
+   "scale": 0.9
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    -4.9,
+    -2.9
+   ],
+   "scale": 0.8
+  },
+  {
+   "thing": "crate",
+   "at": [
+    -4.5,
+    -3.7
+   ],
+   "scale": 0.8
+  },
+  {
+   "thing": "crate",
+   "at": [
+    4.7,
+    -4.4
+   ],
+   "scale": 0.85
+  },
+  {
+   "thing": "rock",
+   "at": [
+    5.2,
+    0.2
+   ],
+   "size": [
+    0.8,
+    0,
+    0
+   ]
+  },
+  {
+   "thing": "rock",
+   "at": [
+    -5.4,
+    1.4
+   ],
+   "size": [
+    0.6,
+    0,
+    0
+   ]
+  },
+  {
+   "thing": "log",
+   "at": [
+    4.4,
+    2.6
+   ],
+   "turn": 20,
+   "size": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "thing": "bush",
+   "at": [
+    -3.8,
+    1.2
+   ],
+   "colour": "#3a7036"
+  },
+  {
+   "thing": "bush",
+   "at": [
+    4.2,
+    -2
+   ],
+   "colour": "#427a3a"
+  },
+  {
+   "thing": "mushroom",
+   "at": [
+    3.6,
+    2.2
+   ],
+   "repeat": {
+    "count": 3,
+    "step": [
+     0.3,
+     -0.2
+    ]
+   }
+  },
+  {
+   "thing": "banner",
+   "at": [
+    -1.9,
+    -24
+   ],
+   "scale": 0.8,
+   "colour": "#a31d2a"
+  },
+  {
+   "thing": "bunting",
+   "at": [
+    0,
+    4,
+    -30
+   ],
+   "scale": 1.2
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "tufts",
+   "count": 3200,
+   "area": [
+    -14,
+    -30,
+    14,
+    8
+   ]
+  },
+  {
+   "kind": "flowers",
+   "count": 420,
+   "area": [
+    -12,
+    -26,
+    12,
+    7
+   ]
+  },
+  {
+   "kind": "gravel",
+   "count": 500,
+   "area": [
+    -1.7,
+    -30,
+    1.7,
+    8
+   ]
+  },
+  {
+   "kind": "pebbles",
+   "count": 160,
+   "area": [
+    -2.2,
+    -24,
+    2.2,
+    6
+   ]
+  },
+  {
+   "kind": "leaves",
+   "count": 90,
+   "area": [
+    -6,
+    -8,
+    6,
+    6
+   ]
+  }
+ ]
+}

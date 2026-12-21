@@ -1,0 +1,87 @@
+{
+ "about": "open-face sallet helm, brow band, nose bar, cheek plates, neck guard, plume",
+ "ground": false,
+ "parts": [
+  {
+   "name": "skull",
+   "size": [
+    0.47,
+    0.22,
+    0.46
+   ],
+   "at": [
+    0,
+    0.13,
+    -0.01
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "round": 0.3
+  },
+  {
+   "name": "nose",
+   "size": [
+    0.04,
+    0.16,
+    0.03
+   ],
+   "at": [
+    0,
+    -0.04,
+    0.225
+   ],
+   "colour": "#8e99a9",
+   "look": "metal"
+  },
+  {
+   "name": "cheek",
+   "size": [
+    0.04,
+    0.22,
+    0.24
+   ],
+   "at": [
+    0.235,
+    -0.04,
+    0.02
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "pair": true,
+   "round": 0.3
+  },
+  {
+   "name": "neckguard",
+   "size": [
+    0.47,
+    0.2,
+    0.06
+   ],
+   "at": [
+    0,
+    -0.02,
+    -0.23
+   ],
+   "colour": "#8e99a9",
+   "look": "metal",
+   "round": 0.3
+  },
+  {
+   "name": "plume",
+   "size": [
+    0.06,
+    0.16,
+    0.3
+   ],
+   "at": [
+    0,
+    0.22,
+    -0.08
+   ],
+   "colour": "#a82424",
+   "look": "cloth",
+   "kind": "loose",
+   "round": 0.4
+  }
+ ]
+}

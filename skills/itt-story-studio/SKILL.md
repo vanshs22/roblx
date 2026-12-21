@@ -1,0 +1,28 @@
+---
+name: itt-story-studio
+description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
+---
+# ITT story studio (notes + projects)
+
+Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
+in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+`engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy over `render/src/`.
+Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place needs ~60-90 s; run in background, don't pipe through a short timeout).
+
+## 1. Read the story first (before any JSON)
+Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md`.
+
+## 2. Worn builds - hard-won rules
+- Part `at` inside a build is BUILD space; do NOT use `on` between parts of one build (children landed far off). One flat parts list, `"ground": false`.
+- Figure units: stud 0.33 m. Torso 0.66x0.66x0.33, arm/leg 0.33 wide x 0.66 long, head ~0.44x0.48. Body origin = hips, head origin = neck (top of head = +0.48).
+- Worn offsets that work: chest `sir.body [0,0.36,0.03]`; helm `sir.head [0,0.24,0]`; pauldron `arm_* [+-0.04,0.28,0]`; cape `body [0,0.68,0]`; sword `hand_right [0,0,0.02]` (blade tilted ~28 deg baked into parts); shield `arm_left [0.3,-0.12,0.12]` facing -30.
+- Thin wide gold "trim" parts read as floating planks. Colour the big part instead.
+- Long steel-grey `knit` sleeves = chain mail; hair is hidden by the helm.
+- Camera: figure ~2 m, so fov 30-36 needs the camera 8-10 m back; at 3 m you only see a belt.
+
+## 3. Background planning (what to show where)
+Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreground scatter: tufts 4-5k, flowers 600, pebbles, leaves, mushrooms, logs, stumps; (3) acting zone kept clear (x +-2.5, z -2..4); (4) mid: bushes, rocks, trunks - nothing bigger than ~1.5x within 6 m of the hero, or the canopy swallows the sky; (5) back: pines/trees 1.5-2x bigger and bluer (`#4a8880`) with distance; (6) hills backdrop at z -110; (7) sky: `morning` for readable green, `golden` for low long shadows (dark under canopy - keep trees away from the hero). One light direction, one time of day per shot.
+`generators/scenes.py` builds `deepwood` (seeded random layout) and the 1920s car; `generators/knight.py` the armour.
+
+## Not verified
+Only stills were rendered (no video, no audio). Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.

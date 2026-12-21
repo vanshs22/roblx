@@ -1,0 +1,22 @@
+{
+ "about": "shin guard + boot cuff",
+ "ground": false,
+ "parts": [
+  {
+   "name": "shin",
+   "size": [
+    0.38,
+    0.34,
+    0.4
+   ],
+   "at": [
+    0,
+    0.0,
+    0.015
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "round": 0.3
+  }
+ ]
+}

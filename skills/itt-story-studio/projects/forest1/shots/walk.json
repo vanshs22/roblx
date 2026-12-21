@@ -1,0 +1,71 @@
+{
+ "place": "../places/deepwood.json",
+ "time": "morning",
+ "figures": [
+  {
+   "who": "finn",
+   "at": [
+    0.2,
+    1.0
+   ],
+   "facing": -8,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "happy"
+    ]
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "dog",
+   "name": "rex",
+   "at": [
+    1.4,
+    1.6
+   ],
+   "facing": -30
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     -1.2,
+     1.0,
+     9.5
+    ],
+    "look": [
+     0.2,
+     1.1,
+     1.0
+    ],
+    "fov": 36,
+    "focus": "finn"
+   },
+   {
+    "at": "end",
+    "from": [
+     -0.6,
+     1.15,
+     7.6
+    ],
+    "look": [
+     0.2,
+     1.15,
+     1.0
+    ],
+    "fov": 34,
+    "focus": "finn"
+   }
+  ]
+ }
+}

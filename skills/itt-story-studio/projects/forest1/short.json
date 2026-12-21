@@ -1,0 +1,12 @@
+{
+ "name": "forest1",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "walk",
+   "file": "shots/walk.json",
+   "starts_on": "Halt!"
+  }
+ ]
+}

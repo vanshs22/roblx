@@ -1,0 +1,47 @@
+{
+ "arthur": {
+  "skin": "#e2b48c",
+  "hair": {
+   "style": "swept",
+   "colour": "#2b2118"
+  },
+  "top": {
+   "kind": "blazer",
+   "colour": "#6b5a46",
+   "trim": "#efe6d0"
+  },
+  "legs": {
+   "kind": "trousers",
+   "colour": "#4a4036"
+  },
+  "feet": {
+   "kind": "boots",
+   "colour": "#2a1d14",
+   "trim": "#1a120c",
+   "size": 1.0
+  },
+  "eyes": "bold"
+ },
+ "ivy": {
+  "skin": "#f1c9a5",
+  "hair": {
+   "style": "bun",
+   "colour": "#4a2a18"
+  },
+  "top": {
+   "kind": "knit",
+   "colour": "#e9dcc3"
+  },
+  "legs": {
+   "kind": "skirt",
+   "colour": "#7b3b52"
+  },
+  "feet": {
+   "kind": "boots",
+   "colour": "#3b2a1c",
+   "trim": "#2a1d14",
+   "size": 1.0
+  },
+  "eyes": "big"
+ }
+}

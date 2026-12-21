@@ -1,0 +1,133 @@
+{
+ "place": "../places/keep.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "sir",
+   "at": [
+    0,
+    2.2
+   ],
+   "facing": -14,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "determined"
+    ]
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "breastplate",
+   "name": "chest",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.36,
+    0.03
+   ]
+  },
+  {
+   "build": "helmet",
+   "name": "helm",
+   "on": "sir.head",
+   "at": [
+    0,
+    0.24,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pl",
+   "on": "sir.arm_left",
+   "at": [
+    0.04,
+    0.28,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pr",
+   "on": "sir.arm_right",
+   "at": [
+    -0.04,
+    0.28,
+    0
+   ]
+  },
+  {
+   "build": "cape",
+   "name": "cape",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.68,
+    0
+   ]
+  },
+  {
+   "build": "sword",
+   "name": "sword",
+   "on": "sir.hand_right",
+   "at": [
+    0,
+    0,
+    0.02
+   ]
+  },
+  {
+   "build": "shield",
+   "name": "shield",
+   "on": "sir.arm_left",
+   "at": [
+    0.3,
+    -0.12,
+    0.12
+   ],
+   "facing": -30
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     1.8,
+     1.2,
+     9.6
+    ],
+    "look": [
+     0,
+     1.0,
+     2.2
+    ],
+    "fov": 32,
+    "focus": "sir"
+   },
+   {
+    "at": "end",
+    "from": [
+     1.4,
+     1.25,
+     9.0
+    ],
+    "look": [
+     0,
+     1.05,
+     2.2
+    ],
+    "fov": 30,
+    "focus": "sir"
+   }
+  ]
+ }
+}

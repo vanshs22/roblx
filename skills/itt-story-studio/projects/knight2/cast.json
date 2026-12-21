@@ -1,0 +1,42 @@
+{
+ "sir": {
+  "skin": "#d9a77f",
+  "hair": {
+   "style": "buzz",
+   "colour": "#3a2a1e"
+  },
+  "top": {
+   "kind": "knit",
+   "colour": "#7d8794"
+  },
+  "legs": {
+   "kind": "trousers",
+   "colour": "#2b3350"
+  },
+  "feet": {
+   "kind": "boots",
+   "colour": "#3b2a1c",
+   "trim": "#2a1d14",
+   "size": 1.0
+  },
+  "eyes": "sharp"
+ },
+ "finn": {
+  "skin": "#f1c9a5",
+  "hair": {
+   "style": "mop",
+   "colour": "#c4571f"
+  },
+  "top": {
+   "kind": "hoodie",
+   "colour": "#2f7fd0",
+   "trim": "#fff3cf"
+  },
+  "legs": {
+   "kind": "jeans",
+   "colour": "#2f4f86"
+  },
+  "shoes": "#f4f2ec",
+  "eyes": "sharp"
+ }
+}

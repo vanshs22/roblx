@@ -1,0 +1,68 @@
+{
+ "about": "heater shield, blue field gold cross, steel rim",
+ "ground": false,
+ "parts": [
+  {
+   "name": "face",
+   "size": [
+    0.06,
+    0.58,
+    0.44
+   ],
+   "at": [
+    0,
+    0.0,
+    0.0
+   ],
+   "colour": "#23459a",
+   "look": "cloth",
+   "round": 0.25
+  },
+  {
+   "name": "boss",
+   "size": [
+    0.1,
+    0.12,
+    0.12
+   ],
+   "at": [
+    0.05,
+    0.05,
+    0.0
+   ],
+   "colour": "#d9a521",
+   "look": "metal",
+   "shape": "ball"
+  },
+  {
+   "name": "bar_v",
+   "size": [
+    0.012,
+    0.5,
+    0.08
+   ],
+   "at": [
+    0.035,
+    0.0,
+    0.0
+   ],
+   "colour": "#d9a521",
+   "look": "cloth"
+  },
+  {
+   "name": "bar_h",
+   "size": [
+    0.012,
+    0.08,
+    0.36
+   ],
+   "at": [
+    0.035,
+    0.08,
+    0.0
+   ],
+   "colour": "#d9a521",
+   "look": "cloth"
+  }
+ ]
+}

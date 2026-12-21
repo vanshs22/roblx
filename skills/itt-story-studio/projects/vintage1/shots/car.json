@@ -1,0 +1,111 @@
+{
+ "place": "../places/town.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "arthur",
+   "at": [
+    -1.5,
+    1.6
+   ],
+   "facing": 35,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "smug"
+    ]
+   ]
+  },
+  {
+   "who": "ivy",
+   "at": [
+    1.5,
+    1.8
+   ],
+   "facing": -30,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "happy"
+    ]
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "tourer",
+   "name": "car",
+   "at": [
+    0.0,
+    -1.8
+   ],
+   "facing": 62
+  },
+  {
+   "build": "bowler",
+   "name": "hat",
+   "on": "arthur.head",
+   "at": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  {
+   "build": "cloche",
+   "name": "cl",
+   "on": "ivy.head",
+   "at": [
+    0,
+    0.4,
+    0
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     0.6,
+     1.5,
+     14.5
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 38,
+    "focus": "arthur"
+   },
+   {
+    "at": "end",
+    "from": [
+     -0.4,
+     1.4,
+     12.5
+    ],
+    "look": [
+     0,
+     1.2,
+     0
+    ],
+    "fov": 36,
+    "focus": "arthur"
+   }
+  ]
+ }
+}

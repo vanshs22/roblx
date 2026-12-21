@@ -1,0 +1,388 @@
+{
+ "about": "1920s open tourer: green body, black fenders, tan roof, wooden wheels",
+ "parts": [
+  {
+   "name": "chassis",
+   "size": [
+    1.1,
+    0.22,
+    3.3
+   ],
+   "at": [
+    0,
+    0.55,
+    0
+   ],
+   "colour": "#15171a",
+   "look": "metal"
+  },
+  {
+   "name": "hood",
+   "size": [
+    0.95,
+    0.62,
+    1.15
+   ],
+   "at": [
+    0,
+    0.98,
+    1.05
+   ],
+   "colour": "#1f4d3c",
+   "look": "metal",
+   "round": 0.25
+  },
+  {
+   "name": "grille",
+   "size": [
+    0.8,
+    0.7,
+    0.07
+   ],
+   "at": [
+    0,
+    0.98,
+    1.66
+   ],
+   "colour": "#d9a521",
+   "look": "metal"
+  },
+  {
+   "name": "cabin",
+   "size": [
+    1.45,
+    0.72,
+    1.75
+   ],
+   "at": [
+    0,
+    0.99,
+    -0.55
+   ],
+   "colour": "#1f4d3c",
+   "look": "metal",
+   "round": 0.18
+  },
+  {
+   "name": "seat",
+   "size": [
+    1.2,
+    0.2,
+    1.3
+   ],
+   "at": [
+    0,
+    1.4,
+    -0.65
+   ],
+   "colour": "#7a2b22",
+   "look": "cloth"
+  },
+  {
+   "name": "seatback",
+   "size": [
+    1.2,
+    0.55,
+    0.14
+   ],
+   "at": [
+    0,
+    1.7,
+    -1.25
+   ],
+   "colour": "#7a2b22",
+   "look": "cloth"
+  },
+  {
+   "name": "dash",
+   "size": [
+    1.3,
+    0.3,
+    0.12
+   ],
+   "at": [
+    0,
+    1.45,
+    0.38
+   ],
+   "colour": "#1f4d3c",
+   "look": "metal"
+  },
+  {
+   "name": "screen",
+   "size": [
+    1.35,
+    0.55,
+    0.04
+   ],
+   "at": [
+    0,
+    1.82,
+    0.4
+   ],
+   "colour": "#bcd6e0",
+   "look": "glass",
+   "turn": [
+    -14,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "post",
+   "size": [
+    0.05,
+    0.7,
+    0.05
+   ],
+   "at": [
+    0.62,
+    2.0,
+    0.36
+   ],
+   "colour": "#15171a",
+   "look": "metal",
+   "pair": true
+  },
+  {
+   "name": "rear_post",
+   "size": [
+    0.05,
+    0.9,
+    0.05
+   ],
+   "at": [
+    0.66,
+    2.0,
+    -1.38
+   ],
+   "colour": "#15171a",
+   "look": "metal",
+   "pair": true
+  },
+  {
+   "name": "roof",
+   "size": [
+    1.5,
+    0.08,
+    1.9
+   ],
+   "at": [
+    0,
+    2.46,
+    -0.5
+   ],
+   "colour": "#c9b68a",
+   "look": "cloth",
+   "round": 0.5
+  },
+  {
+   "name": "wheel_f",
+   "size": [
+    0.16,
+    0.86,
+    0.86
+   ],
+   "at": [
+    0.8,
+    0.43,
+    1.05
+   ],
+   "colour": "#e8dfc8",
+   "look": "wood",
+   "kind": "wheel",
+   "shape": "wheel",
+   "pair": true
+  },
+  {
+   "name": "wheel_r",
+   "size": [
+    0.16,
+    0.86,
+    0.86
+   ],
+   "at": [
+    0.8,
+    0.43,
+    -1.05
+   ],
+   "colour": "#e8dfc8",
+   "look": "wood",
+   "kind": "wheel",
+   "shape": "wheel",
+   "pair": true
+  },
+  {
+   "name": "tyre_f",
+   "size": [
+    0.2,
+    0.98,
+    0.98
+   ],
+   "at": [
+    0.8,
+    0.43,
+    1.05
+   ],
+   "colour": "#111111",
+   "look": "plain",
+   "kind": "wheel",
+   "shape": "wheel",
+   "pair": true
+  },
+  {
+   "name": "tyre_r",
+   "size": [
+    0.2,
+    0.98,
+    0.98
+   ],
+   "at": [
+    0.8,
+    0.43,
+    -1.05
+   ],
+   "colour": "#111111",
+   "look": "plain",
+   "kind": "wheel",
+   "shape": "wheel",
+   "pair": true
+  },
+  {
+   "name": "hub",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "at": [
+    0.86,
+    0.43,
+    1.05
+   ],
+   "colour": "#d9a521",
+   "look": "metal",
+   "shape": "ball",
+   "pair": true
+  },
+  {
+   "name": "fender_f",
+   "size": [
+    0.3,
+    0.07,
+    0.9
+   ],
+   "at": [
+    0.82,
+    0.98,
+    1.05
+   ],
+   "colour": "#15171a",
+   "look": "metal",
+   "pair": true,
+   "round": 0.4
+  },
+  {
+   "name": "fender_r",
+   "size": [
+    0.3,
+    0.07,
+    0.9
+   ],
+   "at": [
+    0.82,
+    0.98,
+    -1.05
+   ],
+   "colour": "#15171a",
+   "look": "metal",
+   "pair": true,
+   "round": 0.4
+  },
+  {
+   "name": "step",
+   "size": [
+    0.28,
+    0.05,
+    1.3
+   ],
+   "at": [
+    0.88,
+    0.66,
+    0.0
+   ],
+   "colour": "#15171a",
+   "look": "metal",
+   "pair": true
+  },
+  {
+   "name": "lamp",
+   "size": [
+    0.24,
+    0.24,
+    0.24
+   ],
+   "at": [
+    0.5,
+    1.5,
+    1.45
+   ],
+   "colour": "#d9a521",
+   "look": "glow",
+   "shape": "ball",
+   "pair": true
+  },
+  {
+   "name": "horn",
+   "size": [
+    0.14,
+    0.14,
+    0.3
+   ],
+   "at": [
+    -0.5,
+    1.5,
+    0.35
+   ],
+   "colour": "#d9a521",
+   "look": "metal",
+   "shape": "cone",
+   "turn": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "spare",
+   "size": [
+    0.2,
+    0.7,
+    0.7
+   ],
+   "at": [
+    0,
+    0.9,
+    -1.78
+   ],
+   "colour": "#111111",
+   "look": "plain",
+   "shape": "wheel"
+  },
+  {
+   "name": "plate",
+   "size": [
+    0.4,
+    0.14,
+    0.03
+   ],
+   "at": [
+    0,
+    0.55,
+    -1.7
+   ],
+   "colour": "#f2f0e6",
+   "look": "plain"
+  }
+ ]
+}
