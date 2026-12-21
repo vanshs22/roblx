@@ -1,0 +1,88 @@
+{
+ "place": "../places/town.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "finn",
+   "at": [
+    -0.8,
+    1
+   ],
+   "facing": 35,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "who": "arthur",
+   "at": [
+    0.8,
+    1
+   ],
+   "facing": -35,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "smug"
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     0,
+     1.5,
+     7.2
+    ],
+    "look": [
+     0,
+     1.2,
+     1
+    ],
+    "fov": 30,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   },
+   {
+    "at": "end",
+    "from": [
+     0,
+     1.5,
+     7.2
+    ],
+    "look": [
+     0,
+     1.2,
+     1
+    ],
+    "fov": 30,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   }
+  ]
+ }
+}

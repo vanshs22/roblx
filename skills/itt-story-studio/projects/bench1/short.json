@@ -1,0 +1,87 @@
+{
+ "name": "bench1",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "full_body",
+   "file": "shots/full_body.json",
+   "starts_on": "One"
+  },
+  {
+   "name": "face",
+   "file": "shots/face.json",
+   "starts_on": "Two"
+  },
+  {
+   "name": "hair",
+   "file": "shots/hair.json",
+   "starts_on": "Three"
+  },
+  {
+   "name": "clothing",
+   "file": "shots/clothing.json",
+   "starts_on": "Four"
+  },
+  {
+   "name": "side",
+   "file": "shots/side.json",
+   "starts_on": "Five"
+  },
+  {
+   "name": "rear",
+   "file": "shots/rear.json",
+   "starts_on": "Six"
+  },
+  {
+   "name": "talk",
+   "file": "shots/talk.json",
+   "starts_on": "Seven"
+  },
+  {
+   "name": "walk",
+   "file": "shots/walk.json",
+   "starts_on": "Eight"
+  },
+  {
+   "name": "run",
+   "file": "shots/run.json",
+   "starts_on": "Nine"
+  },
+  {
+   "name": "interaction",
+   "file": "shots/interaction.json",
+   "starts_on": "Ten"
+  },
+  {
+   "name": "action",
+   "file": "shots/action.json",
+   "starts_on": "Eleven"
+  },
+  {
+   "name": "urban_wide",
+   "file": "shots/urban_wide.json",
+   "starts_on": "Twelve"
+  },
+  {
+   "name": "env_close",
+   "file": "shots/env_close.json",
+   "starts_on": "Thirteen"
+  },
+  {
+   "name": "night",
+   "file": "shots/night.json",
+   "starts_on": "Fourteen"
+  },
+  {
+   "name": "golden",
+   "file": "shots/golden.json",
+   "starts_on": "Fifteen"
+  },
+  {
+   "name": "interior",
+   "file": "shots/interior.json",
+   "starts_on": "Sixteen"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "place": "../places/town.json",
+ "time": "noon",
+ "figures": [
+  {
+   "who": "finn",
+   "at": [
+    -0.8,
+    1
+   ],
+   "facing": 30,
+   "moves": [
+    {
+     "at": 0,
+     "move": "sit"
+    },
+    {
+     "at": 0.6,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "worried"
+    ]
+   ]
+  },
+  {
+   "who": "arthur",
+   "at": [
+    1.0,
+    1
+   ],
+   "facing": -35,
+   "moves": [
+    {
+     "at": 0.2,
+     "move": "walk",
+     "to": [
+      0.75,
+      1.1
+     ],
+     "facing": -35
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "worried"
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     -2.6,
+     1.6,
+     8.4
+    ],
+    "look": [
+     -0.5,
+     0.9,
+     1
+    ],
+    "fov": 40,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   },
+   {
+    "at": "end",
+    "from": [
+     -2.6,
+     1.6,
+     8.4
+    ],
+    "look": [
+     -0.5,
+     0.9,
+     1
+    ],
+    "fov": 40,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   }
+  ]
+ },
+ "builds": [
+  {
+   "build": "parcel",
+   "name": "parcel",
+   "at": [
+    -1.6,
+    2.0
+   ]
+  }
+ ]
+}

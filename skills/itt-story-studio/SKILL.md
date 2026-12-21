@@ -42,5 +42,15 @@ Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreg
 - `tools/fit_sheet.py`: 4-angle fit shots. `generators/props.py`: cart, haystack, chest, torch, milestone (only cart/haystack/milestone seen in a render so far; chest and torch not looked at).
 - Gate results this round: car side view = round wooden wheels (pass); knight front/side/back = helm, cloak, shield, sword in a steel fist (pass); shot 4 of road1 (dog low, camera 3.5 m away) FAILS framing - dog fills the frame, kid cut off.
 
+## Checkers (use these, not your eye alone)
+- `tools/scout.mjs <engine>/render <project>`: seconds, no render. Engine validation (bad face/move/colour/field) + build lint (square wheels, `on` inside worn builds). `--selftest`.
+- `tools/gate.py <engine>/render <project> <name> [--stills ...|--draft]`: renders, then exits 1 on the engine's own fault list. Never show a blocked render. `--selftest`.
+- After a gate pass still LOOK: it cannot see dark faces in backlight, a back turned to camera, or a prop out of frame that no camera `include`s.
+- Every camera key needs `include` + `focus`, or the framing check has nothing to check.
+- Light: `golden` in `old_town` backlights faces; use `noon`. Explicit cameras (fov 24) for close faces; engine `face` framing cuts big heads.
+- `throw` only poses the arm; the object does not fly. Cut to a shot where a build does `fly`.
+- `generators/phases.py <engine>`: interaction film (`film1`, storyboard in `projects/film1`) and 16-test benchmark (`bench1`, report `docs/VISUAL_BENCHMARK_REPORT.md`).
+- Off Windows copy `engine_patches/audio.mjs` over `sound/audio.mjs` (system ffmpeg), otherwise video has no sound and no checks.
+
 ## Not verified
-Only stills were rendered (no video, no audio). Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.
+Video has effects only, no voice (voice needs Windows speech). Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.

@@ -1,0 +1,101 @@
+{
+ "place": "../places/town.json",
+ "time": "noon",
+ "figures": [
+  {
+   "who": "finn",
+   "at": [
+    -1.0,
+    1
+   ],
+   "facing": 60,
+   "moves": [
+    {
+     "at": 0.5,
+     "move": "crouch"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "surprised"
+    ]
+   ]
+  },
+  {
+   "who": "arthur",
+   "at": [
+    1.1,
+    1
+   ],
+   "facing": -60,
+   "moves": [
+    {
+     "at": 0.2,
+     "move": "throw",
+     "target": [
+      -1.0,
+      1.7,
+      1
+     ]
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "angry"
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     3.2,
+     0.8,
+     7.2
+    ],
+    "look": [
+     0,
+     1.2,
+     1
+    ],
+    "fov": 36,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   },
+   {
+    "at": "end",
+    "from": [
+     3.2,
+     0.8,
+     7.2
+    ],
+    "look": [
+     0,
+     1.2,
+     1
+    ],
+    "fov": 36,
+    "include": [
+     "finn",
+     "arthur"
+    ],
+    "focus": "finn"
+   }
+  ]
+ },
+ "things": [
+  {
+   "thing": "gift",
+   "name": "gift",
+   "held_by": "arthur",
+   "hand": "right"
+  }
+ ]
+}

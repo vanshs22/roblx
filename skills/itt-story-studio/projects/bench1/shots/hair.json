@@ -1,0 +1,66 @@
+{
+ "place": "../places/town.json",
+ "time": "noon",
+ "figures": [
+  {
+   "who": "finn",
+   "at": [
+    0,
+    1
+   ],
+   "facing": 40,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "smile"
+    ]
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     0,
+     1.9,
+     4.6
+    ],
+    "look": [
+     0,
+     1.4,
+     1
+    ],
+    "fov": 24,
+    "include": [
+     "finn"
+    ],
+    "focus": "finn"
+   },
+   {
+    "at": "end",
+    "from": [
+     0,
+     1.9,
+     4.6
+    ],
+    "look": [
+     0,
+     1.4,
+     1
+    ],
+    "fov": 24,
+    "include": [
+     "finn"
+    ],
+    "focus": "finn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "name": "film1",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "handoff",
+   "file": "shots/handoff.json",
+   "starts_on": "Here"
+  },
+  {
+   "name": "confront",
+   "file": "shots/confront.json",
+   "starts_on": "How"
+  },
+  {
+   "name": "dodge",
+   "file": "shots/dodge.json",
+   "starts_on": "Catch!"
+  },
+  {
+   "name": "flight",
+   "file": "shots/flight.json",
+   "starts_on": "Duck!"
+  },
+  {
+   "name": "fall",
+   "file": "shots/fall.json",
+   "starts_on": "Oh!"
+  },
+  {
+   "name": "recover",
+   "file": "shots/recover.json",
+   "starts_on": "Sorry."
+  }
+ ]
+}

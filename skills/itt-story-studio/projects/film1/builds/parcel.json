@@ -1,0 +1,1 @@
+{"about": "red parcel with a gold ribbon", "parts": [{"name": "box", "size": [0.34, 0.3, 0.34], "at": [0, 0.15, 0], "colour": "#b52b2b", "look": "cloth"}, {"name": "band", "size": [0.36, 0.31, 0.07], "at": [0, 0.15, 0], "colour": "#e2b33c", "look": "cloth"}, {"name": "bow", "size": [0.16, 0.08, 0.16], "at": [0, 0.34, 0], "colour": "#e2b33c", "look": "cloth"}]}
