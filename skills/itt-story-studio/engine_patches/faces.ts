@@ -19,6 +19,7 @@ export type FaceStyle = {
 export type FaceArea = {w: number; h: number};
 
 const INK = '#151413';
+const RED = '#9e2028';
 const PX = 900;
 
 type Lid = {close: number; tilt?: number; weight?: number; bow?: number};
@@ -173,7 +174,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.3, top + ht * 0.95],
 			[x - w * 0.4, top + ht],
 			[x - w * 0.9, top + ht * 0.5],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.07, w * 1.45, ht * 0.2, 6);
 		h.tongue(x - w * 0.05, top + ht * 0.8, w * 0.95, ht * 0.28);
 	},
@@ -192,7 +193,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.1, top + ht],
 			[x - w * 0.6, top + ht * 0.86],
 			[x - w * 0.95, top + ht * 0.38],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.08, w * 1.4, ht * 0.62, 6);
 	},
 	shock: (h) => {
@@ -212,7 +213,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.5, top + ht],
 			[x - w * 0.48, top + ht * 1.01],
 			[x - w, top + ht * 0.56],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.07, w * 1.15, ht * 0.15, 3);
 		h.tongue(x, top + ht * 0.88, w * 0.9, ht * 0.2);
 	},
@@ -223,7 +224,7 @@ const FACES: Record<string, Drawing> = {
 		brow(h, 1, 1.95, -0.35, 1.1);
 		const [x, y] = h.m;
 		h.pen.save();
-		ring(h.pen, x + h.jitter(2), y + h.w * 0.15, h.w * 0.3, h.w * 0.42, h.l, h.t * 1.1, INK, '#2b1416', 0.04, 7);
+		ring(h.pen, x + h.jitter(2), y + h.w * 0.15, h.w * 0.3, h.w * 0.42, h.l, h.t * 1.1, INK, '#9e2028', 0.04, 7);
 		h.pen.restore();
 	},
 	sing: (h) => {
@@ -242,7 +243,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.85, top + ht * 0.68],
 			[x, top + ht],
 			[x - w * 0.85, top + ht * 0.7],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.07, w * 1.1, ht * 0.15, 4);
 		h.tongue(x, top + ht * 0.83, w * 1.1, ht * 0.26);
 	},
@@ -280,7 +281,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.45, top + ht],
 			[x - w * 0.5, top + ht * 1.02],
 			[x - w * 0.95, top + ht * 0.62],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.08, w * 1.4, ht * 0.2, 4);
 		h.tongue(x, top + ht * 0.85, w * 0.95, ht * 0.25);
 	},
@@ -300,7 +301,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.85, top + ht * 0.95],
 			[x, top + ht * 0.75],
 			[x - w * 0.85, top + ht * 0.95],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.2, w * 1.25, ht * 0.32, 5);
 	},
 	annoyed: (h) => {
@@ -338,7 +339,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w * 0.75, top + ht * 0.68],
 			[x, top + ht * 0.92],
 			[x - w * 0.7, top + ht * 0.66],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.12, w * 1.4, ht * 0.26, 5);
 		h.fill(
 			[
@@ -431,7 +432,7 @@ const FACES: Record<string, Drawing> = {
 			h.curve([x - r * 0.9, y + r * 0.6], [x, y + r * 0.9], [x + r * 0.85, y + r * 0.6], h.l * 0.7, 0.6);
 		}
 		const [x, y] = h.m;
-		ring(h.pen, x + h.w * 0.15, y + h.w * 0.1, h.w * 0.22, h.w * 0.26, h.l, h.t, INK, '#2b1416', 0.04, 8);
+		ring(h.pen, x + h.w * 0.15, y + h.w * 0.1, h.w * 0.22, h.w * 0.26, h.l, h.t, INK, '#9e2028', 0.04, 8);
 	},
 	thinking: (h) => {
 		h.ring(-1, {pupil: [0.4, 0.55]});
@@ -526,7 +527,7 @@ const FACES: Record<string, Drawing> = {
 			[x + w, top + ht * 0.65],
 			[x + w * 0.4, top + ht],
 			[x - w * 0.4, top + ht * 0.98],
-		]);
+		], RED);
 		h.teeth(x, top + ht * 0.1, w * 1.1, ht * 0.28, 4);
 	},
 	blink: (h) => {
@@ -554,7 +555,7 @@ export type DrawnPart =
 	| {line: [number, number, number, number, number, number]; thick?: number}
 	| {shape: Point[]; fill?: string};
 
-const FILLS: Record<string, string> = {ink: INK, white: '#ffffff', teeth: '#f7f7f5', tongue: '#e48e9c', tear: '#8fd0f2', mouth: '#2b1416'};
+const FILLS: Record<string, string> = {ink: INK, white: '#ffffff', teeth: '#f7f7f5', tongue: '#e48e9c', tear: '#8fd0f2', mouth: '#9e2028'};
 
 export const addFaces = (extra: Record<string, DrawnPart[]>) => {
 	for (const [name, parts] of Object.entries(extra)) {
@@ -591,7 +592,7 @@ const MOUTHS: Record<string, Drawing> = {
 			[x + w, y - ht * 0.42],
 			[x + w * 0.7, y + ht * 0.55],
 			[x - w * 0.72, y + ht * 0.55],
-		]);
+		], RED);
 		h.teeth(x, y - ht * 0.32, w * 1.3, ht * 0.75, 5);
 	},
 	C: (h) => {
@@ -605,7 +606,7 @@ const MOUTHS: Record<string, Drawing> = {
 			[x + w * 0.65, y + ht * 0.55],
 			[x, y + ht * 0.68],
 			[x - w * 0.65, y + ht * 0.52],
-		]);
+		], RED);
 		h.teeth(x, y - ht * 0.3, w * 1.1, ht * 0.22, 4);
 	},
 	D: (h) => {
@@ -619,17 +620,17 @@ const MOUTHS: Record<string, Drawing> = {
 			[x + w * 0.7, y + ht * 0.4],
 			[x, y + ht * 0.65],
 			[x - w * 0.7, y + ht * 0.42],
-		]);
+		], RED);
 		h.teeth(x, y - ht * 0.3, w * 1.2, ht * 0.16, 4);
 		h.tongue(x, y + ht * 0.45, w * 0.9, ht * 0.3);
 	},
 	E: (h) => {
 		const [x, y] = h.m;
-		ring(h.pen, x, y + h.w * 0.1, h.w * 0.42, h.w * 0.55, h.l, h.t * 1.1, INK, '#2b1416', 0.03, 5);
+		ring(h.pen, x, y + h.w * 0.1, h.w * 0.42, h.w * 0.55, h.l, h.t * 1.1, INK, '#9e2028', 0.03, 5);
 	},
 	F: (h) => {
 		const [x, y] = h.m;
-		ring(h.pen, x, y + h.w * 0.05, h.w * 0.2, h.w * 0.24, h.l, h.t * 1.25, INK, '#2b1416', 0.05, 6);
+		ring(h.pen, x, y + h.w * 0.05, h.w * 0.2, h.w * 0.24, h.l, h.t * 1.25, INK, '#9e2028', 0.05, 6);
 	},
 };
 
@@ -727,7 +728,13 @@ const handFor = (pen: Pen, style: FaceStyle, at: (p: Point) => Point, s: (v: num
 		},
 		curve: (a, b, c, width = hand.t, taper = 0.6) => stroke(pen, a, b, c, width * (1 + jitter(0.08)), taper, INK),
 		path: (points, width = hand.t, taper = 0.6) => taperedPath(pen, points, width, taper, INK),
-		fill: (points, colour = INK) => blob(pen, points, colour),
+		fill: (points, colour = INK) => {
+			if (colour !== RED) return blob(pen, points, colour);
+			const cx = points.reduce((sum, p) => sum + p[0], 0) / points.length;
+			const cy = points.reduce((sum, p) => sum + p[1], 0) / points.length;
+			blob(pen, points, INK); // ink rim, red inside
+			blob(pen, points.map(([px, py]) => [cx + (px - cx) * 0.86, cy + (py - cy) * 0.84] as Point), RED);
+		},
 		spot: (p, radius, colour = INK) => dot(pen, p[0], p[1], radius, colour),
 		teeth: (x, top, width, height, count) => {
 			pen.save();

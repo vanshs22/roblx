@@ -1,0 +1,73 @@
+{
+ "about": "red cape with gold clasp collar",
+ "ground": false,
+ "parts": [
+  {
+   "name": "collar",
+   "size": [
+    0.72,
+    0.1,
+    0.42
+   ],
+   "at": [
+    0,
+    0.0,
+    -0.01
+   ],
+   "colour": "#a82424",
+   "look": "cloth",
+   "round": 0.4
+  },
+  {
+   "name": "drape",
+   "size": [
+    0.64,
+    1.05,
+    0.05
+   ],
+   "at": [
+    0,
+    -0.58,
+    -0.22
+   ],
+   "colour": "#a82424",
+   "look": "cloth",
+   "kind": "loose",
+   "round": 0.1
+  },
+  {
+   "name": "fall",
+   "size": [
+    0.1,
+    0.95,
+    0.34
+   ],
+   "at": [
+    0.37,
+    -0.5,
+    -0.1
+   ],
+   "colour": "#a82424",
+   "look": "cloth",
+   "pair": true,
+   "kind": "loose",
+   "round": 0.2
+  },
+  {
+   "name": "clasp",
+   "size": [
+    0.09,
+    0.09,
+    0.04
+   ],
+   "at": [
+    0,
+    0.0,
+    0.22
+   ],
+   "colour": "#d9a521",
+   "look": "metal",
+   "round": 0.4
+  }
+ ]
+}

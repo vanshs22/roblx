@@ -1,0 +1,58 @@
+{
+ "base": "street",
+ "things": [
+  {
+   "thing": "bush",
+   "at": [
+    -3.2,
+    -2.4
+   ],
+   "scale": 0.7
+  },
+  {
+   "thing": "bush",
+   "at": [
+    3.4,
+    -2.6
+   ],
+   "scale": 0.7
+  },
+  {
+   "thing": "crate",
+   "at": [
+    2.6,
+    -3.4
+   ],
+   "turn": 15
+  },
+  {
+   "thing": "cone",
+   "at": [
+    -2.8,
+    3.2
+   ]
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "leaves",
+   "count": 200,
+   "area": [
+    -6,
+    -4,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "papers",
+   "count": 12,
+   "area": [
+    -4,
+    -2,
+    4,
+    5
+   ]
+  }
+ ]
+}

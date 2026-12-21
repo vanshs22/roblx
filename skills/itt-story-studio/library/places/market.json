@@ -1,0 +1,118 @@
+{
+ "base": "old_town",
+ "things": [
+  {
+   "thing": "barrel",
+   "at": [
+    -2.9,
+    -1.6
+   ]
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    -3.4,
+    -1.0
+   ],
+   "colour": "#8a5a2e"
+  },
+  {
+   "thing": "crate",
+   "at": [
+    -2.6,
+    -2.3
+   ],
+   "turn": 14
+  },
+  {
+   "thing": "crate",
+   "at": [
+    2.8,
+    -1.8
+   ],
+   "turn": -12
+  },
+  {
+   "thing": "crate",
+   "at": [
+    3.3,
+    -1.2
+   ],
+   "turn": 20
+  },
+  {
+   "thing": "bush",
+   "at": [
+    3.6,
+    0.6
+   ],
+   "scale": 0.7
+  },
+  {
+   "thing": "bush",
+   "at": [
+    -3.8,
+    0.8
+   ],
+   "scale": 0.7
+  },
+  {
+   "thing": "bench",
+   "at": [
+    3.9,
+    -2.8
+   ],
+   "turn": -70
+  },
+  {
+   "thing": "flag",
+   "at": [
+    -5.2,
+    -4
+   ],
+   "scale": 0.8
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "leaves",
+   "count": 220,
+   "area": [
+    -5,
+    -4,
+    5,
+    8
+   ]
+  },
+  {
+   "kind": "papers",
+   "count": 14,
+   "area": [
+    -4,
+    -2,
+    4,
+    6
+   ]
+  },
+  {
+   "kind": "tufts",
+   "count": 60,
+   "area": [
+    -6,
+    -4,
+    -2.6,
+    6
+   ]
+  },
+  {
+   "kind": "tufts",
+   "count": 60,
+   "area": [
+    2.6,
+    -4,
+    6,
+    6
+   ]
+  }
+ ]
+}

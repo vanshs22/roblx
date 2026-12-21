@@ -1,0 +1,54 @@
+{
+ "about": "bowler hat",
+ "ground": false,
+ "parts": [
+  {
+   "name": "crown",
+   "size": [
+    0.46,
+    0.26,
+    0.46
+   ],
+   "at": [
+    0,
+    0.0,
+    0.0
+   ],
+   "colour": "#26221f",
+   "look": "cloth",
+   "shape": "ball"
+  },
+  {
+   "name": "brim",
+   "size": [
+    0.56,
+    0.035,
+    0.56
+   ],
+   "at": [
+    0,
+    -0.1,
+    0.0
+   ],
+   "colour": "#1d1a18",
+   "look": "cloth",
+   "round": 0.5
+  },
+  {
+   "name": "ribbon",
+   "size": [
+    0.47,
+    0.05,
+    0.47
+   ],
+   "at": [
+    0,
+    -0.07,
+    0.0
+   ],
+   "colour": "#6b1f24",
+   "look": "cloth",
+   "round": 0.3
+  }
+ ]
+}

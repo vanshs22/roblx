@@ -1,0 +1,99 @@
+{
+ "about": "plate cuirass with gold trim, belt, tassets over blue tabard",
+ "ground": false,
+ "parts": [
+  {
+   "name": "plate",
+   "size": [
+    0.72,
+    0.52,
+    0.4
+   ],
+   "at": [
+    0,
+    0.0,
+    0.0
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "round": 0.3
+  },
+  {
+   "name": "ridge",
+   "size": [
+    0.03,
+    0.46,
+    0.04
+   ],
+   "at": [
+    0,
+    0.0,
+    0.215
+   ],
+   "colour": "#d9a521",
+   "look": "metal"
+  },
+  {
+   "name": "belt",
+   "size": [
+    0.74,
+    0.08,
+    0.42
+   ],
+   "at": [
+    0,
+    -0.3,
+    0.0
+   ],
+   "colour": "#5b3a22",
+   "look": "wood"
+  },
+  {
+   "name": "tabard",
+   "size": [
+    0.46,
+    0.62,
+    0.025
+   ],
+   "at": [
+    0,
+    -0.58,
+    0.215
+   ],
+   "colour": "#23459a",
+   "look": "cloth",
+   "kind": "loose",
+   "round": 0.1
+  },
+  {
+   "name": "cross_v",
+   "size": [
+    0.07,
+    0.4,
+    0.012
+   ],
+   "at": [
+    0,
+    -0.52,
+    0.235
+   ],
+   "colour": "#d9a521",
+   "look": "cloth"
+  },
+  {
+   "name": "cross_h",
+   "size": [
+    0.24,
+    0.07,
+    0.012
+   ],
+   "at": [
+    0,
+    -0.45,
+    0.235
+   ],
+   "colour": "#d9a521",
+   "look": "cloth"
+  }
+ ]
+}

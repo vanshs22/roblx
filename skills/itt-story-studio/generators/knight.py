@@ -46,8 +46,9 @@ save('sword', 'arming sword, blade tilted forward from the grip', [
  P('fist', [0.27, 0.2, 0.27], [0, -0.02, 0.0], STEEL2, 'metal', round=0.4),
  sw('guard', [0.30, 0.04, 0.07], 0.10, GOLD, 'metal'),
  sw('pommel', [0.08, 0.08, 0.08], -0.11, GOLD, 'metal', shape='ball'),
- sw('blade', [0.12, 0.82, 0.025], 0.53, '#e6ebf2', 'metal'),
- sw('fuller', [0.02, 0.6, 0.022], 0.5, STEEL2, 'metal')])
+ sw('blade', [0.085, 0.74, 0.022], 0.49, '#9fb0c6', 'metal', round=0.4),
+ sw('tip', [0.085, 0.16, 0.022], 0.94, '#9fb0c6', 'metal', shape='cone'),
+ sw('fuller', [0.022, 0.56, 0.027], 0.44, '#4f5b6c', 'metal')])
 # shield: heater, origin = forearm centre, sits on the outside of the left forearm
 save('shield', 'heater shield, blue field gold cross, steel rim', [
  P('face', [0.06, 0.58, 0.44], [0, 0.0, 0.0], BLUE, 'cloth', round=0.25),

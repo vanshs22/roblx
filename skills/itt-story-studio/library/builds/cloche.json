@@ -1,0 +1,70 @@
+{
+ "about": "cloche hat",
+ "ground": false,
+ "parts": [
+  {
+   "name": "crown",
+   "size": [
+    0.5,
+    0.36,
+    0.5
+   ],
+   "at": [
+    0,
+    0.04,
+    0.0
+   ],
+   "colour": "#7b3b52",
+   "look": "cloth",
+   "shape": "ball"
+  },
+  {
+   "name": "brim",
+   "size": [
+    0.54,
+    0.04,
+    0.54
+   ],
+   "at": [
+    0,
+    -0.1,
+    0.02
+   ],
+   "colour": "#6a2f45",
+   "look": "cloth",
+   "round": 0.3
+  },
+  {
+   "name": "band",
+   "size": [
+    0.51,
+    0.05,
+    0.51
+   ],
+   "at": [
+    0,
+    -0.07,
+    0.0
+   ],
+   "colour": "#e7c9a0",
+   "look": "cloth",
+   "round": 0.3
+  },
+  {
+   "name": "flower",
+   "size": [
+    0.1,
+    0.1,
+    0.05
+   ],
+   "at": [
+    0.18,
+    -0.06,
+    0.26
+   ],
+   "colour": "#f3f0e6",
+   "look": "cloth",
+   "shape": "ball"
+  }
+ ]
+}
