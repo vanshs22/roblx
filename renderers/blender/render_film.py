@@ -17,34 +17,18 @@ sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounc
 sc.render.use_persistent_data = True
 if '--threads' in args: sc.render.threads_mode = 'FIXED'; sc.render.threads = int(args[args.index('--threads') + 1])
 if hasattr(sc.render, 'compositor_device'): sc.render.compositor_device = 'CPU'   # 5.x default is GPU: segfaults headless
-sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Punchy'
-if bpy.app.version >= (5, 0):
-    t = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); sc.compositing_node_group = t; t.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
-    rl = t.nodes.new('CompositorNodeRLayers'); gl = t.nodes.new('CompositorNodeGlare'); co = t.nodes.new('NodeGroupOutput')
-    gl.inputs['Type'].default_value = 'Fog Glow'; gl.inputs['Threshold'].default_value = 1.3; gl.inputs['Strength'].default_value = .18; gl.inputs['Size'].default_value = .5
-    hs = t.nodes.new('CompositorNodeHueSat'); hs.inputs['Saturation'].default_value = 1.16; hs.inputs['Value'].default_value = 1.04   # reference videos are bright and saturated
-    t.links.new(rl.outputs['Image'], gl.inputs['Image']); t.links.new(gl.outputs['Image'], hs.inputs['Image']); t.links.new(hs.outputs['Image'], co.inputs[0])
+import rbx_light
+if '--tod' in args: F['time_of_day'] = args[args.index('--tod') + 1]
+rbx_light.compositor(sc, F['time_of_day'])
 T0 = time.time()
 def log(*a): print('[film %.1fs]' % (time.time() - T0), *a, flush=True)
 
-# ------------------------------------------------------------ sky / sun
-TOD = {'golden_hour': (26, 150, 5.5, (1, .76, .5), 1.0), 'sunny': (52, 200, 4.2, (1, .95, .86), 1.15), 'sunset': (7, 250, 3., (1, .55, .35), .5), 'night': (-8, 200, 0., (.5, .6, 1), .05), 'cloudy': (45, 200, 3., (1, .95, .88), .8)}
-GRAD = {'golden_hour': ((1., .82, .6), (.32, .55, .9)), 'sunny': ((.66, .84, .99), (.1, .46, .96)), 'sunset': ((1, .62, .42), (.38, .42, .7)), 'cloudy': ((.74, .84, .94), (.4, .6, .88)), 'night': ((.2, .25, .42), (.05, .08, .2))}
+# ------------------------------------------------------------ sky / sun (rbx_light presets)
 def build_world(tod):
-    el, az, en, col, sk = TOD[tod]; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; n = w.node_tree.nodes; l = w.node_tree.links
-    for x in list(n): n.remove(x)
-    tx = n.new('ShaderNodeTexSky'); tx.sky_type = 'MULTIPLY' if False else ('NISHITA' if bpy.app.version < (5, 0) else 'MULTIPLE_SCATTERING'); tx.sun_elevation = math.radians(max(el, -2)); tx.sun_rotation = math.radians(az); tx.sun_disc = False
-    for k, v in (('dust_density', .3), ('aerosol_density', .3), ('ozone_density', 2.)):
-        if hasattr(tx, k): setattr(tx, k, v)
-    bg = n.new('ShaderNodeBackground'); bg.inputs['Strength'].default_value = sk; o = n.new('ShaderNodeOutputWorld'); l.new(tx.outputs[0], bg.inputs[0])
-    hz, zn = GRAD[tod]; lin = lambda c: (*(v ** 2.2 for v in c), 1)
-    tc = n.new('ShaderNodeTexCoord'); sp = n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Generated'], sp.inputs[0]); rp = n.new('ShaderNodeValToRGB'); e = rp.color_ramp.elements; e[0].color = lin(hz); e[1].position = .55; e[1].color = lin(zn)
-    l.new(sp.outputs['Z'], rp.inputs['Fac']); bg2 = n.new('ShaderNodeBackground'); bg2.inputs['Strength'].default_value = 1.1; l.new(rp.outputs[0], bg2.inputs[0])
-    lp = n.new('ShaderNodeLightPath'); ms = n.new('ShaderNodeMixShader'); l.new(lp.outputs['Is Camera Ray'], ms.inputs[0]); l.new(bg.outputs[0], ms.inputs[1]); l.new(bg2.outputs[0], ms.inputs[2]); l.new(ms.outputs[0], o.inputs[0])
-    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = en; sun.data.color = col; sun.data.angle = math.radians(2.5)
-    sun.rotation_euler = (math.radians(90 - el), 0, math.radians(az + 180)); bpy.context.collection.objects.link(sun)
-    rbx_nature.clouds(.35, (1, .9, .8) if tod == 'golden_hour' else (1, 1, 1), center=(10, 12))
-    return sun
+    s = rbx_light.build_world(sc, tod); P = rbx_light.PRESETS[rbx_light.name_of(tod)]
+    if rbx_light.name_of(tod) in ('bright_day', 'golden_hour', 'overcast', 'fantasy'): rbx_nature.clouds(.35, (1, .9, .8) if tod == 'golden_hour' else (1, 1, 1), center=(10, 12))
+    return s
+PRE = rbx_light.PRESETS[rbx_light.name_of(F['time_of_day'])]
 sun = build_world(F['time_of_day']); SUN_E = sun.data.energy; log('world', F['time_of_day'])
 
 # ------------------------------------------------------------ site
@@ -122,8 +106,8 @@ def set_cam(i):
     if c.get('roll'): cam.rotation_euler = (q @ Quaternion((0, 0, 1), math.radians(c['roll']))).to_euler()   # roll about the view axis: dutch tilt + shake
     d = c['dof']; cam_data.dof.use_dof = True; cam_data.dof.focus_distance = d; cam_data.dof.aperture_fstop = rbx_look.fstop(d, c['lens'], mood)
     pos = Vector(c['pos']); tgt = Vector(c['target']); f = (tgt - pos).normalized(); side = f.cross(Vector((0, 0, 1))).normalized()
-    FILL.location = pos + Vector((0, 0, .8)) - side * .8; FILL.rotation_euler = (tgt - FILL.location).to_track_quat('-Z', 'Y').to_euler(); FILL.data.energy = F.get('fill', 70) * mood['fill']; FILL.data.color = (1, .96, .9); sun.data.energy = SUN_E * mood['key']
-    back = Vector((f.x, f.y, 0)); back = back.normalized() if back.length > 1e-6 else Vector((0, 1, 0)); RIM.location = tgt + back * 1.8 + Vector((0, 0, 1.2)) + side * .6; RIM.rotation_euler = (tgt - RIM.location).to_track_quat('-Z', 'Y').to_euler(); RIM.data.energy = F.get('rim', 40) * mood['rim']; RIM.data.color = mood['rim_col']
+    FILL.location = pos + Vector((0, 0, .8)) - side * .8; FILL.rotation_euler = (tgt - FILL.location).to_track_quat('-Z', 'Y').to_euler(); FILL.data.energy = F.get('fill', 70) * mood['fill']; FILL.data.color = PRE['fill'][1]; FILL.data.energy *= PRE['fill'][0]; sun.data.energy = SUN_E * mood['key']
+    back = Vector((f.x, f.y, 0)); back = back.normalized() if back.length > 1e-6 else Vector((0, 1, 0)); RIM.location = tgt + back * 1.8 + Vector((0, 0, 1.2)) + side * .6; RIM.rotation_euler = (tgt - RIM.location).to_track_quat('-Z', 'Y').to_euler(); RIM.data.energy = F.get('rim', 40) * mood['rim']; RIM.data.color = PRE['rim'][1]; RIM.data.energy *= PRE['rim'][0]
 
 def in_view(i, p, margin=.35):
     c = CAMS[i]; q = project(p, c); return q is not None and -margin < q[0] < 1 + margin and -margin < q[1] < 1 + margin

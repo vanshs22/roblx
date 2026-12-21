@@ -44,7 +44,7 @@ def lock(bm, H, root_dir, flow, L, w, t, droop=.6, off0=.012, lift=.02, z_stop=N
         s = i / (len(pts) - 1)
         tng = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized(); nrm = H.normal(p)
         b = tng.cross(nrm).normalized(); nrm = b.cross(tng).normalized()
-        ww, tt = w * (1 - taper * s ** 1.8), t * (1 - .6 * s)
+        ww, tt = w * (1 - min(.92, taper * 1.35) * s ** 1.15), t * (1 - .75 * s)   # blade-like strands: thin, sharp tips
         rings.append([bm.verts.new(p + b * (x * ww) + nrm * (y * tt)) for x, y in prof])
     for a, c in zip(rings, rings[1:]):
         for k in range(6): bm.faces.new((a[k], a[(k + 1) % 6], c[(k + 1) % 6], c[k]))
@@ -105,7 +105,7 @@ def build(style, hc, hw, hh, hd, m, rng, name='hair'):
         sweep = -.55 if part else J(.2)
         root = Vector((x * .7, -.55, .9))
         lock(bm, H, root, Vector((sweep, -1, -.35)), .2 * (1 + J(.15)), .07 * (1 + J(.2)), .024, droop=.9, off0=.026, lift=.03, taper=.6,
-             z_stop=H.c.z + H.cz * (.34 if style != 'bangs' else .22) + J(.01))
+             z_stop=H.c.z + H.cz * (.58 if style != 'bangs' else .42) + J(.01))
     # 4. side locks in front of the ears
     for sx in (-1, 1):
         for k in range(2):

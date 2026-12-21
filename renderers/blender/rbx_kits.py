@@ -14,7 +14,7 @@ def kit(f): KITS[f.__name__] = f; return f
 
 class Ctx:
     def __init__(s, stage, seed, tod='day', loc=None):
-        s.stage, s.seed, s.objs, s._m = stage, seed, [], {}; s.tod = tod; s.loc = loc or {}; s.night = tod in ('night', 'dusk', 'evening', 'sunset')
+        s.stage, s.seed, s.objs, s._m = stage, seed, [], {}; s.tod = tod; s.loc = loc or {}; s.night = tod in ('night', 'dusk', 'evening', 'sunset', 'blue_hour', 'dramatic_night')
     def r(s, a=0., b=1.):
         s.seed = (s.seed * 1103515245 + 12345) % 2 ** 31; return a + (b - a) * s.seed / 2 ** 31
     def pick(s, seq): return seq[int(s.r(0, len(seq)) - 1e-9)]

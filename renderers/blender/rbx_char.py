@@ -168,33 +168,35 @@ def hair(style, hc, hw, hh, hd, m, rng):
 # ---------- face: modelled features on the -Y face of the head block
 EXPR = {  # brow tilt (deg, + = inner end down = angry), brow lift (m), eye open (0..1), mouth shape
     'neutral': (0, 0, 1, 'line'), 'happy': (-8, .006, .75, 'smile'), 'smile': (-5, .004, 1, 'smile'),
-    'sad': (-18, .0, .8, 'frown'), 'angry': (22, -.006, .85, 'frown_flat'), 'determined': (14, -.004, .9, 'line'),
+    'sad': (-18, .0, .8, 'frown'), 'angry': (28, -.008, .8, 'snarl'), 'determined': (16, -.004, .9, 'line'), 'confused': (-4, .006, 1, 'wavy', (.014, -.004)), 'smug': (10, .0, .6, 'smirk', (.012, -.006)),
     'shocked': (-6, .018, 1.25, 'O'), 'oh': (-6, .014, 1.15, 'O'), 'scared': (-20, .012, 1.2, 'open'),
     'worried': (-20, .006, 1, 'wavy'), 'laugh': (-10, .01, .25, 'grin'), 'cry': (-22, .0, .55, 'open'),
-    'scream': (-15, .016, 1.25, 'open'), 'smirk': (5, 0, .9, 'smirk'), 'talk': (0, .004, 1, 'talk'),
+    'scream': (-18, .02, 1.3, 'open'), 'smirk': (5, 0, .9, 'smirk'), 'talk': (0, .004, 1, 'talk'),
 }
 
 def face(arm, hc, hw, hh, hd, look):
     F = hc.y - hd / 2 - .002
     ink = mat('ink', (.02, .02, .025), .3, .3); white = mat('eyewhite', (1, 1, 1), .25, .4, emit=.0)
     lid = mat('lid', look['skin'], .45); mouth_dark = mat('mouthdark', (.1, .01, .02), .5); teeth = mat('teeth', (.97, .97, .95), .3)
-    iris = look.get('eyes', 'dot'); ex = hw * .2 * look.get('eye_gap', 1); ey = hc.z + hh * .05; es = look.get('eye_s', 1); bt = look.get('brow_t', 1); mw = look.get('mouth_w', 1)
-    parts = {'hl2': [], 'lash': [], 'pupils': [], 'eyes': [], 'lids': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
+    iris = 'classic';   # reference faces: dark decal-style eyes, not coloured irises
+    ex = hw * .2 * look.get('eye_gap', 1); ey = hc.z + hh * .05; es = look.get('eye_s', 1); bt = look.get('brow_t', 1); mw = look.get('mouth_w', 1)
+    parts = {'hl2': [], 'lash': [], 'pupils': [], 'eyes': [], 'lids': [], 'scl': [], 'brows': [], 'mouths': {}, 'hl': [], 'tears': []}
     for sd in (-1, 1):
         if iris == 'anime':
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.03 * es, .012, .042 * es)
-            e.location = (hc.x + sd * ex, F, ey); _finish(e, mat('iris', look.get('iris', (.65, .42, .1)), .2, .5), 0)
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=10); pu = bpy.context.object; pu.scale = (.016, .008, .024)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=12); e = bpy.context.object; e.scale = (.034 * es, .013, .047 * es)
+            e.location = (hc.x + sd * ex, F, ey); _finish(e, mat('iris', look.get('iris', (.65, .42, .1)), .35, .08), 0)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=10); pu = bpy.context.object; pu.scale = (.02, .009, .03)
             pu.location = (hc.x + sd * ex, F - .005, ey - .004); _finish(pu, ink, 0); pu.name = 'pupil'; parts['pupils'].append(pu)
         else:
             # glossy disc set into the face (domes ~2 mm), not a sphere stuck on
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.021 * es, .0035, .03 * es)
-            e.location = (hc.x + sd * ex, F + .001, ey); _finish(e, mat('eyeink', (.03, .025, .03), .12, .8), 0)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=12); e = bpy.context.object; e.scale = (.024 * es, .006, .038 * es)
+            e.location = (hc.x + sd * ex, F, ey); _finish(e, mat('eyeink', (.025, .02, .028), .1, .8), 0)
         e.name = 'eye'; parts['eyes'].append(e)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=10); sl = bpy.context.object; sl.scale = (.036 * es, .004, .05 * es); sl.location = (hc.x + sd * ex, F + .0015, ey); _finish(sl, white, 0); sl.name = 'scl'; parts['scl'].append(sl)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h = bpy.context.object; h.scale = (.007, .004, .008)
-        h.scale = (.0065, .002, .0075); h.location = (hc.x + sd * ex - .007, F - .0035, ey + .012); _finish(h, white, 0); h.name = 'eyehl'; parts['hl'].append(h)
+        h.scale = (.011, .003, .013); h.location = (hc.x + sd * ex - .01, F - .0062, ey + .017); _finish(h, white, 0); h.name = 'eyehl'; parts['hl'].append(h)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=12, ring_count=8); h2 = bpy.context.object; h2.scale = (.003, .002, .003)
-        h2.location = (hc.x + sd * ex + .008, F - .0035, ey - .012); _finish(h2, white, 0); h2.name = 'eyehl'; parts['hl2'].append(h2)
+        h2.location = (hc.x + sd * ex + .011, F - .0062, ey - .017); _finish(h2, white, 0); h2.name = 'eyehl'; parts['hl2'].append(h2)
         # upper lid / lash line: follows the eye's top edge, thicker at the outer corner; drops with blinks
         xo = hc.x + sd * ex
         la = to_mesh(curve_tube('lash', [Vector((xo - sd * .02, F - .0042, ey + .018)), Vector((xo, F - .0042, ey + .031)), Vector((xo + sd * .024, F - .0042, ey + .026))], [.0025, .0035, .0045], ink))
@@ -202,11 +204,11 @@ def face(arm, hc, hw, hh, hd, look):
         # upper lid: skin coloured block that slides down to close the eye (blink / squint)
         l = box('lid', (hc.x + sd * ex, F - .003, ey + .055), (.06, .012, .05), lid, .004); parts['lids'].append(l)
         # brow: tapered, arched stroke (thick inner end, thin outer tail)
-        b = to_mesh(curve_tube('brow', [Vector((xo - sd * .026, F - .003, ey + .058)), Vector((xo, F - .003, ey + .066)), Vector((xo + sd * .028, F - .003, ey + .06))], [.0065 * bt, .005 * bt, .0022 * bt], ink))
+        b = to_mesh(curve_tube('brow', [Vector((xo - sd * .034, F - .004, ey + .056)), Vector((xo, F - .004, ey + .066)), Vector((xo + sd * .038, F - .004, ey + .058))], [.0125 * bt, .0095 * bt, .0045 * bt], ink))
         bpy.ops.object.select_all(action='DESELECT'); bpy.context.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY'); parts['brows'].append(b)
         t = box('tear', (hc.x + sd * ex, F - .003, ey - .05), (.012, .008, .05), mat('tearm', (.4, .75, 1), .1, .5), .005); parts['tears'].append(t)
     my = hc.z - hh * .2
-    def arc(name, depth, width=.07, r=.006, m=ink, y=my):
+    def arc(name, depth, width=.07, r=.0095, m=ink, y=my):
         width *= mw
         pts = [Vector((hc.x + (i / 6 - .5) * width, F - .002, y + depth * (1 - ((i / 6 - .5) * 2) ** 2))) for i in range(7)]
         return to_mesh(curve_tube(name, pts, [r] * 7, m))
@@ -215,15 +217,17 @@ def face(arm, hc, hw, hh, hd, look):
     M['smile'] = arc('m_smile', -.016)
     M['frown'] = arc('m_frown', .014)
     M['frown_flat'] = arc('m_frownf', .006, .06)
-    M['smirk'] = to_mesh(curve_tube('m_smirk', [Vector((hc.x - .03, F - .002, my)), Vector((hc.x + .01, F - .002, my - .004)), Vector((hc.x + .035, F - .002, my + .012))], [.006] * 3, ink))
-    M['wavy'] = to_mesh(curve_tube('m_wavy', [Vector((hc.x + (i / 6 - .5) * .07, F - .002, my + .006 * math.sin(i * 1.6))) for i in range(7)], [.005] * 7, ink))
+    M['smirk'] = to_mesh(curve_tube('m_smirk', [Vector((hc.x - .03, F - .002, my)), Vector((hc.x + .01, F - .002, my - .004)), Vector((hc.x + .035, F - .002, my + .012))], [.0095] * 3, ink))
+    M['wavy'] = to_mesh(curve_tube('m_wavy', [Vector((hc.x + (i / 6 - .5) * .07, F - .002, my + .006 * math.sin(i * 1.6))) for i in range(7)], [.0085] * 7, ink))
     def oval(name, w, h, m, y=my):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=20, ring_count=10); o = bpy.context.object; o.scale = (w, .008, h); o.location = (hc.x, F, y); return _finish(o, m, 0)
     M['O'] = oval('m_O', .016, .022, mouth_dark)
-    M['open'] = oval('m_open', .034, .022, mouth_dark)
+    M['open'] = oval('m_open', .04, .03, mouth_dark); M['open_teeth'] = box('m_oteeth', (hc.x, F - .0075, my + .019), (.07, .006, .013), teeth, .003)
+    M['snarl'] = oval('m_snarl', .038, .017, mouth_dark); M['snarl_teeth'] = box('m_steeth', (hc.x, F - .0075, my + .008), (.068, .006, .014), teeth, .003)
+    M['snarl_low'] = box('m_slow', (hc.x, F - .0075, my - .006), (.05, .006, .009), teeth, .003)
     M['talk'] = oval('m_talk', .026, .014, mouth_dark)
     g = oval('m_grin', .04, .022, mouth_dark); tb = box('m_teeth', (hc.x, F - .006, my + .01), (.06, .006, .012), teeth, .003); M['grin'] = g; M['grin_teeth'] = tb
-    allp = parts['eyes'] + parts['pupils'] + parts['hl'] + parts['hl2'] + parts['lash'] + parts['lids'] + parts['brows'] + parts['tears'] + list(M.values())
+    allp = parts['eyes'] + parts['pupils'] + parts['hl'] + parts['hl2'] + parts['lash'] + parts['lids'] + parts['scl'] + parts['brows'] + parts['tears'] + list(M.values())
     for o in allp: _parent(o, arm, 'Head')
     rest = {o.name: (o.location.copy(), o.rotation_euler.copy(), o.scale.copy()) for o in allp}
     return parts, rest, allp
@@ -290,7 +294,7 @@ def build(arm, look, root):
     seed = [look.get('seed', 7)]
     def rng():
         seed[0] = (seed[0] * 1103515245 + 12345) % 2 ** 31; return seed[0] / 2 ** 31
-    hm = mat('hair', look['hair']['color'], .55, .05, .15); vary(hm, 'Base Color', 60, .25)  # matte-ish: stylized, not plastic
+    hm = mat('hair', tuple(max(0., c * 0.82) for c in look['hair']['color']), .32, .25, .1); vary(hm, 'Base Color', 90, .3)   # glossy, deeper colour: lit hair keeps its hue  # matte-ish: stylized, not plastic
     for o in rbx_hair.build(look['hair']['style'], hc, hw, hh, hd, hm, rng): P(o, 'Head')
     for a in look.get('accessories', []):
         if rbx_acc.apply(sys.modules[__name__], P, look, hc, hw, hh, hd, U, tz1, a): continue
@@ -319,7 +323,7 @@ def build(arm, look, root):
 def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
     """Deterministic per-frame facial pose: expression + talking mouth + blinking + eye direction."""
     if emotion not in EXPR: raise SystemExit(f'ERROR expression {emotion} unknown')
-    tilt, lift, open_, mouth = EXPR[emotion]
+    tilt, lift, open_, mouth = EXPR[emotion][:4]; asym = EXPR[emotion][4] if len(EXPR[emotion]) > 4 else (0, 0)
     F, R = rb['face'], rb['rest']
     blink = ((lf + blink_seed * 17) % 84) < 3            # 3-frame blink every 3.5 s
     if talk: mouth = ('talk', 'open', 'line', 'talk')[(lf // 3) % 4] if emotion not in ('happy', 'smile', 'laugh') else ('smile', 'talk', 'grin', 'talk')[(lf // 3) % 4]
@@ -329,15 +333,16 @@ def set_face(rb, emotion, lf, talk=False, blink_seed=0, look_dir=(0, 0)):
         loc, rot, sc = R[e.name]; e.scale = (sc.x, sc.y, sc.z * min(1.25, max(.05, o_))); e.location = loc + Vector((look_dir[0] * .008, 0, look_dir[1] * .006))
         hl, hr_, hs = R[h.name]; h.location = hl + Vector((look_dir[0] * .008, 0, look_dir[1] * .006)); h.hide_render = blink or o_ < .3 or rb['look'].get('eyes') == 'classic'
         l.hide_render = True; ll, lr_, ls = R[l.name]; l.location = ll + Vector((0, 0, -.03 * (1 - min(1, o_)) - (0 if o_ <= 1 else -.01)))
-        bl, br, bs = R[b.name]; b.location = bl + Vector((0, 0, lift)); b.rotation_euler = (0, -sd * math.radians(tilt), 0)
+        bl, br, bs = R[b.name]; b.location = bl + Vector((0, 0, lift + asym[i])); b.rotation_euler = (0, -sd * math.radians(tilt), 0)
     for h2, la in zip(F['hl2'], F['lash']):
         h2.hide_render = blink or o_ < .3 or rb['look'].get('eyes') == 'classic'
         ll2 = R[la.name][0]; la.location = ll2 + Vector((0, 0, -.026 * (1 - min(1, o_)) + .006 * max(0, o_ - 1)))
     for i, pu in enumerate(F['pupils']):
         loc, rot, sc = R[pu.name]; pu.scale = (sc.x, sc.y, sc.z * min(1.25, max(.05, o_))); pu.location = loc + Vector((look_dir[0] * .01, 0, look_dir[1] * .008))
+    for sl in F['scl']: sl.hide_render = o_ <= 1.1 or blink
     for t in F['tears']: t.hide_render = emotion != 'cry'
     for k, o in F['mouths'].items():
-        o.hide_render = not (k == mouth or (k == 'grin_teeth' and mouth == 'grin'))
+        o.hide_render = not (k == mouth or (k.endswith('_teeth') and k[:-6] == mouth) or (k == 'snarl_low' and mouth == 'snarl'))
 
 def arms_down(rb, k, k_legs=None, pose=None):
     """R6 idle look: swing each rigid limb block about its joint toward hanging straight down (k 0..1). Call after the pose is evaluated."""
