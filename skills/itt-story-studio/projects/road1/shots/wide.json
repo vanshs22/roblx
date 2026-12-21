@@ -1,0 +1,196 @@
+{
+ "place": "../places/road.json",
+ "time": "golden",
+ "figures": [
+  {
+   "who": "sir",
+   "at": [
+    -0.5,
+    1.0
+   ],
+   "facing": 14,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "stern"
+    ]
+   ]
+  },
+  {
+   "who": "finn",
+   "at": [
+    1.0,
+    2.2
+   ],
+   "facing": -20,
+   "moves": [
+    {
+     "at": 0,
+     "move": "stand"
+    }
+   ],
+   "faces": [
+    [
+     0,
+     "worried"
+    ]
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "breastplate",
+   "name": "chest",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.36,
+    0.03
+   ]
+  },
+  {
+   "build": "helmet",
+   "name": "helm",
+   "on": "sir.head",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pl",
+   "on": "sir.arm_left",
+   "at": [
+    0.04,
+    0.28,
+    0
+   ]
+  },
+  {
+   "build": "pauldron",
+   "name": "pr",
+   "on": "sir.arm_right",
+   "at": [
+    -0.04,
+    0.28,
+    0
+   ]
+  },
+  {
+   "build": "cape",
+   "name": "cape",
+   "on": "sir.body",
+   "at": [
+    0,
+    0.68,
+    0
+   ]
+  },
+  {
+   "build": "sword",
+   "name": "sword",
+   "on": "sir.hand_right",
+   "at": [
+    -0.12,
+    0.02,
+    0.22
+   ]
+  },
+  {
+   "build": "shield",
+   "name": "shield",
+   "on": "sir.arm_left",
+   "at": [
+    0.3,
+    -0.12,
+    0.12
+   ],
+   "facing": -30
+  },
+  {
+   "build": "dog",
+   "name": "rex",
+   "at": [
+    1.9,
+    2.8
+   ],
+   "facing": -35
+  },
+  {
+   "build": "cart",
+   "name": "cart",
+   "at": [
+    -1.8,
+    -3.5
+   ],
+   "facing": 60
+  },
+  {
+   "build": "haystack",
+   "name": "hay",
+   "at": [
+    2.6,
+    -6
+   ]
+  },
+  {
+   "build": "milestone",
+   "name": "mile",
+   "at": [
+    1.9,
+    0.2
+   ],
+   "facing": -15
+  },
+  {
+   "build": "torch",
+   "name": "torch",
+   "at": [
+    -1.7,
+    2.2
+   ]
+  }
+ ],
+ "camera": {
+  "keys": [
+   {
+    "at": 0,
+    "from": [
+     0.8,
+     1.7,
+     11.5
+    ],
+    "look": [
+     0,
+     1.3,
+     -2.5
+    ],
+    "fov": 40,
+    "focus": "sir"
+   },
+   {
+    "at": "end",
+    "from": [
+     0.7200000000000001,
+     1.7,
+     10.7
+    ],
+    "look": [
+     0,
+     1.3,
+     -2.5
+    ],
+    "fov": 38,
+    "focus": "sir"
+   }
+  ]
+ }
+}

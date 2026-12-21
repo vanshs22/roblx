@@ -1,0 +1,27 @@
+{
+ "name": "road1",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "wide",
+   "file": "shots/wide.json",
+   "starts_on": "Halt!"
+  },
+  {
+   "name": "knight",
+   "file": "shots/knight.json",
+   "starts_on": "Who"
+  },
+  {
+   "name": "two",
+   "file": "shots/two.json",
+   "starts_on": "goes"
+  },
+  {
+   "name": "dog",
+   "file": "shots/dog.json",
+   "starts_on": "there?"
+  }
+ ]
+}

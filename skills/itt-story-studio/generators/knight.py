@@ -9,12 +9,14 @@ def rot(y, z, a):  # tilt a degrees: +y axis leans toward +z
     r = math.radians(a); return y*math.cos(r) - 0*0, y*math.sin(r)
 
 # helmet: sallet, hugs the 0.44x0.48x0.41 head. origin = head origin
-save('helmet', 'open-face sallet helm, brow band, nose bar, cheek plates, neck guard, plume', [
- P('skull', [0.47, 0.22, 0.46], [0, 0.13, -0.01], STEEL, 'metal', round=0.3),
- P('nose', [0.04, 0.16, 0.03], [0, -0.04, 0.225], STEEL2, 'metal'),
- P('cheek', [0.04, 0.22, 0.24], [0.235, -0.04, 0.02], STEEL, 'metal', pair=True, round=0.3),
- P('neckguard', [0.47, 0.2, 0.06], [0, -0.02, -0.23], STEEL2, 'metal', round=0.3),
- P('plume', [0.06, 0.16, 0.30], [0, 0.22, -0.08], RED, 'cloth', kind='loose', round=0.4)])
+save('helmet', 'open-face sallet: dome, brow flange, neck tail, cheek plates, nose bar, crest', [
+ P('band', [0.50, 0.12, 0.52], [0, 0.40, -0.005], STEEL, 'metal', shape='cylinder'),
+ P('dome', [0.49, 0.26, 0.51], [0, 0.46, -0.01], STEEL, 'metal', shape='ball'),
+ P('flange', [0.55, 0.03, 0.57], [0, 0.345, 0.0], GOLD, 'metal', round=0.5),
+ P('tail', [0.46, 0.16, 0.10], [0, 0.36, -0.27], STEEL2, 'metal', round=0.3),
+ P('cheek', [0.035, 0.18, 0.2], [0.235, 0.27, 0.06], STEEL, 'metal', pair=True, round=0.3),
+ P('nose', [0.035, 0.15, 0.03], [0, 0.27, 0.235], STEEL2, 'metal'),
+ P('crest', [0.05, 0.1, 0.4], [0, 0.6, -0.02], RED, 'cloth', round=0.4)])
 # breastplate: torso 0.66x0.66x0.33, origin at hips -> chest centre y 0.36
 save('breastplate', 'plate cuirass with gold trim, belt, tassets over blue tabard', [
  P('plate', [0.72, 0.52, 0.40], [0, 0.0, 0.0], STEEL, 'metal', round=0.3),
@@ -32,6 +34,7 @@ save('greave', 'shin guard + boot cuff', [P('shin', [0.38, 0.34, 0.40], [0, 0.0,
 save('cape', 'red cape with gold clasp collar', [
  P('collar', [0.72, 0.1, 0.42], [0, 0.0, -0.01], RED, 'cloth', round=0.4),
  P('drape', [0.64, 1.05, 0.05], [0, -0.58, -0.22], RED, 'cloth', kind='loose', round=0.1),
+ P('fall', [0.10, 0.95, 0.34], [0.37, -0.5, -0.1], RED, 'cloth', pair=True, kind='loose', round=0.2),
  P('clasp', [0.09, 0.09, 0.04], [0, 0.0, 0.22], GOLD, 'metal', round=0.4)])
 # sword: origin = grip centre; blade tilted forward A degrees
 A = float(sys.argv[2]) if len(sys.argv) > 2 else 35
@@ -40,9 +43,10 @@ def sw(name, size, y, colour, look, **k):
     return P(name, size, [0, dy, dz], colour, look, turn=[A, 0, 0], **k)
 save('sword', 'arming sword, blade tilted forward from the grip', [
  sw('grip', [0.045, 0.16, 0.045], 0.0, LEATH, 'wood'),
+ P('fist', [0.27, 0.2, 0.27], [0, -0.02, 0.0], STEEL2, 'metal', round=0.4),
  sw('guard', [0.30, 0.04, 0.07], 0.10, GOLD, 'metal'),
  sw('pommel', [0.08, 0.08, 0.08], -0.11, GOLD, 'metal', shape='ball'),
- sw('blade', [0.075, 0.82, 0.018], 0.53, '#e6ebf2', 'metal'),
+ sw('blade', [0.12, 0.82, 0.025], 0.53, '#e6ebf2', 'metal'),
  sw('fuller', [0.02, 0.6, 0.022], 0.5, STEEL2, 'metal')])
 # shield: heater, origin = forearm centre, sits on the outside of the left forearm
 save('shield', 'heater shield, blue field gold cross, steel rim', [

@@ -1,0 +1,72 @@
+{
+ "about": "round haystack with a pitchfork",
+ "parts": [
+  {
+   "name": "base",
+   "size": [
+    2.0,
+    1.2,
+    2.0
+   ],
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "colour": "#d9b24a",
+   "look": "cloth",
+   "shape": "cylinder"
+  },
+  {
+   "name": "top",
+   "size": [
+    1.9,
+    1.2,
+    1.9
+   ],
+   "at": [
+    0,
+    1.45,
+    0
+   ],
+   "colour": "#e0bd58",
+   "look": "cloth",
+   "shape": "ball"
+  },
+  {
+   "name": "fork",
+   "size": [
+    0.05,
+    1.6,
+    0.05
+   ],
+   "at": [
+    0.9,
+    0.9,
+    0.5
+   ],
+   "colour": "#5a3a1e",
+   "look": "wood",
+   "turn": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "name": "tines",
+   "size": [
+    0.28,
+    0.05,
+    0.05
+   ],
+   "at": [
+    1.0,
+    1.7,
+    0.5
+   ],
+   "colour": "#3a3d44",
+   "look": "metal"
+  }
+ ]
+}

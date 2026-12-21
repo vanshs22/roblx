@@ -1,0 +1,233 @@
+{
+ "about": "golden retriever, wagging tail, floppy ears",
+ "parts": [
+  {
+   "name": "body",
+   "size": [
+    0.42,
+    0.4,
+    0.9
+   ],
+   "at": [
+    0,
+    0.56,
+    0
+   ],
+   "colour": "#d9a24c",
+   "look": "fur",
+   "round": 0.4
+  },
+  {
+   "name": "chest",
+   "size": [
+    0.4,
+    0.44,
+    0.34
+   ],
+   "at": [
+    0,
+    0.54,
+    0.38
+   ],
+   "on": "body",
+   "colour": "#e6b866",
+   "look": "fur",
+   "round": 0.4
+  },
+  {
+   "name": "neck",
+   "size": [
+    0.24,
+    0.34,
+    0.24
+   ],
+   "at": [
+    0,
+    0.84,
+    0.52
+   ],
+   "on": "body",
+   "kind": "head",
+   "colour": "#d9a24c",
+   "look": "fur",
+   "round": 0.3
+  },
+  {
+   "name": "head",
+   "size": [
+    0.32,
+    0.3,
+    0.34
+   ],
+   "at": [
+    0,
+    0.98,
+    0.66
+   ],
+   "on": "neck",
+   "colour": "#dfaa55",
+   "look": "fur",
+   "round": 0.4,
+   "face": {
+    "draw": [
+     "eyes",
+     "brows"
+    ],
+    "eyes": "round",
+    "raise": 0.1,
+    "size": 0.7
+   }
+  },
+  {
+   "name": "snout",
+   "size": [
+    0.16,
+    0.14,
+    0.22
+   ],
+   "at": [
+    0,
+    0.93,
+    0.86
+   ],
+   "on": "head",
+   "colour": "#ecc27a",
+   "look": "fur",
+   "round": 0.4,
+   "face": {
+    "draw": [
+     "mouth"
+    ]
+   }
+  },
+  {
+   "name": "nose",
+   "shape": "ball",
+   "size": [
+    0.07,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0,
+    0.96,
+    0.97
+   ],
+   "on": "head",
+   "colour": "#1a1412"
+  },
+  {
+   "name": "ear",
+   "pair": true,
+   "size": [
+    0.06,
+    0.26,
+    0.17
+   ],
+   "at": [
+    0.19,
+    0.98,
+    0.6
+   ],
+   "on": "head",
+   "kind": "ear",
+   "colour": "#b8791f",
+   "look": "fur",
+   "round": 0.3
+  },
+  {
+   "name": "leg_front",
+   "pair": true,
+   "size": [
+    0.12,
+    0.4,
+    0.12
+   ],
+   "at": [
+    0.14,
+    0.2,
+    0.34
+   ],
+   "on": "body",
+   "kind": "leg",
+   "colour": "#d9a24c",
+   "look": "fur",
+   "round": 0.3
+  },
+  {
+   "name": "leg_back",
+   "pair": true,
+   "size": [
+    0.13,
+    0.4,
+    0.14
+   ],
+   "at": [
+    0.14,
+    0.2,
+    -0.32
+   ],
+   "on": "body",
+   "kind": "leg",
+   "colour": "#d9a24c",
+   "look": "fur",
+   "round": 0.3
+  },
+  {
+   "name": "paw",
+   "pair": true,
+   "size": [
+    0.14,
+    0.07,
+    0.18
+   ],
+   "at": [
+    0.14,
+    0.035,
+    0.37
+   ],
+   "on": "leg_front",
+   "colour": "#ecc27a",
+   "look": "fur",
+   "round": 0.4
+  },
+  {
+   "name": "tail",
+   "size": [
+    0.09,
+    0.09,
+    0.5
+   ],
+   "at": [
+    0,
+    0.72,
+    -0.62
+   ],
+   "on": "body",
+   "kind": "tail",
+   "turn": [
+    -35,
+    0,
+    0
+   ],
+   "colour": "#e6b866",
+   "look": "fur",
+   "round": 0.4
+  },
+  {
+   "name": "collar",
+   "size": [
+    0.27,
+    0.07,
+    0.27
+   ],
+   "at": [
+    0,
+    0.76,
+    0.5
+   ],
+   "on": "neck",
+   "colour": "#c42a2a"
+  }
+ ]
+}

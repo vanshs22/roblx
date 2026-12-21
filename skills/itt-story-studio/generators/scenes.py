@@ -7,7 +7,7 @@ def P(name, size, at, colour, look='plain', **k):
 BODY, FEND, TAN, BRASS = '#1f4d3c', '#15171a', '#c9b68a', '#d9a521'
 parts = [
  P('chassis', [1.1, 0.22, 3.3], [0, 0.55, 0], FEND, 'metal'),
- P('hood', [0.95, 0.62, 1.15], [0, 0.98, 1.05], BODY, 'metal', round=0.25),
+ P('hood', [0.95, 0.62, 1.3], [0, 0.98, 1.0], BODY, 'metal', round=0.25),
  P('grille', [0.8, 0.7, 0.07], [0, 0.98, 1.66], BRASS, 'metal'),
  P('cabin', [1.45, 0.72, 1.75], [0, 0.99, -0.55], BODY, 'metal', round=0.18),
  P('seat', [1.2, 0.2, 1.3], [0, 1.4, -0.65], '#7a2b22', 'cloth'),
@@ -17,13 +17,15 @@ parts = [
  P('post', [0.05, 0.7, 0.05], [0.62, 2.0, 0.36], FEND, 'metal', pair=True),
  P('rear_post', [0.05, 0.9, 0.05], [0.66, 2.0, -1.38], FEND, 'metal', pair=True),
  P('roof', [1.5, 0.08, 1.9], [0, 2.46, -0.5], TAN, 'cloth', round=0.5),
- P('wheel_f', [0.16, 0.86, 0.86], [0.8, 0.43, 1.05], '#e8dfc8', 'wood', kind='wheel', shape='wheel', pair=True),
- P('wheel_r', [0.16, 0.86, 0.86], [0.8, 0.43, -1.05], '#e8dfc8', 'wood', kind='wheel', shape='wheel', pair=True),
- P('tyre_f', [0.2, 0.98, 0.98], [0.8, 0.43, 1.05], '#111111', 'plain', kind='wheel', shape='wheel', pair=True),
- P('tyre_r', [0.2, 0.98, 0.98], [0.8, 0.43, -1.05], '#111111', 'plain', kind='wheel', shape='wheel', pair=True),
+ P('wheel_f', [0.2, 0.84, 0.84], [0.8, 0.43, 1.05], '#e8dfc8', 'wood', kind='wheel', shape='wheel', pair=True),
+ P('wheel_r', [0.2, 0.84, 0.84], [0.8, 0.43, -1.05], '#e8dfc8', 'wood', kind='wheel', shape='wheel', pair=True),
+ P('tyre_f', [0.13, 0.98, 0.98], [0.8, 0.43, 1.05], '#111111', 'plain', kind='wheel', shape='wheel', pair=True),
+ P('tyre_r', [0.13, 0.98, 0.98], [0.8, 0.43, -1.05], '#111111', 'plain', kind='wheel', shape='wheel', pair=True),
  P('hub', [0.2, 0.2, 0.2], [0.86, 0.43, 1.05], BRASS, 'metal', shape='ball', pair=True),
  P('fender_f', [0.3, 0.07, 0.9], [0.82, 0.98, 1.05], FEND, 'metal', pair=True, round=0.4),
  P('fender_r', [0.3, 0.07, 0.9], [0.82, 0.98, -1.05], FEND, 'metal', pair=True, round=0.4),
+ P('door', [0.03, 0.55, 0.62], [0.74, 1.0, -0.2], '#143d2e', 'metal', pair=True),
+ P('door2', [0.03, 0.55, 0.62], [0.74, 1.0, -0.9], '#143d2e', 'metal', pair=True),
  P('step', [0.28, 0.05, 1.3], [0.88, 0.66, 0.0], FEND, 'metal', pair=True),
  P('lamp', [0.24, 0.24, 0.24], [0.5, 1.5, 1.45], BRASS, 'glow', shape='ball', pair=True),
  P('horn', [0.14, 0.14, 0.3], [-0.5, 1.5, 0.35], BRASS, 'metal', shape='cone', turn=[90, 0, 0]),
@@ -33,7 +35,7 @@ parts = [
 save('builds/tourer.json', {'about': '1920s open tourer: green body, black fenders, tan roof, wooden wheels', 'parts': parts})
 # cloche hat + flat cap worn builds (head origin = neck, top 0.48)
 save('builds/cloche.json', {'about': 'cloche hat', 'ground': False, 'parts': [
- P('crown', [0.5, 0.26, 0.5], [0, 0.0, 0.0], '#7b3b52', 'cloth', round=0.5),
+ P('crown', [0.5, 0.36, 0.5], [0, 0.04, 0.0], '#7b3b52', 'cloth', shape='ball'),
  P('brim', [0.54, 0.04, 0.54], [0, -0.1, 0.02], '#6a2f45', 'cloth', round=0.3),
  P('band', [0.51, 0.05, 0.51], [0, -0.07, 0.0], '#e7c9a0', 'cloth', round=0.3),
  P('flower', [0.1, 0.1, 0.05], [0.18, -0.06, 0.26], '#f3f0e6', 'cloth', shape='ball')]})

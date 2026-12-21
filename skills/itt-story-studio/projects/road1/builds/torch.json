@@ -1,0 +1,52 @@
+{
+ "about": "wall/standing torch with iron cup",
+ "parts": [
+  {
+   "name": "pole",
+   "size": [
+    0.08,
+    1.7,
+    0.08
+   ],
+   "at": [
+    0,
+    0.85,
+    0
+   ],
+   "colour": "#5a3a1e",
+   "look": "wood"
+  },
+  {
+   "name": "cup",
+   "size": [
+    0.2,
+    0.16,
+    0.2
+   ],
+   "at": [
+    0,
+    1.72,
+    0
+   ],
+   "colour": "#3a3d44",
+   "look": "metal",
+   "shape": "cylinder"
+  },
+  {
+   "name": "flame",
+   "size": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "at": [
+    0,
+    1.95,
+    0
+   ],
+   "colour": "#ff9a2a",
+   "look": "glow",
+   "shape": "cone"
+  }
+ ]
+}

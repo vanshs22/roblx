@@ -37,5 +37,10 @@ Write the costume checklist per role, then the place layers, then the camera. Se
 Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreground scatter: tufts 4-5k, flowers 600, pebbles, leaves, mushrooms, logs, stumps; (3) acting zone kept clear (x +-2.5, z -2..4); (4) mid: bushes, rocks, trunks - nothing bigger than ~1.5x within 6 m of the hero, or the canopy swallows the sky; (5) back: pines/trees 1.5-2x bigger and bluer (`#4a8880`) with distance; (6) hills backdrop at z -110; (7) sky: `morning` for readable green, `golden` for low long shadows (dark under canopy - keep trees away from the hero). One light direction, one time of day per shot.
 `generators/scenes.py` builds `deepwood` (seeded random layout) and the 1920s car; `generators/knight.py` the armour.
 
+## Tools added
+- `tools/plan_scene.py spec.json out_place.json`: layered forest place + framing report (flags props outside the 9:16 frame; it caught the cart and torch in the road scene).
+- `tools/fit_sheet.py`: 4-angle fit shots. `generators/props.py`: cart, haystack, chest, torch, milestone (only cart/haystack/milestone seen in a render so far; chest and torch not looked at).
+- Gate results this round: car side view = round wooden wheels (pass); knight front/side/back = helm, cloak, shield, sword in a steel fist (pass); shot 4 of road1 (dog low, camera 3.5 m away) FAILS framing - dog fills the frame, kid cut off.
+
 ## Not verified
 Only stills were rendered (no video, no audio). Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.

@@ -1,0 +1,72 @@
+{
+ "about": "iron-bound treasure chest",
+ "parts": [
+  {
+   "name": "box",
+   "size": [
+    0.9,
+    0.5,
+    0.55
+   ],
+   "at": [
+    0,
+    0.25,
+    0
+   ],
+   "colour": "#8a5a2e",
+   "look": "wood"
+  },
+  {
+   "name": "lid",
+   "size": [
+    0.92,
+    0.3,
+    0.57
+   ],
+   "at": [
+    0,
+    0.62,
+    0
+   ],
+   "colour": "#7a4a22",
+   "look": "wood",
+   "shape": "cylinder",
+   "turn": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "band",
+   "size": [
+    0.1,
+    0.52,
+    0.58
+   ],
+   "at": [
+    0.3,
+    0.26,
+    0
+   ],
+   "colour": "#3a3d44",
+   "look": "metal",
+   "pair": true
+  },
+  {
+   "name": "lock",
+   "size": [
+    0.12,
+    0.14,
+    0.04
+   ],
+   "at": [
+    0,
+    0.52,
+    0.29
+   ],
+   "colour": "#d9a521",
+   "look": "metal"
+  }
+ ]
+}

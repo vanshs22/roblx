@@ -1,0 +1,118 @@
+{
+ "about": "open-face sallet: dome, brow flange, neck tail, cheek plates, nose bar, crest",
+ "ground": false,
+ "parts": [
+  {
+   "name": "band",
+   "size": [
+    0.5,
+    0.12,
+    0.52
+   ],
+   "at": [
+    0,
+    0.4,
+    -0.005
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "shape": "cylinder"
+  },
+  {
+   "name": "dome",
+   "size": [
+    0.49,
+    0.26,
+    0.51
+   ],
+   "at": [
+    0,
+    0.46,
+    -0.01
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "shape": "ball"
+  },
+  {
+   "name": "flange",
+   "size": [
+    0.55,
+    0.03,
+    0.57
+   ],
+   "at": [
+    0,
+    0.345,
+    0.0
+   ],
+   "colour": "#d9a521",
+   "look": "metal",
+   "round": 0.5
+  },
+  {
+   "name": "tail",
+   "size": [
+    0.46,
+    0.16,
+    0.1
+   ],
+   "at": [
+    0,
+    0.36,
+    -0.27
+   ],
+   "colour": "#8e99a9",
+   "look": "metal",
+   "round": 0.3
+  },
+  {
+   "name": "cheek",
+   "size": [
+    0.035,
+    0.18,
+    0.2
+   ],
+   "at": [
+    0.235,
+    0.27,
+    0.06
+   ],
+   "colour": "#b8c2d0",
+   "look": "metal",
+   "pair": true,
+   "round": 0.3
+  },
+  {
+   "name": "nose",
+   "size": [
+    0.035,
+    0.15,
+    0.03
+   ],
+   "at": [
+    0,
+    0.27,
+    0.235
+   ],
+   "colour": "#8e99a9",
+   "look": "metal"
+  },
+  {
+   "name": "crest",
+   "size": [
+    0.05,
+    0.1,
+    0.4
+   ],
+   "at": [
+    0,
+    0.6,
+    -0.02
+   ],
+   "colour": "#a82424",
+   "look": "cloth",
+   "round": 0.4
+  }
+ ]
+}

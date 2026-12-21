@@ -1,0 +1,1 @@
+{"recipe": "forest", "seed": 11, "hero": [0, 1.5], "cam": [0.8, 1.5, 11.5], "fov": 34, "props": [{"name": "cart", "at": [-1.8, -3.5]}, {"name": "haystack", "at": [2.6, -6]}, {"name": "milestone", "at": [1.9, 0.2]}, {"name": "torch", "at": [-1.7, 2.2]}, {"name": "knight", "at": [-0.5, 1.0]}, {"name": "finn", "at": [1.0, 2.2]}, {"name": "dog", "at": [1.8, 2.8]}]}
