@@ -1,0 +1,38 @@
+{
+ "about": "red cape",
+ "parts": [
+  {
+   "name": "cloak",
+   "size": [
+    0.58,
+    0.87,
+    0.035
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": "#a31d2a",
+   "look": "cloth",
+   "kind": "loose",
+   "round": 0.04
+  },
+  {
+   "name": "collar",
+   "size": [
+    0.638,
+    0.116,
+    0.116
+   ],
+   "at": [
+    0.0,
+    0.418,
+    0.046
+   ],
+   "on": "cloak",
+   "colour": "#d8d0c0",
+   "look": "fur"
+  }
+ ]
+}

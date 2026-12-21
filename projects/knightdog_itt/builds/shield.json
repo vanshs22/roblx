@@ -1,0 +1,70 @@
+{
+ "about": "round-top heater shield with boss",
+ "parts": [
+  {
+   "name": "face",
+   "size": [
+    0.482,
+    0.56,
+    0.056
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": "#2a4aa8",
+   "look": "wood",
+   "round": 0.3
+  },
+  {
+   "name": "rim",
+   "size": [
+    0.515,
+    0.594,
+    0.039
+   ],
+   "at": [
+    0.0,
+    0.0,
+    -0.017
+   ],
+   "colour": "#b9c2cf",
+   "look": "metal",
+   "round": 0.3
+  },
+  {
+   "name": "boss",
+   "shape": "ball",
+   "size": [
+    0.146,
+    0.146,
+    0.09
+   ],
+   "at": [
+    0.0,
+    0.028,
+    0.05
+   ],
+   "on": "face",
+   "colour": "#e0b020",
+   "look": "metal"
+  },
+  {
+   "name": "stripe",
+   "size": [
+    0.078,
+    0.504,
+    0.022
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.034
+   ],
+   "on": "face",
+   "colour": "#e0b020",
+   "look": "metal"
+  }
+ ]
+}

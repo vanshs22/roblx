@@ -1,0 +1,120 @@
+{
+ "about": "open-face knight helm: dome over the skull, brow band, nose guard, cheek guards, aventail, plume",
+ "parts": [
+  {
+   "name": "dome",
+   "shape": "ball",
+   "size": [
+    0.56,
+    0.34,
+    0.58
+   ],
+   "at": [
+    0,
+    0.06,
+    -0.02
+   ],
+   "colour": "#aeb7c4",
+   "look": "metal"
+  },
+  {
+   "name": "band",
+   "size": [
+    0.58,
+    0.07,
+    0.56
+   ],
+   "at": [
+    0,
+    -0.1,
+    0.0
+   ],
+   "on": "dome",
+   "colour": "#e0b020",
+   "look": "metal",
+   "round": 0.2
+  },
+  {
+   "name": "nose",
+   "size": [
+    0.05,
+    0.26,
+    0.05
+   ],
+   "at": [
+    0,
+    -0.2,
+    0.3
+   ],
+   "on": "dome",
+   "colour": "#aeb7c4",
+   "look": "metal"
+  },
+  {
+   "name": "cheek",
+   "pair": true,
+   "size": [
+    0.05,
+    0.3,
+    0.24
+   ],
+   "at": [
+    0.29,
+    -0.2,
+    0.04
+   ],
+   "on": "dome",
+   "colour": "#aeb7c4",
+   "look": "metal"
+  },
+  {
+   "name": "aventail",
+   "size": [
+    0.6,
+    0.26,
+    0.1
+   ],
+   "at": [
+    0,
+    -0.22,
+    -0.28
+   ],
+   "on": "dome",
+   "colour": "#8d97a6",
+   "look": "metal"
+  },
+  {
+   "name": "crest",
+   "size": [
+    0.07,
+    0.12,
+    0.5
+   ],
+   "at": [
+    0,
+    0.18,
+    -0.02
+   ],
+   "on": "dome",
+   "colour": "#b32020",
+   "look": "cloth"
+  },
+  {
+   "name": "plume",
+   "size": [
+    0.1,
+    0.3,
+    0.26
+   ],
+   "at": [
+    0,
+    0.26,
+    -0.3
+   ],
+   "on": "dome",
+   "colour": "#c42a2a",
+   "look": "cloth",
+   "kind": "loose"
+  }
+ ]
+}

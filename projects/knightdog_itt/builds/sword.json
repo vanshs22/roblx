@@ -1,0 +1,102 @@
+{
+ "about": "longsword, point up, gripped at the hilt",
+ "parts": [
+  {
+   "name": "grip",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": "#4a2f1c",
+   "look": "wood"
+  },
+  {
+   "name": "pommel",
+   "shape": "ball",
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "at": [
+    0.0,
+    -0.12,
+    0.0
+   ],
+   "on": "grip",
+   "colour": "#e0b020",
+   "look": "metal"
+  },
+  {
+   "name": "guard",
+   "size": [
+    0.25,
+    0.045,
+    0.06
+   ],
+   "at": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "on": "grip",
+   "colour": "#e0b020",
+   "look": "metal"
+  },
+  {
+   "name": "blade",
+   "size": [
+    0.07,
+    0.8,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.54,
+    0.0
+   ],
+   "on": "grip",
+   "colour": "#e6ecf3",
+   "look": "metal"
+  },
+  {
+   "name": "fuller",
+   "size": [
+    0.02,
+    0.7,
+    0.025
+   ],
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "on": "grip",
+   "colour": "#9aa8b8",
+   "look": "metal"
+  },
+  {
+   "name": "tip",
+   "shape": "cone",
+   "size": [
+    0.07,
+    0.1,
+    0.02
+   ],
+   "at": [
+    0.0,
+    0.99,
+    0.0
+   ],
+   "on": "grip",
+   "colour": "#e6ecf3",
+   "look": "metal"
+  }
+ ]
+}

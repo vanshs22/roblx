@@ -1,0 +1,22 @@
+{
+ "name": "knightdog",
+ "words": "words.json",
+ "cast": "cast.json",
+ "shots": [
+  {
+   "name": "knight",
+   "file": "shots/knight.json",
+   "starts_on": "Halt!"
+  },
+  {
+   "name": "knight_wide",
+   "file": "shots/knight_wide.json",
+   "starts_on": "Who"
+  },
+  {
+   "name": "dog",
+   "file": "shots/dog.json",
+   "starts_on": "there?"
+  }
+ ]
+}

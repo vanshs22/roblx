@@ -1,0 +1,37 @@
+{
+ "about": "forearm guard",
+ "parts": [
+  {
+   "name": "guard",
+   "size": [
+    0.375,
+    0.525,
+    0.375
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": "#9aa4b2",
+   "look": "metal",
+   "round": 0.25
+  },
+  {
+   "name": "cuff",
+   "size": [
+    0.405,
+    0.075,
+    0.405
+   ],
+   "at": [
+    0.0,
+    0.24,
+    0.0
+   ],
+   "on": "guard",
+   "colour": "#5a3a22",
+   "look": "wood"
+  }
+ ]
+}

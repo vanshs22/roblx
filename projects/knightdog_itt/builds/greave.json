@@ -1,0 +1,38 @@
+{
+ "about": "shin guard",
+ "parts": [
+  {
+   "name": "guard",
+   "size": [
+    0.351,
+    0.52,
+    0.351
+   ],
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": "#9aa4b2",
+   "look": "metal",
+   "round": 0.25
+  },
+  {
+   "name": "knee",
+   "shape": "ball",
+   "size": [
+    0.325,
+    0.195,
+    0.325
+   ],
+   "at": [
+    0.0,
+    0.26,
+    0.026
+   ],
+   "on": "guard",
+   "colour": "#b9c2cf",
+   "look": "metal"
+  }
+ ]
+}
