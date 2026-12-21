@@ -29,8 +29,8 @@ cm = bpy.data.materials.new('cyc'); cm.use_nodes = True; b = cm.node_tree.nodes[
 cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); cam.parent = rig; sc.camera = cam
 
 
-def light(nm, size, e, loc, col=(1, 1, 1)):
-    l = bpy.data.lights.new(nm, 'AREA'); l.size = size; l.energy = e; l.color = col; o = bpy.data.objects.new(nm, l); sc.collection.objects.link(o); o.parent = rig; o.location = loc
+def light(nm, size, e, loc, col=(1, 1, 1)):  # lights hidden from camera
+    l = bpy.data.lights.new(nm, 'AREA'); l.size = size; l.energy = e; l.color = col; o = bpy.data.objects.new(nm, l); sc.collection.objects.link(o); o.parent = rig; o.location = loc; o.visible_camera = False
     o.rotation_euler = (Vector((0, 0, 1.3)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
 light('key', 3, 320, (-2.5, -3, 3.5), (1, .95, .88)); light('fill', 4, 70, (3, -2.5, 1.5), (.85, .9, 1)); light('rim', 2, 380, (1.5, 3, 3), (1, .92, .85))
 

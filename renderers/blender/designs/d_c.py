@@ -454,6 +454,7 @@ def hair(st, root, hb):
             elif dd < want * .7: q = loc + nrm * want * .7
             if q.z < zmin: q.z = zmin + (q.z - zmin) * .2
             v = (q - p).normalized(); p = q; n = nrm; pts.append(q); refs.append(nrm)
+        if max((q - c).length for q in pts) > .46: return  # runaway lock (spike artifact): skip
         var = rnd.uniform(.8, 1.15); stk = rnd.random() < (.14 if style != 'curly' else .08); ph = rnd.uniform(0, TAU)
         col = lambda tt, th, f: shade(lerp(sp['streak'], sp['hair_tip'], tt * .5) if stk and tt > .25 else tuple(x * var for x in lerp(sp['hair_root'], sp['hair_tip'], tt ** 1.4)), f, 2.5)
         G.loft(pts, lambda tt, th: (w * 1.3 * (1 - tt ** 2) ** .7 * (1 + .3 * g(tt, .2, .2)) + .002, t * .75 * (1 - .6 * tt) + .002, .07 * math.cos(4 * th) * (abs(math.cos(th)) < .7)),
