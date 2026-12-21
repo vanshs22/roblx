@@ -9,6 +9,19 @@ in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`
 `engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy over `render/src/`.
 Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place needs ~60-90 s; run in background, don't pipe through a short timeout).
 
+## 0. GATES - nothing is shown to the user until all pass
+Failure that created these: props were built blind from numbers, judged from ONE front still, and shown. Square tyres, a sword not in the hand, a flat helmet reached the user.
+1. **Reference line.** Per prop write 3 silhouette features (Model T: round spoked wheels, upright boxy cabin, brass lamps; sallet: dome, brim, open face, neck tail; sword: hilt+guard+blade, gripped fist).
+2. **Turnaround gate.** `node render/short.mjs <proj> --name tb --builds <props>` gives front/side/back/face/walk/run per prop. Fail if any feature missing from the SIDE view (wheel must read as a disc, not a block).
+3. **Fit gate.** `python3 -I tools/fit_sheet.py <proj> <shot> <figure>` then render the 4 shots of `<proj>_fit` and compose one sheet. Check: hand wraps grip (blade rises from the fist, not beside the arm); no piece inside the body; nothing hovering; cape/cloak visible from the FRONT (needs shoulder fall + side drape); helm sits on the head and face is open; shield on the forearm.
+4. **Layout gate.** One line before rendering: camera pos, hero pos, prop pos, light direction, sky. Hero and key prop both inside the 9:16 frame (x within +-1.7 m at 12 m).
+5. Show the user ONE 4-angle sheet, not many stills. Say what failed and what is unchecked.
+
+## 0b. Verified parts (reuse, do not reinvent)
+- Wheel: `shape: wheel` size [thickness, d, d] (lies across x) + a bigger darker `wheel` tyre ring + brass hub ball + 6-8 thin spoke boxes turned. Never a plain box.
+- Cloak: collar at shoulders + two side falls + back drape, `kind: loose`; drape at least 0.7 wide and extending past the shoulders (x +-0.4) so the front view shows it.
+- Sword grip: put the grip centre at the hand origin, blade along the grip axis, guard 0.3 wide. Tilt by baking turn into parts.
+
 ## 1. Read the story first (before any JSON)
 Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md`.
 
