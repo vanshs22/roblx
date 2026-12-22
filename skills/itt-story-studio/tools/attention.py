@@ -122,7 +122,7 @@ def lens(play, m, t0, t1, scene_first):
     bending = not thing and any(x['who'] == owner and x['verb'] in ('pick_up', 'put_down') and x['from'] < t1 - 0.2 and x['to'] > t0 for x in play.acts)
     if bending and SIZE.index(B) < 3: B = 'whole_body'   # room to bend down
     y0, y1 = clamp(drift + s0 * (1 if drift <= 0 else -1), -62, 62), clamp(drift + s1 * (1 if drift <= 0 else -1), -62, 62)
-    if style in ('orbit', 'triumph'): y0, y1 = g['side'], g['to_side']
+    if style in ('orbit', 'triumph'): mid = clamp(facing * 0.7, -60, 60); y0, y1 = mid + g['side'], mid + g['to_side']   # round the face, not round the spot
     rise0, rise1 = g['rise'], g.get('to_rise', g['rise']); on = who; inc = []
     mine = [p for p, w in play.state(t0 + 0.3)['props'].items() if w == owner]
     if b and A in ('wide', 'whole_body', 'far') and apart < 4: inc = [partner]
@@ -148,7 +148,7 @@ def lens(play, m, t0, t1, scene_first):
     moving = [x for x in play.acts if x['who'] == owner and x['verb'] in SPEED and x['from'] < t1 and x['to'] > t0]
     if moving and not thing and not (b and apart < 4) and style not in ('two', 'finale', 'establish', 'triumph'):   # go with them; a moving subject is never chased out of its own picture
         k0.pop('include', None); k1.pop('include', None); lead = moving[0]
-        far = lead['on'] if lead['on'] in play.actors else None
+        y0, y1 = clear_view(play, owner, [], t0, t1, y0, y1); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
         return style, {'keys': [k0, k1], 'follow': who, **more}
     return style, {'keys': [k0, k1], **more}
 

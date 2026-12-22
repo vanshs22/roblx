@@ -572,8 +572,24 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			}
 		}
 	};
+	if (shot.camera.eyes_of) actors.get(shot.camera.eyes_of)!.figure.root.visible = false;   // we are looking out of this head
+	// Who stands between the lens and somebody's face (of three rays, two are stopped).
+	const crossedBy = (who: string, t: number) => {
+		const {figure, scale} = actors.get(who)!;
+		const head = figure.head.localToWorld(new Vector3(0, 0.7, 0));
+		const stopped = [-0.16, 0, 0.16].flatMap((aside) => {
+			const spot = head.clone().addScaledVector(new Vector3(1, 0, 0).applyQuaternion(camera.quaternion), aside * scale);
+			const way = camera.position.clone().sub(spot);
+			ray.near = 0;
+			ray.far = way.length();
+			ray.set(spot, way.normalize());
+			const other = [...actors.entries()].find(([name, each]) => name !== who && each.figure.root.visible && ray.intersectObject(each.figure.root, true).length);
+			return other ? [other[0]] : [];
+		});
+		return stopped.length > 1 ? stopped[0] : null;
+	};
 	const struck: string[] = [];
 	strike();
 	if (struck.length) console.log(`struck from ${shot.name}: ${[...new Set(struck)].join(', ')} (${struck.length})`);
-	return {pose, draw, measure, measureThings, measureBuilds, measureCrowd, measureCrossings, viewBlocked, talkers, report, boxOf, camera, world, grips: (t: number) => gripsAt(world, t), thingSpots: (t: number) => [...loose.keys()].map((name) => ({name, spot: placeThing(world, name, t).spot.toArray(), moving: holderOf(world, name, t) !== null}))};
+	return {crossedBy, pose, draw, measure, measureThings, measureBuilds, measureCrowd, measureCrossings, viewBlocked, talkers, report, boxOf, camera, world, grips: (t: number) => gripsAt(world, t), thingSpots: (t: number) => [...loose.keys()].map((name) => ({name, spot: placeThing(world, name, t).spot.toArray(), moving: holderOf(world, name, t) !== null}))};
 };
