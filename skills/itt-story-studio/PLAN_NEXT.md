@@ -1,53 +1,105 @@
-# Plan: from "0 faults" to a film that looks right
+# Plan: from small plays to told stories
 
-Written after the review of King, Street Thief and Same Cake. The checks said 0 faults; the viewer saw glitching hands,
-a wrong sword, cameras too close, scenes in the wrong place and a story that does not hold. So the checks come first.
+Replaces both older plans. Status: waiting for the user's yes. Nothing below is built yet.
 
-| # | What the viewer saw | Real cause | Fix | Done when |
+## What is wrong
+
+The user, on Lunch Thief and Smallest Knight: "this is not even a story". Checked against the 11 videos in `reference-videos/`:
+
+| | References | Our last two |
+|---|---|---|
+| Who tells it | one narrator: 10 of 11 "I", 1 "you" | people talking in a room |
+| First line | a strange rule or a shock (8 of 11: "In this town / world ...") | an everyday problem |
+| Picture | shows what the sentence names, often with nobody in it (clock, lantern, street) | the person who speaks |
+| Setups in the first 26 s | 4 to 8 (3 videos counted by eye) | 2 and 3 |
+| Shots in 26 s | 14 to 19 | 13 and 14 |
+| Last line | changes what the start meant | sums up |
+
+The number of shots was nearly right. What they showed was wrong. Cause: `story.py` caps the narrator at 45% and places at three, and the director cuts to whoever speaks. The engine's own story method asks for the reference form, and our skill bypassed it. Its gate also said "2 different setups, need at least 4", and we shipped anyway.
+
+## 1. Story (`story.py`, `STORY_SHEET.md`, `library/story_shapes.json`)
+
+- One narrator, a child or the hero, says at least 80% of the words. One to three short quoted lines.
+- 75 to 85 words for 25 s. One sentence, one picture.
+- Six steps: **rule** (0-3 s) > **how it works, small then big** (3-7) > **the law or danger** (7-9) > **my person and one odd detail** (9-13) > **it goes wrong, first try fails** (13-20) > **the odd detail explained, last line turns the start around** (20-25).
+- A rule passes only if you can see it, it can be small or big, and it touches the hero's own life.
+- Second shape for later: told comedy (one insult, one clever answer), as in `e825df4e`.
+- Remove `danger` / `costs`, the three-place limit and the narrator limit. Replace both example stories.
+
+Pass: a reader who sees only the script can say the rule, the problem and the twist.
+
+## 2. When to go where (`direct.py`, `attention.py`)
+
+| Cut to | When the sentence |
+|---|---|
+| wide of a new place | names a place, a time or "everyone" |
+| the thing alone, filling the picture | names a thing: clock, boots, sign |
+| one person, mid | names a person for the first time |
+| face, slow push in | is a feeling or a question |
+| the same place, changed | says something broke, left or came back |
+| low, looking up / high, looking down | makes somebody big / small |
+| wide, pulling out | is the last line |
+
+- The beat becomes one sentence with its own scene. New: a picture with nobody in it; crowds, lamps off and speech bubbles passed on to the engine, which already has them.
+- Come back to a place at another time of day instead of building a new one.
+
+Pass: 5 to 8 setups and 13 to 18 shots in 25 s; no picture longer than 3 s; at least 3 pictures without a person; the engine's "Pace" fault stops the render.
+
+## 3. Look and depth (scene presets)
+
+- One main colour per place and one light with a reason (lamp, window, low sun). The colour changes when the story turns.
+- Three layers in every wide picture: something near the lens, the action, something far away.
+- Lived-in places: worn edges, clutter with a purpose, lit windows, people in the background doing something.
+- No empty ceiling or bare floor over a quarter of the picture. Faces stay the clearest thing, also at night.
+- Limit: the engine draws painted toy blocks. It can look like a real, lived-in world; it cannot look like a photo.
+
+Pass: stills put beside reference frames, judged by the user.
+
+## 4. Movement
+
+- One clear action per picture, started before the cut and finished on the word.
+- Get ready, act, settle: weight before a jump, overshoot, a small bounce. Hair, cloth and rope follow late.
+- Nobody stands still; people behind react.
+- The arm and foot checks stay, and a fault stops the render.
+
+## 5. Voice, sound, captions
+
+- One narrator voice who acts: slower for the secret, faster in danger. A short silence before the twist.
+- A sound on most cuts, music that changes at the turn.
+- Captions of one to three words, one key word in colour.
+
+## Kept
+
+Shot sizes, moves and angles; natural voices; face light; lens inside the room; motion checks.
+
+## Order, with a stop for the user each time
+
+1. Script and picture table. **User says yes.**
+2. Sections 1 and 2 built; stills of every picture beside reference frames. **User says yes.**
+3. Sections 3 to 5; one 25 s draft. **User says yes.**
+4. One new topic straight from the skill, no hand fixes, to prove the skill and not the video.
+5. Only then 60 s and HD.
+
+Dropped: more work on Lunch Thief and Smallest Knight, and the rewrites of Workshop Man and King's Presents.
+
+## Worked example: "Every Lie Lifts You"
+
+Rule: a lie lifts you off the ground; the bigger the lie, the higher. Odd detail: Dad wears iron boots. Twist: they were never for work. 83 words, about 25 s.
+
+| # | Narrator | Picture | Place, light | Shot |
 |---|---|---|---|---|
-| 1 | Hands glitch | The audit follows where a hand is, never how fast it turns, whether it shakes, or whether the arm is inside the body | Measure turning, shaking and arm-in-body; then smooth the arm solver and keep elbows out of the body | New checks fail on today's films and pass after the fix |
-| 2 | Sword held wrong | The blade is built along the forearm: when he points, it points at his own face | Blade across the fist; at the belt unless there is a fight | Sword stills: rest, walk, point, strike |
-| 3 | Camera too close | Close is the default; talk and tension go to chest and face | Default is waist to whole body; a face shot only for the 2 or 3 biggest feelings | Head under 30% of picture height except in those shots |
-| 4 | Wrong places | There is no throne room and no castle gate, so the king stood in a meadow and the guard at an inn | Build both; every person has places where they belong; the lint refuses the rest | King only in the throne room, guard at the gate or beside the king |
-| 5 | Story does not hold | Beats have a `because`, but nobody says how people get from one place to the next, or why Mia has the duck | Every scene change needs a `how`: who goes, why, and we see them leave or arrive | Readable from the pictures with the sound off |
-| 6 | Not smooth | Walks start and stop at once, turns are linear | Ease starts, stops and turns | No step in speed above the limit |
-
-**The rule of this plan: fix the skill, never the run.** A defect becomes a rule in a tool, an item in the library, or a check
-that refuses. No story sheet is tuned by hand to hide a weakness of the skill. The three old films are only the "before".
-
-| Goes into | What |
-|---|---|
-| Engine patches | smooth arms, elbows out of the body, blade across the fist, eased walking |
-| `library/places` | throne room, castle gate, and for every place who belongs there |
-| `library/outfits.json` | sword at the belt; `direct.py` draws it only when a scene has a fight |
-| `library/story_shapes.json` | ready story skeletons with the reason for every scene change, so that any AI writes a sequence and not a list |
-| `story.py` | refuses: a person in a place where they do not belong, a scene change without `how`, a thing nobody was given |
-| `attention.py` | distance rules: waist to whole body by default, a budget for faces |
-| `motion.mjs`, `video_qa.py` | the new checks, each with a sabotaged run that must fail |
-
-**Proof.** Three topics the skill has never seen (a castle, a school, a street), written from the guide alone and compiled
-without touching any tool in between. They pass when hands, places, distance and story hold in the stills and in the moving draft.
-
-Order: 1 checks, 2 hands and sword, 3 places, 4 camera, 5 story shapes and lint, 6 three new topics as stills, 7 moving drafts, 8 look at every second, fix the skill, repeat, 9 HD.
-
-## Example of a sequence that holds (goes into the guide)
-1. **Throne room.** The king throws a golden cup at a rich man. "Boring! Next!"
-2. **Mia's home, that evening.** Grandpa gives her a small box. "He lost this when we were boys. Take it to him."
-3. **Castle gate, morning.** The guard bars the way. "Only gold gets in." She ducks past him, through the gate.
-4. **Throne room.** She runs in, the guard after her. "Another box?" He lifts it to throw it. "Open it!"
-5. **Throne room.** He opens it: his toy duck. Nobody moves. "Who kept this?" "My grandpa. Your best friend."
-6. **Throne room, later.** Grandpa stands in the door. The king comes down to him. "The present he wanted was a friend."
-
-# Second plan (22 December): from "clear" to "worth watching"
-
-Measured on four 20-25 s drafts: of 42 shots none was a face, one was close, half were the same full body picture; stories had 7 steps in 20 s, no danger said aloud, no choice.
-
-| What | Done in |
-|---|---|
-| short story rules: question, danger, cost | `story.py`, `STORY_SHEET.md` |
-| shot sizes, moves, angles; shot list per beat; "flat" warning | `attention.py`, `direct.py` |
-| close shots clear of arms and boxes, face first | `attention.py` `face_on` |
-| one real voice per person | `library/voices.json`, `direct.py` |
-| light for the face, lens stays in the room, softer mouths, lower captions | engine patches |
-| gifts and meetings open to the lens | `play.py` |
-| open: `workshop_man` and `king_presents` still follow the old story recipe | |
+| 1 | In this town, every lie lifts you off the ground. | people drift above the street, the boy looks up | street, noon | wide, rising |
+| 2 | Small lie? One inch. | a teacher praises an ugly drawing; her shoes leave the floor | classroom | close on the shoes |
+| 3 | Big lie? We tie the mayor to his statue. | the mayor floats on a rope like a balloon | square, noon | low, looking up |
+| 4 | One law: never lie outside. | the sign alone: NO LYING OUTDOORS | square | thing, push in |
+| 5 | My dad never floats. | Dad, smiling, feet on the ground | front door, golden | mid |
+| 6 | Just iron boots. "For work," he says. | the boots alone, heavy steps | front door, golden | thing, low |
+| 7 | Then the boots broke. | a strap snaps; Mom's empty chair behind | porch, sunset | thing, static |
+| 8 | "Dad, are you okay?" | the boy's face | porch, sunset | close, push in |
+| 9 | "I'm fine," he said. | Dad's face; it starts to slide up out of the picture | porch, sunset | close, static |
+| 10 | And up he went. | Dad above the roofs, tiny | street, night | wide, looking up |
+| 11 | I grabbed the rope. It snapped. | hands on the rope, then empty | street, night | close, then high |
+| 12 | I shouted, "I miss Mom too!" | the boy small under a street lamp | street, night | high, zoom in |
+| 13 | He stopped. "I'm not fine." | Dad's face, lit from below | sky, night | close, static |
+| 14 | And he came down. | feet touch the ground, a hug | street, night | mid, slow push |
+| 15 | Today he walked me to school. Barefoot. | two pairs of feet; the boots left behind on the porch | street, morning | low, pull out |
