@@ -272,7 +272,7 @@ const clockFor = (words, shot) => {
 	};
 };
 
-const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high', 'flight', 'on'];
+const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high', 'flight', 'on', 'bend'];
 
 const PART_HINT = 'or a part of one after a dot, such as "giant.hand"';
 
@@ -289,7 +289,7 @@ const readMoves = (figure, context) => {
 	return (figure.moves ?? []).map((entry, i) => {
 		const here = `${where} move ${i + 1} (${entry.move})`;
 		need(allow(entry, MOVE, here), ['at', 'move'], here);
-		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, thing: entry.thing, on: entry.on, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
+		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, bend: entry.bend, thing: entry.thing, on: entry.on, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
 		if (entry.target !== undefined) move.target = readTarget(entry.target, names, things, here, isPart);
 		if (entry.move === 'float' && !(entry.height >= 0 && entry.height <= 40)) fail(`${here}: give "height", how many metres above the ground, from 0 to 40.`);
 		if (entry.move === 'grab' && !ropes.includes(entry.rope)) fail(`${here}: "rope" must be the "name" of a rope listed in this shot file. Ropes: ${ropes.join(', ') || 'none'}.`);

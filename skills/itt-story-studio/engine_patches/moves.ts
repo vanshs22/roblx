@@ -38,7 +38,7 @@ type Holder = {who: string; hand: 'left' | 'right'};
 type Flight = {from: Vector3 | null; lasts: number; up: number; spins: number; caught?: boolean};
 export type Keeping = {t: number; holder: Holder | null; spot: Vector3 | null; flight?: Flight; how?: string};
 
-type Leg = {from: Vector3; to: Vector3; start: number; end: number; speed: number; distance: number; phase: number; turns: number; stride: number; floats?: boolean; hop?: boolean};
+type Leg = {from: Vector3; to: Vector3; start: number; end: number; speed: number; distance: number; phase: number; turns: number; stride: number; floats?: boolean; hop?: boolean; bend?: number};
 type Heading = {t: number; angle: number; length: number};
 
 export type Actor = {
@@ -118,7 +118,7 @@ export const castActor = (plan: FigurePlan, figure: Figure, scale: number, seed:
 			if (distance > 0.02 && !spec.travels.keeps) addHeading(move.t - 0.12, headingTo(spot, to), Math.min(0.42, length));
 			// Half strides come out whole, so every walk starts and ends with the feet together: no slide, no foot left behind.
 			const steps = Math.max(1, Math.round(distance / ((spec.travels.stride * scale) / 2)));
-						actor.legs.push({from: spot, to, start: move.t, end: move.t + length, speed, distance, phase, turns: steps * Math.PI, stride: (2 * distance) / steps});
+						actor.legs.push({from: spot, to, bend: move.bend, start: move.t, end: move.t + length, speed, distance, phase, turns: steps * Math.PI, stride: (2 * distance) / steps});
 			actor.stances.push({t: move.t, move, spec});
 			spot = to;
 			phase += steps * Math.PI;
@@ -152,10 +152,12 @@ export const walkAt = (actor: Actor, t: number) => {
 		const span = Math.max(0.01, leg.end - leg.start);
 		const u = leg.hop ? clamp((t - leg.start) / span) : ramped(clamp((t - leg.start) / span), leg.floats ? 0.4 : Math.min(0.42, 0.3 / span));
 		place = leg.from.clone().lerp(leg.to, u);
+		const aside = leg.bend ? new Vector3(leg.from.z - leg.to.z, 0, leg.to.x - leg.from.x).normalize() : null;   // round somebody who stands in the way
+		if (aside) place.addScaledVector(aside, leg.bend! * Math.sin(Math.PI * u) ** 2);
 		phase = leg.phase + leg.turns * u;
 		stride = leg.stride / (STUD * actor.scale);
 		speed = leg.speed;
-		way = leg.distance > 0.02 ? headingTo(leg.from, leg.to) : null;
+		way = leg.distance > 0.02 ? headingTo(leg.from, aside ? leg.to.clone().addScaledVector(aside, leg.bend! * Math.PI * Math.sin(2 * Math.PI * u)) : leg.to) : null;
 	}
 	return {place, phase, stride, speed, way};
 };

@@ -82,6 +82,19 @@ def restless(cut, end, play, beats):
     return out
 
 
+def clear_view(play, who, wanted, t0, t1, y0, y1, away=3.2):
+    """Nobody else walks between the lens and a close face: turn the camera as little as it takes."""
+    a = play.actors[who]; rest = [x for w, x in play.actors.items() if w != who and w not in wanted]
+    def crowded(add):
+        bad = 0
+        for i in range(9):
+            t = t0 + (t1 - t0) * i / 8; y = math.radians(y0 + add + (y1 - y0) * i / 8); p = a.where(t)
+            for o in rest:
+                q = o.where(t); x, z = q[0] - p[0], q[1] - p[1]; along = x * math.sin(y) + z * math.cos(y); bad += 0.25 < along < away + 0.6 and abs(x * math.cos(y) - z * math.sin(y)) < 0.45 + 0.6 * max(0, 1 - along / away)
+        return bad
+    add = min((s * k for k in range(0, 61, 6) for s in (1, -1) if abs(y0 + s * k) <= 70), key=lambda k: (crowded(k), abs(k))); return y0 + add, y1 + add
+
+
 def lens(play, m, t0, t1, scene_first):
     """One window -> camera keys (times from the cut). The lens stays on the audience's side of everybody, so left stays left."""
     who, partner, kind = m['who'], m.get('partner'), m['kind']; long = t1 - t0
@@ -93,7 +106,7 @@ def lens(play, m, t0, t1, scene_first):
     style = m.get('style')
     if not style:
         style = ('insert' if kind == 'insert' else 'react' if kind == 'react' and m.get('strong') else 'follow' if act.get('verb') in SPEED else 'action' if kind == 'action' else
-                 'ots' if kind == 'talk' and b and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and next((c['feel'] for c in reversed(play.changes) if c['who'] == partner and c['at'] <= t1), '') not in ('fear', 'terror', 'shock') and not any(x['who'] == partner and x['from'] < t1 and x['to'] > t0 and x['verb'] not in ('look', 'nod', 'turn', 'give') for x in play.acts) and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
+                 'ots' if kind == 'talk' and b and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and next((c['feel'] for c in reversed(play.changes) if c['who'] == partner and c['at'] <= t1 + 0.4), b.feel or '') not in ('fear', 'terror', 'shock') and not any(x['who'] == partner and x['from'] < t1 and x['to'] > t0 and x['verb'] not in ('look', 'nod', 'turn', 'give') for x in play.acts) and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
     g = G[style]; A, B = g['a'], g['b']
     if kind == 'react' and style == 'talk': A = B = 'chest_up'
     if kind == 'closer': A, B = 'waist_up', 'chest_up'
@@ -103,6 +116,7 @@ def lens(play, m, t0, t1, scene_first):
     facing = a.turned(t0 + min(0.5, long / 2)); drift = clamp(facing * (0.6 if kind in ('talk', 'react', 'open') and not b else 0.42), -52, 52); s0, s1 = g['side'], g.get('to_side', g['side'] * 0.4)
     if b and abs(b.where(t0)[0] - a.where(t0)[0]) > 0.5 and kind in ('talk', 'react') and style != 'ots': drift = clamp(bearing(a.where(t0), b.where(t0)) * 0.3, -28, 28)   # see the face from the side its partner is on
     if b and apart < 3 and (kind == 'action' or style in ('two', 'impact', 'finale')): drift = clamp(facing * 0.12, -12, 12)   # two people at work are seen from the side they both share
+    if b and apart < 3 and act.get('verb') in ('punch', 'kick', 'push', 'hit', 'block'): drift = math.copysign(26, bearing(a.where(t0), b.where(t0)))   # a fight is seen over the edge of one of them: never two profiles
     low = lambda w: any(x['who'] == w and x['verb'] in ('fall', 'fall_front', 'lie_down', 'sleep') and x['from'] < t1 - 0.2 and not any(y['who'] == w and y['verb'] == 'get_up' and x['from'] < y['from'] < t0 for y in play.acts) for x in play.acts)
     if not thing and low(owner): g = {**g, 'rise': 1.0, 'to_rise': 1.2}; A = B = 'whole_body'; style = 'high' if style not in ('impact', 'action', 'two') else style   # somebody on the ground is looked down on, from far enough to read the body
     bending = not thing and any(x['who'] == owner and x['verb'] in ('pick_up', 'put_down') and x['from'] < t1 - 0.2 and x['to'] > t0 for x in play.acts)
@@ -112,7 +126,8 @@ def lens(play, m, t0, t1, scene_first):
     rise0, rise1 = g['rise'], g.get('to_rise', g['rise']); on = who; inc = []
     mine = [p for p, w in play.state(t0 + 0.3)['props'].items() if w == owner]
     if b and A in ('wide', 'whole_body', 'far') and apart < 4: inc = [partner]
-    if A in ('wide', 'far', 'whole_body') and m.get('others'): inc = list(dict.fromkeys([*inc, *[w for w in m['others'] if w != who]]))
+    if A in ('wide', 'far', 'whole_body') and m.get('others') and not (b and style in ('action', 'impact')):   # two who fight fill the picture; who only watches does not make them small
+        inc = list(dict.fromkeys([*inc, *[w for w in m['others'] if w != who]]))
     if mine and not thing and kind in ('open', 'action', 'talk') and SIZE.index(B) >= 2: inc = inc + mine[:1]   # what somebody holds belongs in the picture
     base = {'on': on, **({'include': inc} if inc else {})}; more = {'sway': g['sway']} if 'sway' in g else {'sway': 2.2} if feel in ('terror', 'fear') and kind != 'insert' else {}
     tilt = {'tilt': g['tilt'] * (1 if facing >= 0 else -1)} if 'tilt' in g else {}
@@ -123,6 +138,7 @@ def lens(play, m, t0, t1, scene_first):
     if style == 'ots' and b:   # the edge of the listener's shoulder in the corner, the speaker's face clear beside it
         p, q = a.where(t0), b.where(t0); way = bearing(p, q); off = math.degrees(math.asin(min(0.9, (0.34 * b.scale + 0.17) / max(apart, 0.7)))); yaw = clamp(way - math.copysign(off, way), -78, 78)
         return style, {'keys': [{'at': 0, 'on': who, 'framing': 'waist_up', 'yaw': r2(yaw), 'rise': 0.14}, {'at': 'end', 'on': who, 'framing': 'waist_up' if long < 1.6 else 'chest_up', 'yaw': r2(yaw * 0.97), 'rise': 0.12}], **more}
+    if kind in ('talk', 'react', 'closer') and SIZE.index(B) < 3 and not thing: y0, y1 = clear_view(play, owner, inc, t0, t1, y0, y1)
     k0 = {'at': 0, **base, 'framing': A, 'yaw': r2(y0), 'rise': rise0, **tilt}; k1 = {'at': 'end', **base, 'framing': B, 'yaw': r2(y1), 'rise': rise1, **tilt}
     if SIZE.index(B) < 3 and SIZE.index(A) >= 3 and partner not in inc: k1.pop('include', None)
     if style == 'rack' and b: return style, {'keys': [{**k0, 'include': [partner], 'focus': who}, {**k0, 'at': r2(long * 0.45), 'include': [partner], 'focus': who}, {**k0, 'at': r2(long * 0.62), 'include': [partner], 'focus': partner}, {**k0, 'at': 'end', 'include': [partner], 'focus': partner}], 'blur': 1.6, **more}

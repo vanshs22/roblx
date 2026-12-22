@@ -137,7 +137,7 @@ def main(story_path, engine, voices):
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them
             dump({'scene': f'scenes/{r:02d}.json', 'scene_from': round(starts - grid(offset), 4), 'camera': x['camera']}, P / f'shots/{n}.json')
-            shots.append({'name': n, 'file': f'shots/{n}.json', 'starts_at': round(starts, 4)}); cuts.append([round(starts, 4), cut])
+            shots.append({'name': n, 'file': f'shots/{n}.json', 'starts_at': round(starts, 4)}); hit = cut == 'flash' and x['style'] == 'impact' and x['cue'] - x['from'] > 0.3; cuts.append([round(starts, 4), 'cut' if hit else cut]); cuts += [[round(offset + x['cue'], 4), 'flash']] if hit else []   # white at the blow, not before it
             board.append({'n': len(shots), 'beat': b['n'], 'part': b['part'], 'start': round(offset + x['from'], 2), 'seconds': round(x['to'] - x['from'], 2), 'peak': round(offset + x['cue'], 2), 'scene': b['scene'], 'place': place, 'light': light, 'who': [x['who']], 'shot': x['style'], 'kind': x['kind'],
                 'say': [[q['who'], q['text']] for q in spoken if offset + x['from'] - 0.2 <= q['at'] < offset + x['to'] - 0.2], 'do': b.get('do', {}), 'feel': b.get('feel', {}), 'spots': {w: v['at'] for w, v in play.state(x['from'])['people'].items()}, 'camera': x['style'], 'cut': cut, 'fx': b.get('fx', []), 'why': x['why'], 'tension': heat[b['n'] - 1]})
             log.append({'shot': n, 'at': round(offset + x['from'], 2), **play.state(x['from'])})

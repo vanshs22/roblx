@@ -1,4 +1,4 @@
-import {Box3, type InstancedMesh, Matrix4, type Mesh, type MeshBasicMaterial, type Object3D, PerspectiveCamera, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
+import {Box3, type InstancedMesh, type Intersection, Matrix4, type Mesh, type MeshBasicMaterial, type Object3D, PerspectiveCamera, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
 import {BODY, buildFigure, type Figure, STUD} from './body';
 import {buildRig, drawnBox, isPartOfRig, isSeenThrough, mouthFault, type Rig} from './builds';
 import {buildCameraPath} from './camera';
@@ -534,6 +534,15 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 		return screenBox(camera, part === 'head' ? figure.head : figure.root, width, height);
 	};
 	// A film crew carries away whatever stands between the lens and the actors, for that one shot.
+	const remove = (hit: Intersection) => {
+		const many = hit.object as InstancedMesh;
+		if (many.isInstancedMesh && hit.instanceId !== undefined) {
+			many.setMatrixAt(hit.instanceId, new Matrix4().makeScale(0, 0, 0));
+			many.instanceMatrix.needsUpdate = true;
+			many.computeBoundingSphere();
+		} else hit.object.visible = false;
+		struck.push(hit.object.name || hit.object.parent?.name || hit.object.type);
+	};
 	const strike = () => {
 		const seen = [...new Set(shot.camera.keys.flatMap((key) => [key.on, ...(key.include ?? [])]))].filter((who): who is string => Boolean(who) && actors.has(who!));
 		if (!seen.length || !(shot.place.backdrop.length + shot.place.scatter.length + (shot.place.things ?? []).length)) return;
@@ -541,6 +550,12 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 		for (const u of [0.02, 0.35, 0.7, 0.98]) {
 			pose(length * u);
 			scene.updateMatrixWorld(true);
+			for (const x of [-0.8, -0.3, 0.3, 0.8]) for (const y of [-0.95, -0.6, -0.2]) {   // and nothing big right under the lens
+				ray.setFromCamera(new Vector2(x, y), camera);
+				ray.far = 2.4;
+				const hit = ray.intersectObjects(scene.children, true).find(({object, point}) => object.visible && (object as Mesh).isMesh && !object.userData.flat && point.y > 0.12);
+				if (hit && !isSeenThrough(hit.object) && !ours.some((body) => isPartOf(hit.object, body))) remove(hit);
+			}
 			for (const who of seen) for (const high of [0.4, 0.85, 1.35]) {
 				const {place} = walkAt(actors.get(who)!, length * u);
 				const spot = place.setY(place.y + high * actors.get(who)!.scale);
@@ -552,18 +567,11 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 					const hit = ray.intersectObjects(scene.children, true).find(({object, point}) => object.visible && (object as Mesh).isMesh && !object.userData.flat && point.y > 0.12 && !isSeenThrough(object) && !ours.some((body) => isPartOf(object, body)));
 					ray.near = 0;
 					if (!hit) break;
-					const many = hit.object as InstancedMesh;
-					if (many.isInstancedMesh && hit.instanceId !== undefined) {
-						many.setMatrixAt(hit.instanceId, new Matrix4().makeScale(0, 0, 0));
-						many.instanceMatrix.needsUpdate = true;
-						many.computeBoundingSphere();
-					} else hit.object.visible = false;
-					struck.push(hit.object.name || hit.object.parent?.name || hit.object.type);
+					remove(hit);
 				}
 			}
 		}
 	};
-	if (shot.camera.eyes_of) actors.get(shot.camera.eyes_of)!.figure.root.visible = false;   // we are looking out of this head
 	const struck: string[] = [];
 	strike();
 	if (struck.length) console.log(`struck from ${shot.name}: ${[...new Set(struck)].join(', ')} (${struck.length})`);

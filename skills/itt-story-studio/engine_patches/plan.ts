@@ -29,6 +29,7 @@ export type MovePlan = {on?: 'back' | 'waist';
 	to?: Vec2;
 	facing?: number;
 	speed?: number;
+	bend?: number;
 	target?: Target;
 	thing?: string;
 	hand?: 'left' | 'right';
