@@ -311,7 +311,13 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 		else if (spins) object.rotateY(turned);
 	};
 
+	let before = -1e3;
 	const pose = (t: number) => {
+		const jumped = Math.abs(t - before) > 0.15;
+		before = t;
+		if (jumped) {   // who reaches for a thing in somebody else's hands needs that body in place first, or the first picture after a cut shows a jump
+			for (let i = 0; i < 2; i++) pose(t);   // body, thing in its hands, hands of the one who reaches
+		}
 		for (const rig of rigs.values()) if (!rig.worn()) rig.pose(t);
 		for (const actor of actors.values()) {
 			poseActor(world, actor, t);

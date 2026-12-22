@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One story sheet -> screenplay, performance, shots, voice track and a ready engine project. See STORY_SHEET.md.
 usage: python3 direct.py <story.json> <engine_dir> [--voices <dir of piper .onnx>] [--mute]    selftest: direct.py --selftest"""
-import hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, wave
+import hashlib, json, math, pathlib, re, shutil, subprocess, sys, tempfile, wave
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -27,6 +27,17 @@ def speak(text, voice, voices, out):
 
 def save(a, path):
     with wave.open(str(path), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+
+def group(b, where, scale):
+    """The last picture shows everybody: two in front side by side, children at their edge, tall ones behind. Only where the writer gave no "at"."""
+    if b.get('shot') != 'finale' or len(b['who']) < 3 or b.get('at') or any(o.endswith(' in') for _, o in orders(b)): return
+    other = next((x for w, o in orders(b) if w == b['on'] for x in o.split()[1:] if x in b['who']), None) or next(w for w in b['who'] if w != b['on'])
+    p, q = where(b['on']), where(other); x, z = max(-0.7, min(0.7, (p[0] + q[0]) / 2)), (p[1] + q[1]) / 2; side = 1 if p[0] > q[0] else -1
+    b['at'] = {b['on']: [r2(x + side * 0.55), r2(z)], other: [r2(x - side * 0.55), r2(z)]}
+    rest = [w for w in b['who'] if w not in b['at']]; small = [w for w in rest if scale[w] < 0.9]; tall = [w for w in rest if w not in small]; s = -1 if small and where(small[0])[0] < x else 1
+    for i, w in enumerate(small): b['at'][w] = [r2(x + s * (-1) ** i * (1.2 + 0.4 * (i // 2))), r2(z + 0.5)]
+    for i, w in enumerate(tall): b['at'][w] = [r2(x + [-s * 1.1, 0, s * 1.1][i % 3]), r2(z - 0.95 - 0.5 * (i % 3 == 1))]
+
 
 def stretches(beats):
     """Beats that are one unbroken performance. A new place, a jump in time or a thing that changes by itself starts another."""
@@ -61,12 +72,13 @@ def main(story_path, engine, voices):
     words, spoken, shots, cuts, slow, board, log, sounds_at = [], [], [], [], [], [], [], []
     heat = tension(s)
     for r, run in enumerate(stretches(beats), 1):
-        scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory)
+        scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory); play.room = scene['place'] in ROOMS
         everyone = list(dict.fromkeys(w for b in run for w in b['who'])); first = {w: next(b for b in run if w in b['who']) for w in everyone}; arriving = {}
+        group(run[0], lambda w: home['at'].get(w) or scene.get('spots', {}).get(w) or (0, 0), scale)
         for w in everyone:   # where each one is when the lights go up
             spot = first[w].get('at', {}).get(w) or home['at'].get(w) or scene.get('spots', {}).get(w) or next(p for p in SLOTS if all(gap_of(p, a.at) > 0.8 for a in play.actors.values()))
             enters = next((a for x, a in orders(first[w]) if x == w), ''); come = re.match(r'(walk|run|sprint) in$', enters)
-            if come: arriving[w] = (tuple(spot), come[1]); spot = (spot[0] * 1.5 + (0.9 if spot[0] >= 0 else -0.9), spot[1] - 2.2)
+            if come: arriving[w] = (tuple(spot), come[1]); spot = (spot[0] + (2.6 if spot[0] >= 0 else -2.6), spot[1] - 0.7) if play.room else (spot[0] * 1.5 + (0.9 if spot[0] >= 0 else -0.9), spot[1] - 2.2)
             play.enter(w, spot, first[w].get('turn', {}).get(w, max(-28, min(28, home['facing'].get(w, 28 if spot[0] < -0.3 else -28 if spot[0] > 0.3 else 0)))))
         for p, w in {p: w for b in run[:1] for p, w in (b.get('prop') or {}).items()}.items():
             memory['holds'].pop(p, None); home['lying'].pop(p, None)
@@ -82,6 +94,7 @@ def main(story_path, engine, voices):
                 now = b.get('from', {}).get(w) or (feel.get(w) if play.actors[w].feel is None else None)
                 if now and play.actors[w].feel is None: play.feel(w, now, 0, 'as the scene opens')
             for w, m in b.get('pose', {}).items(): play.act(w, m, [], t0)
+            if b is not run[0] and all(w in play.actors for w in b['who']): group(b, lambda w: play.actors[w].at, scale)
             for w, xy in b.get('at', {}).items():
                 if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.go(play.actors[w], max(t0, play.actors[w].free), tuple(xy), 'walk', 'there')
             if b.get('shot') == 'pov':   # whoever is looked at looks back
@@ -140,6 +153,8 @@ def main(story_path, engine, voices):
         for x in filmed:
             show = WHERE.get(place, {}).get('show')
             if show and x['style'] == 'establish' and x['from'] == 0:   # the one picture that says where we are, creeping in
+                (cx, _, cz), (lx, _, lz) = show; px, pz = play.actors[x['who']].where((x['from'] + x['to']) / 2) if x['who'] in play.actors else (cx, lz); far = max(1, cz - pz); off = px - (cx + (lx - cx) * far / (cz - lz)); push = math.copysign(max(0, abs(off) - 0.13 * far), off)
+                show = [[p[0] + push, *p[1:]] for p in show]   # step aside until the one it is about is in the picture
                 near = lambda f: [r2(p + (q - p) * f) for p, q in zip(*show)]
                 x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': x['who']}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': x['who']}]}
             tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more

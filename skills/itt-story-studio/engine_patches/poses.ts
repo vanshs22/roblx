@@ -104,7 +104,7 @@ export const blend = (base: Body, over: Body, w: number): Body => {
 	if (over.air !== undefined || legs) out.air = mix(base.air, over.air);
 	if (over.squash !== undefined || base.squash) out.squash = mix(base.squash, over.squash);
 	if (legs) {
-		out.hold = mix(base.hold ?? (base.high === undefined ? 0 : 1), over.high === undefined ? 0 : 1);
+		out.hold = mix(base.hold ?? (base.high === undefined ? 0 : 1), over.hold ?? (over.high === undefined ? 0 : 1));
 		out.high = over.high === undefined ? base.high : base.high === undefined ? over.high : mix(base.high, over.high);
 	}
 	for (const name of JOINTS) {

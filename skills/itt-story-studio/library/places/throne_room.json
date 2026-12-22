@@ -116,7 +116,7 @@
    "build": "pillar",
    "at": [
     -3.9,
-    0.4
+    -1.5
    ],
    "name": "pillar_2"
   },
@@ -124,7 +124,7 @@
    "build": "pillar",
    "at": [
     3.9,
-    0.4
+    -1.5
    ],
    "name": "pillar_3"
   },

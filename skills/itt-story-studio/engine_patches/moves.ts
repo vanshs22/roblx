@@ -231,8 +231,9 @@ const lowestOf = (figure: Figure, seated: boolean) => {
 	return low;
 };
 
-const plant = (figure: Figure, floor: number, {seated = false, high = 0, hold = 0}: {seated?: boolean; high?: number; hold?: number} = {}) => {
-	const down = floor - lowestOf(figure, seated);
+const plant = (figure: Figure, floor: number, {seated = 0, high = 0, hold = 0}: {seated?: number; high?: number; hold?: number} = {}) => {
+	const all = lowestOf(figure, false);
+	const down = floor - (seated > 0 ? all + (lowestOf(figure, true) - all) * seated : all);   // little by little: a body that gets up never hops
 	const kept = floor + high * figure.root.scale.y - BODY.leg.h * figure.root.scale.y - figure.root.position.y;
 	figure.root.position.y += hold > 0 ? down + Math.max(0, kept - down) * hold : down;
 	figure.root.updateMatrixWorld(true);
@@ -412,7 +413,10 @@ const carriedAt = (world: World, item: Item, i: number, t: number) => {
 	const at = style === 'drag' ? walkAt(actor, t - 0.25).place.addScaledVector(waysOf(turnAt(actor, t - 0.12)).ahead, -(DRAGGED * actor.scale + half.z)).add(new Vector3(0, half.y, 0)) : actor.figure.chest.localToWorld(anchorOf(world, actor, item, entry.holder!.hand, t));
 	if (entry.spot) at.lerpVectors(entry.spot.clone().add(middle), at, smooth((t - entry.t - (entry.how === 'pass' ? 0.12 : 0)) / (0.5 + 0.35 * weightOf(item))));
 	if (next?.spot && !next.flight) at.lerp(next.spot.clone().add(middle), smooth((t - (next.t - 0.5)) / (next.holder ? 0.36 : 0.5)));
-	return inReach(world, actor, item, entry.holder!.hand, at, t);
+	const pass = entry.how === 'pass' && entry.spot ? entry : next?.how === 'pass' && next.spot ? next : null;   // at the moment it changes hands it is in one place, whoever is asked
+	const meet = pass ? smooth(1 - Math.abs(t - pass.t) / 0.22) : 0;
+	const free = at.clone();
+	return inReach(world, actor, item, entry.holder!.hand, at, t).lerp(free, meet);
 };
 
 // A thing never gets further from the shoulders than the arms can follow.
@@ -514,7 +518,7 @@ const solveReach = (actor: Actor, spots: Grip2[], t: number, standing: boolean):
 				const pose = blend(base, seated ? bend : {...legs, hips: {x: lean * 0.3}, ...bend}, 1);
 				figure.setPose(pose, where);
 				figure.root.updateMatrixWorld(true);
-				plant(figure, place.y + seatOf(actor, t), {seated: seated && seatOf(actor, t) > 0.2});
+				plant(figure, place.y + seatOf(actor, t), {seated: seated && seatOf(actor, t) > 0.2 ? 1 : 0});
 				let score = squat * 0.16 + lean * 0.3 + twist * 0.12;
 				for (const {limb, to} of spots) {
 					const far = figure.chest.worldToLocal(to.clone()).sub(new Vector3((limb === 'L' ? 1 : -1) * SHOULDER.x, SHOULDER.y, 0)).length();
@@ -570,9 +574,9 @@ export const prepareReaches = (world: World) => {
 					if (carryOf(world, item) === 'hand') return;   // set below, once the giver's reach is known
 					const [a, b] = [before.holder!, entry.holder].map(({who}) => world.actors.get(who)!);
 					const [pa, pb] = [a, b].map((each) => walkAt(each, entry.t).place);
-					const high = (a.scale + b.scale) / 2;
+					const high = Math.min(a.scale, b.scale) + 0.2 * Math.abs(a.scale - b.scale);   // in front of the smaller one, not over its head
 					const share = clamp(0.5 + (a.scale - b.scale) * 0.12, 0.35, 0.65);
-					entry.spot = pa.lerp(pb, share).add(new Vector3(0, 2.95 * STUD * Math.min(high, b.scale + 0.15), 0)).sub(sizeOf(world, item).middle);
+					entry.spot = pa.lerp(pb, share).add(new Vector3(0, 2.95 * STUD * high, 0)).sub(sizeOf(world, item).middle);
 				}
 			}});
 			if (entry.how === 'pass' && carryOf(world, item) === 'hand') jobs.push({t: entry.t + 0.0015, run: () => {
@@ -760,7 +764,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 	const air = ((pose.air ?? 0) + spinHop(actor, t) * upright01) * STUD * scale;
 	const afloat = figure.root.position.clone().add(drift(t, seed));
 	const seat = seatOf(actor, t);
-	plant(figure, place.y + seat + air, {seated: seat > 0.2 && upright01 < 0.5, high: pose.high, hold: pinned});
+	plant(figure, place.y + seat + air, {seated: smooth((seat - 0.1) / 0.2) * smooth((0.75 - upright01) / 0.5), high: pose.high, hold: pinned});
 	const astride = straddleAt(actor, t);
 	if (astride > 0) figure.root.position.y += (place.y - BODY.leg.h * STUD * scale - figure.root.position.y) * astride;
 	figure.root.position.lerp(afloat, flying);
@@ -789,7 +793,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 			const out = arm.position.x;   // a shoulder moved aside comes back as far as the hand needs
 			for (let i = 1; i <= 10 && near.distanceTo(arm.position) > 1.54; i++) arm.position.x = out + (Math.sign(out) * SHOULDER.x - out) * (i / 10);
 			near.sub(arm.position);
-			if (near.length() < 0.95) near.addScaledVector(new Vector3(limb === 'L' ? 0.5 : -0.5, 0.1, 0.86), 0.95 - near.length());   // a hand that crosses its own shoulder would throw the elbow about
+			if (near.length() < 1.12) near.addScaledVector(new Vector3(limb === 'L' ? 0.5 : -0.5, 0.1, 0.86), 1.12 - near.length());   // a hand that crosses its own shoulder would throw the elbow about
 			const aimed = aimArm(limb, near, twist, bender.stiff);
 			const mixed = now.get(arm)!;
 			mixed.turn.slerp(aimed.turn, clamp(w));

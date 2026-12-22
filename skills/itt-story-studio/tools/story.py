@@ -3,6 +3,7 @@ import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from play import FACE, LIB
 G = json.load(open(LIB / 'grammar.json')); GENRES = {k: v for k, v in json.load(open(LIB / 'genres.json')).items() if k[0] != '_'}
+WHERE = json.load(open(LIB / 'where.json')); SHAPES = {k: v for k, v in json.load(open(LIB / 'story_shapes.json')).items() if k[0] != '_'}
 PARTS = ['hook', 'setup', 'problem', 'try', 'turn', 'climax', 'payoff']
 
 def lines(b):
@@ -18,6 +19,57 @@ def tension(s):
     """0-1 for every beat: rises to the climax, falls after it. Music, cutting speed and light follow it."""
     base = {'hook': 0.55, 'setup': 0.2, 'problem': 0.45, 'try': 0.6, 'turn': 0.75, 'climax': 1.0, 'payoff': 0.3}; hot = {'terror': 0.15, 'fear': 0.1, 'anger': 0.1, 'shock': 0.1}
     return [b['tension'] if 'tension' in b else round(min(1, base[b['part']] + max([hot.get(f, 0) for f in b.get('feel', {}).values()] + [0])), 2) for b in s['beats']]
+
+def logic(s):
+    """Could this have happened? Who is where and why, how they got there, and where every thing came from."""
+    out, scenes, cast = [], s.get('scenes', {}), s['cast']; look = lambda w: cast[w]['look']; W, P = WHERE['worlds'], WHERE['places']
+    world_of = lambda l: next((w for w, ls in W.items() if l in ls), 'any')
+    worlds = {P[z['place']]['world']: z['place'] for z in scenes.values() if z['place'] in P} | {world_of(c['look']): w for w, c in cast.items()}; worlds.pop('any', None)
+    if len(worlds) > 1 and not s.get('two_worlds'): out.append(f'logic: this story mixes two worlds: {", ".join(f"{who} is from {w}" for w, who in worlds.items())}. Take people and places of one world (library/where.json), or say why in "two_worlds"')
+    out += [f'logic: scene "{n}": nobody knows what "{z["place"]}" is; add it to library/where.json' for n, z in scenes.items() if z['place'] not in P]
+    been, holder, before, walked, told = {}, {}, None, set(), set()
+    for i, b in enumerate(s['beats'], 1):
+        n = b['scene']; z = scenes[n]; here = P.get(z['place'], {}); people = list(dict.fromkeys(w for w in [b['on'], *b.get('with', []), *[w for w, _ in orders(b)]] if w in cast))
+        home = set(here.get('home', [])); home |= set(W['any']) if 'any' in home or here.get('public') else set()
+        for w in people:
+            if look(w) not in home and w not in z.get('guests', {}) and (n, w) not in told: told.add((n, w)); out.append(f'logic: beat {i}: what is {w} ({look(w)}) doing in the {z["place"]}? It belongs to {", ".join(here.get("home", [])) or "nobody"}. Move the scene, or say why {w} is there: "guests": {{"{w}": "..."}} in scene "{n}"')
+        if before and before['scene'] != n and scenes[before['scene']]['place'] != z['place']:
+            if len(str(b.get('how', '')).split()) < 4: out.append(f'logic: beat {i}: the story jumps from the {scenes[before["scene"]]["place"]} to the {z["place"]}. Say how and why in "how" (four words or more)')
+            came = {w for w, o in orders(b) if o.split()[0] in ('walk', 'run', 'sprint', 'sneak') and len(o.split()) > 1}
+            for w in people:   # somebody we have just seen elsewhere has to go and has to arrive
+                if w in {x for x in been if been[x] == before['scene']} and w not in walked and w not in came and b.get('cut') != 'dip': out.append(f'logic: beat {i}: {w} was in the {scenes[before["scene"]]["place"]} a moment ago and now stands in the {z["place"]}. Show {w} leave ("walk away_right") or arrive ("walk in"), or let time pass ("cut": "dip")')
+            walked = set()
+        props = s.get('props', {})
+        for p, w in (b.get('prop') or {}).items():
+            box = props.get(p, {}).get('inside')
+            if w is None: holder.pop(p, None) if not any(q.get('inside') == p for q in props.values()) else None; continue
+            if p in holder and holder[p] != w: out.append(f'logic: beat {i}: the {p} jumps from {holder[p]} to {w}. Let {holder[p]} give, throw or drop it')
+            elif p not in holder and box: out += [f'logic: beat {i}: the {p} is inside the {box}, and the {box} is with {holder.get(box, "nobody")}, not with {w}'] if holder.get(box) != w else []
+            elif p not in holder and i > 1 and b['part'] in ('turn', 'climax', 'payoff') and not props.get(p, {}).get('from'): out.append(f'logic: beat {i}: where did {w} get the {p}? Show it earlier, put it "inside" another thing, or say "from": "..." at the thing')
+            holder[p] = w
+        for w, o in orders(b):
+            q = o.split()
+            if q[0] in ('give', 'throw') and len(q) > 1 and q[1] in cast:
+                mine = [p for p, h in holder.items() if h == w]
+                if not mine: out.append(f'logic: beat {i}: {w} gives {q[1]} something, but holds nothing')
+                else: holder[mine[-1]] = q[1]
+            elif q[0] in ('throw', 'drop', 'put_down', 'place'): [holder.pop(p) for p in [p for p, h in holder.items() if h == w][-1:]]
+            elif q[0] in ('pick_up', 'grab') and len(q) > 1: holder[q[1]] = w
+            if q[0] in ('walk', 'run', 'sprint', 'sneak') and any('away' in x or x in ('left', 'right', 'back') for x in q[1:]): walked.add(w)
+        been.update({w: n for w in people}); before = b
+    hero = s.get('hero') or next(iter(cast)); said = [w for b in s['beats'] for w, *_ in lines(b)]
+    if said.count('narrator') > len(said) * 0.4: out.append(f'logic: the narrator says {said.count("narrator")} of {len(said)} lines. A story is played, not told: let the people say it to each other (4 in 10 at most)')
+    if not any(b['part'] in ('turn', 'climax') and any(w == hero for w, _ in orders(b)) for b in s['beats']): out.append(f'logic: {hero} does nothing in the turn or the climax. The hero makes it happen')
+    return out
+
+def tell(s):
+    """The story in plain words, to be read aloud. If a child would ask "but why?", the sheet is not ready."""
+    out, at = [], None
+    for i, b in enumerate(s['beats'], 1):
+        z = s['scenes'][b['scene']]
+        if b['scene'] != at: out.append(f"\n[{z['place']}, {b.get('time', z['time'])}] {b.get('how', '')} " + ' '.join(f'({w}: {y})' for w, y in z.get('guests', {}).items())); at = b['scene']
+        out.append(f"{i:2} {b['part']}: " + '; '.join(f'{w} {a}' for w, a in orders(b)) + (' | ' + ' / '.join(f'{w}: "{l}"' for w, l, *_ in lines(b)) if lines(b) else '') + ' | ' + ', '.join(f'{w} is {f}' for w, f in b.get('feel', {}).items()) + f"  <- {b['why']}")
+    return '\n'.join(out) + '\n\nRead it once more and ask at every line: Does this follow from the line before? How does this person know that? Why are they here? Where did the thing come from? Would a person say that, to this person, now? Is it clear with the sound off?'
 
 def problems(s):
     out = [f'story: "{k}" is empty' for k in ('logline', 'want', 'obstacle', 'stakes', 'twist', 'payoff') if not s.get(k)]
@@ -57,6 +109,7 @@ def problems(s):
             used = {p for _, o in orders(b) for p in o.split()[1:] if p in s.get('props', {})} | set(b.get('prop') or {}); early = {p for e in beats[:i - 1] for p in {*(e.get('prop') or {}), *[w for _, o in orders(e) for w in o.split()[1:]]}} | {p for z in s.get('scenes', {}).values() for p in z.get('things', {})}
             out += [f'beat {i}: the {p} comes from nowhere; show it once earlier (foreshadowing)' for p in used - early]
         if not any(b['part'] == 'payoff' and set(o.split()[-1] for _, o in orders(b)) | set(b.get('prop') or {}) for b in beats): out.append('story: the payoff shows nothing coming back')
+        out += logic(s) if s.get('scenes') else []
     return out
 
 def craft(need):
@@ -64,6 +117,8 @@ def craft(need):
 
 if __name__ == '__main__':
     if '--craft' in sys.argv: print('\n'.join(craft(sys.argv[-1])) or 'nothing by that word'); sys.exit(0)
+    if '--tell' in sys.argv: print(tell(json.load(open(sys.argv[-1])))); sys.exit(0)
+    if '--shape' in sys.argv: print(json.dumps(SHAPES.get(sys.argv[-1]) or {k: f"{v['say']} ({v['good_for']})" for k, v in SHAPES.items()}, indent=1)); sys.exit(0)
     b = lambda p, i, **k: {'part': p, 'on': 'a', 'do': {'a': ['nod']}, 'feel': {'a': ['happy', 'sad', 'brave', 'cry'][i % 4]}, 'why': 'x', **({'because': i} if i else {}), **k}
     good = {'genre': 'drama', 'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}}, 'beats': [b(p, i) for i, p in enumerate(PARTS)]}
     assert problems(good) == [], problems(good)
@@ -75,4 +130,10 @@ if __name__ == '__main__':
     for line in craft(''):   # every recipe in the craft book is something the tools can do
         assert all(x in G for x in re.findall(r'shots? "(\w+)"', line)) and all(x in SPAN or x == 'cut' for x in re.findall(r'"cut": "(\w+)"', line)), line
     scene = {'props': {'key': {'thing': 'key'}}}; bad('comes from nowhere', **scene, beats=[*good['beats'][:5], {**good['beats'][5], 'prop': {'key': 'a'}}, *good['beats'][6:]])
-    assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')
+    hall = {'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}, 'm': {'look': 'hero_girl', 'want': 'x', 'trait': 'x'}}, 'props': {'duck': {'thing': 'rubber_duck'}}, 'scenes': {'h': {'place': 'throne_room', 'time': 'noon', 'guests': {'m': 'brings the duck'}}, 'g': {'place': 'castle_gate', 'time': 'noon', 'guests': {'a': 'greets her himself'}}}}
+    run = [{**x, 'scene': 'h'} for x in good['beats']]; run[1]['prop'] = {'duck': 'a'}; assert problems({**good, **hall, 'beats': run}) == [], problems({**good, **hall, 'beats': run})
+    def odd(miss, i=3, scenes=hall['scenes'], **k): bad(miss, **{**hall, 'scenes': scenes, 'beats': [*run[:i], {**run[i], **k}, *run[i + 1:]]})
+    odd('doing in the castle_gate', scenes={**hall['scenes'], 'g': {'place': 'castle_gate', 'time': 'noon'}}, scene='g', how='he goes down himself'); odd('mixes two worlds', scenes={**hall['scenes'], 'g': {'place': 'living_room', 'time': 'noon'}}, scene='g')
+    odd('Say how and why', scene='g'); odd('a moment ago', scene='g', how='he goes down himself now'); odd('jumps from a to m', prop={'duck': 'm'}); odd('holds nothing', do={'m': ['give a']}); odd('narrator says', say=['narrator', 'x'])
+    bad('does nothing in the turn', **{**hall, 'hero': 'm', 'beats': run}); bad('where did', **{**hall, 'beats': [{k: v for k, v in x.items() if k != 'prop'} for x in run[:4]] + [{**run[4], 'prop': {'duck': 'a'}}] + run[5:]})
+    assert all([x['part'] for x in v['steps']] == PARTS for v in SHAPES.values()); assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')
