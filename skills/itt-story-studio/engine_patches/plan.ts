@@ -22,7 +22,7 @@ export type CastEntry = {
 
 export type Target = 'camera' | {who: string} | {thing: string} | Vec3;
 
-export type MovePlan = {
+export type MovePlan = {on?: 'back' | 'waist'; 
 	t: number;
 	move: string;
 	length: number | null;
@@ -54,7 +54,7 @@ export type FigurePlan = {
 	still: boolean;
 };
 
-export type ThingPlan = {weight?: number; carry?: 'hand' | 'both' | 'shoulder' | 'under_arm' | 'drag'; thing: string; name?: string; at: Vec3; turn: number; scale: number; colour?: string; trim?: string; text?: string; size?: Vec3; held?: {who: string; hand: 'left' | 'right'}; spins?: {t: number; speed: number}};
+export type ThingPlan = {worn?: 'back' | 'waist'; weight?: number; carry?: 'hand' | 'both' | 'shoulder' | 'under_arm' | 'drag'; thing: string; name?: string; at: Vec3; turn: number; scale: number; colour?: string; trim?: string; text?: string; size?: Vec3; held?: {who: string; hand: 'left' | 'right'}; spins?: {t: number; speed: number}};
 
 export type RopeEnd = {who: string; hand: 'left' | 'right'} | {thing: string} | Vec3;
 export type RopePlan = {name: string; from: RopeEnd; to: RopeEnd; through: Vec3[]; slack: number; sway: number; thick: number; colour: string; thrown: number | null; flight: number};
@@ -120,7 +120,7 @@ export type CameraKey = {
 	focus?: string | number;
 	tilt?: number;
 };
-export type CameraPlan = {move?: string; keys: CameraKey[]; follow?: string; sway: number; blur: number};
+export type CameraPlan = {move?: string; keys: CameraKey[]; follow?: string; eyes_of?: string; sway: number; blur: number};
 
 export type ShotPlan = {
 	name: string;

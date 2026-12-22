@@ -93,14 +93,20 @@ def lens(play, m, t0, t1, scene_first):
     style = m.get('style')
     if not style:
         style = ('insert' if kind == 'insert' else 'react' if kind == 'react' and m.get('strong') else 'follow' if act.get('verb') in SPEED else 'action' if kind == 'action' else
-                 'ots' if kind == 'talk' and b and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
+                 'ots' if kind == 'talk' and b and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and next((c['feel'] for c in reversed(play.changes) if c['who'] == partner and c['at'] <= t1), '') not in ('fear', 'terror', 'shock') and not any(x['who'] == partner and x['from'] < t1 and x['to'] > t0 and x['verb'] not in ('look', 'nod', 'turn', 'give') for x in play.acts) and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
     g = G[style]; A, B = g['a'], g['b']
     if kind == 'react' and style == 'talk': A = B = 'chest_up'
     if kind == 'closer': A, B = 'waist_up', 'chest_up'
+    if feel in ('cry', 'crying', 'sad') and B in ('chest_up', 'face') and kind != 'insert': A = B = 'waist_up'   # grief bows the head: leave it room
     if kind == 'wider': A = B = 'whole_body'
     if b and (kind == 'action' or style == 'two') and style in ('action', 'impact', 'two'): A, B = ('wide', 'wide') if apart > 2.4 else ('whole_body', 'whole_body')
     facing = a.turned(t0 + min(0.5, long / 2)); drift = clamp(facing * (0.6 if kind in ('talk', 'react', 'open') and not b else 0.42), -52, 52); s0, s1 = g['side'], g.get('to_side', g['side'] * 0.4)
     if b and abs(b.where(t0)[0] - a.where(t0)[0]) > 0.5 and kind in ('talk', 'react') and style != 'ots': drift = clamp(bearing(a.where(t0), b.where(t0)) * 0.3, -28, 28)   # see the face from the side its partner is on
+    if b and apart < 3 and (kind == 'action' or style in ('two', 'impact', 'finale')): drift = clamp(facing * 0.12, -12, 12)   # two people at work are seen from the side they both share
+    low = lambda w: any(x['who'] == w and x['verb'] in ('fall', 'fall_front', 'lie_down', 'sleep') and x['from'] < t1 - 0.2 and not any(y['who'] == w and y['verb'] == 'get_up' and x['from'] < y['from'] < t0 for y in play.acts) for x in play.acts)
+    if not thing and low(owner): g = {**g, 'rise': 1.0, 'to_rise': 1.2}; A = B = 'whole_body'; style = 'high' if style not in ('impact', 'action', 'two') else style   # somebody on the ground is looked down on, from far enough to read the body
+    bending = not thing and any(x['who'] == owner and x['verb'] in ('pick_up', 'put_down') and x['from'] < t1 - 0.2 and x['to'] > t0 for x in play.acts)
+    if bending and SIZE.index(B) < 3: B = 'whole_body'   # room to bend down
     y0, y1 = clamp(drift + s0 * (1 if drift <= 0 else -1), -62, 62), clamp(drift + s1 * (1 if drift <= 0 else -1), -62, 62)
     if style in ('orbit', 'triumph'): y0, y1 = g['side'], g['to_side']
     rise0, rise1 = g['rise'], g.get('to_rise', g['rise']); on = who; inc = []
@@ -112,8 +118,8 @@ def lens(play, m, t0, t1, scene_first):
     tilt = {'tilt': g['tilt'] * (1 if facing >= 0 else -1)} if 'tilt' in g else {}
     if style == 'pov' and b is None: b = next((x for w, x in play.actors.items() if w != owner), None)
     if style == 'pov' and b:   # stand where they stand
-        p, q = b.where(t0), a.where(t0); eye = [r2(p[0]), r2(1.42 * b.scale), r2(p[1])]; aim = [r2(q[0]), r2(1.2 * a.scale), r2(q[1])]
-        return style, {'keys': [{'at': 0, 'from': eye, 'look': aim, 'fov': 46, 'focus': owner}, {'at': 'end', 'from': eye, 'look': aim, 'fov': 42, 'focus': owner}], **more}
+        p, q = b.where(t0), a.where(t0); far = max(gap_of(p, q), 0.1); back = max(0, 2.0 - far) / far; p = (p[0] + (p[0] - q[0]) * back, p[1] + (p[1] - q[1]) * back); eye = [r2(p[0]), r2(1.55 * b.scale), r2(p[1])]; aim = [r2(q[0]), r2(1.62 * a.scale), r2(q[1])]   # eyes to face
+        return style, {'keys': [{'at': 0, 'from': eye, 'look': aim, 'fov': 56, 'focus': owner}, {'at': 'end', 'from': eye, 'look': aim, 'fov': 52, 'focus': owner}], 'eyes_of': b.name, **more}
     if style == 'ots' and b:   # the edge of the listener's shoulder in the corner, the speaker's face clear beside it
         p, q = a.where(t0), b.where(t0); way = bearing(p, q); off = math.degrees(math.asin(min(0.9, (0.34 * b.scale + 0.17) / max(apart, 0.7)))); yaw = clamp(way - math.copysign(off, way), -78, 78)
         return style, {'keys': [{'at': 0, 'on': who, 'framing': 'waist_up', 'yaw': r2(yaw), 'rise': 0.14}, {'at': 'end', 'on': who, 'framing': 'waist_up' if long < 1.6 else 'chest_up', 'yaw': r2(yaw * 0.97), 'rise': 0.12}], **more}

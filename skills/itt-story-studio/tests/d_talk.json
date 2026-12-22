@@ -1,0 +1,100 @@
+{
+ "name": "v2_d_talk",
+ "test": true,
+ "title": "Dialogue test",
+ "cast": {
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.12
+   }
+  },
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.92
+   }
+  }
+ },
+ "props": {
+  "cup": {
+   "thing": "trophy"
+  }
+ },
+ "scenes": {
+  "g": {
+   "place": "market",
+   "time": "noon",
+   "spots": {
+    "mia": [
+     -0.75,
+     1.6
+    ],
+    "king": [
+     0.75,
+     1.6
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "setup",
+   "scene": "g",
+   "on": "mia",
+   "with": [
+    "king"
+   ],
+   "say": [
+    [
+     "mia",
+     "I broke your golden cup, sir. I am so sorry."
+    ],
+    [
+     "king",
+     "You broke my cup?"
+    ]
+   ],
+   "do": {
+    "mia": [
+     "beg"
+    ]
+   },
+   "feel": {
+    "mia": "worried",
+    "king": "calm"
+   },
+   "why": "She says it."
+  },
+  {
+   "part": "turn",
+   "scene": "g",
+   "on": "king",
+   "with": [
+    "mia"
+   ],
+   "say": [
+    [
+     "king",
+     "I have hated that ugly cup for thirty years!"
+    ],
+    [
+     "mia",
+     "Really?"
+    ]
+   ],
+   "do": {
+    "king": [
+     "laugh"
+    ]
+   },
+   "feel": {
+    "king": "joy",
+    "mia": "surprise"
+   },
+   "why": "The answer nobody expected."
+  }
+ ]
+}

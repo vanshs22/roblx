@@ -1,0 +1,185 @@
+{
+ "name": "v2_f_camera",
+ "test": true,
+ "title": "Camera test",
+ "cast": {
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.12
+   }
+  },
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.92
+   }
+  }
+ },
+ "props": {
+  "cup": {
+   "thing": "trophy"
+  }
+ },
+ "scenes": {
+  "g": {
+   "place": "keep",
+   "time": "noon",
+   "spots": {
+    "mia": [
+     -0.8,
+     1.2
+    ],
+    "king": [
+     0.8,
+     1.0
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "crane",
+   "on": "king",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "king": [
+     "nod"
+    ]
+   },
+   "feel": {
+    "king": "calm",
+    "mia": "calm"
+   },
+   "hold": 2.6,
+   "why": "crane"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "rack",
+   "on": "mia",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "mia": [
+     "wave"
+    ]
+   },
+   "feel": {
+    "mia": "happy"
+   },
+   "hold": 2.2,
+   "why": "rack"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "ots",
+   "on": "king",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "king": [
+     "shake_head"
+    ]
+   },
+   "feel": {
+    "king": "annoyed"
+   },
+   "hold": 1.6,
+   "why": "ots"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "pov",
+   "on": "king",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "king": [
+     "point mia"
+    ]
+   },
+   "feel": {
+    "king": "anger"
+   },
+   "hold": 1.6,
+   "why": "pov"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "unease",
+   "on": "mia",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "mia": [
+     "recoil"
+    ]
+   },
+   "feel": {
+    "mia": "fear"
+   },
+   "hold": 1.8,
+   "why": "unease"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "orbit",
+   "on": "king",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "king": [
+     "hands_on_hips"
+    ]
+   },
+   "feel": {
+    "king": "proud"
+   },
+   "hold": 2.6,
+   "why": "orbit"
+  },
+  {
+   "part": "setup",
+   "scene": "g",
+   "shot": "follow",
+   "on": "mia",
+   "with": [
+    "king",
+    "mia"
+   ],
+   "do": {
+    "mia": [
+     "walk back"
+    ]
+   },
+   "feel": {
+    "mia": "sad"
+   },
+   "hold": 2.4,
+   "why": "follow"
+  }
+ ]
+}

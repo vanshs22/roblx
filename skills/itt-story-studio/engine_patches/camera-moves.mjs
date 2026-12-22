@@ -51,14 +51,14 @@ export const expandCamera = (raw, {time, length, names, things, where, fail, all
 	const context = {names, things, where, fail, isPart};
 	if (raw.follow !== undefined && !names.includes(raw.follow) && !things.includes(raw.follow) && !isPart(raw.follow, where)) fail(`${where}: "follow" is "${raw.follow}", which is not a figure, a build or a named thing in this shot, or a part of one after a dot. There are ${[...names, ...things].join(', ') || 'none'}.`);
 	if (raw.keys) {
-		allow(raw, ['keys', 'follow', 'sway', 'blur'], where);
+		allow(raw, ['keys', 'follow', 'sway', 'blur', 'eyes_of'], where);
 		const keys = raw.keys.map((key, i) => {
 			const {at, ...rest} = need(allow(key, KEY, `${where} key ${i + 1}`), ['at'], `${where} key ${i + 1}`);
 			return checkedKey({t: time(at, where), ...rest}, context);
 		});
 		keys.sort((a, b) => a.t - b.t);
 		if (names.length && !keys.some((key) => key.on || key.focus !== undefined)) fail(`${where}: no key says who the picture is about. Add "focus": "${names[0]}" to the keys, so that figure is kept sharp and checked.`);
-		return {camera: {keys, follow: raw.follow, sway: raw.sway ?? 1, blur: raw.blur ?? 1}, watched: watchedFrom(keys, length)};
+		return {camera: {keys, follow: raw.follow, eyes_of: raw.eyes_of, sway: raw.sway ?? 1, blur: raw.blur ?? 1}, watched: watchedFrom(keys, length)};
 	}
 	const spec = MOVES[raw.move];
 	if (!spec) return fail(`${where}: give "keys", or a "move" from ${Object.keys(MOVES).join(', ')}.`);

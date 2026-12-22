@@ -42,7 +42,7 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 	const shots = [];
 	let last = null;
 	for (const shot of plan.shots) {
-		if (only && !only.includes(shot.name)) continue;
+		if (only && !only.includes(shot.name)) { last = null; continue; }   // only true neighbours are compared across a cut
 		const bare = {...shot, place: {...shot.place, backdrop: [], scatter: []}};   // only the movement matters here
 		const stage = buildStage(blank(), plan, bare, plan.width, plan.height);
 		const {world} = stage;

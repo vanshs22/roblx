@@ -220,5 +220,32 @@
   "move": "track",
   "sway": 4,
   "cut": "whip"
+ },
+ "overhead": {
+  "why": "the whole layout at once: who is where, or somebody lost in a big place",
+  "a": "whole_body",
+  "b": "wide",
+  "side": 8,
+  "rise": 4.2,
+  "min": 1.4,
+  "cut": "cut"
+ },
+ "high": {
+  "why": "look down on somebody who is losing",
+  "a": "whole_body",
+  "b": "waist_up",
+  "side": -12,
+  "rise": 1.1,
+  "min": 1.4,
+  "cut": "cut"
+ },
+ "away": {
+  "why": "they leave and we stay: seen from behind, getting smaller",
+  "a": "whole_body",
+  "b": "wide",
+  "side": 0,
+  "rise": 0.4,
+  "min": 1.6,
+  "cut": "cut"
  }
 }

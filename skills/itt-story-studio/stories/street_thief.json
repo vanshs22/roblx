@@ -1,0 +1,502 @@
+{
+ "name": "street_thief",
+ "title": "The Thief of High Street",
+ "genre": "crime+family",
+ "hero": "ben",
+ "logline": "A guard chases a boy who stole a box, and finds out who the real thief is.",
+ "want": "Ben wants to get the box to his grandmother before he is caught.",
+ "obstacle": "The guard is stronger and never gives up a chase.",
+ "stakes": "If Ben is caught, he is a thief for ever and she never sees the box again.",
+ "twist": "The box was hers. The shopkeeper stole it first.",
+ "payoff": "The same chase down the same street, but now it is a game.",
+ "narrator": {
+  "model": "en_US-lessac-medium",
+  "slow": 1.02
+ },
+ "cast": {
+  "ben": {
+   "look": "hero_boy",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.12
+   },
+   "want": "to give his grandmother her box back",
+   "trait": "acts first, explains later",
+   "ties": "loves granny, fears the guard"
+  },
+  "guard": {
+   "look": "knight",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.92
+   },
+   "want": "to catch every thief in town",
+   "trait": "stubborn, but fair",
+   "ties": "trusts the shopkeeper, until he does not"
+  },
+  "shop": {
+   "look": "shopkeeper",
+   "voice": {
+    "model": "en_US-ryan-medium",
+    "pitch": 1.06
+   },
+   "want": "to keep what he took",
+   "trait": "smiles while he lies",
+   "ties": "uses the guard"
+  },
+  "granny": {
+   "look": "grandma",
+   "voice": {
+    "model": "en_US-lessac-medium",
+    "pitch": 0.93,
+    "slow": 1.12
+   },
+   "want": "the only thing she has from her husband",
+   "trait": "gentle, and forgets nothing",
+   "ties": "raised ben"
+  }
+ },
+ "props": {
+  "box": {
+   "thing": "box",
+   "colour": "#b5532f",
+   "trim": "#ffd24a",
+   "scale": 1.0
+  }
+ },
+ "scenes": {
+  "street": {
+   "place": "high_street",
+   "time": "noon",
+   "spots": {
+    "ben": [
+     -1.4,
+     1.6
+    ],
+    "shop": [
+     -0.9,
+     1.2
+    ],
+    "guard": [
+     0.9,
+     1.0
+    ]
+   }
+  },
+  "woods": {
+   "place": "deepwood",
+   "time": "morning",
+   "spots": {
+    "ben": [
+     -0.6,
+     1.0
+    ],
+    "guard": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "home": {
+   "place": "living_room",
+   "time": "golden",
+   "spots": {
+    "granny": [
+     0.75,
+     0.8
+    ],
+    "ben": [
+     -0.85,
+     0.8
+    ],
+    "guard": [
+     -1.9,
+     -0.3
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "chase",
+   "part": "hook",
+   "scene": "street",
+   "shot": "chase",
+   "on": "ben",
+   "with": [
+    "guard"
+   ],
+   "prop": {
+    "box": "ben"
+   },
+   "say": [
+    "guard",
+    "Stop! Thief!"
+   ],
+   "do": {
+    "ben": [
+     "run 4.6,1.8"
+    ],
+    "guard": [
+     "run 3.0,1.0"
+    ]
+   },
+   "feel": {
+    "ben": "fear",
+    "guard": "anger"
+   },
+   "why": "A boy with a stolen box and an armed man behind him."
+  },
+  {
+   "id": "accuse",
+   "part": "setup",
+   "scene": "street",
+   "on": "shop",
+   "later": true,
+   "because": "chase",
+   "say": [
+    "shop",
+    "That boy robbed my shop!"
+   ],
+   "do": {
+    "shop": [
+     "point right",
+     "shout"
+    ]
+   },
+   "feel": {
+    "shop": "anger"
+   },
+   "why": "We are told who the thief is. We believe it."
+  },
+  {
+   "id": "hide",
+   "part": "setup",
+   "scene": "woods",
+   "shot": "intro",
+   "on": "ben",
+   "because": "chase",
+   "say": [
+    "narrator",
+    "Ben ran until his legs gave up."
+   ],
+   "do": {
+    "ben": [
+     "walk in",
+     "put_down box"
+    ]
+   },
+   "feel": {
+    "ben": "worried"
+   },
+   "why": "He is not proud of it. He is careful with the box."
+  },
+  {
+   "id": "found",
+   "part": "problem",
+   "scene": "woods",
+   "on": "guard",
+   "with": [
+    "ben"
+   ],
+   "because": [
+    "accuse",
+    "hide"
+   ],
+   "say": [
+    [
+     "guard",
+     "Give me the box, boy."
+    ],
+    [
+     "ben",
+     "No. It is not yours!"
+    ]
+   ],
+   "do": {
+    "guard": [
+     "run in"
+    ],
+    "ben": [
+     "pick_up box"
+    ]
+   },
+   "feel": {
+    "guard": "anger",
+    "ben": "brave"
+   },
+   "why": "The strong one stands in front of the small one."
+  },
+  {
+   "id": "fight",
+   "part": "try",
+   "scene": "woods",
+   "shot": "impact",
+   "on": "guard",
+   "with": [
+    "ben"
+   ],
+   "because": "found",
+   "action_first": true,
+   "do": [
+    "guard punch ben",
+    "& ben dodge",
+    "ben kick guard",
+    "guard fall"
+   ],
+   "feel": {
+    "guard": "shock",
+    "ben": "fear"
+   },
+   "why": "He swings, he misses, and he is on the ground."
+  },
+  {
+   "id": "mercy",
+   "part": "try",
+   "scene": "woods",
+   "on": "ben",
+   "with": [
+    "guard"
+   ],
+   "because": "fight",
+   "say": [
+    [
+     "ben",
+     "Get up. Come and see."
+    ],
+    [
+     "guard",
+     "You are not running?"
+    ]
+   ],
+   "do": [
+    "ben beg",
+    "guard get_up"
+   ],
+   "feel": {
+    "ben": "calm",
+    "guard": "confused"
+   },
+   "why": "A thief would run now. Ben stays."
+  },
+  {
+   "id": "gift",
+   "part": "turn",
+   "scene": "home",
+   "shot": "two",
+   "on": "ben",
+   "with": [
+    "granny",
+    "guard"
+   ],
+   "because": "mercy",
+   "say": [
+    "narrator",
+    "He took the box to one person."
+   ],
+   "do": [
+    "ben give granny"
+   ],
+   "feel": {
+    "ben": "happy",
+    "granny": "surprise",
+    "guard": "suspicion"
+   },
+   "from": {
+    "granny": "sad"
+   },
+   "cut": "dissolve",
+   "why": "We see who it was for."
+  },
+  {
+   "id": "truth",
+   "part": "turn",
+   "scene": "home",
+   "shot": "tension",
+   "on": "granny",
+   "with": [
+    "guard",
+    "ben"
+   ],
+   "because": "gift",
+   "say": [
+    "granny",
+    "My husband made this. The shopkeeper took it."
+   ],
+   "do": {
+    "granny": [
+     "nod"
+    ]
+   },
+   "feel": {
+    "granny": "cry"
+   },
+   "why": "The whole story turns over in one sentence."
+  },
+  {
+   "id": "doubt",
+   "part": "turn",
+   "scene": "home",
+   "shot": "react",
+   "on": "guard",
+   "with": [
+    "granny"
+   ],
+   "because": "truth",
+   "say": [
+    "guard",
+    "Then I chased the wrong man."
+   ],
+   "do": {
+    "guard": [
+     "facepalm"
+    ]
+   },
+   "feel": {
+    "guard": "shock"
+   },
+   "why": "The fair man sees his mistake."
+  },
+  {
+   "id": "face",
+   "part": "climax",
+   "scene": "street",
+   "on": "guard",
+   "with": [
+    "shop",
+    "ben"
+   ],
+   "because": "doubt",
+   "at": {
+    "guard": [
+     0.75,
+     1.0
+    ],
+    "shop": [
+     -0.95,
+     1.0
+    ],
+    "ben": [
+     2.0,
+     0.2
+    ]
+   },
+   "say": [
+    [
+     "guard",
+     "You are the thief!"
+    ],
+    [
+     "shop",
+     "Never!"
+    ]
+   ],
+   "do": [
+    "guard point shop"
+   ],
+   "feel": {
+    "guard": "anger",
+    "shop": "fear",
+    "ben": "brave"
+   },
+   "cut": "flash",
+   "why": "The finger points the other way now."
+  },
+  {
+   "id": "blow",
+   "part": "climax",
+   "scene": "street",
+   "shot": "impact",
+   "on": "shop",
+   "with": [
+    "guard",
+    "ben"
+   ],
+   "because": "face",
+   "action_first": true,
+   "do": [
+    "shop punch guard",
+    "& guard block",
+    "guard push shop",
+    "shop fall"
+   ],
+   "feel": {
+    "shop": "terror",
+    "guard": "brave",
+    "ben": "joy"
+   },
+   "fx": [
+    "shake"
+   ],
+   "why": "One blow, one block, one fall. Same street, true thief."
+  },
+  {
+   "id": "sorry",
+   "part": "payoff",
+   "scene": "street",
+   "on": "guard",
+   "with": [
+    "ben"
+   ],
+   "later": true,
+   "because": "blow",
+   "at": {
+    "guard": [
+     0.8,
+     1.0
+    ],
+    "ben": [
+     -0.75,
+     1.0
+    ]
+   },
+   "say": [
+    [
+     "guard",
+     "I was wrong. Forgive me?"
+    ],
+    [
+     "ben",
+     "Only if you can catch me!"
+    ]
+   ],
+   "do": [
+    "guard bow",
+    "ben laugh"
+   ],
+   "feel": {
+    "guard": "embarrassed",
+    "ben": "happy"
+   },
+   "why": "The strong one bows to the small one."
+  },
+  {
+   "id": "game",
+   "part": "payoff",
+   "scene": "street",
+   "shot": "finale",
+   "on": "ben",
+   "with": [
+    "guard"
+   ],
+   "because": [
+    "sorry",
+    "chase"
+   ],
+   "say": [
+    "narrator",
+    "Now he chases Ben every day. Just for fun."
+   ],
+   "do": [
+    "ben run 3.6,1.6",
+    "& guard laugh",
+    "guard run 2.0,1.0"
+   ],
+   "feel": {
+    "ben": "joy",
+    "guard": "happy"
+   },
+   "why": "The first picture again, with everything changed."
+  }
+ ]
+}

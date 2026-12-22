@@ -63,10 +63,10 @@
   {
    "build": "shield",
    "name": "shield",
-   "on": "arm_left",
+   "on": "forearm_left",
    "at": [
     0.3,
-    -0.12,
+    -0.05,
     0.12
    ],
    "facing": -30

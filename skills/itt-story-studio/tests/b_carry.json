@@ -1,0 +1,145 @@
+{
+ "name": "v2_b_carry",
+ "test": true,
+ "title": "Carrying test",
+ "cast": {
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-ryan-medium"
+   }
+  },
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_US-ryan-medium"
+   }
+  }
+ },
+ "props": {
+  "pack": {
+   "thing": "backpack",
+   "carry": "both"
+  },
+  "sack": {
+   "thing": "sack"
+  },
+  "crate": {
+   "thing": "crate",
+   "carry": "drag",
+   "weight": 0.8
+  },
+  "parcel": {
+   "thing": "box",
+   "carry": "under_arm",
+   "scale": 0.8
+  }
+ },
+ "scenes": {
+  "a": {
+   "place": "keep",
+   "time": "noon",
+   "spots": {
+    "mia": [
+     -0.6,
+     1.4
+    ],
+    "king": [
+     1.3,
+     0.2
+    ]
+   }
+  },
+  "b": {
+   "place": "keep",
+   "time": "noon",
+   "spots": {
+    "mia": [
+     -1.6,
+     1.2
+    ],
+    "king": [
+     -1.9,
+     0.0
+    ]
+   }
+  },
+  "c": {
+   "place": "keep",
+   "time": "noon",
+   "spots": {
+    "mia": [
+     -1.4,
+     1.0
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "setup",
+   "scene": "a",
+   "shot": "establish",
+   "on": "mia",
+   "prop": {
+    "pack": "mia"
+   },
+   "do": [
+    "mia equip pack back",
+    "mia jump",
+    "mia unequip pack"
+   ],
+   "feel": {
+    "mia": "happy"
+   },
+   "hold": 4.2,
+   "why": "on the back and off again"
+  },
+  {
+   "part": "try",
+   "scene": "b",
+   "shot": "establish",
+   "on": "mia",
+   "with": [
+    "king"
+   ],
+   "prop": {
+    "sack": "mia",
+    "crate": "king"
+   },
+   "do": {
+    "mia": [
+     "walk 1.2,1.2"
+    ],
+    "king": [
+     "walk 0.9,-0.2"
+    ]
+   },
+   "feel": {
+    "mia": "brave"
+   },
+   "hold": 2.6,
+   "why": "over the shoulder, and dragged"
+  },
+  {
+   "part": "try",
+   "scene": "c",
+   "shot": "establish",
+   "on": "mia",
+   "prop": {
+    "parcel": "mia"
+   },
+   "do": {
+    "mia": [
+     "walk 0.9,1.0",
+     "turn front"
+    ]
+   },
+   "feel": {
+    "mia": "calm"
+   },
+   "hold": 2.4,
+   "why": "under the arm"
+  }
+ ]
+}

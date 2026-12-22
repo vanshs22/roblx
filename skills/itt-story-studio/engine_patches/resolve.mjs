@@ -182,7 +182,7 @@ const readBuilds = (folder) => {
 	return out;
 };
 
-const THING = ['thing', 'name', 'at', 'turn', 'scale', 'colour', 'trim', 'text', 'size', 'held_by', 'hand', 'repeat', 'spins', 'weight', 'carry'];
+const THING = ['thing', 'name', 'at', 'turn', 'scale', 'colour', 'trim', 'text', 'size', 'held_by', 'hand', 'repeat', 'spins', 'weight', 'carry', 'worn'];
 const CARRIES = ['hand', 'both', 'shoulder', 'under_arm', 'drag'];
 
 const spot3 = (at, where) => {
@@ -198,7 +198,7 @@ const readThings = (list, where) =>
 		const onPart = Boolean(entry.held_by) && String(entry.held_by).includes('.');
 		if (onPart && entry.at !== undefined) triple(entry.at, here, 'at');
 		const at = entry.held_by ? (onPart && entry.at ? entry.at : [0, 0, 0]) : spot3(entry.at, here);
-		const base = {thing: entry.thing, name: entry.name, at, turn: entry.turn ?? 0, scale: entry.scale ?? 1, colour: entry.colour, trim: entry.trim, text: entry.text, size: entry.size, spins: entry.spins, weight: entry.weight, carry: entry.carry};
+		const base = {thing: entry.thing, name: entry.name, at, turn: entry.turn ?? 0, scale: entry.scale ?? 1, colour: entry.colour, trim: entry.trim, text: entry.text, size: entry.size, spins: entry.spins, weight: entry.weight, carry: entry.carry, worn: entry.worn};
 		if (entry.weight !== undefined && !(entry.weight >= 0 && entry.weight <= 1)) fail(`${here}: "weight" goes from 0 (a feather) to 1 (as much as one person can lift).`);
 		if (entry.carry && !CARRIES.includes(entry.carry)) fail(`${here}: "carry" is one of ${CARRIES.join(', ')}.`);
 		if (entry.held_by) {
@@ -272,7 +272,7 @@ const clockFor = (words, shot) => {
 	};
 };
 
-const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high', 'flight'];
+const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high', 'flight', 'on'];
 
 const PART_HINT = 'or a part of one after a dot, such as "giant.hand"';
 
@@ -289,14 +289,14 @@ const readMoves = (figure, context) => {
 	return (figure.moves ?? []).map((entry, i) => {
 		const here = `${where} move ${i + 1} (${entry.move})`;
 		need(allow(entry, MOVE, here), ['at', 'move'], here);
-		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, thing: entry.thing, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
+		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, thing: entry.thing, on: entry.on, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
 		if (entry.target !== undefined) move.target = readTarget(entry.target, names, things, here, isPart);
 		if (entry.move === 'float' && !(entry.height >= 0 && entry.height <= 40)) fail(`${here}: give "height", how many metres above the ground, from 0 to 40.`);
 		if (entry.move === 'grab' && !ropes.includes(entry.rope)) fail(`${here}: "rope" must be the "name" of a rope listed in this shot file. Ropes: ${ropes.join(', ') || 'none'}.`);
 		if (['walk', 'run'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if (entry.move === 'turn' && entry.facing === undefined) fail(`${here}: give "facing" in degrees.`);
 		if (['look', 'point'].includes(entry.move) && !move.target) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
-		if ((['pick_up', 'put_down', 'hand_over', 'drop'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
+		if ((['pick_up', 'put_down', 'hand_over', 'drop', 'equip', 'unequip'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
 		if (entry.move === 'put_down' && !entry.to) fail(`${here}: give "to": [x, z], where the thing goes.`);
 		if (['back_off', 'shove_along'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if ((entry.move === 'drop' || (entry.move === 'throw' && entry.thing && !entry.who)) && !entry.to) fail(`${here}: give "to": [x, z], where the thing lands.`);

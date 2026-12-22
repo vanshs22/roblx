@@ -9,5 +9,6 @@
  "stuff": {"metal": "a metal cup", "cardboard": "a cardboard box", "wood": "a wooden box", "rubber": "a rubber ball", "plate": "a plate", "cloth": "a cloth bag", "paper": "a book"},
  "effects": {"confetti": ["a party popper", -17], "glow": ["a magic shimmer", -21], "puff": ["a soft puff of air", -22], "shake": ["a deep cinematic boom", -15], "lightning": ["thunder", -14], "rain": ["rain falling", -28]},
  "cuts": {"whip": ["a fast whoosh", -19], "flash": ["a deep cinematic boom", -19], "zoom": ["a soft whoosh", -22]},
+ "rooms": {"living_room": 0.16, "bedroom": 0.13, "classroom": 0.24, "kitchen": 0.22},
  "reveal": ["a tension riser", -23]
 }

@@ -15,14 +15,14 @@ SHOWS = {'happy': 'nod', 'joy': 'fist_pump', 'fear': 'recoil', 'terror': 'recoil
 # verb: (seconds it takes, second at which its effect lands)
 TIMES = {'give': (1.7, 0.8), 'throw': (1.15, 0.46), 'drop': (0.8, 0.16), 'pick_up': (1.45, 0.55), 'put_down': (1.35, 0.55), 'punch': (0.85, 0.36), 'kick': (0.95, 0.4), 'push': (1.0, 0.42), 'block': (1.1, 0.25), 'dodge': (1.0, 0.3),
          'hit': (0.95, 0.05), 'fall': (1.7, 0.52), 'fall_front': (1.7, 0.5), 'get_up': (1.5, 0.9), 'jump': (1.2, 0.35), 'recoil': (1.0, 0.2), 'turn': (0.5, 0.25), 'look': (0.6, 0.2), 'point': (1.6, 0.35), 'wave': (1.5, 0.4), 'nod': (0.8, 0.2),
-         'shake_head': (0.9, 0.2), 'shrug': (1.1, 0.3), 'think': (1.8, 0.4), 'facepalm': (1.4, 0.4), 'clap': (1.5, 0.3), 'beg': (1.6, 0.4), 'fist_pump': (1.0, 0.3), 'bow': (1.4, 0.4), 'hold_up': (1.8, 0.4), 'shift': (1.6, 0.5), 'shout': (1.3, 0.2), 'laugh': (1.8, 0.3)}
+         'shake_head': (0.9, 0.2), 'shrug': (1.1, 0.3), 'think': (1.8, 0.4), 'facepalm': (1.4, 0.4), 'clap': (1.5, 0.3), 'beg': (1.6, 0.4), 'fist_pump': (1.0, 0.3), 'bow': (1.4, 0.4), 'hold_up': (1.8, 0.4), 'shift': (1.6, 0.5), 'shout': (1.3, 0.2), 'laugh': (1.8, 0.3), 'double_take': (1.5, 0.66)}
 STAY = {'crouch', 'cower', 'kneel', 'sit', 'cheer', 'dance', 'guard', 'arms_crossed', 'hands_on_hips', 'weep', 'sleep', 'lie_down'}   # they last until the next act
 ALIAS = {'duck': 'crouch', 'take_hit': 'hit', 'trip': 'fall', 'grab': 'pick_up', 'sit_down': 'sit', 'cry': 'weep', 'celebrate': 'cheer', 'stop': 'stand'}
-GAP = {'give': 1.1, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
+GAP = {'give': 1.02, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
 AWAY = {'left': (-2.4, 0), 'right': (2.4, 0), 'back': (0, -3), 'front': (0, 1.6), 'away_left': (-6, 1.2), 'away_right': (6, 1.2)}
 SPEED = {'walk': 1.35, 'run': 3.7, 'sprint': 5.2, 'sneak': 0.8}
 SLOTS = [(-0.75, 1.0), (0.75, 1.0), (0.0, -0.6), (-2.1, -0.4), (2.1, -0.4), (-1.4, -1.6), (1.4, -1.6)]
-BIG = {'walk', 'run', 'sprint', 'sneak', 'give', 'throw', 'drop', 'pick_up', 'put_down', 'punch', 'kick', 'push', 'block', 'dodge', 'hit', 'fall', 'fall_front', 'get_up', 'jump', 'dance', 'crouch', 'shove'}   # the whole body tells it
+BIG = {'walk', 'run', 'sprint', 'sneak', 'give', 'throw', 'drop', 'pick_up', 'put_down', 'punch', 'kick', 'push', 'block', 'dodge', 'hit', 'fall', 'fall_front', 'get_up', 'jump', 'dance', 'crouch', 'shove', 'equip', 'unequip'}   # the whole body tells it
 r2 = lambda x: round(float(x), 3)
 bearing = lambda a, b: math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))   # 0 looks into the lens, 90 to screen right
 gap_of = lambda a, b: math.hypot(b[0] - a[0], b[1] - a[1])
@@ -56,7 +56,7 @@ class Play:
         self.props, self.scales = props, scales   # name -> {'thing', 'scale'...}, name -> height factor
         self.actors, self.holder, self.lying, self.start_holder, self.start_lying = {}, {}, {}, {}, {}
         self.acts, self.events, self.speech, self.changes = [], [], [], []
-        self.memory = {} if carried is None else carried
+        self.memory = {} if carried is None else carried; self.worn = self.memory.setdefault('worn', {}); self.start_worn = {}
 
     # ---- people and things
     def enter(self, name, at, facing=0):
@@ -65,10 +65,15 @@ class Play:
 
     def own(self, prop, who=None, at=None):
         if prop in self.start_holder or prop in self.start_lying: raise ValueError(f'"{prop}" is already in this scene')
-        if who: self.holder[prop] = self.start_holder[prop] = who
+        if who:
+            big = lambda p: self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry']) != 'hand'
+            for p in [p for p, w in self.start_holder.items() if w == who and p not in self.worn]:   # two arms: the older big thing was put away between the scenes
+                if big(p) and big(prop) and self.holder.get(p) == who: self.start_holder.pop(p); self.holder.pop(p)
+            self.holder[prop] = self.start_holder[prop] = who
+            if prop in self.worn: self.start_worn[prop] = self.worn[prop]
         else: self.lying[prop] = self.start_lying[prop] = tuple(at)
 
-    def held_by(self, who): return [p for p, w in self.holder.items() if w == who]
+    def held_by(self, who): return sorted([p for p, w in self.holder.items() if w == who], key=lambda p: p in self.worn)   # what is in the hands first
     def spot_of(self, name): return self.actors[name].at if name in self.actors else self.lying.get(name) or self.actors[self.holder[name]].at
     def note(self, t, what): self.events.append({'at': r2(max(t, 0)), 'what': what})
 
@@ -77,8 +82,8 @@ class Play:
         far = gap_of(a.at, to)
         if far < 0.12: return t
         if swing(a.facing, bearing(a.at, to)) > 45: t = self.face(a, t, bearing(a.at, to)) - 0.1   # turn first, then set off
-        a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=SPEED[how])
-        a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / SPEED[how]
+        pace = min(SPEED[how], max(0.5, far / 0.45)); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace))   # one small step is not a march
+        a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / pace
         a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
         if note: self.acts.append({'who': a.name, 'verb': how, 'on': note, 'thing': None, 'from': r2(t), 'cue': r2(end), 'to': r2(end), 'why': 'to get there'})
         return end + 0.12
@@ -93,8 +98,10 @@ class Play:
         gap *= (a.scale + b.scale) / 2; far = gap_of(a.at, b.at)
         if far > gap + 0.1 or far < gap - 0.2:
             u = ((a.at[0] - b.at[0]) / far, (a.at[1] - b.at[1]) / far) if far > 0.05 else (-1, 0)
+            if abs(u[1]) > 0.35: u = (math.copysign(0.94, u[0] or a.at[0] - b.at[0] or -1), math.copysign(0.34, u[1]))   # side by side for the lens: nobody shows their back
             t = self.go(a, t, (b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), how, b.name)
-        return max(self.face(a, t, bearing(a.at, b.at)), self.face(b, max(t - 0.3, b.free, 0.05), bearing(b.at, a.at)))
+        out = lambda x, y: max(-82, min(82, bearing(x.at, y.at)))   # and both a little open towards it
+        return max(self.face(a, t, out(a, b)), self.face(b, max(t - 0.3, b.free, 0.05), out(b, a)))
 
     # ---- one act; returns (seconds at which its effect lands, end)
     def act(self, who, verb, args, t, why=''):
@@ -139,6 +146,13 @@ class Play:
             s = self.lying[thing]; stand = prop_facts(self.props[thing]['thing'])['deep'] * self.props[thing].get('scale', 1) + 0.36 * a.scale; far = max(gap_of(a.at, s), 0.01)
             t = self.go(a, t, tuple(s[i] + (a.at[i] - s[i]) / far * stand for i in (0, 1)), 'walk', thing); t = self.face(a, t, bearing(a.at, s))
             start = t; a.put(t, 'pick_up', thing=thing); self.lying.pop(thing); self.holder[thing] = who; cue, end = t + 0.55, t + 1.45; self.note(cue, f'{who} has the {thing}'); target = thing
+        elif verb in ('equip', 'unequip'):   # onto the back or the belt, and off again; it stays theirs
+            thing = arg if arg in self.props else self.held_by(who)[0]
+            if self.holder.get(thing) != who: raise ValueError(f'{who} {verb}: {thing} is not in hand')
+            slot = next((x for x in args if x in ('back', 'waist')), 'back'); a.put(t, verb, thing=thing, **({'on': slot} if verb == 'equip' else {})); cue, end = t + 0.6, t + 1.05; target = thing
+            if verb == 'equip': self.worn[thing] = slot
+            else: self.worn.pop(thing, None)
+            self.note(cue, f'{who} wears the {thing}' if verb == 'equip' else f'{who} has the {thing} in hand')
         elif verb == 'put_down':
             thing = arg if arg in self.props else self.held_by(who)[0]; rad = math.radians(a.facing); stand = prop_facts(self.props[thing]['thing'])['deep'] * self.props[thing].get('scale', 1) + 0.36 * a.scale
             to = (a.at[0] + stand * math.sin(rad), a.at[1] + stand * math.cos(rad)); a.put(t, 'put_down', thing=thing, to=[r2(to[0]), r2(to[1])])
@@ -160,7 +174,7 @@ class Play:
             if verb in ('cheer', 'dance'): t = self.face(a, t, a.facing * 0.3)   # joy is played to the audience
             a.put(t, verb); cue, end = t + 0.3, t + (1.4 if verb in STAY else 0.5)
         elif verb in TIMES: a.put(t, verb); cue, end = t + TIMES[verb][1], t + TIMES[verb][0]
-        else: raise ValueError(f'{who} {verb}: no such act. Acts: {", ".join(sorted([*TIMES, *STAY, *SPEED, *ALIAS]))}')
+        else: raise ValueError(f'{who} {verb}: no such act. Acts: {", ".join(sorted(['equip', 'unequip', *TIMES, *STAY, *SPEED, *ALIAS]))}')
         a.free = max(a.free, end); a.busy.append((start, end))
         self.acts.append({'who': who, 'verb': verb, 'on': target, 'thing': thing, 'from': r2(start), 'cue': r2(cue), 'to': r2(end), 'why': why}); return cue, end
 
@@ -234,7 +248,9 @@ class Play:
             if p not in self.start_holder and p not in self.start_lying: continue
             facts = prop_facts(spec['thing']); where = {'held_by': self.start_holder[p]} if p in self.start_holder else {'at': [r2(v) for v in self.start_lying[p]]}
             things.append({'thing': spec['thing'], 'name': p, **where, 'weight': spec.get('weight', facts['weight']), 'carry': spec.get('carry', facts['carry']), **{k: spec[k] for k in ('scale', 'colour', 'trim', 'text', 'size') if k in spec}})
-        out = {'place': place, 'time': time, 'figures': figs, 'things': things, 'builds': list(builds), 'effects': list(effects), 'events': sorted(self.events, key=lambda e: e['at'])}
+            if p in self.start_worn: things[-1]['worn'] = self.start_worn[p]
+        ropes = [{'name': f'{p}_rope', 'from': w, 'to': p, 'slack': 0.02} for p, w in self.start_holder.items() if self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry']) == 'drag']
+        out = {'place': place, 'time': time, 'figures': figs, 'things': things, 'ropes': ropes, 'builds': list(builds), 'effects': list(effects), 'events': sorted(self.events, key=lambda e: e['at'])}
         return {k: v for k, v in out.items() if v}
 
     def state(self, t):
@@ -242,7 +258,7 @@ class Play:
         def owner(p):
             o = self.start_holder.get(p)
             for a in self.acts:
-                if a['thing'] == p and a['cue'] <= t: o = a['on'] if a['verb'] in ('give', 'throw') else a['who'] if a['verb'] == 'pick_up' else None
+                if a['thing'] == p and a['cue'] <= t: o = a['on'] if a['verb'] in ('give', 'throw') else a['who'] if a['verb'] in ('pick_up', 'equip', 'unequip') else None
             return o
         return {'people': {a.name: {'at': [r2(v) for v in a.where(t)], 'facing': r2(a.turned(t)), 'face': [f[1] for f in a.faces if f[1] != 'talk' and f[0] <= t + 0.01][-1:]} for a in self.actors.values()},
                 'props': {p: owner(p) or 'on the ground' for p in [*self.start_holder, *self.start_lying]}}
@@ -255,4 +271,6 @@ if __name__ == '__main__':
     give = next(x for x in p.acts if x['verb'] == 'give'); assert p.state(give['cue'] - 0.1)['props']['cup'] == 'a' and p.state(give['cue'] + 0.1)['props']['cup'] == 'b'
     assert next(x for x in p.acts if x['verb'] == 'fall')['from'] >= next(x for x in p.acts if x['verb'] == 'punch')['cue'] - 1e-6
     assert p.feel('b', 'cold', 3, 'x') is False and p.feel('b', 'shock', 3, 'hit') and p.changes[0]['because'] == 'hit'
+    q = Play({'pack': {'thing': 'backpack'}, 'box': {'thing': 'box'}}, {'a': 1}); q.enter('a', (0, 1), 0); q.own('pack', 'a'); q.act('a', 'equip', ['pack', 'back'], 0.2); assert q.state(2)['props']['pack'] == 'a'
+    n = Play(q.props, q.scales, q.memory); n.enter('a', (0, 1), 0); n.own('pack', 'a'); n.own('box', 'a'); assert n.held_by('a') == ['box', 'pack'] and n.scene('x', 'noon')['things'][0]['worn'] == 'back'
     assert all(m['at'] >= 0 for f in p.scene('x', 'noon')['figures'] for m in f['moves']); print('selftest ok')

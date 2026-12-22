@@ -1,5 +1,6 @@
-import {type PerspectiveCamera, Vector3} from 'three';
-import {clamp, placeThing, pointOf, thingMiddle, turnAt, walkAt, type World} from './moves';
+import {Box3, Matrix4, type Mesh, type PerspectiveCamera, Vector3} from 'three';
+import {clamp, headAt, placeThing, pointOf, thingMiddle, turnAt, walkAt, type World} from './moves';
+import {STUD} from './body';
 import type {Focus} from './pipeline';
 import type {CameraKey, CameraPlan} from './plan';
 
@@ -30,6 +31,25 @@ const boundsOf = (world: World, name: string, t: number) => {
 	if (!actor) return {middle: thingMiddle(world, name, t), half: world.sizes.get(name)!.half};
 	const middle = pointOf(world, {who: name}, t).add(new Vector3(0, 0.08 * actor.scale, 0));
 	return {middle, half: new Vector3(0.36, 0.36, 0.3).multiplyScalar(actor.scale)};
+};
+
+// How wide a head is with everything on it. Big hair and crowns need a lens further off than a bare head.
+const widths = new WeakMap<object, number>();
+const headWide = (world: World, who: string) => {
+	const {figure, scale} = world.actors.get(who)!;
+	if (!widths.has(figure)) {
+		figure.root.updateMatrixWorld(true);
+		const inside = figure.head.matrixWorld.clone().invert();
+		const box = new Box3();
+		figure.head.traverse((part) => {
+			const mesh = part as Mesh;
+			if (!mesh.isMesh || !mesh.visible) return;
+			if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+			box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(new Matrix4().multiplyMatrices(inside, mesh.matrixWorld)));
+		});
+		widths.set(figure, box.isEmpty() ? 1.2 : Math.min(3, box.getSize(new Vector3()).setY(0).length() * 0.82));
+	}
+	return widths.get(figure)! * STUD * scale;
 };
 
 const overhang = (low: number, high: number, from: number, to: number) => {
@@ -152,7 +172,7 @@ const viewOf = (world: World, plan: CameraPlan, key: CameraKey): View => {
 		look = pointOf(world, {who: key.on}, key.t);
 		look.y += 0.06 - framing.below * actor.scale;
 		const angle = key.yaw !== undefined ? key.yaw * DEG : turnAt(actor, key.t) + (key.side ?? 0) * DEG;   // yaw is the world's, so a body that turns never swings the lens
-		const distance = (framing.span * actor.scale) / 2 / Math.tan((fov * DEG) / 2);
+		const distance = Math.max(framing.span * actor.scale, (headWide(world, key.on) * (key.framing === 'face' ? 0.85 : 1.12)) / SHAPE) / 2 / Math.tan((fov * DEG) / 2);
 		at = look.clone().add(new Vector3(Math.sin(angle) * distance, key.rise ?? 0.08, Math.cos(angle) * distance));
 		const right = new Vector3(Math.cos(angle), 0, -Math.sin(angle)).multiplyScalar(key.slide ?? 0);
 		at.add(right);
@@ -162,6 +182,14 @@ const viewOf = (world: World, plan: CameraPlan, key: CameraKey): View => {
 		look = new Vector3(...key.look!);
 	}
 	if (key.include) widenFor(world, [...(key.on ? [key.on] : []), ...key.include], key.t, at, look, fov);
+	if (key.on && world.actors.has(key.on) && key.include && ['whole_body', 'wide'].includes(key.framing ?? '')) {   // feet near the bottom, sky above: never a picture that is half lawn
+		const feet = walkAt(world.actors.get(key.on)!, key.t).place.y;
+		const away = Math.hypot(look.x - at.x, look.z - at.z);
+		const pitch = Math.atan2(look.y - at.y, away);
+		const low = Math.atan2(feet - at.y, away) - pitch;   // where the feet are, against the middle of the picture
+		const spare = low + 0.62 * ((fov * DEG) / 2);
+		if (spare > 0) look.y = at.y + Math.tan(pitch + spare) * away;
+	}
 	const focusOn = typeof key.focus === 'string' ? key.focus : key.on;
 	const focus = typeof key.focus === 'number' ? key.focus : focusOn ? pointOf(world, world.actors.has(focusOn) ? {who: focusOn} : {thing: focusOn}, key.t).distanceTo(at) : look.distanceTo(at);
 	return {t: key.t, at, look, fov, tilt: (key.tilt ?? 0) * DEG, focus, tied: key.on !== undefined && key.on === plan.follow};
@@ -207,10 +235,39 @@ export const buildCameraPath = (world: World, plan: CameraPlan) => {
 		const points = keys.map((key) => (key.tied && shift ? pick(key).clone().add(shift).sub(steady(key.t)) : pick(key)));
 		return new Vector3(...(['x', 'y', 'z'] as const).map((axis) => glide(times, points.map((p) => p[axis]), t)));
 	};
-	const at = (t: number) => track((view) => view.at, t);
+	// The operator: when the head it is on leaves its place in the frame (a bow, a fall, getting up), the lens goes with it, smoothly and a little ahead.
+	// Worked out at the first picture, because the people must be standing in their places first.
+	const on = plan.keys[0].on;
+	const RATE = 12;
+	const minded = on && !plan.follow && world.actors.has(on) && plan.keys.every((key) => key.on === on);
+	let drift: Vector3[] | null = null;
+	const watch = () => {
+		drift = [];
+		const heads = plan.keys.map((key) => pointOf(world, {who: on!}, key.t));   // where the keys took the head to be
+		const free = 0.045 * Math.min(...plan.keys.map((key) => FRAMINGS[key.framing ?? 'chest_up'].span));
+		const ease = (v: number) => Math.sign(v) * Math.max(0, Math.abs(v) - free);
+		const away: Vector3[] = [];
+		for (let i = 0; i <= Math.ceil((times.at(-1)! - times[0]) * RATE); i++) {
+			const t = times[0] + i / RATE;
+			const head = headAt(world, on!, t);
+			away.push(new Vector3(...(['x', 'y', 'z'] as const).map((axis) => ease(head[axis] - glide(times, heads.map((h) => h[axis]), t)))));
+		}
+		const weights = [0.12, 0.2, 0.36, 0.2, 0.12];
+		drift = away.map((_, i) => weights.reduce((sum, w, j) => sum.addScaledVector(away[clamp(i + j - 2, 0, away.length - 1)], w), new Vector3()));
+	};
+	const leaned = (t: number) => {
+		if (minded && !drift) watch();
+		if (!drift || drift.length < 2) return new Vector3();
+		const k = clamp((t - times[0]) * RATE, 0, drift.length - 1.001);
+		return drift[Math.floor(k)].clone().lerp(drift[Math.floor(k) + 1], k % 1);
+	};
+	const at = (t: number) => {
+		const spot = track((view) => view.at, t).add(leaned(t).multiplyScalar(0.7));
+		return on ? spot.setY(Math.max(spot.y, 0.18)) : spot;
+	};
 	const aim = (camera: PerspectiveCamera, t: number): Focus & {look: Vector3} => {
 		const position = at(t);
-		const look = track((view) => view.look, t);
+		const look = track((view) => view.look, t).add(leaned(t));
 		const gap = position.distanceTo(look);
 		const size = 0.0045 * Math.min(gap, 12) * plan.sway;
 		position.x += size * (Math.sin(t * 0.83 + 1) + 0.6 * Math.sin(t * 1.71));

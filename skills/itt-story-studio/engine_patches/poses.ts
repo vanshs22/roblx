@@ -266,7 +266,7 @@ export const MOVES: Record<string, Spec> = {
 			const load = smooth(s / 0.2);
 			const jab = smooth((s - 0.25) / 0.1) * (1 - 0.75 * smooth((s - 0.45) / 0.22));
 			const [l, r] = step(side, -0.6, 0.4 + 0.35 * jab);
-			return {...feet(1.84 - 0.08 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0)}), hips: {x: 0.06 * jab, y: side * (-0.3 * load + 0.75 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: side * (-0.4 * load + 0.85 * jab)}, head: {x: 0.02, y: side * (0.5 * load - 1.1 * jab)}, [armOf(side)]: {x: -0.35 - 1.2 * jab, y: 0.3 * -side * (1 - jab), bend: 2.0 * load * (1 - jab) + 0.04}, [other(side)]: {x: -1, y: 0.4 * side, bend: 1.7}};
+			return {air: 0.3 * Math.sin(Math.PI * clamp(s / 0.2)), ...feet(1.84 - 0.08 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0.45 * Math.sin(Math.PI * clamp((s - 0.25) / 0.1)))}), hips: {x: 0.06 * jab, y: side * (-0.12 * load + 0.3 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: side * (-0.58 * load + 1.3 * jab)}, head: {x: 0.02, y: side * (0.5 * load - 1.1 * jab)}, [armOf(side)]: {x: -0.35 - 1.2 * jab, y: 0.3 * -side * (1 - jab), bend: 2.0 * load * (1 - jab) + 0.04}, [other(side)]: {x: -1, y: 0.4 * side, bend: 1.7}};
 		},
 	},
 	kick: {
@@ -279,7 +279,7 @@ export const MOVES: Record<string, Spec> = {
 			return {...legs, [leg]: {x: -1.15 * chamber - 0.35 * snap, bend: 1.7 * chamber * (1 - snap) + 0.05, foot: 0.3 * chamber}, hips: {x: -0.12 * snap}, chest: {x: -0.12 * chamber - 0.12 * snap}, head: {x: 0.12}, [armOf(side)]: {x: 0.35 * snap - 0.5, bend: 1.3}, [other(side)]: {x: -0.9, bend: 1.5}};
 		},
 	},
-	block: {wide: true, length: 1.1, enter: 0.08, leave: 0.3, pose: ({s}) => {
+	block: {wide: true, length: 1.1, enter: 0.24, leave: 0.3, pose: ({s}) => {
 		const jar = Math.exp(-Math.max(0, s - 0.3) * 7) * smooth((s - 0.27) / 0.06);
 		return {...feet(1.8 - 0.08 * jar, 0.35, -0.5, {pitch: [0, 0.2], up: [0, 0.09]}), hips: {x: -0.06 - 0.06 * jar}, chest: {x: 0.04 - 0.16 * jar}, head: {x: 0.18}, armL: {x: -1.45 + 0.2 * jar, y: -0.6, bend: 1.65}, armR: {x: -1.55 + 0.2 * jar, y: 0.6, bend: 1.65}};
 	}},
@@ -366,6 +366,14 @@ export const MOVES: Record<string, Spec> = {
 			return {chest: {x: 0.05 + wave(s, 0.9, 0.035), y: wave(s, 1.5, 0.09)}, head: {x: wave(s, 0.45, 0.05), z: wave(s, 1.3, 0.06)}, armL: {x: -0.15 - (lead ? 0.55 : 0.25) * a, y: 0.25 - 0.5 * beat(0.8, 1), z: 0.08, bend: 0.75 + (lead ? 0.75 : 0.35) * a, wrist: 0.25 * beat(0.6, 0)}, armR: {x: -0.15 - (lead ? 0.25 : 0.55) * b, y: -0.25 + 0.5 * beat(0.9, 0), z: -0.08, bend: 0.75 + (lead ? 0.35 : 0.75) * b, wrist: 0.25 * beat(0.7, 2)}};
 		},
 	},
+	double_take: {length: 1.5, enter: 0.12, leave: 0.35, pose: ({s, side}) => {   // looks, looks away satisfied, and only then understands
+		const away = smooth(s / 0.22) * (1 - smooth((s - 0.62) / 0.1));
+		const back = smooth((s - 0.62) / 0.1);
+		const jolt = back * Math.exp(-Math.max(0, s - 0.7) * 3);
+		return {chest: {x: -0.2 * jolt, y: 0.12 * side * away}, head: {x: 0.08 * away - 0.2 * jolt, y: 0.75 * side * away}, armL: {x: -0.35 * jolt, z: 0.35 * jolt, bend: 0.5 * back}, armR: {x: -0.35 * jolt, z: -0.35 * jolt, bend: 0.5 * back}};
+	}},
+	equip: {length: 1, enter: 0.2, leave: 0.3, pose: ({s, side}) => ({chest: {y: -0.25 * side * Math.sin(Math.PI * clamp(s)), x: 0.08}, head: {y: -0.2 * side * Math.sin(Math.PI * clamp(s))}})},
+	unequip: {length: 1, enter: 0.2, leave: 0.3, pose: ({s, side}) => ({chest: {y: -0.25 * side * Math.sin(Math.PI * clamp(s)), x: 0.08}, head: {y: -0.2 * side * Math.sin(Math.PI * clamp(s))}})},
 	hold_up: {length: 1.8, enter: 0.3, leave: 0.35, pose: ({s, side}) => ({chest: {x: -0.06, z: -0.05 * side}, head: {x: -0.06}, [armOf(side)]: {x: -1.45 + 0.05 * Math.sin(s * 7), z: side * 0.12, bend: 0.55}})},
 	pick_up: {length: 1.25, enter: 0.45, leave: 0.55, aims: true, reaches: true, pose: () => ({})},
 	put_down: {length: 1.2, enter: 0.45, leave: 0.45, aims: true, reaches: true, pose: () => ({})},

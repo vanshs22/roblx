@@ -83,6 +83,12 @@ def main(engine, project, out, earshot, cache):
     kind = GENRES.get(story.get('genre', 'drama').split('+')[0], {}).get('music', 'tender'); kind = story.get('music', kind); own = next(iter(sorted((LIB / 'audio').glob(f'music_{kind}.[!j]*'))), None) if (LIB / 'audio').exists() else None
     if own: x = read(own); x = np.tile(x, (n // len(x) + 1, 1))[:n]; x *= np.interp(np.arange(n) / SR, [when(m['at']) for m in mood], [0.45 + 0.55 * m['tension'] for m in mood])[:, None]; x[-SR // 2:] *= np.linspace(1, 0, SR // 2)[:, None]
     else: x = compose([{**m, 'at': when(m['at']), 'to': when(m['to'])} for m in mood], seconds, kind)
+    # ---- a room answers, a field does not
+    wet = np.zeros(n); inside = [(when(m['at']), when(m['to']), MAP['rooms'].get(m['place'], 0)) for m in mood]
+    for a, b, size in inside: wet[int(a * SR):int(b * SR)] = size
+    if wet.any():
+        tail = int(SR * 0.35); hall = np.random.default_rng(3).normal(0, 1, (tail, 2)) * np.exp(-np.arange(tail) / SR * 16)[:, None]; hall[:int(SR * 0.012)] = 0; hall /= np.sqrt((hall ** 2).sum(0)); size = n + tail
+        for k, much in (('voice', 0.7), ('foley', 1.0)): bus[k] += np.fft.irfft(np.fft.rfft(bus[k] * wet[:, None], size, 0) * np.fft.rfft(hall, size, 0), size, 0)[:n] * much
     m = min(n, len(x)); bus['music'][:m] = x[:m] / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-26)
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'mix.raw'; mix.astype(np.float32).tofile(tmp); src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(tmp)]
