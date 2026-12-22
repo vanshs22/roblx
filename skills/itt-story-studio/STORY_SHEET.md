@@ -49,6 +49,7 @@ Ask of each sentence: which thing, person or place does it name? Show that.
 
 `see` = size + whom or what + move + angle. Sizes: `wide full mid close extreme view`. Moves: `push_in pull_out orbit slide static`. Angle: `low high`. `side:20` goes round the person.
 Your own camera: `"camera": {"keys": [{"at": 0, "from": [x,height,z], "look": [x,height,z], "fov": 34}, {"at": "end", ...}]}`. Use it for feet, for somebody who leaves the picture, and to look down from the sky.
+**Show the difference.** Somebody who lacks what all others have stands in front of others who have it.
 **The odd thing is a hero too.** Show it alone and large, as the same model, when it is named, when it breaks and in the last picture.
 A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 

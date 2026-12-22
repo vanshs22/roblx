@@ -123,7 +123,7 @@ const widenFor = (world: World, names: string[], t: number, at: Vector3, look: V
 };
 
 const BUILD_ROOM: Record<string, number> = {face: 0.5, chest_up: 0.6, waist_up: 0.8, knees_up: 1, whole_body: 1.15, wide: 1.9, far: 3.5};
-const HEAD_ROOM: Record<string, number> = {face: 1.2, chest_up: 1.9};
+const HEAD_ROOM: Record<string, number> = {face: 1.5, chest_up: 2.05};
 const SHOWS_ALL = ['whole_body', 'wide', 'far'];
 
 const viewOnBuild = (world: World, key: CameraKey, fov: number) => {

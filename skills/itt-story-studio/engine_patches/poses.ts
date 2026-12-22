@@ -385,7 +385,7 @@ export const MOVES: Record<string, Spec> = {
 // A feeling is carried by the whole body: added on top of whatever the figure is doing, read from the face it is wearing.
 export const POSTURE: Record<string, Pose> = {
 	angry: {chest: {x: 0.12}, head: {x: 0.1}, armL: {bend: 0.45, z: 0.08, lift: 0.04}, armR: {bend: 0.45, z: -0.08, lift: 0.04}},
-	sad: {chest: {x: 0.2}, head: {x: 0.2, z: 0.05}, armL: {x: 0.04, bend: -0.12, lift: -0.05}, armR: {x: 0.04, bend: -0.12, lift: -0.05}},
+	sad: {chest: {x: 0.12}, head: {x: 0.08, z: 0.05}, armL: {x: 0.04, bend: -0.12, lift: -0.05}, armR: {x: 0.04, bend: -0.12, lift: -0.05}},
 	afraid: {hips: {x: -0.04}, chest: {x: 0.04}, head: {x: 0.06}, armL: {x: -0.3, y: -0.4, bend: 1.05, lift: 0.1}, armR: {x: -0.3, y: 0.4, bend: 1.05, lift: 0.1}},
 	proud: {chest: {x: -0.13}, head: {x: -0.08}, armL: {z: 0.1, lift: 0.03}, armR: {z: -0.1, lift: 0.03}},
 	happy: {chest: {x: -0.06}, head: {x: -0.03, z: 0.04}},
