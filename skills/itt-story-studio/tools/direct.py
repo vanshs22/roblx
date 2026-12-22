@@ -102,7 +102,7 @@ def main(story_path, engine, voices):
                     else: dest = spot(arg)
                     speed = 1.6 if verb == 'walk' else 4.2; far = abs(dest[0] - pos[w][0]) + abs(dest[1] - pos[w][1])
                     end = {'at': round(k, 2), 'move': verb, 'to': list(dest), 'facing': 28 if dest[0] < 0 else -28, 'speed': speed}; m.append(end)
-                    here_start = pos[w]; pos[w] = tuple(dest) if arg != 'in' else dest; turn[w] = end['facing']; here = here_start; k += far / speed + 0.1
+                    here_start = pos[w]; pos[w] = tuple(dest) if arg != 'in' else dest; turn[w] = end['facing']; here = here_start; k += far / speed * (0.5 if (arg or '').startswith('away_') else 1) + 0.1   # someone leaving is out of the picture halfway
                 elif verb == 'give':
                     thing = next(p for p, h in holder.items() if h == w); m.append({'at': round(k, 2), 'move': 'hand_over', 'thing': thing, 'who': arg}); flights.append((thing, w, arg, None)); k += LEN['give']
                 elif verb == 'throw':
@@ -134,10 +134,11 @@ def main(story_path, engine, voices):
         if g.get('snap') and cast[b['on']].get('height', 1) < 0.9: g = {**g, 'a': 'whole_body', 'b': 'waist_up'}   # a child's head is most of the body: chest_up cuts it
         if looks[s['cast'][b['on']]['look']].get('hat', {}).get('kind') in ('crown', 'top_hat') and g['b'] == 'chest_up' and not g.get('snap'): g = {**g, 'b': 'waist_up', 'a': 'whole_body'}   # room for the crown
         cam = {'on': b['on'], 'framing': g['a'], 'side': g['side'], 'rise': g['rise']}
-        shown = [p for p, w in holder.items() if w == b['on'] and not g.get('snap')]   # what the subject holds belongs in the picture
+        shown = [p for p, w in holder.items() if w == b['on']]   # what the subject holds belongs in the picture
         leaves = [w for w in who if any('away_' in x for x in b.get('do', {}).get(w, []))]
         if b['on'] in leaves and len(who) > 1: cam['on'] = next(w for w in who if w not in leaves); shown = []   # stay with the one left behind; never chase into a wall
-        inc = {'include': who + shown} if (len(who) > 1 and g['a'] in ('wide', 'far', 'whole_body')) or shown else {}
+        seen = [w for w in who if w not in leaves] + shown
+        inc = {'include': seen} if (len(seen) > 1 and g['a'] in ('wide', 'far', 'whole_body')) or shown else {}
         k0 = {'at': 0, **cam, **inc}; k1 = {'at': 'end', **cam, 'framing': g['b'], 'side': g.get('to_side', g['side'] * 0.6), **(inc if g['b'] in ('wide', 'far', 'whole_body') or shown else {})}
         def emit(suffix, figs, things, builds, dur, cut, keys):
             nonlocal t
@@ -153,12 +154,12 @@ def main(story_path, engine, voices):
             emit('a', figs, up, builds, fly, cut, [k0, {**k1, 'framing': g['a']}])
             later = [{**f, 'moves': [{'at': 0, 'move': 'stand'}] + ([{'at': 0.15, 'move': 'crouch'}] if 'duck' in b.get('do', {}).get(f['who'], []) else [{'at': 0.1, 'move': 'shift'}]), 'faces': [[0, f['faces'][-1][1]]]} for f in figs]
             air = {'build': s['props'][p].get('build', 'parcel'), 'name': p + '_air', 'at': [x0 * 0.6, round(pos[giver][1], 2)], 'moves': [{'at': 0, 'move': 'fly', 'height': 1.9, 'to': [land[0], land[1]], 'speed': 3.4}, {'at': 0.85, 'move': 'fly', 'height': 0, 'speed': 5}]}
-            wide = {'on': b['on'], 'framing': 'wide', 'side': -g['side'] or 22, 'rise': 0.7, 'include': who}
+            wide = {'on': b['on'], 'framing': 'wide', 'side': -g['side'] or 34, 'rise': 0.7, 'include': who}
             emit('b', later, things, builds + [air], max(1.5, length - fly), 'cut', [{'at': 0, **wide}, {'at': 'end', **wide, 'side': wide['side'] * 0.5}])
             if g.get('slow'): slow.append([round(t0 + fly + 0.05, 3), round(t0 + fly + 0.65, 3), 0.45])
         else:
             keys = [k0, k1]
-            if g.get('snap'): z = min(start + 0.2, length * 0.5); keys = [k0, {**k0, 'at': round(z, 2), 'side': g['side'] + 5}, {**k1, 'at': round(z + 0.16, 2)}, k1]
+            if g.get('snap'): z = min(start + 0.2, length * 0.5); keys = [k0, {**k0, 'at': round(z, 2), 'side': g['side'] + 5}, {**k1, 'at': round(z + 0.16, 2)}, {**k1, 'side': g['side'] - 7}]
             emit('', figs, things, builds, length, cut, keys)
             if g.get('slow'): slow.append([round(t0 + start + 0.15, 3), round(min(t - 0.05, t0 + start + 0.85), 3), 0.45])
         board.append({'n': i, 'part': b['part'], 'start': round(t0, 2), 'seconds': round(t - t0, 2), 'peak': round(t0 + (min((t - t0) * 0.85, start + 0.55) if not flying else flying[0][2] + 0.45), 2), 'scene': b['scene'], 'place': scene['place'], 'light': b.get('time', scene['time']), 'who': who, 'spots': {f['who']: f['at'] for f in figs},
@@ -170,7 +171,7 @@ def main(story_path, engine, voices):
     for sc in s['scenes'].values():
         src = LIB / 'places' / f"{sc['place']}.json"
         if src.exists(): shutil.copy(src, P / 'places')
-    json.dump({'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': 0.3, 'cut_lead': 0, 'music': 'tune', 'shots': shots}, open(P / 'short.json', 'w'), indent=1)
+    json.dump({'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': 0.3, 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots}, open(P / 'short.json', 'w'), indent=1)
     json.dump({'cuts': cuts, 'slow': slow}, open(P / 'edit.json', 'w'), indent=1); json.dump(board, open(P / 'storyboard.json', 'w'), indent=1); shutil.copy(story_path, P / 'story.json')
     md = [f"# {s['title']}", s['logline'], ''] + [f"- **{k}:** {s[k]}" for k in ('want', 'obstacle', 'stakes', 'twist', 'payoff')] + ['', '## Screenplay']
     for r in board: md += ['', f"**{r['n']}. {r['part'].upper()}** - {r['place']}, {r['light']} ({r['start']}s, {r['seconds']}s)", '; '.join(f"{w} {', '.join(a)}" for w, a in r['do'].items()) + '. ' + '; '.join(f'{w} feels {f}' for w, f in r['feel'].items())] + [f'> {w.upper()}: {l}' for w, l in r['say']]

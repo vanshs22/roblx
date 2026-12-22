@@ -285,7 +285,8 @@
      "run away_right"
     ],
     "guard": [
-     "recoil"
+     "recoil",
+     "shout"
     ]
    },
    "feel": {

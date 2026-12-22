@@ -45,6 +45,8 @@ Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreg
 - Gate results this round: car side view = round wooden wheels (pass); knight front/side/back = helm, cloak, shield, sword in a steel fist (pass); shot 4 of road1 (dog low, camera 3.5 m away) FAILS framing - dog fills the frame, kid cut off.
 
 ## Checkers (use these, not your eye alone)
+- Time on 4 cores: draft (540x960) about 30 s of work per film second, full HD about 2 minutes per film second. `gate.py` draws a film in parts, one browser per core (`tools/parts.mjs`); never use `--concurrency` above 1, one browser then loses its WebGL. Test a change with `--shots <name>` first.
+- Run long renders detached (`setsid nohup`). After a break, run the same command again: finished parts are kept.
 - `tools/scout.mjs <engine>/render <project>`: seconds, no render. Engine validation (bad face/move/colour/field) + build lint (square wheels, `on` inside worn builds). `--selftest`.
 - `tools/gate.py <engine>/render <project> <name> [--stills ...|--draft]`: renders, then exits 1 on the engine's own fault list. Never show a blocked render. `--selftest`.
 - After a gate pass still LOOK: it cannot see dark faces in backlight, a back turned to camera, or a prop out of frame that no camera `include`s.
