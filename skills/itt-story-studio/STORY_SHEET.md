@@ -77,6 +77,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 - `things`, `builds`, `crowds`, `ropes`, `fx`: the engine's own fields. `fx`: `sparks shake glow rain snow fire smoke puff confetti lightning`, and `words` for letters that rise from a head.
 - Name a thing and let somebody `look` at it, `point` at it or `give` it: in `mid`, `full` and `wide` pictures the camera then keeps it in.
 - `sound`: `["a thick rope snapping @snapped -7db"]`, what the picture sounds like in plain words. Give nearly every picture one. Main event -7 to -10db, small ones -11 to -15db, air and crowds -19db.
+- Captions come by themselves: up to three words, the spoken one yellow.
 - `key`: one coloured caption word where it matters. `pause`: silence before the line. `"hush": true`: the music stops for the twist.
 
 ## 4. Steps
@@ -98,4 +99,4 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 
 ## New places and things
 
-A place is a file in `library/places` with `builds` and `views` (`from`, `look`, `fov`). It needs a landmark at the end of the street, houses on both sides, lamps, clutter, and something near the lens. A thing is a file in `library/builds`: a flat list of parts. Give it one or two features that name it at a glance, in the same colours as when somebody wears it.
+Streets are wet (`"wet": 0.75` on the paving): puddles that mirror lamps and houses give more depth than anything else. A place is a file in `library/places` with `builds` and `views` (`from`, `look`, `fov`). It needs a landmark at the end of the street, houses on both sides, lamps, clutter, and something near the lens. A thing is a file in `library/builds`: a flat list of parts. Give it one or two features that name it at a glance, in the same colours as when somebody wears it.

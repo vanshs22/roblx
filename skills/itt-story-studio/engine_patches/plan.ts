@@ -150,7 +150,7 @@ export type ShotPlan = {
 	matters: {thing: string; from: number; to: number; why: string}[];
 };
 
-export type Caption = {text: string; start: number; end: number; colour?: string};
+export type Caption = {text: string; start: number; end: number; colour?: string; parts?: {text: string; colour: string}[]};
 
 export type SheetPlan =
 	| {kind: 'cast'; who: string[]}

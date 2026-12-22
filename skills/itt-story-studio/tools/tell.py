@@ -137,6 +137,7 @@ def main(path, engine, voices, only_check=False):
         for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'captions'):
             if k in p: scene[k] = p[k]
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
+        if light == 'night' and place: scene.setdefault('lamps', 1.7)   # warm street lamps against a blue night, also on the faces
         scene['builds'] = [*place.get('builds', []), *p.get('builds', [])]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])]; cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
         scene['events'] = [{'at': b, 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
         nn = f'{i:02d}_{l["step"]}'; dump(scene, P / f'scenes/{i:02d}.json'); dump({'events': [], 'acts': [], 'speech': [], 'feelings': [{'who': g['who'], 'at': f[0], 'feeling': f[1], 'cause': 'the words: ' + ' '.join(w for w, _ in here)} for g in scene['figures'] for f in g['faces']]}, P / f'scenes/{i:02d}.events.json'); cam = p.get('camera') or looked_at(p['see'], place, people, at, [b['name'] for b in p.get('builds', [])], [x['name'] for x in p.get('things', []) if 'name' in x])

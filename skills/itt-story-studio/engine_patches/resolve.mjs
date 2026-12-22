@@ -43,6 +43,19 @@ const captionText = (word, shown) => {
 	return word.replace(/[.,!?;:"“”()]+$/g, '').replace(/^["“”(]+/g, '');
 };
 
+// up to three words that belong together stand in one caption; a stop, a comma or a silence ends it
+const phrases = (words, shown) => {
+	const out = [];
+	words.forEach((word, i) => {
+		const last = out.at(-1);
+		const before = words[i - 1];
+		const fits = last && last.length < 3 && [...last, word].map((each) => captionText(each.text, shown)).join(' ').length <= 15;
+		if (fits && !/[.,!?;:]["”]?$/.test(before.text) && word.start - before.start < 0.9) last.push(word);
+		else out.push([word]);
+	});
+	return out;
+};
+
 const GARMENT = ['kind', 'colour', 'trim', 'second', 'text', 'emblem'];
 
 const readCast = (path) => {
@@ -673,7 +686,11 @@ export const resolveShort = (folder, {quality = 'draft', final = false, stills =
 		if (!/^#[0-9a-f]{6}$/i.test(value)) fail(`${raw.words}: "coloured" needs a colour like "#ffd84a" for "${key}".`);
 		if (!words.some((word) => word.key === key)) fail(`${raw.words}: "coloured" names "${key}", which is not one of the words.`);
 	}
-	const captions = words.map((word, i) => ({colour: coloured[word.key], text: captionText(word.text, shown), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + 1.2)}));
+	const captions = phrases(words, shown).flatMap((phrase) => phrase.map((word) => {
+		const i = words.indexOf(word);
+		const parts = phrase.map((other) => ({text: captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
+		return {text: parts.map(({text}) => text).join(' '), parts, start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + 1.2)};
+	}));
 	const faces = {...(existsSync(SHARED_FACES) ? readJson(SHARED_FACES) : {}), ...(raw.faces ? readJson(join(folder, raw.faces)) : {})};
 	const plan = {name: raw.name, fps, width: size[0], height: size[1], frames, fine, preview: final ? '' : `${raw.name} ${quality} preview`, cast, builds: buildFiles, faces, captions, shots: read.map(({shot}) => shot), sheet: null, voiced: Boolean(spokenWords.measured), music: raw.music ?? 'tune', music_level: raw.music_level ?? 0, measure: true, every_picture: stills};
 	const unposed = read.flatMap(({shot, unposed: list}) => list.map((who) => ({shot: shot.name, who})));
