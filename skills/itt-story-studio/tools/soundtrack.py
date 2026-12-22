@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""The whole sound of a film, made from what happens in it. usage: soundtrack.py <engine> <project> <out.wav> --earshot <earshot binary> [--cache dir]
+Voices sit where the speaker stands; every step, touch, throw and blow comes from the performance itself (motion.mjs); ambience from the place; music from the
+tension of the story (music.py, or library/audio/music_<kind>.* from Openverse). Everything makes room for the voice. -14 LUFS.   selftest: --selftest"""
+import hashlib, json, pathlib, re, subprocess, sys, tempfile, wave
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from music import SR, compose
+from play import LIB, prop_facts
+MAP = json.load(open(LIB / 'audio.json')); GENRES = json.load(open(LIB / 'genres.json')); db = lambda x: 10 ** (x / 20)
+
+def read(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
+
+def stretched(slow):
+    """Time in the shots -> time in the finished film: slow motion makes room."""
+    return lambda t: t + sum((min(t, b) - a) * (1 / s - 1) for a, b, s in slow if t > a)
+
+def smooth_env(x, attack, release):
+    """How loud, moment by moment (100 a second): quick to rise, slow to fall."""
+    hop = SR // 100; e = np.sqrt((x[:len(x) // hop * hop].reshape(-1, hop, *x.shape[1:]) ** 2).reshape(len(x) // hop, -1).mean(1)); out = np.empty_like(e); v = 0.0
+    for i, k in enumerate(e): v += (k - v) * (1 - np.exp(-0.01 / (attack if k > v else release))); out[i] = v
+    return np.interp(np.arange(len(x)) / hop, np.arange(len(out)), out) if len(out) else np.zeros(len(x))
+
+def duck(bed, voice, by):
+    e = smooth_env(voice, 0.04, 0.35); gain = 1 - (1 - db(by)) * np.clip(e / 0.03, 0, 1); ahead = SR // 12; return bed * np.r_[gain[ahead:], np.full(ahead, gain[-1])][:, None]
+
+def main(engine, project, out, earshot, cache):
+    P = pathlib.Path(project); cache.mkdir(parents=True, exist_ok=True); tools = pathlib.Path(__file__).parent
+    ev = P / 'sound/events.json'; r = subprocess.run(['node', str(tools / 'motion.mjs'), str(engine), str(P), '--json', str(ev)], capture_output=True, text=True)
+    if not ev.exists(): raise SystemExit(r.stdout + r.stderr)
+    shots = json.load(open(ev))['shots']; short = json.load(open(P / 'short.json')); edit = json.load(open(P / 'edit.json')); voices = json.load(open(P / 'voices.json')); mood = json.load(open(P / 'mood.json')); story = json.load(open(P / 'story.json'))
+    when = stretched(edit['slow']); seconds = when(mood[-1]['to']) + short.get('hold_after', 0); n = int(seconds * SR); bus = {k: np.zeros((n, 2)) for k in ('voice', 'foley', 'ambience', 'music')}; cues = []
+    place_at = lambda t: next((m for m in mood if m['at'] <= t < m['to']), mood[-1])
+    def put(k, a, t, level=0.0, pan=0.0):
+        i = int(max(0, t) * SR); a = a[:max(0, n - i)] * db(level); pan = float(np.clip(pan, -1, 1)); l, r = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414; bus[k][i:i + len(a)] += a * [min(l, 1.2), min(r, 1.2)]
+    # ---- everything that makes a noise
+    wants = []   # (time in the film, words, level, pan, why)
+    def want(entry, t, pan, away, why, **fill): words, level = entry; wants.append((when(t), words.format(**fill), level - 12 * np.log10(max(away, 1.5) / 3) * 0.8, pan * 0.7, why))
+    for s in shots:
+        for e in s['sounds']:
+            if e['kind'] not in MAP['events']: continue
+            m = place_at(s['from'] + e['t']); ground = MAP['ground'].get(m['place'], MAP['ground']['_default']); stuff = MAP['stuff'][prop_facts(e.get('with') or '')['sound']] if e.get('thing') else 'a wooden box'
+            want(MAP['events'][e['kind']], s['from'] + e['t'], e['pan'], e['away'], f"{e.get('who') or e.get('thing')} {e['kind']}", ground=ground, stuff=stuff)
+    for t, cut in edit['cuts']:
+        if cut in MAP['cuts']: want(MAP['cuts'][cut], t - 0.12, 0, 3, f'{cut} cut')
+    offsets = {s['scene']: x['starts_at'] - s['scene_from'] for x in short['shots'] for s in [json.load(open(P / x['file']))]}
+    for scene, at in offsets.items():
+        for f in json.load(open(P / scene)).get('effects', []):
+            if f['effect'] in MAP['effects']: want(MAP['effects'][f['effect']], at + f['from'], 0, 3, f['effect'])
+    turn = next((m['at'] for m in mood if m['part'] == 'climax'), None)
+    if turn: want(MAP['reveal'], turn - 1.5, 0, 3, 'the climax is coming')
+    def make(words, take):
+        f = cache / f"{re.sub(r'[^a-z]+', '_', words.lower())[:40]}_{hashlib.sha1(words.encode()).hexdigest()[:6]}_{take}.wav"
+        if not f.exists():
+            r = subprocess.run([earshot, 'make', words, '--seed', str(take + 1), '-o', str(f)], capture_output=True, text=True)
+            if not f.exists(): print('soundtrack: no sound for', words, r.stderr[-120:]); return None
+        return read(f)
+    beds = {m['place']: MAP['ambience'].get(m['place'], MAP['ambience']['_default']) for m in mood}; need = sorted({(w[1], i % 4) for i, w in enumerate(wants)} | {(b[0], 0) for b in beds.values()})
+    with ThreadPoolExecutor(4) as pool: made = dict(zip(need, pool.map(lambda q: make(*q), need)))
+    last = {}
+    for i, (t, words, level, pan, why) in enumerate(wants):
+        a = made[(words, i % 4)]
+        if a is None or t - last.get(words, -9) < 0.06: continue
+        last[words] = t; a = a / (np.sqrt((a[np.abs(a).max(1) > np.abs(a).max() * 0.1] ** 2).mean()) + 1e-9) * 0.5; hit = int(np.argmax(np.abs(a).max(1))) / SR   # the moment you hear is the moment you see
+        put('foley', a, t - (hit if hit < 0.6 or 'riser' in words else 0) + (1.5 if 'riser' in words else 0), level, pan); cues.append({'at': round(t, 3), 'sound': words, 'why': why, 'pan': round(pan, 2), 'db': round(float(level), 1)})
+    # ---- the place behind it
+    edges = [(m['place'], when(m['at']), when(m['to'])) for m in mood]; joined = []
+    for p, a, b in edges:
+        if joined and joined[-1][0] == p: joined[-1][2] = b
+        else: joined.append([p, a, b])
+    for p, a, b in joined:
+        own = next(iter(sorted((LIB / 'audio').glob(f'ambience_{p}.[!j]*'))), None) if (LIB / 'audio').exists() else None; words, level = beds[p]; x = read(own) if own else made[(words, 0)]
+        if x is None: continue
+        long = int((b - a + 0.5) * SR); x = np.tile(x, (long // len(x) + 1, 1))[:long]; f = min(int(0.25 * SR), long // 3); x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]; put('ambience', x / (np.sqrt((x ** 2).mean()) + 1e-9), a - 0.25, level)
+    # ---- words, from where the speaker stands
+    for v in voices:
+        with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768; a = np.interp(np.arange(0, len(a), f.getframerate() / SR), np.arange(len(a)), a)
+        s = next((s for s in shots if s['from'] <= v['at'] + 0.2 < s['to']), shots[-1]); pan = s['people'].get(v['who'], 0) if v['who'] != 'narrator' else 0; a = a - np.convolve(a, np.ones(480) / 480, 'same'); a = np.tanh(a / (np.sqrt((a ** 2).mean()) + 1e-9) * 0.11 * 1.6) / 1.6
+        put('voice', np.repeat(a[:, None], 2, 1), when(v['at']), 0, pan * 0.35)
+    # ---- music
+    kind = GENRES.get(story.get('genre', 'drama').split('+')[0], {}).get('music', 'tender'); kind = story.get('music', kind); own = next(iter(sorted((LIB / 'audio').glob(f'music_{kind}.[!j]*'))), None) if (LIB / 'audio').exists() else None
+    if own: x = read(own); x = np.tile(x, (n // len(x) + 1, 1))[:n]; x *= np.interp(np.arange(n) / SR, [when(m['at']) for m in mood], [0.45 + 0.55 * m['tension'] for m in mood])[:, None]; x[-SR // 2:] *= np.linspace(1, 0, SR // 2)[:, None]
+    else: x = compose([{**m, 'at': when(m['at']), 'to': when(m['to'])} for m in mood], seconds, kind)
+    m = min(n, len(x)); bus['music'][:m] = x[:m] / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-26)
+    v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)
+    tmp = pathlib.Path(tempfile.mkdtemp()) / 'mix.raw'; mix.astype(np.float32).tofile(tmp); src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(tmp)]
+    said = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(said[said.rindex('{'):])
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *src, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true", '-ar', str(SR), '-c:a', 'pcm_s16le', str(out)], check=True)
+    json.dump(sorted(cues, key=lambda c: c['at']), open(P / 'sound/cues.json', 'w'), indent=1)
+    said = v[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; rest = (mix - v)[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; clear = 20 * np.log10((np.sqrt((said ** 2).mean()) + 1e-9) / (np.sqrt((rest ** 2).mean()) + 1e-9)) if len(said) else 99
+    credits = ['# Sound credits', '', '- Sound effects and ambience: rendered by Earshot (MIT, https://github.com/Leonxlnx/earshot); its sounds are free to use.', '- Voices: Piper text to speech.', f'- Music: {"see below" if own else "composed for this film by tools/music.py"}.'] + [f"- {json.load(open(j))['attribution']}" for j in sorted((LIB / 'audio').glob('*.json')) if any(j.stem == f'ambience_{p}' for p in beds) or own and j.stem == own.stem]
+    (P / 'CREDITS.md').write_text('\n'.join(credits) + '\n')
+    print(f"soundtrack: {seconds:.1f} s, {len(cues)} sounds from {len(need)} takes, music {own.name if own else kind}, words {clear:.1f} dB above the rest"); return 0
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--selftest' in a:
+        w = stretched([[1.0, 2.0, 0.5]]); assert w(0.5) == 0.5 and w(1.5) == 2.0 and w(3) == 4.0
+        v = np.zeros((SR * 3, 2)); v[SR:2 * SR] = 0.2 * np.sin(np.arange(SR) * 0.05)[:, None]; b = duck(np.ones((SR * 3, 2)), v, -9); assert b[SR // 2, 0] > 0.99 and abs(b[int(1.6 * SR), 0] - db(-9)) < 0.02 and b[int(2.95 * SR), 0] > 0.8; print('selftest ok'); sys.exit(0)
+    opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+    sys.exit(main(pathlib.Path(a[0]), a[1], a[2], opt('--earshot', 'earshot'), pathlib.Path(opt('--cache', '/tmp/earshot_takes'))))

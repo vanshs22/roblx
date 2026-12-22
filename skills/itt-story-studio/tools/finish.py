@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The edit the engine cannot do: slow motion and transitions. usage: python3 -I finish.py <project> <render name> <out.mp4>   selftest: --selftest
-Reads edit.json: cuts [[t, cut|whip|flash|dip|zoom]], slow [[from, to, speed]]. Sound is stretched with the picture (pitch kept); direct.py keeps voices out of the slow parts."""
+"""The edit the engine cannot do: slow motion and transitions. usage: python3 -I finish.py <project> <render name> <out.mp4> [--sound mix.wav from soundtrack.py]   selftest: --selftest
+Reads edit.json: cuts [[t, cut|whip|flash|dip|zoom|dissolve|wipe]], slow [[from, to, speed]]. Sound is stretched with the picture (pitch kept); direct.py keeps voices out of the slow parts."""
 import json, pathlib, subprocess, sys
 import numpy as np, cv2
 
@@ -25,12 +25,17 @@ def look(img, kind, u):
         z = 1 + 0.25 * k; cw, ch = int(w / z), int(h / z); x, y = (w - cw) // 2, (h - ch) // 2
         return cv2.resize(img[y:y + ch, x:x + cw], (w, h), interpolation=cv2.INTER_LINEAR)
     return img
-SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16}
+def join(old, new, kind, u):
+    """After the cut the old picture goes away: melting, or pushed off by an edge."""
+    if kind == 'dissolve': return cv2.addWeighted(old, 1 - u, new, u, 0)
+    x = int(new.shape[1] * u); out = old.copy(); out[:, :x] = new[:, :x]; return out
+SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16, 'dissolve': 0.45, 'wipe': 0.3}
 
 if __name__ == '__main__':
     if sys.argv[1] == '--selftest':
         t = timeline(30, 30, [[0.2, 0.4, 0.5]]); assert abs(len(t) - 36) <= 1 and (np.diff(t) > 0).all()
         g = np.full((40, 30, 3), 90, np.uint8)
+        assert join(g, g * 0, 'dissolve', 0.5).mean() == 45 and join(g, g * 0, 'wipe', 0.5)[0, 2, 0] == 0
         for k in SPAN: assert look(g, k, -0.3).shape == g.shape == look(g, k, 0.0).shape
         print('selftest ok'); sys.exit(0)
     P = pathlib.Path(sys.argv[1]); src = str(P / 'renders' / f'{sys.argv[2]}.mp4'); edit = json.load(open(P / 'edit.json'))
@@ -42,19 +47,25 @@ if __name__ == '__main__':
         sp = next((s for x, y, s in edit['slow'] if x <= a < y), 1.0); tempo = f'atempo={max(sp, 0.5)},atempo={sp / max(sp, 0.5):.4f}' if sp < 1 else 'anull'
         parts.append(f'[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{tempo}[p{i}]')
     graph = ';'.join(parts) + ';' + ''.join(f'[p{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
-    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-filter_complex', graph, '-map', '1:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[3]], stdin=subprocess.PIPE)
+    own = sys.argv[sys.argv.index('--sound') + 1] if '--sound' in sys.argv else None   # made for the finished film: nothing to stretch
+    sound = ['-i', own] if own else ['-filter_complex', graph]
+    enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', *sound, '-map', '1:v', '-map', '2:a' if own else '[a]', '-shortest', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[3]], stdin=subprocess.PIPE)
     cutf = [(round(t * fps), k) for t, k in edit['cuts'] if k != 'cut']; hard = {round(t * fps) for t, _ in edit['cuts']}
     pos = -1; now = nxt = None
     def read():
         ok, f = cap.read(); return f if ok else None
     nxt = read(); pos = 0; now = nxt; nxt = read()
+    held = None
     for f in tl:
         i = int(f)
-        while pos < i: now, nxt, pos = nxt if nxt is not None else now, read(), pos + 1
+        while pos < i:
+            if pos + 1 in hard: held = now   # the last picture before this cut
+            now, nxt, pos = nxt if nxt is not None else now, read(), pos + 1
         img = now
         if f - i > 0.05 and nxt is not None and i + 1 not in hard: img = cv2.addWeighted(now, 1 - (f - i), nxt, f - i, 0)
         for c, k in cutf:
             u = (f - c) / (SPAN[k] * fps)
-            if -1 < u < 1: img = look(img, k, u)
+            if k in ('dissolve', 'wipe'): img = join(held, img, k, u) if 0 <= u < 1 and held is not None else img
+            elif -1 < u < 1: img = look(img, k, u)
         enc.stdin.write(img.tobytes())
     enc.stdin.close(); sys.exit(enc.wait())

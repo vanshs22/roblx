@@ -1,0 +1,163 @@
+"""The director: at every moment, what must the viewer see, and from where?   selftest: python3 attention.py
+Reads what happens in a Play (acts, speech, changes of feeling) and returns shots. No fixed order: a picture changes only because attention moves."""
+import json, math, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from play import BIG, SPEED, STRONG, bearing, gap_of, r2
+G = {k: v for k, v in json.load(open(pathlib.Path(__file__).resolve().parent.parent / 'library/grammar.json')).items() if k[0] != '_'}
+SIZE = ['face', 'chest_up', 'waist_up', 'whole_body', 'wide', 'far']
+SHORTEST, LONGEST = 1.1, 4.2
+clamp = lambda v, a, b: max(a, min(b, v))
+
+
+def moments(play, beat, t0, t1):
+    """Everything in this beat that asks for the viewer's eye: (when, whom, why, how badly)."""
+    on, out = beat['on'], []
+    def ask(t, who, kind, rank, why, **more): out.append({'t': max(t0, t), 'who': who, 'kind': kind, 'rank': rank, 'why': why, 'until': t1, 'beat': beat['n'], **more})
+    acts = [a for a in play.acts if t0 - 0.01 <= a['from'] < t1 and a.get('beat', beat['n']) == beat['n']]
+    for a in acts:
+        partner = a['on'] if a['on'] in play.actors else None
+        if a['verb'] in BIG and a['verb'] not in ('hit', 'block', 'dodge'): ask(a['from'] - 0.12, a['who'], 'action', 5, f"{a['who']} {a['verb'].replace('_', ' ')}s", act=a, partner=partner, until=a['to'])
+        elif a['verb'] == 'point' and a['on']: ask(a['from'] - 0.05, a['who'], 'point', 3, f"{a['who']} points", act=a, partner=partner, until=a['to'])
+        if a['verb'] in ('give', 'pick_up') and a['thing'] and beat.get('insert', a['thing'] not in play.memory.setdefault('inserted', set())) and a['verb'] == 'give': ask(a['cue'] + 0.5, a['thing'], 'insert', 3, f"the {a['thing']} is what this is about"); play.memory['inserted'].add(a['thing'])
+        if a['verb'] in ('give', 'throw', 'punch', 'push', 'kick') and partner: ask(a['cue'] + (0.9 if a['verb'] == 'give' else 0.55), partner, 'react', 3, f"how {partner} takes it", partner=a['who'])
+    talk = [s for s in play.speech if t0 - 0.01 <= s['from'] < t1]
+    for i, s in enumerate(talk):
+        who = s['who'] if s['who'] in play.actors else None
+        if who and not (i and talk[i - 1]['who'] == who): ask(s['from'] - 0.14, who, 'talk', 4, f'{who} speaks', partner=s['on'] if s['on'] in play.actors else None, turn=i)
+        long = s['to'] - s['from']; ear = s['on'] if s['on'] in play.actors else None
+        if who and ear and ear in beat['who'] and long > 1.9: ask(s['from'] + long * 0.6, ear, 'react', 2, f'{ear} hears it', partner=who)
+    for c in play.changes:
+        if t0 - 0.01 <= c['at'] < t1: ask(c['at'] - 0.15, c['who'], 'react', 4 if c['feel'] in STRONG else 3, f"{c['who']} turns {c['feel']}: {c['because']}", strong=c['feel'] in STRONG)
+    style = beat.get('shot')
+    if out and min(m['t'] for m in out) < t0 + 0.6: min(out, key=lambda m: m['t'])['t'] = t0
+    else: ask(t0, on, 'open', 3, beat.get('why') or f'on {on}')
+    if style:   # the writer asked for a shot: it goes to the first moment that is about that person
+        mine = [m for m in sorted(out, key=lambda m: m['t']) if m['who'] == on] or [min(out, key=lambda m: m['t'])]
+        pick = next((m for m in mine if m['kind'] == 'action'), mine[0]) if style in ('impact', 'action', 'chase', 'follow') else next((m for m in mine if m['kind'] == 'react'), mine[0]) if style in ('react', 'unease') else mine[0]
+        pick.update(style=style, rank=6, why=beat.get('why') or pick['why'])
+    return out
+
+
+def edit(asked, end):
+    """Moments -> windows. Nothing shorter than the eye can read, nothing that repeats the same picture."""
+    cut = []
+    for m in sorted(asked, key=lambda m: (m['t'], -m['rank'])):
+        m = dict(m); last = cut[-1] if cut else None
+        if last and same_picture(last, m) and not (m.get('style') and m['style'] != last.get('style') and m['beat'] != last['beat']):
+            if m.get('style') and not last.get('style'): last.update({k: m[k] for k in ('style', 'why', 'rank')})
+            continue
+        if last and m['t'] - last['t'] < SHORTEST:
+            if m['rank'] > last['rank'] and not (len(cut) == 1 and m['t'] - last['t'] > 0.8):
+                m['t'] = last['t']; cut.pop()
+                if cut and same_picture(cut[-1], m) and not m.get('style'): continue
+            elif last['t'] + SHORTEST < min(m['until'] - 0.35, end - SHORTEST): m['t'] = last['t'] + SHORTEST
+            else: continue
+        cut.append(m)
+    while len(cut) > 1 and end - cut[-1]['t'] < SHORTEST - 0.05: cut.pop()
+    return cut
+
+
+def same_picture(a, b):
+    if a['who'] != b['who']:
+        return a['kind'] == b['kind'] == 'action' and {a['who'], a.get('partner')} == {b['who'], b.get('partner')} and None not in (a.get('partner'), b.get('partner'))
+    if b['kind'] == 'action' and b.get('partner') and a.get('partner') != b['partner']: return False   # from one body to two: a new picture
+    big = lambda m: m['kind'] in ('action', 'open', 'point')
+    return big(a) == big(b)
+
+
+def restless(cut, end, play, beats):
+    """A picture that stays too long loses the viewer: let someone else answer, or go closer."""
+    out = []
+    for i, m in enumerate(cut):
+        out.append(m); stop = cut[i + 1]['t'] if i + 1 < len(cut) else end; long = stop - m['t']
+        moving = m.get('act') and m['act']['verb'] in SPEED
+        if long <= LONGEST or m.get('style') in ('triumph', 'orbit', 'finale', 'crane') and long < 6: continue
+        t = m['t'] + max(long * 0.5, SHORTEST); b = next(b for b in beats if b['n'] == m['beat'])
+        other = next((w for w in b['who'] if w != m['who'] and w in play.actors and gap_of(play.actors[w].where(t), play.actors[m['who']].where(t)) < 3), None) if m['who'] in play.actors else None
+        busy = next((a for a in play.acts if a['verb'] in BIG and a['from'] - 0.1 < t < a['to'] and a['who'] == m['who']), None)
+        if busy and long < 6: continue   # never leave in the middle of an act
+        if other and not busy: out.append({**m, 't': t, 'who': other, 'partner': m['who'], 'kind': 'react', 'rank': 2, 'why': f'{other} is part of this', 'style': None, 'act': None})
+        else: out.append({**m, 't': t, 'kind': 'closer' if m['kind'] in ('action', 'open') else 'wider', 'rank': 2, 'why': 'a new angle before the eye wanders', 'style': None})
+        if stop - t > LONGEST: out.append({**m, 't': t + (stop - t) / 2, 'rank': 2, 'why': 'back to what it is about', 'style': None})
+    return out
+
+
+def lens(play, m, t0, t1, scene_first):
+    """One window -> camera keys (times from the cut). The lens stays on the audience's side of everybody, so left stays left."""
+    who, partner, kind = m['who'], m.get('partner'), m['kind']; long = t1 - t0
+    thing = who not in play.actors; owner = who
+    if thing: owner = play.state(t0 + 0.2)['props'].get(who); owner = owner if owner in play.actors else next(iter(play.actors))
+    a = play.actors[owner]; b = play.actors.get(partner) if partner and partner != who else None
+    feel = next((c['feel'] for c in reversed(play.changes) if c['who'] == owner and c['at'] <= t1), a.feel)
+    apart = gap_of(a.where(t0), b.where(t0)) if b else 9; act = m.get('act') or {}
+    style = m.get('style')
+    if not style:
+        style = ('insert' if kind == 'insert' else 'react' if kind == 'react' and m.get('strong') else 'follow' if act.get('verb') in SPEED else 'action' if kind == 'action' else
+                 'ots' if kind == 'talk' and b and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
+    g = G[style]; A, B = g['a'], g['b']
+    if kind == 'react' and style == 'talk': A = B = 'chest_up'
+    if kind == 'closer': A, B = 'waist_up', 'chest_up'
+    if kind == 'wider': A = B = 'whole_body'
+    if b and (kind == 'action' or style == 'two') and style in ('action', 'impact', 'two'): A, B = ('wide', 'wide') if apart > 2.4 else ('whole_body', 'whole_body')
+    facing = a.turned(t0 + min(0.5, long / 2)); drift = clamp(facing * (0.6 if kind in ('talk', 'react', 'open') and not b else 0.42), -52, 52); s0, s1 = g['side'], g.get('to_side', g['side'] * 0.4)
+    if b and abs(b.where(t0)[0] - a.where(t0)[0]) > 0.5 and kind in ('talk', 'react') and style != 'ots': drift = clamp(bearing(a.where(t0), b.where(t0)) * 0.3, -28, 28)   # see the face from the side its partner is on
+    y0, y1 = clamp(drift + s0 * (1 if drift <= 0 else -1), -62, 62), clamp(drift + s1 * (1 if drift <= 0 else -1), -62, 62)
+    if style in ('orbit', 'triumph'): y0, y1 = g['side'], g['to_side']
+    rise0, rise1 = g['rise'], g.get('to_rise', g['rise']); on = who; inc = []
+    mine = [p for p, w in play.state(t0 + 0.3)['props'].items() if w == owner]
+    if b and A in ('wide', 'whole_body', 'far') and apart < 4: inc = [partner]
+    if A in ('wide', 'far', 'whole_body') and m.get('others'): inc = list(dict.fromkeys([*inc, *[w for w in m['others'] if w != who]]))
+    if mine and not thing and kind in ('open', 'action', 'talk') and SIZE.index(B) >= 2: inc = inc + mine[:1]   # what somebody holds belongs in the picture
+    base = {'on': on, **({'include': inc} if inc else {})}; more = {'sway': g['sway']} if 'sway' in g else {'sway': 2.2} if feel in ('terror', 'fear') and kind != 'insert' else {}
+    tilt = {'tilt': g['tilt'] * (1 if facing >= 0 else -1)} if 'tilt' in g else {}
+    if style == 'pov' and b is None: b = next((x for w, x in play.actors.items() if w != owner), None)
+    if style == 'pov' and b:   # stand where they stand
+        p, q = b.where(t0), a.where(t0); eye = [r2(p[0]), r2(1.42 * b.scale), r2(p[1])]; aim = [r2(q[0]), r2(1.2 * a.scale), r2(q[1])]
+        return style, {'keys': [{'at': 0, 'from': eye, 'look': aim, 'fov': 46, 'focus': owner}, {'at': 'end', 'from': eye, 'look': aim, 'fov': 42, 'focus': owner}], **more}
+    if style == 'ots' and b:   # the edge of the listener's shoulder in the corner, the speaker's face clear beside it
+        p, q = a.where(t0), b.where(t0); way = bearing(p, q); off = math.degrees(math.asin(min(0.9, (0.34 * b.scale + 0.17) / max(apart, 0.7)))); yaw = clamp(way - math.copysign(off, way), -78, 78)
+        return style, {'keys': [{'at': 0, 'on': who, 'framing': 'waist_up', 'yaw': r2(yaw), 'rise': 0.14}, {'at': 'end', 'on': who, 'framing': 'waist_up' if long < 1.6 else 'chest_up', 'yaw': r2(yaw * 0.97), 'rise': 0.12}], **more}
+    k0 = {'at': 0, **base, 'framing': A, 'yaw': r2(y0), 'rise': rise0, **tilt}; k1 = {'at': 'end', **base, 'framing': B, 'yaw': r2(y1), 'rise': rise1, **tilt}
+    if SIZE.index(B) < 3 and SIZE.index(A) >= 3 and partner not in inc: k1.pop('include', None)
+    if style == 'rack' and b: return style, {'keys': [{**k0, 'include': [partner], 'focus': who}, {**k0, 'at': r2(long * 0.45), 'include': [partner], 'focus': who}, {**k0, 'at': r2(long * 0.62), 'include': [partner], 'focus': partner}, {**k0, 'at': 'end', 'include': [partner], 'focus': partner}], 'blur': 1.6, **more}
+    if g.get('snap') and long > 0.9:
+        land = clamp(m.get('hit', 0.3), 0.12, long * 0.5)
+        return style, {'keys': [k0, {**k0, 'at': r2(land)}, {**k1, 'at': r2(land + 0.18)}, {**k1, 'at': 'end', 'yaw': r2(y1 * 0.9)}], **more}
+    moving = [x for x in play.acts if x['who'] == owner and x['verb'] in SPEED and x['from'] < t1 and x['to'] > t0]
+    if moving and not thing and not (b and apart < 4) and style not in ('two', 'finale', 'establish', 'triumph'):   # go with them; a moving subject is never chased out of its own picture
+        k0.pop('include', None); k1.pop('include', None); lead = moving[0]
+        far = lead['on'] if lead['on'] in play.actors else None
+        return style, {'keys': [k0, k1], 'follow': who, **more}
+    return style, {'keys': [k0, k1], **more}
+
+
+def direct(play, beats, end, first_here):
+    """beats: [{n, on, who, from, to, shot?, why, hook?}] -> [{from, to, who, style, why, camera, beat}]"""
+    asked = []
+    for i, b in enumerate(beats):
+        got = moments(play, b, b['from'], b['to'])
+        if i == 0 and first_here and not b.get('shot') and not b.get('hook') and b['to'] - b['from'] > 2.6:
+            got = [m for m in got if m['t'] > b['from'] + 0.6 or m['kind'] == 'action']; got.append({'t': b['from'], 'who': b['on'], 'kind': 'open', 'rank': 6, 'why': 'where we are and who is here', 'until': b['to'], 'beat': b['n'], 'style': 'establish', 'others': b['who']})
+        for m in got:
+            if m['kind'] == 'open' or m.get('style') in ('two', 'finale', 'establish', 'action', 'impact', 'triumph', 'crane'): m['others'] = b['who']
+        asked += got
+    cut = restless(edit(asked, end), end, play, beats); shots = []
+    for i, m in enumerate(cut):
+        t0, t1 = (0 if i == 0 else m['t']), cut[i + 1]['t'] if i + 1 < len(cut) else end
+        style, camera = lens(play, m, t0, t1, i == 0 and first_here)
+        shots.append({'from': r2(t0), 'to': r2(t1), 'who': m['who'], 'kind': m['kind'], 'style': style, 'why': m['why'], 'beat': m['beat'], 'camera': camera, 'cue': r2(clamp((m.get('act') or {}).get('cue', t0 + (t1 - t0) * 0.6), t0 + 0.05, t1 - 0.05))})
+    return shots
+
+
+if __name__ == '__main__':
+    from play import Play
+    p = Play({'cup': {'thing': 'trophy'}}, {'a': 1, 'b': 1}); p.enter('a', (-2, 1), 28); p.enter('b', (0.6, 1), -28); p.own('cup', 'a'); p.feel('a', 'happy', 0, ''); p.feel('b', 'cold', 0, '')
+    e1 = p.one_by_one(['a give b'], 0.2); p.say('b', e1 + 0.2, 2.4, 'Is this for me?', 'a'); p.feel('b', 'shock', e1 + 2.9, 'he reads the name'); end = e1 + 4.4
+    beats = [{'n': 1, 'on': 'a', 'who': ['a', 'b'], 'from': 0, 'to': e1, 'why': 'gift'}, {'n': 2, 'on': 'b', 'who': ['b', 'a'], 'from': e1, 'to': end, 'why': 'answer'}]
+    s = direct(p, beats, end, False); give = next(a for a in p.acts if a['verb'] == 'give')
+    if '-v' in sys.argv: print(*[(x['from'], x['to'], x['who'], x['kind'], x['style'], x['why']) for x in s], give, sep='\n')
+    seen = lambda t: next(x for x in s if x['from'] <= t < x['to'])
+    assert seen(give['cue'])['who'] in ('a', 'b') and seen(give['cue'])['kind'] == 'action', 'the handover is on screen'
+    assert seen(e1 + 0.8)['who'] == 'b', 'the speaker is on screen'; assert seen(e1 + 3.4)['who'] == 'b', 'the change of feeling is on screen'
+    assert all(x['to'] - x['from'] > 0.95 for x in s) and all(abs(a['to'] - b['from']) < 1e-6 for a, b in zip(s, s[1:])) and s[-1]['to'] == r2(end)
+    assert all(abs(k['yaw']) <= 78 for x in s for k in x['camera']['keys'] if 'yaw' in k), 'never across the line'; print('selftest ok', [(x['style'], x['who'], round(x['to'] - x['from'], 1)) for x in s])

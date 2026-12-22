@@ -250,10 +250,10 @@ export const MOVES: Record<string, Spec> = {
 	throw: {
 		wide: true, length: 1.15, enter: 0.2, leave: 0.35, strikes: 0.46,
 		pose: ({s, side}) => {
-			const back = smooth(s / 0.28);
+			const back = smooth(s / 0.36);
 			const go = smooth((s - 0.32) / 0.17);
-			const [l, r] = step(side, -0.55, 0.15 + 0.6 * go);
-			return {...feet(1.82 - 0.08 * go, l, r, {pitch: step(side, 0.5 * go, 0), up: step(side, 0.22 * go, 0.3 * Math.sin(Math.PI * go))}), hips: {x: -0.06 * back + 0.14 * go, y: side * (-0.35 * back + 0.65 * go)}, chest: {x: -0.2 * back + 0.44 * go, y: side * (-0.45 * back + 0.95 * go)}, head: {x: -0.1, y: side * (0.6 * back - 1.1 * go)}, [armOf(side)]: {x: -1.9 * back - 0.55 * go + 1.15 * smooth((s - 0.46) / 0.25), z: side * 0.3 * (1 - go), bend: 1.9 * back * (1 - go) + 0.12}, [other(side)]: {x: -1.35 * back * (1 - go) + 0.35 * go, bend: 0.35 + 0.8 * go}};
+			const [l, r] = step(side, -0.42, 0.12 + 0.5 * go);
+			return {...feet(1.82 - 0.08 * go, l, r, {pitch: step(side, 0.5 * go, 0), up: step(side, 0.22 * go, 0.3 * Math.sin(Math.PI * go))}), hips: {x: -0.06 * back + 0.14 * go, y: side * (-0.12 * back + 0.25 * go)}, chest: {x: -0.2 * back + 0.44 * go, y: side * (-0.45 * back + 0.95 * go)}, head: {x: -0.1, y: side * (0.6 * back - 1.1 * go)}, [armOf(side)]: {x: -1.9 * back - 0.55 * go + 1.15 * smooth((s - 0.46) / 0.25), z: side * 0.3 * (1 - go), bend: 1.9 * back * (1 - go) + 0.12}, [other(side)]: {x: -1.35 * back * (1 - go) + 0.35 * go, bend: 0.35 + 0.8 * go}};
 		},
 	},
 	drop: {length: 0.8, enter: 0.12, leave: 0.35, wide: true, strikes: 0.16, pose: ({s}) => {
@@ -310,7 +310,7 @@ export const MOVES: Record<string, Spec> = {
 	bow: {length: 1.4, enter: 0.3, leave: 0.4, pose: () => ({...feet(1.93, 0.25, -0.2), chest: {x: 0.72}, head: {x: 0.2}, armL: {x: 0.3, bend: 0.3}, armR: {x: -0.8, y: 0.9, bend: 1.5}})},
 	shout: {
 		wide: true, length: 1.3, enter: 0.2, leave: 0.3,
-		pose: ({s}) => ({...feet(1.86, 0.3, -0.3), chest: {x: -0.12 + 0.24 * smooth((s - 0.08) / 0.14) + wave(s, 0.11, 0.012)}, head: {x: -0.26}, armL: {x: -1.75, y: -0.55, z: 0.2, bend: 1.75}, armR: {x: -1.75, y: 0.55, z: -0.2, bend: 1.75}}),
+		pose: ({s}) => ({...feet(1.86, 0.3, -0.3), chest: {x: -0.12 + 0.24 * smooth((s - 0.08) / 0.14) + wave(s, 0.11, 0.012)}, head: {x: -0.26}, armL: {x: -0.55, y: 0.35, z: 0.5, bend: 1.05}, armR: {x: -0.55, y: -0.35, z: -0.5, bend: 1.05}}),
 	},
 	sleep: {stance: true, low: true, length: Infinity, enter: 0.45, leave: 0, pose: ({s}) => ({hips: {x: -1.5}, chest: {x: wave(s, 3.1, 0.03)}, head: {x: 0.3}, armL: {z: 0.02, bend: 0.2}, armR: {z: -0.02, bend: 0.2}, legL: {z: 0.03}, legR: {z: -0.03}})},
 
@@ -344,7 +344,7 @@ export const MOVES: Record<string, Spec> = {
 		wide: true, length: 1.0, enter: 0.17, leave: 0.4,
 		pose: ({s}) => {
 			const jolt = Math.exp(-s * 3.2);
-			return {...feet(1.8, 0.3, -0.55, {pitch: [0, 0.2], up: [0, 0.09]}), air: 0.35 * Math.max(0, Math.sin(s * 16)) * jolt, hips: {x: -0.1}, chest: {x: -0.26 * (0.4 + 0.6 * jolt)}, head: {x: -0.04}, armL: {x: -1.05, z: 0.35, y: -0.2, bend: 1.45}, armR: {x: -1.05, z: -0.35, y: 0.2, bend: 1.45}};
+			return {...feet(1.8, 0.3, -0.55, {pitch: [0, 0.2], up: [0, 0.09]}), air: 0.35 * Math.max(0, Math.sin(s * 16)) * jolt, hips: {x: -0.1}, chest: {x: -0.26 * (0.4 + 0.6 * jolt)}, head: {x: -0.04}, armL: {x: -0.6, z: 0.5, y: 0.1, bend: 1.15}, armR: {x: -0.6, z: -0.5, y: -0.1, bend: 1.15}};
 		},
 	},
 	jump: {

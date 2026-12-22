@@ -1,191 +1,162 @@
 #!/usr/bin/env python3
-"""One story sheet -> screenplay, storyboard, voice track and a ready engine project. See STORY_SHEET.md.
+"""One story sheet -> screenplay, performance, shots, voice track and a ready engine project. See STORY_SHEET.md.
 usage: python3 direct.py <story.json> <engine_dir> [--voices <dir of piper .onnx>] [--mute]    selftest: direct.py --selftest"""
-import json, os, pathlib, re, shutil, subprocess, sys, tempfile, wave
+import json, pathlib, re, shutil, subprocess, sys, tempfile, wave
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
-LIB = pathlib.Path(__file__).resolve().parent.parent / 'library'
-load = lambda p: json.load(open(p))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from attention import G, direct
+from play import ALIAS, LIB, SLOTS, STAY, Play, bearing, gap_of, r2
+from story import lines, orders, problems, tension
+load = lambda p: json.load(open(p)); dump = lambda x, p: json.dump(x, open(p, 'w'), indent=1)
 RATE = 22050
-PARTS = ['hook', 'setup', 'problem', 'try', 'turn', 'climax', 'payoff']
-FACE = {'happy': 'happy', 'joy': 'laugh', 'fear': 'scared', 'terror': 'terrified', 'anger': 'angry', 'annoyed': 'annoyed', 'sad': 'sad', 'cry': 'crying', 'surprise': 'surprised', 'shock': 'shock',
-        'proud': 'smug', 'confused': 'thinking', 'brave': 'determined', 'calm': 'smile', 'cold': 'stern', 'worried': 'worried', 'mock': 'mock'}
-IDLE = {'happy': 'nod', 'joy': 'laugh', 'fear': 'cower', 'terror': 'recoil', 'anger': 'shake_head', 'shock': 'recoil', 'surprise': 'recoil', 'confused': 'shrug', 'mock': 'laugh'}
-SLOTS = [(-0.95, 1.0), (0.95, 1.0), (0.0, -0.6), (-2.3, -0.7), (2.3, -0.7)]
-LEN = {'throw': 1.1, 'fall': 1.6, 'get_up': 1.3, 'give': 1.3, 'jump': 0.9, 'punch': 0.75, 'push': 0.95, 'recoil': 0.9}
-ARROW = {'left': (-2.4, 0), 'right': (2.4, 0), 'back': (0, -5), 'front': (0, 2), 'away_left': (-6, 2.6), 'away_right': (6, 2.6)}   # x in the scene, z from where the person stands
-LANDS = [(-2.4, 2.0), (2.4, 2.0)]
 
-def problems(s):
-    """Story lint: is there a story, and can it be read with the sound off?"""
-    out = [f'story: "{k}" is empty' for k in ('logline', 'want', 'obstacle', 'stakes', 'twist', 'payoff') if not s.get(k)]
-    seen = [b.get('part') for b in s['beats']]
-    out += [f'story: no beat has "part": "{p}"' for p in PARTS if p not in seen]
-    order = [PARTS.index(p) for p in seen if p in PARTS]
-    if order != sorted(order): out.append('story: parts are out of order: ' + ' > '.join(map(str, seen)))
-    used = {}
-    for name, c in s['cast'].items():
-        if c['look'] in used: out.append(f'cast: {name} and {used[c["look"]]} share the look "{c["look"]}"; give each person their own')
-        used[c['look']] = name
-    G = load(LIB / 'grammar.json')
-    last = None
-    for i, b in enumerate(s['beats'], 1):
-        w = f'beat {i}'
-        if b['shot'] not in G: out.append(f'{w}: shot "{b["shot"]}" is not one of {", ".join(k for k in G if k[0] != "_")}'); continue
-        if not b.get('do') and not b.get('prop'): out.append(f'{w}: nothing happens ("do" is empty); a viewer without sound sees a still')
-        if not b.get('feel'): out.append(f'{w}: nobody feels anything ("feel" is empty)')
-        out += [f'{w}: feeling "{f}" is not one of {", ".join(FACE)}' for f in b.get('feel', {}).values() if f not in FACE]
-        if not b.get('why'): out.append(f'{w}: "why" is empty; a shot without a reason is cut')
-        if (b['shot'], b['on']) == last: out.append(f'{w}: same shot on the same person twice in a row')
-        last = (b['shot'], b['on'])
-        out += [f'{w}: {len(l.split())} words is too long for one picture (12 at most)' for _, l in lines(b) if len(l.split()) > 12]
-    return out
-
-def lines(b):
-    say = b.get('say') or []
-    return [say] if say and isinstance(say[0], str) else say
-
-def speak(text, voice, voices, tmp):
+def speak(text, voice, voices, out):
     """Piper line as mono float at RATE; quiet edges trimmed. No voices dir -> silence of a natural length."""
     if not voices: return np.zeros(int(RATE * (0.25 + len(text) / 15)))
-    out = tmp / 'l.wav'
     subprocess.run(['piper', '-m', str(voices / f"{voice['model']}.onnx"), '-f', str(out), '--length-scale', str(voice.get('slow', 1.0))], input=text.encode(), check=True, capture_output=True)
     with wave.open(str(out)) as f: a, sr = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768, f.getframerate()
     n = int(len(a) * RATE / sr / voice.get('pitch', 1.0)); a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a)  # pitch: >1 is a child
     loud = np.where(np.abs(a) > 0.015)[0]
     return a[loud[0]:loud[-1] + 1] if len(loud) else a
 
+def save(a, path):
+    with wave.open(str(path), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+
+def stretches(beats):
+    """Beats that are one unbroken performance. A new place, a jump in time or a thing that changes by itself starts another."""
+    out = []
+    for b in beats:
+        last = out[-1][-1] if out else None; jump = not last or b['scene'] != last['scene'] or b.get('time') != last.get('time') or b.get('cut') in ('dip', 'dissolve') or b.get('later')
+        out.append([b]) if jump or b.get('prop') else out[-1].append(b)
+    return out
+
 def main(story_path, engine, voices):
-    s = load(story_path); name = s['name']; G = load(LIB / 'grammar.json'); looks, outfits = load(LIB / 'looks.json'), load(LIB / 'outfits.json')
+    s = load(story_path); name = s['name']; looks, outfits = load(LIB / 'looks.json'), load(LIB / 'outfits.json')
     bad = problems(s)
     if bad: print('\n'.join('BLOCK ' + b for b in bad)); return 1
-    P = pathlib.Path(engine) / name; shutil.rmtree(P, ignore_errors=True)
-    for d in ('shots', 'sound', 'places'): (P / d).mkdir(parents=True)
+    P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
+    if keep.exists(): shutil.move(keep, old)
+    shutil.rmtree(P, ignore_errors=True)
+    for d in ('shots', 'scenes', 'sound/takes', 'places'): (P / d).mkdir(parents=True)
+    if old.exists(): shutil.move(old, keep)
     shutil.copytree(LIB / 'builds', P / 'builds')
-    cast = {w: {k: v for k, v in {**looks[c['look']], **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()}
-    json.dump(cast, open(P / 'cast.json', 'w'), indent=1)
-    voice_of = lambda w: {'model': 'en_US-lessac-medium', **({} if w == 'narrator' else s['cast'][w].get('voice', {})), **(s.get('narrator', {}) if w == 'narrator' else {})}
-    tmp = pathlib.Path(tempfile.mkdtemp()); t = 0.0; words, track, shots, cuts, slow, board = [], [], [], [], [], []
-    pos, turn, holder, ground = {}, {}, {}, {}   # carried from beat to beat: that is the continuity
-    scene_was = None
-    for i, b in enumerate(s['beats'], 1):
-        g = G[b['shot']]; scene = s['scenes'][b['scene']]
-        if b['scene'] != scene_was: pos, turn, ground = {}, {}, {}; scene_was = b['scene']
-        who = list(dict.fromkeys([b['on'], *b.get('with', [])]))
-        for w, xy in b.get('at', {}).items(): pos[w] = tuple(xy); turn[w] = 28 if xy[0] < -0.3 else -28 if xy[0] > 0.3 else 0
-        for w in who:
-            if w not in pos:
-                pos[w] = tuple(scene.get('spots', {}).get(w) or next(p for p in SLOTS if p not in pos.values()))
-                turn[w] = 28 if pos[w][0] < -0.3 else -28 if pos[w][0] > 0.3 else 0
-        for p, w in (b.get('prop') or {}).items():   # hand out or take away (null) before anybody acts
-            holder[p] = w; ground.pop(p, None)
-            if w is None: holder.pop(p)
-        # words and voice
-        at = 1.45 if b.get('action_first') else 0.12; talk = []
-        for speaker, text in lines(b):
-            for part in re.findall(r'[^.!?]+[.!?]*', text):   # a take per sentence, so a word never lands in a pause
-                a = speak(part.strip(), voice_of(speaker), voices, tmp); d = len(a) / RATE
-                ws = part.split(); size = np.cumsum([0] + [len(w) + 2 for w in ws])
-                words += [[w, round(t + at + d * size[k] / size[-1], 3)] for k, w in enumerate(ws)]
-                track.append((t + at, a))
-                if speaker != 'narrator': talk.append((speaker, at, d))
-                at += d + 0.14
-        # actions: on the slow shots they wait for the line to end, so slow motion never bends the voice
-        start = 0.1 if b.get('action_first') else at if g.get('slow') or b.get('after_line') else 0.15
-        figs, builds, things, sounds, moves_len, flights = [], [], [], [], 0.0, []
-        for w in who:
-            feel = b['feel'].get(w); m = [{'at': 0, 'move': b.get('pose', {}).get(w, 'stand')}]; k = start; here = pos[w]
-            for act in b.get('do', {}).get(w, []) or ([IDLE.get(feel, 'shift')] if not any(x[0] == w for x in talk) else []):
-                verb, *arg = act.split(); arg = arg[0] if arg else None
-                spot = lambda a, gap=1.5: (ARROW[a][0], here[1] + ARROW[a][1]) if a in ARROW else (pos[a][0] + (gap if here[0] > pos[a][0] else -gap), pos[a][1] + 0.05)
-                if verb in ('walk', 'run'):
-                    if arg == 'in': dest = here; pos[w] = (here[0] * 2, here[1] - 2.6); k = 0  # from upstage toward the lens, so the face is seen
-                    else: dest = spot(arg)
-                    speed = 1.6 if verb == 'walk' else 4.2; far = abs(dest[0] - pos[w][0]) + abs(dest[1] - pos[w][1])
-                    end = {'at': round(k, 2), 'move': verb, 'to': list(dest), 'facing': 28 if dest[0] < 0 else -28, 'speed': speed}; m.append(end)
-                    here_start = pos[w]; pos[w] = tuple(dest) if arg != 'in' else dest; turn[w] = end['facing']; here = here_start; k += far / speed * (0.5 if (arg or '').startswith('away_') else 1) + 0.1   # someone leaving is out of the picture halfway
-                elif verb == 'give':
-                    thing = next(p for p, h in holder.items() if h == w); m.append({'at': round(k, 2), 'move': 'hand_over', 'thing': thing, 'who': arg}); flights.append((thing, w, arg, None)); k += LEN['give']
-                elif verb == 'throw':
-                    thing = next(p for p, h in holder.items() if h == w); m.append({'at': round(k, 2), 'move': 'throw'})
-                    flights.append((thing, w, None, k + 0.38)); k += LEN['throw']
-                elif verb == 'fall': m += [{'at': round(k, 2), 'move': 'recoil'}, {'at': round(k + 0.5, 2), 'move': 'lie_down'}]; k += LEN['fall']
-                elif verb == 'get_up': m[0]['move'] = 'sit'; m.append({'at': round(k, 2), 'move': 'stand'}); k += LEN['get_up']
-                elif verb in ('look', 'point'): m.append({'at': round(k, 2), 'move': verb, 'target': [ARROW[arg][0], 1.3, here[1] + ARROW[arg][1]] if arg in ARROW else arg}); k += 0.7
-                else: m.append({'at': round(k, 2), 'move': 'crouch' if verb == 'duck' else verb}); k += LEN.get(verb, 1.0)
-            for sp, a, d in talk:
-                if sp == w: m.append({'at': round(a, 2), 'move': 'talk', 'for': round(d, 2)})
-            moves_len = max(moves_len, k)
-            face = FACE.get(feel, 'smile'); f = [[0, FACE[b['from'][w]] if w in b.get('from', {}) else face]]
-            if w in b.get('from', {}): f.append([round(start + 0.25, 2), face])
-            f += [x for sp, a, d in talk if sp == w for x in ([round(a, 2), 'talk', round(d, 2)],)]
-            figs.append({'who': w, 'at': list(here), 'facing': b.get('turn', {}).get(w, turn[w]), 'moves': sorted(m, key=lambda x: x['at']), 'faces': sorted(f, key=lambda x: x[0])})
-            builds += [{**o, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), [])]
-        length = max(at + 0.1, moves_len + 0.15, g['min'], b.get('hold', 0))
-        gone = {}
-        for p, giver, taker, fly in flights:
-            if fly is not None: gone[p] = (giver, fly)
-        for p, w in holder.items():
-            if w in who and p not in gone: things.append({'thing': s['props'][p]['thing'], 'name': p, 'held_by': w, 'hand': 'left' if pos[w][0] < 0 else 'right', **({'scale': s['props'][p]['scale']} if 'scale' in s['props'][p] else {})})
-        flying = []
-        for p, giver, taker, fly in flights:
-            if fly is None: holder[p] = taker; continue
-            x0 = next(f['at'] for f in figs if f['who'] == giver)[0]; land = LANDS[1] if x0 < 0 else LANDS[0]
-            flying.append((p, giver, fly, x0, land)); holder.pop(p); ground[p] = land
-        if g.get('snap') and cast[b['on']].get('height', 1) < 0.9: g = {**g, 'a': 'whole_body', 'b': 'waist_up'}   # a child's head is most of the body: chest_up cuts it
-        if looks[s['cast'][b['on']]['look']].get('hat', {}).get('kind') in ('crown', 'top_hat') and g['b'] == 'chest_up' and not g.get('snap'): g = {**g, 'b': 'waist_up', 'a': 'whole_body'}   # room for the crown
-        cam = {'on': b['on'], 'framing': g['a'], 'side': g['side'], 'rise': g['rise']}
-        shown = [p for p, w in holder.items() if w == b['on']]   # what the subject holds belongs in the picture
-        leaves = [w for w in who if any('away_' in x for x in b.get('do', {}).get(w, []))]
-        if b['on'] in leaves and len(who) > 1: cam['on'] = next(w for w in who if w not in leaves); shown = []   # stay with the one left behind; never chase into a wall
-        seen = [w for w in who if w not in leaves] + shown
-        inc = {'include': seen} if (len(seen) > 1 and g['a'] in ('wide', 'far', 'whole_body')) or shown else {}
-        k0 = {'at': 0, **cam, **inc}; k1 = {'at': 'end', **cam, 'framing': g['b'], 'side': g.get('to_side', g['side'] * 0.6), **(inc if g['b'] in ('wide', 'far', 'whole_body') or shown else {})}
-        def emit(suffix, figs, things, builds, dur, cut, keys):
-            nonlocal t
-            effects = [{'effect': e.split()[0], **({'on': e.split()[1]} if len(e.split()) > 1 else {}), **({'colour': e.split()[2]} if len(e.split()) > 2 else {}), 'from': round(min(start, dur - 0.2), 2)} for e in b.get('fx', [])]
-            grounded = [{'build': s['props'][p].get('build', 'parcel'), 'name': p + '_down', 'at': list(xy)} for p, xy in ground.items() if not any(f[0] == p for f in flying)]
-            shot = {'place': f"../places/{scene['place']}.json" if (LIB / 'places' / f"{scene['place']}.json").exists() else scene['place'], 'time': b.get('time', scene['time']), 'figures': figs, 'things': things, 'builds': builds + grounded, 'effects': effects, 'camera': {'keys': keys}}
-            n = f'{i:02d}_{b["shot"]}{suffix}'; json.dump({k: v for k, v in shot.items() if v}, open(P / f'shots/{n}.json', 'w'), indent=1)
-            shots.append({'name': n, 'file': f'shots/{n}.json', 'starts_at': round(t, 3)}); cuts.append([round(t, 3), cut]); t += dur
-        t0 = t; cut = b.get('cut', g['cut']) if i > 1 else 'cut'
-        if flying:   # a throw is two pictures: the wind-up with the thing in the hand, then the thing in the air (cut on action)
-            p, giver, fly, x0, land = flying[0]
-            up = things + [{'thing': s['props'][p]['thing'], 'name': p, 'held_by': giver, 'hand': 'left' if x0 < 0 else 'right'}]
-            emit('a', figs, up, builds, fly, cut, [k0, {**k1, 'framing': g['a']}])
-            later = [{**f, 'moves': [{'at': 0, 'move': 'stand'}] + ([{'at': 0.15, 'move': 'crouch'}] if 'duck' in b.get('do', {}).get(f['who'], []) else [{'at': 0.1, 'move': 'shift'}]), 'faces': [[0, f['faces'][-1][1]]]} for f in figs]
-            air = {'build': s['props'][p].get('build', 'parcel'), 'name': p + '_air', 'at': [x0 * 0.6, round(pos[giver][1], 2)], 'moves': [{'at': 0, 'move': 'fly', 'height': 1.9, 'to': [land[0], land[1]], 'speed': 3.4}, {'at': 0.85, 'move': 'fly', 'height': 0, 'speed': 5}]}
-            wide = {'on': b['on'], 'framing': 'wide', 'side': -g['side'] or 34, 'rise': 0.7, 'include': who}
-            emit('b', later, things, builds + [air], max(1.5, length - fly), 'cut', [{'at': 0, **wide}, {'at': 'end', **wide, 'side': wide['side'] * 0.5}])
-            if g.get('slow'): slow.append([round(t0 + fly + 0.05, 3), round(t0 + fly + 0.65, 3), 0.45])
-        else:
-            keys = [k0, k1]
-            if g.get('snap'): z = min(start + 0.2, length * 0.5); keys = [k0, {**k0, 'at': round(z, 2), 'side': g['side'] + 5}, {**k1, 'at': round(z + 0.16, 2)}, {**k1, 'side': g['side'] - 7}]
-            emit('', figs, things, builds, length, cut, keys)
-            if g.get('slow'): slow.append([round(t0 + start + 0.15, 3), round(min(t - 0.05, t0 + start + 0.85), 3), 0.45])
-        board.append({'n': i, 'part': b['part'], 'start': round(t0, 2), 'seconds': round(t - t0, 2), 'peak': round(t0 + (min((t - t0) * 0.85, start + 0.55) if not flying else flying[0][2] + 0.45), 2), 'scene': b['scene'], 'place': scene['place'], 'light': b.get('time', scene['time']), 'who': who, 'spots': {f['who']: f['at'] for f in figs},
-            'do': b.get('do', {}), 'feel': b['feel'], 'shot': b['shot'], 'camera': f"{g['a']} > {g['b']}, side {g['side']}, rise {g['rise']}" + (', snap zoom' if g.get('snap') else '') + (', slow motion' if g.get('slow') else ''), 'say': lines(b), 'fx': b.get('fx', []), 'cut': cut, 'why': b['why']})
-    total = np.zeros(int((t + 0.5) * RATE))
-    for at, a in track: k = int(at * RATE); total[k:k + len(a)] += a[:len(total) - k]
-    with wave.open(str(P / 'sound/voice.wav'), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes((np.clip(total, -1, 1) * 32767).astype(np.int16).tobytes())
-    json.dump({'voice_seconds': round(t, 3), 'words': words, 'measured': bool(voices)}, open(P / 'words.json', 'w'))
+    dump({w: {k: v for k, v in {**looks[c['look']], **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()}, P / 'cast.json')
+    scale = {w: {**looks[c['look']], **c.get('change', {})}.get('height') or 1 for w, c in s['cast'].items()}
+    voice_of = lambda w: {'model': 'en_US-lessac-medium', **(s.get('narrator', {}) if w == 'narrator' else s['cast'][w].get('voice', {}))}
+    beats = [{**b, 'n': i, 'who': list(dict.fromkeys([b['on'], *b.get('with', []), *[w for w, _ in orders(b)]]))} for i, b in enumerate(s['beats'], 1)]
+    # every sentence is its own take, spoken at the same time by as many voices as there are cores
+    jobs = [(b['n'], j, k, who, part.strip()) for b in beats for j, (who, text, *_) in enumerate(lines(b)) for k, part in enumerate(re.findall(r'[^.!?]+[.!?]*', text))]
+    with ThreadPoolExecutor(4) as pool: said = list(pool.map(lambda q: speak(q[4], voice_of(q[3]), voices, P / f'sound/takes/raw_{q[0]}_{q[1]}_{q[2]}.wav'), jobs))
+    takes = {q[:3]: (q[4], a) for q, a in zip(jobs, said)}
+    known, memory, offset, visited = {}, {'holds': {}, 'moved': set()}, 0.0, set()   # per place: who stands where and what lies there. That is the continuity
+    words, spoken, shots, cuts, slow, board, log, sounds_at = [], [], [], [], [], [], [], []
+    heat = tension(s)
+    for r, run in enumerate(stretches(beats), 1):
+        scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory)
+        everyone = list(dict.fromkeys(w for b in run for w in b['who'])); first = {w: next(b for b in run if w in b['who']) for w in everyone}; arriving = {}
+        for w in everyone:   # where each one is when the lights go up
+            spot = first[w].get('at', {}).get(w) or home['at'].get(w) or scene.get('spots', {}).get(w) or next(p for p in SLOTS if all(gap_of(p, a.at) > 0.8 for a in play.actors.values()))
+            enters = next((a for x, a in orders(first[w]) if x == w), ''); come = re.match(r'(walk|run|sprint) in$', enters)
+            if come: arriving[w] = (tuple(spot), come[1]); spot = (spot[0] * 1.5 + (0.9 if spot[0] >= 0 else -0.9), spot[1] - 2.2)
+            play.enter(w, spot, first[w].get('turn', {}).get(w, max(-28, min(28, home['facing'].get(w, 28 if spot[0] < -0.3 else -28 if spot[0] > 0.3 else 0)))))
+        for p, w in {p: w for b in run[:1] for p, w in (b.get('prop') or {}).items()}.items():
+            memory['holds'].pop(p, None); home['lying'].pop(p, None)
+            if w: memory['holds'][p] = w
+        for p, w in memory['holds'].items():
+            if w in play.actors: play.own(p, w)
+        for p, at in {**{p: at for p, at in scene.get('things', {}).items() if p not in memory['moved']}, **home['lying']}.items():
+            if p not in play.start_holder: play.own(p, at=at)
+        t, fx, spans = 0.0, [], []
+        for b in run:
+            t0 = t; style = G.get(b.get('shot'), {}); why = b['why']; feel = b.get('feel', {}); acts = b.get('do') or {}
+            for w in b['who']:
+                now = b.get('from', {}).get(w) or (feel.get(w) if play.actors[w].feel is None else None)
+                if now and play.actors[w].feel is None: play.feel(w, now, 0, 'as the scene opens')
+            for w, m in b.get('pose', {}).items(): play.act(w, m, [], t0)
+            for w, xy in b.get('at', {}).items():
+                if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.go(play.actors[w], max(t0, play.actors[w].free), tuple(xy), 'walk', 'there')
+            talk = lines(b); length = sum(len(takes[k][1]) / RATE + 0.14 for k in takes if k[0] == b['n']); quiet = style.get('slow') or b.get('after_line')
+            begin = t0 + (0.12 if b.get('action_first') or not quiet else length + 0.2)
+            def perform(at):
+                if isinstance(acts, dict):
+                    todo = {}
+                    for w, l in acts.items():
+                        if w in arriving and first[w] is b and l and l[0].endswith(' in'):
+                            to, how = arriving[w]; a = play.actors[w]; k = play.go(a, max(at - 0.1, 0.02), to, how, 'in'); play.face(a, k, 24 if to[0] < -0.3 else -24 if to[0] > 0.3 else 0); a.free = k; l = l[1:]
+                        todo[w] = l
+                    return max([play.together(todo, at, why), *[play.actors[w].free for w in todo]])
+                return play.one_by_one(acts, at, why)
+            before = len(play.acts); say_at = t0 + 0.14
+            done = perform(begin) if b.get('action_first') or not quiet else begin
+            if b.get('action_first') and len(play.acts) > before: say_at = max(say_at, max(a['cue'] for a in play.acts[before:]) + 0.35)
+            for j, (who, text, *to) in enumerate(talk):
+                ear = to[0] if to else next((w for w in [b['on'], *b['who']] if w != who and w in play.actors), None)
+                begun = say_at; parts = [k for k in takes if k[:2] == (b['n'], j)]
+                for k in parts:
+                    text1, a = takes[k]; d = len(a) / RATE; ws = text1.split(); size = np.cumsum([0] + [len(w) + 2 for w in ws]); save(a, P / f'sound/takes/{k[0]:02d}_{k[1]}_{k[2]}.wav')
+                    words += [[w, round(offset + say_at + d * size[q] / size[-1], 3)] for q, w in enumerate(ws)]; spoken.append({'at': r2(offset + say_at), 'seconds': r2(d), 'who': who, 'text': text1, 'file': f'sound/takes/{k[0]:02d}_{k[1]}_{k[2]}.wav', 'beat': b['n']})
+                    if who in play.actors: play.say(who, say_at, d, text1, ear)
+                    say_at += d + (0.14 if k != parts[-1] else 0.24)
+                if who not in play.actors: play.speech.append({'who': who, 'from': r2(begun), 'to': r2(say_at - 0.24), 'text': text, 'on': None})
+            if quiet and not b.get('action_first'): done = perform(max(begin, say_at))
+            mine = play.acts[before:]
+            for a in mine: a['beat'] = b['n']
+            for w, f in feel.items():   # a feeling changes when its cause reaches that person, never before
+                hit = next((a for a in mine if a['on'] == w), None); own = next((a for a in mine if a['who'] == w and a['verb'] != 'hit'), None); heard = next((x for x in play.speech if x['from'] >= t0 and x['who'] != w), None); speaks = next((x for x in play.speech if x['from'] >= t0 and x['who'] == w), None)
+                if hit: at, cause = hit['cue'] + 0.1, f"{hit['who']} {hit['verb'].replace('_', ' ')}s"
+                elif speaks and (not own or speaks['from'] < own['from'] + 0.5): at, cause = max(t0 + 0.02, speaks['from'] - 0.1), f"says: {speaks['text']}"
+                elif own: at, cause = own['from'] + 0.05, f"{w} decides to {own['verb'].replace('_', ' ')}"
+                elif heard: at, cause = heard['from'] + (heard['to'] - heard['from']) * 0.6, f"hears: {heard['text']}"
+                else: at, cause = t0 + 0.3, why
+                changed = play.feel(w, f, max(at, t0 + 0.02), b.get('causes', {}).get(w, cause))
+                if (changed or play.actors[w].start_at and not mine) and not any(a['who'] == w for a in mine) and not any(x['who'] == w and x['from'] >= t0 for x in play.speech): play.show(w, at + 0.05); done = max(done, play.actors[w].free - 0.4)
+            t = max(say_at + 0.05, done + 0.1, t0 + style.get('min', 1.2), t0 + b.get('hold', 0)); spans.append((b, t0, t))
+            key = next((a for a in mine if a['verb'] in ('punch', 'kick', 'push', 'fall', 'throw')), mine[0] if mine else None)
+            for e in b.get('fx', []): q = e.split(); fx.append({'effect': q[0], **({'on': q[1]} if len(q) > 1 else {}), **({'colour': q[2]} if len(q) > 2 else {}), 'from': r2(max(0.02, key['cue'] if key else t0 + 0.2))})
+            if style.get('slow') and key: slow.append([round(offset + key['cue'] - 0.1, 3), round(offset + min(t - 0.05, key['cue'] + 0.5), 3), 0.45])
+        end = r2(t); busy_hands = {w for a in play.acts if a['thing'] for w in (a['who'], a['on'])} | set(play.start_holder.values())
+        worn = [{**o, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if not (o['on'].startswith('hand_') and w in busy_hands)]
+        place = scene['place']; where = f"../places/{place}.json" if (LIB / 'places' / f"{place}.json").exists() else place; light = run[0].get('time', scene['time'])
+        dump(play.scene(where, light, worn, fx), P / f'scenes/{r:02d}.json')
+        filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
+        visited.add(place); last_beat = None
+        for x in filmed:
+            b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
+            cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
+            dump({'scene': f'scenes/{r:02d}.json', 'scene_from': x['from'], 'camera': x['camera']}, P / f'shots/{n}.json')
+            shots.append({'name': n, 'file': f'shots/{n}.json', 'starts_at': round(offset + x['from'], 3)}); cuts.append([round(offset + x['from'], 3), cut])
+            board.append({'n': len(shots), 'beat': b['n'], 'part': b['part'], 'start': round(offset + x['from'], 2), 'seconds': round(x['to'] - x['from'], 2), 'peak': round(offset + x['cue'], 2), 'scene': b['scene'], 'place': place, 'light': light, 'who': [x['who']], 'shot': x['style'], 'kind': x['kind'],
+                'say': [[q['who'], q['text']] for q in spoken if offset + x['from'] - 0.2 <= q['at'] < offset + x['to'] - 0.2], 'do': b.get('do', {}), 'feel': b.get('feel', {}), 'spots': {w: v['at'] for w, v in play.state(x['from'])['people'].items()}, 'camera': x['style'], 'cut': cut, 'fx': b.get('fx', []), 'why': x['why'], 'tension': heat[b['n'] - 1]})
+            log.append({'shot': n, 'at': round(offset + x['from'], 2), **play.state(x['from'])})
+        sounds_at += [{'at': r2(offset + a), 'to': r2(offset + z), 'part': b['part'], 'beat': b['n'], 'tension': heat[b['n'] - 1], 'place': place, 'time': light, 'genre': s.get('genre', 'drama')} for b, a, z in spans]
+        for a in play.actors.values(): home['at'][a.name] = a.at; home['facing'][a.name] = a.facing
+        home['lying'] = {p: at for p, at in play.lying.items()}; memory['moved'] |= set(play.start_holder) | {a['thing'] for a in play.acts if a['thing']}
+        memory['holds'] = {**{p: w for p, w in memory['holds'].items() if p not in play.start_holder}, **play.holder}
+        dump({'events': [{'id': f'b{b["n"]}', 'part': b['part'], 'from': r2(offset + a), 'to': r2(offset + z), 'because': b.get('because'), 'why': b['why']} for b, a, z in spans], 'acts': play.acts, 'feelings': play.changes, 'speech': play.speech}, P / f'scenes/{r:02d}.events.json')
+        offset = round(offset + end, 3)
+    for f in (P / 'sound/takes').glob('raw_*'): f.unlink()
+    total = np.zeros(int((offset + 0.5) * RATE))
+    for v in spoken:
+        with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768
+        k = int(v['at'] * RATE); total[k:k + len(a)] += a[:len(total) - k]
+    save(total, P / 'sound/voice.wav'); dump(spoken, P / 'voices.json'); dump(sounds_at, P / 'mood.json'); dump(log, P / 'continuity.json')
+    json.dump({'voice_seconds': round(offset, 3), 'words': sorted(words, key=lambda w: w[1]), 'measured': bool(voices)}, open(P / 'words.json', 'w'))
     for sc in s['scenes'].values():
         src = LIB / 'places' / f"{sc['place']}.json"
         if src.exists(): shutil.copy(src, P / 'places')
-    json.dump({'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': 0.3, 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots}, open(P / 'short.json', 'w'), indent=1)
-    json.dump({'cuts': cuts, 'slow': slow}, open(P / 'edit.json', 'w'), indent=1); json.dump(board, open(P / 'storyboard.json', 'w'), indent=1); shutil.copy(story_path, P / 'story.json')
-    md = [f"# {s['title']}", s['logline'], ''] + [f"- **{k}:** {s[k]}" for k in ('want', 'obstacle', 'stakes', 'twist', 'payoff')] + ['', '## Screenplay']
-    for r in board: md += ['', f"**{r['n']}. {r['part'].upper()}** - {r['place']}, {r['light']} ({r['start']}s, {r['seconds']}s)", '; '.join(f"{w} {', '.join(a)}" for w, a in r['do'].items()) + '. ' + '; '.join(f'{w} feels {f}' for w, f in r['feel'].items())] + [f'> {w.upper()}: {l}' for w, l in r['say']]
-    md += ['', '## Storyboard', '', '| # | time | shot | camera | cut | effects | why |', '|---|---|---|---|---|---|---|'] + [f"| {r['n']} | {r['start']}-{round(r['start'] + r['seconds'], 1)} | {r['shot']} on {r['who'][0]} | {r['camera']} | {r['cut']} | {', '.join(r['fx']) or '-'} | {r['why']} |" for r in board]
-    (P / 'SCREENPLAY.md').write_text('\n'.join(md) + '\n'); shutil.rmtree(tmp)
-    print(f"{name}: {len(board)} beats, {t:.1f} s. Storyboard stills: --stills " + ' '.join(str(r['peak']) for r in board)); return 0
+    dump({'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': 0.3, 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots}, P / 'short.json')
+    dump({'cuts': cuts, 'slow': slow}, P / 'edit.json'); dump(board, P / 'storyboard.json'); shutil.copy(story_path, P / 'story.json')
+    md = [f"# {s['title']}", s['logline'], ''] + [f"- **{k}:** {s[k]}" for k in ('genre', 'want', 'obstacle', 'stakes', 'twist', 'payoff') if s.get(k)] + ['', '## People', ''] + [f"- **{w}**: wants {c.get('want', '?')}; {c.get('trait', '?')}" + (f"; to the others: {c['ties']}" if c.get('ties') else '') for w, c in s['cast'].items()] + ['', '## Screenplay']
+    for b in beats: md += ['', f"**{b['n']}. {b['part'].upper()}**" + (f" (because of {b['because']})" if b.get('because') else '') + f" - {s['scenes'][b['scene']]['place']}, tension {heat[b['n'] - 1]}", '; '.join(f'{w} {a}' for w, a in orders(b)) + '. ' + '; '.join(f'{w} feels {f}' for w, f in b.get('feel', {}).items())] + [f'> {l[0].upper()}: {l[1]}' for l in lines(b)]
+    md += ['', '## Shots', '', '| # | time | beat | shot | cut | what it is for |', '|---|---|---|---|---|---|'] + [f"| {x['n']} | {x['start']}-{round(x['start'] + x['seconds'], 1)} | {x['beat']} | {x['shot']} on {x['who'][0]} | {x['cut']} | {x['why']} |" for x in board]
+    (P / 'SCREENPLAY.md').write_text('\n'.join(md) + '\n')
+    print(f"{name}: {len(beats)} beats, {len(board)} shots, {offset:.1f} s, {offset / len(board):.1f} s a shot. Storyboard stills: --stills " + ' '.join(str(x['peak']) for x in board)); return 0
 
 if __name__ == '__main__':
     if '--selftest' in sys.argv:
-        b = lambda p, **k: {'part': p, 'shot': 'talk', 'on': 'a', 'do': {'a': ['nod']}, 'feel': {'a': 'happy'}, 'why': 'x', **k}
-        good = {'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king'}}, 'beats': [b(p, shot='talk' if i % 2 else 'react') for i, p in enumerate(PARTS)]}
-        assert problems(good) == [], problems(good)
-        assert len(problems({**good, 'want': '', 'beats': good['beats'][:-1]})) == 2
-        assert any('share the look' in x for x in problems({**good, 'cast': {'a': {'look': 'king'}, 'b': {'look': 'king'}}}))
-        print('selftest ok'); sys.exit(0)
+        here = pathlib.Path(__file__).parent
+        for f in ('play.py', 'attention.py', 'story.py'): subprocess.run([sys.executable, str(here / f)], check=True)
+        sys.exit(0)
     a = sys.argv[1:]; v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None
     sys.exit(main(a[0], a[1], None if '--mute' in a else v))

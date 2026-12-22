@@ -1,0 +1,13 @@
+{
+ "_about": "What things sound like, in words Earshot understands. db = level at 3 m. {ground} and {stuff} are filled in from the place and from props.json.",
+ "ground": {"keep": "gravel", "market": "stone", "deepwood": "grass", "high_street": "stone", "living_room": "wooden floor", "classroom": "wooden floor", "bedroom": "wooden floor", "kitchen": "stone", "_default": "stone"},
+ "ambience": {"keep": ["forest birds ambience in the morning", -31], "market": ["a crowd murmur", -33], "deepwood": ["forest birds ambience", -29], "high_street": ["a quiet city street ambience", -31], "park": ["forest birds ambience in the morning", -31], "living_room": ["a clock ticking in a quiet room", -36], "classroom": ["a quiet room tone", -36], "_default": ["soft wind ambience", -34]},
+ "events": {
+  "step": ["a footstep on {ground}", -25], "take": ["cloth rustle", -27], "pick_up": ["cloth rustle", -26], "put_down": ["{stuff} set down", -20], "place": ["{stuff} set down", -20], "pass": ["cloth rustle", -23], "caught": ["a hand catching something, a slap", -20],
+  "release": ["a fast whoosh", -21], "drop": ["cloth rustle", -28], "land": ["{stuff} dropped", -16], "punch": ["a punch hit", -13], "kick": ["a punch hit", -13], "push": ["a dull thud", -18],
+  "fall": ["a heavy body thudding onto the ground", -15], "land_body": ["a heavy body thudding onto the ground", -19], "knee": ["a dull thud", -24], "clap": ["a single hand clap", -24]},
+ "stuff": {"metal": "a metal cup", "cardboard": "a cardboard box", "wood": "a wooden box", "rubber": "a rubber ball", "plate": "a plate", "cloth": "a cloth bag", "paper": "a book"},
+ "effects": {"confetti": ["a party popper", -17], "glow": ["a magic shimmer", -21], "puff": ["a soft puff of air", -22], "shake": ["a deep cinematic boom", -15], "lightning": ["thunder", -14], "rain": ["rain falling", -28]},
+ "cuts": {"whip": ["a fast whoosh", -19], "flash": ["a deep cinematic boom", -19], "zoom": ["a soft whoosh", -22]},
+ "reveal": ["a tension riser", -23]
+}

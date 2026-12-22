@@ -21,7 +21,7 @@ export const loadStage = async (engine) => {
 	const {build} = createRequire(join(engine, 'render/package.json'))('esbuild');
 	const folder = mkdtempSync(join(tmpdir(), 'motion-'));
 	const out = join(folder, 'stage.mjs');
-	await build({stdin: {contents: `export {buildStage} from './stage'; export {turnAt, walkAt, holderOf, placeThing} from './moves'; export * as three from 'three';`, resolveDir: join(engine, 'render/src'), loader: 'ts'}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error', external: ['react', 'remotion'], plugins: [{name: 'unpainted', setup: ({onLoad}) => onLoad({filter: /surfaces\.ts$/}, ({path}) => ({contents: readFileSync(path, 'utf8').replace('const noise = fbm(seed, 5, 5);', 'return;'), loader: 'ts'}))}]});
+	await build({stdin: {contents: `export {buildStage} from './stage'; export {turnAt, walkAt, holderOf, placeThing, footsteps} from './moves'; export * as three from 'three';`, resolveDir: join(engine, 'render/src'), loader: 'ts'}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error', external: ['react', 'remotion'], plugins: [{name: 'unpainted', setup: ({onLoad}) => onLoad({filter: /surfaces\.ts$/}, ({path}) => ({contents: readFileSync(path, 'utf8').replace('const noise = fbm(seed, 5, 5);', 'return;'), loader: 'ts'}))}]});
 	const loaded = await import(pathToFileURL(out).href);
 	rmSync(folder, {recursive: true});
 	return loaded;
@@ -37,7 +37,7 @@ const pointsOf = (three, {figure}) => {
 };
 
 export const auditPlan = async (engine, plan, {broken = null, only = null, rate = 120} = {}) => {
-	const {buildStage, three} = await loadStage(engine);
+	const {buildStage, three, footsteps, walkAt} = await loadStage(engine);
 	const faults = [];
 	const shots = [];
 	let last = null;
@@ -138,7 +138,16 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 			}
 		}
 		for (const each of worst.values()) say(each.kind, each.t, each.text, each.size);
-		shots.push({name: shot.name, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
+		// What can be heard: every step and touch, with where it is on the screen (-1 left, 1 right) and how far off.
+		const heard = (t, spot) => {
+			stage.pose(t);
+			const at = new three.Vector3(spot[0], 0.4, spot[2]), away = at.distanceTo(stage.camera.position);
+			return {pan: Math.round(Math.max(-1, Math.min(1, at.clone().project(stage.camera).x)) * 100) / 100, away: Math.round(away * 10) / 10};
+		};
+		const sounds = [...stage.report().contacts.filter(({t}) => t >= 0 && t < long).map((each) => ({...each, ...heard(each.t, each.spot)})),
+			...[...stage.world.actors].flatMap(([who, actor]) => footsteps(actor, long).map((t) => ({t, kind: 'step', who, ...heard(t, walkAt(actor, t).place.toArray())})))];
+		const people = Object.fromEntries([...stage.world.actors].map(([who, actor]) => [who, heard(long / 2, walkAt(actor, long / 2).place.toArray()).pan]));
+		shots.push({name: shot.name, from: shot.from, to: shot.to, people, sounds, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
 	}
 	return {faults, shots};
 };

@@ -113,7 +113,7 @@ export type CameraKey = {
 	on?: string;
 	include?: string[];
 	framing?: string;
-	side?: number;
+	side?: number; yaw?: number;
 	rise?: number;
 	slide?: number;
 	fov?: number;

@@ -1,0 +1,20 @@
+{
+ "_about": "How each thing is handled. weight 0-1 (0.6+ is a struggle), carry = hand | both | shoulder | under_arm | drag, deep = half its depth in metres (how close to stand), sound = what it is made of.",
+ "_default": {"weight": 0.15, "carry": "hand", "deep": 0.12, "sound": "wood"},
+ "trophy": {"weight": 0.35, "carry": "both", "deep": 0.15, "sound": "metal"},
+ "gift": {"weight": 0.12, "carry": "both", "deep": 0.2, "sound": "cardboard"},
+ "box": {"weight": 0.2, "carry": "both", "deep": 0.2, "sound": "cardboard"},
+ "crate": {"weight": 0.7, "carry": "both", "deep": 0.33, "sound": "wood"},
+ "chest": {"weight": 0.75, "carry": "both", "deep": 0.3, "sound": "wood"},
+ "ball": {"weight": 0.1, "carry": "both", "deep": 0.2, "sound": "rubber"},
+ "rubber_duck": {"weight": 0.03, "carry": "both", "deep": 0.12, "sound": "rubber"},
+ "cake": {"weight": 0.2, "carry": "both", "deep": 0.2, "sound": "plate"},
+ "suitcase": {"weight": 0.5, "carry": "hand", "deep": 0.2, "sound": "wood"},
+ "sack": {"weight": 0.6, "carry": "shoulder", "deep": 0.25, "sound": "cloth"},
+ "backpack": {"weight": 0.3, "carry": "shoulder", "deep": 0.2, "sound": "cloth"},
+ "letter": {"weight": 0.01, "carry": "hand", "deep": 0.05, "sound": "paper"},
+ "book": {"weight": 0.15, "carry": "hand", "deep": 0.1, "sound": "paper"},
+ "key": {"weight": 0.02, "carry": "hand", "deep": 0.05, "sound": "metal"},
+ "lantern": {"weight": 0.15, "carry": "hand", "deep": 0.12, "sound": "metal"},
+ "flower": {"weight": 0.01, "carry": "hand", "deep": 0.05, "sound": "cloth"}
+}

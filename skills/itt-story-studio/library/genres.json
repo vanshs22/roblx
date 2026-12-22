@@ -1,0 +1,326 @@
+{
+ "_about": "What each genre must do to the viewer. Pick one (a second for flavour: 'comedy+school'). hook/turn/climax/ending say what those parts are made of; feel = feelings that must appear; tempo = seconds a picture lasts on average; music = mood by part; shots = styles that suit it; sound = background to look for.",
+ "action": {
+  "promise": "someone must win a physical fight against the clock",
+  "hook": "a danger already moving",
+  "turn": "the plan breaks",
+  "climax": "the biggest blow, seen whole",
+  "ending": "stillness, and what it cost",
+  "feel": [
+   "brave",
+   "fear"
+  ],
+  "tempo": 1.9,
+  "music": "drive",
+  "shots": [
+   "chase",
+   "impact",
+   "power"
+  ],
+  "sound": "wind, crowd"
+ },
+ "adventure": {
+  "promise": "a journey to something wonderful past something dangerous",
+  "hook": "a map, a door or a call nobody could refuse",
+  "turn": "the treasure is not what they thought",
+  "climax": "the leap of faith",
+  "ending": "home, changed",
+  "feel": [
+   "excited",
+   "fear"
+  ],
+  "tempo": 2.4,
+  "music": "wonder",
+  "shots": [
+   "crane",
+   "follow",
+   "pov"
+  ],
+  "sound": "forest, birds"
+ },
+ "comedy": {
+  "promise": "a person with a silly problem makes it worse",
+  "hook": "someone doing the wrong thing very seriously",
+  "turn": "the lie grows a second lie",
+  "climax": "everything goes wrong in one picture",
+  "ending": "the joke comes back, on the other person",
+  "feel": [
+   "mock",
+   "shock"
+  ],
+  "tempo": 2.0,
+  "music": "bouncy",
+  "shots": [
+   "react",
+   "two",
+   "insert"
+  ],
+  "sound": "street, room"
+ },
+ "horror": {
+  "promise": "something is here, and it is closer than it was",
+  "hook": "a sound with no owner",
+  "turn": "the safe place is the wrong place",
+  "climax": "we see it, once",
+  "ending": "it is not over",
+  "feel": [
+   "fear",
+   "terror"
+  ],
+  "tempo": 2.8,
+  "music": "dread",
+  "shots": [
+   "unease",
+   "pov",
+   "tension"
+  ],
+  "sound": "night wind, creak"
+ },
+ "mystery": {
+  "promise": "a question, clues we can see, an answer that was in the picture all along",
+  "hook": "something is missing or in the wrong place",
+  "turn": "the clue points at a friend",
+  "climax": "the answer is shown, not told",
+  "ending": "the first picture now means something else",
+  "feel": [
+   "suspicion",
+   "surprise"
+  ],
+  "tempo": 2.5,
+  "music": "curious",
+  "shots": [
+   "insert",
+   "rack",
+   "reveal"
+  ],
+  "sound": "room, clock"
+ },
+ "romance": {
+  "promise": "two people who should meet and nearly do not",
+  "hook": "two people reach for the same thing",
+  "turn": "one believes the wrong thing",
+  "climax": "one of them risks looking foolish",
+  "ending": "the same thing, now shared",
+  "feel": [
+   "embarrassed",
+   "happy"
+  ],
+  "tempo": 2.7,
+  "music": "tender",
+  "shots": [
+   "ots",
+   "orbit",
+   "two"
+  ],
+  "sound": "park, birds"
+ },
+ "drama": {
+  "promise": "someone carries a hurt that one act can heal",
+  "hook": "a small cruelty with no reason",
+  "turn": "we learn the reason",
+  "climax": "forgiving is harder than hiding",
+  "ending": "the small cruelty, undone",
+  "feel": [
+   "sad",
+   "cry"
+  ],
+  "tempo": 2.8,
+  "music": "tender",
+  "shots": [
+   "lonely",
+   "tension",
+   "ots"
+  ],
+  "sound": "rain, room"
+ },
+ "fantasy": {
+  "promise": "one impossible rule, and what it costs",
+  "hook": "the impossible thing, treated as normal",
+  "turn": "the magic takes something back",
+  "climax": "the rule is used in a way nobody thought of",
+  "ending": "the world keeps one trace of it",
+  "feel": [
+   "surprise",
+   "brave"
+  ],
+  "tempo": 2.4,
+  "music": "wonder",
+  "shots": [
+   "crane",
+   "reveal",
+   "orbit"
+  ],
+  "sound": "forest, wind"
+ },
+ "school": {
+  "promise": "being seen by everyone, in the wrong way",
+  "hook": "the whole class turns round",
+  "turn": "the popular one has the same fear",
+  "climax": "saying it out loud",
+  "ending": "a seat is saved for someone",
+  "feel": [
+   "embarrassed",
+   "proud"
+  ],
+  "tempo": 2.1,
+  "music": "bouncy",
+  "shots": [
+   "react",
+   "ots",
+   "two"
+  ],
+  "sound": "classroom, playground"
+ },
+ "family": {
+  "promise": "people who love each other and say it badly",
+  "hook": "an empty chair or a broken thing",
+  "turn": "what looked like anger was worry",
+  "climax": "someone says the simple sentence",
+  "ending": "everyone in one picture",
+  "feel": [
+   "worried",
+   "happy"
+  ],
+  "tempo": 2.6,
+  "music": "tender",
+  "shots": [
+   "two",
+   "ots",
+   "finale"
+  ],
+  "sound": "kitchen, room"
+ },
+ "superhero": {
+  "promise": "power, and the one thing it cannot fix",
+  "hook": "the power used for something tiny",
+  "turn": "using it hurts a friend",
+  "climax": "winning without it",
+  "ending": "someone small does what the hero did",
+  "feel": [
+   "brave",
+   "worried"
+  ],
+  "tempo": 2.0,
+  "music": "heroic",
+  "shots": [
+   "power",
+   "impact",
+   "crane"
+  ],
+  "sound": "city, crowd"
+ },
+ "crime": {
+  "promise": "who did it, and will they get away",
+  "hook": "the thing is already gone",
+  "turn": "the witness is lying",
+  "climax": "the trap closes, on the wrong person first",
+  "ending": "one last thing in a pocket",
+  "feel": [
+   "suspicion",
+   "shock"
+  ],
+  "tempo": 2.4,
+  "music": "curious",
+  "shots": [
+   "unease",
+   "insert",
+   "ots"
+  ],
+  "sound": "city night, rain"
+ },
+ "survival": {
+  "promise": "one person, one need, running out",
+  "hook": "the last of something",
+  "turn": "help makes it worse",
+  "climax": "give up the thing they saved",
+  "ending": "morning",
+  "feel": [
+   "fear",
+   "brave"
+  ],
+  "tempo": 2.5,
+  "music": "dread",
+  "shots": [
+   "lonely",
+   "pov",
+   "tension"
+  ],
+  "sound": "wind, waves"
+ },
+ "competition": {
+  "promise": "someone who cannot win enters anyway",
+  "hook": "the rival's score",
+  "turn": "the rules turn against them",
+  "climax": "the last try",
+  "ending": "the rival's face, not the prize",
+  "feel": [
+   "confident",
+   "disappointed"
+  ],
+  "tempo": 1.9,
+  "music": "drive",
+  "shots": [
+   "react",
+   "action",
+   "triumph"
+  ],
+  "sound": "crowd, stadium"
+ },
+ "sports": {
+  "promise": "one ball, one chance, one team",
+  "hook": "the miss everyone remembers",
+  "turn": "the star is out",
+  "climax": "slow motion, and no sound",
+  "ending": "who they run to",
+  "feel": [
+   "brave",
+   "joy"
+  ],
+  "tempo": 1.8,
+  "music": "drive",
+  "shots": [
+   "impact",
+   "follow",
+   "triumph"
+  ],
+  "sound": "stadium, crowd"
+ },
+ "historical": {
+  "promise": "a small person beside a big moment",
+  "hook": "an order nobody dares refuse",
+  "turn": "the powerful one is afraid",
+  "climax": "a servant says no",
+  "ending": "what the books left out",
+  "feel": [
+   "cold",
+   "brave"
+  ],
+  "tempo": 2.5,
+  "music": "royal",
+  "shots": [
+   "crane",
+   "power",
+   "two"
+  ],
+  "sound": "courtyard, birds"
+ },
+ "scifi": {
+  "promise": "one machine that changes one rule",
+  "hook": "the machine says a name it should not know",
+  "turn": "it was built for someone else",
+  "climax": "switch it off or keep it",
+  "ending": "it does one thing nobody asked",
+  "feel": [
+   "surprise",
+   "fear"
+  ],
+  "tempo": 2.3,
+  "music": "curious",
+  "shots": [
+   "reveal",
+   "orbit",
+   "insert"
+  ],
+  "sound": "hum, room tone"
+ }
+}

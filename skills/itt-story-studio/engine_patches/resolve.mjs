@@ -333,7 +333,7 @@ const readFaces = (figure, context, words, length, since = 0) => {
 		const stop = Math.min(until, entry.length ? entry.t + entry.length : until);
 		const mood = entries.slice(0, i).findLast(({face}) => face !== 'talk')?.face; // the feeling stays in the eyes and brows while the mouth talks
 		out.push(...mouthsFor(words, entry.t, stop).map((step) => (mood ? {...step, face: `${step.face}~${mood}`} : step)));
-		if (stop < until - 0.01) out.push({t: stop, face: entries[i - 1]?.face && entries[i - 1].face !== 'talk' ? entries[i - 1].face : 'smile'});
+		if (stop < until - 0.01) out.push({t: stop, face: mood ?? 'smile'});
 	});
 	return withBlinks(out, length, figure.who.length * 0.37, since);
 };

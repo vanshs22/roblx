@@ -333,24 +333,25 @@ const anchorOf = (world: World, actor: Actor, item: Item, hand: 'left' | 'right'
 	const h = sizeOf(world, item).half.clone().divideScalar(STUD * actor.scale);
 	const style = carryOf(world, item);
 	const side = sideFor(hand);
-	const rest = style === 'shoulder' ? new Vector3(side * 1.45, BODY.torso.h + 0.02 + h.y, -0.1) : style === 'under_arm' ? new Vector3(side * (1.04 + h.x), 0.75, 0.15) : new Vector3(0, Math.max(0.2, Math.min(0.95 - 0.4 * weightOf(item), 1.5 - h.y)), 0.6 + h.z);   // low enough to leave the face clear
+	const rest = style === 'shoulder' ? new Vector3(side * 1.45, BODY.torso.h + 0.02 + h.y, -0.1) : style === 'under_arm' ? new Vector3(side * (1.04 + h.x), 0.75, 0.15) : new Vector3(0, Math.max(0.2, Math.min(0.95 - 0.4 * weightOf(item), 1.6 - h.y)), 0.6 + h.z * 0.88);   // low enough to leave the face clear
 	for (const {t: from, move, spec, length} of actor.gestures) {
 		const s = t - from;
 		if (s <= 0 || s >= length) continue;
-		if (move.move === 'hold_up') rest.lerp(new Vector3(0, Math.min(1.45, 1.75 - h.y), 1.1 + h.z), smooth(s / 0.35) * smooth((length - s) / 0.4));
+		if (move.move === 'hold_up') rest.lerp(new Vector3(0, Math.min(1.45, 1.75 - h.y), 0.95 + h.z * 0.75), smooth(s / 0.35) * smooth((length - s) / 0.4));
 		if (move.move === 'throw') {
 			const at = spec.strikes!;
 			rest.lerp(new Vector3(0, 2.75 + h.y * 0.3, 0.35), smooth(s / (at - 0.16))).lerp(new Vector3(0, 2.2, 1.0 + h.z), smooth((s - at + 0.16) / 0.16));
+			rest.z += 0.6 * Math.sin(Math.PI * clamp(s / (at - 0.16), 0, 1)) ** 2;   // up in front of the face, not through it
 		}
 	}
 	if (style !== 'both') return rest;
 	// Keep the hands' places inside the reach of the arms, whatever the size of the thing.
 	const across = Math.max(h.x, 0.3) + 0.03 - SHOULDER.x;
-	const back = Math.min(h.z * 0.35, 0.3);
+	const back = Math.min(h.z * 0.65, 0.65);
 	const deep = Math.sqrt(Math.max(0.01, ARMS_LONG ** 2 - across * across));
 	rest.z = Math.min(rest.z, deep * 0.94 + back);
 	const tall = Math.sqrt(Math.max(0, ARMS_LONG ** 2 - across * across - (rest.z - back) ** 2));
-	const hands = rest.y - h.y * 0.25 - SHOULDER.y;
+	const hands = rest.y - SHOULDER.y;
 	rest.y += clamp(hands, -tall, tall) - hands;
 	return rest;
 };
@@ -365,8 +366,8 @@ const gripsOn = (world: World, actor: Actor, item: Item, hand: 'left' | 'right',
 	if (style === 'under_arm') return [{limb: limbOf(hand), to: centre.clone().addScaledVector(left, sideFor(hand) * (half.x + 0.1 * u)).add(new Vector3(0, -half.y * 0.5, 0)).addScaledVector(ahead, 0.25 * u)}];
 	if (style === 'drag') return [{limb: limbOf(hand), to: centre.clone().add(new Vector3(0, half.y + 0.02, 0)).addScaledVector(ahead, half.z * 0.8)}];
 	const wide = Math.max(half.x, 0.3 * u) + 0.03 * u;
-	const back = Math.min(half.z * 0.35, 0.3 * u);
-	return (['L', 'R'] as const).map((limb) => ({limb, to: centre.clone().addScaledVector(left, limb === 'L' ? wide : -wide).addScaledVector(ahead, -back).add(new Vector3(0, -half.y * 0.25, 0))}));
+	const back = Math.min(half.z * 0.65, 0.65 * u)   // a long thing is held nearer its back, where arms still reach;
+	return (['L', 'R'] as const).map((limb) => ({limb, to: centre.clone().addScaledVector(left, limb === 'L' ? wide : -wide).addScaledVector(ahead, -back).add(new Vector3(0, 0, 0))}));
 };
 
 const waysOf = (turn: number) => ({left: new Vector3(Math.cos(turn), 0, -Math.sin(turn)), ahead: new Vector3(Math.sin(turn), 0, Math.cos(turn))});
@@ -392,7 +393,7 @@ const inReach = (world: World, actor: Actor, item: Item, hand: 'left' | 'right',
 	const {chest} = actor.figure;
 	const [left, ahead] = chestWays(actor);
 	const u = STUD * actor.scale;
-	for (let i = 0; i < 6; i++) {
+	for (let i = 0; i < 14; i++) {
 		let worst = new Vector3();
 		for (const {limb, to} of gripsOn(world, actor, item, hand, centre, left, ahead)) {
 			const arm = to.sub(chest.localToWorld(new Vector3(limb === 'L' ? SHOULDER.x : -SHOULDER.x, SHOULDER.y, 0)));
@@ -406,7 +407,8 @@ const inReach = (world: World, actor: Actor, item: Item, hand: 'left' | 'right',
 	return centre;
 };
 
-const chestWays = (actor: Actor) => [SIDEWAYS, AHEAD].map((way) => way.clone().transformDirection(actor.figure.root.matrixWorld).setY(0).normalize());   // the way the body faces, however far it leans
+const twistOf = ({hips, chest}: Figure) => hips.rotation.y + chest.rotation.y;
+const chestWays = ({figure}: Actor) => [SIDEWAYS, AHEAD].map((way) => way.clone().applyAxisAngle(UP, figure.root.rotation.y + twistOf(figure)));   // the way the chest faces, however far it leans
 
 const nearestGrip = (world: World, actor: Actor, move: MovePlan) => (move.hand ?? (world.things.get(move.thing ?? '')?.keeping.find(({holder}) => holder?.who === actor.plan.who)?.holder?.hand) ?? 'right');
 
@@ -586,7 +588,7 @@ const carrying = (world: World, who: string, t: number) => {
 			if (entry.holder?.who !== who) continue;
 			const until = keeping[i + 1]?.t ?? Infinity;
 			const style = carryOf(world, item);
-			const w = Math.min(entry.t < -100 ? 1 : style === 'hand' ? smooth((t - entry.t) / 0.45) : 1, smooth((until + (style === 'hand' ? 0.35 : 0.16) - t) / (style === 'hand' ? 0.35 : 0.16)));
+			const w = Math.min(entry.t < -100 ? 1 : style === 'hand' ? smooth((t - entry.t) / 0.45) : 1, smooth((until + (style === 'hand' ? 0.35 : 0.24) - t) / (style === 'hand' ? 0.35 : 0.24)));
 			if (w > 0 && t >= entry.t) hands.push({item, i, hand: entry.holder.hand, w, grip: GRIPS[plan.thing] ?? 'top', style});
 		}
 	}
@@ -740,7 +742,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 		if (style === 'hand') continue;
 		const next = item.keeping[i + 1];
 		const gone = next && t > next.t;
-		const centre = gone && next.spot ? centreFrom(world, item, next.flight ? placeThing(world, item.plan.name!, t).spot : next.spot) : carriedAt(world, item, i, t);   // the hands follow it a little way out
+		const centre = gone && next.spot ? centreFrom(world, item, next.flight ? placeThing(world, item.plan.name!, Math.min(t, next.t + 0.05)).spot : next.spot) : carriedAt(world, item, i, t);   // the hands follow it a little way out
 		for (const grip of gripsOn(world, actor, item, hand, centre, left, ahead)) aims.push({...grip, w, twist: 0.55});
 	}
 	const bends = figure.bends;
@@ -871,7 +873,8 @@ export const placeThing = (world: World, name: string, t: number) => {
 		}
 		return k === 0 ? own : yawOf(k - 1, entry.t);
 	};
-	const turned = new Quaternion().setFromAxisAngle(UP, yawOf(i, t));
+	const twist = now.holder && style !== 'hand' ? twistOf(world.actors.get(now.holder.who)!.figure) * (now.t < -100 ? 1 : smooth((t - now.t) / 0.5)) : 0;
+	const turned = new Quaternion().setFromAxisAngle(UP, yawOf(i, t) + twist);
 	if (now.flight) {
 		const {from, lasts, spins, caught} = now.flight;
 		const start = (from ?? now.spot!).clone().add(middle);
