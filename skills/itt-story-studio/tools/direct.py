@@ -31,12 +31,12 @@ def save(a, path):
 def group(b, where, scale):
     """The last picture shows everybody: two in front side by side, children at their edge, tall ones behind. Only where the writer gave no "at"."""
     if b.get('shot') != 'finale' or len(b['who']) < 3 or b.get('at') or any(o.endswith(' in') for _, o in orders(b)): return
-    other = next((x for w, o in orders(b) if w == b['on'] for x in o.split()[1:] if x in b['who']), None) or next(w for w in b['who'] if w != b['on'])
-    p, q = where(b['on']), where(other); x, z = max(-0.7, min(0.7, (p[0] + q[0]) / 2)), (p[1] + q[1]) / 2; side = 1 if p[0] > q[0] else -1
-    b['at'] = {b['on']: [r2(x + side * 0.55), r2(z)], other: [r2(x - side * 0.55), r2(z)]}
+    first, other = next(((w, x) for w, o in sorted(orders(b), key=lambda o: not o[1].startswith('give')) for x in o.split()[1:] if x in b['who'] and x != w), (b['on'], next(w for w in b['who'] if w != b['on'])))   # who gives and who gets stand in front
+    p, q = where(first), where(other); x, z = max(-0.7, min(0.7, (p[0] + q[0]) / 2)), (p[1] + q[1]) / 2; side = 1 if p[0] > q[0] else -1
+    b['at'] = {first: [r2(x + side * 0.55), r2(z)], other: [r2(x - side * 0.55), r2(z)]}
     rest = [w for w in b['who'] if w not in b['at']]; small = [w for w in rest if scale[w] < 0.9]; tall = [w for w in rest if w not in small]; s = -1 if small and where(small[0])[0] < x else 1
     for i, w in enumerate(small): b['at'][w] = [r2(x + s * (-1) ** i * (1.2 + 0.4 * (i // 2))), r2(z + 0.5)]
-    for i, w in enumerate(tall): b['at'][w] = [r2(x + [-s * 1.1, 0, s * 1.1][i % 3]), r2(z - 0.95 - 0.5 * (i % 3 == 1))]
+    for i, w in enumerate(tall): b['at'][w] = [r2(x + [-s * 1.35, 0, s * 1.35][i % 3]), r2(z - [0.55, 1.4, 0.55][i % 3])]
 
 
 def stretches(beats):
@@ -96,7 +96,7 @@ def main(story_path, engine, voices):
             for w, m in b.get('pose', {}).items(): play.act(w, m, [], t0)
             if b is not run[0] and all(w in play.actors for w in b['who']): group(b, lambda w: play.actors[w].at, scale)
             for w, xy in b.get('at', {}).items():
-                if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.go(play.actors[w], max(t0, play.actors[w].free), tuple(xy), 'walk', 'there')
+                if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.actors[w].free = play.go(play.actors[w], max(t0 - (1.2 if b.get('shot') == 'finale' else 0), play.actors[w].free), tuple(xy), 'walk', 'there')
             if b.get('shot') == 'pov':   # whoever is looked at looks back
                 seen = play.actors[b['on']]; eyes = next((play.actors[w] for w in b['who'] if w != b['on']), None)
                 if eyes: play.face(seen, max(seen.free, t0 - 0.45, 0.02), bearing(seen.at, eyes.at))
@@ -153,10 +153,12 @@ def main(story_path, engine, voices):
         for x in filmed:
             show = WHERE.get(place, {}).get('show')
             if show and x['style'] == 'establish' and x['from'] == 0:   # the one picture that says where we are, creeping in
-                (cx, _, cz), (lx, _, lz) = show; px, pz = play.actors[x['who']].where((x['from'] + x['to']) / 2) if x['who'] in play.actors else (cx, lz); far = max(1, cz - pz); off = px - (cx + (lx - cx) * far / (cz - lz)); push = math.copysign(max(0, abs(off) - 0.13 * far), off)
+                (cx, _, cz), (lx, _, lz) = show; px, pz = play.actors[x['who']].where(x['to']) if x['who'] in play.actors else (cx, lz); far = max(1, cz - pz); off = px - (cx + (lx - cx) * far / (cz - lz)); push = math.copysign(min(1, max(0, abs(off) - 0.13 * far)), off)
                 show = [[p[0] + push, *p[1:]] for p in show]   # step aside until the one it is about is in the picture
+                seen = lambda w, t: (lambda q: abs(q[0] - (show[0][0] + (show[1][0] - show[0][0]) * (cz - q[1]) / (cz - lz))) < 0.17 * max(1, cz - q[1]))(play.actors[w].where(t))
+                eye = next((w for w in [x['who'], *play.actors] if w in play.actors and seen(w, x['from'] + 0.1) and seen(w, x['to'])), x['who'])   # whoever is there from the start keeps the lens sharp; the others walk in
                 near = lambda f: [r2(p + (q - p) * f) for p, q in zip(*show)]
-                x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': x['who']}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': x['who']}]}
+                x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': eye}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': eye}]}
             tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more
             for k in x['camera']['keys'] if place in ROOMS else []:   # in a low room a far picture is mostly ceiling: come nearer and look down a little
                 if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))

@@ -1,5 +1,5 @@
 // Motion check: runs the engine's own stage without a browser and measures the movement itself. Seconds, not minutes.
-// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|shake]   exit 0 clean, 3 faults
+// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|shake|close]   exit 0 clean, 3 faults
 import {createRequire} from 'node:module';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -161,11 +161,13 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 			}
 		}
 		// Whoever the camera is on must be in the picture.
+		let nearest = 0;
 		for (const {who, from, to} of shot.must_see ?? []) {
 			for (const t of [from + 0.1, (from + to) / 2, to - 0.1]) {
 				if (t < 0 || t > long) continue;
 				stage.pose(t);
 				const [x0, y0, x1, y1] = stage.boxOf(who, 'skull').map((v, i) => v + (broken === 'frame' && i % 2 === 0 ? plan.width : 0));
+				nearest = Math.max(nearest, ((y1 - y0) * (broken === 'close' ? 6 : 1)) / plan.height);
 				const inside = (Math.max(0, Math.min(plan.width, x1) - Math.max(0, x0)) * Math.max(0, Math.min(plan.height, y1) - Math.max(0, y0))) / Math.max(1, (x1 - x0) * (y1 - y0));
 				if (inside < 0.6) keep('frame', who, t, `${who} is ${Math.round((1 - inside) * 100)}% out of the picture while the camera is on them`, 1 - inside);
 			}
@@ -180,7 +182,7 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 		const sounds = [...stage.report().contacts.filter(({t}) => t >= 0 && t < long).map((each) => ({...each, ...heard(each.t, each.spot)})),
 			...[...stage.world.actors].flatMap(([who, actor]) => footsteps(actor, long).map((t) => ({t, kind: 'step', who, ...heard(t, walkAt(actor, t).place.toArray())})))];
 		const people = Object.fromEntries([...stage.world.actors].map(([who, actor]) => [who, heard(long / 2, walkAt(actor, long / 2).place.toArray()).pan]));
-		shots.push({name: shot.name, from: shot.from, to: shot.to, people, sounds, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
+		shots.push({name: shot.name, head: nearest, from: shot.from, to: shot.to, people, sounds, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
 	}
 	return {faults, shots};
 };
@@ -215,6 +217,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		}
 		rmSync(folder, {recursive: true});
 	}
+	const heads = shots.filter(({head}) => head > 0.4).map(({name}) => name);
+	if (heads.length > 3) faults.push({kind: 'close', shot: heads[3], t: 0, size: heads.length, text: `${heads.length} of ${shots.length} pictures are nothing but a head (${heads.join(', ')}): three at most, step back`});
 	if (option('--json')) writeFileSync(option('--json'), JSON.stringify({faults, shots}));
 	for (const {kind, text} of faults) console.log(`${kind.toUpperCase().padEnd(7)}${text}`);
 	console.log(`motion: ${faults.length} faults in ${shots.length} shots, ${((Date.now() - began) / 1000).toFixed(1)} s`);

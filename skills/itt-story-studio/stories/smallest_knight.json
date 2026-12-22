@@ -1,0 +1,374 @@
+{
+ "name": "smallest_knight",
+ "title": "The Smallest Knight",
+ "genre": "adventure+comedy",
+ "shape": "the_bet",
+ "hero": "pip",
+ "logline": "A big knight laughs at a small boy who wants to be a knight, until the forest gets dark.",
+ "want": "Pip wants to be a knight.",
+ "obstacle": "Sir Bram says he is too small.",
+ "stakes": "If he fails he may never ask again.",
+ "twist": "The big knight is afraid of the dark.",
+ "payoff": "The sword that was too heavy for Pip is held out to him by the knight.",
+ "cast": {
+  "pip": {
+   "look": "small_kid",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.24
+   },
+   "want": "to be a knight",
+   "trait": "never takes no for an answer"
+  },
+  "bram": {
+   "look": "knight",
+   "voice": {
+    "model": "en_US-ryan-medium",
+    "pitch": 0.92
+   },
+   "want": "that nobody finds out what he fears",
+   "trait": "loud when he is scared"
+  },
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.94
+   },
+   "want": "brave people around him",
+   "trait": "grumpy and just"
+  }
+ },
+ "props": {
+  "lantern": {
+   "thing": "lantern"
+  },
+  "key": {
+   "thing": "key",
+   "from": "the king holds the key of the castle"
+  }
+ },
+ "scenes": {
+  "gate": {
+   "place": "castle_gate",
+   "time": "noon",
+   "spots": {
+    "bram": [
+     0.6,
+     -1.2
+    ],
+    "pip": [
+     -0.6,
+     -0.8
+    ],
+    "king": [
+     1.7,
+     -2.2
+    ]
+   }
+  },
+  "wood": {
+   "place": "deepwood",
+   "time": "night",
+   "spots": {
+    "bram": [
+     0.6,
+     0.4
+    ],
+    "pip": [
+     -0.6,
+     0.8
+    ]
+   },
+   "guests": {
+    "bram": "looks for the lost key of the king",
+    "pip": "wants to find the key first"
+   },
+   "things": {
+    "key": [
+     -0.2,
+     1.9
+    ]
+   }
+  },
+  "hall": {
+   "place": "throne_room",
+   "time": "noon",
+   "spots": {
+    "king": [
+     0.1,
+     -1.3
+    ],
+    "pip": [
+     -0.9,
+     0.2
+    ],
+    "bram": [
+     0.9,
+     0.4
+    ]
+   },
+   "guests": {
+    "pip": "brings the key back"
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "hook",
+   "scene": "gate",
+   "on": "bram",
+   "with": [
+    "pip"
+   ],
+   "say": [
+    [
+     "pip",
+     "I want to be a knight!"
+    ],
+    [
+     "bram",
+     "You? You are a mouse!"
+    ]
+   ],
+   "do": {
+    "pip": [
+     "bow"
+    ],
+    "bram": [
+     "laugh"
+    ]
+   },
+   "feel": {
+    "bram": "mock",
+    "pip": "brave"
+   },
+   "why": "Big against small in one picture."
+  },
+  {
+   "part": "setup",
+   "scene": "gate",
+   "on": "bram",
+   "with": [
+    "pip"
+   ],
+   "say": [
+    [
+     "bram",
+     "The king lost his key in the wood."
+    ],
+    [
+     "bram",
+     "Find it first, and I will bow."
+    ]
+   ],
+   "do": {
+    "bram": [
+     "point left"
+    ],
+    "pip": [
+     "nod"
+    ]
+   },
+   "feel": {
+    "bram": "proud",
+    "pip": "brave"
+   },
+   "why": "The bet: what must be done and what is won.",
+   "because": 1
+  },
+  {
+   "part": "problem",
+   "scene": "wood",
+   "on": "pip",
+   "how": "the same night Pip walks into the wood with a lantern",
+   "prop": {
+    "lantern": "pip"
+   },
+   "say": [
+    "pip",
+    "I am not scared. I am not scared."
+   ],
+   "do": {
+    "pip": [
+     "walk in",
+     "look key"
+    ]
+   },
+   "feel": {
+    "pip": "fear"
+   },
+   "why": "Alone in the dark with one small light.",
+   "because": 2
+  },
+  {
+   "part": "try",
+   "scene": "wood",
+   "on": "bram",
+   "with": [
+    "pip"
+   ],
+   "say": [
+    "bram",
+    "Who is there? Go away!"
+   ],
+   "do": {
+    "bram": [
+     "cower"
+    ]
+   },
+   "feel": {
+    "bram": "terror",
+    "pip": "shock"
+   },
+   "why": "The big one is on the ground, shaking.",
+   "because": 3
+  },
+  {
+   "part": "turn",
+   "scene": "wood",
+   "on": "pip",
+   "with": [
+    "bram"
+   ],
+   "say": [
+    [
+     "pip",
+     "Sir Bram? You are afraid?"
+    ],
+    [
+     "bram",
+     "Only of the dark."
+    ]
+   ],
+   "do": {
+    "pip": [
+     "walk bram"
+    ]
+   },
+   "feel": {
+    "pip": "surprise",
+    "bram": "embarrassed"
+   },
+   "why": "The secret comes out.",
+   "because": 4
+  },
+  {
+   "part": "turn",
+   "scene": "wood",
+   "on": "pip",
+   "with": [
+    "bram"
+   ],
+   "say": [
+    "pip",
+    "Then you hold the light."
+   ],
+   "do": {
+    "pip": [
+     "give bram"
+    ]
+   },
+   "feel": {
+    "pip": "calm",
+    "bram": "surprise"
+   },
+   "why": "He could laugh back. He shares his light.",
+   "because": 5
+  },
+  {
+   "part": "climax",
+   "scene": "wood",
+   "on": "pip",
+   "with": [
+    "bram"
+   ],
+   "say": [
+    "pip",
+    "The key! We found it!"
+   ],
+   "do": {
+    "pip": [
+     "pick_up key",
+     "hold_up"
+    ]
+   },
+   "feel": {
+    "pip": "excited",
+    "bram": "joy"
+   },
+   "why": "With light they both see it.",
+   "because": 6
+  },
+  {
+   "part": "climax",
+   "scene": "hall",
+   "on": "pip",
+   "with": [
+    "king"
+   ],
+   "prop": {
+    "lantern": null
+   },
+   "how": "in the morning they carry the key to the king",
+   "cut": "dip",
+   "say": [
+    [
+     "king",
+     "Who found my key?"
+    ],
+    [
+     "pip",
+     "We did. Together."
+    ]
+   ],
+   "do": {
+    "pip": [
+     "walk in",
+     "give king"
+    ]
+   },
+   "feel": {
+    "pip": "proud",
+    "king": "surprise"
+   },
+   "why": "He could take all the glory; he does not.",
+   "because": 7
+  },
+  {
+   "part": "payoff",
+   "scene": "hall",
+   "on": "bram",
+   "with": [
+    "pip",
+    "king"
+   ],
+   "shot": "finale",
+   "say": [
+    "bram",
+    "He is the bravest of us all."
+   ],
+   "do": {
+    "bram": [
+     "bow"
+    ],
+    "pip": [
+     "cheer"
+    ],
+    "king": [
+     "clap"
+    ]
+   },
+   "feel": {
+    "bram": "happy",
+    "pip": "joy",
+    "king": "happy"
+   },
+   "why": "The one who laughed now bows, as he promised.",
+   "because": 8
+  }
+ ],
+ "narrator": {
+  "model": "en_US-lessac-medium"
+ }
+}

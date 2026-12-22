@@ -14,12 +14,15 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 ## Shared systems (change a rule here, never one film)
 | File | Decides |
 |---|---|
-| `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff |
+| `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff; does it make sense: who is where and why, who has the thing. `--shape`, `--places`, `--tell` |
 | `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
 | `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |
-| `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame` must exit 3 |
+| `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame|shake|close` must exit 3 |
 | `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
 | `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
+| `library/where.json` | every place: world, who belongs, where to stand, the first picture (`show`). A new place needs an entry |
+| `library/story_shapes.json` | five story skeletons |
+| `generators/castle.py` | throne room, castle gate, cottage; copy it to make a new place. A place file may carry `builds` (scenery) |
 | `library/craft.json` | the craft book: story, camera, edit, acting, sound and light words with a recipe for each |
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |

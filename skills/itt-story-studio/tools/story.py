@@ -27,10 +27,13 @@ def logic(s):
     worlds = {P[z['place']]['world']: z['place'] for z in scenes.values() if z['place'] in P} | {world_of(c['look']): w for w, c in cast.items()}; worlds.pop('any', None)
     if len(worlds) > 1 and not s.get('two_worlds'): out.append(f'logic: this story mixes two worlds: {", ".join(f"{who} is from {w}" for w, who in worlds.items())}. Take people and places of one world (library/where.json), or say why in "two_worlds"')
     out += [f'logic: scene "{n}": nobody knows what "{z["place"]}" is; add it to library/where.json' for n, z in scenes.items() if z['place'] not in P]
+    for n, z in scenes.items():   # nobody stands in a wall
+        x0, x1, z0, z1 = P.get(z['place'], {}).get('stand', (-99, 99, -99, 99))
+        out += [f'logic: scene "{n}": {w} stands at {xy}, outside the {z["place"]}: x {x0} to {x1}, z {z0} to {z1}' for w, xy in z.get('spots', {}).items() if not (x0 - 0.3 <= xy[0] <= x1 + 0.3 and z0 - 0.3 <= xy[1] <= z1 + 0.6)]
     been, holder, before, walked, told = {}, {}, None, set(), set()
     for i, b in enumerate(s['beats'], 1):
         n = b['scene']; z = scenes[n]; here = P.get(z['place'], {}); people = list(dict.fromkeys(w for w in [b['on'], *b.get('with', []), *[w for w, _ in orders(b)]] if w in cast))
-        home = set(here.get('home', [])); home |= set(W['any']) if 'any' in home or here.get('public') else set()
+        home = set(here.get('home', [])); home |= set(W['any']) if 'any' in home or here.get('public') else set(); home |= set(W.get(here.get('world'), [])) if here.get('public') and here.get('world') != 'castle' else set()
         for w in people:
             if look(w) not in home and w not in z.get('guests', {}) and (n, w) not in told: told.add((n, w)); out.append(f'logic: beat {i}: what is {w} ({look(w)}) doing in the {z["place"]}? It belongs to {", ".join(here.get("home", [])) or "nobody"}. Move the scene, or say why {w} is there: "guests": {{"{w}": "..."}} in scene "{n}"')
         if before and before['scene'] != n and scenes[before['scene']]['place'] != z['place']:
@@ -118,6 +121,7 @@ def craft(need):
 if __name__ == '__main__':
     if '--craft' in sys.argv: print('\n'.join(craft(sys.argv[-1])) or 'nothing by that word'); sys.exit(0)
     if '--tell' in sys.argv: print(tell(json.load(open(sys.argv[-1])))); sys.exit(0)
+    if '--places' in sys.argv: print('\n'.join(f"{k} [{v['world']}] {v['for']}. Belongs: {', '.join(v['home']) or 'nobody'}{' + anybody passing' if v['public'] else ''}. Stand x {v['stand'][0]} to {v['stand'][1]}, z {v['stand'][2]} to {v['stand'][3]}. {v.get('note', '')}" for k, v in WHERE['places'].items())); print('looks:', WHERE['worlds']); sys.exit(0)
     if '--shape' in sys.argv: print(json.dumps(SHAPES.get(sys.argv[-1]) or {k: f"{v['say']} ({v['good_for']})" for k, v in SHAPES.items()}, indent=1)); sys.exit(0)
     b = lambda p, i, **k: {'part': p, 'on': 'a', 'do': {'a': ['nod']}, 'feel': {'a': ['happy', 'sad', 'brave', 'cry'][i % 4]}, 'why': 'x', **({'because': i} if i else {}), **k}
     good = {'genre': 'drama', 'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}}, 'beats': [b(p, i) for i, p in enumerate(PARTS)]}
@@ -134,6 +138,6 @@ if __name__ == '__main__':
     run = [{**x, 'scene': 'h'} for x in good['beats']]; run[1]['prop'] = {'duck': 'a'}; assert problems({**good, **hall, 'beats': run}) == [], problems({**good, **hall, 'beats': run})
     def odd(miss, i=3, scenes=hall['scenes'], **k): bad(miss, **{**hall, 'scenes': scenes, 'beats': [*run[:i], {**run[i], **k}, *run[i + 1:]]})
     odd('doing in the castle_gate', scenes={**hall['scenes'], 'g': {'place': 'castle_gate', 'time': 'noon'}}, scene='g', how='he goes down himself'); odd('mixes two worlds', scenes={**hall['scenes'], 'g': {'place': 'living_room', 'time': 'noon'}}, scene='g')
-    odd('Say how and why', scene='g'); odd('a moment ago', scene='g', how='he goes down himself now'); odd('jumps from a to m', prop={'duck': 'm'}); odd('holds nothing', do={'m': ['give a']}); odd('narrator says', say=['narrator', 'x'])
+    odd('outside the castle_gate', scenes={**hall['scenes'], 'g': {'place': 'castle_gate', 'time': 'noon', 'spots': {'a': [9, 0]}}}); odd('Say how and why', scene='g'); odd('a moment ago', scene='g', how='he goes down himself now'); odd('jumps from a to m', prop={'duck': 'm'}); odd('holds nothing', do={'m': ['give a']}); odd('narrator says', say=['narrator', 'x'])
     bad('does nothing in the turn', **{**hall, 'hero': 'm', 'beats': run}); bad('where did', **{**hall, 'beats': [{k: v for k, v in x.items() if k != 'prop'} for x in run[:4]] + [{**run[4], 'prop': {'duck': 'a'}}] + run[5:]})
     assert all([x['part'] for x in v['steps']] == PARTS for v in SHAPES.values()); assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')
