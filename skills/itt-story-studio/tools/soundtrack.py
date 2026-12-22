@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from music import SR, compose
 from play import LIB, prop_facts
-MAP = json.load(open(LIB / 'audio.json')); GENRES = json.load(open(LIB / 'genres.json')); db = lambda x: 10 ** (x / 20)
+MAP = json.load(open(LIB / 'audio.json')); GENRES = json.load(open(LIB / 'genres.json')); BRIDGE = 0.45; db = lambda x: 10 ** (x / 20)
 
 def read(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout; return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)
@@ -22,6 +22,8 @@ def smooth_env(x, attack, release):
     hop = SR // 100; e = np.sqrt((x[:len(x) // hop * hop].reshape(-1, hop, *x.shape[1:]) ** 2).reshape(len(x) // hop, -1).mean(1)); out = np.empty_like(e); v = 0.0
     for i, k in enumerate(e): v += (k - v) * (1 - np.exp(-0.01 / (attack if k > v else release))); out[i] = v
     return np.interp(np.arange(len(x)) / hop, np.arange(len(out)), out) if len(out) else np.zeros(len(x))
+
+def silent_cuts(cuts, heard, near=0.1): return [t for t in cuts if not any(abs(t - h) <= near for h in heard)]
 
 def duck(bed, voice, by):
     e = smooth_env(voice, 0.04, 0.35); gain = 1 - (1 - db(by)) * np.clip(e / 0.03, 0, 1); ahead = SR // 12; return bed * np.r_[gain[ahead:], np.full(ahead, gain[-1])][:, None]
@@ -45,6 +47,8 @@ def main(engine, project, out, earshot, cache):
             want(MAP['events'][e['kind']], s['from'] + e['t'], e['pan'], e['away'], f"{e.get('who') or e.get('thing')} {e['kind']}", ground=ground, stuff=stuff)
     for t, cut in edit['cuts']:
         if cut in MAP['cuts']: want(MAP['cuts'][cut], t - 0.12, 0, 3, f'{cut} cut')
+    lonely = silent_cuts([when(t) for t, _ in edit['cuts'][1:]], [w[0] for w in wants] + [when(v['at']) for v in voices])   # a cut nobody hears feels like a mistake: a breath of movement sits on it
+    for t in lonely: wants.append((t, *MAP['cuts']['plain'], 0, 'a cut with nothing on it'))
     offsets = {s['scene']: x['starts_at'] - s['scene_from'] for x in short['shots'] for s in [json.load(open(P / x['file']))]}
     for scene, at in offsets.items():
         for f in json.load(open(P / scene)).get('effects', []):
@@ -70,7 +74,8 @@ def main(engine, project, out, earshot, cache):
     for p, a, b in edges:
         if joined and joined[-1][0] == p: joined[-1][2] = b
         else: joined.append([p, a, b])
-    for p, a, b in joined:
+    for k, (p, a, b) in enumerate(joined):
+        a = max(0, a - (BRIDGE if k else 0))   # J cut: the next place is heard before it is seen
         own = next(iter(sorted((LIB / 'audio').glob(f'ambience_{p}.[!j]*'))), None) if (LIB / 'audio').exists() else None; words, level = beds[p]; x = read(own) if own else made[(words, 0)]
         if x is None: continue
         long = int((b - a + 0.5) * SR); x = np.tile(x, (long // len(x) + 1, 1))[:long]; f = min(int(0.25 * SR), long // 3); x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]; put('ambience', x / (np.sqrt((x ** 2).mean()) + 1e-9), a - 0.25, level)
@@ -104,6 +109,6 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--selftest' in a:
         w = stretched([[1.0, 2.0, 0.5]]); assert w(0.5) == 0.5 and w(1.5) == 2.0 and w(3) == 4.0
-        v = np.zeros((SR * 3, 2)); v[SR:2 * SR] = 0.2 * np.sin(np.arange(SR) * 0.05)[:, None]; b = duck(np.ones((SR * 3, 2)), v, -9); assert b[SR // 2, 0] > 0.99 and abs(b[int(1.6 * SR), 0] - db(-9)) < 0.02 and b[int(2.95 * SR), 0] > 0.8; print('selftest ok'); sys.exit(0)
+        v = np.zeros((SR * 3, 2)); v[SR:2 * SR] = 0.2 * np.sin(np.arange(SR) * 0.05)[:, None]; b = duck(np.ones((SR * 3, 2)), v, -9); assert b[SR // 2, 0] > 0.99 and abs(b[int(1.6 * SR), 0] - db(-9)) < 0.02 and b[int(2.95 * SR), 0] > 0.8; assert silent_cuts([1, 2, 3], [1.05, 2.5]) == [2, 3]; print('selftest ok'); sys.exit(0)
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     sys.exit(main(pathlib.Path(a[0]), a[1], a[2], opt('--earshot', 'earshot'), pathlib.Path(opt('--cache', '/tmp/earshot_takes'))))

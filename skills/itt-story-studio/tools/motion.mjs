@@ -108,15 +108,12 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 				if (!was || !at) continue;
 				for (const joint of Object.keys(at)) {
 					const d = gap(at[joint], was.at[joint]) + (broken === 'cut' ? 0.4 : 0);
-					const allowed = LIMITS.seam + was.speed[joint] * 1.6;
-					if (d > allowed) keep('seam', who, 0, `${who} ${joint} is ${(d * 100).toFixed(0)} cm from where the last shot left it`, d);
+					if (d > LIMITS.seam) keep('seam', who, 0, `${who} ${joint} is ${(d * 100).toFixed(0)} cm from where the last shot left it`, d);
 				}
 			}
 		}
-		last = {scene: shot.scene, at: Object.fromEntries([...tracks].filter(([, track]) => track.length > 1).map(([who, track]) => {
-			const [a, b] = track.slice(-2);
-			return [who, {at: b.at, speed: Object.fromEntries(Object.keys(b.at).map((joint) => [joint, gap(b.at[joint], a.at[joint])]))}];
-		}))};
+		stage.pose(long);   // the very instant of the cut: the next shot must start with exactly this picture of everybody
+		last = {scene: shot.scene, at: Object.fromEntries([...[...world.actors].map(([who, actor]) => [who, {at: pointsOf(three, actor)}]), ...stage.thingSpots(long).map(({name, spot}) => [`thing ${name}`, {at: {it: spot}}])])};
 		// A face changes when something happens: a word, an act, or an event named by the story.
 		for (const figure of shot.figures) {
 			let mood = null;

@@ -3,13 +3,25 @@ name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
 # ITT story studio
-**Start here: write one story sheet (`STORY_SHEET.md`), then run its 7 steps.** The plan and its limits: `PLAN.md`. Everything below is reference for when you build new props, looks or places.
+**Start here: write one story sheet (`STORY_SHEET.md`), then run its 9 steps.** The plan and its limits: `PLAN.md`. Everything below is reference for when you build new props, looks or places.
 
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 `engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy the `.ts` files over `render/src/`, `resolve.mjs` over `render/`, `audio.mjs` over `sound/`.
 Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place needs ~60-90 s; run in background, don't pipe through a short timeout).
+
+## Shared systems (change a rule here, never one film)
+| File | Decides |
+|---|---|
+| `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff |
+| `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
+| `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |
+| `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame` must exit 3 |
+| `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
+| `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
+| `library/*.json` | shots, genres, props, looks, outfits, sounds |
+| `engine_patches/` | camera operator, moves, poses, light, speed |
 
 ## 0. GATES - nothing is shown to the user until all pass
 Failure that created these: props were built blind from numbers, judged from ONE front still, and shown. Square tyres, a sword not in the hand, a flat helmet reached the user.
@@ -52,9 +64,9 @@ Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreg
 - After a gate pass still LOOK: it cannot see dark faces in backlight, a back turned to camera, or a prop out of frame that no camera `include`s.
 - Every camera key needs `include` + `focus`, or the framing check has nothing to check.
 - Light: `golden` in `old_town` backlights faces; use `noon`. Explicit cameras (fov 24) for close faces; engine `face` framing cuts big heads.
-- `throw` only poses the arm; the object does not fly. Cut to a shot where a build does `fly`.
+- A prop is owned: `throw`, `give`, `drop`, `equip` move the object itself. Change how in `tools/play.py`, never in a generated scene.
 - `generators/phases.py <engine>`: interaction film (`film1`, storyboard in `projects/film1`) and 16-test benchmark (`bench1`, report `docs/VISUAL_BENCHMARK_REPORT.md`).
 - Off Windows copy `engine_patches/audio.mjs` over `sound/audio.mjs` (system ffmpeg), otherwise video has no sound and no checks.
 
 ## Not verified
-Video has effects only, no voice (voice needs Windows speech). Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.
+Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.

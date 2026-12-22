@@ -1,6 +1,8 @@
 {
  "name": "king_presents",
  "title": "The King Who Hated Presents",
+ "genre": "family+comedy",
+ "hero": "mia",
  "logline": "A king throws away every present until a girl gives back the toy duck he lost as a boy.",
  "want": "Mia wants the sad king to smile.",
  "obstacle": "A guard laughs at her small box and blocks the way.",
@@ -16,21 +18,27 @@
    "voice": {
     "model": "en_GB-alan-medium",
     "pitch": 0.94
-   }
+   },
+   "want": "a present that means something",
+   "trait": "roars to hide that he is sad"
   },
   "mia": {
    "look": "hero_girl",
    "voice": {
     "model": "en_US-amy-medium",
     "pitch": 1.14
-   }
+   },
+   "want": "to make the sad king smile",
+   "trait": "brave, even when her knees shake"
   },
   "guard": {
    "look": "knight",
    "voice": {
     "model": "en_US-ryan-medium",
     "pitch": 0.97
-   }
+   },
+   "want": "to keep silly people out",
+   "trait": "laughs first, learns later"
   },
   "rich": {
    "look": "rival",
@@ -45,13 +53,17 @@
      "colour": "#c93434",
      "trim": "#ffffff"
     }
-   }
+   },
+   "want": "to win the king with money",
+   "trait": "sure that dearer is better"
   },
   "grandpa": {
    "look": "grandpa",
    "change": {
     "hat": null
-   }
+   },
+   "want": "to give the duck back to its owner",
+   "trait": "patient, keeps things safe"
   }
  },
  "props": {
@@ -172,7 +184,8 @@
    "feel": {
     "king": "annoyed"
    },
-   "why": "A joke that shows it is every present, not one."
+   "why": "A joke that shows it is every present, not one.",
+   "because": 1
   },
   {
    "part": "setup",
@@ -194,7 +207,8 @@
    "why": "He is big and frightening, seen from below.",
    "prop": {
     "trophy": null
-   }
+   },
+   "because": 2
   },
   {
    "part": "setup",
@@ -217,7 +231,8 @@
     "mia": "happy"
    },
    "why": "Meet the hero and the box we must remember.",
-   "time": "noon"
+   "time": "noon",
+   "because": 3
   },
   {
    "part": "problem",
@@ -243,7 +258,8 @@
     "guard": "mock",
     "mia": "worried"
    },
-   "why": "The obstacle stands in her way; we see both sizes."
+   "why": "The obstacle stands in her way; we see both sizes.",
+   "because": 4
   },
   {
    "part": "problem",
@@ -266,7 +282,8 @@
     "mia": "sad"
    },
    "why": "Her face turns from hurt to brave; the choice is made.",
-   "time": "noon"
+   "time": "noon",
+   "because": 5
   },
   {
    "part": "try",
@@ -293,7 +310,8 @@
     "mia": "brave",
     "guard": "shock"
    },
-   "why": "She runs past him: the whole body tells it."
+   "why": "She runs past him: the whole body tells it.",
+   "because": 6
   },
   {
    "part": "try",
@@ -316,7 +334,8 @@
     "mia": "worried",
     "king": "cold"
    },
-   "why": "The box changes hands; both faces visible."
+   "why": "The box changes hands; both faces visible.",
+   "because": 7
   },
   {
    "part": "try",
@@ -335,7 +354,8 @@
    "feel": {
     "king": "anger"
    },
-   "why": "He lifts it to throw it: we think she has lost."
+   "why": "He lifts it to throw it: we think she has lost.",
+   "because": 8
   },
   {
    "part": "try",
@@ -354,7 +374,8 @@
    "feel": {
     "mia": "fear"
    },
-   "why": "Her one chance; the stakes on a face."
+   "why": "Her one chance; the stakes on a face.",
+   "because": 9
   },
   {
    "part": "turn",
@@ -377,7 +398,8 @@
     "king": "cold"
    },
    "hold": 1.7,
-   "why": "Hold the breath before the secret."
+   "why": "Hold the breath before the secret.",
+   "because": 10
   },
   {
    "part": "turn",
@@ -400,7 +422,8 @@
    "feel": {
     "king": "cry"
    },
-   "why": "Open up from his face to the duck: the twist."
+   "why": "Open up from his face to the duck: the twist.",
+   "because": 11
   },
   {
    "part": "turn",
@@ -423,7 +446,8 @@
     "grandpa": "happy"
    },
    "cut": "dip",
-   "why": "Show, not tell, how she knew: an old man guarding the duck at night."
+   "why": "Show, not tell, how she knew: an old man guarding the duck at night.",
+   "because": 12
   },
   {
    "part": "climax",
@@ -456,7 +480,8 @@
    "prop": {
     "duck": "king"
    },
-   "cut": "flash"
+   "cut": "flash",
+   "because": 13
   },
   {
    "part": "payoff",
@@ -502,7 +527,8 @@
    },
    "why": "The guard who laughed now gives a duck himself.",
    "time": "golden",
-   "cut": "dip"
+   "cut": "dip",
+   "because": 14
   }
  ]
 }
