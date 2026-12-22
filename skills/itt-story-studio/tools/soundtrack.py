@@ -95,6 +95,8 @@ def main(engine, project, out, earshot, cache):
         tail = int(SR * 0.35); hall = np.random.default_rng(3).normal(0, 1, (tail, 2)) * np.exp(-np.arange(tail) / SR * 16)[:, None]; hall[:int(SR * 0.012)] = 0; hall /= np.sqrt((hall ** 2).sum(0)); size = n + tail
         for k, much in (('voice', 0.7), ('foley', 1.0)): bus[k] += np.fft.irfft(np.fft.rfft(bus[k] * wet[:, None], size, 0) * np.fft.rfft(hall, size, 0), size, 0)[:n] * much
     m = min(n, len(x)); bus['music'][:m] = x[:m] / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-26)
+    late = int(0.017 * SR); m1 = bus['music'].mean(1); side = np.concatenate([np.zeros(late), m1[:-late]]); low = np.convolve(side, np.ones(110) / 110, 'same'); side = (side - low) * 0.9   # width for the music above 400 Hz only; it cancels out on a mono phone
+    bus['music'] = bus['music'] + np.stack([side, -side], 1)
     for at in [when(m['at']) for m in mood if m.get('hush')]:   # the breath before the secret
         gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.25, at + 0.55, at + 1.5], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.4 + 0.6 * gain)[:, None]
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)

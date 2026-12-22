@@ -383,7 +383,7 @@
    },
    "say": [
     "mia",
-    "Today, we all come!"
+    "Today, it's a gift from us!"
    ],
    "do": [
     "mia give grandpa",
@@ -391,7 +391,7 @@
    ],
    "feel": {
     "mia": "happy",
-    "grandpa": "cry",
+    "grandpa": "happy",
     "baker": "happy"
    },
    "why": "The first picture again. This time somebody gives, nobody sells."
@@ -412,11 +412,11 @@
    ],
    "at": {
     "granny": [
-     0.42,
+     0.52,
      1.0
     ],
     "grandpa": [
-     -0.42,
+     -0.52,
      1.0
     ]
    },
@@ -470,7 +470,7 @@
      "laugh"
     ],
     "grandpa": [
-     "clap"
+     "nod"
     ]
    },
    "feel": {
@@ -481,12 +481,12 @@
    },
    "at": {
     "mia": [
-     -0.95,
-     1.65
+     -1.1,
+     1.95
     ],
     "baker": [
-     1.05,
-     0.45
+     1.2,
+     0.3
     ]
    },
    "fx": [
