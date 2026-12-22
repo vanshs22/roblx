@@ -1,4 +1,4 @@
-import {type Box3, Quaternion, Vector3} from 'three';
+import {type Box3, Matrix4, Quaternion, Vector3} from 'three';
 import {BODY, type Figure, HAND, type Joint, type Limb, type Place, type Pose, SHOULDER, STUD} from './body';
 import {bentPoint} from './bend';
 import {clearArms} from './overlap';
@@ -60,8 +60,9 @@ export type Actor = {
 const ramped = (u: number, edge: number) => {
 	if (edge <= 0) return u;
 	const full = 1 - edge;
-	if (u < edge) return (u * u) / (2 * edge * full);
-	if (u > 1 - edge) return 1 - (1 - u) ** 2 / (2 * edge * full);
+	const start = (x: number) => (edge * (x ** 3 - x ** 4 / 2)) / full;   // the speed itself comes and goes softly
+	if (u < edge) return start(u / edge);
+	if (u > 1 - edge) return 1 - start((1 - u) / edge);
 	return (u - edge / 2) / full;
 };
 
@@ -150,7 +151,7 @@ export const walkAt = (actor: Actor, t: number) => {
 	for (const leg of actor.legs) {
 		if (t < leg.start) break;
 		const span = Math.max(0.01, leg.end - leg.start);
-		const u = leg.hop ? clamp((t - leg.start) / span) : ramped(clamp((t - leg.start) / span), leg.floats ? 0.4 : Math.min(0.42, 0.3 / span));
+		const u = leg.hop ? clamp((t - leg.start) / span) : ramped(clamp((t - leg.start) / span), leg.floats ? 0.4 : Math.min(0.42, Math.max(0.24, 0.13 * leg.speed) / span));
 		place = leg.from.clone().lerp(leg.to, u);
 		const aside = leg.bend ? new Vector3(leg.from.z - leg.to.z, 0, leg.to.x - leg.from.x).normalize() : null;   // round somebody who stands in the way
 		if (aside) place.addScaledVector(aside, leg.bend! * Math.sin(Math.PI * u) ** 2);
@@ -164,7 +165,7 @@ export const walkAt = (actor: Actor, t: number) => {
 
 // How fast the body really moves, and how hard it speeds up or brakes, along the way it faces.
 const pushAt = (actor: Actor, t: number) => {
-	const d = 0.07;
+	const d = 0.22;   // a body gathers and brakes over a moment, never in a jerk
 	const [a, b, c] = [walkAt(actor, t - d).place, walkAt(actor, t).place, walkAt(actor, t + d).place];
 	const turn = turnAt(actor, t);
 	const ahead = new Vector3(Math.sin(turn), 0, Math.cos(turn));
@@ -173,7 +174,7 @@ const pushAt = (actor: Actor, t: number) => {
 
 export const turnAt = (actor: Actor, t: number) => {
 	let angle = actor.headings[0].angle;
-	for (const heading of actor.headings) if (t >= heading.t) angle += (heading.angle - angle) * swoop((t - heading.t) / Math.max(0.01, heading.length));
+	for (const heading of actor.headings) if (t >= heading.t) angle += (heading.angle - angle) * smooth((t - heading.t) / Math.max(0.01, heading.length));
 	return angle + (actor.carrier ? actor.carrier(t).turn : 0);
 };
 
@@ -194,42 +195,25 @@ const breathe = (pose: Pose, s: number, seed: number) => {
 	pose.hips = {...pose.hips, shift: (pose.hips?.shift ?? 0) + sway, z: (pose.hips?.z ?? 0) + sway * 0.4};
 };
 
-// Shoulder and elbow together, so the end of the arm is exactly on the spot. twist > 0 turns the elbow outwards.
-const aimArm = (limb: Limb, to: Vector3, twist = 0.35, stiff = false): Joint => {
+// Shoulder and elbow together, so the end of the arm is exactly on the spot. The elbow always hangs the same way
+// (down, back and a little out), so the arm never flips however the hand travels. twist > 0 lifts the elbow outwards.
+const aimArm = (limb: Limb, to: Vector3, twist = 0.35, stiff = false): {turn: Quaternion; bend: number} => {
 	const side = limb === 'L' ? 1 : -1;
-	const far = to.length();
+	const far = Math.max(to.length(), 1e-4);
 	let [low, top] = [0, stiff ? 0 : ARM.most];
-	for (let i = 0; i < 14 && top > 0; i++) {
+	for (let i = 0; i < 20 && top > 0; i++) {
 		const middle = (low + top) / 2;
 		if (handAt(side, middle).length() > far) low = middle;
 		else top = middle;
 	}
-	// The elbow points out as far as it can while the hand still gets to the spot sideways.
-	const across = (Math.abs(to.x) * handAt(side, low).length()) / Math.max(1e-4, far) + 0.02;
-	const bent = handAt(side, low);
-	const wide = (out: number) => Math.hypot(bent.x * Math.cos(out) - side * bent.z * Math.sin(out), bent.y) - across;
-	let out = twist * Math.min(1, low / 0.7);
-	if (wide(out) < 0) {
-		let free = out;
-		while (free > -1.5 && wide(free) < 0) free -= 0.06;
-		let shut = free + 0.06;
-		for (let i = 0; i < 6; i++) {
-			const middle = (free + shut) / 2;
-			if (wide(middle) < 0) shut = middle;
-			else free = middle;
-		}
-		out = free;
-	}
-	const turned = -side * out;
-	const hand = bent.applyAxisAngle(UP, turned);
-	const d = to.clone().multiplyScalar(hand.length() / Math.max(1e-4, far));
-	const flat = Math.hypot(hand.x, hand.y);
-	const z = Math.asin(clamp(d.x / flat, -1, 1)) - Math.atan2(hand.x, -hand.y);
-	const swung = hand.applyAxisAngle(AHEAD, z);
-	let x = Math.atan2(d.z, d.y) - Math.atan2(swung.z, swung.y);
-	if (x > 2.2) x -= TAU;   // arms go up the front, never round the back
-	if (x < 2.2 - TAU) x += TAU;
-	return {x, y: turned, z, bend: low};
+	const frame = (along: Vector3, elbow: Vector3) => {
+		const y = along.clone().normalize();
+		const z = elbow.clone().addScaledVector(y, -elbow.dot(y)).normalize();
+		return new Matrix4().makeBasis(new Vector3().crossVectors(y, z), y, z);
+	};
+	const own = frame(handAt(side, low), new Vector3(0, 0, -1));
+	const wanted = frame(to, new Vector3(side * (0.25 + 0.7 * twist), -0.75, -0.6));
+	return {turn: new Quaternion().setFromRotationMatrix(wanted.multiply(own.transpose())), bend: low};
 };
 
 const corner = new Vector3();
@@ -297,9 +281,13 @@ export const pointOf = (world: World, target: Target, t: number): Vector3 => {
 	return spot.setY(spot.y - 0.2);
 };
 
+// A blow or a fall may be sudden. Everything else takes the time an arm needs.
+const hard = (spec: Spec) => Boolean(spec.strikes || spec.low);
+const easeIn = (spec: Spec) => (hard(spec) ? spec.enter : Math.max(spec.enter, spec.wide ? 0.46 : spec.travels ? 0 : 0.36));
+
 const stanceAt = (actor: Actor, t: number) => {
 	const live = actor.stances.filter((stance) => t >= stance.t);
-	return live.map((stance, i) => ({...stance, w: i === 0 ? 1 : smooth((t - stance.t) / stance.spec.enter)}));
+	return live.map((stance, i) => ({...stance, w: i === 0 ? 1 : smooth((t - stance.t) / Math.max(easeIn(stance.spec), live[i - 1].spec.wide && !hard(stance.spec) ? 0.5 : 0))}));
 };
 
 const uprightness = (actor: Actor, t: number) => stanceAt(actor, t).reduce((up, {spec, w}) => up + ((spec.low ? 0 : 1) - up) * w, 1);
@@ -339,9 +327,9 @@ const stowOf = (item: Item, t: number): {slot: 'back' | 'waist' | null; way: num
 	if (i < 0) return start ? {slot: start, way: 1, hold: 0} : {slot: null, way: 0, hold: 1};
 	const {t: from, slot} = item.stows![i];
 	const s = t - from;
-	if (slot) return {slot, way: smooth(s / SWING), hold: 1 - smooth((s - SWING) / 0.3)};
+	if (slot) return {slot, way: smooth(s / SWING), hold: 1 - smooth((s - SWING) / 0.42)};
 	const was = item.stows![i - 1]?.slot ?? start ?? 'back';
-	return {slot: was, way: 1 - smooth((s - 0.3) / SWING), hold: smooth(s / 0.3)};
+	return {slot: was, way: 1 - smooth((s - 0.35) / SWING), hold: smooth(s / 0.4)};
 };
 const slotAt = (slot: 'back' | 'waist', h: Vector3, side: number) => (slot === 'back' ? new Vector3(0, Math.min(0.35, 1.05 - h.y), -(0.62 + h.z)) : new Vector3(side * (1.12 + h.x), -1.0, 0.1));
 export type Carry = 'hand' | 'both' | 'shoulder' | 'under_arm' | 'drag';
@@ -379,16 +367,16 @@ const anchorOf = (world: World, actor: Actor, item: Item, hand: 'left' | 'right'
 	const across = Math.max(h.x, 0.3) + 0.03 - SHOULDER.x;
 	const back = Math.min(h.z * 0.65, 0.65);
 	const deep = Math.sqrt(Math.max(0.01, ARMS_LONG ** 2 - across * across));
-	rest.z = Math.min(rest.z, deep * 0.94 + back);
+	rest.z = Math.min(Math.max(rest.z, back + 1.24), deep * 0.94 + back);   // hands in front of the chest, not in it
 	const tall = Math.sqrt(Math.max(0, ARMS_LONG ** 2 - across * across - (rest.z - back) ** 2));
 	const hands = rest.y - SHOULDER.y;
 	rest.y += clamp(hands, -tall, tall) - hands;
 	return settled(rest);
 };
 
-type Grip2 = {limb: Limb; to: Vector3; firm?: number};
+type Grip2 = {limb: Limb; to: Vector3; firm?: number; front?: boolean};
 // Where each hand goes on a thing whose middle is at centre. ahead/left are the holder's own directions.
-const gripsOn = (world: World, actor: Actor, item: Item, hand: 'left' | 'right', centre: Vector3, left: Vector3, ahead: Vector3, way = 0): Grip2[] => {
+const gripsOn = (world: World, actor: Actor, item: Item, hand: 'left' | 'right', centre: Vector3, left: Vector3, ahead: Vector3, way = 0, slides = true): Grip2[] => {
 	const half = sizeOf(world, item).half;
 	const u = STUD * actor.scale;
 	const style = carryOf(world, item);
@@ -400,9 +388,12 @@ const gripsOn = (world: World, actor: Actor, item: Item, hand: 'left' | 'right',
 	}
 	const wide = Math.max(half.x, 0.3 * u) + 0.03 * u;
 	const back = Math.min(half.z * 0.65, 0.65 * u)   // a long thing is held nearer its back, where arms still reach;
-	return (['L', 'R'] as const).map((limb) => ({limb, to: centre.clone().addScaledVector(left, limb === 'L' ? wide : -wide).addScaledVector(ahead, -back), firm: limb === limbOf(hand) ? 1 : 1 - smooth(way * 1.4)})).map((grip) => {
+	// Pulled in close, it is held further forward along its sides, so the hands stay before the chest.
+	const near = actor.figure.chest.worldToLocal(centre.clone().addScaledVector(ahead, -back)).z;
+	const slide = !slides ? 0 : clamp((1.2 - near) * u, 0, back + half.z * 0.9);
+	return (['L', 'R'] as const).map((limb) => ({limb, to: centre.clone().addScaledVector(left, limb === 'L' ? wide : -wide).addScaledVector(ahead, -back + slide), front: true, firm: limb === limbOf(hand) ? 1 : 1 - smooth(way * 1.4)})).map((grip) => {
 		// One hand swings it over the shoulder by the strap; the other lets go.
-		if (way > 0 && grip.firm === 1) grip.to.lerp(actor.figure.chest.localToWorld(new Vector3(sideFor(hand) * 1.3, 2.4, 0.3)), smooth(way * 1.7));
+		if (way > 0 && grip.firm === 1) grip.to.lerp(actor.figure.chest.localToWorld(new Vector3(sideFor(hand) * 1.5, 2.5, 0.6)), smooth(way)).addScaledVector(ahead, 0.55 * u * Math.sin(Math.PI * smooth(way)));
 		return grip;
 	});
 };
@@ -434,7 +425,7 @@ const inReach = (world: World, actor: Actor, item: Item, hand: 'left' | 'right',
 	const u = STUD * actor.scale;
 	for (let i = 0; i < 14; i++) {
 		let worst = new Vector3();
-		for (const {limb, to} of gripsOn(world, actor, item, hand, centre, left, ahead)) {
+		for (const {limb, to} of gripsOn(world, actor, item, hand, centre, left, ahead, 0, false)) {
 			const arm = to.sub(chest.localToWorld(new Vector3(limb === 'L' ? SHOULDER.x : -SHOULDER.x, SHOULDER.y, 0)));
 			const over = arm.length() - 1.42 * u;
 			if (over > worst.length()) worst = arm.setLength(over);
@@ -489,7 +480,7 @@ const composed = (actor: Actor, t: number, load = 0) => {
 	let pose: Body = {};
 	for (const {spec, move, t: from, w} of stanceAt(actor, t)) {
 		if (w <= 0) continue;
-		const shape = spec.pose({s: t - from, length: Infinity, phase, seed: actor.seed, side: sideOf(move), stride: spec.travels ? stride : 1, speed, seat: move.seat ?? 0, load, veer});
+		const shape = spec.pose({s: t - from, length: Infinity, phase, seed: actor.seed, side: sideOf(move), stride: spec.travels ? stride : 1, speed: speed / actor.scale, seat: move.seat ?? 0, load, veer});
 		const {legL, legR, high, air, ...upper} = shape;
 		// The legs take up the walk at once, so that no foot drags; the arms and body come in more slowly.
 		pose = spec.travels ? blend(blend(pose, upper, w), {legL, legR, high, air}, Math.max(w, smooth((t - from) / 0.1))) : stepTo(pose, shape, w);
@@ -499,7 +490,7 @@ const composed = (actor: Actor, t: number, load = 0) => {
 
 const envelope = (s: number, length: number, spec: Spec) => {
 	if (s <= 0 || s >= length) return 0;
-	return Math.min(settle(s / spec.enter), smooth((length - s) / spec.leave));
+	return Math.min((hard(spec) ? settle : smooth)(s / easeIn(spec)), smooth((length - s) / (hard(spec) ? spec.leave : Math.max(spec.leave, spec.wide ? 0.55 : 0.44))));
 };
 
 const REACH = {most: 1.55, least: 0.75};
@@ -703,7 +694,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 	const upright01 = uprightness(actor, t);
 	if (upright01 > 0.5) pose = stepRound(actor, pose, t, speed);
 	for (const {hand, w, grip, style} of held) if (style === 'hand') pose = blend(pose, {[armOf(hand === 'left' ? 1 : -1)]: grip === 'pole' ? {x: -0.62, z: hand === 'left' ? 0.3 : -0.3, bend: 1.0} : CARRY}, w);
-	const aims: {limb: Limb; to: Vector3; w: number; twist?: number}[] = [];
+	const aims: {limb: Limb; to: Vector3; w: number; twist?: number; front?: boolean}[] = [];
 	const still = clamp(1 - speed / 0.5);
 	let busy = 0;
 	for (const {t: from, move, spec, length} of actor.gestures) {
@@ -740,7 +731,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 		if (!spec.aims || w <= 0) continue;
 		if (move.move === 'point') aims.push({limb: limbOf(move.hand ?? 'right'), to: pointOf(world, move.target ?? 'camera', t), w, twist: 0});
 		else if (move.move === 'grab') aims.push({limb: limbOf(move.hand ?? 'right'), to: grabSpot(world, actor, {...move, t: t - GRAB}), w, twist: 0});
-		else for (const each of grabSpots(world, actor, move)) aims.push({...each, w});
+		else for (const each of grabSpots(world, actor, move)) aims.push({...each, w, front: true});
 	}
 	const flying = floatingAt(actor, t);
 	const pulls = pulledBy(world, plan.who, t);
@@ -750,7 +741,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 	feel(actor, pose, t, (1 - 0.75 * busy) * upright01);
 	if (!plan.still) breathe(pose, t + world.clock + seed * 0.37, seed);
 	// Speeding up tips the body forwards, braking tips it back, and the head and arms trail behind a turn.
-	add(pose, 'chest', {x: clamp(push * 0.022, -0.3, 0.26) * upright01});
+	add(pose, 'chest', {x: 0.2 * Math.tanh(push * 0.06) * upright01});
 	const spun = clamp((turnAt(actor, t + 0.06) - turnAt(actor, t - 0.06)) / 0.12, -5, 5) * upright01;
 	add(pose, 'head', {y: spun * 0.07});
 	add(pose, 'chest', {y: spun * 0.02});
@@ -788,17 +779,23 @@ const posed = (world: World, actor: Actor, t: number) => {
 	}
 	const bends = figure.bends;
 	const reaching = aims.map(({limb, ...aim}) => ({limb, ...aim, arm: limb === 'L' ? figure.armL : figure.armR, bender: limb === 'L' ? bends.armL : bends.armR}));
-	const start = new Map(reaching.map(({arm, bender}) => [arm, [arm.rotation.x, arm.rotation.y, arm.rotation.z, -bender.angles[0]]]));
+	const start = new Map(reaching.map(({arm, bender}) => [arm, {turn: arm.quaternion.clone(), bend: -bender.angles[0]}]));
 	const aimArms = () => {
-		// Mixed as angles, not as turns of a ball: the short way round would flip an arm from one side to the other.
-		const now = new Map([...start].map(([arm, angles]) => [arm, angles.slice()]));
-		for (const [arm, [x, y, z]] of start) arm.rotation.set(x, y, z);
-		for (const {limb, to, w, arm, bender, twist} of reaching) {
-			const aimed = aimArm(limb, figure.chest.worldToLocal(to.clone()).sub(arm.position), twist, bender.stiff);
-			const mixed = now.get(arm)!.map((from, i) => from + ([aimed.x!, aimed.y!, aimed.z!, aimed.bend!][i] - from) * clamp(w));
-			now.set(arm, mixed);
-			arm.rotation.set(mixed[0], mixed[1], mixed[2]);
-			bender.set([-mixed[3]]);
+		const now = new Map([...start].map(([arm, {turn, bend}]) => [arm, {turn: turn.clone(), bend}]));
+		for (const [arm, {turn}] of start) arm.quaternion.copy(turn);
+		for (const {limb, to, w, arm, bender, twist, front} of reaching) {
+			const near = figure.chest.worldToLocal(to.clone());
+			if (front && near.y > -0.4 && near.y < 2) near.z = Math.max(near.z, 0.95 * smooth((1.5 - Math.abs(near.x)) / 0.4) * smooth(near.z / 0.3));   // round the chest, never through it
+			const out = arm.position.x;   // a shoulder moved aside comes back as far as the hand needs
+			for (let i = 1; i <= 10 && near.distanceTo(arm.position) > 1.54; i++) arm.position.x = out + (Math.sign(out) * SHOULDER.x - out) * (i / 10);
+			near.sub(arm.position);
+			if (near.length() < 0.95) near.addScaledVector(new Vector3(limb === 'L' ? 0.5 : -0.5, 0.1, 0.86), 0.95 - near.length());   // a hand that crosses its own shoulder would throw the elbow about
+			const aimed = aimArm(limb, near, twist, bender.stiff);
+			const mixed = now.get(arm)!;
+			mixed.turn.slerp(aimed.turn, clamp(w));
+			mixed.bend += (aimed.bend - mixed.bend) * clamp(w);
+			arm.quaternion.copy(mixed.turn);
+			bender.set([-mixed.bend]);
 		}
 	};
 	aimArms();

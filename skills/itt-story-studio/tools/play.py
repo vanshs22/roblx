@@ -85,13 +85,13 @@ class Play:
     def go(self, a, t, to, how='walk', note=None):
         far = gap_of(a.at, to)
         if far < 0.12: return t
-        if swing(a.facing, bearing(a.at, to)) > 45: t = self.face(a, t, bearing(a.at, to)) - 0.1   # turn first, then set off
+        if swing(a.facing, bearing(a.at, to)) > 45: t = self.face(a, t, bearing(a.at, to)) + 0.06   # turn first, then set off
         bend = None   # nobody walks through anybody
         for o in self.actors.values():
             if o is a: continue
             p, q, r = a.at, to, o.where(t); u = ((r[0] - p[0]) * (q[0] - p[0]) + (r[1] - p[1]) * (q[1] - p[1])) / far ** 2; side = ((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) / far   # + = right of the way, seen from above
             if 0.15 < u < 0.85 and abs(side) < 0.8 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (0.95 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
-        pace = min(SPEED[how], max(0.5, far / 0.45)); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace), bend=bend)   # one small step is not a march
+        pace = min(SPEED[how] * (0.4 + 0.6 * min(1, a.scale)), max(0.5, far / (0.95 if how in ('run', 'sprint') else 0.55))); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace), bend=bend)   # one small step is not a march
         a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / pace
         a.bends[len(a.path)] = bend or 0; a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
         if note: self.acts.append({'who': a.name, 'verb': how, 'on': note, 'thing': None, 'from': r2(t), 'cue': r2(end), 'to': r2(end), 'why': 'to get there'})

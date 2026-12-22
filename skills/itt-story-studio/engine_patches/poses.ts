@@ -169,9 +169,10 @@ export const MOVES: Record<string, Spec> = {
 		stance: true, travels: {speed: 3.7, stride: 2.1}, length: Infinity, enter: 0.25, leave: 0,
 		pose: ({phase, stride, speed, veer}) => {
 			const swing = -Math.sin(phase);
+			const arms = 0.6 * Math.min(1, 3.4 / speed) * swing;   // quicker steps, shorter swings
 			const fast = clamp((speed - 2.5) / 3);
 			const legs = gait({veer, phase, stride, duty: 0.36, high: 1.84, bob: -0.11, lift: 0.75 + 0.2 * fast, kick: 0.75});
-			return {...legs, hips: {x: 0.05, y: -0.16 * swing, z: 0.04 * Math.cos(phase)}, chest: {x: 0.16 + 0.16 * fast, y: 0.3 * swing, z: -0.03 * Math.cos(phase)}, head: {x: -0.12 - 0.1 * fast + 0.03 * Math.cos(2 * phase), y: -0.14 * swing}, armL: {x: -0.05 + 0.95 * swing, bend: 1.45 - 0.25 * swing, z: 0.1, y: -0.12}, armR: {x: -0.05 - 0.95 * swing, bend: 1.45 + 0.25 * swing, z: -0.1, y: 0.12}};
+			return {...legs, hips: {x: 0.05, y: -0.16 * swing, z: 0.04 * Math.cos(phase)}, chest: {x: 0.16 + 0.16 * fast, y: 0.2 * swing, z: -0.03 * Math.cos(phase)}, head: {x: -0.12 - 0.1 * fast + 0.03 * Math.cos(2 * phase), y: -0.14 * swing}, armL: {x: -0.05 + arms, bend: 1.45 - 0.3 * arms, z: 0.1, y: -0.12}, armR: {x: -0.05 - arms, bend: 1.45 + 0.3 * arms, z: -0.1, y: 0.12}};
 		},
 	},
 	back_off: {
@@ -208,7 +209,7 @@ export const MOVES: Record<string, Spec> = {
 	},
 	cower: {stance: true, length: Infinity, enter: 0.3, leave: 0, pose: ({s}) => ({...feet(1.35, 0.2, -0.2), hips: {x: 0.06, z: wave(s, 0.13, 0.012)}, chest: {x: 0.42}, head: {x: 0.14, z: wave(s, 0.17, 0.03)}, armL: {x: -1.75, z: -0.15, y: -0.5, bend: 1.7}, armR: {x: -1.75, z: 0.15, y: 0.5, bend: 1.7}})},
 	arms_crossed: {stance: true, length: Infinity, enter: 0.35, leave: 0, pose: () => ({...feet(2, 0.05, -0.06), hips: {y: 0.06}, chest: {x: -0.08}, head: {x: 0.06}, armL: {x: -0.55, y: -1.15, bend: 1.55}, armR: {x: -0.75, y: 1.15, bend: 1.55}})},
-	hands_on_hips: {stance: true, wide: true, length: Infinity, enter: 0.35, leave: 0, pose: () => ({...feet(2, 0, 0, {apart: 0.08}), chest: {x: -0.1}, head: {}, armL: {x: 0.35, z: 0.55, y: -1.2, bend: 1.45}, armR: {x: 0.35, z: -0.55, y: 1.2, bend: 1.45}})},
+	hands_on_hips: {stance: true, wide: true, length: Infinity, enter: 0.35, leave: 0, pose: () => ({...feet(2, 0, 0, {apart: 0.08}), chest: {x: -0.1}, head: {}, armL: {x: 0.35, z: 0.68, y: -1.2, bend: 1.45}, armR: {x: 0.35, z: -0.68, y: 1.2, bend: 1.45}})},
 	weep: {stance: true, length: Infinity, enter: 0.4, leave: 0, pose: ({s}) => ({...feet(1.85, 0.05, -0.1), chest: {x: 0.3 + 0.05 * Math.abs(Math.sin(s * 5.5))}, head: {x: 0.24}, armL: {x: -1.2, y: -0.75, bend: 2}, armR: {x: -1.2, y: 0.75, bend: 2}})},
 	guard: {stance: true, length: Infinity, enter: 0.25, leave: 0, pose: ({s, seed}) => ({...feet(1.84 + wave(s, 0.62, 0.04, seed), 0.4, -0.4, {pitch: [0, 0.2], up: [0, 0.09]}), hips: {y: -0.2}, chest: {x: 0.14, y: 0.05}, ...GUARD(-1)})},
 	lie_down: {stance: true, wide: true, low: true, length: Infinity, enter: 0.45, leave: 0, hits: 0.4, pose: () => LYING},
@@ -354,7 +355,7 @@ export const MOVES: Record<string, Spec> = {
 			const dip = s < 0.24 ? Math.sin(clamp(s / 0.24) ** 1.5 * Math.PI) : 0;
 			const land = s > 0.74 ? Math.exp(-(s - 0.74) * 7) * smooth((s - 0.74) / 0.05) : 0;
 			const fly = s > 0.24 && s < 0.74 ? Math.sin(u * Math.PI) : 0;
-			return {...feet(1.95 - 0.62 * dip - 0.62 * land, 0.12 + 0.2 * fly, -0.12 - 0.1 * fly, {up: [0.55 * fly, 0.3 * fly], pitch: [0.5 * fly * (1 - u), 0.8 * fly * (1 - u)]}), air: 4 * u * (1 - u) * 1.9, squash: land - 0.4 * fly * (1 - u), hips: {x: 0.12 * (dip + land)}, chest: {x: 0.42 * dip + 0.36 * land - 0.06 * fly}, head: {x: -0.25 * dip - 0.15 * land}, armL: {x: 0.85 * dip - 2.5 * smooth(u * 3) * (1 - 0.75 * smooth((s - 0.6) / 0.2)), z: 0.2, bend: 0.3 + 0.4 * fly}, armR: {x: 0.85 * dip - 2.5 * smooth(u * 3) * (1 - 0.75 * smooth((s - 0.6) / 0.2)), z: -0.2, bend: 0.3 + 0.4 * fly}};
+			return {...feet(1.95 - 0.62 * dip - 0.62 * land, 0.12 + 0.2 * fly, -0.12 - 0.1 * fly, {up: [0.55 * fly, 0.3 * fly], pitch: [0.5 * fly * (1 - u), 0.8 * fly * (1 - u)]}), air: 4 * u * (1 - u) * 1.9, squash: land - 0.4 * fly * (1 - u), hips: {x: 0.12 * (dip + land)}, chest: {x: 0.42 * dip + 0.36 * land - 0.06 * fly}, head: {x: -0.25 * dip - 0.15 * land}, armL: {x: 0.85 * dip - 2.1 * smooth(u * 1.7) * (1 - 0.75 * smooth((s - 0.6) / 0.2)), z: 0.2, bend: 0.3 + 0.4 * fly}, armR: {x: 0.85 * dip - 2.1 * smooth(u * 1.7) * (1 - 0.75 * smooth((s - 0.6) / 0.2)), z: -0.2, bend: 0.3 + 0.4 * fly}};
 		},
 	},
 	talk: {

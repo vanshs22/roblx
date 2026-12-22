@@ -136,3 +136,10 @@ export const pointsOf = (figure: Figure, parts: Part[]) =>
 	boxesOf(figure)
 		.filter(({part}) => parts.includes(part))
 		.flatMap((box) => GRID.filter((_, i) => i % 3 === 0).map((unit) => ({part: WORDS[box.part], spot: unit.clone().multiply(box.half).add(box.middle).applyMatrix4(box.on.matrixWorld)})));
+
+// How deep a forearm is inside the chest. The upper arm belongs in the shoulder; a forearm never belongs in a body.
+export const forearmsInside = (figure: Figure) => {
+	const boxes = boxesOf(figure);
+	const torso = boxes.find(({part}) => part === 'torso')!;
+	return boxes.filter(({part, on}) => part.startsWith('arm') && (on === figure.foreL || on === figure.foreR)).map((box) => ({side: box.part === 'armL' ? 'left' : 'right', metres: depth({...box, middle: box.middle.clone().setY(-1.3), half: box.half.clone().setY(0.2)}, torso)}));
+};

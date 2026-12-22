@@ -1,5 +1,5 @@
 // Motion check: runs the engine's own stage without a browser and measures the movement itself. Seconds, not minutes.
-// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|slow]   exit 0 clean, 3 faults
+// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|shake]   exit 0 clean, 3 faults
 import {createRequire} from 'node:module';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -7,7 +7,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {availableParallelism, tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
 
-export const LIMITS = {pop: 0.085, slide: 0.12, grip: 0.05, seam: 0.06, frozen: 0.7, join: 0.16, sunk: 0.09};
+export const LIMITS = {pop: 0.085, slide: 0.12, grip: 0.05, seam: 0.06, frozen: 0.7, join: 0.16, sunk: 0.09, whirl: 15, shake: 3, inside: 0.06};
 
 const blank = () => new Proxy(function () {}, {get: (_, key) => (key === 'coordinateSystem' ? 2000 : key === Symbol.toPrimitive ? () => 1 : key === 'then' ? undefined : key === Symbol.iterator ? function* () {} : key === 'length' || key === 'width' ? 1 : blank()), apply: () => blank(), construct: () => blank(), set: () => true});
 const canvas = () => {
@@ -21,7 +21,7 @@ export const loadStage = async (engine) => {
 	const {build} = createRequire(join(engine, 'render/package.json'))('esbuild');
 	const folder = mkdtempSync(join(tmpdir(), 'motion-'));
 	const out = join(folder, 'stage.mjs');
-	await build({stdin: {contents: `export {buildStage} from './stage'; export {turnAt, walkAt, holderOf, placeThing, footsteps} from './moves'; export * as three from 'three';`, resolveDir: join(engine, 'render/src'), loader: 'ts'}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error', external: ['react', 'remotion'], plugins: [{name: 'unpainted', setup: ({onLoad}) => onLoad({filter: /surfaces\.ts$/}, ({path}) => ({contents: readFileSync(path, 'utf8').replace('const noise = fbm(seed, 5, 5);', 'return;'), loader: 'ts'}))}]});
+	await build({stdin: {contents: `export {buildStage} from './stage'; export {turnAt, walkAt, holderOf, placeThing, footsteps} from './moves'; export {forearmsInside} from './overlap'; export * as three from 'three';`, resolveDir: join(engine, 'render/src'), loader: 'ts'}, bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error', external: ['react', 'remotion'], plugins: [{name: 'unpainted', setup: ({onLoad}) => onLoad({filter: /surfaces\.ts$/}, ({path}) => ({contents: readFileSync(path, 'utf8').replace('const noise = fbm(seed, 5, 5);', 'return;'), loader: 'ts'}))}]});
 	const loaded = await import(pathToFileURL(out).href);
 	rmSync(folder, {recursive: true});
 	return loaded;
@@ -37,7 +37,7 @@ const pointsOf = (three, {figure}) => {
 };
 
 export const auditPlan = async (engine, plan, {broken = null, only = null, rate = 120} = {}) => {
-	const {buildStage, three, footsteps, walkAt} = await loadStage(engine);
+	const {buildStage, three, footsteps, walkAt, forearmsInside} = await loadStage(engine);
 	const faults = [];
 	const shots = [];
 	let last = null;
@@ -56,6 +56,8 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 		};
 		const tracks = new Map([...world.actors.keys()].map((who) => [who, []]));
 		const steps = Math.floor(long * rate);
+		const wrists = new Map();   // how each forearm turns: where a hand is tells nothing about a sleeve that spins
+		const inside = new Map();
 		for (let i = 0; i < steps; i++) {
 			const t = i / rate;
 			stage.pose(t);
@@ -64,6 +66,28 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 				if (broken === 'pop' && t > long / 2) at.handR[1] += 0.3;
 				if (broken === 'slide') at.footL[0] += 0.6 * t, at.footR[0] += 0.6 * t;
 				tracks.get(who).push({t, at, floor: actor.plan.lift});
+				if (i % 4 === 0) for (const side of ['L', 'R']) {   // 30 times a second, as it is seen
+					const now = actor.figure[`hand${side}`].getWorldQuaternion(new three.Quaternion());
+					if (broken === 'shake' && side === 'R') now.multiply(new three.Quaternion().setFromAxisAngle(new three.Vector3(1, 0, 0), i % 8 ? 0.12 : -0.12));
+					const key = who + side;
+					const was = wrists.get(key) ?? {q: now, spin: new three.Vector3(), flips: []};
+					const turn = now.clone().multiply(was.q.clone().invert());
+					if (turn.w < 0) turn.set(-turn.x, -turn.y, -turn.z, -turn.w);
+					const angle = 2 * Math.acos(Math.min(1, turn.w));
+					const spin = new three.Vector3(turn.x, turn.y, turn.z).normalize().multiplyScalar(angle * 30);
+					const strikes = actor.gestures.some(({t: from, spec, length}) => (spec.strikes || spec.takesRope || spec.hits) && t >= from && t <= from + length) || actor.stances.some(({t: from, spec}) => (spec.low || spec.hits) && t >= from && t < from + 0.7);
+					if (spin.length() > LIMITS.whirl && !strikes) keep('whirl', key, t, `${who}'s ${side === 'L' ? 'left' : 'right'} arm spins at ${Math.round((spin.length() * 180) / Math.PI)} degrees a second`, spin.length());
+					const flips = was.flips.filter((at) => t - at < 0.5);
+					if (spin.length() > 1.5 && was.spin.length() > 1.5 && spin.dot(was.spin) < -0.5 * spin.length() * was.spin.length()) flips.push(t);
+					if (flips.length > LIMITS.shake) keep('shake', key, t, `${who}'s ${side === 'L' ? 'left' : 'right'} arm shakes (${flips.length} turns back in half a second)`, flips.length);
+					wrists.set(key, {q: now, spin, flips});
+				}
+				if (i % 12 === 0) {
+					const deep = forearmsInside(actor.figure).filter(({metres}) => metres > LIMITS.inside).sort((a, b) => b.metres - a.metres)[0];
+					const since = deep ? (inside.get(who) ?? t) : null;
+					inside.set(who, since);
+					if (deep && t - since > 0.3) keep('inside', who, since, `${who}'s ${deep.side} forearm is ${Math.round(deep.metres * 100)} cm inside the body`, deep.metres);
+				}
 			}
 			for (const grip of stage.grips(t)) {
 				if (broken === 'detach') grip.metres += 0.3 * t;
