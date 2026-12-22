@@ -55,10 +55,11 @@
    "name": "sword",
    "on": "hand_right",
    "at": [
-    -0.12,
-    0.02,
-    0.22
-   ]
+    -0.165,
+    0.0,
+    0.05
+   ],
+   "when": "fight"
   },
   {
    "build": "shield",
@@ -69,7 +70,19 @@
     -0.05,
     0.12
    ],
-   "facing": -30
+   "facing": -30,
+   "when": "fight"
+  },
+  {
+   "build": "sword_belt",
+   "name": "sword_belt",
+   "on": "hips",
+   "at": [
+    0.13,
+    -0.02,
+    0.27
+   ],
+   "when": "peace"
   }
  ]
 }

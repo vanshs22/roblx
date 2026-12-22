@@ -36,19 +36,30 @@ save('cape', 'red cape with gold clasp collar', [
  P('drape', [0.64, 1.05, 0.05], [0, -0.58, -0.22], RED, 'cloth', kind='loose', round=0.1),
  P('fall', [0.10, 0.95, 0.34], [0.37, -0.5, -0.1], RED, 'cloth', pair=True, kind='loose', round=0.2),
  P('clasp', [0.09, 0.09, 0.04], [0, 0.0, 0.22], GOLD, 'metal', round=0.4)])
-# sword: origin = grip centre; blade tilted forward A degrees
-A = float(sys.argv[2]) if len(sys.argv) > 2 else 35
+# sword: origin = grip centre. The blade stands across the fist, as a sword does: it points ahead when the arm hangs
+# and up when the arm is raised. A = degrees from straight along the forearm.
+A = float(sys.argv[2]) if len(sys.argv) > 2 else 102
 def sw(name, size, y, colour, look, **k):
     dy, dz = y*math.cos(math.radians(A)), y*math.sin(math.radians(A))
     return P(name, size, [0, dy, dz], colour, look, turn=[A, 0, 0], **k)
-save('sword', 'arming sword, blade tilted forward from the grip', [
- sw('grip', [0.045, 0.16, 0.045], 0.0, LEATH, 'wood'),
- P('fist', [0.27, 0.2, 0.27], [0, -0.02, 0.0], STEEL2, 'metal', round=0.4),
- sw('guard', [0.30, 0.04, 0.07], 0.10, GOLD, 'metal'),
- sw('pommel', [0.08, 0.08, 0.08], -0.11, GOLD, 'metal', shape='ball'),
- sw('blade', [0.085, 0.74, 0.022], 0.49, '#9fb0c6', 'metal', round=0.4),
- sw('tip', [0.085, 0.16, 0.022], 0.94, '#9fb0c6', 'metal', shape='cone'),
- sw('fuller', [0.022, 0.56, 0.027], 0.44, '#4f5b6c', 'metal')])
+save('sword', 'arming sword in a gauntlet, blade across the fist', [
+ sw('grip', [0.05, 0.2, 0.05], 0.0, LEATH, 'wood'),
+ P('fist', [0.27, 0.2, 0.27], [0, 0, 0.0], STEEL2, 'metal', round=0.4),
+ sw('guard', [0.30, 0.045, 0.08], 0.16, GOLD, 'metal'),
+ sw('pommel', [0.08, 0.08, 0.08], -0.17, GOLD, 'metal', shape='ball'),
+ sw('blade', [0.095, 0.66, 0.026], 0.51, '#9fb0c6', 'metal', round=0.4),
+ sw('tip', [0.095, 0.16, 0.026], 0.92, '#9fb0c6', 'metal', shape='cone'),
+ sw('fuller', [0.024, 0.5, 0.032], 0.45, '#4f5b6c', 'metal')])
+# sword_belt: the same sword at rest in its scabbard, before the left thigh where the arm does not hide it
+def sb(name, size, y, colour, look, **k):   # y = metres down the scabbard from its mouth
+    a = math.radians(24); return P(name, size, [y*math.sin(a), -y*math.cos(a), 0], colour, look, turn=[0, 0, 24], **k)
+save('sword_belt', 'sheathed sword that hangs from the belt', [
+ sb('grip', [0.055, 0.17, 0.055], -0.15, LEATH, 'wood'),
+ sb('guard', [0.26, 0.045, 0.06], -0.05, GOLD, 'metal'),
+ sb('pommel', [0.085, 0.085, 0.085], -0.26, GOLD, 'metal', shape='ball'),
+ sb('scabbard', [0.11, 0.56, 0.05], 0.27, LEATH, 'wood', round=0.4),
+ sb('mouth', [0.125, 0.07, 0.06], 0.01, GOLD, 'metal'),
+ sb('chape', [0.12, 0.1, 0.06], 0.53, GOLD, 'metal', round=0.4)])
 # shield: heater, origin = forearm centre, sits on the outside of the left forearm
 save('shield', 'heater shield, blue field gold cross, steel rim', [
  P('face', [0.06, 0.58, 0.44], [0, 0.0, 0.0], BLUE, 'cloth', round=0.25),

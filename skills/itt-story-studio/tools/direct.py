@@ -127,7 +127,8 @@ def main(story_path, engine, voices):
             for e in b.get('fx', []): q = e.split(); fx.append({'effect': q[0], **({'on': q[1]} if len(q) > 1 else {}), **({'colour': q[2]} if len(q) > 2 else {}), 'from': r2(max(0.02, key['cue'] if key else t0 + 0.2))})
             if style.get('slow') and key: slow.append([round(offset + key['cue'] - 0.1, 3), round(offset + min(t - 0.05, key['cue'] + 0.5), 3), 0.45])
         end = r2(t); busy_hands = {w for a in play.acts if a['thing'] for w in (a['who'], a['on'])} | set(play.start_holder.values())
-        worn = [{**o, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if not (o['on'].startswith('hand_') and w in busy_hands)]
+        fight = 'fight' if any(a['verb'] in ('punch', 'kick', 'block', 'guard') for a in play.acts) else 'peace'   # a sword is drawn only for a fight
+        worn = [{**{k: v for k, v in o.items() if k != 'when'}, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if o.get('when', fight) == fight and not (o['on'].startswith('hand_') and w in busy_hands)]
         place = scene['place']; where = f"../places/{place}.json" if (LIB / 'places' / f"{place}.json").exists() else place; light = run[0].get('time', scene['time'])
         dump(play.scene(where, light, worn, fx), P / f'scenes/{r:02d}.json')
         for b, a, z in spans:   # a tall picture holds two abreast: a crowd stands in two rows
