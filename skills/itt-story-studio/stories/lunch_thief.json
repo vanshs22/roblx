@@ -289,7 +289,10 @@
    ],
    "do": {
     "max": [
-     "give lily"
+     "hold_up"
+    ],
+    "lily": [
+     "clap"
     ],
     "tim": [
      "cheer"

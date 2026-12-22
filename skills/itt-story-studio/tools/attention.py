@@ -6,7 +6,7 @@ from play import BIG, SPEED, STRONG, bearing, gap_of, r2
 G = {k: v for k, v in json.load(open(pathlib.Path(__file__).resolve().parent.parent / 'library/grammar.json')).items() if k[0] != '_'}
 SIZE = ['face', 'chest_up', 'waist_up', 'knees_up', 'whole_body', 'wide', 'far']
 CLOSE = 3   # how many pictures of a story may be nothing but a face. A face says most when it is rare; the rest of the time the viewer wants to know where they are and what they do
-SHORTEST, LONGEST = 1.5, 4.4; APART = 42   # degrees between the line of two people and the line of sight
+SHORTEST, LONGEST = 1.3, 3.8; APART = 42   # degrees between the line of two people and the line of sight
 clamp = lambda v, a, b: max(a, min(b, v))
 
 
@@ -18,9 +18,9 @@ def moments(play, beat, t0, t1):
     for a in acts:
         partner = a['on'] if a['on'] in play.actors else None
         if a['verb'] in ('run', 'sprint') and not partner: partner = min((w for w in beat['who'] if w != a['who'] and w in play.actors and gap_of(play.actors[w].where(a['from']), play.actors[a['who']].where(a['from'])) < 2.4), key=lambda w: gap_of(play.actors[w].where(a['from']), play.actors[a['who']].where(a['from'])), default=None)   # running past or away from somebody: both belong in the picture
-        if a['verb'] in BIG and a['verb'] not in ('hit', 'block', 'dodge'): ask(a['from'] - 0.12, a['who'], 'action', 5, f"{a['who']} {a['verb'].replace('_', ' ')}s", act=a, partner=partner, until=a['to'])
+        if a['verb'] in BIG and a['verb'] not in ('hit', 'block', 'dodge'): ask(a['from'] - 0.12, a['who'], 'action', 3 if a['verb'] == 'walk' and not a.get('exit') and 'in' != a['on'] else 5, f"{a['who']} {a['verb'].replace('_', ' ')}s", act=a, partner=partner, until=a['to'])
         elif a['verb'] == 'point' and a['on']: ask(a['from'] - 0.05, a['who'], 'point', 3, f"{a['who']} points", act=a, partner=partner, until=a['to'])
-        if a['verb'] in ('give', 'pick_up') and a['thing'] and beat.get('insert', a['thing'] not in play.memory.setdefault('inserted', set())) and a['verb'] == 'give': ask(a['cue'] + 0.5, a['thing'], 'insert', 3, f"the {a['thing']} is what this is about"); play.memory['inserted'].add(a['thing'])
+        if a['verb'] in ('give', 'pick_up') and a['thing'] and beat.get('insert') and a['verb'] == 'give': ask(a['cue'] + 0.5, a['thing'], 'insert', 3, f"the {a['thing']} is what this is about"); play.memory.setdefault('inserted', set()).add(a['thing'])
         if a['verb'] in ('give', 'throw', 'punch', 'push', 'kick') and partner: ask(a['cue'] + (0.9 if a['verb'] == 'give' else 0.55), partner, 'react', 3, f"how {partner} takes it", partner=a['who'])
     talk = [s for s in play.speech if t0 - 0.01 <= s['from'] < t1]
     for i, s in enumerate(talk):
@@ -29,10 +29,11 @@ def moments(play, beat, t0, t1):
         long = s['to'] - s['from']; ear = s['on'] if s['on'] in play.actors else None
         if who and ear and ear in beat['who'] and long > 1.9: ask(s['from'] + long * 0.6, ear, 'react', 2, f'{ear} hears it', partner=who)
     for c in play.changes:
-        if t0 - 0.01 <= c['at'] < t1: ask(c['at'] - 0.15, c['who'], 'react', 4 if c['feel'] in STRONG else 3, f"{c['who']} turns {c['feel']}: {c['because']}", strong=c['feel'] in STRONG)
+        heard = next((s for s in talk if str(c['because']).startswith('hears') and s['who'] != c['who'] and s['from'] - 0.2 <= c['at'] <= s['to']), None)   # first who says it, then what it does to the other
+        if t0 - 0.01 <= c['at'] < t1: ask(max(c['at'] - 0.15, heard['from'] + max(SHORTEST + 0.05, 0.6 * (heard['to'] - heard['from']))) if heard else c['at'] - 0.15, c['who'], 'react', 4 if c['feel'] in STRONG else 3, f"{c['who']} turns {c['feel']}: {c['because']}", strong=c['feel'] in STRONG)
     style = beat.get('shot'); part, used = beat.get('part'), play.memory.setdefault('once', set())
     if not style:   # shots a director reaches for when the story calls: craft.json
-        peak = next((m for m in out if part == 'climax' and m['kind'] == 'react' and m.get('strong')), None); leaves = next((m for m in out if part in ('turn', 'climax', 'payoff') and m['kind'] == 'action' and m['act']['verb'] == 'walk' and 'away' in str(m['act']['on'])), None)
+        peak = next((m for m in out if part == 'climax' and m['kind'] == 'react' and m.get('strong')), None); leaves = next((m for m in out if part in ('turn', 'climax', 'payoff') and m['kind'] == 'action' and m['act']['verb'] == 'walk' and m['act'].get('exit')), None)
         down = next((m for m in out if m['kind'] == 'react' and len(beat['who']) == 1 and m['who'] == on and any(c['feel'] in ('sad', 'disappointed', 'cry') and t0 - 0.01 <= c['at'] < t1 for c in play.changes if c['who'] == on)), None)
         for m, how in ((peak, 'choker'), (leaves, 'away'), (down, 'high')):
             if m and how not in used: m.update(style=how, strong=False); used.add(how); break
@@ -58,7 +59,7 @@ def edit(asked, end):
             if m.get('style') and not last.get('style'): last.update({k: m[k] for k in ('style', 'why', 'rank')})
             elif m.get('strong'): last['again'] = m   # the picture stays, but this must be seen
             continue
-        if last and m['t'] - last['t'] < SHORTEST:
+        if last and m['t'] - last['t'] < (0.9 if m['kind'] == 'talk' and m['who'] != last['who'] and last['kind'] == 'talk' else SHORTEST):   # an answer is short: still show who gives it
             if m['rank'] > last['rank'] and not (len(cut) == 1 and m['t'] - last['t'] > 0.8):
                 m['t'] = last['t']; cut.pop()
                 if cut and same_picture(cut[-1], m) and not m.get('style'):
@@ -97,7 +98,7 @@ def restless(cut, end, play, beats):
         t = m['t'] + max(long * 0.5, SHORTEST); b = next(b for b in beats if b['n'] == m['beat'])
         other = next((w for w in b['who'] if w != m['who'] and w in play.actors and gap_of(play.actors[w].where(t), play.actors[m['who']].where(t)) < 3), None) if m['who'] in play.actors else None
         busy = next((a for a in play.acts if a['verb'] in BIG and a['from'] - 0.1 < t < a['to'] and a['who'] == m['who']), None)
-        if busy and long < 6: continue   # never leave in the middle of an act
+        if busy and long < 4.6: continue   # never leave in the middle of an act
         if other and not busy: out.append({**m, 't': t, 'who': other, 'partner': m['who'], 'kind': 'react', 'rank': 2, 'why': f'{other} is part of this', 'style': None, 'act': None})
         else: out.append({**m, 't': t, 'kind': 'closer' if m['kind'] in ('action', 'open') else 'wider', 'rank': 2, 'why': 'a new angle before the eye wanders', 'style': None})
         if stop - t > LONGEST: out.append({**m, 't': t + (stop - t) / 2, 'rank': 2, 'why': 'back to what it is about', 'style': None})

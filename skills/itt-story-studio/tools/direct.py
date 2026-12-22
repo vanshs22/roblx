@@ -114,6 +114,7 @@ def main(story_path, engine, voices):
                     a = play.actors[w]
                     if abs(a.facing) > 50 and not a.down and not any('give' in o and w in (x, *o.split()) for x, o in orders(b)): a.free = play.face(a, max(a.free, t0), math.copysign(32, a.facing))
             talk = lines(b); length = sum(len(takes[k][1]) / RATE + 0.14 for k in takes if k[0] == b['n']); quiet = style.get('slow') or b.get('after_line')
+            if any(o.split()[0] == 'pick_up' and any(re.search(rf'\b{re.escape(p)}', t.lower()) for p in o.split()[1:]) for _, o in orders(b) for _, t in lines(b)): b['action_first'] = True   # nobody shouts "the key!" before the key is found
             begin = t0 + (0.12 if b.get('action_first') or not quiet else length + 0.2)
             def perform(at):
                 if isinstance(acts, dict):
@@ -143,6 +144,7 @@ def main(story_path, engine, voices):
                     if abs(a.facing) > 50 and not a.down: a.free = play.face(a, max(a.free, done) + 0.1, math.copysign(36, a.facing))
             mine = play.acts[before:]
             for a in mine: a['beat'] = b['n']
+            if any(a.get('exit') for a in mine): done = max(a['from'] + 1.9 if a.get('exit') else a['to'] for a in mine)   # the story does not wait until somebody has walked out of sight
             for w, f in feel.items():   # a feeling changes when its cause reaches that person, never before
                 hit = next((a for a in mine if a['on'] == w), None); own = next((a for a in mine if a['who'] == w and a['verb'] != 'hit'), None); heard = next((x for x in play.speech if x['from'] >= t0 and x['who'] != w), None); speaks = next((x for x in play.speech if x['from'] >= t0 and x['who'] == w), None)
                 if hit: at, cause = hit['cue'] + 0.1, f"{hit['who']} {hit['verb'].replace('_', ' ')}s"
@@ -178,7 +180,7 @@ def main(story_path, engine, voices):
                 x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': eye}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': eye}]}
             tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more
             for k in x['camera']['keys'] if place in ROOMS else []:   # in a low room a far picture is mostly ceiling: come nearer and look down a little
-                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), 1.5 if x['style'] == 'finale' else 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
+                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), (2.3 if play.room else 1.5) if x['style'] == 'finale' else 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them

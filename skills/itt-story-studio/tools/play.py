@@ -219,7 +219,7 @@ class Play:
         elif verb in TIMES: a.put(t, verb); cue, end = t + TIMES[verb][1], t + TIMES[verb][0]
         else: raise ValueError(f'{who} {verb}: no such act. Acts: {", ".join(sorted(['equip', 'unequip', *TIMES, *STAY, *SPEED, *ALIAS]))}')
         a.free = max(a.free, end); a.busy.append((start, end))
-        self.acts.append({'who': who, 'verb': verb, 'on': target, 'thing': thing, 'from': r2(start), 'cue': r2(cue), 'to': r2(end), 'why': why}); return cue, end
+        self.acts.append({'who': who, 'verb': verb, 'on': target, 'thing': thing, 'from': r2(start), 'cue': r2(cue), 'to': r2(end), 'why': why, 'exit': str(arg).startswith('away')}); return cue, end
 
     def together(self, orders, t, why=''):
         """{who: ["verb arg", ...]} side by side. Whoever is struck, pushed or handed something waits for it to land."""
