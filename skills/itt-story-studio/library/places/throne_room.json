@@ -1,0 +1,195 @@
+{
+ "about": "The throne room of the castle. Throne on a dais at z -4.2, red carpet down the middle, pillars at x +-3.9. Figures stand between x -2 and x 2, z -1.6 to z 2.5; a king stands at 0, -1.8 before his throne.",
+ "ambience": "room",
+ "indoors": true,
+ "ceiling": 5.4,
+ "ground": [
+  {
+   "surface": "tiles",
+   "size": [
+    18,
+    22
+   ],
+   "at": [
+    0,
+    3
+   ],
+   "colour": "#b9ae9d"
+  }
+ ],
+ "things": [
+  {
+   "thing": "wall",
+   "at": [
+    0,
+    -5.8
+   ],
+   "size": [
+    18,
+    5.6,
+    0.2
+   ],
+   "colour": "#a39c94",
+   "text": "brick",
+   "trim": "#8a8279"
+  },
+  {
+   "thing": "wall",
+   "at": [
+    -5.4,
+    3
+   ],
+   "turn": 90,
+   "size": [
+    20,
+    5.6,
+    0.2
+   ],
+   "colour": "#aaa299",
+   "text": "brick",
+   "trim": "#8a8279"
+  },
+  {
+   "thing": "wall",
+   "at": [
+    5.4,
+    3
+   ],
+   "turn": -90,
+   "size": [
+    20,
+    5.6,
+    0.2
+   ],
+   "colour": "#aaa299",
+   "text": "brick",
+   "trim": "#8a8279"
+  },
+  {
+   "thing": "rug",
+   "at": [
+    0,
+    1.7
+   ],
+   "size": [
+    1.7,
+    0,
+    8.4
+   ],
+   "colour": "#b3242e",
+   "trim": "#e0ac2c"
+  }
+ ],
+ "builds": [
+  {
+   "build": "dais",
+   "at": [
+    0,
+    -4.3
+   ]
+  },
+  {
+   "build": "throne",
+   "at": [
+    0,
+    0.32,
+    -4.5
+   ]
+  },
+  {
+   "build": "pillar",
+   "at": [
+    -3.9,
+    -3.4
+   ],
+   "name": "pillar_0"
+  },
+  {
+   "build": "pillar",
+   "at": [
+    3.9,
+    -3.4
+   ],
+   "name": "pillar_1"
+  },
+  {
+   "build": "pillar",
+   "at": [
+    -3.9,
+    0.4
+   ],
+   "name": "pillar_2"
+  },
+  {
+   "build": "pillar",
+   "at": [
+    3.9,
+    0.4
+   ],
+   "name": "pillar_3"
+  },
+  {
+   "build": "stained_window",
+   "at": [
+    0,
+    0.55,
+    -5.68
+   ],
+   "name": "window_c"
+  },
+  {
+   "build": "wall_banner",
+   "at": [
+    -2.5,
+    0.75,
+    -5.6
+   ],
+   "name": "banner_l"
+  },
+  {
+   "build": "wall_banner",
+   "at": [
+    2.5,
+    0.75,
+    -5.6
+   ],
+   "name": "banner_r"
+  },
+  {
+   "build": "stained_window",
+   "at": [
+    -5.2,
+    -1.5
+   ],
+   "facing": 90,
+   "name": "window_l"
+  },
+  {
+   "build": "stained_window",
+   "at": [
+    5.2,
+    -1.5
+   ],
+   "facing": -90,
+   "name": "window_r"
+  },
+  {
+   "build": "sconce",
+   "at": [
+    -1.4,
+    0.2,
+    -5.6
+   ],
+   "name": "fire_l"
+  },
+  {
+   "build": "sconce",
+   "at": [
+    1.4,
+    0.2,
+    -5.6
+   ],
+   "name": "fire_r"
+  }
+ ]
+}

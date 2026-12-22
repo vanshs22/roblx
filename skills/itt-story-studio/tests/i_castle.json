@@ -1,0 +1,166 @@
+{
+ "name": "v2_i_castle",
+ "test": true,
+ "title": "Castle places test",
+ "cast": {
+  "king": {
+   "look": "king",
+   "voice": {
+    "model": "en_US-ryan-medium"
+   }
+  },
+  "guard": {
+   "look": "knight",
+   "voice": {
+    "model": "en_US-ryan-medium"
+   }
+  },
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-ryan-medium"
+   }
+  }
+ },
+ "props": {},
+ "scenes": {
+  "hall": {
+   "place": "throne_room",
+   "time": "noon",
+   "spots": {
+    "king": [
+     0,
+     -1.7
+    ],
+    "mia": [
+     -0.5,
+     0.9
+    ]
+   }
+  },
+  "gate": {
+   "place": "castle_gate",
+   "time": "noon",
+   "spots": {
+    "guard": [
+     1.3,
+     -1.6
+    ],
+    "mia": [
+     -0.6,
+     0.6
+    ]
+   }
+  },
+  "home": {
+   "place": "cottage",
+   "time": "sunset",
+   "spots": {
+    "mia": [
+     -0.3,
+     0.2
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "part": "setup",
+   "scene": "hall",
+   "shot": "establish",
+   "on": "king",
+   "with": [
+    "mia"
+   ],
+   "do": [
+    "king wave"
+   ],
+   "feel": {
+    "king": "happy"
+   },
+   "hold": 2.4,
+   "why": "the king before his throne"
+  },
+  {
+   "part": "setup",
+   "scene": "hall",
+   "shot": "two",
+   "on": "king",
+   "with": [
+    "mia"
+   ],
+   "do": [
+    "mia walk 0.5,-0.6"
+   ],
+   "feel": {
+    "king": "happy"
+   },
+   "hold": 2.4,
+   "why": "she goes up"
+  },
+  {
+   "part": "setup",
+   "scene": "gate",
+   "shot": "establish",
+   "on": "guard",
+   "with": [
+    "mia"
+   ],
+   "do": [
+    "guard shake_head"
+   ],
+   "feel": {
+    "guard": "happy"
+   },
+   "hold": 2.4,
+   "why": "the guard at the gate"
+  },
+  {
+   "part": "setup",
+   "scene": "gate",
+   "shot": "two",
+   "on": "guard",
+   "with": [
+    "mia"
+   ],
+   "do": [
+    "mia point guard"
+   ],
+   "feel": {
+    "guard": "happy"
+   },
+   "hold": 2.4,
+   "why": "at the gate"
+  },
+  {
+   "part": "setup",
+   "scene": "home",
+   "shot": "establish",
+   "on": "mia",
+   "with": [],
+   "do": [
+    "mia wave"
+   ],
+   "feel": {
+    "mia": "happy"
+   },
+   "hold": 2.4,
+   "why": "home"
+  },
+  {
+   "part": "setup",
+   "scene": "home",
+   "shot": "talk",
+   "on": "mia",
+   "with": [],
+   "do": [
+    "mia jump"
+   ],
+   "feel": {
+    "mia": "happy"
+   },
+   "hold": 2.4,
+   "why": "home"
+  }
+ ]
+}

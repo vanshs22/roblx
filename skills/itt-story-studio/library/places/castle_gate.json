@@ -1,0 +1,245 @@
+{
+ "about": "Outside the castle gate, on the road. The open arch is at z -5 (x -1.2..1.2), towers left and right. Guards stand at x +-1.4, z -2.4; others come up the road between x -2 and x 2, z -2 to z 3.",
+ "ambience": "birds",
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    200,
+    200
+   ],
+   "colour": "#5f8f3c"
+  },
+  {
+   "surface": "sand",
+   "size": [
+    3.6,
+    40
+   ],
+   "at": [
+    0,
+    10
+   ],
+   "lift": 0.012,
+   "colour": "#bb9f6d"
+  },
+  {
+   "surface": "paving",
+   "size": [
+    4.4,
+    40
+   ],
+   "at": [
+    0,
+    -18
+   ],
+   "lift": 0.02,
+   "colour": "#a8a091"
+  }
+ ],
+ "far": "grass",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -110
+   ]
+  }
+ ],
+ "things": [
+  {
+   "thing": "flag",
+   "at": [
+    -3,
+    -5.4
+   ],
+   "scale": 0.01
+  },
+  {
+   "thing": "tree",
+   "at": [
+    -9,
+    1
+   ],
+   "scale": 1.5,
+   "colour": "#5b9a3a"
+  },
+  {
+   "thing": "tree",
+   "at": [
+    9.5,
+    0
+   ],
+   "scale": 1.6,
+   "colour": "#4f8f34"
+  },
+  {
+   "thing": "bush",
+   "at": [
+    -3.6,
+    -2.6
+   ],
+   "colour": "#3a7036"
+  },
+  {
+   "thing": "bush",
+   "at": [
+    3.7,
+    -2.4
+   ],
+   "colour": "#427a3a"
+  },
+  {
+   "thing": "bush",
+   "at": [
+    5.4,
+    -2.8
+   ],
+   "scale": 1.2,
+   "colour": "#3a7036"
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    -2.8,
+    -2.9
+   ]
+  },
+  {
+   "thing": "crate",
+   "at": [
+    3.0,
+    -3.1
+   ],
+   "turn": 12
+  },
+  {
+   "thing": "rock",
+   "at": [
+    -3.4,
+    1.8
+   ],
+   "size": [
+    0.6,
+    0,
+    0
+   ]
+  },
+  {
+   "thing": "rock",
+   "at": [
+    3.2,
+    1.2
+   ],
+   "size": [
+    0.5,
+    0,
+    0
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "gatehouse",
+   "at": [
+    0,
+    -5.2
+   ]
+  },
+  {
+   "build": "castle_wall",
+   "at": [
+    -8.6,
+    -5.4
+   ],
+   "name": "wall_l"
+  },
+  {
+   "build": "castle_wall",
+   "at": [
+    8.6,
+    -5.4
+   ],
+   "name": "wall_r"
+  },
+  {
+   "build": "great_house",
+   "at": [
+    0,
+    -30
+   ],
+   "name": "keep"
+  },
+  {
+   "build": "wall_banner",
+   "at": [
+    -3.0,
+    1.6,
+    -3.7
+   ],
+   "name": "banner_l"
+  },
+  {
+   "build": "wall_banner",
+   "at": [
+    3.0,
+    1.6,
+    -3.7
+   ],
+   "name": "banner_r"
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "tufts",
+   "count": 900,
+   "area": [
+    -9,
+    -4,
+    -1.9,
+    7
+   ]
+  },
+  {
+   "kind": "tufts",
+   "count": 900,
+   "area": [
+    1.9,
+    -4,
+    9,
+    7
+   ]
+  },
+  {
+   "kind": "flowers",
+   "count": 120,
+   "area": [
+    -8,
+    -3,
+    -2.2,
+    6
+   ]
+  },
+  {
+   "kind": "flowers",
+   "count": 120,
+   "area": [
+    2.2,
+    -3,
+    8,
+    6
+   ]
+  },
+  {
+   "kind": "pebbles",
+   "count": 90,
+   "area": [
+    -1.9,
+    -4,
+    1.9,
+    7
+   ]
+  }
+ ]
+}

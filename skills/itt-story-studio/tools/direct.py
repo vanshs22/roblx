@@ -9,7 +9,7 @@ from attention import G, direct
 from play import ALIAS, LIB, SLOTS, STAY, Play, bearing, gap_of, r2
 from story import lines, orders, problems, tension
 load = lambda p: json.load(open(p)); dump = lambda x, p: json.dump(x, open(p, 'w'), indent=1)
-RATE = 22050; ROOMS = load(LIB / 'audio.json')['rooms']
+WHERE = load(LIB / 'where.json')['places']; RATE = 22050; ROOMS = load(LIB / 'audio.json')['rooms']
 
 def speak(text, voice, voices, out):
     """Piper line as mono float at RATE; quiet edges trimmed. No voices dir -> silence of a natural length."""
@@ -130,15 +130,21 @@ def main(story_path, engine, voices):
         fight = 'fight' if any(a['verb'] in ('punch', 'kick', 'block', 'guard') for a in play.acts) else 'peace'   # a sword is drawn only for a fight
         worn = [{**{k: v for k, v in o.items() if k != 'when'}, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if o.get('when', fight) == fight and not (o['on'].startswith('hand_') and w in busy_hands)]
         place = scene['place']; where = f"../places/{place}.json" if (LIB / 'places' / f"{place}.json").exists() else place; light = run[0].get('time', scene['time'])
-        dump(play.scene(where, light, worn, fx), P / f'scenes/{r:02d}.json')
+        scenery = load(LIB / 'places' / f'{place}.json').get('builds', []) if where != place else []
+        dump(play.scene(where, light, scenery + worn, fx), P / f'scenes/{r:02d}.json')
         for b, a, z in spans:   # a tall picture holds two abreast: a crowd stands in two rows
             xs = [play.actors[w].where(z - 0.1)[0] for w in b['who'] if w in play.actors]
             if len(xs) > 2 and max(xs) - min(xs) > 2.6 and b.get('shot') in ('finale', 'two', 'triumph', 'orbit'): print(f"NOTE beat {b['n']}: {len(xs)} people stand {max(xs) - min(xs):.1f} m wide and will look tiny; keep it under 2.4 m, some behind the others")
         filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', 'part': b['part'], **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
         visited.add(place); last_beat = None
         for x in filmed:
-            for k in x['camera']['keys'] if place in ROOMS else []:   # indoors a wide picture is mostly ceiling: come closer and look down a little
-                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='whole_body', rise=max(k.get('rise', 0), 1.1 if len(k.get('include', [])) > 1 else 0.45))
+            show = WHERE.get(place, {}).get('show')
+            if show and x['style'] == 'establish' and x['from'] == 0:   # the one picture that says where we are, creeping in
+                near = lambda f: [r2(p + (q - p) * f) for p, q in zip(*show)]
+                x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': x['who']}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': x['who']}]}
+            tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more
+            for k in x['camera']['keys'] if place in ROOMS else []:   # in a low room a far picture is mostly ceiling: come nearer and look down a little
+                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them
@@ -162,7 +168,7 @@ def main(story_path, engine, voices):
     json.dump({'voice_seconds': round(offset, 3), 'words': sorted(words, key=lambda w: w[1]), 'measured': bool(voices)}, open(P / 'words.json', 'w'))
     for sc in s['scenes'].values():
         src = LIB / 'places' / f"{sc['place']}.json"
-        if src.exists(): shutil.copy(src, P / 'places')
+        if src.exists(): dump({k: v for k, v in load(src).items() if k != 'builds'}, P / 'places' / src.name)
     dump({'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': 0.3, 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots}, P / 'short.json')
     dump({'cuts': cuts, 'slow': slow}, P / 'edit.json'); dump(board, P / 'storyboard.json'); shutil.copy(story_path, P / 'story.json')
     md = [f"# {s['title']}", s.get('logline', ''), ''] + [f"- **{k}:** {s[k]}" for k in ('genre', 'want', 'obstacle', 'stakes', 'twist', 'payoff') if s.get(k)] + ['', '## People', ''] + [f"- **{w}**: wants {c.get('want', '?')}; {c.get('trait', '?')}" + (f"; to the others: {c['ties']}" if c.get('ties') else '') for w, c in s['cast'].items()] + ['', '## Screenplay']

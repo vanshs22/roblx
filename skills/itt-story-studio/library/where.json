@@ -1,0 +1,24 @@
+{
+ "_about": "What every place is, who belongs there, and the one picture that shows it. world: people and places of one story share a world. home: looks that live or work there and need no reason. public: anybody may be there. show = [from, look] of the first picture (x, height, z in metres). Anybody else needs a scene \"how\": why and how they came.",
+ "worlds": {"castle": ["king", "knight"], "today": ["teacher", "inventor", "shopkeeper"], "any": ["hero_boy", "hero_girl", "small_kid", "rival", "best_friend", "grandpa", "grandma"]},
+ "places": {
+  "throne_room": {"world": "castle", "home": ["king", "knight"], "public": false, "for": "the king receives, judges, thanks", "show": [[1.1, 2.4, 9.2], [-0.1, 1.9, -3]]},
+  "castle_gate": {"world": "castle", "home": ["knight"], "public": true, "for": "somebody is let in or turned away", "show": [[-2.6, 1.9, 10.5], [0, 3.1, -4]]},
+  "cottage": {"world": "castle", "home": ["any"], "public": false, "for": "a poor home: a wish, a goodbye, a gift", "show": [[0.9, 2.0, 6.0], [-0.1, 1.2, -1.5]]},
+  "keep": {"world": "castle", "home": ["knight"], "public": true, "for": "the meadow road, a long way from the castle: travel, meeting strangers", "show": [[0.8, 2.4, 11], [0, 3.2, -10]]},
+  "market": {"world": "castle", "home": ["shopkeeper"], "public": true, "for": "buying, stealing, crowds"},
+  "deepwood": {"world": "any", "home": [], "public": true, "for": "danger, getting lost, a secret"},
+  "high_street": {"world": "today", "home": ["shopkeeper"], "public": true, "for": "today's town: shops, chance meetings"},
+  "street": {"world": "today", "home": ["any"], "public": true, "for": "outside home"},
+  "living_room": {"world": "today", "home": ["any"], "public": false, "for": "family"},
+  "bedroom": {"world": "today", "home": ["any"], "public": false, "for": "alone with a thought"},
+  "bathroom": {"world": "today", "home": ["any"], "public": false, "for": "comedy, hiding"},
+  "room": {"world": "today", "home": ["any"], "public": false, "for": "a plain room"},
+  "classroom": {"world": "today", "home": ["teacher", "hero_boy", "hero_girl", "small_kid", "rival", "best_friend"], "public": false, "for": "being seen by everybody"},
+  "schoolyard": {"world": "today", "home": ["teacher", "hero_boy", "hero_girl", "small_kid", "rival", "best_friend"], "public": false, "for": "friends, rivals, games"},
+  "shop_inside": {"world": "today", "home": ["shopkeeper"], "public": true, "for": "wanting something, paying, giving"},
+  "park": {"world": "today", "home": ["any"], "public": true, "for": "play, a talk on a bench"},
+  "beach": {"world": "any", "home": ["any"], "public": true, "for": "holiday, finding something"},
+  "old_town": {"world": "castle", "home": ["shopkeeper"], "public": true, "for": "streets of long ago"}
+ }
+}

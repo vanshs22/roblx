@@ -1,0 +1,100 @@
+{
+ "about": "the castle keep seen through the gate, far away",
+ "parts": [
+  {
+   "name": "body",
+   "size": [
+    12,
+    9,
+    4
+   ],
+   "at": [
+    0,
+    4.5,
+    0
+   ],
+   "colour": "#c2baac",
+   "look": "stone"
+  },
+  {
+   "name": "tower",
+   "size": [
+    3,
+    13,
+    3
+   ],
+   "at": [
+    5,
+    6.5,
+    0.6
+   ],
+   "colour": "#b8b0a2",
+   "look": "stone",
+   "shape": "cylinder",
+   "pair": true
+  },
+  {
+   "name": "roof",
+   "size": [
+    3.7,
+    4,
+    3.7
+   ],
+   "at": [
+    5,
+    15,
+    0.6
+   ],
+   "colour": "#8f3038",
+   "look": "plain",
+   "shape": "cone",
+   "pair": true
+  },
+  {
+   "name": "door",
+   "size": [
+    2,
+    3.4,
+    0.2
+   ],
+   "at": [
+    0,
+    1.7,
+    2.02
+   ],
+   "colour": "#5a3520",
+   "look": "wood"
+  },
+  {
+   "name": "win",
+   "size": [
+    0.8,
+    1.6,
+    0.15
+   ],
+   "at": [
+    2.4,
+    5.6,
+    2.02
+   ],
+   "colour": "#4a4660",
+   "look": "plain",
+   "pair": true
+  },
+  {
+   "name": "mid",
+   "size": [
+    0.8,
+    1.6,
+    0.15
+   ],
+   "at": [
+    0,
+    5.9,
+    2.02
+   ],
+   "colour": "#4a4660",
+   "look": "plain"
+  }
+ ]
+}

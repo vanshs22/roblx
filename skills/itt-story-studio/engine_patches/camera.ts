@@ -10,6 +10,7 @@ const FRAMINGS: Record<string, Framing> = {
 	face: {span: 0.86, below: 0.03, fov: 24},
 	chest_up: {span: 1.32, below: 0.17, fov: 26},
 	waist_up: {span: 1.9, below: 0.36, fov: 28},
+	knees_up: {span: 2.35, below: 0.5, fov: 29},
 	whole_body: {span: 2.9, below: 0.64, fov: 30},
 	wide: {span: 5, below: 0.5, fov: 34},
 	far: {span: 10, below: 0.2, fov: 38},
@@ -22,7 +23,7 @@ type View = {t: number; at: Vector3; look: Vector3; fov: number; tilt: number; f
 
 const SHAPE = 9 / 16;
 const EDGE = {side: 0.9, top: 0.9, bottom: -0.94};
-const THING_ROOM: Record<string, number> = {face: 1, chest_up: 1.35, waist_up: 1.9, whole_body: 2.8, wide: 4.5, far: 8};
+const THING_ROOM: Record<string, number> = {face: 1, chest_up: 1.35, waist_up: 1.9, knees_up: 2.3, whole_body: 2.8, wide: 4.5, far: 8};
 
 const boundsOf = (world: World, name: string, t: number) => {
 	const actor = world.actors.get(name);
@@ -121,7 +122,7 @@ const widenFor = (world: World, names: string[], t: number, at: Vector3, look: V
 	fallBack();
 };
 
-const BUILD_ROOM: Record<string, number> = {face: 0.5, chest_up: 0.6, waist_up: 0.8, whole_body: 1.15, wide: 1.9, far: 3.5};
+const BUILD_ROOM: Record<string, number> = {face: 0.5, chest_up: 0.6, waist_up: 0.8, knees_up: 1, whole_body: 1.15, wide: 1.9, far: 3.5};
 const HEAD_ROOM: Record<string, number> = {face: 1.2, chest_up: 1.9};
 const SHOWS_ALL = ['whole_body', 'wide', 'far'];
 

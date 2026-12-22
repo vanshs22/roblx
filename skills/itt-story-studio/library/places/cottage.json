@@ -1,0 +1,166 @@
+{
+ "about": "One room of a poor family in the castle world: hearth at the back, table on the right, bed on the left. Figures stand between x -1.6 and x 1.5, z -1.3 to z 1.8.",
+ "ambience": "room",
+ "indoors": true,
+ "ceiling": 3.3,
+ "ground": [
+  {
+   "surface": "boards",
+   "size": [
+    14,
+    14
+   ],
+   "at": [
+    0,
+    1
+   ],
+   "colour": "#8f6238"
+  }
+ ],
+ "things": [
+  {
+   "thing": "wall",
+   "at": [
+    0,
+    -3
+   ],
+   "size": [
+    14,
+    3.4,
+    0.15
+   ],
+   "colour": "#e6d3a8",
+   "text": "plaster",
+   "trim": "#7a4a28"
+  },
+  {
+   "thing": "wall",
+   "at": [
+    -3.7,
+    1
+   ],
+   "turn": 90,
+   "size": [
+    14,
+    3.4,
+    0.15
+   ],
+   "colour": "#dcc697",
+   "text": "plaster",
+   "trim": "#7a4a28"
+  },
+  {
+   "thing": "wall",
+   "at": [
+    3.7,
+    1
+   ],
+   "turn": -90,
+   "size": [
+    14,
+    3.4,
+    0.15
+   ],
+   "colour": "#dcc697",
+   "text": "plaster",
+   "trim": "#7a4a28"
+  },
+  {
+   "thing": "fireplace",
+   "at": [
+    0.2,
+    -2.75
+   ]
+  },
+  {
+   "thing": "view_window",
+   "at": [
+    -1.9,
+    1.7,
+    -2.98
+   ],
+   "text": "#7a5a34"
+  },
+  {
+   "thing": "table",
+   "at": [
+    2.6,
+    -0.9
+   ],
+   "size": [
+    1.1,
+    0.7,
+    0.8
+   ]
+  },
+  {
+   "thing": "bread",
+   "at": [
+    2.5,
+    0.7,
+    -0.9
+   ]
+  },
+  {
+   "thing": "cup",
+   "at": [
+    2.9,
+    0.7,
+    -0.7
+   ]
+  },
+  {
+   "thing": "bed",
+   "at": [
+    -2.8,
+    -1.4
+   ],
+   "colour": "#8a3f3a"
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    3.0,
+    -2.4
+   ],
+   "scale": 0.85
+  },
+  {
+   "thing": "sack",
+   "at": [
+    2.2,
+    -2.5
+   ]
+  },
+  {
+   "thing": "rug",
+   "at": [
+    0,
+    0.1
+   ],
+   "size": [
+    2.6,
+    0,
+    1.9
+   ],
+   "colour": "#7d8a54"
+  },
+  {
+   "thing": "lantern",
+   "at": [
+    2.35,
+    0.7,
+    -1.15
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "beams",
+   "at": [
+    0,
+    -2.9
+   ]
+  }
+ ]
+}

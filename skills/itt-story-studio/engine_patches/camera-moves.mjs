@@ -1,7 +1,7 @@
 const COMMON = ['move', 'on', 'include', 'framing', 'side', 'rise', 'slide', 'fov', 'tilt', 'focus', 'sway', 'blur'];
 const KEY = ['at', 'from', 'look', 'on', 'include', 'framing', 'side', 'yaw', 'rise', 'slide', 'fov', 'focus', 'tilt'];
 
-const spanOf = (framing) => ['face', 'chest_up', 'waist_up', 'whole_body', 'wide', 'far'].indexOf(framing);
+const spanOf = (framing) => ['face', 'chest_up', 'waist_up', 'knees_up', 'whole_body', 'wide', 'far'].indexOf(framing);
 
 const MOVES = {
 	push_in: {extra: ['to'], keys: (c, end) => [{t: 0, ...c.base, framing: c.framing ?? 'waist_up'}, {t: end, ...c.base, framing: c.to ?? 'chest_up'}]},

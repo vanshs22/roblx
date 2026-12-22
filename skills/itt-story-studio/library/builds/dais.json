@@ -1,0 +1,95 @@
+{
+ "about": "two broad stone steps with a red runner, for a throne",
+ "parts": [
+  {
+   "name": "step1",
+   "size": [
+    4.6,
+    0.16,
+    2.9
+   ],
+   "at": [
+    0,
+    0.08,
+    0.15
+   ],
+   "colour": "#978f86",
+   "look": "stone"
+  },
+  {
+   "name": "step2",
+   "size": [
+    3.7,
+    0.16,
+    2.2
+   ],
+   "at": [
+    0,
+    0.24,
+    0
+   ],
+   "colour": "#b3aca0",
+   "look": "stone"
+  },
+  {
+   "name": "edge1",
+   "size": [
+    4.62,
+    0.04,
+    0.05
+   ],
+   "at": [
+    0,
+    0.15,
+    1.6
+   ],
+   "colour": "#e0ac2c",
+   "look": "metal"
+  },
+  {
+   "name": "edge2",
+   "size": [
+    3.72,
+    0.04,
+    0.05
+   ],
+   "at": [
+    0,
+    0.31,
+    1.1
+   ],
+   "colour": "#e0ac2c",
+   "look": "metal"
+  },
+  {
+   "name": "runner1",
+   "size": [
+    1.5,
+    0.03,
+    0.55
+   ],
+   "at": [
+    0,
+    0.17,
+    1.35
+   ],
+   "colour": "#b3242e",
+   "look": "cloth"
+  },
+  {
+   "name": "runner2",
+   "size": [
+    1.5,
+    0.03,
+    2.15
+   ],
+   "at": [
+    0,
+    0.33,
+    0
+   ],
+   "colour": "#b3242e",
+   "look": "cloth"
+  }
+ ]
+}

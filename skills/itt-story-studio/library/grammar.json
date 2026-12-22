@@ -12,7 +12,7 @@
  "intro": {
   "why": "meet someone: whole outfit, then face",
   "a": "whole_body",
-  "b": "waist_up",
+  "b": "knees_up",
   "side": -16,
   "rise": 0,
   "min": 1.8,
@@ -20,8 +20,8 @@
  },
  "talk": {
   "why": "a line is spoken",
-  "a": "waist_up",
-  "b": "chest_up",
+  "a": "knees_up",
+  "b": "waist_up",
   "side": 14,
   "rise": 0,
   "min": 1.4,
@@ -29,8 +29,8 @@
  },
  "reverse": {
   "why": "the listener answers (shot/reverse-shot)",
-  "a": "waist_up",
-  "b": "chest_up",
+  "a": "knees_up",
+  "b": "waist_up",
   "side": -14,
   "rise": 0,
   "min": 1.4,
@@ -38,7 +38,7 @@
  },
  "react": {
   "why": "a feeling lands: snap zoom on the face",
-  "a": "waist_up",
+  "a": "knees_up",
   "b": "chest_up",
   "snap": true,
   "side": 0,
@@ -48,8 +48,8 @@
  },
  "tension": {
   "why": "something is about to happen: slow creep, low lens",
-  "a": "waist_up",
-  "b": "chest_up",
+  "a": "knees_up",
+  "b": "waist_up",
   "side": 10,
   "rise": -0.3,
   "min": 2.0,
@@ -86,7 +86,7 @@
  "power": {
   "why": "someone is strong or frightening: look up at them",
   "a": "whole_body",
-  "b": "waist_up",
+  "b": "knees_up",
   "side": 12,
   "rise": -0.7,
   "min": 1.6,
@@ -103,7 +103,7 @@
  },
  "reveal": {
   "why": "the secret: start close, open up",
-  "a": "chest_up",
+  "a": "waist_up",
   "b": "whole_body",
   "side": -16,
   "rise": 0,
@@ -169,8 +169,8 @@
  },
  "unease": {
   "why": "something is wrong: the world leans",
-  "a": "waist_up",
-  "b": "chest_up",
+  "a": "knees_up",
+  "b": "waist_up",
   "side": 8,
   "rise": -0.2,
   "min": 1.6,
@@ -192,7 +192,7 @@
  "orbit": {
   "why": "the world turns round a decision or a triumph",
   "a": "whole_body",
-  "b": "waist_up",
+  "b": "knees_up",
   "side": -24,
   "to_side": 24,
   "rise": 0,
@@ -202,8 +202,8 @@
  },
  "rack": {
   "why": "attention passes from one to the other without a cut",
-  "a": "waist_up",
-  "b": "waist_up",
+  "a": "knees_up",
+  "b": "knees_up",
   "side": 0,
   "rise": 0,
   "min": 1.8,
@@ -233,7 +233,7 @@
  "high": {
   "why": "look down on somebody who is losing",
   "a": "whole_body",
-  "b": "waist_up",
+  "b": "knees_up",
   "side": -12,
   "rise": 1.1,
   "min": 1.4,

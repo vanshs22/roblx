@@ -1,0 +1,85 @@
+{
+ "about": "round stone column with a gold ring, 5.2 m",
+ "parts": [
+  {
+   "name": "base",
+   "size": [
+    1.0,
+    0.35,
+    1.0
+   ],
+   "at": [
+    0,
+    0.17,
+    0
+   ],
+   "colour": "#978f86",
+   "look": "stone",
+   "round": 0.1
+  },
+  {
+   "name": "ring0",
+   "size": [
+    0.86,
+    0.14,
+    0.86
+   ],
+   "at": [
+    0,
+    0.42,
+    0
+   ],
+   "colour": "#e0ac2c",
+   "look": "metal",
+   "shape": "cylinder"
+  },
+  {
+   "name": "shaft",
+   "size": [
+    0.72,
+    4.1,
+    0.72
+   ],
+   "at": [
+    0,
+    2.5,
+    0
+   ],
+   "colour": "#b3aca0",
+   "look": "stone",
+   "shape": "cylinder"
+  },
+  {
+   "name": "ring1",
+   "size": [
+    0.86,
+    0.14,
+    0.86
+   ],
+   "at": [
+    0,
+    4.5,
+    0
+   ],
+   "colour": "#e0ac2c",
+   "look": "metal",
+   "shape": "cylinder"
+  },
+  {
+   "name": "head",
+   "size": [
+    1.05,
+    0.5,
+    1.05
+   ],
+   "at": [
+    0,
+    4.85,
+    0
+   ],
+   "colour": "#978f86",
+   "look": "stone",
+   "round": 0.15
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "about": "tall arched window of coloured glass. origin = floor under it, faces +z",
+ "parts": [
+  {
+   "name": "frame",
+   "size": [
+    1.5,
+    2.6,
+    0.12
+   ],
+   "at": [
+    0,
+    2.9,
+    0.02
+   ],
+   "colour": "#978f86",
+   "look": "stone"
+  },
+  {
+   "name": "arch",
+   "size": [
+    1.5,
+    1.5,
+    0.12
+   ],
+   "at": [
+    0,
+    4.0,
+    0.02
+   ],
+   "colour": "#978f86",
+   "look": "stone",
+   "shape": "ball"
+  },
+  {
+   "name": "sky",
+   "size": [
+    1.2,
+    2.3,
+    0.1
+   ],
+   "at": [
+    0,
+    2.9,
+    0.06
+   ],
+   "colour": "#7fc4f2",
+   "look": "glow"
+  },
+  {
+   "name": "top",
+   "size": [
+    1.2,
+    1.2,
+    0.11
+   ],
+   "at": [
+    0,
+    3.98,
+    0.06
+   ],
+   "colour": "#ffd76a",
+   "look": "glow",
+   "shape": "ball"
+  },
+  {
+   "name": "red",
+   "size": [
+    0.36,
+    0.8,
+    0.03
+   ],
+   "at": [
+    0.36,
+    3.1,
+    0.12
+   ],
+   "colour": "#e2505a",
+   "look": "glow",
+   "pair": true
+  },
+  {
+   "name": "green",
+   "size": [
+    0.36,
+    0.6,
+    0.03
+   ],
+   "at": [
+    0.36,
+    2.2,
+    0.12
+   ],
+   "colour": "#63c178",
+   "look": "glow",
+   "pair": true
+  },
+  {
+   "name": "bar_v",
+   "size": [
+    0.06,
+    2.8,
+    0.05
+   ],
+   "at": [
+    0,
+    3.1,
+    0.14
+   ],
+   "colour": "#3f434c",
+   "look": "metal"
+  },
+  {
+   "name": "bar_h1",
+   "size": [
+    1.2,
+    0.06,
+    0.05
+   ],
+   "at": [
+    0,
+    2.6,
+    0.14
+   ],
+   "colour": "#3f434c",
+   "look": "metal"
+  },
+  {
+   "name": "bar_h2",
+   "size": [
+    1.2,
+    0.06,
+    0.05
+   ],
+   "at": [
+    0,
+    3.6,
+    0.14
+   ],
+   "colour": "#3f434c",
+   "look": "metal"
+  }
+ ]
+}
