@@ -31,12 +31,15 @@ def save(a, path):
 def group(b, where, scale):
     """The last picture shows everybody: two in front side by side, children at their edge, tall ones behind. Only where the writer gave no "at"."""
     if b.get('shot') != 'finale' or len(b['who']) < 3 or b.get('at') or any(o.endswith(' in') for _, o in orders(b)): return
+    at = [where(w) for w in b['who']]; xs = [p[0] for p in at]
+    if max(xs) - min(xs) < 2.7 and all(abs(p[0] - q[0]) > 0.7 and gap_of(p, q) > 1.3 for i, p in enumerate(at) for q in at[i + 1:]) and max(p[1] for p in at) - min(p[1] for p in at) < 1.6: return   # everybody can be seen already: nobody walks for the picture's sake
     first, other = next(((w, x) for w, o in sorted(orders(b), key=lambda o: not o[1].startswith('give')) for x in o.split()[1:] if x in b['who'] and x != w), (b['on'], next(w for w in b['who'] if w != b['on'])))   # who gives and who gets stand in front
     p, q = where(first), where(other); x, z = max(-0.7, min(0.7, (p[0] + q[0]) / 2)), (p[1] + q[1]) / 2; side = 1 if p[0] > q[0] else -1
-    b['at'] = {first: [r2(x + side * 0.55), r2(z)], other: [r2(x - side * 0.55), r2(z)]}
+    b['at'] = {first: [r2(x + side * 0.65), r2(z)], other: [r2(x - side * 0.65), r2(z)]}
     rest = [w for w in b['who'] if w not in b['at']]; small = [w for w in rest if scale[w] < 0.9]; tall = [w for w in rest if w not in small]; s = -1 if small and where(small[0])[0] < x else 1
-    for i, w in enumerate(small): b['at'][w] = [r2(x + s * (-1) ** i * (1.2 + 0.4 * (i // 2))), r2(z + 0.5)]
-    for i, w in enumerate(tall): b['at'][w] = [r2(x + [-s * 1.35, 0, s * 1.35][i % 3]), r2(z - [0.55, 1.4, 0.55][i % 3])]
+    for i, w in enumerate(small): b['at'][w] = [r2(x + s * (-1) ** i * (1.5 + 0.4 * (i // 2))), r2(z + 0.75)]
+    free = [(x - s * 1.2, z - 1.3), (x, z - 1.7), (x + s * 1.2, z - 1.3)]   # in the gaps of the front row: deep, not wide
+    for w in tall: spot = min(free, key=lambda p: gap_of(p, where(w))); free.remove(spot) if len(free) > 1 else None; b['at'][w] = [r2(spot[0]), r2(spot[1])]   # the nearest place, not across the picture
 
 
 def stretches(beats):
@@ -72,13 +75,15 @@ def main(story_path, engine, voices):
     words, spoken, shots, cuts, slow, board, log, sounds_at = [], [], [], [], [], [], [], []
     heat = tension(s)
     for r, run in enumerate(stretches(beats), 1):
-        scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory); play.room = scene['place'] in ROOMS
+        scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory); play.furniture = load(LIB / 'furniture.json').get(scene['place'], []); play.room = scene['place'] in ROOMS
         everyone = list(dict.fromkeys(w for b in run for w in b['who'])); first = {w: next(b for b in run if w in b['who']) for w in everyone}; arriving = {}
         group(run[0], lambda w: home['at'].get(w) or scene.get('spots', {}).get(w) or (0, 0), scale)
         for w in everyone:   # where each one is when the lights go up
             spot = first[w].get('at', {}).get(w) or home['at'].get(w) or scene.get('spots', {}).get(w) or next(p for p in SLOTS if all(gap_of(p, a.at) > 0.8 for a in play.actors.values()))
             enters = next((a for x, a in orders(first[w]) if x == w), ''); come = re.match(r'(walk|run|sprint) in$', enters)
             if come: arriving[w] = (tuple(spot), come[1]); spot = (spot[0] + (2.6 if spot[0] >= 0 else -2.6), spot[1] - 0.7) if play.room else (spot[0] * 1.5 + (0.9 if spot[0] >= 0 else -0.9), spot[1] - 2.2)
+            for a in play.actors.values():   # arms need room: 1.5 m from middle to middle
+                if gap_of(a.at, spot) < 1.5 and abs(a.at[1] - spot[1]) < 0.9: spot = (r2(a.at[0] + math.copysign(1.5, spot[0] - a.at[0])), spot[1])
             play.enter(w, spot, first[w].get('turn', {}).get(w, max(-28, min(28, home['facing'].get(w, 28 if spot[0] < -0.3 else -28 if spot[0] > 0.3 else 0)))))
         for p, w in {p: w for b in run[:1] for p, w in (b.get('prop') or {}).items()}.items():
             memory['holds'].pop(p, None); home['lying'].pop(p, None)
@@ -96,10 +101,14 @@ def main(story_path, engine, voices):
             for w, m in b.get('pose', {}).items(): play.act(w, m, [], t0)
             if b is not run[0] and all(w in play.actors for w in b['who']): group(b, lambda w: play.actors[w].at, scale)
             for w, xy in b.get('at', {}).items():
-                if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.actors[w].free = play.go(play.actors[w], max(t0 - (1.2 if b.get('shot') == 'finale' else 0), play.actors[w].free), tuple(xy), 'walk', 'there')
+                if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.actors[w].free = play.go(play.actors[w], max(t0 - (0.3 if b.get('shot') == 'finale' else 0), play.actors[w].free), tuple(xy), 'walk', 'there')
             if b.get('shot') == 'pov':   # whoever is looked at looks back
                 seen = play.actors[b['on']]; eyes = next((play.actors[w] for w in b['who'] if w != b['on']), None)
                 if eyes: play.face(seen, max(seen.free, t0 - 0.45, 0.02), bearing(seen.at, eyes.at))
+            if b.get('shot') == 'finale':   # who only watches turns to the lens at once
+                for w in b['who']:
+                    a = play.actors[w]
+                    if abs(a.facing) > 50 and not a.down and not any('give' in o and w in (x, *o.split()) for x, o in orders(b)): a.free = play.face(a, max(a.free, t0), math.copysign(32, a.facing))
             talk = lines(b); length = sum(len(takes[k][1]) / RATE + 0.14 for k in takes if k[0] == b['n']); quiet = style.get('slow') or b.get('after_line')
             begin = t0 + (0.12 if b.get('action_first') or not quiet else length + 0.2)
             def perform(at):
@@ -124,6 +133,10 @@ def main(story_path, engine, voices):
                     say_at += d + (0.14 if k != parts[-1] else 0.24)
                 if who not in play.actors: play.speech.append({'who': who, 'from': r2(begun), 'to': r2(say_at - 0.24), 'text': text, 'on': None})
             if quiet and not b.get('action_first'): done = perform(max(begin, say_at))
+            if b.get('shot') == 'finale':   # the last picture is of faces
+                for w in b['who']:
+                    a = play.actors[w]
+                    if abs(a.facing) > 50 and not a.down: a.free = play.face(a, max(a.free, done) + 0.1, math.copysign(36, a.facing))
             mine = play.acts[before:]
             for a in mine: a['beat'] = b['n']
             for w, f in feel.items():   # a feeling changes when its cause reaches that person, never before

@@ -119,6 +119,7 @@ def clear_view(play, who, wanted, t0, t1, y0, y1, away=3.2):
             for o in rest:
                 q = o.where(t); f = math.radians(o.turned(t)); spots = [q, (q[0] + 0.5 * math.sin(f), q[1] + 0.5 * math.cos(f))] if o.name in full else [q]
                 bad += any(blocks(p, s, y, away) for s in spots)
+            bad += any(blocks(p, f, y, away) for f in play.furniture)
         return bad
     face = a.turned((t0 + t1) / 2)   # a clear view of the back of a head is no view
     add = min((s * k for k in range(0, 61, 6) for s in (1, -1) if abs(y0 + s * k) <= 70), key=lambda k: (crowded(k) + 9 * (abs((y0 + k - face + 180) % 360 - 180) > 62), abs(k)))
@@ -162,7 +163,7 @@ def lens(play, m, t0, t1, scene_first):
     if style in ('orbit', 'triumph'): mid = clamp(facing * 0.7, -60, 60); y0, y1 = mid * (0.3 if b else 1) + g['side'], mid * (0.3 if b else 1) + g['to_side']   # round the face, not round the spot; two together from the front
     if act.get('verb') == 'give' and b and style == 'action': y0, y1 = math.copysign(8, y0), math.copysign(5, y0)   # two who stand opposite: from the middle, or one shows a back
     crowd = style == 'finale' and len(m.get('others') or []) > 2
-    if crowd: y0, y1 = 9, 4   # they are set out for the lens
+    if crowd: y0, y1 = (9, 4) if abs(facing) < 60 and abs(a.turned((t0 + t1) / 2)) < 60 else (math.copysign(20, a.turned((t0 + t1) / 2)),) * 2   # they are set out for the lens; who gives is seen from the side the face is on
     if b and not crowd and apart < 5 and not thing and (kind in ('action', 'open', 'point') or style in ('two', 'finale', 'establish', 'impact', 'action')) and style not in ('orbit', 'triumph', 'ots', 'pov'):   # one of them must not stand in front of the other: walk round until both are seen
         way = bearing(a.where(t1), b.where(t1)); off = (way - y1 + 90) % 180 - 90   # 0 = in one line with the lens
         if abs(off) < APART: turn = min((off + APART, off - APART), key=lambda v: (abs(clamp(y1 + v, -66, 66) - y1 - v), abs(v))); y0, y1 = clamp(y0 + turn, -66, 66), clamp(y1 + turn, -66, 66)
@@ -187,6 +188,20 @@ def lens(play, m, t0, t1, scene_first):
             A = B = 'whole_body'; inc = [hidden, *[x for x in inc if x != hidden]]; h = play.actors[hidden]; m0 = (t0 + t1) / 2; way = bearing(a.where(m0), h.where(m0)); y0, y1 = min(((way + 90 + 180) % 360 - 180, (way - 90 + 180) % 360 - 180), key=abs), 0; y0 = y1 = clamp(y0, -66, 66)
     if (kind in ('talk', 'react', 'closer') and SIZE.index(B) < 4 or kind == 'action' and not b) and not thing and not moving_away(play, owner, t0, t1):   # who speaks or feels shows a face, not a back
         look = a.turned((t0 + t1) / 2); y0, y1 = (clamp(look + clamp((y - look + 180) % 360 - 180, -32, 32), -78, 78) for y in (y0, y1))
+    def faced(y0, y1, most=52):   # the one the picture is about never shows the back of the head
+        m0 = (t0 + t1) / 2; look = a.turned(m0); ways = [a.turned(t0 + long * k) for k in (0.1, 0.35, 0.65, 0.9)]
+        if max(ways) - min(ways) < 110: look = max(ways, key=abs)
+        seen = next((m['target'] for m in reversed(a.moves) if m['move'] == 'look' and t0 - 2 < m['at'] < t1), None); going = any(x['who'] == owner and x['verb'] in SPEED and x['from'] < t1 and x['to'] > t0 for x in play.acts)
+        to = play.actors.get(seen) or (None if going else b)   # whom the head is turned to
+        if to and to is not a: look += clamp((bearing(a.where(m0), to.where(m0)) - look + 180) % 360 - 180, -42, 42)   # the head turns further than the body
+        far = 6 if SIZE.index(B) > 3 else 3.6; times = [t0 + long * k for k in (0.05, 0.28, 0.5, 0.72, 0.95)]; rest = [o for o in play.actors.values() if o is not a]
+        def price(y):   # everything that can spoil the view is weighed together, or one rule undoes the other
+            r = math.radians(y); hid = sum(any(blocks(a.where(t), o.where(t), r, far) for o in rest) for t in times); chairs = sum(any(blocks(a.where(t), f, r, far) for f in play.furniture) for t in times)
+            return 1.5 * hid + 1.2 * chairs + max(0, abs((y - look + 180) % 360 - 180) - most) / 12
+        d = min((s * k for k in range(0, 161, 4) for s in (1, -1) if abs(y0 + s * k) <= 80 and abs(y1 + s * k) <= 80), key=lambda d: (price(y0 + d) + price(y1 + d)) / 2 + abs(d) / 60, default=0); y0 += d; y1 += d
+        return [y0, y1]
+    if crowd and play.furniture: look = y0; y0, y1 = (min((y for y in range(-40, 41, 5)), key=lambda y: (sum(any(blocks(play.actors[w].where(t1), f, math.radians(y), 6) for f in play.furniture) for w in play.actors), abs(y - look))),) * 2
+    if not thing and not crowd and style not in ('establish', 'orbit', 'triumph') and act.get('verb') not in ('punch', 'kick', 'push', 'hit', 'block', 'fall'): y0, y1 = faced(y0, y1)
     k0 = {'at': 0, **base, 'framing': A, 'yaw': r2(y0), 'rise': rise0, **tilt}; k1 = {'at': 'end', **base, 'framing': B, 'yaw': r2(y1), 'rise': rise1, **tilt}
     late = {x['who'] for x in play.acts if x['verb'] in SPEED and t0 - 0.3 < x['from'] and x['to'] < t1 and gap_of(play.actors[x['who']].where(x['from']), play.actors[x['who']].where(x['to'])) > 1.5} - {who}
     if late & set(inc): k0['include'] = [w for w in inc if w not in late]   # the picture opens up as they arrive, it does not wait for them
@@ -200,7 +215,7 @@ def lens(play, m, t0, t1, scene_first):
         load = [p for p in mine if play.carry_of(p) == 'drag']   # what somebody pulls is half of the picture
         for k in (k0, k1): k.pop('include', None); k.update({'include': load, 'framing': 'whole_body'} if load else {})
         lead = moving[0]
-        y0, y1, _ = clear_view(play, owner, [], t0, t1, y0, y1, 6.5); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
+        y0, y1, _ = clear_view(play, owner, [], t0, t1, y0, y1, 6.5); y0, y1 = faced(y0, y1); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
         return style, {'keys': [k0, k1], 'follow': who, **more}
     return style, {'keys': [k0, k1], **more}
 

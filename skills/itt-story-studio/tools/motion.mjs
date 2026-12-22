@@ -1,5 +1,5 @@
 // Motion check: runs the engine's own stage without a browser and measures the movement itself. Seconds, not minutes.
-// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|shake|close]   exit 0 clean, 3 faults
+// node motion.mjs <engine> <short folder> [--json out.json] [--break detach|slide|pop|cut|face|frame|shake|close|away|lens]   exit 0 clean, 3 faults
 import {createRequire} from 'node:module';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -9,7 +9,7 @@ import {spawn} from 'node:child_process';
 
 export const LIMITS = {pop: 0.085, slide: 0.12, grip: 0.05, seam: 0.06, frozen: 0.7, join: 0.16, sunk: 0.09, whirl: 15, shake: 3, inside: 0.06};
 
-const blank = () => new Proxy(function () {}, {get: (_, key) => (key === 'coordinateSystem' ? 2000 : key === Symbol.toPrimitive ? () => 1 : key === 'then' ? undefined : key === Symbol.iterator ? function* () {} : key === 'length' || key === 'width' ? 1 : blank()), apply: () => blank(), construct: () => blank(), set: () => true});
+export const blank = () => new Proxy(function () {}, {get: (_, key) => (key === 'coordinateSystem' ? 2000 : key === Symbol.toPrimitive ? () => 1 : key === 'then' ? undefined : key === Symbol.iterator ? function* () {} : key === 'length' || key === 'width' ? 1 : blank()), apply: () => blank(), construct: () => blank(), set: () => true});
 const canvas = () => {
 	const pen = new Proxy({}, {get: (kept, key) => kept[key] ?? (key === 'canvas' ? canvas() : key === 'measureText' ? (text) => ({width: String(text).length * 10, actualBoundingBoxAscent: 8, actualBoundingBoxDescent: 2}) : key === 'getImageData' || key === 'createImageData' ? (...a) => ({data: new Uint8ClampedArray(4 * (a[2] ?? a[0]) * (a[3] ?? a[1])), width: a[2] ?? a[0], height: a[3] ?? a[1]}) : () => blank()), set: (kept, key, value) => ((kept[key] = value), true)});
 	return {width: 1, height: 1, style: {}, getContext: () => pen, addEventListener() {}, toDataURL: () => ''};
@@ -159,6 +159,21 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 				since ??= t;
 				if (t - since > 0.35) keep('block', who, since, `${other} stands between the lens and ${who}'s face for ${(t - since).toFixed(1)} s`, t - since);
 			}
+		}
+		// The engine's own rules for faces and bodies, before anything is drawn. Ten times a second. Sleeves may touch while two hold one thing. Who walks into the picture may show a back a little longer.
+		const turned = new Map();
+		for (let t = 0; t < long; t += 0.1) {
+			stage.pose(t);
+			for (const {who, front} of stage.measure(t, false)) {
+				const seen = (shot.must_see ?? []).some((each) => each.who === who && t >= each.from && t <= each.to);
+				if (!seen || (broken === 'away' ? -1 : front) >= 0.25) turned.delete(who);
+				else if (!turned.has(who)) turned.set(who, t);
+				else if (t - turned.get(who) > (broken !== 'away' && walkAt(world.actors.get(who), t).place.distanceTo(walkAt(world.actors.get(who), turned.get(who)).place) > 0.6 ? 2.5 : 1.2)) keep('away', who, turned.get(who), `the face of ${who} is turned away for ${(t - turned.get(who)).toFixed(1)} s while the camera is on them`, t - turned.get(who));
+				const {figure} = world.actors.get(who), eye = stage.camera.position, head = figure.head.getWorldPosition(new three.Vector3());
+				const near = Math.hypot(eye.x - head.x, eye.z - head.z) * (broken === 'lens' ? 0.1 : 1);
+				if (figure.root.visible && near < 0.75 && eye.y < head.y + 1) keep('lens', who, t, `${who} walks into the lens (${near.toFixed(2)} m)`, 1 - near);
+			}
+			for (const {who, other, parts, metres} of stage.measureCrossings()) if (other && metres > ([who, other].some((each) => world.actors.get(each).plan.moves.some((m) => (m.move === 'hand_over' || m.move === 'receive') && t > m.t - 0.4 && t < m.t + 1.8)) ? 0.2 : 0.1)) keep('through', `${who} ${other}`, t, `${who} and ${other} go ${Math.round(metres * 100)} cm through each other (${parts})`, metres);
 		}
 		// Whoever the camera is on must be in the picture.
 		let nearest = 0;

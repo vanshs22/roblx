@@ -13,12 +13,12 @@ STRONG = {'terror', 'shock', 'cry', 'joy', 'anger', 'fear', 'surprise'}
 SHOWS = {'happy': 'nod', 'joy': 'fist_pump', 'fear': 'recoil', 'terror': 'recoil', 'anger': 'fist_pump', 'shock': 'recoil', 'surprise': 'recoil', 'confused': 'shrug', 'mock': 'laugh', 'annoyed': 'shake_head',
          'worried': 'shift', 'suspicion': 'think', 'excited': 'clap', 'disappointed': 'shake_head', 'embarrassed': 'facepalm', 'confident': 'hands_on_hips', 'proud': 'hands_on_hips', 'cry': 'weep'}
 # verb: (seconds it takes, second at which its effect lands)
-TIMES = {'give': (1.7, 0.8), 'throw': (1.15, 0.46), 'drop': (0.8, 0.16), 'pick_up': (1.45, 0.55), 'put_down': (1.35, 0.55), 'punch': (0.85, 0.36), 'kick': (0.95, 0.4), 'push': (1.0, 0.42), 'block': (1.1, 0.25), 'dodge': (1.0, 0.3),
+TIMES = {'give': (1.85, 0.8), 'throw': (1.15, 0.46), 'drop': (0.8, 0.16), 'pick_up': (1.45, 0.55), 'put_down': (1.35, 0.55), 'punch': (0.85, 0.36), 'kick': (0.95, 0.4), 'push': (1.0, 0.42), 'block': (1.1, 0.25), 'dodge': (1.0, 0.3),
          'hit': (0.95, 0.05), 'fall': (1.7, 0.52), 'fall_front': (1.7, 0.5), 'get_up': (1.5, 0.9), 'jump': (1.2, 0.35), 'recoil': (1.0, 0.2), 'turn': (0.5, 0.25), 'look': (0.6, 0.2), 'point': (1.6, 0.35), 'wave': (1.5, 0.4), 'nod': (0.8, 0.2),
          'shake_head': (0.9, 0.2), 'shrug': (1.1, 0.3), 'think': (1.8, 0.4), 'facepalm': (1.4, 0.4), 'clap': (1.5, 0.3), 'beg': (1.6, 0.4), 'fist_pump': (1.0, 0.3), 'bow': (1.4, 0.4), 'hold_up': (1.8, 0.4), 'shift': (1.6, 0.5), 'shout': (1.3, 0.2), 'laugh': (1.8, 0.3), 'double_take': (1.5, 0.66)}
 STAY = {'crouch', 'cower', 'kneel', 'sit', 'cheer', 'dance', 'guard', 'arms_crossed', 'hands_on_hips', 'weep', 'sleep', 'lie_down'}   # they last until the next act
 ALIAS = {'duck': 'crouch', 'take_hit': 'hit', 'trip': 'fall', 'grab': 'pick_up', 'sit_down': 'sit', 'cry': 'weep', 'celebrate': 'cheer', 'stop': 'stand'}
-GAP = {'give': 1.02, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
+GAP = {'give': 1.2, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
 AWAY = {'left': (-2.4, 0), 'right': (2.4, 0), 'back': (0, -3), 'front': (0, 1.6), 'away_left': (-6, 1.2), 'away_right': (6, 1.2)}
 SPEED = {'walk': 1.35, 'run': 3.7, 'sprint': 5.2, 'sneak': 0.8}
 SLOTS = [(-0.75, 1.0), (0.75, 1.0), (0.0, -0.6), (-2.1, -0.4), (2.1, -0.4), (-1.4, -1.6), (1.4, -1.6)]
@@ -65,6 +65,7 @@ class Play:
         self.props, self.scales = props, scales   # name -> {'thing', 'scale'...}, name -> height factor
         self.actors, self.holder, self.lying, self.start_holder, self.start_lying = {}, {}, {}, {}, {}
         self.acts, self.events, self.speech, self.changes = [], [], [], []
+        self.furniture = []   # [x, z, half width, height] of what stands in this place
         self.room = False   # indoors there are walls
         self.memory = {} if carried is None else carried; self.worn = self.memory.setdefault('worn', {}); self.start_worn = {}
 
@@ -90,15 +91,27 @@ class Play:
     # ---- moving about
     def carry_of(self, p): return self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry'])
 
-    def go(self, a, t, to, how='walk', note=None):
+    def room_for(self, a, to, t, but=()):
+        """A place to stop where no arm goes through anybody: 1.5 m from everybody else."""
+        for _ in range(3):
+            for o in self.actors.values():
+                if o is a or o.name in but: continue
+                r = o.where(max(t, o.path[-1][1])); far = gap_of(r, to); need = 1.5 * max(0.85, (a.scale + o.scale) / 2)
+                if far < need: k = need / max(far, 0.05); to = (r[0] + (to[0] - r[0]) * k, r[1] + (to[1] - r[1]) * k) if far > 0.05 else (r[0] + math.copysign(need, a.at[0] - r[0]), r[1])
+        return to
+
+    def go(self, a, t, to, how='walk', note=None, meets=()):
+        to = self.room_for(a, to, t, meets)
         far = gap_of(a.at, to)
         if far < 0.12: return t
+        if far < 0.75 and how == 'walk' and swing(a.facing, bearing(a.at, to)) > 50:   # a step to make room is a side step: nobody turns their back for it
+            end = t + 0.45 + 0.5 * far; a.put(t, 'back_off', to=[r2(to[0]), r2(to[1])], facing=r2(a.facing), **{'for': r2(end - t)}); a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end)); return end + 0.08
         if swing(a.facing, bearing(a.at, to)) > 30: t = self.face(a, t, bearing(a.at, to)) + 0.06   # turn first, then set off
         bend = None   # nobody walks through anybody
         for o in self.actors.values():
             if o is a: continue
             p, q, r = a.at, to, o.where(t); u = ((r[0] - p[0]) * (q[0] - p[0]) + (r[1] - p[1]) * (q[1] - p[1])) / far ** 2; side = ((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) / far   # + = right of the way, seen from above
-            if 0.15 < u < 0.85 and abs(side) < 0.8 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (0.95 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
+            if 0.15 < u < 0.85 and abs(side) < 1.35 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (1.55 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
         pace = min(SPEED[how] * (0.4 + 0.6 * min(1, a.scale)), max(0.5, far / (0.95 if how in ('run', 'sprint') else 0.55))); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace), bend=bend)   # one small step is not a march
         a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / pace
         a.bends[len(a.path)] = bend or 0; a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
@@ -112,17 +125,20 @@ class Play:
 
     def free_side(self, a, b, u, gap):
         """Somebody else already stands there: take the other side, and if that is full too, stay further out."""
-        full = lambda u: any(gap_of((b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), o.at) < 0.75 for o in self.actors.values() if o not in (a, b))
+        full = lambda u: any(gap_of((b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), o.at) < 1.1 for o in self.actors.values() if o not in (a, b))
         return next((w for w in (u, (-u[0], u[1])) if not full(w)), u)
 
     def close_in(self, a, b, t, gap, how='walk', level=False):
         """Both must be in reach before hands meet: a walks up to b, on the side a is already on."""
-        gap *= (a.scale + b.scale) / 2; far = gap_of(a.at, b.at)
+        begun = t; gap *= (a.scale + b.scale) / 2 + 0.35 * abs(a.scale - b.scale); far = gap_of(a.at, b.at)
+        if level and b.at[1] < a.at[1] - 0.6 and not b.down and b.moves[-1]['move'] not in ('sit', 'kneel'):   # to go to somebody deep in the picture shows a back: they come forward and meet
+            k = max(b.free, t - 0.4); x = b.at[0] if gap - 0.2 < abs(b.at[0] - a.at[0]) < gap + 0.5 else a.at[0] + math.copysign(gap, b.at[0] - a.at[0])
+            to = next((p for p in ((x, b.at[1] + (a.at[1] - b.at[1]) * q) for q in (1, 0.75, 0.5, 0.25)) if all(gap_of(p, o.at) > 1.2 for o in self.actors.values() if o not in (a, b))), b.at); b.free = self.go(b, k, to, 'walk', a.name, (a.name,)); far = gap_of(a.at, b.at); t = max(t, b.free - 0.5)
         if far > gap + 0.1 or far < gap - 0.2 or abs(a.at[1] - b.at[1]) > (0.1 if level else 0.35) * far:   # also when one stands behind the other: hands do not meet through a back
             u = (math.copysign(1, a.at[0] - b.at[0]), 0) if level else beside(a.at, b.at)   # a gift goes straight across, or it passes over a shoulder
-            u = self.free_side(a, b, u, gap); t = self.go(a, t, (b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), how, b.name)
+            u = self.free_side(a, b, u, gap); t = self.go(a, t, (b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), how, b.name, (b.name,))
         out = lambda x, y: max(-86, min(86, bearing(x.at, y.at)))   # and both a little open towards it
-        return max(self.face(a, t, out(a, b)), self.face(b, max(t - 0.3, b.free, 0.05), out(b, a)))
+        return max(self.face(a, t, out(a, b)), self.face(b, max(min(begun, t - 0.3), b.free, 0.05), out(b, a)))
 
     # ---- one act; returns (seconds at which its effect lands, end)
     def act(self, who, verb, args, t, why=''):
@@ -132,9 +148,9 @@ class Play:
         start, target, thing = t, arg if other or arg in self.props else None, None
         if verb in SPEED:
             if arg == 'in': raise ValueError('"walk in" is how somebody enters: only as their first act of a scene')
-            if self.room and str(arg).startswith('away'): to = (AWAY[arg][0] * 0.35, a.at[1] + 5)   # out past the lens, where the door is, not into the wall
+            if self.room and str(arg).startswith('away'): to = min(((a.at[0] + side * math.copysign(3.4, AWAY[arg][0]), a.at[1] + dz) for side in (1, -1) for dz in (0.9, 0.2, 1.8)), key=lambda q: sum(any(gap_of((a.at[0] + (q[0] - a.at[0]) * k / 10, a.at[1] + (q[1] - a.at[1]) * k / 10), f) < f[2] + 0.4 for f in self.furniture) for k in range(1, 8)))   # not through the desks, out by the side they came in: not into the back wall, not into the lens
             elif arg in AWAY: to = (AWAY[arg][0], a.at[1] + AWAY[arg][1]) if AWAY[arg][0] else (a.at[0], a.at[1] + AWAY[arg][1])
-            elif other: u = self.free_side(a, other, beside(a.at, other.at), 1.15); to = (other.at[0] + u[0] * 1.15, other.at[1] + u[1] * 1.15)
+            elif other: u = self.free_side(a, other, beside(a.at, other.at), 1.5); to = (other.at[0] + u[0] * 1.5, other.at[1] + u[1] * 1.5)
             elif arg in self.props: s = self.spot_of(arg); far = max(gap_of(a.at, s), 0.01); to = tuple(s[i] + (a.at[i] - s[i]) / far * 0.9 for i in (0, 1))
             elif arg and re.match(r'^-?[\d.]+,-?[\d.]+$', arg): to = tuple(map(float, arg.split(',')))
             else: raise ValueError(f'{who} {verb}: say where to')
@@ -296,6 +312,7 @@ if __name__ == '__main__':
     give = next(x for x in p.acts if x['verb'] == 'give'); assert p.state(give['cue'] - 0.1)['props']['cup'] == 'a' and p.state(give['cue'] + 0.1)['props']['cup'] == 'b'
     assert next(x for x in p.acts if x['verb'] == 'fall')['from'] >= next(x for x in p.acts if x['verb'] == 'punch')['cue'] - 1e-6
     assert p.feel('b', 'cold', 3, 'x') is False and p.feel('b', 'shock', 3, 'hit') and p.changes[0]['because'] == 'hit'
+    o = Play({}, {'a': 1}); o.room = True; o.furniture = [[2, 1, 0.5, 1], [2, 0, 0.5, 1], [2, 2, 0.5, 1]]; o.enter('a', (0, 0.5), 0); o.act('a', 'run', ['away_right'], 0); assert o.actors['a'].at[0] < 0, 'ran through a desk'
     r = Play({}, {'a': 1, 'b': 1, 'c': 1}); r.enter('a', (3, 1), 0); r.enter('b', (0, 1), 0); r.enter('c', (1.1, 1), 0); r.act('a', 'walk', ['b'], 0); assert gap_of(r.actors['a'].at, r.actors['c'].at) > 0.75, 'two bodies in one place'
     q = Play({'pack': {'thing': 'backpack'}, 'box': {'thing': 'box'}}, {'a': 1}); q.enter('a', (0, 1), 0); q.own('pack', 'a'); q.act('a', 'equip', ['pack', 'back'], 0.2); assert q.state(2)['props']['pack'] == 'a'
     n = Play(q.props, q.scales, q.memory); n.enter('a', (0, 1), 0); n.own('pack', 'a'); n.own('box', 'a'); assert n.held_by('a') == ['box', 'pack'] and n.scene('x', 'noon')['things'][0]['worn'] == 'back'
