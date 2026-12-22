@@ -87,7 +87,7 @@ export const checkNames = (plan: Plan) => {
 			for (const {names} of crowd.faces) for (const face of names) known('face', face, `${where} crowd`, added);
 		}
 		for (const figure of shot.figures) {
-			for (const {move} of figure.moves) if (move !== 'receive') known('move', move, `${where} ${figure.who}`);
+			for (const {move} of figure.moves) if (move !== 'receive' && move !== 'catch') known('move', move, `${where} ${figure.who}`);
 			for (const {face} of figure.faces) known('face', face, `${where} ${figure.who}`, added);
 		}
 	}

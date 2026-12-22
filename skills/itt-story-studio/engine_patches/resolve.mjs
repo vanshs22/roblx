@@ -182,7 +182,8 @@ const readBuilds = (folder) => {
 	return out;
 };
 
-const THING = ['thing', 'name', 'at', 'turn', 'scale', 'colour', 'trim', 'text', 'size', 'held_by', 'hand', 'repeat', 'spins'];
+const THING = ['thing', 'name', 'at', 'turn', 'scale', 'colour', 'trim', 'text', 'size', 'held_by', 'hand', 'repeat', 'spins', 'weight', 'carry'];
+const CARRIES = ['hand', 'both', 'shoulder', 'under_arm', 'drag'];
 
 const spot3 = (at, where) => {
 	if (!Array.isArray(at) || at.length < 2 || at.length > 3 || at.some((v) => typeof v !== 'number')) fail(`${where}: "at" is [x, z] on the ground, or [x, height, z].`);
@@ -197,7 +198,9 @@ const readThings = (list, where) =>
 		const onPart = Boolean(entry.held_by) && String(entry.held_by).includes('.');
 		if (onPart && entry.at !== undefined) triple(entry.at, here, 'at');
 		const at = entry.held_by ? (onPart && entry.at ? entry.at : [0, 0, 0]) : spot3(entry.at, here);
-		const base = {thing: entry.thing, name: entry.name, at, turn: entry.turn ?? 0, scale: entry.scale ?? 1, colour: entry.colour, trim: entry.trim, text: entry.text, size: entry.size, spins: entry.spins};
+		const base = {thing: entry.thing, name: entry.name, at, turn: entry.turn ?? 0, scale: entry.scale ?? 1, colour: entry.colour, trim: entry.trim, text: entry.text, size: entry.size, spins: entry.spins, weight: entry.weight, carry: entry.carry};
+		if (entry.weight !== undefined && !(entry.weight >= 0 && entry.weight <= 1)) fail(`${here}: "weight" goes from 0 (a feather) to 1 (as much as one person can lift).`);
+		if (entry.carry && !CARRIES.includes(entry.carry)) fail(`${here}: "carry" is one of ${CARRIES.join(', ')}.`);
 		if (entry.held_by) {
 			if (!entry.name) fail(`${here}: a held thing needs a "name".`);
 			return [{...base, held: {who: entry.held_by, hand: entry.hand ?? 'right'}}];
@@ -269,7 +272,7 @@ const clockFor = (words, shot) => {
 	};
 };
 
-const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high'];
+const MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'thing', 'hand', 'who', 'seat', 'height', 'rope', 'along', 'high', 'flight'];
 
 const PART_HINT = 'or a part of one after a dot, such as "giant.hand"';
 
@@ -286,15 +289,23 @@ const readMoves = (figure, context) => {
 	return (figure.moves ?? []).map((entry, i) => {
 		const here = `${where} move ${i + 1} (${entry.move})`;
 		need(allow(entry, MOVE, here), ['at', 'move'], here);
-		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, thing: entry.thing, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, ...(entry.high ? {high: true} : {})};
+		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, thing: entry.thing, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
 		if (entry.target !== undefined) move.target = readTarget(entry.target, names, things, here, isPart);
 		if (entry.move === 'float' && !(entry.height >= 0 && entry.height <= 40)) fail(`${here}: give "height", how many metres above the ground, from 0 to 40.`);
 		if (entry.move === 'grab' && !ropes.includes(entry.rope)) fail(`${here}: "rope" must be the "name" of a rope listed in this shot file. Ropes: ${ropes.join(', ') || 'none'}.`);
 		if (['walk', 'run'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if (entry.move === 'turn' && entry.facing === undefined) fail(`${here}: give "facing" in degrees.`);
 		if (['look', 'point'].includes(entry.move) && !move.target) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
-		if (['pick_up', 'put_down', 'hand_over'].includes(entry.move) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
+		if ((['pick_up', 'put_down', 'hand_over', 'drop'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
 		if (entry.move === 'put_down' && !entry.to) fail(`${here}: give "to": [x, z], where the thing goes.`);
+		if (['back_off', 'shove_along'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
+		if ((entry.move === 'drop' || (entry.move === 'throw' && entry.thing && !entry.who)) && !entry.to) fail(`${here}: give "to": [x, z], where the thing lands.`);
+		if (entry.move === 'throw' && entry.who && entry.thing) {
+			if (!names.includes(entry.who) || entry.who === figure.who) fail(`${here}: "who" must name the other figure who catches it.`);
+			move.partner = entry.who;
+			move.to ??= [0, 0];
+		}
+		if (entry.move === 'drop') move.flight ??= 0.42;
 		if (entry.move === 'hand_over') {
 			if (!names.includes(entry.who) || entry.who === figure.who) fail(`${here}: "who" must name the other figure who takes it.`);
 			move.partner = entry.who;
@@ -303,7 +314,7 @@ const readMoves = (figure, context) => {
 	});
 };
 
-const readFaces = (figure, context, words, length) => {
+const readFaces = (figure, context, words, length, since = 0) => {
 	const {time, where} = context;
 	const list = figure.faces ?? [[0, 'smile']];
 	const out = [];
@@ -324,14 +335,14 @@ const readFaces = (figure, context, words, length) => {
 		out.push(...mouthsFor(words, entry.t, stop).map((step) => (mood ? {...step, face: `${step.face}~${mood}`} : step)));
 		if (stop < until - 0.01) out.push({t: stop, face: entries[i - 1]?.face && entries[i - 1].face !== 'talk' ? entries[i - 1].face : 'smile'});
 	});
-	return withBlinks(out, length, figure.who.length * 0.37);
+	return withBlinks(out, length, figure.who.length * 0.37, since);
 };
 
 const CALM = ['smile', 'flat'];
 
-const withBlinks = (faces, length, offset) => {
+const withBlinks = (faces, length, offset, since = 0) => {
 	const out = [...faces];
-	for (let t = 1.1 + offset; t < length - 0.3; t += 2.7 + offset) {
+	for (let t = 1.1 + offset - since; t < length - 0.3; t += 2.7 + offset) {
 		const now = faces.findLast((entry) => entry.t <= t);
 		const next = faces.find((entry) => entry.t > t);
 		if (!now || !CALM.includes(now.face) || t - now.t < 0.5 || (next && next.t - t < 0.4)) continue;
@@ -340,10 +351,10 @@ const withBlinks = (faces, length, offset) => {
 	return out.sort((a, b) => a.t - b.t);
 };
 
-const SHOT = ['place', 'time', 'lamps', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about'];
+const SHOT = ['place', 'time', 'lamps', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about', 'scene', 'scene_from', 'events'];
 const FIGURE = ['who', 'at', 'lift', 'facing', 'moves', 'faces', 'says', 'still', 'rides', 'seat'];
 const BUILD = ['build', 'name', 'at', 'facing', 'height', 'moves', 'faces', 'on', 'says'];
-const WORN_ON = ['head', 'body', 'hips', 'hand_left', 'hand_right', 'arm_left', 'arm_right', 'leg_left', 'leg_right'];
+const WORN_ON = ['head', 'body', 'hips', 'hand_left', 'hand_right', 'arm_left', 'arm_right', 'leg_left', 'leg_right', 'forearm_left', 'forearm_right', 'shin_left', 'shin_right', 'foot_left', 'foot_right'];
 const BUILD_MOVE = ['at', 'move', 'for', 'to', 'facing', 'speed', 'target', 'height'];
 const STANCES = ['stand', 'walk', 'run', 'kneel', 'sit', 'ride', 'doze', 'crouch', 'cower', 'cheer', 'dance', 'lie_down', 'sleep', 'float'];
 
@@ -459,7 +470,8 @@ const readBirds = (list, {where}) =>
 const CROWD = ['feet', 'cast', 'count', 'area', 'height', 'rope', 'along', 'lift', 'move', 'moves', 'facing', 'attention', 'faces', 'seed', 'gap'];
 const CROWD_FACES = ['smile', 'flat', 'happy', 'thinking', 'smile', 'talk-C', 'giggle'];
 
-const USED_FOR = {pick_up: [0.2, 1.1], put_down: [0.1, 0.9], hand_over: [0.1, 1], receive: [0.2, 1.2], point: [0.3, 1.1], look: [0.35, 0.9]};
+const THROWN = 0.46;   // seconds into a throw when it leaves the hand (poses.ts: throw.strikes)
+const USED_FOR = {throw: [0.1, 1.2], catch: [0.1, 1.1], drop: [0.1, 0.8], pick_up: [0.2, 1.1], put_down: [0.1, 0.9], hand_over: [0.1, 1], receive: [0.2, 1.2], point: [0.3, 1.1], look: [0.35, 0.9]};
 
 const singular = (key) => key.replace(/'s$/, '').replace(/s$/, '');
 
@@ -480,12 +492,40 @@ const whatMatters = (things, figures, words, cameraOn, length) => {
 		}
 	}
 	for (const {who, from, to} of cameraOn) out.push({thing: who, from, to, why: 'the camera is on it'});
-	return out.filter(({from}) => from < length).map((entry) => ({...entry, from: Math.max(0, entry.from), to: Math.min(length, entry.to)}));
+	return out.filter(({from, to}) => from < length && to > 0).map((entry) => ({...entry, from: Math.max(0, entry.from), to: Math.min(length, entry.to)}));
+};
+
+const SCENE = ['place', 'time', 'lamps', 'figures', 'things', 'builds', 'crowds', 'ropes', 'effects', 'sounds', 'events', 'about'];
+const LONG_AGO = -60;
+const STANDS = [...STANCES, 'crouch', 'cower', 'guard', 'arms_crossed', 'hands_on_hips', 'weep', 'lie_down', 'stand', 'fall', 'fall_front', 'cheer', 'dance'];
+
+// One performance for the whole scene, and every shot of it is a window: nobody can jump, change hands or change feeling at a cut.
+const shiftScene = (raw, by) => {
+	const move = (t) => (typeof t === 'number' ? Math.round((t - by) * 10000) / 10000 || 0.0001 : fail(`A scene file's times are numbers (seconds from the start of the scene), not "${t}".`));
+	const first = (each) => (each.at <= 0 && STANDS.includes(each.move) ? LONG_AGO : move(each.at));
+	return {
+		...raw,
+		figures: (raw.figures ?? []).map((figure) => ({...figure, moves: (figure.moves ?? []).map((each) => ({...each, at: first(each)})), faces: (figure.faces ?? [[0, 'smile']]).map(([at, ...rest], i) => [i === 0 && at <= 0 ? LONG_AGO : move(at), ...rest])})),
+		builds: (raw.builds ?? []).map((build) => ({...build, ...(build.moves ? {moves: build.moves.map((each) => ({...each, at: move(each.at)}))} : {}), ...(build.faces ? {faces: build.faces.map(([at, ...rest]) => [move(at), ...rest])} : {})})),
+		effects: (raw.effects ?? []).map((each) => ({...each, from: move(each.from ?? 0), ...(each.to === undefined || typeof each.to !== 'number' ? {} : {to: move(each.to)})})),
+		sounds: (raw.sounds ?? []).map((each) => ({...each, at: move(each.at)})),
+		events: (raw.events ?? []).map((each) => ({...each, at: move(each.at)})),
+	};
+};
+
+const withScene = (raw, path, folder) => {
+	if (!raw.scene) return raw;
+	const file = resolve(folder, raw.scene);
+	const scene = allow(readJson(file), SCENE, file);
+	if (typeof raw.scene_from !== 'number') fail(`${path}: give "scene_from", the second of ${raw.scene} this shot opens on.`);
+	for (const key of ['figures', 'things', 'builds', 'crowds', 'ropes', 'events']) if (raw[key]) fail(`${path}: "${key}" belongs in ${raw.scene}, so that every shot of the scene shares it.`);
+	const shifted = shiftScene(scene, raw.scene_from);
+	return {...shifted, ...raw, effects: [...shifted.effects, ...(raw.effects ?? [])], sounds: [...shifted.sounds, ...(raw.sounds ?? [])]};
 };
 
 const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) => {
 	const path = resolve(folder, entry.file);
-	const raw = need(allow(readJson(path), SHOT, path), ['place', 'camera'], path);
+	const raw = need(withScene(allow(readJson(path), SHOT, path), path, folder), ['place', 'camera'], path);
 	const where = `shot "${entry.name}"`;
 	const length = timing.to - timing.from;
 	const figures = raw.figures ?? [];
@@ -526,7 +566,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 		const here = `${where} ${figure.who}`;
 		need(allow(figure, FIGURE, here), figure.rides ? ['who'] : ['who', 'at'], here);
 		const context = {time, names, things: named, where: here, ropes: ropeNames, isPart};
-		const inside = words.filter((word) => word.start >= timing.from - 0.1 && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from}));
+		const inside = words.filter((word) => (raw.scene ? word.start >= timing.from - raw.scene_from - 0.1 : word.start >= timing.from - 0.1) && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from}));
 		const moves = readMoves(figure, context);
 		let rides;
 		if (figure.rides) {
@@ -542,7 +582,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 			if (!moves.some(({move, t}) => t <= 0 && STANCES.includes(move))) moves.unshift({t: 0, move: 'sit', length: null});
 			rides = {build, part: part ?? null, seat: figure.seat};
 		}
-		return {who: figure.who, at: figure.at ?? [0, 0], lift: figure.lift ?? 0, facing: figure.facing ?? 0, still: figure.still ?? false, moves, faces: readFaces(figure, context, inside, length), ...(rides ? {rides} : {})};
+		return {who: figure.who, at: figure.at ?? [0, 0], lift: figure.lift ?? 0, facing: figure.facing ?? 0, still: figure.still ?? false, moves, faces: readFaces(figure, context, inside, length, raw.scene_from ?? 0), ...(rides ? {rides} : {})};
 	});
 	const shotBuilds = readBuildsIn(raw.builds, {time, names, things: named, where, shot: entry.name, builds: buildFiles, words: words.filter((word) => word.start >= timing.from - 0.1 && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from})), length, isPart, buildNames});
 	for (const build of shotBuilds) {
@@ -555,6 +595,9 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 	for (const figure of built) for (const move of figure.moves) if (['hand_over', 'put_down'].includes(move.move)) move.hand ??= things.find(({name, held}) => name === move.thing && held?.who === figure.who)?.held.hand;
 	for (const figure of built) {
 		for (const move of figure.moves.filter((each) => each.move === 'hand_over')) built.find((other) => other.who === move.partner).moves.push({t: move.t, move: 'receive', length: move.length, thing: move.thing, partner: figure.who, hand: move.hand === 'left' ? 'right' : 'left'});
+	}
+	for (const figure of built) {
+		for (const move of figure.moves.filter((each) => each.move === 'throw' && each.partner)) built.find((other) => other.who === move.partner).moves.push({t: move.t + THROWN + (move.flight ?? 0.6) - 0.5, move: 'catch', length: null, thing: move.thing, partner: figure.who, hand: move.hand === 'left' ? 'right' : 'left'});
 	}
 	for (const figure of built) figure.moves.sort((a, b) => a.t - b.t);
 	const crowds = (raw.crowds ?? []).map((crowd, i) => {
@@ -586,7 +629,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 	const buildsSeen = watched.filter(({who}) => buildNames.includes(who));
 	const heard = words.filter((word) => word.start >= timing.from - 0.1 && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from}));
 	const matters = whatMatters(things, built, heard, watched.filter(({who}) => !names.includes(who)), length);
-	return {shot: {name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
+	return {shot: {name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, clock: raw.scene_from ?? 0, scene: raw.scene, events: raw.events?.map(({at, what}) => ({t: at, what})), things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}).filter((each) => !raw.scene || (each.t ?? each.at ?? 0) >= -0.02), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
 };
 
 const SIZES = {draft: {size: [540, 960], fps: 30, fine: false}, full: {size: [1080, 1920], fps: 60, fine: true}};
