@@ -114,7 +114,7 @@ def lens(play, m, t0, t1, scene_first):
     if kind == 'wider': A = B = 'whole_body'
     if b and (kind == 'action' or style == 'two') and style in ('action', 'impact', 'two'): A, B = ('wide', 'wide') if apart > 2.4 else ('whole_body', 'whole_body')
     facing = a.turned(t0 + min(0.5, long / 2)); drift = clamp(facing * (0.6 if kind in ('talk', 'react', 'open') and not b else 0.42), -52, 52); s0, s1 = g['side'], g.get('to_side', g['side'] * 0.4)
-    if b and abs(b.where(t0)[0] - a.where(t0)[0]) > 0.5 and kind in ('talk', 'react') and style != 'ots': drift = clamp(bearing(a.where(t0), b.where(t0)) * 0.3, -28, 28)   # see the face from the side its partner is on
+    if b and abs(b.where(t0)[0] - a.where(t0)[0]) > 0.5 and kind in ('talk', 'react') and style != 'ots': drift = clamp(bearing(a.where(t0), b.where(t0)) * 0.6, -52, 52)   # see the face from the side its partner is on
     if b and apart < 3 and (kind == 'action' or style in ('two', 'impact', 'finale')): drift = clamp(facing * 0.12, -12, 12)   # two people at work are seen from the side they both share
     if b and apart < 3 and act.get('verb') in ('punch', 'kick', 'push', 'hit', 'block'): drift = math.copysign(26, bearing(a.where(t0), b.where(t0)))   # a fight is seen over the edge of one of them: never two profiles
     low = lambda w: any(x['who'] == w and x['verb'] in ('fall', 'fall_front', 'lie_down', 'sleep') and x['from'] < t1 - 0.2 and not any(y['who'] == w and y['verb'] == 'get_up' and x['from'] < y['from'] < t0 for y in play.acts) for x in play.acts)
