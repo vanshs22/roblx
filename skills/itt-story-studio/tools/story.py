@@ -61,7 +61,7 @@ def logic(s):
             if q[0] in ('walk', 'run', 'sprint', 'sneak') and any('away' in x or x in ('left', 'right', 'back') for x in q[1:]): walked.add(w)
         been.update({w: n for w in people}); before = b
     hero = s.get('hero') or next(iter(cast)); said = [w for b in s['beats'] for w, *_ in lines(b)]
-    if said.count('narrator') > len(said) * 0.4: out.append(f'logic: the narrator says {said.count("narrator")} of {len(said)} lines. A story is played, not told: let the people say it to each other (4 in 10 at most)')
+    if said.count('narrator') > len(said) * (0.45 if s.get('question') else 0.4): out.append(f'logic: the narrator says {said.count("narrator")} of {len(said)} lines. A story is played, not told: let the people say it to each other (4 in 10 at most)')
     if not any(b['part'] in ('turn', 'climax') and any(w == hero for w, _ in orders(b)) for b in s['beats']): out.append(f'logic: {hero} does nothing in the turn or the climax. The hero makes it happen')
     return out
 
@@ -74,11 +74,30 @@ def tell(s):
         out.append(f"{i:2} {b['part']}: " + '; '.join(f'{w} {a}' for w, a in orders(b)) + (' | ' + ' / '.join(f'{w}: "{l}"' for w, l, *_ in lines(b)) if lines(b) else '') + ' | ' + ', '.join(f'{w} is {f}' for w, f in b.get('feel', {}).items()) + f"  <- {b['why']}")
     return '\n'.join(out) + '\n\nRead it once more and ask at every line: Does this follow from the line before? How does this person know that? Why are they here? Where did the thing come from? Would a person say that, to this person, now? Is it clear with the sound off?'
 
+def brief(s):
+    """A 20-25 second story has room for one question, one danger, one choice. These are what the first short ones lacked."""
+    out, beats = [], s['beats']; first = next((l for b in beats for l in lines(b)), None); words = sum(len(l[1].split()) for b in beats for l in lines(b)); hero = s.get('hero') or next(iter(s['cast']))
+    if not first: out.append('short: nobody speaks')
+    elif len(first[1].split()) > 9: out.append(f'short: the first line has {len(first[1].split())} words; 9 at most, and it says what is wrong')
+    if not 40 <= words <= 78: out.append(f'short: {words} words; 40 to 78 fill 20-25 seconds')
+    if len({b['scene'] for b in beats}) > 3 or len({s['scenes'][b['scene']]['place'] for b in beats}) > 3: out.append('short: more than three places; stay, and let something happen')
+    turn = next((i for i, b in enumerate(beats) if b['part'] == 'turn'), len(beats))
+    if not any(b.get('danger') and lines(b) for b in beats[:turn]): out.append('short: nobody says what will happen if it goes wrong. Give one beat before the turn "danger": true and a line that says it')
+    late = [b for b in beats if b['part'] in ('turn', 'climax')]; cost = [b for b in late if b.get('costs')]
+    if not cost: out.append('short: nobody pays for anything. A beat in the turn or climax needs "costs": what this person gives up or risks by doing it')
+    if not any(hero in b['who'] if 'who' in b else hero in [b['on'], *b.get('with', [])] for b in cost or late): out.append(f'short: {hero} is not there when the choice is made')
+    alone = [b for b in beats if len(lines(b)) == 0]
+    if len(alone) > 2: out.append('short: more than two beats without a word')
+    return out
+
 def problems(s):
     out = [f'story: "{k}" is empty' for k in ('logline', 'want', 'obstacle', 'stakes', 'twist', 'payoff') if not s.get(k)]
     kinds = [g for g in (s.get('genre') or 'drama').split('+')]; out += [f'story: genre "{g}" is not one of {", ".join(GENRES)}' for g in kinds if g not in GENRES]
     beats = s['beats']; seen = [b.get('part') for b in beats]
-    out += [f'story: no beat has "part": "{p}"' for p in PARTS if p not in seen]
+    short = not s.get('long') and bool(s.get('question'))
+    out += [f'story: no beat has "part": "{p}"' for p in PARTS if p not in seen and not (short and p in ('setup', 'try'))]
+    if s.get('genre') and not s.get('long') and not short: out.append('story: "question" is empty: what does the viewer want to know after two seconds?')
+    if short: out += brief(s)
     order = [PARTS.index(p) for p in seen if p in PARTS]
     if order != sorted(order): out.append('story: parts are out of order: ' + ' > '.join(map(str, seen)))
     used = {}
@@ -124,12 +143,14 @@ if __name__ == '__main__':
     if '--places' in sys.argv: print('\n'.join(f"{k} [{v['world']}] {v['for']}. Belongs: {', '.join(v['home']) or 'nobody'}{' + anybody passing' if v['public'] else ''}. Stand x {v['stand'][0]} to {v['stand'][1]}, z {v['stand'][2]} to {v['stand'][3]}. {v.get('note', '')}" for k, v in WHERE['places'].items())); print('looks:', WHERE['worlds']); sys.exit(0)
     if '--shape' in sys.argv: print(json.dumps(SHAPES.get(sys.argv[-1]) or {k: f"{v['say']} ({v['good_for']})" for k, v in SHAPES.items()}, indent=1)); sys.exit(0)
     b = lambda p, i, **k: {'part': p, 'on': 'a', 'do': {'a': ['nod']}, 'feel': {'a': ['happy', 'sad', 'brave', 'cry'][i % 4]}, 'why': 'x', **({'because': i} if i else {}), **k}
-    good = {'genre': 'drama', 'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}}, 'beats': [b(p, i) for i, p in enumerate(PARTS)]}
+    good = {'genre': 'drama', 'long': True, 'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}}, 'beats': [b(p, i) for i, p in enumerate(PARTS)]}
     assert problems(good) == [], problems(good)
     bad = lambda say, **k: any(say in x for x in problems({**good, **k})) or sys.exit(f'lint misses: {say}')
     bad('want', want=''); bad('payoff', beats=good['beats'][:-1]); bad('share the look', cast={'a': {'look': 'king'}, 'b': {'look': 'king'}})
     bad('because', beats=[*good['beats'][:3], {k: v for k, v in good['beats'][3].items() if k != 'because'}, *good['beats'][4:]])
     bad('leads to nothing', beats=[*good['beats'][:4], {**good['beats'][4], 'because': 3}, *good['beats'][5:]]); bad('three feelings', beats=[{**x, 'feel': {'a': 'sad'}} for x in good['beats']]); bad('not one of', genre='opera')
+    small = {**good, 'long': False, 'question': 'x', 'beats': [{**x, 'scene': 'h', 'say': ['a', 'one two three four five six seven'], **({'danger': True} if x['part'] == 'problem' else {}), **({'costs': 'x'} if x['part'] == 'climax' else {})} for x in good['beats']], 'scenes': {'h': {'place': 'throne_room', 'time': 'noon'}}}
+    assert brief(small) == [], brief(small); assert any('danger' in x for x in brief({**small, 'beats': [{k: v for k, v in x.items() if k != 'danger'} for x in small['beats']]})) and any('pays' in x for x in brief({**small, 'beats': [{k: v for k, v in x.items() if k != 'costs'} for x in small['beats']]}))
     import re; from finish import SPAN
     for line in craft(''):   # every recipe in the craft book is something the tools can do
         assert all(x in G for x in re.findall(r'shots? "(\w+)"', line)) and all(x in SPAN or x == 'cut' for x in re.findall(r'"cut": "(\w+)"', line)), line

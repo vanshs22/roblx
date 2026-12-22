@@ -584,16 +584,17 @@ const MOUTHS: Record<string, Drawing> = {
 	},
 	B: (h) => {
 		const [x, y] = h.m;
-		const w = h.w * 0.9;
-		const ht = w * 0.42;
+		const w = h.w * 0.7; // a small open mouth: a full row of teeth reads as a snarl
+		const ht = w * 0.5;
 		h.fill([
 			[x - w, y - ht * 0.4],
 			[x, y - ht * 0.32],
 			[x + w, y - ht * 0.42],
-			[x + w * 0.7, y + ht * 0.55],
-			[x - w * 0.72, y + ht * 0.55],
+			[x + w * 0.7, y + ht * 0.5],
+			[x, y + ht * 0.62],
+			[x - w * 0.72, y + ht * 0.5],
 		], RED);
-		h.teeth(x, y - ht * 0.32, w * 1.3, ht * 0.75, 5);
+		h.teeth(x, y - ht * 0.32, w * 1.1, ht * 0.26, 4);
 	},
 	C: (h) => {
 		const [x, y] = h.m;

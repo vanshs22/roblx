@@ -4,12 +4,12 @@
  "genre": "school+mystery",
  "shape": "wrong_blame",
  "hero": "max",
- "logline": "Max catches a small boy with his lunch box, follows him, and finds out whom the food was for.",
- "want": "Max wants his lunch and his thief.",
- "obstacle": "Tim will not say why he took it.",
- "stakes": "Tim will be sent home, and somebody stays hungry.",
- "twist": "Tim took it for a girl who never has any lunch.",
- "payoff": "The box that was stolen on Monday is now carried to her by Max himself.",
+ "logline": "Max catches the boy who steals his lunch. Then he sees who eats it, and has to choose: the truth, or his friend.",
+ "want": "to catch the thief",
+ "obstacle": "the thief is stealing for somebody hungry",
+ "stakes": "the thief must leave the school",
+ "twist": "Tim never ate a bite; the lunch was for Lily",
+ "payoff": "the same classroom, the same box, now for three",
  "cast": {
   "max": {
    "look": "hero_boy",
@@ -56,7 +56,7 @@
   "second": {
    "thing": "box",
    "build": "parcel",
-   "from": "Max promised to bring two"
+   "from": "Max brings food for all three"
   }
  },
  "scenes": {
@@ -93,6 +93,10 @@
     "max": [
      2.0,
      1.6
+    ],
+    "teacher": [
+     1.7,
+     -1.0
     ]
    }
   }
@@ -101,16 +105,19 @@
   {
    "part": "hook",
    "scene": "class",
-   "on": "tim",
+   "on": "max",
    "with": [
-    "max"
+    "tim"
    ],
-   "prop": {
-    "lunch": "tim"
-   },
    "say": [
-    "max",
-    "Thief! That is my lunch!"
+    [
+     "narrator",
+     "Every day, somebody steals Max's lunch."
+    ],
+    [
+     "max",
+     "Tim! It was you!"
+    ]
    ],
    "do": {
     "max": [
@@ -124,10 +131,17 @@
     "max": "anger",
     "tim": "fear"
    },
-   "why": "Caught with the thing in his hands: the strangest picture first."
+   "why": "We see the box in the hands of the smallest boy.",
+   "shots": [
+    "close tim push_in",
+    "two max push_in"
+   ],
+   "prop": {
+    "lunch": "tim"
+   }
   },
   {
-   "part": "setup",
+   "part": "problem",
    "scene": "class",
    "on": "teacher",
    "with": [
@@ -137,38 +151,40 @@
    "say": [
     [
      "teacher",
-     "Tim, why did you take it?"
+     "The thief leaves this school today!"
     ],
     [
      "tim",
-     "I can not say."
+     "I can not tell you why!"
     ]
    ],
    "do": {
-    "teacher": [
-     "walk tim"
-    ],
     "tim": [
      "shake_head"
     ]
    },
    "feel": {
-    "teacher": "worried",
-    "tim": "sad"
+    "teacher": "anger",
+    "tim": "terror"
    },
-   "why": "He does not deny it, and he will not explain: we want to know why.",
-   "because": 1
+   "why": "Now it can cost him everything, and still he does not explain.",
+   "because": 1,
+   "danger": true,
+   "shots": [
+    "mid teacher push_in low",
+    "close tim zoom_in high"
+   ]
   },
   {
-   "part": "problem",
+   "part": "try",
    "scene": "class",
    "on": "tim",
    "with": [
     "max"
    ],
    "say": [
-    "max",
-    "Hey! Come back here!"
+    "narrator",
+    "So he ran. And Max ran after him."
    ],
    "do": {
     "tim": [
@@ -179,28 +195,31 @@
     ]
    },
    "feel": {
-    "tim": "brave",
-    "max": "anger"
+    "max": "suspicion",
+    "tim": "fear"
    },
-   "why": "He runs with it: now he looks really guilty.",
-   "because": 2
+   "why": "He runs with the box, so there is somebody waiting for it.",
+   "because": 2,
+   "shots": [
+    "full tim",
+    "close max push_in"
+   ]
   },
   {
-   "part": "try",
+   "part": "turn",
    "scene": "yard",
    "on": "lily",
    "with": [
     "tim"
    ],
-   "how": "Tim runs out of the classroom to the empty yard",
    "say": [
     [
-     "tim",
-     "Here. Eat, quick!"
+     "lily",
+     "But what will you eat, Tim?"
     ],
     [
-     "lily",
-     "For me? Again?"
+     "tim",
+     "Me? I am never hungry."
     ]
    ],
    "do": {
@@ -210,61 +229,59 @@
     ]
    },
    "feel": {
-    "lily": "surprise",
+    "lily": "embarrassed",
     "tim": "happy"
    },
-   "why": "The thing goes to somebody we did not know about.",
-   "because": 3
-  },
-  {
-   "part": "turn",
-   "scene": "yard",
-   "on": "max",
-   "with": [
-    "lily",
-    "tim"
-   ],
-   "say": [
-    "lily",
-    "I had no breakfast."
-   ],
-   "do": {
-    "max": [
-     "walk in"
-    ]
-   },
-   "feel": {
-    "max": "confused",
-    "lily": "happy"
-   },
-   "why": "Max hears it from the edge; his face starts to change.",
-   "because": 4
+   "why": "He lies so that she will eat. This is the secret.",
+   "because": 3,
+   "how": "Tim runs out to the yard, where somebody waits",
+   "action_first": true,
+   "shots": [
+    "wide tim push_in",
+    "insert lunch",
+    "close lily push_in",
+    "mid tim push_in"
+   ]
   },
   {
    "part": "climax",
    "scene": "yard",
    "on": "max",
    "with": [
+    "tim",
     "lily",
-    "tim"
+    "teacher"
    ],
    "say": [
-    "max",
-    "Keep it. Tomorrow I bring two!"
+    [
+     "teacher",
+     "Max! Did he steal it?"
+    ],
+    [
+     "max",
+     "No. I gave it to him."
+    ]
    ],
    "do": {
+    "teacher": [
+     "walk in"
+    ],
     "max": [
-     "shake_head",
-     "kneel"
+     "shake_head"
     ]
    },
    "feel": {
-    "max": "embarrassed",
-    "lily": "surprise",
-    "tim": "joy"
+    "max": "calm",
+    "tim": "shock"
    },
-   "why": "The one who was robbed gives it away.",
-   "because": 5
+   "why": "Max could get rid of him with one word. He gives his lunch away and protects him.",
+   "because": 4,
+   "costs": "his lunch, and he lies to the teacher for Tim",
+   "shots": [
+    "mid teacher",
+    "extreme max push_in",
+    "close tim zoom_in"
+   ]
   },
   {
    "part": "payoff",
@@ -272,20 +289,11 @@
    "on": "max",
    "with": [
     "lily",
-    "tim",
-    "teacher"
+    "tim"
    ],
-   "shot": "finale",
-   "how": "the next morning Max keeps his promise",
-   "prop": {
-    "lunch": null,
-    "second": "max"
-   },
-   "cut": "dip",
-   "time": "golden",
    "say": [
-    "teacher",
-    "So that is our thief."
+    "max",
+    "Lunch for three. Every day."
    ],
    "do": {
     "max": [
@@ -296,22 +304,25 @@
     ],
     "tim": [
      "cheer"
-    ],
-    "teacher": [
-     "clap"
     ]
    },
    "feel": {
     "max": "proud",
     "lily": "joy",
-    "tim": "joy",
-    "teacher": "happy"
+    "tim": "joy"
    },
-   "why": "The picture of the hook again: same room, same box, now given.",
-   "because": 6
+   "why": "The same room, the same box, and nobody has to steal.",
+   "because": 5,
+   "how": "the next day, before the lesson",
+   "cut": "dip",
+   "shot": "finale",
+   "prop": {
+    "second": "max"
+   }
   }
  ],
  "narrator": {
   "model": "en_US-lessac-medium"
- }
+ },
+ "question": "Why does tiny Tim steal lunch every day?"
 }

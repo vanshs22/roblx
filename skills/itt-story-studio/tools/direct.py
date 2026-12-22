@@ -5,19 +5,39 @@ import hashlib, json, math, pathlib, re, shutil, subprocess, sys, tempfile, wave
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from attention import G, direct
-from play import ALIAS, LIB, SLOTS, STAY, Play, bearing, gap_of, r2
+from attention import G, direct, flat
+from play import GAP, ALIAS, LIB, SLOTS, STAY, Play, bearing, gap_of, r2
 from story import lines, orders, problems, tension
 load = lambda p: json.load(open(p)); dump = lambda x, p: json.dump(x, open(p, 'w'), indent=1)
 WHERE = load(LIB / 'where.json')['places']; RATE = 22050; ROOMS = load(LIB / 'audio.json')['rooms']
 
+_KOKORO = []
+
+def cast_voices(s):
+    """Everybody gets a voice that fits the look, and no two people in a story share one."""
+    v = load(LIB / 'voices.json'); used, out = set(), {}
+    for w, c in [('narrator', s.get('narrator', {})), *s['cast'].items()]:
+        mine = c if w == 'narrator' else c.get('voice', {}); pool = v['narrator'] if w == 'narrator' else v['looks'].get(c['look'], v['narrator'])
+        name, pitch, pace = next((p for p in pool if p[0] not in used), pool[0])
+        if 'kokoro' in mine: name, pitch, pace = mine['kokoro'], mine.get('pitch', 1.0), mine.get('pace', 1.0)
+        used.add(name); out[w] = {'kokoro': name, 'pitch': pitch, 'pace': r2(pace * 1.1)}   # a short is told briskly
+    return out, v['feel']
+
+def kokoro(text, voice, folder, out):
+    if not _KOKORO:
+        from kokoro_onnx import Kokoro   # pip install kokoro-onnx
+        _KOKORO.append(Kokoro(str(folder / 'kokoro-v1.0.onnx'), str(folder / 'voices-v1.0.bin')))
+    a, sr = _KOKORO[0].create(text, voice=voice['kokoro'], speed=max(0.5, min(2, voice['pace'] / voice['pitch'])), lang='en-gb' if voice['kokoro'][0] == 'b' else 'en-us')   # the pitch makes it faster: ask for that much slower
+    with wave.open(str(out), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+
 def speak(text, voice, voices, out):
     """Piper line as mono float at RATE; quiet edges trimmed. No voices dir -> silence of a natural length."""
     if not voices: return np.zeros(int(RATE * (0.25 + len(text) / 15)))
-    kept = voices / 'takes' / (hashlib.sha1(json.dumps([text, voice['model'], voice.get('slow', 1.0)]).encode()).hexdigest()[:16] + '.wav')   # the voice never says a line twice the same way: keep the take, so the timing of a film stays put
+    kept = voices / 'takes' / (hashlib.sha1(json.dumps([text, voice['kokoro'], voice['pitch'], voice['pace']] if 'kokoro' in voice else [text, voice['model'], voice.get('slow', 1.0)]).encode()).hexdigest()[:16] + '.wav')   # the voice never says a line twice the same way: keep the take, so the timing of a film stays put
     if not kept.exists():
         kept.parent.mkdir(exist_ok=True)
-        subprocess.run(['piper', '-m', str(voices / f"{voice['model']}.onnx"), '-f', str(out), '--length-scale', str(voice.get('slow', 1.0))], input=text.encode(), check=True, capture_output=True)
+        if 'kokoro' in voice: kokoro(text, voice, voices / 'kokoro', out)
+        else: subprocess.run(['piper', '-m', str(voices / f"{voice['model']}.onnx"), '-f', str(out), '--length-scale', str(voice.get('slow', 1.0))], input=text.encode(), check=True, capture_output=True)
         shutil.copy(out, kept)
     out = kept
     with wave.open(str(out)) as f: a, sr = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768, f.getframerate()
@@ -39,11 +59,11 @@ def group(b, where, scale, furniture=()):
     if gift: front = [gift[0], next(x for x in gift[1][1:] if x in b['who'])]
     else: front = (big + small)[:2] if len(big) > 1 else [b['on'], next(w for w in b['who'] if w != b['on'])]
     front.sort(key=lambda w: where(w)[0]); rest = [w for w in b['who'] if w not in front]; low = [w for w in rest if w in small]; tall = [w for w in rest if w in big]
-    x, z = max(-0.4, min(0.4, sum(where(w)[0] for w in front) / 2)), max(0.2, min(0.8, sum(where(w)[1] for w in front) / 2)); half = 0.62 if gift else 0.78; b['at'] = {front[0]: [r2(x - half), r2(z)], front[1]: [r2(x + half), r2(z)]}
+    x, z = max(-0.4, min(0.4, sum(where(w)[0] for w in front) / 2)), max(0.2, min(0.8, sum(where(w)[1] for w in front) / 2)); p, q = (scale[w] for w in front); half = GAP['give'] * ((p + q) / 2 + 0.35 * abs(p - q)) / 2 if gift else 0.8; b['at'] = {front[0]: [r2(x - half), r2(z)], front[1]: [r2(x + half), r2(z)]}
     s = 1 if low and where(low[0])[0] >= x else -1
-    if any(gap_of((x + s * 1.75, z + 0.7), f) < f[2] + 0.55 for f in furniture): s = -s   # not among the desks
-    for i, w in enumerate(low): b['at'][w] = [r2(x + s * (-1) ** i * 1.75), r2(z + 0.7)] if gift or i else [r2(x), r2(z + 1.25)]   # a child fits before two grown-ups, but not before a gift
-    free = [(x, z - 1.25)] if len(tall) == 1 else [(x - 1.4, z - 1.25), (x + 1.4, z - 1.25), (x, z - 1.7)]
+    if any(gap_of((x + s * 1.42, z + 0.95), f) < f[2] + 0.55 for f in furniture): s = -s   # not among the desks
+    for i, w in enumerate(low): b['at'][w] = [r2(x + s * (-1) ** i * 1.42), r2(z + 0.95)] if gift or i else [r2(x), r2(z + 1.25)]   # a child fits before two grown-ups, but not before a gift
+    free = [(x, z - 1.35)] if len(tall) == 1 else [(x - 1.15, z - 1.2), (x + 1.15, z - 1.2), (x, z - 1.7)]
     for w in tall: spot = min(free, key=lambda p: gap_of(p, where(w))); free.remove(spot) if len(free) > 1 else None; b['at'][w] = [r2(spot[0]), r2(spot[1])]
 
 
@@ -70,11 +90,13 @@ def main(story_path, engine, voices):
     shutil.copytree(LIB / 'builds', P / 'builds')
     dump({w: {k: v for k, v in {**looks[c['look']], **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()}, P / 'cast.json')
     scale = {w: {**looks[c['look']], **c.get('change', {})}.get('height') or 1 for w, c in s['cast'].items()}
-    voice_of = lambda w: {'model': 'en_US-lessac-medium', **(s.get('narrator', {}) if w == 'narrator' else s['cast'][w].get('voice', {}))}
+    better, moods = cast_voices(s) if voices and (voices / 'kokoro/kokoro-v1.0.onnx').exists() else ({}, {})
+    voice_of = lambda w, feel=None: {**better[w], 'pace': r2(better[w]['pace'] * moods.get(feel, 1))} if better else {'model': 'en_US-lessac-medium', **(s.get('narrator', {}) if w == 'narrator' else s['cast'][w].get('voice', {}))}
     beats = [{**b, 'n': i, 'who': list(dict.fromkeys([b['on'], *b.get('with', []), *[w for w, _ in orders(b)]]))} for i, b in enumerate(s['beats'], 1)]
     # every sentence is its own take, spoken at the same time by as many voices as there are cores
     jobs = [(b['n'], j, k, who, part.strip()) for b in beats for j, (who, text, *_) in enumerate(lines(b)) for k, part in enumerate(re.findall(r'[^.!?]+[.!?]*', text))]
-    with ThreadPoolExecutor(4) as pool: said = list(pool.map(lambda q: speak(q[4], voice_of(q[3]), voices, P / f'sound/takes/raw_{q[0]}_{q[1]}_{q[2]}.wav'), jobs))
+    feels = {b['n']: b.get('feel', {}) for b in beats}
+    with ThreadPoolExecutor(1 if better else 4) as pool: said = list(pool.map(lambda q: speak(q[4], voice_of(q[3], feels[q[0]].get(q[3])), voices, P / f'sound/takes/raw_{q[0]}_{q[1]}_{q[2]}.wav'), jobs))
     takes = {q[:3]: (q[4], a) for q, a in zip(jobs, said)}
     known, memory, offset, visited = {}, {'holds': {}, 'moved': set()}, 0.0, set()   # per place: who stands where and what lies there. That is the continuity
     words, spoken, shots, cuts, slow, board, log, sounds_at = [], [], [], [], [], [], [], []
@@ -154,7 +176,8 @@ def main(story_path, engine, voices):
                 else: at, cause = t0 + 0.3, why
                 changed = play.feel(w, f, max(at, t0 + 0.02), b.get('causes', {}).get(w, cause))
                 if (changed or play.actors[w].start_at and not mine) and not any(a['who'] == w for a in mine) and not any(x['who'] == w and x['from'] >= t0 for x in play.speech): play.show(w, at + 0.05); done = max(done, play.actors[w].free - 0.4)
-            t = max(say_at + 0.05, done + 0.1, t0 + style.get('min', 1.2), t0 + b.get('hold', 0)); spans.append((b, t0, t))
+            if b.get('shot') == 'finale': done = min(done, max([say_at + 0.9, *[a['cue'] + 1.1 for a in mine]]))   # the last picture is held, not left standing
+            t = max(say_at + (0.9 if len(b.get('shots', [])) > len(talk) else 0.25 if b.get('shots') else 0.05), done + 0.1, t0 + style.get('min', 1.2), t0 + b.get('hold', 0)); spans.append((b, t0, t))
             key = next((a for a in mine if a['verb'] in ('punch', 'kick', 'push', 'fall', 'throw')), mine[0] if mine else None)
             for e in b.get('fx', []): q = e.split(); fx.append({'effect': q[0], **({'on': q[1]} if len(q) > 1 else {}), **({'colour': q[2]} if len(q) > 2 else {}), 'from': r2(max(0.02, key['cue'] if key else t0 + 0.2))})
             if style.get('slow') and key: slow.append([round(offset + key['cue'] - 0.1, 3), round(offset + min(t - 0.05, key['cue'] + 0.5), 3), 0.45])
@@ -167,7 +190,7 @@ def main(story_path, engine, voices):
         for b, a, z in spans:   # a tall picture holds two abreast: a crowd stands in two rows
             xs = [play.actors[w].where(z - 0.1)[0] for w in b['who'] if w in play.actors]
             if len(xs) > 2 and max(xs) - min(xs) > 2.6 and b.get('shot') in ('finale', 'two', 'triumph', 'orbit'): print(f"NOTE beat {b['n']}: {len(xs)} people stand {max(xs) - min(xs):.1f} m wide and will look tiny; keep it under 2.4 m, some behind the others")
-        filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', 'part': b['part'], **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
+        filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', 'part': b['part'], **{k: b[k] for k in ('insert', 'shots') if k in b}} for b, a, z in spans], end, place not in visited)
         visited.add(place); last_beat = None
         for x in filmed:
             show = WHERE.get(place, {}).get('show')
@@ -180,14 +203,14 @@ def main(story_path, engine, voices):
                 x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': eye}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': eye}]}
             tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more
             for k in x['camera']['keys'] if place in ROOMS else []:   # in a low room a far picture is mostly ceiling: come nearer and look down a little
-                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), (2.3 if play.room else 1.5) if x['style'] == 'finale' else 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
+                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), (2.3 if play.room else 1.5) if x['style'] == 'finale' else 1.5 if x['style'] in ('two', 'intro') and play.room else 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them
             dump({'scene': f'scenes/{r:02d}.json', 'scene_from': round(starts - grid(offset), 4), 'camera': x['camera']}, P / f'shots/{n}.json')
             shots.append({'name': n, 'file': f'shots/{n}.json', 'starts_at': round(starts, 4)}); hit = cut == 'flash' and x['style'] == 'impact' and x['cue'] - x['from'] > 0.3; cuts.append([round(starts, 4), 'cut' if hit else cut]); cuts += [[round(offset + x['cue'], 4), 'flash']] if hit else []   # white at the blow, not before it
             board.append({'n': len(shots), 'beat': b['n'], 'part': b['part'], 'start': round(offset + x['from'], 2), 'seconds': round(x['to'] - x['from'], 2), 'peak': round(offset + x['cue'], 2), 'scene': b['scene'], 'place': place, 'light': light, 'who': [x['who']], 'shot': x['style'], 'kind': x['kind'],
-                'say': [[q['who'], q['text']] for q in spoken if offset + x['from'] - 0.2 <= q['at'] < offset + x['to'] - 0.2], 'do': b.get('do', {}), 'feel': b.get('feel', {}), 'spots': {w: v['at'] for w, v in play.state(x['from'])['people'].items()}, 'camera': x['style'], 'cut': cut, 'fx': b.get('fx', []), 'why': x['why'], 'tension': heat[b['n'] - 1]})
+                'say': [[q['who'], q['text']] for q in spoken if offset + x['from'] - 0.2 <= q['at'] < offset + x['to'] - 0.2], 'do': b.get('do', {}), 'feel': b.get('feel', {}), 'spots': {w: v['at'] for w, v in play.state(x['from'])['people'].items()}, 'camera': x['style'], 'size': x['size'], 'move': x['move'], 'angle': x['angle'], 'cut': cut, 'fx': b.get('fx', []), 'why': x['why'], 'tension': heat[b['n'] - 1]})
             log.append({'shot': n, 'at': round(offset + x['from'], 2), **play.state(x['from'])})
         sounds_at += [{'at': r2(offset + a), 'to': r2(offset + z), 'part': b['part'], 'beat': b['n'], 'tension': heat[b['n'] - 1], 'place': place, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': b.get('hush', b is next((x for x in beats if x['part'] == 'turn'), None))} for b, a, z in spans]
         for a in play.actors.values(): home['at'][a.name] = a.at; home['facing'][a.name] = a.facing
@@ -212,6 +235,8 @@ def main(story_path, engine, voices):
     md += ['', '## Shots', '', '| # | time | beat | shot | cut | what it is for |', '|---|---|---|---|---|---|'] + [f"| {x['n']} | {x['start']}-{round(x['start'] + x['seconds'], 1)} | {x['beat']} | {x['shot']} on {x['who'][0]} | {x['cut']} | {x['why']} |" for x in board]
     (P / 'SCREENPLAY.md').write_text('\n'.join(md) + '\n')
     if offset > 25.5 and not s.get('long'): print(f'NOTE {offset:.0f} s: test stories stay at 20-25 s (6-7 beats, about 45 words). Drop a beat; "long": true once the short one is approved')
+    for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['size']:10} {x['move']:8} {x['angle']:4} {x['who'][0]:9} {x['why'][:70]}")
+    for x in flat(board): print('NOTE shots: ' + x)
     print(f"{name}: {len(beats)} beats, {len(board)} shots, {offset:.1f} s, {offset / len(board):.1f} s a shot. Storyboard stills: --stills " + ' '.join(str(x['peak']) for x in board)); return 0
 
 if __name__ == '__main__':

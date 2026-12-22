@@ -378,8 +378,8 @@ export const MOVES: Record<string, Spec> = {
 	hold_up: {length: 1.8, enter: 0.3, leave: 0.35, pose: ({s, side}) => ({chest: {x: -0.06, z: -0.05 * side}, head: {x: -0.06}, [armOf(side)]: {x: -1.45 + 0.05 * Math.sin(s * 7), z: side * 0.12, bend: 0.55}})},
 	pick_up: {length: 1.25, enter: 0.55, leave: 0.55, aims: true, reaches: true, pose: () => ({})},
 	put_down: {length: 1.2, enter: 0.45, leave: 0.45, aims: true, reaches: true, pose: () => ({})},
-	hand_over: {length: 1.9, enter: 0.45, leave: 1.05, aims: true, reaches: true, pose: () => ({})},
-	receive: {length: 1.6, enter: 0.45, leave: 0.6, aims: true, reaches: true, pose: () => ({})},
+	hand_over: {length: 1.9, enter: 0.62, leave: 1.05, aims: true, reaches: true, pose: () => ({})},
+	receive: {length: 1.6, enter: 0.62, leave: 0.6, aims: true, reaches: true, pose: () => ({})},
 };
 
 // A feeling is carried by the whole body: added on top of whatever the figure is doing, read from the face it is wearing.

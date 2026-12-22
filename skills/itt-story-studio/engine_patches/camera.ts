@@ -223,7 +223,7 @@ const glide = (times: number[], values: number[], t: number) => {
 	return (2 * u3 - 3 * u2 + 1) * values[i] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * values[i + 1] + (u3 - u2) * h * m[i + 1];
 };
 
-export const buildCameraPath = (world: World, plan: CameraPlan) => {
+export const buildCameraPath = (world: World, plan: CameraPlan, sides: [number, number] = [-Infinity, Infinity]) => {
 	const keys = plan.keys.map((key) => viewOf(world, plan, key));
 	const times = keys.map((key) => key.t);
 	const steady = (t: number) => {
@@ -275,8 +275,13 @@ export const buildCameraPath = (world: World, plan: CameraPlan) => {
 		position.y += size * (Math.sin(t * 0.69 + 2) * 0.8 + 0.4 * Math.sin(t * 1.93 + 1));
 		look.x += size * 0.5 * Math.sin(t * 0.97 + 0.4);
 		look.y += size * 0.5 * Math.sin(t * 1.13);
+		let kept = 1; // the lens stays inside the room: it comes nearer along its own line and sees wider, so everybody keeps their size
+		if (position.x < sides[0]) kept = (look.x - sides[0]) / (look.x - position.x);
+		if (position.x > sides[1]) kept = (sides[1] - look.x) / (position.x - look.x);
+		kept = clamp(kept, 0.35, 1);
+		position.lerp(look, 1 - kept);
 		camera.position.copy(position);
-		camera.fov = glide(times, keys.map((key) => key.fov), t);
+		camera.fov = Math.min(70, (2 * Math.atan(Math.tan((glide(times, keys.map((key) => key.fov), t) * DEG) / 2) / kept)) / DEG);
 		camera.lookAt(look);
 		camera.rotateZ(glide(times, keys.map((key) => key.tilt), t));
 		camera.updateProjectionMatrix();

@@ -1,4 +1,4 @@
-import {Box3, type InstancedMesh, type Intersection, Matrix4, type Mesh, type MeshBasicMaterial, type Object3D, PerspectiveCamera, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
+import {Box3, type InstancedMesh, type Intersection, Matrix4, type Mesh, type MeshBasicMaterial, type Object3D, PerspectiveCamera, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
 import {BODY, buildFigure, type Figure, STUD} from './body';
 import {buildRig, drawnBox, isPartOfRig, isSeenThrough, mouthFault, type Rig} from './builds';
 import {buildCameraPath} from './camera';
@@ -101,6 +101,9 @@ const isPartOf = (object: Object3D, root: Object3D) => {
 	for (let at: Object3D | null = object; at; at = at.parent) if (at === root) return true;
 	return false;
 };
+
+// A soft lamp that travels with the lens and belongs to the face: colour and strength for each time of day.
+const FACE_LIGHT: Record<string, [string, number]> = {noon: ['#fff4e2', 2.6], morning: ['#ffeed2', 2.8], overcast: ['#fff4e6', 3], golden: ['#ffe2b8', 3.4], sunset: ['#ffd9b0', 4.6], night: ['#ffe0bd', 6.5]};
 
 export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, width: number, height: number) => {
 	const scene = new Scene();
@@ -230,10 +233,12 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	}
 	for (const rope of shot.ropes) world.ropes.set(rope.name, makeRope(world, rope));
 	prepareReaches(world);
-	const firstPath = buildCameraPath(world, shot.camera);
+	const walls = shot.place.indoors ? shot.place.things.filter(({thing, turn}) => thing === 'wall' && Math.abs(turn ?? 0) === 90).map(({at}) => at[0]) : [];
+	const sides: [number, number] = [Math.max(-Infinity, ...walls.filter((x) => x < 0)) + 0.4, Math.min(Infinity, ...walls.filter((x) => x > 0)) - 0.4];
+	const firstPath = buildCameraPath(world, shot.camera, sides);
 	world.camera = firstPath.at;
 	for (const rig of rigs.values()) rig.forget();
-	const path = rigs.size ? buildCameraPath(world, shot.camera) : firstPath;
+	const path = rigs.size ? buildCameraPath(world, shot.camera, sides) : firstPath;
 	world.camera = path.at;
 	for (const rig of rigs.values()) rig.forget();
 	const length = shot.to - shot.from;
@@ -301,6 +306,18 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	const effects = buildEffects(shot.effects, spotOf, (who) => actors.get(who)!.figure);
 	scene.add(effects.group);
 	const finish = buildFinish(renderer, scene, camera, around.exposure);
+	const face = new PointLight(FACE_LIGHT[shot.time]?.[0] ?? '#fff1de', FACE_LIGHT[shot.time]?.[1] ?? 3, 7, 1.6);
+	scene.add(face);
+	const toLens = new Vector3();
+	const strength = face.intensity * (shot.place.indoors && shot.time !== 'night' ? 0.5 : 1);
+	const lightFace = (look: Vector3) => {
+		face.intensity = strength * Math.min(1, 3.6 / Math.max(1, camera.position.distanceTo(look))) ** 2; // a far picture is lit by the place, not by the lamp of a close one
+		toLens.copy(camera.position).sub(look).setY(0).normalize();
+		face.position.copy(look).addScaledVector(toLens, 1.9);
+		face.position.x -= toLens.z * 1.3;
+		face.position.z += toLens.x * 1.3;
+		face.position.y += 0.75;
+	};
 
 	const spin = (name: string, object: Object3D, t: number) => {
 		const {spins} = world.things.get(name)!.plan;
@@ -342,6 +359,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			under.position.set(rig.root.position.x, ground + 0.006, rig.root.position.z);
 		}
 		const focus = path.aim(camera, t);
+		lightFace(focus.look);
 		for (const rig of rigs.values()) rig.pose(t);
 		effects.shake(camera, t);
 		effects.pose(t, camera, focus.look);

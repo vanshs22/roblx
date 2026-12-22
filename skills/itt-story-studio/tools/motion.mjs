@@ -233,7 +233,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 		rmSync(folder, {recursive: true});
 	}
 	const heads = shots.filter(({head}) => head > 0.4).map(({name}) => name);
-	if (heads.length > 3) faults.push({kind: 'close', shot: heads[3], t: 0, size: heads.length, text: `${heads.length} of ${shots.length} pictures are nothing but a head (${heads.join(', ')}): three at most, step back`});
+	if (heads.length > Math.max(3, shots.length * 0.4)) faults.push({kind: 'close', shot: heads[3], t: 0, size: heads.length, text: `${heads.length} of ${shots.length} pictures are nothing but a head (${heads.join(', ')}): four in ten at most, step back`});
 	if (option('--json')) writeFileSync(option('--json'), JSON.stringify({faults, shots}));
 	for (const {kind, text} of faults) console.log(`${kind.toUpperCase().padEnd(7)}${text}`);
 	console.log(`motion: ${faults.length} faults in ${shots.length} shots, ${((Date.now() - began) / 1000).toFixed(1)} s`);

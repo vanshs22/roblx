@@ -4,12 +4,12 @@
  "genre": "adventure+comedy",
  "shape": "the_bet",
  "hero": "pip",
- "logline": "A big knight laughs at a small boy who wants to be a knight, until the forest gets dark.",
- "want": "Pip wants to be a knight.",
- "obstacle": "Sir Bram says he is too small.",
- "stakes": "If he fails he may never ask again.",
- "twist": "The big knight is afraid of the dark.",
- "payoff": "The knight who laughed at Pip bows to him before the king.",
+ "logline": "The loudest knight of the castle is afraid of the dark. Only a small boy knows it.",
+ "want": "to be a knight",
+ "obstacle": "the dark forest, and a knight who is too proud to say he is afraid",
+ "stakes": "without the key Bram is no longer a knight",
+ "twist": "the bravest knight is afraid of the dark, and says so in front of the king",
+ "payoff": "the boy who was laughed at stands between them as a knight",
  "cast": {
   "pip": {
    "look": "small_kid",
@@ -41,7 +41,8 @@
  },
  "props": {
   "lantern": {
-   "thing": "lantern"
+   "thing": "lantern",
+   "from": "Pip took it from the gate at night"
   },
   "key": {
    "thing": "key",
@@ -75,10 +76,7 @@
      0.6,
      0.4
     ],
-    "pip": [
-     -0.6,
-     0.8
-    ]
+    "pip": [-0.75, 0.45]
    },
    "guests": {
     "bram": "looks for the lost key of the king",
@@ -123,38 +121,48 @@
    ],
    "say": [
     [
-     "pip",
-     "I want to be a knight!"
+     "bram",
+     "I am afraid of nothing!"
     ],
     [
-     "bram",
-     "You? You are a mouse!"
+     "pip",
+     "Then why do your knees shake?"
     ]
    ],
    "do": {
-    "pip": [
-     "bow"
-    ],
     "bram": [
-     "laugh"
+     "cheer"
+    ],
+    "pip": [
+     "point bram"
     ]
    },
    "feel": {
-    "bram": "mock",
-    "pip": "brave"
+    "bram": "proud",
+    "pip": "suspicion"
    },
-   "why": "Big against small in one picture."
+   "why": "A giant in armour, and a small boy who sees through him.",
+   "shots": [
+    "mid bram push_in low",
+    "two pip push_in"
+   ]
   },
   {
-   "part": "setup",
+   "part": "problem",
    "scene": "gate",
    "on": "bram",
    "with": [
     "pip"
    ],
    "say": [
-    "bram",
-    "Then find the key the king lost."
+    [
+     "bram",
+     "I lost the king's key in the dark forest!"
+    ],
+    [
+     "bram",
+     "No key, no more knight!"
+    ]
    ],
    "do": {
     "bram": [
@@ -165,71 +173,57 @@
     ]
    },
    "feel": {
-    "bram": "proud",
-    "pip": "brave"
+    "bram": "worried",
+    "pip": "surprise"
    },
-   "why": "The bet: what must be done and what is won.",
-   "because": 1
+   "why": "Now he has to go in there, or lose everything.",
+   "because": 1,
+   "danger": true,
+   "shots": [
+    "close bram zoom_in",
+    "close pip static"
+   ]
   },
   {
-   "part": "problem",
+   "part": "try",
    "scene": "wood",
    "on": "bram",
    "with": [
     "pip"
    ],
    "say": [
-    "bram",
-    "Who is there? Go away!"
+    [
+     "pip",
+     "You are hiding!"
+    ],
+    [
+     "bram",
+     "I fear the dark. Tell nobody!"
+    ]
    ],
    "do": {
     "bram": [
      "cower"
     ],
     "pip": [
-     "walk in"
+     "look bram"
     ]
    },
    "feel": {
-    "bram": "terror",
-    "pip": "fear"
+    "bram": "fear",
+    "pip": "surprise"
    },
-   "why": "The big one is on the ground, shaking.",
+   "why": "The secret is out: the great knight is afraid of the dark.",
    "because": 2,
-   "how": "the same night they both search the wood, Pip with a lantern",
+   "how": "night falls and both have walked into the forest",
    "cut": "dip",
+   "shots": [
+    "wide bram push_in",
+    "close bram zoom_in"
+   ],
    "prop": {
     "lantern": "pip"
    }
-  },
-  {
-   "part": "try",
-   "scene": "wood",
-   "on": "pip",
-   "with": [
-    "bram"
-   ],
-   "say": [
-    [
-     "pip",
-     "You are afraid?"
-    ],
-    [
-     "bram",
-     "Only of the dark."
-    ]
-   ],
-   "do": {
-    "pip": [
-     "walk bram"
-    ]
-   },
-   "feel": {
-    "pip": "surprise",
-    "bram": "embarrassed"
-   },
-   "why": "The secret comes out.",
-   "because": 3
   },
   {
    "part": "turn",
@@ -239,8 +233,14 @@
     "bram"
    ],
    "say": [
-    "pip",
-    "Then you hold the light."
+    [
+     "pip",
+     "Take my light. I will go."
+    ],
+    [
+     "bram",
+     "But then you have no light!"
+    ]
    ],
    "do": {
     "pip": [
@@ -249,10 +249,16 @@
    },
    "feel": {
     "pip": "calm",
-    "bram": "surprise"
+    "bram": "shock"
    },
-   "why": "He could laugh back. He shares his light.",
-   "because": 4
+   "why": "The small one gives his only light away.",
+   "because": 3,
+   "costs": "his only light, alone in the dark",
+   "action_first": true,
+   "shots": [
+    "two pip push_in",
+    "close bram push_in"
+   ]
   },
   {
    "part": "climax",
@@ -263,7 +269,7 @@
    ],
    "say": [
     "pip",
-    "The key! We found it!"
+    "I found it!"
    ],
    "do": {
     "pip": [
@@ -273,51 +279,84 @@
    },
    "feel": {
     "pip": "excited",
-    "bram": "joy"
+    "bram": "surprise"
    },
-   "why": "With light they both see it.",
-   "because": 5
+   "why": "He did what the knight could not.",
+   "because": 4,
+   "shots": [
+    "full pip",
+    "close pip zoom_in"
+   ]
   },
   {
-   "part": "payoff",
+   "part": "climax",
    "scene": "hall",
-   "on": "bram",
+   "on": "king",
    "with": [
-    "pip",
-    "king"
-   ],
-   "shot": "finale",
-   "say": [
     "bram",
-    "He is the bravest of us all."
+    "pip"
+   ],
+   "say": [
+    [
+     "king",
+     "Who was brave enough?"
+    ],
+    [
+     "bram",
+     "He was. I was scared."
+    ]
    ],
    "do": {
-    "pip": [
-     "hold_up"
-    ],
     "bram": [
-     "bow"
+     "kneel"
     ],
     "king": [
      "clap"
     ]
    },
    "feel": {
-    "bram": "happy",
+    "king": "joy",
+    "bram": "embarrassed"
+   },
+   "why": "The big one bows to the small one and says the truth aloud.",
+   "because": 5,
+   "how": "at dawn they bring the key to the throne room",
+   "cut": "dip",
+   "shots": [
+    "mid king",
+    "close bram push_in"
+   ],
+   "costs": "his pride: he says before the king that he was afraid"
+  },
+  {
+   "part": "payoff",
+   "scene": "hall",
+   "on": "king",
+   "with": [
+    "bram",
+    "pip"
+   ],
+   "shot": "finale",
+   "say": [
+    "king",
+    "Then today I have two knights!"
+   ],
+   "do": {
+    "pip": [
+     "hold_up"
+    ]
+   },
+   "feel": {
+    "king": "happy",
     "pip": "joy",
-    "king": "happy"
+    "bram": "happy"
    },
-   "why": "The one who laughed now bows, as he promised.",
-   "because": 6,
-   "how": "in the morning they carry the key to the king",
-   "prop": {
-    "key": "pip",
-    "lantern": null
-   },
-   "cut": "dip"
+   "why": "He wanted to be a knight; now he is one.",
+   "because": 6
   }
  ],
  "narrator": {
   "model": "en_US-lessac-medium"
- }
+ },
+ "question": "What is the great knight so afraid of?"
 }

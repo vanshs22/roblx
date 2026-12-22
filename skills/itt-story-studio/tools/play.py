@@ -18,7 +18,7 @@ TIMES = {'give': (1.85, 0.8), 'throw': (1.15, 0.46), 'drop': (0.8, 0.16), 'pick_
          'shake_head': (0.9, 0.2), 'shrug': (1.1, 0.3), 'think': (1.8, 0.4), 'facepalm': (1.4, 0.4), 'clap': (1.5, 0.3), 'beg': (1.6, 0.4), 'fist_pump': (1.0, 0.3), 'bow': (1.4, 0.4), 'hold_up': (1.8, 0.4), 'shift': (1.6, 0.5), 'shout': (1.3, 0.2), 'laugh': (1.8, 0.3), 'double_take': (1.5, 0.66)}
 STAY = {'crouch', 'cower', 'kneel', 'sit', 'cheer', 'dance', 'guard', 'arms_crossed', 'hands_on_hips', 'weep', 'sleep', 'lie_down'}   # they last until the next act
 ALIAS = {'duck': 'crouch', 'take_hit': 'hit', 'trip': 'fall', 'grab': 'pick_up', 'sit_down': 'sit', 'cry': 'weep', 'celebrate': 'cheer', 'stop': 'stand'}
-GAP = {'give': 1.2, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
+GAP = {'give': 1.23, 'punch': 1.3, 'kick': 1.35, 'push': 1.05}   # how far apart two people of normal size stand for it
 AWAY = {'left': (-2.4, 0), 'right': (2.4, 0), 'back': (0, -3), 'front': (0, 1.6), 'away_left': (-6, 1.2), 'away_right': (6, 1.2)}
 SPEED = {'walk': 1.35, 'run': 3.7, 'sprint': 5.2, 'sneak': 0.8}
 SLOTS = [(-0.75, 1.0), (0.75, 1.0), (0.0, -0.6), (-2.1, -0.4), (2.1, -0.4), (-1.4, -1.6), (1.4, -1.6)]
@@ -128,7 +128,7 @@ class Play:
         full = lambda u: any(gap_of((b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), o.at) < 1.1 for o in self.actors.values() if o not in (a, b))
         return next((w for w in (u, (-u[0], u[1])) if not full(w)), u)
 
-    def close_in(self, a, b, t, gap, how='walk', level=False):
+    def close_in(self, a, b, t, gap, how='walk', level=False, most=64):
         """Both must be in reach before hands meet: a walks up to b, on the side a is already on."""
         begun = t; gap *= (a.scale + b.scale) / 2 + 0.35 * abs(a.scale - b.scale); far = gap_of(a.at, b.at)
         if level and b.at[1] < a.at[1] - 0.6 and not b.down and b.moves[-1]['move'] not in ('sit', 'kneel'):   # to go to somebody deep in the picture shows a back: they come forward and meet
@@ -137,7 +137,7 @@ class Play:
         if far > gap + 0.1 or far < gap - 0.2 or abs(a.at[1] - b.at[1]) > (0.1 if level else 0.35) * far:   # also when one stands behind the other: hands do not meet through a back
             u = (math.copysign(1, a.at[0] - b.at[0]), 0) if level else beside(a.at, b.at)   # a gift goes straight across, or it passes over a shoulder
             u = self.free_side(a, b, u, gap); t = self.go(a, t, (b.at[0] + u[0] * gap, b.at[1] + u[1] * gap), how, b.name, (b.name,))
-        out = lambda x, y: max(-86, min(86, bearing(x.at, y.at)))   # and both a little open towards it
+        out = lambda x, y: max(-most, min(most, bearing(x.at, y.at)))   # and both a little open towards it
         return max(self.face(a, t, out(a, b)), self.face(b, max(min(begun, t - 0.3), b.free, 0.05), out(b, a)))
 
     # ---- one act; returns (seconds at which its effect lands, end)
@@ -156,13 +156,15 @@ class Play:
             elif arg in self.props: s = self.spot_of(arg); far = max(gap_of(a.at, s), 0.01); to = tuple(s[i] + (a.at[i] - s[i]) / far * 0.9 for i in (0, 1))
             elif arg and re.match(r'^-?[\d.]+,-?[\d.]+$', arg): to = tuple(map(float, arg.split(',')))
             else: raise ValueError(f'{who} {verb}: say where to')
-            cue = self.go(a, t, to, verb); end = self.face(a, cue, bearing(a.at, other.at)) if other else cue
+            near = other and verb == 'walk' and gap_of(a.at, other.at) < 1.8   # who already stands beside somebody turns to them, and does not walk round them
+            cue = t if near else self.go(a, t, to, verb); end = self.face(a, cue, max(-64, min(64, bearing(a.at, other.at)))) if other else cue
         elif verb == 'give':
             thing = next((x for x in args if x in self.props), None) or next(iter(self.held_by(who)), None); other = next((self.actors[x] for x in args if x in self.actors), None)
             if not thing or not other: raise ValueError(f'{who} give: needs somebody to give to, and something in hand')
             held = next(m for m in reversed(other.moves) if m['move'] in STAY or m['move'] in ('stand', 'walk', 'run', 'get_up'))
             if held['move'] in STAY and held['move'] not in ('sit', 'kneel'): k = max(held['at'] + 0.5, t - 0.2, other.free - 0.6); other.put(k, 'stand'); other.free = max(other.free, k + 0.5)   # nobody takes a thing with the hands over the head
-            t = max(self.close_in(a, other, t, GAP['give'], level=True), other.free); t += 0.12; start = t; a.put(t, 'hand_over', thing=thing, who=other.name)
+            t = max(self.close_in(a, other, t, GAP['give'], level=True, most=73), other.free); t += 0.12; start = t
+            a.put(t, 'hand_over', thing=thing, who=other.name)
             cue, end = t + 0.8, t + 1.7; self.holder[thing] = other.name; other.free = end; other.busy.append((t, end)); target = other.name
             u = [(a.at[i] - other.at[i]) / max(gap_of(a.at, other.at), 0.01) for i in (0, 1)]; back = (a.at[0] + u[0] * 0.5, a.at[1] + u[1] * 0.5)   # then make room: nobody stays nose to nose
             a.put(end - 0.05, 'back_off', to=[r2(v) for v in back], facing=r2(a.facing)); a.path.append((end - 0.05, end + 0.5, back)); a.at = back; end += 0.6
@@ -202,7 +204,7 @@ class Play:
             self.holder.pop(thing); self.lying[thing] = to; cue, end = t + 0.55, t + 1.35; self.note(cue, f'the {thing} is down'); target = thing
         elif verb in ('punch', 'kick', 'push'):
             if not other: raise ValueError(f'{who} {verb}: whom?')
-            t = self.close_in(a, other, t, GAP[verb]); start = t; a.put(t, verb, target=other.name); cue, end = t + TIMES[verb][1], t + TIMES[verb][0]; self.note(cue, f'{who} {verb}es {other.name}'.replace('pushes', 'pushes').replace('kickes', 'kicks'))
+            t = self.close_in(a, other, t, GAP[verb], most=86); start = t; a.put(t, verb, target=other.name); cue, end = t + TIMES[verb][1], t + TIMES[verb][0]; self.note(cue, f'{who} {verb}es {other.name}'.replace('pushes', 'pushes').replace('kickes', 'kicks'))
         elif verb in ('fall', 'fall_front'):
             a.put(t, verb); a.down = True; cue, end = t + 0.52, t + 1.7; self.note(cue, f'{who} falls')
         elif verb == 'get_up': a.put(t, 'get_up'); a.down = False; cue, end = t + 0.9, t + 1.5; self.note(cue, f'{who} gets up')
