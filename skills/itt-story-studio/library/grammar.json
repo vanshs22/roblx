@@ -247,5 +247,23 @@
   "rise": 0.4,
   "min": 1.6,
   "cut": "cut"
+ },
+ "choker": {
+  "why": "the biggest feeling of the film: nothing but the face",
+  "a": "waist_up",
+  "b": "face",
+  "side": 6,
+  "rise": 0,
+  "min": 1.6,
+  "cut": "cut"
+ },
+ "profile": {
+  "why": "a silence between two, or two wills: both seen from the side",
+  "a": "whole_body",
+  "b": "waist_up",
+  "side": 0,
+  "rise": 0,
+  "min": 1.4,
+  "cut": "cut"
  }
 }

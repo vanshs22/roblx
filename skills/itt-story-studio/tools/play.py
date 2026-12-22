@@ -32,7 +32,7 @@ swing = lambda a, b: abs((b - a + 180) % 360 - 180)
 class Actor:
     def __init__(self, name, at, facing, scale):
         self.name, self.at, self.facing, self.scale = name, tuple(at), facing, scale
-        self.start_at, self.start_facing = self.at, facing
+        self.start_at, self.start_facing, self.bends = self.at, facing, {}
         self.moves, self.faces, self.free, self.feel, self.path, self.turns, self.busy = [{'at': 0, 'move': 'stand'}], [], 0.0, None, [(0.0, 0.0, self.at)], [(0.0, facing)], []
         self.down = False
 
@@ -41,9 +41,11 @@ class Actor:
 
     def where(self, t):
         at = self.path[0][2]
-        for t0, t1, to in self.path:
+        for i, (t0, t1, to) in enumerate(self.path):
             if t >= t1: at = to
-            elif t > t0: k = (t - t0) / (t1 - t0); return (at[0] + (to[0] - at[0]) * k, at[1] + (to[1] - at[1]) * k)
+            elif t > t0:
+                k = (t - t0) / (t1 - t0); dx, dz = to[0] - at[0], to[1] - at[1]; b = self.bends.get(i, 0) * math.sin(math.pi * k) ** 2 / (math.hypot(dx, dz) or 1)
+                return (at[0] + dx * k - dz * b, at[1] + dz * k + dx * b)
         return at
 
     def turned(self, t):
@@ -91,7 +93,7 @@ class Play:
             if 0.15 < u < 0.85 and abs(side) < 0.8 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (0.95 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
         pace = min(SPEED[how], max(0.5, far / 0.45)); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace), bend=bend)   # one small step is not a march
         a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / pace
-        a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
+        a.bends[len(a.path)] = bend or 0; a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
         if note: self.acts.append({'who': a.name, 'verb': how, 'on': note, 'thing': None, 'from': r2(t), 'cue': r2(end), 'to': r2(end), 'why': 'to get there'})
         return end + 0.12
 

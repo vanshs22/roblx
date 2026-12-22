@@ -5,6 +5,7 @@ Copy `stories/king_presents.json` (talk) or `stories/street_thief.json` (action)
 Parts in order: hook (strangest picture first), setup, problem, try, turn, climax, payoff. 10-16 beats for 30-60 s. At most 12 words a line, one picture per line.
 **Genre and cause.** `genre`: one or two of `library/genres.json` joined by `+` (`crime+family`); it sets the feelings the story must have and the music. `hero`: a cast name.
 Each person in `cast` has a `want` and a `trait`. Each beat after the first has `because`: the number or `id` of the earlier beat that made it happen. A beat nothing follows from is cut.
+**Craft book.** `library/craft.json`: 72 film words, each with when to use it and what to write here. Search it by need: `python3 tools/story.py --craft lonely`. A thing used in the climax must be seen once before.
 **Sound-off test.** Read only `do`, `feel`, `prop`. If the story is not clear, fix those, not the words. Use an object that changes hands: viewers follow objects.
 
 | Field in a beat | Write |
@@ -18,6 +19,7 @@ Each person in `cast` has a `want` and a `trait`. Each beat after the first has 
 | `fx` | `"confetti king"`, `"glow king"`, `"puff mia"`, `"shake"` |
 | `action_first` | `true`: the action comes before the line. Use it on the hook |
 | `cut`, `hold`, `time`, `turn`, `pose` | override the transition, shortest length, light, facing, start pose |
+| `hush` | `true`: the music stops for a breath before this beat. The first `turn` does it by itself |
 | `why` | the reason this picture exists. No reason: delete the beat |
 
 **When to use what.** Slow motion: once or twice, only on `impact`. Snap zoom (`react`): a feeling lands. Slow push (`tension`): before a secret. Pull out (`reveal`, `finale`): the secret, the end. Low lens (`power`): a threat. High lens (`lonely`): a loss. Whip: a chase. Flash: a hit or a burst of joy. Dip to black: time passes. Everything else: a plain cut.

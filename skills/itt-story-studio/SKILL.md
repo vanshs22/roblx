@@ -20,6 +20,7 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame` must exit 3 |
 | `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
 | `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
+| `library/craft.json` | the craft book: story, camera, edit, acting, sound and light words with a recipe for each |
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 

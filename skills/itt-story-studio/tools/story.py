@@ -52,10 +52,18 @@ def problems(s):
         if len(set(arc)) < 3: out.append(f'story: {hero} feels only {", ".join(dict.fromkeys(arc))}; a hero goes through at least three feelings')
         shown = {p for b in beats for p in (b.get('prop') or {})} | {p for b in beats for _, o in orders(b) for p in o.split()[1:] if p in s.get('props', {})}
         out += [f'props: the {p} is never used' for p in s.get('props', {}) if p not in shown]
+        for i, b in enumerate(beats, 1):   # a secret nobody could have seen coming is a cheat
+            if b['part'] != 'climax': continue
+            used = {p for _, o in orders(b) for p in o.split()[1:] if p in s.get('props', {})} | set(b.get('prop') or {}); early = {p for e in beats[:i - 1] for p in {*(e.get('prop') or {}), *[w for _, o in orders(e) for w in o.split()[1:]]}} | {p for z in s.get('scenes', {}).values() for p in z.get('things', {})}
+            out += [f'beat {i}: the {p} comes from nowhere; show it once earlier (foreshadowing)' for p in used - early]
         if not any(b['part'] == 'payoff' and set(o.split()[-1] for _, o in orders(b)) | set(b.get('prop') or {}) for b in beats): out.append('story: the payoff shows nothing coming back')
     return out
 
+def craft(need):
+    book = json.load(open(LIB / 'craft.json')); return [f'{field}: {word} - {v[0]} -> {v[1]}' for field, words in book.items() if field[0] != '_' for word, v in words.items() if need.lower() in f'{field} {word} {v[0]} {v[1]}'.lower()]
+
 if __name__ == '__main__':
+    if '--craft' in sys.argv: print('\n'.join(craft(sys.argv[-1])) or 'nothing by that word'); sys.exit(0)
     b = lambda p, i, **k: {'part': p, 'on': 'a', 'do': {'a': ['nod']}, 'feel': {'a': ['happy', 'sad', 'brave', 'cry'][i % 4]}, 'why': 'x', **({'because': i} if i else {}), **k}
     good = {'genre': 'drama', 'logline': 'x', 'want': 'x', 'obstacle': 'x', 'stakes': 'x', 'twist': 'x', 'payoff': 'x', 'cast': {'a': {'look': 'king', 'want': 'x', 'trait': 'x'}}, 'beats': [b(p, i) for i, p in enumerate(PARTS)]}
     assert problems(good) == [], problems(good)
@@ -63,4 +71,8 @@ if __name__ == '__main__':
     bad('want', want=''); bad('payoff', beats=good['beats'][:-1]); bad('share the look', cast={'a': {'look': 'king'}, 'b': {'look': 'king'}})
     bad('because', beats=[*good['beats'][:3], {k: v for k, v in good['beats'][3].items() if k != 'because'}, *good['beats'][4:]])
     bad('leads to nothing', beats=[*good['beats'][:4], {**good['beats'][4], 'because': 3}, *good['beats'][5:]]); bad('three feelings', beats=[{**x, 'feel': {'a': 'sad'}} for x in good['beats']]); bad('not one of', genre='opera')
+    import re; from finish import SPAN
+    for line in craft(''):   # every recipe in the craft book is something the tools can do
+        assert all(x in G for x in re.findall(r'shots? "(\w+)"', line)) and all(x in SPAN or x == 'cut' for x in re.findall(r'"cut": "(\w+)"', line)), line
+    scene = {'props': {'key': {'thing': 'key'}}}; bad('comes from nowhere', **scene, beats=[*good['beats'][:5], {**good['beats'][5], 'prop': {'key': 'a'}}, *good['beats'][6:]])
     assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')

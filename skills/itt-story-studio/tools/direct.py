@@ -130,7 +130,7 @@ def main(story_path, engine, voices):
         worn = [{**o, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if not (o['on'].startswith('hand_') and w in busy_hands)]
         place = scene['place']; where = f"../places/{place}.json" if (LIB / 'places' / f"{place}.json").exists() else place; light = run[0].get('time', scene['time'])
         dump(play.scene(where, light, worn, fx), P / f'scenes/{r:02d}.json')
-        filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
+        filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', 'part': b['part'], **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
         visited.add(place); last_beat = None
         for x in filmed:
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
@@ -141,7 +141,7 @@ def main(story_path, engine, voices):
             board.append({'n': len(shots), 'beat': b['n'], 'part': b['part'], 'start': round(offset + x['from'], 2), 'seconds': round(x['to'] - x['from'], 2), 'peak': round(offset + x['cue'], 2), 'scene': b['scene'], 'place': place, 'light': light, 'who': [x['who']], 'shot': x['style'], 'kind': x['kind'],
                 'say': [[q['who'], q['text']] for q in spoken if offset + x['from'] - 0.2 <= q['at'] < offset + x['to'] - 0.2], 'do': b.get('do', {}), 'feel': b.get('feel', {}), 'spots': {w: v['at'] for w, v in play.state(x['from'])['people'].items()}, 'camera': x['style'], 'cut': cut, 'fx': b.get('fx', []), 'why': x['why'], 'tension': heat[b['n'] - 1]})
             log.append({'shot': n, 'at': round(offset + x['from'], 2), **play.state(x['from'])})
-        sounds_at += [{'at': r2(offset + a), 'to': r2(offset + z), 'part': b['part'], 'beat': b['n'], 'tension': heat[b['n'] - 1], 'place': place, 'time': light, 'genre': s.get('genre', 'drama')} for b, a, z in spans]
+        sounds_at += [{'at': r2(offset + a), 'to': r2(offset + z), 'part': b['part'], 'beat': b['n'], 'tension': heat[b['n'] - 1], 'place': place, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': b.get('hush', b is next((x for x in beats if x['part'] == 'turn'), None))} for b, a, z in spans]
         for a in play.actors.values(): home['at'][a.name] = a.at; home['facing'][a.name] = a.facing
         home['lying'] = {p: at for p, at in play.lying.items()}; memory['moved'] |= set(play.start_holder) | {a['thing'] for a in play.acts if a['thing']}
         memory['holds'] = {**{p: w for p, w in memory['holds'].items() if p not in play.start_holder}, **play.holder}

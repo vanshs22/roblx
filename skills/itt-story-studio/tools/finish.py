@@ -28,14 +28,17 @@ def look(img, kind, u):
 def join(old, new, kind, u):
     """After the cut the old picture goes away: melting, or pushed off by an edge."""
     if kind == 'dissolve': return cv2.addWeighted(old, 1 - u, new, u, 0)
+    if kind == 'iris':   # the new picture opens from a point
+        h, w = new.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.circle(m, (w // 2, h // 2), int(np.hypot(w, h) / 2 * u) + 1, 255, -1); return np.where(m[..., None] > 0, new, old)
     x = int(new.shape[1] * u); out = old.copy(); out[:, :x] = new[:, :x]; return out
-SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16, 'dissolve': 0.45, 'wipe': 0.3}
+SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16, 'dissolve': 0.45, 'wipe': 0.3, 'iris': 0.5}
 
 if __name__ == '__main__':
     if sys.argv[1] == '--selftest':
         t = timeline(30, 30, [[0.2, 0.4, 0.5]]); assert abs(len(t) - 36) <= 1 and (np.diff(t) > 0).all()
         g = np.full((40, 30, 3), 90, np.uint8)
         assert join(g, g * 0, 'dissolve', 0.5).mean() == 45 and join(g, g * 0, 'wipe', 0.5)[0, 2, 0] == 0
+        assert join(g, g * 0, 'iris', 0.3)[20, 15, 0] == 0 and join(g, g * 0, 'iris', 0.3)[0, 0, 0] == 90
         for k in SPAN: assert look(g, k, -0.3).shape == g.shape == look(g, k, 0.0).shape
         print('selftest ok'); sys.exit(0)
     P = pathlib.Path(sys.argv[1]); src = str(P / 'renders' / f'{sys.argv[2]}.mp4'); edit = json.load(open(P / 'edit.json'))
@@ -65,7 +68,7 @@ if __name__ == '__main__':
         if f - i > 0.05 and nxt is not None and i + 1 not in hard: img = cv2.addWeighted(now, 1 - (f - i), nxt, f - i, 0)
         for c, k in cutf:
             u = (f - c) / (SPAN[k] * fps)
-            if k in ('dissolve', 'wipe'): img = join(held, img, k, u) if 0 <= u < 1 and held is not None else img
+            if k in ('dissolve', 'wipe', 'iris'): img = join(held, img, k, u) if 0 <= u < 1 and held is not None else img
             elif -1 < u < 1: img = look(img, k, u)
         enc.stdin.write(img.tobytes())
     enc.stdin.close(); sys.exit(enc.wait())

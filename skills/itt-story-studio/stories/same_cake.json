@@ -1,0 +1,481 @@
+{
+ "name": "same_cake",
+ "title": "The Same Cake Every Day",
+ "genre": "mystery+family",
+ "hero": "mia",
+ "logline": "A baker's girl follows an old man who buys the same cake every day, and finds out who he buys it for.",
+ "want": "Mia wants to know where all the cakes go.",
+ "obstacle": "Grandpa keeps it a secret and never explains.",
+ "stakes": "If nobody knows, he carries it alone for ever.",
+ "twist": "His wife forgets every night, so every day he gives her the same birthday.",
+ "payoff": "The same cake, the same door, but this time he does not come alone.",
+ "narrator": {
+  "model": "en_US-lessac-medium",
+  "slow": 1.04
+ },
+ "cast": {
+  "mia": {
+   "look": "hero_girl",
+   "voice": {
+    "model": "en_US-amy-medium",
+    "pitch": 1.14
+   },
+   "want": "to know where the cakes go",
+   "trait": "nosy, with a big heart",
+   "ties": "works for the baker, wonders about grandpa"
+  },
+  "grandpa": {
+   "look": "grandpa",
+   "voice": {
+    "model": "en_GB-alan-medium",
+    "pitch": 0.95
+   },
+   "want": "one good day for his wife, every day",
+   "trait": "patient, never complains",
+   "ties": "loves granny"
+  },
+  "granny": {
+   "look": "grandma",
+   "voice": {
+    "model": "en_US-lessac-medium",
+    "pitch": 1.05
+   },
+   "want": "to know who this kind man is",
+   "trait": "warm, even when lost",
+   "ties": "does not remember grandpa"
+  },
+  "baker": {
+   "look": "shopkeeper",
+   "voice": {
+    "model": "en_US-ryan-medium",
+    "pitch": 0.96
+   },
+   "want": "to sell cakes",
+   "trait": "gruff, soft inside",
+   "ties": "mia's boss"
+  }
+ },
+ "props": {
+  "cake": {
+   "thing": "cake",
+   "scale": 1.15
+  },
+  "flower": {
+   "thing": "flower",
+   "scale": 1.2
+  }
+ },
+ "scenes": {
+  "street": {
+   "place": "high_street",
+   "time": "morning",
+   "spots": {
+    "grandpa": [
+     0.7,
+     1.2
+    ],
+    "baker": [
+     -0.7,
+     1.0
+    ],
+    "mia": [
+     -2.0,
+     0.4
+    ]
+   }
+  },
+  "park": {
+   "place": "park",
+   "time": "noon",
+   "spots": {
+    "grandpa": [
+     0.5,
+     1.0
+    ],
+    "mia": [
+     -1.8,
+     0.0
+    ]
+   },
+   "things": {
+    "flower": [
+     1.3,
+     1.1
+    ]
+   }
+  },
+  "home": {
+   "place": "living_room",
+   "time": "golden",
+   "spots": {
+    "granny": [
+     0.75,
+     0.8
+    ],
+    "grandpa": [
+     -0.75,
+     0.8
+    ],
+    "mia": [
+     -1.9,
+     -0.4
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "cake",
+   "part": "hook",
+   "scene": "street",
+   "on": "grandpa",
+   "with": [
+    "baker"
+   ],
+   "prop": {
+    "cake": "baker"
+   },
+   "say": [
+    "narrator",
+    "He buys the same cake every day. He never eats it."
+   ],
+   "do": [
+    "baker give grandpa",
+    "grandpa nod"
+   ],
+   "feel": {
+    "baker": "confused",
+    "grandpa": "calm"
+   },
+   "why": "A small riddle in one picture: a man, a cake, no appetite."
+  },
+  {
+   "id": "ask",
+   "part": "setup",
+   "scene": "street",
+   "on": "mia",
+   "with": [
+    "grandpa"
+   ],
+   "because": "cake",
+   "say": [
+    [
+     "mia",
+     "Who is it for?"
+    ],
+    [
+     "grandpa",
+     "Nobody you know."
+    ]
+   ],
+   "do": {
+    "grandpa": [
+     "shake_head"
+    ]
+   },
+   "feel": {
+    "mia": "confused",
+    "grandpa": "sad"
+   },
+   "why": "She asks what we ask. His face says it is not nobody."
+  },
+  {
+   "id": "follow",
+   "part": "problem",
+   "scene": "street",
+   "on": "mia",
+   "with": [
+    "grandpa"
+   ],
+   "because": "ask",
+   "say": [
+    "narrator",
+    "So one day, Mia followed him."
+   ],
+   "do": [
+    "grandpa walk away_right",
+    "mia sneak 1.2,1.0"
+   ],
+   "feel": {
+    "mia": "suspicion"
+   },
+   "why": "Curiosity turns into a chase in slippers."
+  },
+  {
+   "id": "flower",
+   "part": "try",
+   "scene": "park",
+   "shot": "high",
+   "on": "grandpa",
+   "with": [
+    "mia"
+   ],
+   "because": "follow",
+   "say": [
+    "narrator",
+    "He stopped for one flower. Always one."
+   ],
+   "do": [
+    "grandpa put_down cake",
+    "grandpa pick_up flower"
+   ],
+   "feel": {
+    "grandpa": "calm",
+    "mia": "confused"
+   },
+   "why": "The clue: nobody picks a flower for nobody."
+  },
+  {
+   "id": "door",
+   "part": "try",
+   "scene": "home",
+   "on": "granny",
+   "with": [
+    "grandpa"
+   ],
+   "because": "flower",
+   "prop": {
+    "cake": null,
+    "flower": "grandpa"
+   },
+   "say": [
+    "granny",
+    "Hello. Do I know you?"
+   ],
+   "do": {
+    "granny": [
+     "shift"
+    ],
+    "grandpa": [
+     "walk -0.5,0.8"
+    ]
+   },
+   "feel": {
+    "granny": "confused",
+    "grandpa": "sad"
+   },
+   "cut": "dissolve",
+   "why": "The line that opens the secret. She asks it kindly."
+  },
+  {
+   "id": "secret",
+   "part": "turn",
+   "scene": "home",
+   "shot": "tension",
+   "on": "grandpa",
+   "with": [
+    "granny"
+   ],
+   "because": "door",
+   "say": [
+    "narrator",
+    "They have been married for fifty years."
+   ],
+   "do": [
+    "grandpa give granny"
+   ],
+   "feel": {
+    "grandpa": "brave",
+    "granny": "surprise"
+   },
+   "why": "The whole story turns: she is not a stranger. He is."
+  },
+  {
+   "id": "forget",
+   "part": "turn",
+   "scene": "home",
+   "shot": "react",
+   "on": "mia",
+   "because": "secret",
+   "say": [
+    "narrator",
+    "Every night, she forgets."
+   ],
+   "do": {
+    "mia": [
+     "shift"
+    ]
+   },
+   "feel": {
+    "mia": "cry"
+   },
+   "why": "Mia understands for us."
+  },
+  {
+   "id": "birthday",
+   "part": "climax",
+   "scene": "home",
+   "on": "granny",
+   "with": [
+    "grandpa"
+   ],
+   "because": "forget",
+   "prop": {
+    "flower": null,
+    "cake": "grandpa"
+   },
+   "say": [
+    [
+     "grandpa",
+     "Happy birthday, my love."
+    ],
+    [
+     "granny",
+     "For me? Today?"
+    ]
+   ],
+   "do": [
+    "grandpa give granny"
+   ],
+   "feel": {
+    "grandpa": "happy",
+    "granny": "joy"
+   },
+   "why": "Now we know who the cake is for."
+  },
+  {
+   "id": "every",
+   "part": "climax",
+   "scene": "home",
+   "shot": "orbit",
+   "on": "granny",
+   "with": [
+    "grandpa"
+   ],
+   "because": "birthday",
+   "say": [
+    "narrator",
+    "So every day, he gives her the best day."
+   ],
+   "do": {
+    "granny": [
+     "laugh"
+    ],
+    "grandpa": [
+     "clap"
+    ]
+   },
+   "feel": {
+    "grandpa": "joy",
+    "granny": "joy"
+   },
+   "why": "The riddle of the first picture is answered by love."
+  },
+  {
+   "id": "free",
+   "part": "payoff",
+   "scene": "street",
+   "later": true,
+   "on": "mia",
+   "with": [
+    "grandpa",
+    "baker"
+   ],
+   "because": "every",
+   "cut": "dip",
+   "prop": {
+    "cake": "mia"
+   },
+   "at": {
+    "mia": [
+     -0.7,
+     1.2
+    ],
+    "grandpa": [
+     0.7,
+     1.2
+    ],
+    "baker": [
+     -2.0,
+     0.2
+    ]
+   },
+   "say": [
+    "mia",
+    "Today, we all come!"
+   ],
+   "do": [
+    "mia give grandpa",
+    "baker cheer"
+   ],
+   "feel": {
+    "mia": "happy",
+    "grandpa": "cry",
+    "baker": "happy"
+   },
+   "why": "The first picture again. This time somebody gives, nobody sells."
+  },
+  {
+   "id": "party",
+   "part": "payoff",
+   "scene": "home",
+   "later": true,
+   "shot": "finale",
+   "on": "granny",
+   "with": [
+    "grandpa",
+    "mia",
+    "baker"
+   ],
+   "because": [
+    "free",
+    "birthday"
+   ],
+   "at": {
+    "granny": [
+     0.45,
+     0.9
+    ],
+    "grandpa": [
+     -0.55,
+     0.9
+    ],
+    "mia": [
+     -1.7,
+     0.3
+    ],
+    "baker": [
+     1.7,
+     0.2
+    ]
+   },
+   "prop": {
+    "cake": "granny"
+   },
+   "say": [
+    [
+     "granny",
+     "Is it my birthday?"
+    ],
+    [
+     "mia",
+     "Every day!"
+    ]
+   ],
+   "do": {
+    "granny": [
+     "hold_up"
+    ],
+    "mia": [
+     "cheer"
+    ],
+    "baker": [
+     "clap"
+    ],
+    "grandpa": [
+     "laugh"
+    ]
+   },
+   "feel": {
+    "granny": "joy",
+    "grandpa": "happy",
+    "mia": "joy",
+    "baker": "joy"
+   },
+   "fx": [
+    "confetti granny"
+   ],
+   "why": "She will forget it. They will not."
+  }
+ ]
+}

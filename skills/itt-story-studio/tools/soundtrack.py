@@ -95,6 +95,8 @@ def main(engine, project, out, earshot, cache):
         tail = int(SR * 0.35); hall = np.random.default_rng(3).normal(0, 1, (tail, 2)) * np.exp(-np.arange(tail) / SR * 16)[:, None]; hall[:int(SR * 0.012)] = 0; hall /= np.sqrt((hall ** 2).sum(0)); size = n + tail
         for k, much in (('voice', 0.7), ('foley', 1.0)): bus[k] += np.fft.irfft(np.fft.rfft(bus[k] * wet[:, None], size, 0) * np.fft.rfft(hall, size, 0), size, 0)[:n] * much
     m = min(n, len(x)); bus['music'][:m] = x[:m] / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-26)
+    for at in [when(m['at']) for m in mood if m.get('hush')]:   # the breath before the secret
+        gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.25, at + 0.55, at + 1.5], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.4 + 0.6 * gain)[:, None]
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'mix.raw'; mix.astype(np.float32).tofile(tmp); src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(tmp)]
     said = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(said[said.rindex('{'):])

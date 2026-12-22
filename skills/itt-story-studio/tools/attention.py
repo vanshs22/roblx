@@ -28,7 +28,12 @@ def moments(play, beat, t0, t1):
         if who and ear and ear in beat['who'] and long > 1.9: ask(s['from'] + long * 0.6, ear, 'react', 2, f'{ear} hears it', partner=who)
     for c in play.changes:
         if t0 - 0.01 <= c['at'] < t1: ask(c['at'] - 0.15, c['who'], 'react', 4 if c['feel'] in STRONG else 3, f"{c['who']} turns {c['feel']}: {c['because']}", strong=c['feel'] in STRONG)
-    style = beat.get('shot')
+    style = beat.get('shot'); part, used = beat.get('part'), play.memory.setdefault('once', set())
+    if not style:   # shots a director reaches for when the story calls: craft.json
+        peak = next((m for m in out if part == 'climax' and m['kind'] == 'react' and m.get('strong')), None); leaves = next((m for m in out if part in ('turn', 'climax', 'payoff') and m['kind'] == 'action' and m['act']['verb'] == 'walk' and 'away' in str(m['act']['on'])), None)
+        down = next((m for m in out if m['kind'] == 'react' and len(beat['who']) == 1 and m['who'] == on and any(c['feel'] in ('sad', 'disappointed', 'cry') and t0 - 0.01 <= c['at'] < t1 for c in play.changes if c['who'] == on)), None)
+        for m, how in ((peak, 'choker'), (leaves, 'away'), (down, 'high')):
+            if m and how not in used: m.update(style=how, strong=False); used.add(how); break
     if out and min(m['t'] for m in out) < t0 + 0.6: min(out, key=lambda m: m['t'])['t'] = t0
     else: ask(t0, on, 'open', 3, beat.get('why') or f'on {on}')
     if style:   # the writer asked for a shot: it goes to the first moment that is about that person
@@ -110,7 +115,7 @@ def lens(play, m, t0, t1, scene_first):
     g = G[style]; A, B = g['a'], g['b']
     if kind == 'react' and style == 'talk': A = B = 'chest_up'
     if kind == 'closer': A, B = 'waist_up', 'chest_up'
-    if feel in ('cry', 'crying', 'sad') and B in ('chest_up', 'face') and kind != 'insert': A = B = 'waist_up'   # grief bows the head: leave it room
+    if feel in ('cry', 'crying', 'sad') and B in ('chest_up', 'face') and kind != 'insert' and style != 'choker': A = B = 'waist_up'   # grief bows the head: leave it room
     if kind == 'wider': A = B = 'whole_body'
     if b and (kind == 'action' or style == 'two') and style in ('action', 'impact', 'two'): A, B = ('wide', 'wide') if apart > 2.4 else ('whole_body', 'whole_body')
     facing = a.turned(t0 + min(0.5, long / 2)); drift = clamp(facing * (0.6 if kind in ('talk', 'react', 'open') and not b else 0.42), -52, 52); s0, s1 = g['side'], g.get('to_side', g['side'] * 0.4)
@@ -150,7 +155,7 @@ def lens(play, m, t0, t1, scene_first):
         load = [p for p in mine if play.carry_of(p) == 'drag']   # what somebody pulls is half of the picture
         for k in (k0, k1): k.pop('include', None); k.update({'include': load, 'framing': 'whole_body'} if load else {})
         lead = moving[0]
-        y0, y1 = clear_view(play, owner, [], t0, t1, y0, y1); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
+        y0, y1 = clear_view(play, owner, [], t0, t1, y0, y1, 6.5); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
         return style, {'keys': [k0, k1], 'follow': who, **more}
     return style, {'keys': [k0, k1], **more}
 
