@@ -60,7 +60,7 @@
      "kind": "boots",
      "colour": "#8b97a5",
      "trim": "#b5402f",
-     "size": 1.6
+     "size": 1.3
     },
     "extras": null,
     "hat": null
@@ -190,7 +190,10 @@
      ]
     }
    ],
-   "why": "the rule is seen before it is explained"
+   "why": "the rule is seen before it is explained",
+   "sound": [
+    "a crowd laughing and cheering outdoors @0.05 -19db"
+   ]
   },
   {
    "step": "how",
@@ -246,6 +249,9 @@
      "text": "+1 INCH",
      "from": "inch"
     }
+   ],
+   "sound": [
+    "a small cartoon pop upward @lie -13db"
    ]
   },
   {
@@ -297,7 +303,10 @@
      "thick": 0.07
     }
    ],
-   "why": "the rule at its biggest, as a joke"
+   "why": "the rule at its biggest, as a joke",
+   "sound": [
+    "a rope creaking tight @tie -12db"
+   ]
   },
   {
    "step": "law",
@@ -320,12 +329,15 @@
     }
    ],
    "captions": 0.8,
-   "why": "the danger, on a sign"
+   "why": "the danger, on a sign",
+   "sound": [
+    "a wooden sign hammered once @0.03 -11db"
+   ]
   },
   {
    "step": "person",
    "say": "My dad never floats.",
-   "in": "porch golden",
+   "in": "porch morning",
    "see": "full dad push_in",
    "who": {
     "dad": {
@@ -341,7 +353,10 @@
      "feel": "smile"
     }
    },
-   "why": "we like him, and he looks safe"
+   "why": "we like him, and he looks safe",
+   "sound": [
+    "a warm wooden door opening @0.02 -16db"
+   ]
   },
   {
    "step": "odd",
@@ -350,66 +365,57 @@
    "key": {
     "iron": "#7fd0ff"
    },
-   "in": "porch golden",
-   "why": "we see what he wears: heavy steps, close to the ground",
+   "in": "porch morning",
+   "why": "the odd thing, alone and huge",
    "camera": {
     "keys": [
      {
       "at": 0,
       "from": [
-       1.5,
-       0.5,
-       6.6
+       0.9,
+       0.75,
+       5.4
       ],
       "look": [
-       0.1,
-       0.62,
-       1
+       0,
+       0.42,
+       1.6
       ],
-      "fov": 30
+      "fov": 32
      },
      {
       "at": "end",
       "from": [
-       1.25,
-       0.42,
-       5.9
+       0.45,
+       0.5,
+       4.3
       ],
       "look": [
-       0.1,
-       0.5,
-       1.8
+       0,
+       0.42,
+       1.6
       ],
-      "fov": 30
+      "fov": 32
      }
     ]
    },
-   "who": {
-    "dad": {
+   "who": {},
+   "fx": [],
+   "of": "boots",
+   "builds": [
+    {
+     "build": "iron_boots",
+     "name": "boots",
      "at": [
-      0.1,
-      0.3
+      0,
+      1.6
      ],
-     "turn": 0,
-     "do": [
-      "walk 0.1,2.1"
-     ],
-     "feel": "smile"
-    }
-   },
-   "fx": [
-    {
-     "effect": "shake",
-     "from": 0.5,
-     "to": 0.7
-    },
-    {
-     "effect": "shake",
-     "from": 1.0,
-     "to": 1.2
+     "facing": -14
     }
    ],
-   "of": "boots"
+   "sound": [
+    "a heavy iron boot set down on wood @0.05 -10db"
+   ]
   },
   {
    "step": "wrong",
@@ -427,47 +433,48 @@
        {
         "at": 0,
         "from": [
-         -1.5,
-         0.45,
-         5.6
+         0.6,
+         0.6,
+         4.9
         ],
         "look": [
-         0.1,
-         0.5,
-         1
+         -0.1,
+         0.42,
+         1.6
         ],
-        "fov": 30
+        "fov": 33
        },
        {
         "at": "end",
         "from": [
-         -1.35,
-         0.4,
-         5.2
+         0.6,
+         0.6,
+         4.6
         ],
         "look": [
-         0.1,
+         -0.1,
          0.42,
-         1.2
+         1.6
         ],
-        "fov": 30
+        "fov": 33
        }
       ]
      },
-     "who": {
-      "dad": {
+     "who": {},
+     "of": "boots",
+     "builds": [
+      {
+       "build": "iron_boots",
+       "name": "boots",
        "at": [
-        0.1,
-        0.7
-       ],
-       "turn": -10,
-       "do": [
-        "walk 0.1,1.4"
-       ],
-       "feel": "smile"
+        -0.1,
+        1.7
+       ]
       }
-     },
-     "of": "boots"
+     ],
+     "sound": [
+      "metal creaking under strain @0.05 -12db"
+     ]
     },
     {
      "on": "broke",
@@ -537,10 +544,14 @@
       {
        "effect": "shake",
        "from": 0,
-       "to": 0.25
+       "to": 0.15,
+       "size": 0.6
       }
      ],
-     "of": "boots"
+     "of": "boots",
+     "sound": [
+      "a metal chain breaking with a loud clang @0 -7db"
+     ]
     }
    ]
   },
@@ -628,7 +639,10 @@
      ]
     }
    },
-   "why": "he lies, and his face slides up out of the picture"
+   "why": "he lies, and his face slides up out of the picture",
+   "sound": [
+    "a rising slide whistle @fine+0.15 -14db"
+   ]
   },
   {
    "step": "wrong",
@@ -649,7 +663,10 @@
      "feel": "scared"
     }
    },
-   "why": "small man, big night"
+   "why": "small man, big night",
+   "sound": [
+    "a strong gust of wind @0.02 -11db"
+   ]
   },
   {
    "step": "try",
@@ -690,6 +707,9 @@
        ],
        "thick": 0.06
       }
+     ],
+     "sound": [
+      "a hand grabbing rope tight @0.1 -11db"
      ]
     },
     {
@@ -769,7 +789,10 @@
        "thick": 0.07
       }
      ],
-     "why": "seen from where he is now: she gets smaller"
+     "why": "seen from where he is now: she gets smaller",
+     "sound": [
+      "a thick rope snapping @snapped -7db"
+     ]
     }
    ]
   },
@@ -919,7 +942,10 @@
       "focus": "dad_bare"
      }
     ]
-   }
+   },
+   "sound": [
+    "two bare feet landing softly on stone @down -9db"
+   ]
   },
   {
    "step": "last",
@@ -989,7 +1015,10 @@
        }
       ]
      },
-     "of": "bare feet"
+     "of": "bare feet",
+     "sound": [
+      "birds singing in the morning @0 -19db"
+     ]
     },
     {
      "on": "Barefoot",
@@ -1016,7 +1045,10 @@
        ]
       }
      ],
-     "why": "what he no longer needs"
+     "why": "what he no longer needs",
+     "sound": [
+      "a small warm bell @Barefoot -14db"
+     ]
     }
    ]
   }

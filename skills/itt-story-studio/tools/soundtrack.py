@@ -53,6 +53,7 @@ def main(engine, project, out, earshot, cache):
     for scene, at in offsets.items():
         for f in json.load(open(P / scene)).get('effects', []):
             if f['effect'] in MAP['effects']: want(MAP['effects'][f['effect']], at + f['from'], 0, 3, f['effect'])
+    for q in json.load(open(P / 'sounds.json')) if (P / 'sounds.json').exists() else []: want((q['sound'], q['db'] - 3), q['at'], 0, 3, 'written in the story')
     turn = next((m['at'] for m in mood if m['part'] == 'climax'), None)
     if turn: want(MAP['reveal'], turn - 1.5, 0, 3, 'the climax is coming')
     def make(words, take):

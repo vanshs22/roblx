@@ -1,7 +1,7 @@
 # How to make a video: one story file
 
 You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the timing, the cuts, the cameras and the project from it.
-Copy `stories/lies.json` and change it. Never write shot files by hand.
+Copy `stories/lies.json` (a father who lies) or `stories/balloon.json` (a baker without a balloon) and change it. Never write shot files by hand.
 
 **A video is told, not played.** One narrator tells it. Every sentence gets its own picture, and the picture shows what the sentence NAMES. People standing in a room and talking is not a story.
 
@@ -49,6 +49,7 @@ Ask of each sentence: which thing, person or place does it name? Show that.
 
 `see` = size + whom or what + move + angle. Sizes: `wide full mid close extreme view`. Moves: `push_in pull_out orbit slide static`. Angle: `low high`. `side:20` goes round the person.
 Your own camera: `"camera": {"keys": [{"at": 0, "from": [x,height,z], "look": [x,height,z], "fov": 34}, {"at": "end", ...}]}`. Use it for feet, for somebody who leaves the picture, and to look down from the sky.
+**The odd thing is a hero too.** Show it alone and large, as the same model, when it is named, when it breaks and in the last picture.
 A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 
 **Settings.** `"in": "<place> <time>"`. At least 5 different ones. The same place at another time is a new one and costs nothing. Let the light follow the story: noon for the wonder, golden for the person we like, sunset when it breaks, night for the worst, morning for the end.
@@ -71,7 +72,11 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 - `feel`: `smile happy laugh worried sad crying scared terrified shock surprised angry smug embarrassed determined`. `talk@word for 0.9` moves the mouth and keeps the feeling. Put it on a line somebody says.
 - `@word` is a word said in this picture; `@word+0.2`, `@word#2` (second time), `@end-0.5`.
 - `"quote": "dad"`: words in quotation marks are spoken by dad's own voice.
+- Small things need a place at eye height: `{"thing": "table", "at": [0, 1.2]}` and `{"thing": "bread", "name": "bread", "at": [0, 0.8, 1.2]}` ([right, height, toward us]). Balloons and lanterns hang in the air the same way.
+- Keep the space in front of a face free. Put many things round and behind the person.
 - `things`, `builds`, `crowds`, `ropes`, `fx`: the engine's own fields. `fx`: `sparks shake glow rain snow fire smoke puff confetti lightning`, and `words` for letters that rise from a head.
+- Name a thing and let somebody `look` at it, `point` at it or `give` it: in `mid`, `full` and `wide` pictures the camera then keeps it in.
+- `sound`: `["a thick rope snapping @snapped -7db"]`, what the picture sounds like in plain words. Give nearly every picture one. Main event -7 to -10db, small ones -11 to -15db, air and crowds -19db.
 - `key`: one coloured caption word where it matters. `pause`: silence before the line. `"hush": true`: the music stops for the twist.
 
 ## 4. Steps
