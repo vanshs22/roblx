@@ -9,7 +9,7 @@
  "obstacle": "Sir Bram says he is too small.",
  "stakes": "If he fails he may never ask again.",
  "twist": "The big knight is afraid of the dark.",
- "payoff": "The sword that was too heavy for Pip is held out to him by the knight.",
+ "payoff": "The knight who laughed at Pip bows to him before the king.",
  "cast": {
   "pip": {
    "look": "small_kid",
@@ -153,14 +153,8 @@
     "pip"
    ],
    "say": [
-    [
-     "bram",
-     "The king lost his key in the wood."
-    ],
-    [
-     "bram",
-     "Find it first, and I will bow."
-    ]
+    "bram",
+    "Then find the key the king lost."
    ],
    "do": {
     "bram": [
@@ -180,30 +174,6 @@
   {
    "part": "problem",
    "scene": "wood",
-   "on": "pip",
-   "how": "the same night Pip walks into the wood with a lantern",
-   "prop": {
-    "lantern": "pip"
-   },
-   "say": [
-    "pip",
-    "I am not scared. I am not scared."
-   ],
-   "do": {
-    "pip": [
-     "walk in",
-     "look key"
-    ]
-   },
-   "feel": {
-    "pip": "fear"
-   },
-   "why": "Alone in the dark with one small light.",
-   "because": 2
-  },
-  {
-   "part": "try",
-   "scene": "wood",
    "on": "bram",
    "with": [
     "pip"
@@ -215,17 +185,25 @@
    "do": {
     "bram": [
      "cower"
+    ],
+    "pip": [
+     "walk in"
     ]
    },
    "feel": {
     "bram": "terror",
-    "pip": "shock"
+    "pip": "fear"
    },
    "why": "The big one is on the ground, shaking.",
-   "because": 3
+   "because": 2,
+   "how": "the same night they both search the wood, Pip with a lantern",
+   "cut": "dip",
+   "prop": {
+    "lantern": "pip"
+   }
   },
   {
-   "part": "turn",
+   "part": "try",
    "scene": "wood",
    "on": "pip",
    "with": [
@@ -234,7 +212,7 @@
    "say": [
     [
      "pip",
-     "Sir Bram? You are afraid?"
+     "You are afraid?"
     ],
     [
      "bram",
@@ -251,7 +229,7 @@
     "bram": "embarrassed"
    },
    "why": "The secret comes out.",
-   "because": 4
+   "because": 3
   },
   {
    "part": "turn",
@@ -274,7 +252,7 @@
     "bram": "surprise"
    },
    "why": "He could laugh back. He shares his light.",
-   "because": 5
+   "because": 4
   },
   {
    "part": "climax",
@@ -298,42 +276,7 @@
     "bram": "joy"
    },
    "why": "With light they both see it.",
-   "because": 6
-  },
-  {
-   "part": "climax",
-   "scene": "hall",
-   "on": "pip",
-   "with": [
-    "king"
-   ],
-   "prop": {
-    "lantern": null
-   },
-   "how": "in the morning they carry the key to the king",
-   "cut": "dip",
-   "say": [
-    [
-     "king",
-     "Who found my key?"
-    ],
-    [
-     "pip",
-     "We did. Together."
-    ]
-   ],
-   "do": {
-    "pip": [
-     "walk in",
-     "give king"
-    ]
-   },
-   "feel": {
-    "pip": "proud",
-    "king": "surprise"
-   },
-   "why": "He could take all the glory; he does not.",
-   "because": 7
+   "because": 5
   },
   {
    "part": "payoff",
@@ -349,11 +292,11 @@
     "He is the bravest of us all."
    ],
    "do": {
+    "pip": [
+     "hold_up"
+    ],
     "bram": [
      "bow"
-    ],
-    "pip": [
-     "cheer"
     ],
     "king": [
      "clap"
@@ -365,7 +308,13 @@
     "king": "happy"
    },
    "why": "The one who laughed now bows, as he promised.",
-   "because": 8
+   "because": 6,
+   "how": "in the morning they carry the key to the king",
+   "prop": {
+    "key": "pip",
+    "lantern": null
+   },
+   "cut": "dip"
   }
  ],
  "narrator": {

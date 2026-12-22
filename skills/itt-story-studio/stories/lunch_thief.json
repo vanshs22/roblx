@@ -217,7 +217,7 @@
    "because": 3
   },
   {
-   "part": "try",
+   "part": "turn",
    "scene": "yard",
    "on": "max",
    "with": [
@@ -226,7 +226,7 @@
    ],
    "say": [
     "lily",
-    "I had no breakfast. Thank you, Tim."
+    "I had no breakfast."
    ],
    "do": {
     "max": [
@@ -241,38 +241,6 @@
    "because": 4
   },
   {
-   "part": "turn",
-   "scene": "yard",
-   "on": "max",
-   "with": [
-    "lily"
-   ],
-   "say": [
-    [
-     "max",
-     "You have no lunch?"
-    ],
-    [
-     "lily",
-     "Please do not tell anybody."
-    ]
-   ],
-   "do": {
-    "max": [
-     "walk lily"
-    ],
-    "lily": [
-     "recoil"
-    ]
-   },
-   "feel": {
-    "max": "sad",
-    "lily": "fear"
-   },
-   "why": "He could shout now. He does not.",
-   "because": 5
-  },
-  {
    "part": "climax",
    "scene": "yard",
    "on": "max",
@@ -281,14 +249,8 @@
     "tim"
    ],
    "say": [
-    [
-     "max",
-     "Keep it. It is yours."
-    ],
-    [
-     "tim",
-     "You are not angry?"
-    ]
+    "max",
+    "Keep it. Tomorrow I bring two!"
    ],
    "do": {
     "max": [
@@ -299,38 +261,10 @@
    "feel": {
     "max": "embarrassed",
     "lily": "surprise",
-    "tim": "surprise"
-   },
-   "why": "The one who was robbed gives it away.",
-   "because": 6
-  },
-  {
-   "part": "climax",
-   "scene": "yard",
-   "on": "max",
-   "with": [
-    "tim",
-    "lily"
-   ],
-   "say": [
-    "max",
-    "Tomorrow I bring two!"
-   ],
-   "do": {
-    "max": [
-     "shrug",
-     "laugh"
-    ],
-    "tim": [
-     "jump"
-    ]
-   },
-   "feel": {
-    "max": "proud",
     "tim": "joy"
    },
-   "why": "A joke that is also a promise.",
-   "because": 7
+   "why": "The one who was robbed gives it away.",
+   "because": 5
   },
   {
    "part": "payoff",
@@ -365,13 +299,13 @@
     ]
    },
    "feel": {
-    "max": "happy",
+    "max": "proud",
     "lily": "joy",
     "tim": "joy",
     "teacher": "happy"
    },
    "why": "The picture of the hook again: same room, same box, now given.",
-   "because": 8
+   "because": 6
   }
  ],
  "narrator": {

@@ -152,8 +152,7 @@
    "do": {
     "zoe": [
      "walk in",
-     "look left",
-     "look right"
+     "look left"
     ]
    },
    "feel": {
@@ -185,7 +184,7 @@
     ]
    },
    "feel": {
-    "zoe": "terror",
+    "zoe": "suspicion",
     "inventor": "calm"
    },
    "why": "The one she fears stands there, and he holds it.",
@@ -214,8 +213,8 @@
     ]
    },
    "feel": {
-    "inventor": "calm",
-    "zoe": "suspicion"
+    "zoe": "surprise",
+    "inventor": "calm"
    },
    "why": "The frightening hands give.",
    "because": 4
@@ -228,14 +227,8 @@
     "inventor"
    ],
    "say": [
-    [
-     "zoe",
-     "Why does nobody know you are nice?"
-    ],
-    [
-     "inventor",
-     "Nobody ever asked."
-    ]
+    "zoe",
+    "Why does nobody know you are nice?"
    ],
    "do": {
     "zoe": [
@@ -251,34 +244,6 @@
    },
    "why": "The answer is so simple that it hurts.",
    "because": 5
-  },
-  {
-   "part": "climax",
-   "scene": "park",
-   "on": "zoe",
-   "with": [
-    "inventor",
-    "leo"
-   ],
-   "say": [
-    "zoe",
-    "Leo! Come and say hello!"
-   ],
-   "do": {
-    "zoe": [
-     "wave"
-    ],
-    "leo": [
-     "walk in"
-    ]
-   },
-   "feel": {
-    "zoe": "joy",
-    "leo": "confused",
-    "inventor": "surprise"
-   },
-   "why": "She does what nobody did.",
-   "because": 6
   },
   {
    "part": "payoff",
@@ -313,7 +278,7 @@
     "zoe": "joy"
    },
    "why": "The boy who hid now asks him first.",
-   "because": 7
+   "because": 6
   }
  ],
  "narrator": {

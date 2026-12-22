@@ -6,7 +6,7 @@
  "hero": "mia",
  "logline": "A king throws every present away, until a girl brings him the toy he lost when he was a boy.",
  "want": "Mia wants to bring her grandpa's little box to the king.",
- "obstacle": "The guard lets only gold through the gate.",
+ "obstacle": "The king throws every present away without looking inside.",
  "stakes": "If the king throws it away, the last thing the two old friends share is gone.",
  "twist": "The box holds the king's own toy duck; his lost best friend kept it.",
  "payoff": "The king who threw presents now gives one.",
@@ -136,20 +136,6 @@
      0.3
     ]
    }
-  },
-  "gate": {
-   "place": "castle_gate",
-   "time": "morning",
-   "spots": {
-    "mia": [
-     -0.5,
-     0.7
-    ],
-    "guard": [
-     0.55,
-     -1.4
-    ]
-   }
   }
  },
  "beats": [
@@ -184,32 +170,6 @@
   },
   {
    "part": "setup",
-   "scene": "hall",
-   "on": "king",
-   "with": [
-    "rich"
-   ],
-   "say": [
-    "king",
-    "Nobody knows what I really want."
-   ],
-   "do": {
-    "king": [
-     "shake_head"
-    ],
-    "rich": [
-     "run away_right"
-    ]
-   },
-   "feel": {
-    "king": "sad",
-    "rich": "fear"
-   },
-   "why": "He is not wicked, he misses something.",
-   "because": 1
-  },
-  {
-   "part": "setup",
    "scene": "home",
    "on": "grandpa",
    "with": [
@@ -220,14 +180,8 @@
    },
    "how": "the whole land talks about the sad king, also at Mia's home",
    "say": [
-    [
-     "narrator",
-     "That evening, Mia's grandpa opened an old chest."
-    ],
-    [
-     "grandpa",
-     "Take this to the king."
-    ]
+    "grandpa",
+    "Take this to the king."
    ],
    "do": {
     "grandpa": [
@@ -239,133 +193,16 @@
     "mia": "confused"
    },
    "why": "The small thing changes hands: this is what the story is about.",
-   "because": 2
-  },
-  {
-   "part": "setup",
-   "scene": "home",
-   "on": "mia",
-   "with": [
-    "grandpa"
-   ],
-   "say": [
-    [
-     "mia",
-     "What is in it?"
-    ],
-    [
-     "grandpa",
-     "Something he lost."
-    ]
-   ],
-   "do": {
-    "mia": [
-     "nod",
-     "walk away_right"
-    ]
-   },
-   "feel": {
-    "mia": "brave",
-    "grandpa": "worried"
-   },
-   "why": "A question we want answered; she sets off.",
-   "because": 3
+   "because": 1
   },
   {
    "part": "problem",
-   "scene": "gate",
-   "on": "mia",
-   "with": [
-    "guard"
-   ],
-   "how": "next morning Mia walks up the road to the castle",
-   "say": [
-    "guard",
-    "Stop! Only gold goes in."
-   ],
-   "do": {
-    "mia": [
-     "walk in"
-    ],
-    "guard": [
-     "shake_head"
-    ]
-   },
-   "feel": {
-    "mia": "happy",
-    "guard": "cold"
-   },
-   "why": "The way is blocked by somebody twice her size.",
-   "because": 4
-  },
-  {
-   "part": "problem",
-   "scene": "gate",
-   "on": "guard",
-   "with": [
-    "mia"
-   ],
-   "say": [
-    [
-     "guard",
-     "That tiny box? Go home!"
-    ],
-    [
-     "mia",
-     "But it is for him!"
-    ]
-   ],
-   "do": {
-    "guard": [
-     "point mia",
-     "laugh"
-    ],
-    "mia": [
-     "recoil"
-    ]
-   },
-   "feel": {
-    "guard": "mock",
-    "mia": "sad"
-   },
-   "why": "It looks worthless; we feel it with her.",
-   "because": 5
-  },
-  {
-   "part": "try",
-   "scene": "gate",
-   "on": "mia",
-   "with": [
-    "guard"
-   ],
-   "say": [
-    "guard",
-    "Hey! Come back!"
-   ],
-   "do": {
-    "mia": [
-     "run back"
-    ],
-    "guard": [
-     "recoil",
-     "shout"
-    ]
-   },
-   "feel": {
-    "mia": "brave",
-    "guard": "shock"
-   },
-   "why": "She does it her own way: right past him and in.",
-   "because": 6
-  },
-  {
-   "part": "try",
    "scene": "hall",
    "on": "king",
    "with": [
     "mia"
    ],
-   "how": "she runs through the gate, straight to the throne",
+   "how": "next morning Mia runs through the gate, straight to the throne",
    "say": [
     "king",
     "Another box? Out!"
@@ -383,7 +220,7 @@
     "mia": "worried"
    },
    "why": "We know what he does with boxes.",
-   "because": 7
+   "because": 2
   },
   {
    "part": "try",
@@ -406,7 +243,7 @@
     "king": "cold"
    },
    "why": "Her one chance.",
-   "because": 8
+   "because": 3
   },
   {
    "part": "turn",
@@ -430,7 +267,7 @@
     "king": "cry"
    },
    "why": "The box is open; the hardest face in the land melts.",
-   "because": 9
+   "because": 4
   },
   {
    "part": "climax",
@@ -464,36 +301,7 @@
     "grandpa": "calm"
    },
    "why": "The answer to every question walks in.",
-   "because": 10
-  },
-  {
-   "part": "climax",
-   "scene": "hall",
-   "on": "king",
-   "with": [
-    "grandpa"
-   ],
-   "shot": "two",
-   "say": [
-    "grandpa",
-    "You still owe me a race!"
-   ],
-   "do": {
-    "king": [
-     "walk grandpa",
-     "laugh"
-    ],
-    "grandpa": [
-     "laugh"
-    ]
-   },
-   "feel": {
-    "king": "joy",
-    "grandpa": "joy",
-    "mia": "joy"
-   },
-   "why": "Two old men are boys again.",
-   "because": 11
+   "because": 5
   },
   {
    "part": "payoff",
@@ -531,7 +339,7 @@
     "guard": "happy"
    },
    "why": "The man who threw presents gives one.",
-   "because": 12
+   "because": 6
   }
  ]
 }
