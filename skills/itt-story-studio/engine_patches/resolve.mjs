@@ -290,12 +290,13 @@ const readMoves = (figure, context) => {
 		const here = `${where} move ${i + 1} (${entry.move})`;
 		need(allow(entry, MOVE, here), ['at', 'move'], here);
 		const move = {t: time(entry.at, here), move: entry.move, length: entry.for ?? null, to: entry.to, facing: entry.facing, speed: entry.speed, bend: entry.bend, thing: entry.thing, on: entry.on, hand: entry.hand, seat: entry.seat, height: entry.height, rope: entry.rope, along: entry.along, flight: entry.flight, ...(entry.high ? {high: true} : {})};
-		if (entry.target !== undefined) move.target = readTarget(entry.target, names, things, here, isPart);
+		if (entry.target === null && entry.move === 'look') move.target = null;   // the head goes back to where the body faces
+		else if (entry.target !== undefined) move.target = readTarget(entry.target, names, things, here, isPart);
 		if (entry.move === 'float' && !(entry.height >= 0 && entry.height <= 40)) fail(`${here}: give "height", how many metres above the ground, from 0 to 40.`);
 		if (entry.move === 'grab' && !ropes.includes(entry.rope)) fail(`${here}: "rope" must be the "name" of a rope listed in this shot file. Ropes: ${ropes.join(', ') || 'none'}.`);
 		if (['walk', 'run'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if (entry.move === 'turn' && entry.facing === undefined) fail(`${here}: give "facing" in degrees.`);
-		if (['look', 'point'].includes(entry.move) && !move.target) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
+		if (['look', 'point'].includes(entry.move) && !move.target && !(entry.move === 'look' && entry.target === null)) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
 		if ((['pick_up', 'put_down', 'hand_over', 'drop', 'equip', 'unequip'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
 		if (entry.move === 'put_down' && !entry.to) fail(`${here}: give "to": [x, z], where the thing goes.`);
 		if (['back_off', 'shove_along'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);

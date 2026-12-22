@@ -111,7 +111,7 @@ class Play:
         for o in self.actors.values():
             if o is a: continue
             p, q, r = a.at, to, o.where(t); u = ((r[0] - p[0]) * (q[0] - p[0]) + (r[1] - p[1]) * (q[1] - p[1])) / far ** 2; side = ((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) / far   # + = right of the way, seen from above
-            if 0.15 < u < 0.85 and abs(side) < 1.35 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (1.55 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
+            if 0.15 < u < 0.85 and abs(side) < 1.55 and gap_of(r, q) > 0.7: bend = r2((-1 if side >= 0 else 1) * (1.85 - abs(side)) / max(0.35, math.sin(math.pi * u) ** 2))
         pace = min(SPEED[how] * (0.4 + 0.6 * min(1, a.scale)), max(0.5, far / (0.95 if how in ('run', 'sprint') else 0.55))); a.put(t, 'run' if how == 'sprint' else 'walk' if how == 'sneak' else how, to=[r2(to[0]), r2(to[1])], speed=r2(pace), bend=bend)   # one small step is not a march
         a.facing = bearing(a.at, to); a.turns.append((t, a.facing)); end = t + far / pace
         a.bends[len(a.path)] = bend or 0; a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end))
@@ -146,6 +146,8 @@ class Play:
         t = max(t, a.free)
         if a.down and verb not in ('get_up', 'look', 'nod', 'shake_head'): t = self.act(who, 'get_up', [], t)[1]
         start, target, thing = t, arg if other or arg in self.props else None, None
+        if verb in SPEED or verb in ('pick_up', 'hold_up') and not a.down:
+            a.put(t, 'look'); a.moves[-1]['target'] = other.name if other and verb in SPEED else 'camera' if verb == 'hold_up' else None   # a head does not stay on whom it looked at before
         if verb in SPEED:
             if arg == 'in': raise ValueError('"walk in" is how somebody enters: only as their first act of a scene')
             if self.room and str(arg).startswith('away'): to = min(((a.at[0] + side * math.copysign(3.4, AWAY[arg][0]), a.at[1] + dz) for side in (1, -1) for dz in (0.9, 0.2, 1.8)), key=lambda q: sum(any(gap_of((a.at[0] + (q[0] - a.at[0]) * k / 10, a.at[1] + (q[1] - a.at[1]) * k / 10), f) < f[2] + 0.4 for f in self.furniture) for k in range(1, 8)))   # not through the desks, out by the side they came in: not into the back wall, not into the lens

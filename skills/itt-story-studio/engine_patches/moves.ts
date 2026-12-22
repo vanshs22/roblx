@@ -475,7 +475,7 @@ const grabSpot = (world: World, actor: Actor, move: MovePlan) => {
 	const far = easyReach(partner, t, limbOf(move.hand === 'left' ? 'right' : 'left'));
 	const gap = far.clone().sub(near);
 	const middle = near.clone().lerp(far, 0.5);
-	return middle.sub(gap.setLength(Math.min(gap.length() / 2, PASSED * 0.35))).setY(middle.y);
+	return middle.sub(gap.setLength(Math.min(gap.length() / 2, PASSED * 0.35))).setY(near.y + (far.y - near.y) * (actor.scale < partner.scale - 0.08 ? 0.2 : actor.scale > partner.scale + 0.08 ? 0.8 : 0.5));   // the taller one reaches down; a child does not stretch over its head
 };
 
 const composed = (actor: Actor, t: number, load = 0) => {
@@ -725,7 +725,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 		busy = Math.max(busy, w * (arms.armL || arms.armR ? 1 : 0.4));
 		if (!spec.takesRope && (spec.aims || shape.armL || shape.armR)) pose = legsAside(pose, w * floatingAt(actor, t));
 		const reach = actor.reach.get(move);
-		if (reach) pose = stepTo(pose, reach, w * (spec.reaches ? Math.max(still, 0.15) : 1));
+		if (reach) pose = stepTo(pose, reach, w * (spec.reaches && s < length - Math.max(spec.leave, 0.44) ? Math.max(still, 0.15) : 1));   // once it has let go, a step back must not whip the arm down
 		if (spec.strikes && move.target && !move.thing && ['punch', 'push'].includes(move.move)) {
 			const on = smooth((s - spec.strikes + 0.1) / 0.1) * (1 - smooth((s - spec.strikes - 0.05) / 0.14));
 			const to = pointOf(world, move.target, t).add(new Vector3(0, -0.34, 0));

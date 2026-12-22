@@ -41,8 +41,8 @@ def group(b, where, scale, furniture=()):
     front.sort(key=lambda w: where(w)[0]); rest = [w for w in b['who'] if w not in front]; low = [w for w in rest if w in small]; tall = [w for w in rest if w in big]
     x, z = max(-0.4, min(0.4, sum(where(w)[0] for w in front) / 2)), max(0.2, min(0.8, sum(where(w)[1] for w in front) / 2)); half = 0.62 if gift else 0.78; b['at'] = {front[0]: [r2(x - half), r2(z)], front[1]: [r2(x + half), r2(z)]}
     s = 1 if low and where(low[0])[0] >= x else -1
-    if any(gap_of((x + s * 1.35, z + 0.6), f) < f[2] + 0.55 for f in furniture): s = -s   # not among the desks
-    for i, w in enumerate(low): b['at'][w] = [r2(x + s * (-1) ** i * 1.35), r2(z + 0.6)] if gift or i else [r2(x), r2(z + 1.25)]   # a child fits before two grown-ups, but not before a gift
+    if any(gap_of((x + s * 1.75, z + 0.7), f) < f[2] + 0.55 for f in furniture): s = -s   # not among the desks
+    for i, w in enumerate(low): b['at'][w] = [r2(x + s * (-1) ** i * 1.75), r2(z + 0.7)] if gift or i else [r2(x), r2(z + 1.25)]   # a child fits before two grown-ups, but not before a gift
     free = [(x, z - 1.25)] if len(tall) == 1 else [(x - 1.4, z - 1.25), (x + 1.4, z - 1.25), (x, z - 1.7)]
     for w in tall: spot = min(free, key=lambda p: gap_of(p, where(w))); free.remove(spot) if len(free) > 1 else None; b['at'][w] = [r2(spot[0]), r2(spot[1])]
 

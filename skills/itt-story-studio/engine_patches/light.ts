@@ -29,11 +29,11 @@ const DAY_SKY: SkyLook = {
 export const TIMES: Record<string, TimeOfDay> = {
 	noon: {
 		sky: DAY_SKY,
-		sun: {colour: '#fff1dc', strength: 4.6},
+		sun: {colour: '#fff1dc', strength: 5},
 		fill: 0.85,
 		rim: {colour: '#dfeaff', strength: 1.1},
 		fog: {colour: '#b9cfe2', near: 40, far: 260},
-		exposure: 0.98,
+		exposure: 1.12,
 		lamps: 0,
 	},
 	morning: {
