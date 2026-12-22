@@ -66,7 +66,7 @@ class Play:
     def own(self, prop, who=None, at=None):
         if prop in self.start_holder or prop in self.start_lying: raise ValueError(f'"{prop}" is already in this scene')
         if who:
-            big = lambda p: self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry']) != 'hand'
+            big = lambda p: self.carry_of(p) != 'hand'
             for p in [p for p, w in self.start_holder.items() if w == who and p not in self.worn]:   # two arms: the older big thing was put away between the scenes
                 if big(p) and big(prop) and self.holder.get(p) == who: self.start_holder.pop(p); self.holder.pop(p)
             self.holder[prop] = self.start_holder[prop] = who
@@ -78,6 +78,8 @@ class Play:
     def note(self, t, what): self.events.append({'at': r2(max(t, 0)), 'what': what})
 
     # ---- moving about
+    def carry_of(self, p): return self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry'])
+
     def go(self, a, t, to, how='walk', note=None):
         far = gap_of(a.at, to)
         if far < 0.12: return t
@@ -254,7 +256,7 @@ class Play:
             facts = prop_facts(spec['thing']); where = {'held_by': self.start_holder[p]} if p in self.start_holder else {'at': [r2(v) for v in self.start_lying[p]]}
             things.append({'thing': spec['thing'], 'name': p, **where, 'weight': spec.get('weight', facts['weight']), 'carry': spec.get('carry', facts['carry']), **{k: spec[k] for k in ('scale', 'colour', 'trim', 'text', 'size') if k in spec}})
             if p in self.start_worn: things[-1]['worn'] = self.start_worn[p]
-        ropes = [{'name': f'{p}_rope', 'from': w, 'to': p, 'slack': 0.02} for p, w in self.start_holder.items() if self.props[p].get('carry', prop_facts(self.props[p]['thing'])['carry']) == 'drag']
+        ropes = [{'name': f'{p}_rope', 'from': w, 'to': p, 'slack': 0.02} for p, w in self.start_holder.items() if self.carry_of(p) == 'drag']
         out = {'place': place, 'time': time, 'figures': figs, 'things': things, 'ropes': ropes, 'builds': list(builds), 'effects': list(effects), 'events': sorted(self.events, key=lambda e: e['at'])}
         return {k: v for k, v in out.items() if v}
 

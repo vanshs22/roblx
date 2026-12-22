@@ -147,7 +147,9 @@ def lens(play, m, t0, t1, scene_first):
         return style, {'keys': [k0, {**k0, 'at': r2(land)}, {**k1, 'at': r2(land + 0.18)}, {**k1, 'at': 'end', 'yaw': r2(y1 * 0.9)}], **more}
     moving = [x for x in play.acts if x['who'] == owner and x['verb'] in SPEED and x['from'] < t1 and x['to'] > t0]
     if moving and not thing and not (b and apart < 4) and style not in ('two', 'finale', 'establish', 'triumph'):   # go with them; a moving subject is never chased out of its own picture
-        k0.pop('include', None); k1.pop('include', None); lead = moving[0]
+        load = [p for p in mine if play.carry_of(p) == 'drag']   # what somebody pulls is half of the picture
+        for k in (k0, k1): k.pop('include', None); k.update({'include': load, 'framing': 'whole_body'} if load else {})
+        lead = moving[0]
         y0, y1 = clear_view(play, owner, [], t0, t1, y0, y1); k0['yaw'], k1['yaw'] = r2(y0), r2(y1)
         return style, {'keys': [k0, k1], 'follow': who, **more}
     return style, {'keys': [k0, k1], **more}

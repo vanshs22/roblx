@@ -32,7 +32,9 @@
   "parcel": {
    "thing": "box",
    "carry": "under_arm",
-   "scale": 0.8
+   "scale": 1.15,
+   "colour": "#d83a2c",
+   "trim": "#ffd24a"
   }
  },
  "scenes": {
