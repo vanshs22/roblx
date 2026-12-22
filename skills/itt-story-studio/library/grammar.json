@@ -105,7 +105,7 @@
   "why": "the secret: start close, open up",
   "a": "chest_up",
   "b": "whole_body",
-  "side": 0,
+  "side": -16,
   "rise": 0,
   "min": 2.2,
   "cut": "cut"
@@ -114,8 +114,8 @@
   "why": "joy: travel round them",
   "a": "whole_body",
   "b": "whole_body",
-  "side": -24,
-  "to_side": 24,
+  "side": -13,
+  "to_side": 13,
   "rise": 0,
   "min": 2.4,
   "cut": "flash"

@@ -46,6 +46,12 @@
      "trim": "#ffffff"
     }
    }
+  },
+  "grandpa": {
+   "look": "grandpa",
+   "change": {
+    "hat": null
+   }
   }
  },
  "props": {
@@ -102,6 +108,16 @@
      3.6
     ]
    }
+  },
+  "home": {
+   "place": "living_room",
+   "time": "night",
+   "spots": {
+    "grandpa": [
+     0.1,
+     0.4
+    ]
+   }
   }
  },
  "beats": [
@@ -132,7 +148,8 @@
     "king": "anger",
     "rich": "shock"
    },
-   "why": "Start on the strangest thing: a king throwing a gift."
+   "why": "Start on the strangest thing: a king throwing a gift.",
+   "action_first": true
   },
   {
    "part": "setup",
@@ -358,7 +375,7 @@
    "from": {
     "king": "cold"
    },
-   "hold": 2.4,
+   "hold": 1.7,
    "why": "Hold the breath before the secret."
   },
   {
@@ -386,22 +403,26 @@
   },
   {
    "part": "turn",
-   "scene": "court",
-   "shot": "reverse",
-   "on": "mia",
+   "scene": "home",
+   "shot": "intro",
+   "on": "grandpa",
+   "prop": {
+    "duck": "grandpa"
+   },
    "say": [
     "mia",
     "My grandpa kept him safe."
    ],
    "do": {
-    "mia": [
+    "grandpa": [
      "nod"
     ]
    },
    "feel": {
-    "mia": "happy"
+    "grandpa": "happy"
    },
-   "why": "Answers how she knew the secret."
+   "cut": "dip",
+   "why": "Show, not tell, how she knew: an old man guarding the duck at night."
   },
   {
    "part": "climax",
@@ -430,7 +451,11 @@
    "fx": [
     "confetti king"
    ],
-   "why": "The whole story released in one dance."
+   "why": "The whole story released in one dance.",
+   "prop": {
+    "duck": "king"
+   },
+   "cut": "flash"
   },
   {
    "part": "payoff",
@@ -447,8 +472,8 @@
      1.0
     ],
     "mia": [
-     -2.3,
-     1.3
+     -2.7,
+     1.4
     ]
    },
    "prop": {
@@ -474,7 +499,9 @@
     "king": "joy",
     "mia": "joy"
    },
-   "why": "The guard who laughed now gives a duck himself."
+   "why": "The guard who laughed now gives a duck himself.",
+   "time": "golden",
+   "cut": "dip"
   }
  ]
 }

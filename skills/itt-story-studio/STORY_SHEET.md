@@ -14,6 +14,7 @@ Parts in order: hook (strangest picture first), setup, problem, try, turn, clima
 | `feel`, `from` | happy joy fear terror anger annoyed sad cry surprise shock proud confused brave calm cold worried mock; `from` = the face before it changes |
 | `prop` | `{"box": "mia"}` puts it in her hand; `null` takes it away. It stays with its holder until given or thrown |
 | `fx` | `"confetti king"`, `"glow king"`, `"puff mia"`, `"shake"` |
+| `action_first` | `true`: the action comes before the line. Use it on the hook |
 | `cut`, `hold`, `time`, `turn`, `pose` | override the transition, shortest length, light, facing, start pose |
 | `why` | the reason this picture exists. No reason: delete the beat |
 

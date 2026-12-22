@@ -19,7 +19,7 @@ if __name__ == '__main__':
     here = pathlib.Path(__file__).parent
     if subprocess.run(['node', str(here / 'scout.mjs'), str(engine), str(proj)]).returncode: sys.exit(1)
     env = dict(os.environ); env.setdefault('BROWSER', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
-    r = subprocess.run(['node', 'short.mjs', str(proj), '--name', name, *rest], cwd=engine, env=env, capture_output=True, text=True)
+    r = subprocess.run(['node', 'short.mjs', str(proj), '--name', name, *rest, *([] if '--concurrency' in rest else ['--concurrency', str(os.cpu_count() or 1)])], cwd=engine, env=env, capture_output=True, text=True)
     md = proj / 'renders' / f'{name}-checks.md'
     if not md.exists(): print(r.stdout[-1500:], r.stderr[-1500:]); sys.exit(2)
     faults = hard(md.read_text(), '--stills' in rest)
