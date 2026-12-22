@@ -1,0 +1,259 @@
+{
+ "about": "the iron boots after the straps tore: one stands, one lies on its side",
+ "parts": [
+  {
+   "name": "sole_a",
+   "size": [
+    0.34,
+    0.1,
+    0.8
+   ],
+   "at": [
+    0.42,
+    0.05,
+    0.12
+   ],
+   "colour": "#454c56",
+   "look": "metal"
+  },
+  {
+   "name": "toe_a",
+   "size": [
+    0.33,
+    0.27,
+    0.44
+   ],
+   "at": [
+    0.42,
+    0.23,
+    0.28
+   ],
+   "colour": "#c23a2c",
+   "look": "metal",
+   "round": 0.35
+  },
+  {
+   "name": "shaft_a",
+   "size": [
+    0.3,
+    0.62,
+    0.34
+   ],
+   "at": [
+    0.42,
+    0.42,
+    -0.1
+   ],
+   "colour": "#a3afbd",
+   "look": "metal"
+  },
+  {
+   "name": "cuff_a",
+   "size": [
+    0.37,
+    0.12,
+    0.41
+   ],
+   "at": [
+    0.42,
+    0.75,
+    -0.1
+   ],
+   "colour": "#c23a2c",
+   "look": "metal"
+  },
+  {
+   "name": "inside_a",
+   "size": [
+    0.24,
+    0.02,
+    0.27
+   ],
+   "at": [
+    0.42,
+    0.815,
+    -0.1
+   ],
+   "colour": "#1f2226"
+  },
+  {
+   "name": "rivet_a",
+   "shape": "ball",
+   "size": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "at": [
+    0.42,
+    0.37,
+    0.36
+   ],
+   "colour": "#dfe6ee",
+   "look": "metal"
+  },
+  {
+   "name": "sole_b",
+   "size": [
+    0.1,
+    0.34,
+    0.8
+   ],
+   "at": [
+    -0.7,
+    0.17,
+    0.12
+   ],
+   "colour": "#454c56",
+   "look": "metal"
+  },
+  {
+   "name": "toe_b",
+   "size": [
+    0.27,
+    0.33,
+    0.44
+   ],
+   "at": [
+    -0.52,
+    0.17,
+    0.28
+   ],
+   "colour": "#c23a2c",
+   "look": "metal",
+   "round": 0.35
+  },
+  {
+   "name": "shaft_b",
+   "size": [
+    0.62,
+    0.3,
+    0.34
+   ],
+   "at": [
+    -0.33,
+    0.17,
+    -0.1
+   ],
+   "colour": "#a3afbd",
+   "look": "metal"
+  },
+  {
+   "name": "cuff_b",
+   "size": [
+    0.12,
+    0.37,
+    0.41
+   ],
+   "at": [
+    0.0,
+    0.17,
+    -0.1
+   ],
+   "colour": "#c23a2c",
+   "look": "metal"
+  },
+  {
+   "name": "inside_b",
+   "size": [
+    0.02,
+    0.24,
+    0.27
+   ],
+   "at": [
+    0.06499999999999995,
+    0.17,
+    -0.1
+   ],
+   "colour": "#1f2226"
+  },
+  {
+   "name": "strap_b",
+   "size": [
+    0.09,
+    0.35,
+    0.4
+   ],
+   "at": [
+    -0.25,
+    0.17,
+    -0.1
+   ],
+   "colour": "#5c6672"
+  },
+  {
+   "name": "rivet_b",
+   "shape": "ball",
+   "size": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "at": [
+    -0.38,
+    0.17,
+    0.36
+   ],
+   "colour": "#dfe6ee",
+   "look": "metal"
+  },
+  {
+   "name": "torn1",
+   "size": [
+    0.07,
+    0.09,
+    0.34
+   ],
+   "at": [
+    0.22,
+    0.52,
+    0.2
+   ],
+   "turn": [
+    25,
+    -30,
+    0
+   ],
+   "colour": "#c23a2c"
+  },
+  {
+   "name": "torn2",
+   "size": [
+    0.3,
+    0.04,
+    0.09
+   ],
+   "at": [
+    0.1,
+    0.03,
+    0.62
+   ],
+   "turn": [
+    0,
+    25,
+    0
+   ],
+   "colour": "#c23a2c"
+  },
+  {
+   "name": "lost",
+   "size": [
+    0.14,
+    0.06,
+    0.14
+   ],
+   "at": [
+    -0.2,
+    0.04,
+    0.75
+   ],
+   "turn": [
+    0,
+    30,
+    0
+   ],
+   "colour": "#e2b13c",
+   "look": "metal"
+  }
+ ]
+}

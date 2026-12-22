@@ -1,0 +1,219 @@
+{
+ "about": "front of a wooden house with a porch: door, steps, posts, lamp. Its floor is 0.3 high",
+ "parts": [
+  {
+   "name": "wall",
+   "size": [
+    9,
+    5,
+    0.3
+   ],
+   "at": [
+    0,
+    2.5,
+    -2.2
+   ],
+   "colour": "#7fa08f",
+   "look": "wood"
+  },
+  {
+   "name": "floor",
+   "size": [
+    6.4,
+    0.3,
+    2.6
+   ],
+   "at": [
+    0,
+    0.15,
+    -0.9
+   ],
+   "colour": "#a9754a",
+   "look": "wood"
+  },
+  {
+   "name": "step",
+   "size": [
+    2,
+    0.15,
+    0.5
+   ],
+   "at": [
+    0,
+    0.075,
+    0.65
+   ],
+   "colour": "#8d5f3a",
+   "look": "wood"
+  },
+  {
+   "name": "post",
+   "size": [
+    0.2,
+    2.9,
+    0.2
+   ],
+   "at": [
+    3,
+    1.75,
+    0.2
+   ],
+   "colour": "#efe4cf",
+   "look": "wood",
+   "pair": true
+  },
+  {
+   "name": "beam",
+   "size": [
+    6.6,
+    0.28,
+    0.28
+   ],
+   "at": [
+    0,
+    3.3,
+    0.2
+   ],
+   "colour": "#efe4cf",
+   "look": "wood"
+  },
+  {
+   "name": "eave",
+   "size": [
+    7.2,
+    0.2,
+    3.2
+   ],
+   "at": [
+    0,
+    3.52,
+    -0.7
+   ],
+   "colour": "#6b4038",
+   "look": "wood"
+  },
+  {
+   "name": "door",
+   "size": [
+    1.15,
+    2.3,
+    0.14
+   ],
+   "at": [
+    0.1,
+    1.45,
+    -2
+   ],
+   "colour": "#e2b13c",
+   "look": "wood"
+  },
+  {
+   "name": "frame",
+   "size": [
+    1.45,
+    2.6,
+    0.1
+   ],
+   "at": [
+    0.1,
+    1.55,
+    -2.04
+   ],
+   "colour": "#efe4cf"
+  },
+  {
+   "name": "knob",
+   "shape": "ball",
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "at": [
+    0.5,
+    1.4,
+    -1.9
+   ],
+   "colour": "#8a6a20",
+   "look": "metal"
+  },
+  {
+   "name": "pane",
+   "size": [
+    1.2,
+    1.3,
+    0.12
+   ],
+   "at": [
+    2.05,
+    1.9,
+    -2.02
+   ],
+   "colour": "#ffd98a",
+   "look": "glow",
+   "pair": true
+  },
+  {
+   "name": "sill",
+   "size": [
+    1.5,
+    0.14,
+    0.24
+   ],
+   "at": [
+    2.05,
+    1.2,
+    -1.98
+   ],
+   "colour": "#efe4cf",
+   "pair": true
+  },
+  {
+   "name": "bar",
+   "size": [
+    0.08,
+    1.3,
+    0.14
+   ],
+   "at": [
+    2.05,
+    1.9,
+    -2.0
+   ],
+   "colour": "#efe4cf",
+   "pair": true
+  },
+  {
+   "name": "rail",
+   "size": [
+    1.9,
+    0.12,
+    0.12
+   ],
+   "at": [
+    2.05,
+    1.1,
+    0.2
+   ],
+   "colour": "#efe4cf",
+   "look": "wood",
+   "pair": true
+  },
+  {
+   "name": "rung",
+   "size": [
+    1.7,
+    0.7,
+    0.05
+   ],
+   "at": [
+    2.05,
+    0.68,
+    0.2
+   ],
+   "colour": "#dccdb2",
+   "look": "wood",
+   "pair": true
+  }
+ ]
+}

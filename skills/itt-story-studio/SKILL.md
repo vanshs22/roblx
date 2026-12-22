@@ -3,7 +3,7 @@ name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
 # ITT story studio
-**Start here: write one story sheet (`STORY_SHEET.md`), then run its 9 steps.** The plan and its limits: `PLAN.md`. Everything below is reference for when you build new props, looks or places.
+**Start here: read `STORY_SHEET.md`, write one story file, run its steps.** One narrator, one strange rule, one picture for each sentence. Everything below is reference for when you build new props, looks or places.
 
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
@@ -14,6 +14,9 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 ## Shared systems (change a rule here, never one film)
 | File | Decides |
 |---|---|
+| `tools/tell.py` | **the way to make a video**: checks the story, makes voice, timing, cuts, cameras and the project |
+| `tools/look.py` | two stills of every picture on one sheet, before any video |
+| `tools/direct.py`, `story.py` | the older way, for played scenes with dialogue. The user rejected its videos; `tell.py` uses its voice code |
 | `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff; does it make sense: who is where and why, who has the thing. `--shape`, `--places`, `--tell` |
 | `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
 | `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |

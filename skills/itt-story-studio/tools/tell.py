@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""A told story -> voice, timing, one picture per sentence, a ready engine project. The way to make a video: see STORY_SHEET.md.
+usage: tell.py <story.json> <engine_dir> [--voices <dir>] [--check]      selftest: tell.py --selftest"""
+import json, pathlib, re, shutil, sys, tempfile
+import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from direct import LIB, RATE, dump, load, r2, save, speak
+
+STEPS = {'rule': 0.6, 'how': 0.45, 'law': 0.6, 'person': 0.35, 'odd': 0.4, 'wrong': 0.8, 'try': 0.95, 'truth': 0.9, 'last': 0.4}   # in this order; the number is how hard the music pushes
+SIZES = {'extreme': 'face', 'close': 'chest_up', 'mid': 'waist_up', 'full': 'whole_body', 'wide': 'wide'}
+NEARER = {'whole_body': 'waist_up', 'waist_up': 'chest_up', 'chest_up': 'face', 'wide': 'whole_body', 'face': 'face'}
+MOVES = ('push_in', 'pull_out', 'orbit', 'slide', 'static')
+clean = lambda w: re.sub(r"[^\w']", '', w).lower()
+
+def pictures(line): return line.get('pictures') or [line]
+
+def spoken(text, quote):
+    """[(who, words)]: what stands in quotation marks is said by the one who says it, when the line names them."""
+    out = []
+    for i, part in enumerate(text.split('"')):
+        out += [(quote if i % 2 and quote else 'narrator', p.strip()) for p in re.findall(r'[^.!?]+[.!?,]*', part) if re.search(r'\w', p)]
+    return out
+
+def when(t, words, end):
+    """'boots', 'boots+0.3', 'boots#2', 'end-0.5' or a number -> seconds after the cut."""
+    if isinstance(t, (int, float)) or re.fullmatch(r'\d*\.?\d+', t): return float(t)
+    m = re.fullmatch(r"([\w']+?)(?:#(\d))?([+-][\d.]+)?", t.strip()); name, nth, more = m[1].lower(), int(m[2] or 1), float(m[3] or 0)
+    if name == 'end': return max(0, r2(end + more))
+    hits = [a for w, a in words if clean(w) == name]
+    if len(hits) < nth: raise SystemExit(f'"@{t}": the word "{name}" is not said in this picture; it has: {" ".join(w for w, _ in words)}')
+    return max(0, r2(hits[nth - 1] + more))
+
+def acting(orders, at):
+    """'float 3 @up for 1.2' -> an engine move."""
+    out = []
+    for o in orders:
+        if isinstance(o, dict): out.append({**o, 'at': at(o.get('at', 0))}); continue
+        m = re.fullmatch(r'(\w+)(.*?)(?:\s*@(\S+))?(?:\s+for\s+([\d.]+))?', o.strip()); verb, rest, t, long = m[1], m[2].split(), at(m[3] or 0), m[4]
+        d = {'at': t, 'move': verb}
+        for a in rest:
+            if a in ('left', 'right'): d['hand'] = a
+            elif verb == 'float': d['height'] = float(a)
+            elif verb in ('walk', 'run', 'back_off'): d['to'] = [float(x) for x in a.split(',')]
+            elif verb == 'turn': d['facing'] = float(a)
+            elif verb in ('look', 'point'): d.update({'target': [0, 9, -8], 'high': True} if a == 'up' else {'target': [float(x) for x in a.split(',')] if ',' in a else a})
+            elif verb in ('sit', 'sleep'): d['seat'] = float(a)
+            elif verb == 'grab': d['rope'] = a
+            else: d['thing'] = a
+        if long: d['for'] = float(long)
+        out.append(d)
+    return out if any(m['at'] == 0 and m['move'] not in ('look', 'talk', 'turn') for m in out) else [{'at': 0, 'move': 'stand'}, *out]
+
+def feelings(f, at):
+    out = []
+    for x in [f] if isinstance(f, str) else f:
+        m = re.fullmatch(r'([\w~-]+)(?:\s*@(\S+))?(?:\s+for\s+([\d.]+))?', x.strip()); out.append([at(m[2] or 0), m[1], *([float(m[3])] if m[3] else [])])
+    return out
+
+def looked_at(see, place, people, at, builds=()):
+    """'close mia push_in low side:20' -> camera. A name of the place's views, a person, or a thing."""
+    t = see.split(); size, about = t[0], t[1] if len(t) > 1 and t[1] not in (*MOVES, 'low', 'high') and ':' not in t[1] else None; move = next((x for x in t if x in MOVES), 'push_in'); num = {k: float(v) for k, v in (x.split(':') for x in t if ':' in x)}
+    if size == 'view':
+        a = place['views'][about]; b = a if move == 'static' else None; go = {'push_in': 0.12, 'pull_out': -0.16, 'orbit': 0.06, 'slide': 0.0}.get(move, 0)
+        end = [r2(p + (q - p) * go) for p, q in zip(a['from'], a['look'])]
+        if move == 'slide': end[0] = r2(end[0] + 0.7)
+        if move == 'static': end = [r2(p + (q - p) * 0.02) for p, q in zip(a['from'], a['look'])]
+        focus = next(iter(people), None); return {'keys': [{'at': 0, 'from': a['from'], 'look': a['look'], 'fov': a.get('fov', 42), **({'focus': focus} if focus else {})}, {'at': 'end', 'from': end, 'look': a['look'], 'fov': a.get('fov', 42), **({'focus': focus} if focus else {})}]}
+    rise = -0.55 if 'low' in t else 0.9 if 'high' in t else None; person = about in people
+    f0 = SIZES[size] if person else {'close': 'face', 'extreme': 'face', 'mid': 'chest_up'}.get(size, 'whole_body'); f1 = {'push_in': NEARER[f0], 'pull_out': next((k for k, v in NEARER.items() if v == f0 and k != v), f0)}.get(move, f0)
+    if about in builds: f0 = {'close': 'waist_up', 'extreme': 'chest_up'}.get(size, 'whole_body'); f1 = {'push_in': f0, 'pull_out': 'whole_body'}.get(move, f0)   # a build is small: whole in the picture
+    side = num.get('side', 0); turn = people[about].get('turn', 0) if person else 0
+    key = lambda f, s: {'on': about, 'framing': f, 'yaw': r2(turn * 0.35 + s), **({'rise': rise} if rise is not None else {}), **({'include': [x for x in people if x != about]} if size in ('wide', 'full') and len(people) > 1 and person else {})}
+    return {'keys': [{'at': 0, **key(f0, side - (5 if move in ('static', 'push_in', 'pull_out') else 14))}, {'at': 'end', **key(f1, side + (-2 if move in ('static', 'push_in', 'pull_out') else 14))}]}
+
+def check(s):
+    """What the reference videos have and a weak story lacks."""
+    out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
+    for k, why in (('rule', 'one strange rule you can SEE'), ('odd', 'one detail that looks harmless at first'), ('twist', 'what the odd detail really meant'), ('feeling', 'what the viewer feels at the end')):
+        if not s.get(k): out.append(f'"{k}" is empty: {why}')
+    steps = [l.get('step') for l in L]; order = [list(STEPS).index(x) for x in steps if x in STEPS]
+    out += [f'line {i}: "step" must be one of {", ".join(STEPS)}' for i, x in enumerate(steps, 1) if x not in STEPS] + [f'no line is the "{x}"' for x in ('rule', 'how', 'person', 'odd', 'wrong', 'try', 'truth', 'last') if x not in steps]
+    if order != sorted(order): out.append('the steps are out of order: ' + ' > '.join(STEPS))
+    if not s.get('long') and not 65 <= len(words) <= 92: out.append(f'{len(words)} words; 65 to 92 fill 20-27 seconds')
+    if told < 0.7 * len(words): out.append(f'the narrator says {told} of {len(words)} words: this is told, not played. Quotes are short')
+    if len(L[0]['say'].split()) > 13: out.append('the first sentence is longer than 13 words')
+    out += [f'line {i}: {len(l["say"].split())} words in one sentence; 12 at most, or give it two "pictures"' for i, l in enumerate(L, 1) if len(l['say'].split()) > 12 and not l.get('pictures')]
+    P = [(i, p) for i, l in enumerate(L, 1) for p in pictures(l)]; per = max(1, len(words) / 3.3 / 25)
+    out += [f'line {i}: needs "in" (place and time) and "see" or "camera"' for i, p in P if 'in' not in p or not ('see' in p or 'camera' in p)]
+    if len({p.get('in') for _, p in P}) < 5 * per: out.append(f'{len({p.get("in") for _, p in P})} settings (place + time of day); 5 or more keep people watching')
+    aim = lambda p: (p.get('see', '').split() + ['', ''])[:2]; bare = [i for i, p in P if p.get('of') or not p.get('who') or 'see' in p and aim(p)[0] != 'view' and aim(p)[1] not in p['who']]
+    if len(bare) < 3 * per: out.append(f'{len(bare)} pictures of a thing or a place; 3 or more. Show what the sentence names')
+    size = [p.get('see', 'own').split()[0] for _, p in P]
+    out += [f'pictures {i + 1}-{i + 3} are all "{size[i]}"' for i in range(len(size) - 2) if size[i] == size[i + 1] == size[i + 2] != 'own']
+    last = L[-1]['say'].lower(); out += [f'the last line explains the lesson ("{w}"). End on a picture' for w in ('lesson', 'learned', 'remember', 'always tell', 'the truth is') if w in last]
+    return out
+
+def main(path, engine, voices, only_check=False):
+    s = load(path); bad = check(s); [print('BLOCK ' + b) for b in bad]
+    if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
+    name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
+    if keep.exists(): shutil.move(keep, old)
+    shutil.rmtree(P, ignore_errors=True); [(P / d).mkdir(parents=True) for d in ('shots', 'scenes', 'sound/takes', 'places')]
+    if old.exists(): shutil.move(old, keep)
+    shutil.copytree(LIB / 'builds', P / 'builds'); looks, V = load(LIB / 'looks.json'), load(LIB / 'voices.json')
+    dump({w: {k: v for k, v in {**looks.get(c.get('look'), {}), **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()}, P / 'cast.json')
+    def voice(w):
+        c = s['narrator'] if w == 'narrator' else s['cast'][w].get('voice') or dict(zip(('kokoro', 'pitch', 'pace'), V['looks'].get(s['cast'][w].get('look'), V['narrator'])[0]))
+        return {'kokoro': c['kokoro'], 'pitch': c.get('pitch', 1.0), 'pace': c.get('pace', 1.0)}
+    t, words, takes, spans = 0.1, [], [], []
+    for n, l in enumerate(s['lines'], 1):
+        t += l.get('pause', 0); begin = t
+        for k, (who, text) in enumerate(spoken(l['say'], l.get('quote'))):
+            v = voice(who); v['pace'] = r2(v['pace'] * l.get('pace', 1)); a = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
+            w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
+            words += [[x, round(t + b, 3)] for x, b in zip(w, starts)]; takes.append({'at': round(t, 3), 'seconds': round(long, 3), 'who': who, 'text': text, 'file': f, 'beat': n}); t += long + (0.05 if text[-1] == ',' else 0.12)
+        spans.append((begin, t)); t += l.get('rest', 0.02)
+    total = t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
+    for n, (l, (a, z)) in enumerate(zip(s['lines'], spans), 1):
+        ps = pictures(l); inside = [w for w in words if a - 0.01 <= w[1] < z]
+        for j, p in enumerate(ps): plan.append((n, l, p, grid(a - 0.08) if j == 0 else grid(when(p['on'], [(w, b) for w, b in inside], z) - 0.06)))
+    ends = [x[3] for x in plan[1:]] + [grid(total)]
+    for i, ((n, l, p, a), z) in enumerate(zip(plan, ends), 1):
+        here = [(w, r2(b - a)) for w, b in words if a - 0.1 <= b < z]; at = lambda q: when(q, here, z - a); where, light = p['in'].split(); own = LIB / 'places' / f'{where}.json'; place = load(own) if own.exists() else {}
+        if place: dump({k: v for k, v in place.items() if k not in ('builds', 'views')}, P / 'places' / own.name)
+        people = p.get('who', {}); scene = {'place': f'../places/{where}.json' if place else where, 'time': light, 'figures': [{'who': w, 'at': q.get('at', [0, 0.5]), 'facing': q.get('turn', 0), **({'lift': q['lift']} if 'lift' in q else {}), 'moves': acting(q.get('do', []), at), 'faces': feelings(q.get('feel', 'smile'), at)} for w, q in people.items()]}
+        timed = lambda d: {k: at(v) if k in ('at', 'from', 'to', 'thrown', 'lifts') and isinstance(v, str) and v not in people and v not in [t.get('name') for t in p.get('things', [])] else v for k, v in d.items()}
+        for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'captions'):
+            if k in p: scene[k] = p[k]
+        if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
+        scene['builds'] = [*place.get('builds', []), *p.get('builds', [])]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])]; cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
+        scene['events'] = [{'at': b, 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
+        nn = f'{i:02d}_{l["step"]}'; dump(scene, P / f'scenes/{i:02d}.json'); dump({'events': [], 'acts': [], 'speech': [], 'feelings': [{'who': g['who'], 'at': f[0], 'feeling': f[1], 'cause': 'the words: ' + ' '.join(w for w, _ in here)} for g in scene['figures'] for f in g['faces']]}, P / f'scenes/{i:02d}.events.json'); cam = p.get('camera') or looked_at(p['see'], place, people, at, [b['name'] for b in p.get('builds', [])])
+        cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else at(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
+        dump({'scene': f'scenes/{i:02d}.json', 'scene_from': 0, **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(a, 4)}); cuts.append([round(a, 4), p.get('cut', 'cut')])
+        board.append({'n': i, 'beat': n, 'start': r2(a), 'seconds': r2(z - a), 'peak': r2(a + (z - a) * 0.6), 'say': l['say'], 'in': p['in'], 'see': p.get('see', 'own camera'), 'why': p.get('why', '')})
+        mood.append({'at': r2(a), 'to': r2(z), 'part': {'try': 'climax', 'truth': 'climax', 'last': 'payoff'}.get(l['step'], l['step']), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
+    track = np.zeros(int((total + 0.5) * RATE))
+    import wave
+    for v in takes:
+        with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768
+        k = int(v['at'] * RATE); track[k:k + len(a)] += a[:len(track) - k]
+    (P / 'sound/takes/raw.wav').unlink(missing_ok=True); save(track, P / 'sound/voice.wav'); keys = {clean(w): c for l in s['lines'] for w, c in l.get('key', {}).items()}
+    dump({'voice_seconds': round(t, 3), 'words': words, 'measured': bool(voices), **({'coloured': keys} if keys else {})}, P / 'words.json')
+    for f, d in (('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': []}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - t), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
+    shutil.copy(path, P / 'story.json')
+    for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
+    slow = [x for x in board if x['seconds'] > 3.4]; [print(f"NOTE picture {x['n']} stays {x['seconds']} s: give it two pictures or fewer words") for x in slow]
+    print(f"{name}: {len(s['lines'])} sentences, {len(board)} pictures, {len({x['in'] for x in board})} settings, {total:.1f} s"); return 0
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '--selftest' in a:
+        assert spoken('He said, "I am fine." And up.', 'dad') == [('narrator', 'He said,'), ('dad', 'I am fine.'), ('narrator', 'And up.')]
+        w = [('The', 0.0), ('boots', 0.4), ('boots.', 0.9)]; assert when('boots', w, 2) == 0.4 and when('boots#2+0.2', w, 2) == 1.1 and when('end-0.5', w, 2) == 1.5
+        m = acting(['float 3 @boots for 1.2', 'look up'], lambda q: when(q, w, 2)); assert m[0]['move'] == 'stand' and m[1] == {'at': 0.4, 'move': 'float', 'height': 3.0, 'for': 1.2} and m[2]['high']
+        assert looked_at('close mia push_in low', {}, {'mia': {}}, None)['keys'][1]['framing'] == 'face'
+        good = load(pathlib.Path(__file__).parent.parent / 'stories/lies.json'); assert check(good) == [], check(good)
+        play = {**good, 'lines': [{**l, 'in': 'lane noon', 'quote': 'dad', 'say': f'"{l["say"]}"'.replace('""', '"')} for l in good['lines']]}; assert any('settings' in b for b in check(play)) and any('told, not played' in b for b in check(play))
+        print('selftest ok'); sys.exit(0)
+    v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

@@ -1,0 +1,139 @@
+{
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    200,
+    200
+   ]
+  },
+  {
+   "surface": "paving",
+   "size": [
+    3,
+    20
+   ],
+   "at": [
+    0,
+    9
+   ],
+   "lift": 0.01,
+   "wet": 0.2
+  }
+ ],
+ "far": "grass",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -50
+   ]
+  }
+ ],
+ "ambience": "crickets",
+ "things": [
+  {
+   "thing": "bush",
+   "at": [
+    -3.9,
+    0.9
+   ]
+  },
+  {
+   "thing": "bush",
+   "at": [
+    3.8,
+    1
+   ],
+   "scale": 0.9
+  },
+  {
+   "thing": "tree",
+   "at": [
+    -7,
+    -1.5
+   ],
+   "scale": 1.2
+  },
+  {
+   "thing": "tree",
+   "at": [
+    7,
+    -1
+   ],
+   "scale": 1.1
+  },
+  {
+   "thing": "fence",
+   "at": [
+    -4.2,
+    3.6
+   ]
+  },
+  {
+   "thing": "fence",
+   "at": [
+    4.2,
+    3.6
+   ]
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "flowers",
+   "count": 60,
+   "area": [
+    -5,
+    0.8,
+    -1.8,
+    3
+   ]
+  },
+  {
+   "kind": "flowers",
+   "count": 60,
+   "area": [
+    1.8,
+    0.8,
+    5,
+    3
+   ]
+  },
+  {
+   "kind": "leaves",
+   "count": 60,
+   "area": [
+    -3,
+    0.6,
+    3,
+    5
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "porch",
+   "name": "house",
+   "at": [
+    0,
+    -1.2
+   ]
+  }
+ ],
+ "views": {
+  "front": {
+   "from": [
+    0.6,
+    1.5,
+    6.2
+   ],
+   "look": [
+    0.1,
+    1.6,
+    -2
+   ],
+   "fov": 44
+  }
+ }
+}

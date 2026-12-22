@@ -1,0 +1,274 @@
+{
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    200,
+    200
+   ]
+  },
+  {
+   "surface": "paving",
+   "size": [
+    8,
+    60
+   ],
+   "at": [
+    0,
+    -10
+   ],
+   "lift": 0.01,
+   "wet": 0.35
+  }
+ ],
+ "far": "grass",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -60
+   ]
+  }
+ ],
+ "ambience": "town",
+ "things": [
+  {
+   "thing": "timber_house",
+   "at": [
+    -6.9,
+    -3.4
+   ],
+   "turn": 60,
+   "text": "BAKER"
+  },
+  {
+   "thing": "house",
+   "at": [
+    7.2,
+    -3.6
+   ],
+   "turn": -60
+  },
+  {
+   "thing": "house",
+   "at": [
+    -7.2,
+    -11.5
+   ],
+   "turn": 52
+  },
+  {
+   "thing": "timber_house",
+   "at": [
+    7,
+    -11.5
+   ],
+   "turn": -52,
+   "colour": "#f0d9a8",
+   "text": "BOOKS"
+  },
+  {
+   "thing": "timber_house",
+   "at": [
+    -7.2,
+    -19.5
+   ],
+   "turn": 40,
+   "colour": "#e8c7a4"
+  },
+  {
+   "thing": "house",
+   "at": [
+    7.4,
+    -19.5
+   ],
+   "turn": -40
+  },
+  {
+   "thing": "street_lantern",
+   "at": [
+    -3.3,
+    -1.6
+   ]
+  },
+  {
+   "thing": "street_lantern",
+   "at": [
+    3.3,
+    -5
+   ],
+   "turn": 180
+  },
+  {
+   "thing": "street_lantern",
+   "at": [
+    -3.3,
+    -9
+   ]
+  },
+  {
+   "thing": "street_lantern",
+   "at": [
+    3.3,
+    -13
+   ],
+   "turn": 180
+  },
+  {
+   "thing": "barrel",
+   "at": [
+    -3.9,
+    -3.4
+   ]
+  },
+  {
+   "thing": "crate",
+   "at": [
+    -4,
+    -2.5
+   ],
+   "turn": 20
+  },
+  {
+   "thing": "bench",
+   "at": [
+    3.7,
+    -2.6
+   ],
+   "turn": -80
+  },
+  {
+   "thing": "bush",
+   "at": [
+    3.9,
+    0.6
+   ],
+   "scale": 0.8
+  },
+  {
+   "thing": "bush",
+   "at": [
+    -3.9,
+    1.2
+   ],
+   "scale": 0.9
+  },
+  {
+   "thing": "post_box",
+   "at": [
+    -3.5,
+    -6.4
+   ]
+  },
+  {
+   "thing": "bunting",
+   "at": [
+    0,
+    1.6,
+    -7
+   ],
+   "size": [
+    9,
+    3.6,
+    0
+   ]
+  }
+ ],
+ "scatter": [
+  {
+   "kind": "leaves",
+   "count": 160,
+   "area": [
+    -4,
+    -16,
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "tufts",
+   "count": 80,
+   "area": [
+    -8,
+    -16,
+    -4.1,
+    5
+   ]
+  },
+  {
+   "kind": "tufts",
+   "count": 80,
+   "area": [
+    4.1,
+    -16,
+    8,
+    5
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "clock_tower",
+   "name": "hall",
+   "at": [
+    0,
+    -30
+   ]
+  }
+ ],
+ "views": {
+  "long": {
+   "from": [
+    0.6,
+    1.5,
+    8.5
+   ],
+   "look": [
+    0,
+    3.4,
+    -12
+   ],
+   "fov": 46
+  },
+  "low": {
+   "from": [
+    0.4,
+    0.5,
+    6.5
+   ],
+   "look": [
+    0,
+    3.8,
+    -10
+   ],
+   "fov": 50
+  },
+  "above": {
+   "from": [
+    1.5,
+    10.5,
+    10
+   ],
+   "look": [
+    0,
+    3,
+    -9
+   ],
+   "fov": 46
+  },
+  "sky": {
+   "from": [
+    0.8,
+    1.0,
+    5.5
+   ],
+   "look": [
+    0,
+    6.5,
+    -7
+   ],
+   "fov": 54
+  }
+ }
+}

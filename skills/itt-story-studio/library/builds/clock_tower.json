@@ -1,0 +1,221 @@
+{
+ "about": "white town hall with a clock tower, the landmark at the end of the lane",
+ "parts": [
+  {
+   "name": "body",
+   "size": [
+    9,
+    5.4,
+    5
+   ],
+   "at": [
+    0,
+    2.7,
+    0
+   ],
+   "colour": "#efe9dc",
+   "look": "plain"
+  },
+  {
+   "name": "roof",
+   "shape": "wedge",
+   "size": [
+    9.8,
+    2.4,
+    3
+   ],
+   "at": [
+    0,
+    6.6,
+    1.5
+   ],
+   "turn": [
+    0,
+    180,
+    0
+   ],
+   "colour": "#7a3b33",
+   "look": "plain"
+  },
+  {
+   "name": "roof2",
+   "shape": "wedge",
+   "size": [
+    9.8,
+    2.4,
+    3
+   ],
+   "at": [
+    0,
+    6.6,
+    -1.5
+   ],
+   "colour": "#7a3b33",
+   "look": "plain"
+  },
+  {
+   "name": "tower",
+   "size": [
+    3.4,
+    12,
+    3.4
+   ],
+   "at": [
+    0,
+    6,
+    1.4
+   ],
+   "colour": "#f6f1e6",
+   "look": "plain"
+  },
+  {
+   "name": "belt",
+   "size": [
+    3.8,
+    0.4,
+    3.8
+   ],
+   "at": [
+    0,
+    9.2,
+    1.4
+   ],
+   "colour": "#c9bfa9"
+  },
+  {
+   "name": "belt2",
+   "size": [
+    3.9,
+    0.45,
+    3.9
+   ],
+   "at": [
+    0,
+    12.1,
+    1.4
+   ],
+   "colour": "#c9bfa9"
+  },
+  {
+   "name": "spire",
+   "shape": "cone",
+   "size": [
+    4,
+    4.6,
+    4
+   ],
+   "at": [
+    0,
+    14.6,
+    1.4
+   ],
+   "colour": "#5f7f78"
+  },
+  {
+   "name": "rim",
+   "shape": "cylinder",
+   "size": [
+    2.5,
+    0.16,
+    2.5
+   ],
+   "at": [
+    0,
+    10.7,
+    3.12
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "colour": "#c99a3a",
+   "look": "metal"
+  },
+  {
+   "name": "dial",
+   "shape": "cylinder",
+   "size": [
+    2.2,
+    0.18,
+    2.2
+   ],
+   "at": [
+    0,
+    10.7,
+    3.17
+   ],
+   "turn": [
+    90,
+    0,
+    0
+   ],
+   "colour": "#fff3cf",
+   "look": "glow"
+  },
+  {
+   "name": "hour",
+   "size": [
+    0.14,
+    0.7,
+    0.06
+   ],
+   "at": [
+    0.24,
+    10.9,
+    3.3
+   ],
+   "turn": [
+    0,
+    0,
+    -50
+   ],
+   "colour": "#2a2522"
+  },
+  {
+   "name": "minute",
+   "size": [
+    0.1,
+    0.95,
+    0.06
+   ],
+   "at": [
+    0,
+    11.15,
+    3.32
+   ],
+   "colour": "#2a2522"
+  },
+  {
+   "name": "door",
+   "size": [
+    1.5,
+    2.5,
+    0.2
+   ],
+   "at": [
+    0,
+    1.25,
+    3.16
+   ],
+   "colour": "#3f6d67",
+   "look": "wood"
+  },
+  {
+   "name": "window",
+   "size": [
+    1,
+    1.7,
+    0.16
+   ],
+   "at": [
+    3,
+    3,
+    2.55
+   ],
+   "colour": "#ffd98a",
+   "look": "glow",
+   "pair": true
+  }
+ ]
+}
