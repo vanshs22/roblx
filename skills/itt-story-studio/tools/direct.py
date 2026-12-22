@@ -121,7 +121,7 @@ def main(story_path, engine, voices):
             if p not in play.start_holder: play.own(p, at=at)
         t, fx, spans = 0.0, [], []
         for b in run:
-            t0 = t; style = G.get(b.get('shot'), {}); why = b['why']; feel = b.get('feel', {}); acts = b.get('do') or {}
+            t0 = t; play.to_lens = b.get('shot') == 'finale'; style = G.get(b.get('shot'), {}); why = b['why']; feel = b.get('feel', {}); acts = b.get('do') or {}
             for w in b['who']:
                 now = b.get('from', {}).get(w) or (feel.get(w) if play.actors[w].feel is None else None)
                 if now and play.actors[w].feel is None: play.feel(w, now, 0, 'as the scene opens')
@@ -234,7 +234,7 @@ def main(story_path, engine, voices):
     for b in beats: md += ['', f"**{b['n']}. {b['part'].upper()}**" + (f" (because of {b['because']})" if b.get('because') else '') + f" - {s['scenes'][b['scene']]['place']}, tension {heat[b['n'] - 1]}", '; '.join(f'{w} {a}' for w, a in orders(b)) + '. ' + '; '.join(f'{w} feels {f}' for w, f in b.get('feel', {}).items())] + [f'> {l[0].upper()}: {l[1]}' for l in lines(b)]
     md += ['', '## Shots', '', '| # | time | beat | shot | cut | what it is for |', '|---|---|---|---|---|---|'] + [f"| {x['n']} | {x['start']}-{round(x['start'] + x['seconds'], 1)} | {x['beat']} | {x['shot']} on {x['who'][0]} | {x['cut']} | {x['why']} |" for x in board]
     (P / 'SCREENPLAY.md').write_text('\n'.join(md) + '\n')
-    if offset > 25.5 and not s.get('long'): print(f'NOTE {offset:.0f} s: test stories stay at 20-25 s (6-7 beats, about 45 words). Drop a beat; "long": true once the short one is approved')
+    if offset > 25.5 and not s.get('long'): print(f'NOTE {offset:.0f} s: test stories stay at 20-25 s (6-7 beats). Drop a beat; "long": true once the short one is approved')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['size']:10} {x['move']:8} {x['angle']:4} {x['who'][0]:9} {x['why'][:70]}")
     for x in flat(board): print('NOTE shots: ' + x)
     print(f"{name}: {len(beats)} beats, {len(board)} shots, {offset:.1f} s, {offset / len(board):.1f} s a shot. Storyboard stills: --stills " + ' '.join(str(x['peak']) for x in board)); return 0

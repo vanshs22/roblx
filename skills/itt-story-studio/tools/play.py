@@ -104,7 +104,7 @@ class Play:
         to = self.room_for(a, to, t, meets)
         far = gap_of(a.at, to)
         if far < 0.12: return t
-        if far < 0.75 and how == 'walk' and swing(a.facing, bearing(a.at, to)) > 50:   # a step to make room is a side step: nobody turns their back for it
+        if how == 'walk' and (far < 0.45 or far < 0.75 and swing(a.facing, bearing(a.at, to)) > 50):   # a step to make room is a side step: nobody turns their back for it
             end = t + 0.45 + 0.5 * far; a.put(t, 'back_off', to=[r2(to[0]), r2(to[1])], facing=r2(a.facing), **{'for': r2(end - t)}); a.path.append((t, end, tuple(to))); a.at = tuple(to); a.busy.append((t, end)); return end + 0.08
         if swing(a.facing, bearing(a.at, to)) > 30: t = self.face(a, t, bearing(a.at, to)) + 0.06   # turn first, then set off
         bend = None   # nobody walks through anybody
@@ -163,6 +163,7 @@ class Play:
             if not thing or not other: raise ValueError(f'{who} give: needs somebody to give to, and something in hand')
             held = next(m for m in reversed(other.moves) if m['move'] in STAY or m['move'] in ('stand', 'walk', 'run', 'get_up'))
             if held['move'] in STAY and held['move'] not in ('sit', 'kneel'): k = max(held['at'] + 0.5, t - 0.2, other.free - 0.6); other.put(k, 'stand'); other.free = max(other.free, k + 0.5)   # nobody takes a thing with the hands over the head
+            for x in (a, other): x.put(max(t, 0.02), 'look'); x.moves[-1]['target'] = None   # they look at the thing between them: turned heads would show two profiles
             t = max(self.close_in(a, other, t, GAP['give'], level=True, most=73), other.free); t += 0.12; start = t
             a.put(t, 'hand_over', thing=thing, who=other.name)
             cue, end = t + 0.8, t + 1.7; self.holder[thing] = other.name; other.free = end; other.busy.append((t, end)); target = other.name
@@ -252,6 +253,7 @@ class Play:
             b = self.actors[other]; b.free = min(b.free, cue); self.act(other, 'hit', [], cue + 0.02)
 
     # ---- speech and feeling
+    to_lens = False   # the last picture: they speak to each other, but it is made for us
     def say(self, who, t, seconds, text, to=None):
         self.speech.append({'who': who, 'from': r2(t), 'to': r2(t + seconds), 'text': text, 'on': to})
         a = self.actors.get(who)
@@ -260,7 +262,7 @@ class Play:
         b = self.actors.get(to)
         if b and gap_of(a.at, b.at) > 0.1:   # talk to somebody, but keep the face where the lens can read it
             for x, y in ((a, b), (b, a)):
-                if x.free <= t + 0.05 and not x.down: self.face(x, max(x.free, t - 0.35, 0.05), max(-62, min(62, bearing(x.at, y.at) * 0.62))); x.put(max(t - 0.1, x.free), 'look', target=y.name)
+                if x.free <= t + 0.05 and not x.down: self.face(x, max(x.free, t - 0.35, 0.05), max(-62, min(62, bearing(x.at, y.at) * (0.3 if self.to_lens else 0.62)))); x.put(max(t - 0.1, x.free), 'look', target='camera' if self.to_lens else y.name)
         elif not b and abs(a.facing) > 40 and a.free <= t + 0.05 and not a.down: self.face(a, max(a.free, t - 0.3, 0.05), math.copysign(26, a.facing))
         k = t
         while k < t + seconds - 0.4 and not a.down:   # hands move with the words whenever they are free

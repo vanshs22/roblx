@@ -37,3 +37,17 @@ Order: 1 checks, 2 hands and sword, 3 places, 4 camera, 5 story shapes and lint,
 4. **Throne room.** She runs in, the guard after her. "Another box?" He lifts it to throw it. "Open it!"
 5. **Throne room.** He opens it: his toy duck. Nobody moves. "Who kept this?" "My grandpa. Your best friend."
 6. **Throne room, later.** Grandpa stands in the door. The king comes down to him. "The present he wanted was a friend."
+
+# Second plan (22 December): from "clear" to "worth watching"
+
+Measured on four 20-25 s drafts: of 42 shots none was a face, one was close, half were the same full body picture; stories had 7 steps in 20 s, no danger said aloud, no choice.
+
+| What | Done in |
+|---|---|
+| short story rules: question, danger, cost | `story.py`, `STORY_SHEET.md` |
+| shot sizes, moves, angles; shot list per beat; "flat" warning | `attention.py`, `direct.py` |
+| close shots clear of arms and boxes, face first | `attention.py` `face_on` |
+| one real voice per person | `library/voices.json`, `direct.py` |
+| light for the face, lens stays in the room, softer mouths, lower captions | engine patches |
+| gifts and meetings open to the lens | `play.py` |
+| open: `workshop_man` and `king_presents` still follow the old story recipe | |
