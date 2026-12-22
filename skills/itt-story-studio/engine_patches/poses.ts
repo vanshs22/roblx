@@ -336,7 +336,7 @@ export const MOVES: Record<string, Spec> = {
 		return {chest: {x: -0.04}, head: {x: -0.06}, armL: {x: -0.75, y: -0.95 + 0.4 * open, bend: 1.35}, armR: {x: -0.75, y: 0.95 - 0.4 * open, bend: 1.35}};
 	}},
 	beg: {length: 1.6, enter: 0.3, leave: 0.35, pose: ({s}) => ({...feet(1.7, 0.2, -0.2), chest: {x: 0.2 + wave(s, 0.5, 0.03)}, head: {x: -0.28}, armL: {x: -0.95, y: -0.9, bend: 1.6}, armR: {x: -0.95, y: 0.9, bend: 1.6}})},
-	fist_pump: {wide: true, length: 1, enter: 0.16, leave: 0.3, pose: ({s, side}) => {
+	fist_pump: {wide: true, length: 1, enter: 0.24, leave: 0.3, pose: ({s, side}) => {
 		const pull = smooth((s - 0.2) / 0.16);
 		return {...feet(1.9 - 0.2 * pull, 0.2, -0.2), chest: {x: 0.05 + 0.1 * pull}, head: {x: -0.1}, [armOf(side)]: {x: -2.2 + 1.5 * pull, bend: 0.6 + 1.4 * pull}, [other(side)]: {bend: 1.4, x: -0.2}};
 	}},

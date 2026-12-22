@@ -347,7 +347,7 @@ const slotAt = (slot: 'back' | 'waist', h: Vector3, side: number) => (slot === '
 export type Carry = 'hand' | 'both' | 'shoulder' | 'under_arm' | 'drag';
 const NO_SIZE = {middle: new Vector3(0, 0.15, 0), half: new Vector3(0.15, 0.15, 0.15)};
 const sizeOf = (world: World, item: Item) => world.sizes.get(item.plan.name!) ?? NO_SIZE;
-export const carryOf = (world: World, item: Item): Carry => item.plan.carry ?? (GRIPS[item.plan.thing] || (sizeOf(world, item).half.x < 0.2 && (item.plan.weight ?? 0) < 0.4) ? 'hand' : 'both');
+export const carryOf = (world: World, item: Item): Carry => (item.plan.carry === 'under_arm' && sizeOf(world, item).half.x > 0.2 ? 'both' : item.plan.carry) ?? (GRIPS[item.plan.thing] || (sizeOf(world, item).half.x < 0.2 && (item.plan.weight ?? 0) < 0.4) ? 'hand' : 'both');
 const weightOf = (item: Item) => item.plan.weight ?? 0.15;
 const sideFor = (hand: 'left' | 'right') => (hand === 'left' ? 1 : -1);
 

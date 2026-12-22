@@ -153,7 +153,8 @@ class Play:
             thing = arg if arg in self.lying else next(iter(self.lying), None)
             if not thing: raise ValueError(f'{who} pick_up: nothing is lying about')
             s = self.lying[thing]; stand = prop_facts(self.props[thing]['thing'])['deep'] * self.props[thing].get('scale', 1) + 0.36 * a.scale; far = max(gap_of(a.at, s), 0.01)
-            t = self.go(a, t, tuple(s[i] + (a.at[i] - s[i]) / far * stand for i in (0, 1)), 'walk', thing); t = self.face(a, t, bearing(a.at, s))
+            way = math.radians(max(-55, min(55, bearing(a.at, s) if far > 0.2 else a.facing)))   # stoop towards the lens, never away from it
+            t = self.go(a, t, (s[0] - math.sin(way) * stand, s[1] - math.cos(way) * stand), 'walk', thing); t = self.face(a, t, bearing(a.at, s))
             start = t; a.put(t, 'pick_up', thing=thing); self.lying.pop(thing); self.holder[thing] = who; cue, end = t + 0.55, t + 1.45; self.note(cue, f'{who} has the {thing}'); target = thing
         elif verb in ('equip', 'unequip'):   # onto the back or the belt, and off again; it stays theirs
             thing = arg if arg in self.props else self.held_by(who)[0]

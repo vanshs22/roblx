@@ -119,6 +119,7 @@ export const buildPlace = (renderer: WebGLRenderer, scene: Scene, plan: PlacePla
 	const dry: Object3D[] = [];
 	if (plan.indoors && plan.ceiling) {
 		const ceiling = new Mesh(new PlaneGeometry(30, 30), matte({color: '#f1ece0', roughness: 0.95}));
+		ceiling.material.emissive.set(room.ceiling).multiplyScalar(0.42); // no light points up at it: without this it is a brown lid on every wide shot
 		ceiling.rotation.x = Math.PI / 2;
 		ceiling.position.y = plan.ceiling;
 		scene.add(ceiling);

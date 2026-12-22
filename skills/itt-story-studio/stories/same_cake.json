@@ -71,16 +71,12 @@
    "time": "morning",
    "spots": {
     "grandpa": [
-     0.7,
-     1.2
-    ],
-    "baker": [
-     -0.7,
-     1.0
+     0.35,
+     1.4
     ],
     "mia": [
-     -2.0,
-     0.4
+     -1.0,
+     1.3
     ]
    }
   },
@@ -99,8 +95,8 @@
    },
    "things": {
     "flower": [
-     1.3,
-     1.1
+     0.75,
+     1.7
     ]
    }
   },
@@ -109,16 +105,16 @@
    "time": "golden",
    "spots": {
     "granny": [
-     0.75,
+     0.6,
      0.8
     ],
     "grandpa": [
-     -0.75,
+     -0.6,
      0.8
     ],
     "mia": [
-     -1.9,
-     -0.4
+     -1.75,
+     1.6
     ]
    }
   }
@@ -129,25 +125,24 @@
    "part": "hook",
    "scene": "street",
    "on": "grandpa",
-   "with": [
-    "baker"
-   ],
+   "with": [],
    "prop": {
-    "cake": "baker"
+    "cake": "grandpa"
    },
    "say": [
     "narrator",
     "He buys the same cake every day. He never eats it."
    ],
-   "do": [
-    "baker give grandpa",
-    "grandpa nod"
-   ],
-   "feel": {
-    "baker": "confused",
-    "grandpa": "calm"
+   "do": {
+    "grandpa": [
+     "shake_head"
+    ]
    },
-   "why": "A small riddle in one picture: a man, a cake, no appetite."
+   "feel": {
+    "grandpa": "sad"
+   },
+   "why": "A small riddle in one picture: a man, a birthday cake, no smile.",
+   "shot": "tension"
   },
   {
    "id": "ask",
@@ -193,8 +188,8 @@
     "So one day, Mia followed him."
    ],
    "do": [
-    "grandpa walk away_right",
-    "mia sneak 1.2,1.0"
+    "grandpa walk 3.4,1.4",
+    "& mia sneak 0.6,1.2"
    ],
    "feel": {
     "mia": "suspicion"
@@ -205,7 +200,6 @@
    "id": "flower",
    "part": "try",
    "scene": "park",
-   "shot": "high",
    "on": "grandpa",
    "with": [
     "mia"
@@ -245,14 +239,11 @@
    "do": {
     "granny": [
      "shift"
-    ],
-    "grandpa": [
-     "walk -0.5,0.8"
     ]
    },
    "feel": {
     "granny": "confused",
-    "grandpa": "sad"
+    "grandpa": "calm"
    },
    "cut": "dissolve",
    "why": "The line that opens the secret. She asks it kindly."
@@ -275,7 +266,7 @@
     "grandpa give granny"
    ],
    "feel": {
-    "grandpa": "brave",
+    "grandpa": "calm",
     "granny": "surprise"
    },
    "why": "The whole story turns: she is not a stranger. He is."
@@ -410,12 +401,10 @@
    "part": "payoff",
    "scene": "home",
    "later": true,
-   "shot": "finale",
+   "shot": "two",
    "on": "granny",
    "with": [
-    "grandpa",
-    "mia",
-    "baker"
+    "grandpa"
    ],
    "because": [
     "free",
@@ -423,58 +412,87 @@
    ],
    "at": {
     "granny": [
-     0.45,
-     0.9
+     0.42,
+     1.0
     ],
     "grandpa": [
-     -0.55,
-     0.9
-    ],
-    "mia": [
-     -1.7,
-     0.3
-    ],
-    "baker": [
-     1.7,
-     0.2
+     -0.42,
+     1.0
     ]
    },
    "prop": {
     "cake": "granny"
    },
    "say": [
-    [
-     "granny",
-     "Is it my birthday?"
-    ],
-    [
-     "mia",
-     "Every day!"
-    ]
+    "granny",
+    "Is it my birthday?"
    ],
    "do": {
     "granny": [
      "hold_up"
-    ],
-    "mia": [
-     "cheer"
-    ],
-    "baker": [
-     "clap"
     ],
     "grandpa": [
      "laugh"
     ]
    },
    "feel": {
+    "granny": "surprise",
+    "grandpa": "happy"
+   },
+   "why": "She asks again. She will always ask again."
+  },
+  {
+   "id": "always",
+   "part": "payoff",
+   "scene": "home",
+   "shot": "finale",
+   "on": "granny",
+   "with": [
+    "grandpa",
+    "mia",
+    "baker"
+   ],
+   "because": "party",
+   "say": [
+    "mia",
+    "Every day!"
+   ],
+   "do": {
+    "mia": [
+     "run in",
+     "cheer"
+    ],
+    "baker": [
+     "run in",
+     "cheer"
+    ],
+    "granny": [
+     "laugh"
+    ],
+    "grandpa": [
+     "clap"
+    ]
+   },
+   "feel": {
     "granny": "joy",
-    "grandpa": "happy",
+    "grandpa": "joy",
     "mia": "joy",
     "baker": "joy"
+   },
+   "at": {
+    "mia": [
+     -0.95,
+     1.65
+    ],
+    "baker": [
+     1.05,
+     0.45
+    ]
    },
    "fx": [
     "confetti granny"
    ],
+   "hold": 1.8,
    "why": "She will forget it. They will not."
   }
  ]

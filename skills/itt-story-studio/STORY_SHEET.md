@@ -25,6 +25,7 @@ Each person in `cast` has a `want` and a `trait`. Each beat after the first has 
 **When to use what.** Slow motion: once or twice, only on `impact`. Snap zoom (`react`): a feeling lands. Slow push (`tension`): before a secret. Pull out (`reveal`, `finale`): the secret, the end. Low lens (`power`): a threat. High lens (`lonely`): a loss. Whip: a chase. Flash: a hit or a burst of joy. Dip to black: time passes. Everything else: a plain cut.
 
 **Props.** Size, weight, grip and sound come from `library/props.json`. A light thing is held in one hand, a box in two, a sack on the shoulder, a heavy crate is dragged by a rope. A prop stays with its owner, also over cuts and scenes.
+**Staging.** What the pictures of real films taught: (1) a tall picture holds two abreast. Three or more: under 2.4 m wide, children in front, tall ones behind. (2) Who watches in secret stands on the lens side (`z` 1.5 or more) and to the edge, never behind the two who act. (3) Guests who come for the last beat are listed only there with `"run in"`: the picture opens as they arrive. (4) Whoever is not needed in a beat is not in the scene. (5) `feel` is the face: a tender man is `calm`, `brave` looks angry. (6) `direct.py` prints `NOTE` when somebody is hidden or a group is too wide; move that person, then run it again.
 **Test sheets.** `"test": true` skips the story lint. See `tests/`.
 
 ## Steps

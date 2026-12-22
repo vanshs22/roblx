@@ -9,7 +9,7 @@ from attention import G, direct
 from play import ALIAS, LIB, SLOTS, STAY, Play, bearing, gap_of, r2
 from story import lines, orders, problems, tension
 load = lambda p: json.load(open(p)); dump = lambda x, p: json.dump(x, open(p, 'w'), indent=1)
-RATE = 22050
+RATE = 22050; ROOMS = load(LIB / 'audio.json')['rooms']
 
 def speak(text, voice, voices, out):
     """Piper line as mono float at RATE; quiet edges trimmed. No voices dir -> silence of a natural length."""
@@ -130,9 +130,14 @@ def main(story_path, engine, voices):
         worn = [{**o, 'name': f"{w}_{o['name']}", 'on': f"{w}.{o['on']}"} for w in everyone for o in outfits.get(looks[s['cast'][w]['look']].get('outfit'), []) if not (o['on'].startswith('hand_') and w in busy_hands)]
         place = scene['place']; where = f"../places/{place}.json" if (LIB / 'places' / f"{place}.json").exists() else place; light = run[0].get('time', scene['time'])
         dump(play.scene(where, light, worn, fx), P / f'scenes/{r:02d}.json')
+        for b, a, z in spans:   # a tall picture holds two abreast: a crowd stands in two rows
+            xs = [play.actors[w].where(z - 0.1)[0] for w in b['who'] if w in play.actors]
+            if len(xs) > 2 and max(xs) - min(xs) > 2.6 and b.get('shot') in ('finale', 'two', 'triumph', 'orbit'): print(f"NOTE beat {b['n']}: {len(xs)} people stand {max(xs) - min(xs):.1f} m wide and will look tiny; keep it under 2.4 m, some behind the others")
         filmed = direct(play, [{'n': b['n'], 'on': b['on'], 'who': b['who'], 'from': a, 'to': z, 'why': b['why'], 'shot': b.get('shot'), 'hook': b['part'] == 'hook', 'part': b['part'], **({'insert': b['insert']} if 'insert' in b else {})} for b, a, z in spans], end, place not in visited)
         visited.add(place); last_beat = None
         for x in filmed:
+            for k in x['camera']['keys'] if place in ROOMS else []:   # indoors a wide picture is mostly ceiling: come closer and look down a little
+                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='whole_body', rise=max(k.get('rise', 0), 1.1 if len(k.get('include', [])) > 1 else 0.45))
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them

@@ -527,10 +527,16 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 
 	const report = () => ({...noises(), bodies: [...actors.entries()].map(([who, actor]) => ({who, ...bodyRatio(actor.figure)})), reaches: reachMisses(world), contacts: contactsIn(world).filter(({t}) => t >= -0.02 && t < length).map((each) => ({...each, ...heardAt(new Vector3(...each.spot), each.t, false)})), mouths: [...rigs.values()].flatMap((rig) => mouthFault(rig) ?? [])});
 
-	const boxOf = (who: string, part: 'head' | 'body') => {
+	const boxOf = (who: string, part: 'head' | 'body' | 'skull'): BoxOnScreen => {
 		const rig = rigs.get(who);
-		if (rig) return screenBox(camera, part === 'head' && rig.face ? rig.face : rig.root, width, height, true);
+		if (rig) return screenBox(camera, part !== 'body' && rig.face ? rig.face : rig.root, width, height, true);
 		const {figure} = actors.get(who)!;
+		if (part === 'skull') {   // the head itself, without the brim, the bun or the crown
+			const spots = [[-1, -1], [1, 1]].map(([x, y]) => figure.head.localToWorld(new Vector3(0, 0.7, 0)).add(new Vector3(x!, y!, 0).multiplyScalar(0.3 * actors.get(who)!.scale).applyQuaternion(camera.quaternion)));
+			if (spots[0]!.clone().applyMatrix4(camera.matrixWorldInverse).z > -camera.near) return [-1, -1, -1, -1];
+			const [low, high] = spots.map((spot) => spot.project(camera));
+			return [((low!.x + 1) / 2) * width, ((1 - high!.y) / 2) * height, ((high!.x + 1) / 2) * width, ((1 - low!.y) / 2) * height].map(Math.round) as BoxOnScreen;
+		}
 		return screenBox(camera, part === 'head' ? figure.head : figure.root, width, height);
 	};
 	// A film crew carries away whatever stands between the lens and the actors, for that one shot.

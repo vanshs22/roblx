@@ -141,7 +141,7 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 			for (const t of [from + 0.1, (from + to) / 2, to - 0.1]) {
 				if (t < 0 || t > long) continue;
 				stage.pose(t);
-				const [x0, y0, x1, y1] = stage.boxOf(who, 'head').map((v, i) => v + (broken === 'frame' && i % 2 === 0 ? plan.width : 0));
+				const [x0, y0, x1, y1] = stage.boxOf(who, 'skull').map((v, i) => v + (broken === 'frame' && i % 2 === 0 ? plan.width : 0));
 				const inside = (Math.max(0, Math.min(plan.width, x1) - Math.max(0, x0)) * Math.max(0, Math.min(plan.height, y1) - Math.max(0, y0))) / Math.max(1, (x1 - x0) * (y1 - y0));
 				if (inside < 0.6) keep('frame', who, t, `${who} is ${Math.round((1 - inside) * 100)}% out of the picture while the camera is on them`, 1 - inside);
 			}
