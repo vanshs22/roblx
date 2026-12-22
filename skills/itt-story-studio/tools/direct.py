@@ -28,25 +28,30 @@ def speak(text, voice, voices, out):
 def save(a, path):
     with wave.open(str(path), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
 
-def group(b, where, scale):
-    """The last picture shows everybody: two in front side by side, children at their edge, tall ones behind. Only where the writer gave no "at"."""
-    if b.get('shot') != 'finale' or len(b['who']) < 3 or b.get('at') or any(o.endswith(' in') for _, o in orders(b)): return
-    at = [where(w) for w in b['who']]; xs = [p[0] for p in at]
-    if max(xs) - min(xs) < 2.7 and all(abs(p[0] - q[0]) > 0.7 and gap_of(p, q) > 1.3 for i, p in enumerate(at) for q in at[i + 1:]) and max(p[1] for p in at) - min(p[1] for p in at) < 1.6: return   # everybody can be seen already: nobody walks for the picture's sake
-    first, other = next(((w, x) for w, o in sorted(orders(b), key=lambda o: not o[1].startswith('give')) for x in o.split()[1:] if x in b['who'] and x != w), (b['on'], next(w for w in b['who'] if w != b['on'])))   # who gives and who gets stand in front
-    p, q = where(first), where(other); x, z = max(-0.7, min(0.7, (p[0] + q[0]) / 2)), (p[1] + q[1]) / 2; side = 1 if p[0] > q[0] else -1
-    b['at'] = {first: [r2(x + side * 0.65), r2(z)], other: [r2(x - side * 0.65), r2(z)]}
-    rest = [w for w in b['who'] if w not in b['at']]; small = [w for w in rest if scale[w] < 0.9]; tall = [w for w in rest if w not in small]; s = -1 if small and where(small[0])[0] < x else 1
-    for i, w in enumerate(small): b['at'][w] = [r2(x + s * (-1) ** i * (1.5 + 0.4 * (i // 2))), r2(z + 0.75)]
-    free = [(x - s * 1.2, z - 1.3), (x, z - 1.7), (x + s * 1.2, z - 1.3)]   # in the gaps of the front row: deep, not wide
-    for w in tall: spot = min(free, key=lambda p: gap_of(p, where(w))); free.remove(spot) if len(free) > 1 else None; b['at'][w] = [r2(spot[0]), r2(spot[1])]   # the nearest place, not across the picture
+def posed(b): return b.get('shot') == 'finale' and len(b['who']) > 2 and not b.get('at') and not any(o.endswith(' in') for _, o in orders(b))
+
+
+def group(b, where, scale, furniture=()):
+    """The last picture is composed, not walked into: two in front, the others where a gap shows their face. Only where the writer gave no "at"."""
+    if not posed(b): return
+    gift = next(((w, o.split()) for w, o in orders(b) if o.startswith('give')), None)
+    big = [w for w in b['who'] if scale[w] >= 0.9]; small = [w for w in b['who'] if scale[w] < 0.9]
+    if gift: front = [gift[0], next(x for x in gift[1][1:] if x in b['who'])]
+    else: front = (big + small)[:2] if len(big) > 1 else [b['on'], next(w for w in b['who'] if w != b['on'])]
+    front.sort(key=lambda w: where(w)[0]); rest = [w for w in b['who'] if w not in front]; low = [w for w in rest if w in small]; tall = [w for w in rest if w in big]
+    x, z = max(-0.4, min(0.4, sum(where(w)[0] for w in front) / 2)), max(0.2, min(0.8, sum(where(w)[1] for w in front) / 2)); half = 0.62 if gift else 0.78; b['at'] = {front[0]: [r2(x - half), r2(z)], front[1]: [r2(x + half), r2(z)]}
+    s = 1 if low and where(low[0])[0] >= x else -1
+    if any(gap_of((x + s * 1.35, z + 0.6), f) < f[2] + 0.55 for f in furniture): s = -s   # not among the desks
+    for i, w in enumerate(low): b['at'][w] = [r2(x + s * (-1) ** i * 1.35), r2(z + 0.6)] if gift or i else [r2(x), r2(z + 1.25)]   # a child fits before two grown-ups, but not before a gift
+    free = [(x, z - 1.25)] if len(tall) == 1 else [(x - 1.4, z - 1.25), (x + 1.4, z - 1.25), (x, z - 1.7)]
+    for w in tall: spot = min(free, key=lambda p: gap_of(p, where(w))); free.remove(spot) if len(free) > 1 else None; b['at'][w] = [r2(spot[0]), r2(spot[1])]
 
 
 def stretches(beats):
     """Beats that are one unbroken performance. A new place, a jump in time or a thing that changes by itself starts another."""
     out = []
     for b in beats:
-        last = out[-1][-1] if out else None; jump = not last or b['scene'] != last['scene'] or b.get('time') != last.get('time') or b.get('cut') in ('dip', 'dissolve') or b.get('later')
+        last = out[-1][-1] if out else None; jump = not last or b['scene'] != last['scene'] or b.get('time') != last.get('time') or b.get('cut') in ('dip', 'dissolve') or b.get('later') or posed(b)
         out.append([b]) if jump or b.get('prop') else out[-1].append(b)
     return out
 
@@ -77,13 +82,13 @@ def main(story_path, engine, voices):
     for r, run in enumerate(stretches(beats), 1):
         scene = s['scenes'][run[0]['scene']]; home = known.setdefault(run[0]['scene'], {'at': {}, 'facing': {}, 'lying': {}}); play = Play(s['props'] if 'props' in s else {}, scale, memory); play.furniture = load(LIB / 'furniture.json').get(scene['place'], []); play.room = scene['place'] in ROOMS
         everyone = list(dict.fromkeys(w for b in run for w in b['who'])); first = {w: next(b for b in run if w in b['who']) for w in everyone}; arriving = {}
-        group(run[0], lambda w: home['at'].get(w) or scene.get('spots', {}).get(w) or (0, 0), scale)
+        composed = posed(run[0]); group(run[0], lambda w: first[w].get('at', {}).get(w) or home['at'].get(w) or scene.get('spots', {}).get(w) or (0, 0.5), scale, play.furniture)
         for w in everyone:   # where each one is when the lights go up
             spot = first[w].get('at', {}).get(w) or home['at'].get(w) or scene.get('spots', {}).get(w) or next(p for p in SLOTS if all(gap_of(p, a.at) > 0.8 for a in play.actors.values()))
             enters = next((a for x, a in orders(first[w]) if x == w), ''); come = re.match(r'(walk|run|sprint) in$', enters)
             if come: arriving[w] = (tuple(spot), come[1]); spot = (spot[0] + (2.6 if spot[0] >= 0 else -2.6), spot[1] - 0.7) if play.room else (spot[0] * 1.5 + (0.9 if spot[0] >= 0 else -0.9), spot[1] - 2.2)
             for a in play.actors.values():   # arms need room: 1.5 m from middle to middle
-                if gap_of(a.at, spot) < 1.5 and abs(a.at[1] - spot[1]) < 0.9: spot = (r2(a.at[0] + math.copysign(1.5, spot[0] - a.at[0])), spot[1])
+                if not composed and gap_of(a.at, spot) < 1.5 and abs(a.at[1] - spot[1]) < 0.9: spot = (r2(a.at[0] + math.copysign(1.5, spot[0] - a.at[0])), spot[1])
             play.enter(w, spot, first[w].get('turn', {}).get(w, max(-28, min(28, home['facing'].get(w, 28 if spot[0] < -0.3 else -28 if spot[0] > 0.3 else 0)))))
         for p, w in {p: w for b in run[:1] for p, w in (b.get('prop') or {}).items()}.items():
             memory['holds'].pop(p, None); home['lying'].pop(p, None)
@@ -99,7 +104,6 @@ def main(story_path, engine, voices):
                 now = b.get('from', {}).get(w) or (feel.get(w) if play.actors[w].feel is None else None)
                 if now and play.actors[w].feel is None: play.feel(w, now, 0, 'as the scene opens')
             for w, m in b.get('pose', {}).items(): play.act(w, m, [], t0)
-            if b is not run[0] and all(w in play.actors for w in b['who']): group(b, lambda w: play.actors[w].at, scale)
             for w, xy in b.get('at', {}).items():
                 if first[w] is not b and gap_of(play.actors[w].at, xy) > 0.3: play.actors[w].free = play.go(play.actors[w], max(t0 - (0.3 if b.get('shot') == 'finale' else 0), play.actors[w].free), tuple(xy), 'walk', 'there')
             if b.get('shot') == 'pov':   # whoever is looked at looks back
@@ -174,7 +178,7 @@ def main(story_path, engine, voices):
                 x['camera'] = {'keys': [{'at': 0, 'from': near(0), 'look': show[1], 'fov': 40, 'focus': eye}, {'at': 'end', 'from': near(0.1), 'look': show[1], 'fov': 40, 'focus': eye}]}
             tall = place == 'throne_room'   # shortcut: the one hall with room for a far picture, read the ceiling of the place when there are more
             for k in x['camera']['keys'] if place in ROOMS else []:   # in a low room a far picture is mostly ceiling: come nearer and look down a little
-                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
+                if k.get('framing') in ('wide', 'far', 'whole_body') and x['style'] not in ('impact', 'power'): k.update(framing='wide' if x['style'] in ('establish', 'crane') or tall and k['framing'] != 'whole_body' else 'whole_body', rise=max(k.get('rise', 0), 1.5 if x['style'] == 'finale' else 0.9 if x['style'] == 'establish' or len(k.get('include', [])) > 1 else 0.45))
             b = beats[x['beat'] - 1]; n = f"{len(shots) + 1:02d}_{x['style']}"; opens = x['beat'] != last_beat; last_beat = x['beat']
             cut = 'cut' if not shots or not opens else b.get('cut') or (G[x['style']]['cut'] if x['style'] == b.get('shot') else 'cut')
             grid = lambda v: round(v * 30) / 30; starts = grid(offset + x['from'])   # cuts fall on pictures, and the scene's clock with them

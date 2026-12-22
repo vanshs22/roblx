@@ -143,6 +143,10 @@ def lens(play, m, t0, t1, scene_first):
     if not style:
         style = ('insert' if kind == 'insert' else 'react' if kind == 'react' and m.get('strong') else 'action' if act.get('verb') in ('run', 'sprint') and b else 'follow' if act.get('verb') in SPEED else 'action' if kind == 'action' else
                  'ots' if kind == 'talk' and b and b.scale < 1.15 * a.scale and max(apart, gap_of(a.where(t1), b.where(t1))) < 2.6 and m.get('turn', 0) % 3 != 2 and not (set(play.state(t0 + 0.2)['props'].values()) & {partner}) and next((c['feel'] for c in reversed(play.changes) if c['who'] == partner and c['at'] <= t1 + 0.4), b.feel or '') not in ('fear', 'terror', 'shock') and not any(x['who'] == partner and x['from'] < t1 and x['to'] > t0 and x['verb'] not in ('look', 'nod', 'turn') for x in play.acts) and abs(a.where(t0)[0] - b.where(t0)[0]) > 0.6 else 'talk' if kind == 'talk' else 'establish' if scene_first and kind == 'open' else 'talk')
+    if style == 'two' and b and gap_of(a.where(t0), a.where(t1)) > 2 and gap_of(b.where(t0), b.where(t1)) < 0.5: who, partner, owner, a, b = partner, None, partner, b, None; m = {**m, 'others': [w for w in m.get('others') or [] if w != m['who']]}; apart = 9   # one walks off: the picture stays with who is left
+    gift = next((x for x in play.acts if x['verb'] == 'give' and owner in (x['who'], x['on']) and x['from'] < t1 - 0.4 and x['cue'] > t0), None) if not thing else None
+    if gift and style in ('talk', 'react', 'ots'):   # a gift needs both people and room for the arms
+        partner = gift['on'] if gift['who'] == owner else gift['who']; b = play.actors[partner]; apart = gap_of(a.where(t0), b.where(t0)); style, kind, act = 'action', 'action', gift
     g = G[style]; A, B = g['a'], g['b']
     if kind == 'react' and style == 'talk': A = B = 'waist_up'
     if kind == 'closer': A, B = 'knees_up', 'waist_up'
@@ -163,7 +167,7 @@ def lens(play, m, t0, t1, scene_first):
     if style in ('orbit', 'triumph'): mid = clamp(facing * 0.7, -60, 60); y0, y1 = mid * (0.3 if b else 1) + g['side'], mid * (0.3 if b else 1) + g['to_side']   # round the face, not round the spot; two together from the front
     if act.get('verb') == 'give' and b and style == 'action': y0, y1 = math.copysign(8, y0), math.copysign(5, y0)   # two who stand opposite: from the middle, or one shows a back
     crowd = style == 'finale' and len(m.get('others') or []) > 2
-    if crowd: y0, y1 = (9, 4) if abs(facing) < 60 and abs(a.turned((t0 + t1) / 2)) < 60 else (math.copysign(20, a.turned((t0 + t1) / 2)),) * 2   # they are set out for the lens; who gives is seen from the side the face is on
+    if crowd: y0, y1 = (9, 4) if abs(facing) < 60 and abs(a.turned((t0 + t1) / 2)) < 60 else (math.copysign(12, a.turned((t0 + t1) / 2)),) * 2   # they are set out for the lens; who gives is seen from the side the face is on
     if b and not crowd and apart < 5 and not thing and (kind in ('action', 'open', 'point') or style in ('two', 'finale', 'establish', 'impact', 'action')) and style not in ('orbit', 'triumph', 'ots', 'pov'):   # one of them must not stand in front of the other: walk round until both are seen
         way = bearing(a.where(t1), b.where(t1)); off = (way - y1 + 90) % 180 - 90   # 0 = in one line with the lens
         if abs(off) < APART: turn = min((off + APART, off - APART), key=lambda v: (abs(clamp(y1 + v, -66, 66) - y1 - v), abs(v))); y0, y1 = clamp(y0 + turn, -66, 66), clamp(y1 + turn, -66, 66)
@@ -194,13 +198,15 @@ def lens(play, m, t0, t1, scene_first):
         seen = next((m['target'] for m in reversed(a.moves) if m['move'] == 'look' and t0 - 2 < m['at'] < t1), None); going = any(x['who'] == owner and x['verb'] in SPEED and x['from'] < t1 and x['to'] > t0 for x in play.acts)
         to = play.actors.get(seen) or (None if going else b)   # whom the head is turned to
         if to and to is not a: look += clamp((bearing(a.where(m0), to.where(m0)) - look + 180) % 360 - 180, -42, 42)   # the head turns further than the body
-        far = 6 if SIZE.index(B) > 3 else 3.6; times = [t0 + long * k for k in (0.05, 0.28, 0.5, 0.72, 0.95)]; rest = [o for o in play.actors.values() if o is not a]
+        far = 6 if SIZE.index(B) > 3 else 3.6; times = [t0 + long * k for k in (0.05, 0.28, 0.5, 0.72, 0.95)]; rest = [o for o in play.actors.values() if o is not a]; turned = lambda p, q: (q - p + 180) % 360 - 180
+        heads = [a.turned(t) + (clamp(turned(a.turned(t), bearing(a.where(t), to.where(t))), -42, 42) if to and to is not a else 0) for t in times]   # eyes follow whoever walks by
         def price(y):   # everything that can spoil the view is weighed together, or one rule undoes the other
             r = math.radians(y); hid = sum(any(blocks(a.where(t), o.where(t), r, far) for o in rest) for t in times); chairs = sum(any(blocks(a.where(t), f, r, far) for f in play.furniture) for t in times)
-            return 1.5 * hid + 1.2 * chairs + max(0, abs((y - look + 180) % 360 - 180) - most) / 12
+            other = max(0, abs((y - b.turned(gift['cue']) + 180) % 360 - 180) - 88) / 12 if gift and b and style == 'action' else 0   # neither of the two shows a back
+            return other + 1.5 * hid + 1.2 * chairs + sum(max(0, abs(turned(h, y)) - most) / 60 + (1.5 if abs(turned(h, y)) > 85 else 0) for h in heads)   # the back of a head is no picture
         d = min((s * k for k in range(0, 161, 4) for s in (1, -1) if abs(y0 + s * k) <= 80 and abs(y1 + s * k) <= 80), key=lambda d: (price(y0 + d) + price(y1 + d)) / 2 + abs(d) / 60, default=0); y0 += d; y1 += d
         return [y0, y1]
-    if crowd and play.furniture: look = y0; y0, y1 = (min((y for y in range(-40, 41, 5)), key=lambda y: (sum(any(blocks(play.actors[w].where(t1), f, math.radians(y), 6) for f in play.furniture) for w in play.actors), abs(y - look))),) * 2
+    if crowd and play.furniture: look = y0; y0, y1 = (min((y for y in range(-25, 26, 5)), key=lambda y: (sum(any(blocks(play.actors[w].where(t1), f, math.radians(y), 6) for f in play.furniture) for w in play.actors), abs(y - look))),) * 2
     if not thing and not crowd and style not in ('establish', 'orbit', 'triumph') and act.get('verb') not in ('punch', 'kick', 'push', 'hit', 'block', 'fall'): y0, y1 = faced(y0, y1)
     k0 = {'at': 0, **base, 'framing': A, 'yaw': r2(y0), 'rise': rise0, **tilt}; k1 = {'at': 'end', **base, 'framing': B, 'yaw': r2(y1), 'rise': rise1, **tilt}
     late = {x['who'] for x in play.acts if x['verb'] in SPEED and t0 - 0.3 < x['from'] and x['to'] < t1 and gap_of(play.actors[x['who']].where(x['from']), play.actors[x['who']].where(x['to'])) > 1.5} - {who}
