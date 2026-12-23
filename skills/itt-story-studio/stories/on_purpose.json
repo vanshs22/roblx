@@ -233,7 +233,7 @@
    },
    "angles": [
     {
-     "see": "over kai"
+     "see": "side kai to=bruno"
     },
     {
      "on": "bruno",
@@ -472,6 +472,13 @@
      "effect": "aura",
      "on": "kai",
      "colour": "#ffc94a"
+    },
+    {
+     "effect": "glow",
+     "on": "bruno",
+     "from": "him+0.4",
+     "colour": "#ffc94a",
+     "size": 2.6
     }
    ],
    "angles": [
@@ -793,9 +800,10 @@
      "name": "bus",
      "at": [
       0,
-      0.8,
+      1.3,
       1
-     ]
+     ],
+     "facing": 62
     }
    ],
    "sound": [
@@ -839,32 +847,32 @@
      {
       "at": "one+0.1",
       "from": [
-       1.0,
-       0.6,
-       7.1
+       1.2,
+       0.8,
+       6.6
       ],
       "look": [
        0.1,
-       1.45,
+       2.15,
        1
       ],
-      "fov": 46,
+      "fov": 62,
       "tilt": -3,
       "focus": "mia"
      },
      {
       "at": "end",
       "from": [
-       1.0,
-       0.6,
-       7.500000000000001
+       1.2,
+       0.8,
+       6.9
       ],
       "look": [
        0.1,
-       1.45,
+       2.15,
        1
       ],
-      "fov": 46,
+      "fov": 62,
       "tilt": -3,
       "focus": "mia"
      }

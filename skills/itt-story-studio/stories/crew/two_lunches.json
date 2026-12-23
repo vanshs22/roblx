@@ -64,7 +64,7 @@
   "biggest": "Line 7, Bruno on his knees at the bin; before it only standing people, so kneeling is the big change",
   "first_picture": "Bruno's arm swings out to the orange box; the eye goes from the red sleeve to the box",
   "last_picture": "First Bruno points at the box and laughs, at the end he carries it himself",
-  "signed": "52c3aca1ff630b2b"
+  "signed": "93fb4ad083ff1451"
  },
  "animator": {
   "deeds": [
@@ -108,5 +108,51 @@
   "depth": "In line 4 the bin and Bruno in front, the laughing kids and low walls in the middle, the school behind, paler through the air",
   "darkest": "Line 6 at sunset: the low sun from the side and the warm lamp that follows the faces",
   "signed": "2a282eafdaee0f96"
+ },
+ "editor": {
+  "order": "A big boy points at a small boy's lunch box, at home an old man gives it to him, the big one rips it away, the others laugh, he drops it into the bin, in the evening the small one points at the bin, the big one is shocked, he digs for it, next day he carries it. In the last picture the small boy was missing, now both are in it",
+  "longest": "Picture 14: the arm goes into the bin and searches, the movement carries it",
+  "rhythm": "Quick while they insult and grab, slow from sunset on; \"Nobody laughed now\" is the breath before the bin",
+  "loop": "It ends with the box in Bruno's hand, the same box he points at in the first picture",
+  "signed": "33f2accaff18af05"
+ },
+ "analyst": {
+  "leave": [
+   "Line 2: \"Why are we at an old man's house now?\" if his face is cut off",
+   "Line 5: \"Everything is orange, I can hardly see who is who\"",
+   "Line 8: \"Where is the small one?\", the friendship is not seen"
+  ],
+  "fixes": [
+   "My grandpa always packs two",
+   "schoolyard sunset",
+   "side bruno to=kai near:1.1"
+  ],
+  "numbers": "6 kinds of camera and 17 pictures are right for a comeback; 72 words is close to the short end, so the pauses must work",
+  "signed": "0aa922ee9d208281"
+ },
+ "critic": {
+  "weakest": [
+   "Picture 16: Kai was outside the picture although the joke is about both",
+   "Picture 3: both heads were cut at the edges",
+   "Pictures 10 to 15: one single orange, people and house melted together"
+  ],
+  "was": [
+   "It was my grandpa's",
+   "hold_up lunchbox @grandpa's"
+  ],
+  "now": [
+   "My grandpa always packs two",
+   "hold_up lunchbox @two"
+  ],
+  "scores": {
+   "hook": 8,
+   "story": 9,
+   "pictures": 8,
+   "movement": 7,
+   "places": 8,
+   "ending": 9
+  },
+  "envy": "They would let the lunch box have a small face or sticker that is remembered, and cut closer on the sandwich",
+  "signed": "6f2ec4b6e3417729"
  }
 }

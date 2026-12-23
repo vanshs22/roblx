@@ -74,7 +74,7 @@
   "biggest": "Line 11, the bus; it is hidden until the camera goes back, and all before it stays inside a corridor",
   "first_picture": "Bruno's arm is already swinging; the eye goes along it to the small yellow hoodie",
   "last_picture": "First a boy on the floor under a giant, at the end a girl under a bus, standing",
-  "signed": "97272e3d1d300ee3"
+  "signed": "2a9ec45de6d5b415"
  },
  "animator": {
   "deeds": [
@@ -97,7 +97,7 @@
   ],
   "contrast": "Line 7: nobody moves, no music, one whisper, and then the flick",
   "alive": "Kids along the lockers, dust in the light, smoke from the holes",
-  "signed": "028a5618d36fc595"
+  "signed": "955cab1c3d84d4e5"
  },
  "sound": {
   "silence": "Before the stopped fist and before the flick the air is taken away for half a second",
@@ -122,6 +122,51 @@
   "first_seen": "The stopped fist: the golden burst between the two is brightest, both bodies stand dark against it, the sentence is about the fist",
   "depth": "Line 9: Kai in front, three holes one behind the other in the middle, dust and dark at the end, each wall paler",
   "darkest": "Line 5 with lamps off: a blue edge from behind, and the golden light round Kai reaches the faces",
-  "signed": "10538471f17a9158"
+  "signed": "2109bcdca06a971f"
+ },
+ "editor": {
+  "order": "A boy is knocked down and smiles, he stands before a ruined gym, the big one winds up again, the boy runs, a girl faces the giant, three swings miss, the fist stops in light, one flick and the giant flies through walls, the girl is not impressed, she lifts a bus. Pictures 1 and 7 looked the same, so 7 is now the side view",
+  "longest": "The last picture: it may last because the camera goes back and only then shows the bus",
+  "rhythm": "Fast in the three swings, about half a second each; the breath is \"What are you?\" with one single picture before the flick",
+  "loop": "\"She's the strong one\" makes you look again at how bored she was in the dark hall",
+  "signed": "d4a2a1b42ffe9e1a"
+ },
+ "analyst": {
+  "leave": [
+   "Line 2: people who came for a fight see a boy from behind and think it gets slow",
+   "Line 8: \"I could not see who is flying there, it was just dark\"",
+   "Line 11: \"Something yellow is above her, no idea what it is\""
+  ],
+  "fixes": [
+   "side kai to=bruno",
+   "him+0.4",
+   "one+0.1"
+  ],
+  "numbers": "Middle shot 0.8 seconds, faster than the real fight videos; good for the swings, but the quiet lines must keep their single pictures",
+  "signed": "77e12804cf775e40"
+ },
+ "critic": {
+  "weakest": [
+   "Picture 29: the bus was cut off at the top and did not read as a bus",
+   "Picture 24: the flying body was a dark blob against a dark ceiling",
+   "Picture 7: exactly the same camera as picture 1"
+  ],
+  "was": [
+   "over kai",
+   "cower"
+  ],
+  "now": [
+   "side kai to=bruno",
+   "arms_crossed @picked"
+  ],
+  "scores": {
+   "hook": 9,
+   "story": 8,
+   "pictures": 8,
+   "movement": 7,
+   "places": 8,
+   "ending": 9
+  },
+  "envy": "They would hold the stopped fist longer from three sides and let cracks run through the floor"
  }
 }

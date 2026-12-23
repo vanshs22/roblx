@@ -114,6 +114,12 @@ aimed = lambda p: (p.get('see', '').split() + ['', ''])[1]
 
 WEAR = {'top': 'hoodie tee jersey stripes knit plaid blazer puffer raincoat overalls', 'legs': 'jeans shorts trousers track skirt', 'hair': 'spiky swept mop long ponytail pigtails bun curls afro buzz bald'}   # all the engine can draw; any other word stops the picture
 
+def unsaid(i, l):
+    """Moments hung on a word that the line does not say."""
+    say = {clean(w) for w in l['say'].split()} | {'end'}; ons = [x['on'] for p in (l, *l.get('pictures', [])) for x in (p, *p.get('angles', [])) if isinstance(x.get('on'), str)]
+    names = [m.lower() for m in re.findall(r"@([A-Za-z][\w']*)", json.dumps({k: v for k, v in l.items() if k != 'say'}))] + [m[0].lower() for o in ons for m in [re.match(r"[A-Za-z][\w']*", o)] if m]
+    return [f'line {i}: something waits for the word "{w}", but the line does not say it' for w in dict.fromkeys(names) if clean(w) not in say]
+
 def check(s):
     """What the reference videos have and a weak story lacks."""
     out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
@@ -166,6 +172,7 @@ def check(s):
         elif not own & later: out.append(f'the trap words ("{s["trap"]}") never come back from the snap on: their own words must be used against them')
     size = [p.get('see', 'own').split()[0] for _, p in P]
     out += [f'pictures {i + 1}-{i + 3} are all "{size[i]}"' for i in range(len(size) - 2) if size[i] == size[i + 1] == size[i + 2] != 'own']
+    out += [x for i, l in enumerate(L, 1) for x in unsaid(i, l)]
     last = L[-1]['say'].lower(); out += [f'the last line explains the lesson ("{w}"). End on a picture' for w in ('lesson', 'learned', 'remember', 'always tell', 'the truth is') if w in last]
     return out
 
@@ -279,5 +286,6 @@ if __name__ == '__main__':
         assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('on_purpose', 'slow'): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
+        assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))
