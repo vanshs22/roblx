@@ -39,7 +39,7 @@ Then write the sentences in this order. 65 to 92 words, 12 words at most in a se
 
 Test it: read only the sentences to somebody. Can they say the rule, the problem and the twist? Does each sentence follow with BUT or SO, never AND THEN? Would you tell it to a friend? If not, write it again.
 
-**The scroll test. Do this before you build anything.** Write what each picture shows in its `why`, then `python3 tools/panel.py stories/<n>.json > brief.txt`. Give the file to a FRESH helper that has seen nothing else and may read only that file. Save its answer and run `python3 tools/panel.py --score answer.txt`. While it says BLOCK: fix the moment most viewers name, and ask a new fresh helper. The bar is what the opening of a real viral reference got from the same panel. It is a rehearsal by ten imagined viewers, not a promise of views. It is noisy: the moon story got 3 or 4 of 10 in every one of five runs, and never passed. So fix what two runs both name, then stop and show the user.
+**The scroll test. Do this before you build anything.** Write what each picture shows in its `why`, then `python3 tools/panel.py stories/<n>.json > brief.txt`. Give the file to a FRESH helper that has seen nothing else and may read only that file. Save its answer and run `python3 tools/panel.py --score answer.txt`. While it says BLOCK: fix the moment most viewers name, and ask a new fresh helper. The bar is what the opening of a real viral reference got from the same panel. It is a rehearsal by ten imagined viewers, not a promise of views. It is noisy: the moon story got 3 or 4 of 10 in every one of six runs, whatever changed. So fix what two runs both name, then stop and show the user.
 Show the user the sentences and the picture list first.
 
 ## 2. The pictures
