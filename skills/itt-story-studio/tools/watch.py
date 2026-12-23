@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The blind watcher: one row of four frames for every picture, without sound, script or captions.
-usage: watch.py <project> <film.mp4> <out_folder>   then give out_folder/brief.txt to a FRESH helper that has seen nothing else.   selftest: --selftest
+usage: watch.py <project> <film.mp4 | stills> <out_folder>   ("stills": drawn from the project, a few minutes, no film needed) then give out_folder/brief.txt to a FRESH helper that has seen nothing else.   selftest: --selftest
 The frames are cut above the captions and below the title line. Then a second fresh helper judges:
   watch.py <project> --judge answer.txt      writes judge.txt next to the answer: what every sentence had to say ("must" in story.json) against what was seen
   watch.py <project> --score verdict.txt     exits 3 while any sentence was not understood"""
-import hashlib, json, pathlib, re, subprocess, sys
+import hashlib, json, pathlib, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROWS = 5   # pictures on one sheet: larger and a helper cannot see the faces
 BRIEF = """You watch a silent short video. You know nothing about it. Read ONLY these image files: {sheets}
@@ -35,12 +36,25 @@ def times(board, long):
     ends = [x['start'] for x in board[1:]] + [long]
     return [(x['n'], [round(x['start'] + (e - x['start']) * f, 3) for f in (0.12, 0.38, 0.62, 0.88)]) for x, e in zip(board, ends)]
 
+def drawn(project, out):
+    """Four pictures of every shot, straight from the project."""
+    bench = pathlib.Path(__file__).parent / 'bench.mjs'
+    def one(shot):
+        d = out / f'still_{shot}'; shutil.rmtree(d, ignore_errors=True)
+        subprocess.run(['node', str(bench), str(project.parent), str(project), '--shot', shot, '--frames', '4', '--set', 'width=270', '--set', 'height=480', '--save', str(d)], capture_output=True, check=True)
+        return d
+    with ThreadPoolExecutor(4) as pool: return list(pool.map(one, sorted(f.stem for f in (project / 'shots').glob('*.json'))))
+
+def sources(project, film, out):
+    """[(picture number, the four ffmpeg inputs)]"""
+    if film == 'stills': return [(i, [x for k in range(4) for x in ('-i', str(d / f'{k}.jpg'))]) for i, d in enumerate(drawn(project, out), 1)]
+    board = json.loads((project / 'storyboard.json').read_text()); long = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film]))
+    return [(n, [x for t in moments for x in ('-ss', str(t), '-i', film)]) for n, moments in times(board, long)]
+
 def main(project, film, out):
     project, out = pathlib.Path(project), pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
-    board = json.loads((project / 'storyboard.json').read_text()); long = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', film]))
     rows = []
-    for n, moments in times(board, long):
-        inputs = [x for t in moments for x in ('-ss', str(t), '-i', film)]
+    for n, inputs in sources(project, film, out):
         cut = ''.join(f'[{i}:v]crop=iw:ih*0.68:0:ih*0.04,scale=216:-2[v{i}];' for i in range(4))
         row = out / f'row{n:02d}.png'
         subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', f'{cut}[v0][v1][v2][v3]hstack=4,pad=iw+60:ih+8:60:4:black,drawtext=text={n}:fontcolor=white:fontsize=34:x=8:y=h/2', '-frames:v', '1', str(row)], check=True)
@@ -50,7 +64,7 @@ def main(project, film, out):
         group = rows[k:k + ROWS]; sheet = out / f'sheet{k // ROWS + 1}.jpg'; inputs = [x for r in group for x in ('-i', str(r))]
         subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, *(['-filter_complex', f'vstack={len(group)}'] if len(group) > 1 else []), '-frames:v', '1', str(sheet)], check=True)
         sheets.append(sheet)
-    [r.unlink() for r in rows]
+    [r.unlink() for r in rows]; [shutil.rmtree(d) for d in out.glob('still_*')]
     (out / 'brief.txt').write_text(BRIEF.format(sheets=', '.join(map(str, sheets))))
     print(f'{len(rows)} pictures on {len(sheets)} sheets; give {out / "brief.txt"} to a fresh helper')
 

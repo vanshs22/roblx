@@ -20,6 +20,23 @@ You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the 
 
 `make.py --stills` waits for the first six, `make.py --video` for all nine. A signature falls when somebody changes what that role owns, so a new sentence sends the script through the writer again. That is wanted. Answers are checked against the story file: quoted words must stand in it, thrown-out ones must be gone. Do not write to please the check: an honest weak answer shows you what to repair. What this found in our own stories: nobody knew why there was a lunch for the bully (now grandpa "always packs two" in line 2), and the strongest girl in school was cowering (now she is only annoyed). Examples: `stories/crew/two_lunches.json`, `on_purpose.json`. A fresh helper as `analyst` or `critic` is better than you, because it did not write the story; one is enough.
 
+## Every line must be seen, not only heard
+
+Write `"must"` on every line first: one deed with its cause, as a stranger would say it with the sound off ("the girl shuts the door because something tall stands outside"). Then write the sentence for it. A rule, a reason or a feeling that nothing can draw does not survive: change the line. `make.py` stops without it, and states such as late, scared, strong or "every night" need a visible sign (`library/said.json`). Keep one time of day; a jump needs `"later": "why"` and something on screen that shows it.
+
+- `"tone"`: `whisper`, `shout`, `cold`, `scared`, `soft` (speed, pitch and loudness of that line). `"pause"` is silence before it.
+- Real recordings beat made sounds: `python3 tools/openverse.py "<the words in library/audio.json>" fx_<those_words_with_underscores>`. Free licences only, credited by itself; the service allows only a few requests a day.
+
+**Then a stranger watches.** After `--stills`:
+
+```
+python3 tools/watch.py $ITT_ENGINE/<n> stills $ITT_OUT/watch      # hand brief.txt to a FRESH helper that saw nothing; save its answer as answer.txt
+python3 tools/watch.py $ITT_ENGINE/<n> --judge answer.txt         # hand judge.txt to another fresh helper; save as verdict.txt
+python3 tools/watch.py $ITT_ENGINE/<n> --score verdict.txt        # direct the failed lines again. Never weaken a "must" to pass
+```
+
+`--video` stops on a figure that stands still while told to move, walks through somebody, faces away or leaves the picture. `--hd` waits for the watcher.
+
 ## 0. What kind of story is it?
 
 Set `"form"`. `library/forms.json` says for each form which steps, how many words, how fast the cuts.
