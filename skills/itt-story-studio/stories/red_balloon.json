@@ -38,22 +38,6 @@
    "pictures": [
     {
      "in": "porch night",
-     "who": {
-      "kai": {
-       "at": [
-        -0.5,
-        0.7
-       ],
-       "turn": 35,
-       "do": [
-        "look balloon",
-        "point balloon @balloon"
-       ],
-       "feel": [
-        "worried"
-       ]
-      }
-     },
      "builds": [
       {
        "build": "red_balloon",
@@ -63,10 +47,45 @@
         0,
         -0.35
        ],
-       "facing": 0
+       "facing": 0,
+       "do": [
+        "float 0",
+        "float 0.12 @balloon for 1.0"
+       ]
       }
      ],
-     "see": "close balloon"
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.9,
+         1.6,
+         5.6
+        ],
+        "look": [
+         0.9,
+         1.5,
+         -0.6
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.9,
+         1.6,
+         4.9
+        ],
+        "look": [
+         0.9,
+         1.5,
+         -0.6
+        ],
+        "fov": 46
+       }
+      ]
+     }
     }
    ]
   },
@@ -124,31 +143,62 @@
        "build": "watcher",
        "name": "tall",
        "at": [
-        2.2,
+        3.0,
         0,
-        -4.5
+        -3.0
        ],
        "height": 2.7,
-       "facing": 0,
+       "facing": -30,
        "do": [
-        "walk 0.4,0.2 @came for 2.2"
+        "walk 0.2,0.6 @Then for 2.8"
        ]
       },
       {
        "build": "red_balloon",
        "name": "balloon",
        "at": [
-        1.4,
+        2.2,
         0.35,
-        -4.3
+        -2.8
        ],
        "facing": 0,
        "do": [
-        "walk -0.4,0.4 @came for 2.2"
+        "walk -0.6,0.7 @Then for 2.8"
        ]
       }
      ],
-     "see": "wide tall"
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.4,
+         1.7,
+         7.0
+        ],
+        "look": [
+         0.6,
+         1.3,
+         -1.0
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.4,
+         1.7,
+         6.8
+        ],
+        "look": [
+         0.6,
+         1.3,
+         -1.0
+        ],
+        "fov": 46
+       }
+      ]
+     }
     }
    ]
   },
@@ -167,33 +217,64 @@
        "build": "watcher",
        "name": "tall",
        "at": [
-        1.9,
+        3.4,
         0,
-        -0.3
+        0.6
        ],
        "height": 2.7,
-       "facing": -35,
+       "facing": -50,
        "do": [
-        "look balloon @tied",
-        "walk 2.2,0.3 @door for 1.0"
+        "walk 2.0,-0.3 @It for 1.2",
+        "look balloon @door"
        ]
       },
       {
        "build": "red_balloon",
        "name": "balloon",
        "at": [
-        1.25,
-        0,
-        -0.35
+        2.7,
+        0.3,
+        0.6
        ],
        "facing": 0,
        "do": [
-        "float 0",
-        "float 0.25 @tied for 0.5"
+        "walk 1.25,-0.35 @It for 1.2",
+        "float 0.25 @door for 0.4"
        ]
       }
      ],
-     "see": "full tall"
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.6,
+         1.7,
+         6.8
+        ],
+        "look": [
+         1.6,
+         1.3,
+         -0.3
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.6,
+         1.7,
+         6.6
+        ],
+        "look": [
+         1.6,
+         1.3,
+         -0.3
+        ],
+        "fov": 46
+       }
+      ]
+     }
     }
    ]
   },
@@ -208,12 +289,12 @@
      "who": {
       "mia": {
        "at": [
-        -0.2,
-        -0.6
+        0.0,
+        -0.9
        ],
-       "turn": 25,
+       "turn": 10,
        "do": [
-        "run 0.55,0.55 @ran for 1.4",
+        "run 1.0,0.7 @But for 2.0",
         "look tall"
        ],
        "feel": [
@@ -252,13 +333,13 @@
        {
         "at": 0,
         "from": [
-         -0.6,
+         0.3,
          1.7,
-         6.6
+         6.8
         ],
         "look": [
-         0.8,
-         1.2,
+         0.7,
+         1.1,
          0
         ],
         "fov": 46
@@ -266,13 +347,13 @@
        {
         "at": "end",
         "from": [
-         -0.4,
-         1.6,
-         6.0
+         0.3,
+         1.7,
+         6.6
         ],
         "look": [
-         0.8,
-         1.2,
+         0.7,
+         1.1,
          0
         ],
         "fov": 46
@@ -348,7 +429,49 @@
        "facing": 0
       }
      ],
-     "see": "wide kai"
+     "things": [
+      {
+       "thing": "bush",
+       "name": "hiding_bush",
+       "at": [
+        -2.3,
+        0.6
+       ],
+       "scale": 0.6
+      }
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         -0.4,
+         1.6,
+         6.6
+        ],
+        "look": [
+         -0.4,
+         1.0,
+         0.3
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         -0.4,
+         1.6,
+         6.4
+        ],
+        "look": [
+         -0.4,
+         1.0,
+         0.3
+        ],
+        "fov": 46
+       }
+      ]
+     }
     }
    ]
   },
@@ -370,9 +493,8 @@
         0.35,
         0.55
        ],
-       "turn": 55,
+       "turn": 20,
        "do": [
-        "look tall",
         "hold_up @held"
        ],
        "feel": [
@@ -466,10 +588,9 @@
         -1.1,
         0.6
        ],
-       "turn": 55,
+       "turn": 20,
        "do": [
-        "walk 0.0,0.3 @She for 1.3",
-        "look tall"
+        "walk 0.0,0.3 @She for 1.3"
        ],
        "feel": [
         "worried",
@@ -567,9 +688,8 @@
         0.2,
         0.6
        ],
-       "turn": 45,
+       "turn": 20,
        "do": [
-        "look tall",
         "wave @back"
        ],
        "feel": [
