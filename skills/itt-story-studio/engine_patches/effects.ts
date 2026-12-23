@@ -27,7 +27,7 @@ import type {EffectPlan} from './plan';
 type Frame = {t: number; spot: Vector3; camera: PerspectiveCamera; look: Vector3; strength: number};
 type Effect = {object: Object3D; pose: (frame: Frame) => void};
 type Maker = (plan: EffectPlan, roll: () => number) => Effect;
-type Grain = {at: Vector3; size: [number, number]; spin?: number; colour?: Color; upright?: boolean};
+type Grain = {at: Vector3; size: [number, number]; spin?: number; colour?: Color; upright?: boolean; flat?: boolean};
 
 const UP = new Vector3(0, 1, 0);
 const wrap = (v: number, size: number) => ((v % size) + size) % size;
@@ -67,7 +67,8 @@ const swarm = (count: number, material: MeshBasicMaterial, place: (i: number, fr
 				mesh.setMatrixAt(i, matrix.makeScale(0, 0, 0));
 				continue;
 			}
-			if (grain.upright) turn.setFromAxisAngle(UP, Math.atan2(frame.camera.position.x - grain.at.x, frame.camera.position.z - grain.at.z));
+			if (grain.flat) turn.setFromAxisAngle(front.clone().set(1, 0, 0), -Math.PI / 2);
+			else if (grain.upright) turn.setFromAxisAngle(UP, Math.atan2(frame.camera.position.x - grain.at.x, frame.camera.position.z - grain.at.z));
 			else turn.copy(frame.camera.quaternion);
 			if (grain.spin) turn.multiply(spin.setFromAxisAngle(front, grain.spin));
 			mesh.setMatrixAt(i, matrix.compose(grain.at, turn, scale.set(grain.size[0], grain.size[1], 1)));
@@ -446,12 +447,47 @@ const impact: Maker = ({colour, size}, roll) => {
 };
 const TURN = Math.PI * 2;
 
-const MAKERS: Record<string, Maker> = {ribbons, aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
+// time stopped: motes hang exactly where they were, a cold ring round whatever is held
+const timeStop: Maker = ({amount, size, colour}, roll) => {
+	const seeds = seedsFor(Math.round(120 * amount), roll);
+	const tone = hot(colour ?? '#9fd8ff', 2.4);
+	return together(
+		swarm(seeds.length, flat({map: softDot(), color: tone, blending: AdditiveBlending}), (i, {spot, strength}) => {
+			const [a, b, c, d] = seeds[i];
+			const ring = i % 3 === 0;
+			const angle = a * TURN;
+			const reach = size * (ring ? 0.8 : 0.3 + b * 2.2);
+			const at = new Vector3(spot.x + Math.cos(angle) * reach, spot.y + (ring ? Math.sin(angle * 2) * 0.05 : (c - 0.5) * size * 2.4), spot.z + Math.sin(angle) * reach);
+			const wide = (ring ? 0.07 : 0.025 + d * 0.06) * strength;
+			return {at, size: [wide, wide]};
+		}),
+		lamp(colour ?? '#9fd8ff', 1.2 * size, 4, 0),
+	);
+};
+
+// the ground split open round a heavy landing
+const crack: Maker = ({size}, roll) => {
+	const arms = 9;
+	const each = 6;
+	const seeds = seedsFor(arms * each, roll);
+	return swarm(arms * each, flat({color: new Color('#140e0c'), opacity: 0.85}), (i, {t, spot, camera, strength}) => {
+		const [a, b] = seeds[i];
+		const arm = Math.floor(i / each);
+		const step = i % each;
+		const angle = (arm / arms) * TURN + (a - 0.5) * 0.7;
+		const reach = size * (0.18 + step * 0.2) * Math.min(1, t / 0.12);
+		const at = new Vector3(spot.x + Math.cos(angle) * reach, 0.03, spot.z + Math.sin(angle) * reach);
+		const long = size * 0.24 * strength;
+		return camera.position.y > 0.3 ? {at, size: [long, 0.05 * size * (1 - step / each) + 0.012 + b * 0.02], spin: -angle, flat: true} : null;
+	});
+};
+
+const MAKERS: Record<string, Maker> = {time_stop: timeStop, crack, ribbons, aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
 const ON_THE_PICTURE = ['glow_eyes', 'drain', 'shake'];
 
 export const EFFECT_NAMES = [...Object.keys(MAKERS), ...ON_THE_PICTURE];
 
-const FADES: Record<string, number> = {aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
+const FADES: Record<string, number> = {time_stop: 0.2, crack: 0.01, aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
 
 const strengthOf = (plan: EffectPlan, t: number) => {
 	const fade = FADES[plan.effect] ?? 0.01;

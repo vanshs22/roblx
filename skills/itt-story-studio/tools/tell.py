@@ -101,6 +101,7 @@ def unshown(i, l, P):
     text = re.sub(r"[^\w' ]", ' ', l['say'].lower()); ps = [p for n, p in P if n == i]; skip = {w for w in l.get('unseen', [])}; out = []; has = set(); do = set()
     for p in ps:
         a = p.get('action', {}); has |= {a.get('thing')} | {n for n, _ in ACTIONS.get(a.get('play'), {}).get('extra', [])} | {x.get(k) for k in ('thing', 'build', 'name') for x in (*p.get('things', []), *p.get('builds', []))} | {x['thing'] for x in p.get('piles', []) if 'thing' in x}
+        has |= {x.get('name') for x in p.get('crowds', [])} | set(p.get('who', {})) | ({'crowd'} if p.get('crowds') or len(p.get('who', {})) >= 5 else set())
         do |= {a.get('play')} | {m[1] for m in ACTIONS.get(a.get('play'), {}).get('a', [])} | {(o['move'] if isinstance(o, dict) else o.split()[0]) for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])) for o in w.get('do', w.get('moves', []))}
         do |= {'laugh'} if any('laugh' in str(w.get('feel', w.get('faces', ''))) for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', []))) else set()
     for w, things in SAID['things'].items():
@@ -115,6 +116,19 @@ def unshown(i, l, P):
     for ws, signs in SAID.get('states', {}).items():
         m = re.search(rf'\b({ws})\b', text)
         if m and m[1] not in skip and not seen & set(signs): out.append(f'line {i}: "{m[1]}" is said and nothing shows it. A stranger needs a sign: {", ".join(signs[:5])}')
+    return out
+
+OLD = ('castle_gate', 'keep', 'broken_hall', 'throne_room', 'market', 'square', 'cottage', 'high_street')
+NEW = ('gym', 'school_front', 'school_hall')
+def worlds(s):
+    """One story, one world; and the tape only runs back when the story goes back."""
+    places = {p['in'].split()[0] for l in s['lines'] for p in pictures(l) if isinstance(p.get('in'), str)}
+    out = []
+    if places & set(OLD) and places & set(NEW) and not s.get('mixed_worlds'):
+        out.append(f'old-world places ({", ".join(sorted(places & set(OLD)))}) and modern ones ({", ".join(sorted(places & set(NEW)))}) in one story. Keep one world, or say why in "mixed_worlds"')
+    for i, l in enumerate(s['lines'], 1):
+        if any(p.get('cut') == 'rew' for p in pictures(l)) and not re.search(r'\b(earlier|ago|before|rewind|back|yesterday|morning)\b', l['say'].lower()):
+            out.append(f'line {i}: "rew" is for going back in time, and the line does not say we go back ("One hour earlier, ...")')
     return out
 
 def jumps(L):
@@ -157,7 +171,7 @@ def check(s):
     """What the reference videos have and a weak story lacks."""
     out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
     if s.get('form', 'mystery') not in FORMS: return [f'"form" must be one of: ' + '; '.join(f'{k} ({v["for"]})' for k, v in FORMS.items())]
-    F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']
+    F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; out += worlds(s)
     for w, c in s.get('cast', {}).items():
         for k, v in (c.get('change') or {}).items():
             if k in WEAR and v and (v.get('style') or v.get('kind')) not in WEAR[k].split(): out.append(f'{w}: no {k} called "{v.get("style") or v.get("kind")}"; choose from {WEAR[k]}')
@@ -210,7 +224,7 @@ def check(s):
     return out
 
 def main(path, engine, voices, only_check=False):
-    s = load(path); looks = load(LIB / 'looks.json'); bad = check(s); [print('BLOCK ' + b) for b in bad]
+    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s); [print('BLOCK ' + b) for b in bad]
     if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; size_of = lambda w: {**looks.get(s['cast'][w].get('look'), {}), **s['cast'][w].get('change', {})}.get('height', 1)
     name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
@@ -224,7 +238,7 @@ def main(path, engine, voices, only_check=False):
         return {'kokoro': c['kokoro'], 'pitch': c.get('pitch', 1.0), 'pace': c.get('pace', 1.0)}
     t, words, takes, spans = 0.1, [], [], []
     for n, l in enumerate(s['lines'], 1):
-        t += l.get('pause', 0); begin = t
+        t += l.get('pause', 0.45 if STEPS[l['step']] >= 0.9 else 0); begin = t
         for k, (who, text) in enumerate(spoken(l['say'], l.get('quote'))):
             v = voice(who); pace, pitch, gain = TONES[l.get('tone', 'plain')]; v['pace'] = r2(v['pace'] * pace * l.get('pace', 1)); v['pitch'] = r2(v['pitch'] * pitch); a, known = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
             w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = known or np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
@@ -270,7 +284,7 @@ def main(path, engine, voices, only_check=False):
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
         if light == 'night' and place: scene.setdefault('lamps', 1.7)   # warm street lamps against a blue night, also on the faces
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
-        scene['builds'] = [b for b in place.get('builds', []) if b['name'] not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
+        scene['builds'] = [b for b in place.get('builds', []) if b.get('name') not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
         for e in scene['effects']:   # letters hang 1.5 m over a head by themselves: outside every near picture
             if e['effect'] == 'words' and 'on' in e: e.setdefault('rise', -0.05); e.setdefault('size', 1.8)
         scene['events'] = [{'at': S(b), 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
@@ -289,7 +303,7 @@ def main(path, engine, voices, only_check=False):
             bend = warp(slow, b - a, e - a); dump({'scene': f'scenes/{i:02d}.json', 'scene_from': b0, **({'warp': bend} if bend else {}), **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(b, 4)}); cuts.append([round(b, 4), c.get('cut', 'cut')])
             if 'card' in c: cards.append([round(b, 4), round(e, 4), c['card']])
             board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', '')), **({'quick': c.get('quick') or p.get('quick')} if c.get('quick') or p.get('quick') else {})})
-            mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
+            mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush', STEPS[l['step']] >= 0.9))})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
         if i > 1 and p['in'] != plan[i - 2]['p']['in'] and not p.get('sound') and not do: noises.append({'at': r2(a), 'sound': 'a soft fast whoosh', 'db': -21})
     track = np.zeros(int((total + 0.5) * RATE))
@@ -324,6 +338,7 @@ if __name__ == '__main__':
         play = {**good, 'lines': [{**l, 'in': 'lane noon', 'quote': 'dad', 'say': f'"{l["say"]}"'.replace('""', '"')} for l in good['lines']]}; assert any('settings' in b for b in check(play)) and any('told, not played' in b for b in check(play))
         hid = {**good, 'lines': [*good['lines'][:4], {'step': 'wrong', 'say': good['lines'][4]['say'], 'in': 'porch noon', 'see': 'full dad push_in', 'who': {'dad': {'at': [0, 1], 'turn': 150, 'do': ['wave']}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len([b for b in check(hid) if 'time jumps' not in b]) == 2, check(hid)
         assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
+        two = {'lines': [{'say': 'I ran.', 'in': 'keep noon'}, {'say': 'I hid.', 'in': 'gym noon', 'cut': 'rew'}]}; assert len(worlds(two)) == 2 and not worlds({'lines': [{'say': 'One hour earlier, I hid.', 'in': 'gym noon', 'cut': 'rew'}]})
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]

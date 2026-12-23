@@ -58,7 +58,7 @@ export const expandCamera = (raw, {time, length, names, things, where, fail, all
 		});
 		keys.sort((a, b) => a.t - b.t);
 		if (names.length && !keys.some((key) => key.on || key.focus !== undefined)) fail(`${where}: no key says who the picture is about. Add "focus": "${names[0]}" to the keys, so that figure is kept sharp and checked.`);
-		return {camera: {keys, follow: raw.follow, eyes_of: raw.eyes_of, sway: raw.sway ?? 1, blur: raw.blur ?? 1}, watched: watchedFrom(keys, length)};
+		return {camera: {keys, follow: raw.follow, eyes_of: raw.eyes_of, sway: raw.sway ?? 1, blur: raw.blur ?? 1.5}, watched: watchedFrom(keys, length)};
 	}
 	const spec = MOVES[raw.move];
 	if (!spec) return fail(`${where}: give "keys", or a "move" from ${Object.keys(MOVES).join(', ')}.`);

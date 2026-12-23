@@ -1,0 +1,51 @@
+{
+ "about": "an ice cream in a cone",
+ "ground": false,
+ "parts": [
+  {
+   "name": "cone",
+   "size": [
+    0.14,
+    0.2,
+    0.14
+   ],
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "colour": "#c9924a",
+   "look": "wood"
+  },
+  {
+   "name": "scoop",
+   "shape": "ball",
+   "size": [
+    0.2,
+    0.18,
+    0.2
+   ],
+   "at": [
+    0,
+    0.27,
+    0
+   ],
+   "colour": "#f6b8c8"
+  },
+  {
+   "name": "top",
+   "shape": "ball",
+   "size": [
+    0.16,
+    0.15,
+    0.16
+   ],
+   "at": [
+    0,
+    0.39,
+    0
+   ],
+   "colour": "#fff3d6"
+  }
+ ]
+}

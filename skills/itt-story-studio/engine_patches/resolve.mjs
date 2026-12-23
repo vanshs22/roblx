@@ -690,7 +690,7 @@ export const resolveShort = (folder, {quality = 'draft', final = false, stills =
 	}
 	const captions = phrases(words, shown, spokenWords.caption_words).flatMap((phrase) => phrase.map((word) => {
 		const i = words.indexOf(word);
-		const cinema = spokenWords.caption_style === 'cinematic';
+		const cinema = spokenWords.caption_style !== 'bold';
 		const parts = phrase.map((other) => ({text: cinema ? captionText(other.text, shown) : captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
 		return {text: parts.map(({text}) => text).join(' '), parts, ...(cinema ? {style: 'cinematic'} : {}), ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + (words[i + 1] && words[i + 1].start - word.start > 0.9 ? 0.65 : 1.0))};
 	}));

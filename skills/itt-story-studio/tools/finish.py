@@ -22,10 +22,11 @@ def look(img, kind, u):
     if kind == 'flash': return cv2.addWeighted(img, 1 - 0.8 * k, np.full_like(img, 255), 0.8 * k, 0) if u >= 0 else img
     if kind == 'dip': return (img * (1 - k)).astype(np.uint8)
     if kind == 'rew':   # tape running backwards: torn scan lines, colours apart, the words on top
-        rows = np.arange(h); roll = (np.sin(rows * 0.11 + u * 40) * w * 0.02 + np.where((rows // 23 + int(u * 17)) % 7 == 0, w * 0.08, 0)) * k
+        clean = img; rows = np.arange(h); roll = (np.sin(rows * 0.11 + u * 40) * w * 0.02 + np.where((rows // 23 + int(u * 17)) % 7 == 0, w * 0.08, 0)) * k
         img = img[rows[:, None], (np.arange(w)[None, :] + roll[:, None].astype(int)) % w].copy()
         img[..., 0] = np.roll(img[..., 0], int(w * 0.012 * k), axis=1); img[..., 2] = np.roll(img[..., 2], -int(w * 0.012 * k), axis=1)
         img[::4] = (img[::4] * (1 - 0.35 * k)).astype(np.uint8)
+        img[int(h * 0.66):int(h * 0.86)] = clean[int(h * 0.66):int(h * 0.86)]   # the words stay readable
         cv2.putText(img, '<< REW', (int(w * 0.07), int(h * 0.12)), cv2.FONT_HERSHEY_DUPLEX, w / 420, (255, 255, 255), max(2, w // 270), cv2.LINE_AA)
         return img
     if kind == 'zoom':

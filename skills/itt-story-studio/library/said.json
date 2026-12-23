@@ -108,6 +108,28 @@
   ],
   "ladder": [
    "ladder"
+  ],
+  "ice cream": [
+   "ice_cream"
+  ],
+  "teacher": [
+   "teacher",
+   "teachers"
+  ],
+  "crowd": [
+   "crowd"
+  ],
+  "whole school": [
+   "crowd"
+  ],
+  "whole town": [
+   "crowd"
+  ],
+  "everyone": [
+   "crowd"
+  ],
+  "candle": [
+   "candle"
   ]
  },
  "acts": {
@@ -196,12 +218,44 @@
   ]
  },
  "states": {
-  "late|hurry|hurried": ["run", "clock"],
-  "scared|afraid|terrified": ["scared", "terrified", "shock", "cower", "back_off", "recoil"],
-  "secret|secretly": ["smug", "look", "point", "crouch"],
-  "alone": ["sad"],
-  "angry|furious": ["angry", "annoyed", "shout"],
-  "strong|stronger": ["lift", "hold_up", "stop_fist", "carry", "push"],
-  "every (day|night|week|morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)": ["words", "clock", "calendar", "sign"]
+  "late|hurry|hurried": [
+   "run",
+   "clock"
+  ],
+  "scared|afraid|terrified": [
+   "scared",
+   "terrified",
+   "shock",
+   "cower",
+   "back_off",
+   "recoil"
+  ],
+  "secret|secretly": [
+   "smug",
+   "look",
+   "point",
+   "crouch"
+  ],
+  "alone": [
+   "sad"
+  ],
+  "angry|furious": [
+   "angry",
+   "annoyed",
+   "shout"
+  ],
+  "strong|stronger": [
+   "lift",
+   "hold_up",
+   "stop_fist",
+   "carry",
+   "push"
+  ],
+  "every (day|night|week|morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)": [
+   "words",
+   "clock",
+   "calendar",
+   "sign"
+  ]
  }
 }

@@ -1,4 +1,4 @@
-import {NeutralToneMapping, type Object3D, PCFShadowMap, type PerspectiveCamera, type Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer} from 'three';
+import {ACESFilmicToneMapping, type Object3D, PCFShadowMap, type PerspectiveCamera, type Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer} from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import {GTAOPass} from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -101,8 +101,8 @@ const leaveOut = (shade: GTAOPass, scene: Scene) => {
 };
 
 export const buildFinish = (renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exposure: number, air?: Air, centre = new Vector3()) => {
-	renderer.toneMapping = NeutralToneMapping;
-	renderer.toneMappingExposure = exposure;
+	renderer.toneMapping = ACESFilmicToneMapping;
+	renderer.toneMappingExposure = exposure * 1.2;   // the filmic curve sits lower than the neutral one
 	const composer = new EffectComposer(renderer);
 	const size = renderer.getDrawingBufferSize(new Vector2());
 	if (renderer.getPixelRatio() === 1) {

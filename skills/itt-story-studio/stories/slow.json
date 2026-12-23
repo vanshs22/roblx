@@ -31,6 +31,9 @@
   },
   "p3": {
    "look": "small_kid"
+  },
+  "teacher": {
+   "look": "teacher"
   }
  },
  "hold": 0.5,
@@ -205,6 +208,19 @@
      ],
      "feel": [
       "embarrassed"
+     ]
+    },
+    "teacher": {
+     "at": [
+      -0.55,
+      -1.4
+     ],
+     "turn": 8,
+     "do": [
+      "laugh @teachers"
+     ],
+     "feel": [
+      "laugh"
      ]
     }
    },
@@ -717,7 +733,7 @@
   {
    "step": "after",
    "say": "So we went for ice cream.",
-   "in": "square golden",
+   "in": "school_front golden",
    "who": {
     "kai": {
      "at": [
@@ -749,6 +765,24 @@
      "feel": [
       "happy",
       "laugh @ice"
+     ]
+    },
+    {
+     "build": "ice_cream",
+     "name": "ice_cream",
+     "at": [
+      0.2,
+      0.72,
+      1.25
+     ]
+    },
+    {
+     "build": "ice_cream",
+     "name": "ice_cream2",
+     "at": [
+      -0.45,
+      0.95,
+      1.2
      ]
     }
    ],
