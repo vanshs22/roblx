@@ -75,11 +75,11 @@ export const TIMES: Record<string, TimeOfDay> = {
 	night: {
 		sky: {...DAY_SKY, sun: [-0.5, 0.62, 0.45], zenith: '#0a1230', horizon: '#22386e', haze: '#31477c', sunColour: '#b8ccff', cloudLit: '#5a6a9c', cloudShade: '#1c2750', clouds: 10, wisps: 0.3, glow: 0.12, stars: 1.4, ground: '#1b2036'},
 		sun: {colour: '#b9caff', strength: 2.5},
-		fill: 1.7,
+		fill: 1.15,
 		rim: {colour: '#8fb4ff', strength: 2.1},
 		fog: {colour: '#24345f', near: 22, far: 160},
-		exposure: 1.22,
-		lamps: 1.6,
+		exposure: 0.82,
+		lamps: 1.25,
 	},
 };
 

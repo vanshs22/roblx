@@ -282,9 +282,11 @@ def main(path, engine, voices, only_check=False):
         for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'air', 'captions'):
             if k in p: scene[k] = p[k]
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
-        if light == 'night' and place: scene.setdefault('lamps', 1.7)   # warm street lamps against a blue night, also on the faces
+        if light == 'night' and place: scene.setdefault('lamps', 1.0)   # warm street lamps against a blue night, also on the faces
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
         scene['builds'] = [b for b in place.get('builds', []) if b.get('name') not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
+        if any(e['effect'] == 'time_stop' for e in scene['effects']) and not any(e['effect'] == 'drain' for e in scene['effects']):   # stopped time also loses its colour
+            scene['effects'] += [{**e, 'effect': 'drain', 'amount': 0.7} for e in scene['effects'] if e['effect'] == 'time_stop'][:1]
         for e in scene['effects']:   # letters hang 1.5 m over a head by themselves: outside every near picture
             if e['effect'] == 'words' and 'on' in e: e.setdefault('rise', -0.05); e.setdefault('size', 1.8)
         scene['events'] = [{'at': S(b), 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to

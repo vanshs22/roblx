@@ -398,7 +398,7 @@
      "who": {
       "rook": {
        "at": [
-        -0.55,
+        -0.75,
         1.0
        ],
        "turn": 65,
@@ -411,7 +411,7 @@
       },
       "kael": {
        "at": [
-        0.55,
+        0.7,
         1.0
        ],
        "turn": -65,
@@ -482,7 +482,7 @@
      "who": {
       "rook": {
        "at": [
-        -0.6,
+        -0.75,
         1.0
        ],
        "turn": 65,
@@ -495,7 +495,7 @@
       },
       "kael": {
        "at": [
-        0.6,
+        0.7,
         1.0
        ],
        "turn": -60,
@@ -527,7 +527,7 @@
     },
     {
      "in": "high_street night",
-     "see": "silhouette kael side:-30",
+     "see": "full kael side:-30",
      "who": {
       "kael": {
        "at": [
@@ -536,7 +536,7 @@
        ],
        "turn": 10,
        "do": [
-        "look up"
+        "look 1,1.5,4"
        ],
        "feel": [
         "surprised"
@@ -627,16 +627,16 @@
    "pictures": [
     {
      "in": "high_street night",
-     "see": "full kael side:28",
+     "see": "side kael side:28",
      "who": {
       "kael": {
        "at": [
-        1.3,
-        1.2
+        1.6,
+        1.6
        ],
        "turn": -30,
        "do": [
-        "walk -1.3,1.7 @walked"
+        "walk -1.2,2.0 @walked"
        ],
        "feel": [
         "smile",

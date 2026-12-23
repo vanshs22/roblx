@@ -102,7 +102,7 @@ const leaveOut = (shade: GTAOPass, scene: Scene) => {
 
 export const buildFinish = (renderer: WebGLRenderer, scene: Scene, camera: PerspectiveCamera, exposure: number, air?: Air, centre = new Vector3()) => {
 	renderer.toneMapping = ACESFilmicToneMapping;
-	renderer.toneMappingExposure = exposure * 1.2;   // the filmic curve sits lower than the neutral one
+	renderer.toneMappingExposure = exposure * 1.02;   // the filmic curve sits lower than the neutral one
 	const composer = new EffectComposer(renderer);
 	const size = renderer.getDrawingBufferSize(new Vector2());
 	if (renderer.getPixelRatio() === 1) {
