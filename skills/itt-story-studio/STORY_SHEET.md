@@ -73,6 +73,10 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 | `classroom schoolyard room bedroom shop_inside park beach forest` | none: use a person, a thing or your own camera | engine places |
 
 **Distance.** Show people with the room round them. Most pictures are `mid`, `full` or your own camera with everybody in it; `close` is for one feeling, `extreme` at most once. Two people who act together are both whole in the picture. A 9:16 picture is narrow: to get 4 metres of width at `fov` 40, stand 10 metres back.
+**The words take the band from 58 to 70% of the height.** Aim the camera lower than the people, so faces and the thing of the sentence stand above the words.
+**A bed, a table or a wall may not fill half the picture.** In front of somebody in bed, stand to the side and higher, and let the creature look in behind.
+**A face hidden behind a wall is a wasted creature.** Lift it above the wall, or put it whole in the window.
+**One movement a picture.** A giant that goes up and comes down again in two seconds looks like a mistake; let it start half hidden and rise.
 **Somebody always does something.** `tell.py` blocks a picture in which nobody moves.
 
 ## 3. People and things
@@ -91,6 +95,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 - A creature or a prop from `library/builds` acts like a person: `{"build": "moon", "name": "moon", "at": [0, 0.4, -5.4], "height": 3.4, "do": ["float 0.6 @many for 0.4", "look pip @Two"], "feel": ["sideeye", "shock@many"]}`. The same build with another `height` is its child. Faces: `sideeye crying angry laugh surprised blink` too. A build with the `name` of one in the place takes its position (a roof that does `fly 6 @Off for 0.8`); `"without": ["roof"]` leaves it out from then on.
 - `things`, `builds`, `crowds`, `ropes`, `fx`: the engine's own fields. `fx`: `sparks shake glow rain snow fire smoke puff confetti lightning`, and `words` for letters that rise from a head.
 - Name a thing and let somebody `look` at it, `point` at it or `give` it: in `mid`, `full` and `wide` pictures the camera then keeps it in.
+- A number that is said pops up as big letters: `{"effect": "words", "on": "girl", "text": "1", "from": "One", "colour": "#ffd84a"}`. The picture needs room above the head.
 - `sound`: `["a thick rope snapping @snapped -7db"]`, what the picture sounds like in plain words. Give nearly every picture one. Main event -7 to -10db, small ones -11 to -15db, air and crowds -19db.
 - Captions come by themselves: up to three words, the spoken one yellow.
 - `key`: one coloured caption word where it matters. `pause`: silence before the line. `"hush": true`: the music stops for the twist.

@@ -46,6 +46,7 @@ if __name__ == '__main__':
         good = '\n'.join(f'V{i} | kid | {"LEFT 7" if i < 4 else "STAYED"} | x | y | z' for i in range(1, 11)) + '\nSHARE: 5'
         assert score(good) == [] and len(score(good.replace('LEFT 7', 'LEFT 2').replace('SHARE: 5', 'SHARE: 1'))) == 2 and score('V1 | a')
         assert '0.0s  SAID: Hi there.' in timeline({'lines': [{'say': 'Hi there.', 'shows': 'a dog'}]}); print('selftest ok'); sys.exit(0)
+    if not a: sys.exit(__doc__)
     if a[0] == '--score':
         bad = score(pathlib.Path(a[1]).read_text()); print('\n'.join('BLOCK ' + b for b in bad) or 'panel: good enough to draw'); sys.exit(3 if bad else 0)
     sheet = a.pop(a.index('--sheet') + 1) if '--sheet' in a else None; a = [x for x in a if x != '--sheet']
