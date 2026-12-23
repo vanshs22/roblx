@@ -458,7 +458,7 @@ const timeStop: Maker = ({amount, size, colour}, roll) => {
 			const angle = a * TURN;
 			const reach = size * (ring ? 0.8 : 0.3 + b * 2.2);
 			const at = new Vector3(spot.x + Math.cos(angle) * reach, spot.y + (ring ? Math.sin(angle * 2) * 0.05 : (c - 0.5) * size * 2.4), spot.z + Math.sin(angle) * reach);
-			const wide = (ring ? 0.12 : 0.045 + d * 0.1) * strength;
+			const wide = (ring ? 0.09 : 0.03 + d * 0.06) * strength;
 			return {at, size: [wide, wide]};
 		}),
 		lamp(colour ?? '#9fd8ff', 1.2 * size, 4, 0),
