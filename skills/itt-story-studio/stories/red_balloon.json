@@ -1,0 +1,683 @@
+{
+ "title": "The balloon on the porch",
+ "form": "mystery",
+ "genre": "mystery",
+ "odd": "a red balloon waits on the porch every night",
+ "rule": "every night a red balloon appears",
+ "twist": "the tall thing is returning the balloon a little girl gave it when it was alone",
+ "feeling": "unease, fear, then warmth",
+ "narrator": {
+  "kokoro": "am_puck",
+  "pitch": 1.1,
+  "pace": 0.98
+ },
+ "cast": {
+  "kai": {
+   "look": "hidden_hero"
+  },
+  "mia": {
+   "look": "little_sister"
+  }
+ },
+ "hold": 1.0,
+ "lines": [
+  {
+   "step": "rule",
+   "say": "Every night, a balloon waits on our porch.",
+   "must": "at night a red balloon waits outside the door of a house",
+   "key": {
+    "balloon": "#ff5a4d"
+   },
+   "unseen": [
+    "every night"
+   ],
+   "sound": [
+    "cold wind at night -18db"
+   ],
+   "rest": 0.8,
+   "pictures": [
+    {
+     "in": "porch night",
+     "who": {
+      "kai": {
+       "at": [
+        -0.5,
+        0.7
+       ],
+       "turn": 35,
+       "do": [
+        "look balloon",
+        "point balloon @balloon"
+       ],
+       "feel": [
+        "worried"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        1.25,
+        0,
+        -0.35
+       ],
+       "facing": 0
+      }
+     ],
+     "see": "close balloon"
+    }
+   ]
+  },
+  {
+   "step": "hook",
+   "say": "Who leaves it? Tonight, I stayed awake.",
+   "must": "the boy stays awake in his bedroom at night and looks out, wide eyed",
+   "rest": 0.8,
+   "sound": [
+    "a clock ticking slowly -18db"
+   ],
+   "pictures": [
+    {
+     "in": "kids_room night",
+     "who": {
+      "kai": {
+       "at": [
+        0.0,
+        0.6
+       ],
+       "turn": 15,
+       "do": [
+        "look 1,1.5,4",
+        "look 0,1.4,6 @awake"
+       ],
+       "feel": [
+        "sleepy",
+        "shock@awake"
+       ]
+      }
+     },
+     "see": "full kai"
+    }
+   ]
+  },
+  {
+   "step": "how",
+   "say": "Then something tall came up the street.",
+   "must": "a very tall dark figure with glowing eyes walks up a street at night carrying a red balloon",
+   "key": {
+    "tall": "#ffd84a"
+   },
+   "sound": [
+    "slow heavy footsteps @came -10db",
+    "a low ominous tone @tall -14db"
+   ],
+   "pause": 0.2,
+   "rest": 0.8,
+   "pictures": [
+    {
+     "in": "high_street night",
+     "who": {},
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        2.2,
+        0,
+        -4.5
+       ],
+       "height": 2.7,
+       "facing": 0,
+       "do": [
+        "walk 0.4,0.2 @came for 2.2"
+       ]
+      },
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        1.4,
+        0.35,
+        -4.3
+       ],
+       "facing": 0,
+       "do": [
+        "walk -0.4,0.4 @came for 2.2"
+       ]
+      }
+     ],
+     "see": "wide tall"
+    }
+   ]
+  },
+  {
+   "step": "odd",
+   "say": "It tied the balloon right by our door.",
+   "tone": "whisper",
+   "must": "the tall figure stops at the porch and leaves the balloon there",
+   "rest": 0.8,
+   "pictures": [
+    {
+     "in": "porch night",
+     "who": {},
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.9,
+        0,
+        -0.3
+       ],
+       "height": 2.7,
+       "facing": -35,
+       "do": [
+        "look balloon @tied",
+        "walk 2.2,0.3 @door for 1.0"
+       ]
+      },
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        1.25,
+        0,
+        -0.35
+       ],
+       "facing": 0,
+       "do": [
+        "float 0",
+        "float 0.25 @tied for 0.5"
+       ]
+      }
+     ],
+     "see": "full tall"
+    }
+   ]
+  },
+  {
+   "step": "wrong",
+   "say": "But then my little sister ran outside.",
+   "must": "a small girl runs out of the house straight to the tall figure",
+   "rest": 0.8,
+   "pictures": [
+    {
+     "in": "porch night",
+     "who": {
+      "mia": {
+       "at": [
+        -0.2,
+        -0.6
+       ],
+       "turn": 25,
+       "do": [
+        "run 0.55,0.55 @ran for 1.4",
+        "look tall"
+       ],
+       "feel": [
+        "happy"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.9,
+        0,
+        -0.3
+       ],
+       "height": 2.7,
+       "facing": -60,
+       "do": [
+        "look mia"
+       ]
+      },
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        1.25,
+        0,
+        -0.35
+       ],
+       "facing": 0
+      }
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         -0.6,
+         1.7,
+         6.6
+        ],
+        "look": [
+         0.8,
+         1.2,
+         0
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         -0.4,
+         1.6,
+         6.0
+        ],
+        "look": [
+         0.8,
+         1.2,
+         0
+        ],
+        "fov": 46
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": "try",
+   "say": "I jumped up and screamed. Run!",
+   "quote": "Run!",
+   "tone": "shout",
+   "must": "the boy jumps out from behind the bush and runs to save the girl, screaming",
+   "rest": 0.8,
+   "pictures": [
+    {
+     "in": "porch night",
+     "who": {
+      "kai": {
+       "at": [
+        -1.75,
+        1.0
+       ],
+       "turn": 55,
+       "do": [
+        "jump @jumped",
+        "run -0.5,0.8 @up for 1.0",
+        "shout @Run"
+       ],
+       "feel": [
+        "terrified"
+       ]
+      },
+      "mia": {
+       "at": [
+        0.55,
+        0.55
+       ],
+       "turn": 70,
+       "do": [
+        "look tall"
+       ],
+       "feel": [
+        "happy"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.9,
+        0,
+        -0.3
+       ],
+       "height": 2.7,
+       "facing": -60,
+       "do": [
+        "look mia"
+       ]
+      },
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        1.25,
+        0,
+        -0.35
+       ],
+       "facing": 0
+      }
+     ],
+     "see": "wide kai"
+    }
+   ]
+  },
+  {
+   "step": "truth",
+   "say": "But she just held up a drawing.",
+   "must": "the girl holds up a drawing of the tall figure and herself with a balloon",
+   "sound": [
+    "paper rustles @held -10db"
+   ],
+   "pause": 0.25,
+   "rest": 1.0,
+   "pictures": [
+    {
+     "in": "porch night",
+     "who": {
+      "mia": {
+       "at": [
+        0.35,
+        0.55
+       ],
+       "turn": 55,
+       "do": [
+        "look tall",
+        "hold_up @held"
+       ],
+       "feel": [
+        "happy",
+        "laugh@drawing"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.9,
+        0,
+        -0.3
+       ],
+       "height": 2.7,
+       "facing": -60,
+       "do": [
+        "look mia"
+       ]
+      },
+      {
+       "build": "drawing",
+       "name": "art",
+       "at": [
+        0.75,
+        0.32,
+        1.0
+       ],
+       "facing": 0
+      }
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.2,
+         1.4,
+         6.2
+        ],
+        "look": [
+         0.8,
+         1.1,
+         0
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.2,
+         1.3,
+         5.5
+        ],
+        "look": [
+         0.8,
+         1.1,
+         0
+        ],
+        "fov": 46
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": "truth",
+   "say": "Last winter, it sat crying. She gave it her balloon.",
+   "must": "in the snow the tall figure sits hunched and alone and the little girl walks up and gives it a red balloon",
+   "later": "a memory of last winter, shown by the snow",
+   "tone": "soft",
+   "sound": [
+    "soft winter wind -16db",
+    "a gentle music box note @gave -12db"
+   ],
+   "pause": 0.3,
+   "rest": 1.0,
+   "unseen": [
+    "gave"
+   ],
+   "pictures": [
+    {
+     "in": "lane night",
+     "who": {
+      "mia": {
+       "at": [
+        -1.1,
+        0.6
+       ],
+       "turn": 55,
+       "do": [
+        "walk 0.0,0.3 @She for 1.3",
+        "look tall"
+       ],
+       "feel": [
+        "worried",
+        "smile@gave"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.2,
+        -0.9,
+        0.2
+       ],
+       "height": 2.7,
+       "facing": -50,
+       "do": [
+        "look mia @She"
+       ]
+      },
+      {
+       "build": "red_balloon",
+       "name": "balloon",
+       "at": [
+        -0.8,
+        0.1,
+        0.75
+       ],
+       "facing": 0,
+       "do": [
+        "walk 0.45,0.4 @She for 1.3"
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "effect": "snow",
+       "from": 0,
+       "size": 1.2
+      }
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.1,
+         1.7,
+         6.8
+        ],
+        "look": [
+         0.1,
+         1.2,
+         0
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.1,
+         1.6,
+         6.2
+        ],
+        "look": [
+         0.1,
+         1.2,
+         0
+        ],
+        "fov": 46
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": "last",
+   "say": "Now it brings her one back. Every night.",
+   "later": "back to tonight, the snow is gone",
+   "tone": "soft",
+   "must": "in the town square the girl, the boy and the tall figure stand among many red balloons",
+   "unseen": [
+    "every night"
+   ],
+   "rest": 1.0,
+   "pictures": [
+    {
+     "in": "square night",
+     "who": {
+      "mia": {
+       "at": [
+        0.2,
+        0.6
+       ],
+       "turn": 45,
+       "do": [
+        "look tall",
+        "wave @back"
+       ],
+       "feel": [
+        "happy"
+       ]
+      },
+      "kai": {
+       "at": [
+        -1.3,
+        0.3
+       ],
+       "turn": 40,
+       "do": [
+        "look mia",
+        "laugh @night"
+       ],
+       "feel": [
+        "happy"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "watcher",
+       "name": "tall",
+       "at": [
+        1.6,
+        0,
+        -0.2
+       ],
+       "height": 2.7,
+       "facing": -35
+      },
+      {
+       "build": "red_balloon",
+       "name": "b1",
+       "at": [
+        -2.2,
+        0,
+        -0.4
+       ],
+       "facing": 0
+      },
+      {
+       "build": "red_balloon",
+       "name": "b2",
+       "at": [
+        -0.7,
+        0.25,
+        -0.8
+       ],
+       "facing": 0
+      },
+      {
+       "build": "red_balloon",
+       "name": "b3",
+       "at": [
+        0.6,
+        0.35,
+        -0.9
+       ],
+       "facing": 0
+      },
+      {
+       "build": "red_balloon",
+       "name": "b4",
+       "at": [
+        2.6,
+        0.1,
+        -0.5
+       ],
+       "facing": 0
+      }
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.0,
+         1.9,
+         8.0
+        ],
+        "look": [
+         0.0,
+         1.2,
+         0
+        ],
+        "fov": 48
+       },
+       {
+        "at": "end",
+        "from": [
+         0.0,
+         1.8,
+         7.2
+        ],
+        "look": [
+         0.0,
+         1.2,
+         0
+        ],
+        "fov": 48
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

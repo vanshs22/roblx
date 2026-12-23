@@ -1,0 +1,141 @@
+{
+ "about": "a child drawing on a sheet: a tall dark man, a small pink girl and a red balloon. It looks along +z",
+ "parts": [
+  {
+   "name": "sheet",
+   "size": [
+    0.8,
+    0.62,
+    0.03
+   ],
+   "at": [
+    0,
+    0.31,
+    0
+   ],
+   "colour": "#fdfbf2",
+   "look": "plain"
+  },
+  {
+   "name": "man",
+   "size": [
+    0.1,
+    0.36,
+    0.02
+   ],
+   "at": [
+    -0.18,
+    0.24,
+    0.03
+   ],
+   "colour": "#17181f",
+   "look": "plain"
+  },
+  {
+   "name": "man_head",
+   "size": [
+    0.14,
+    0.12,
+    0.02
+   ],
+   "at": [
+    -0.18,
+    0.48,
+    0.03
+   ],
+   "colour": "#17181f",
+   "look": "plain"
+  },
+  {
+   "name": "eye",
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "at": [
+    -0.21,
+    0.49,
+    0.045
+   ],
+   "colour": "#ffd84a",
+   "look": "plain"
+  },
+  {
+   "name": "eye_two",
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "at": [
+    -0.15,
+    0.49,
+    0.045
+   ],
+   "colour": "#ffd84a",
+   "look": "plain"
+  },
+  {
+   "name": "girl",
+   "size": [
+    0.1,
+    0.18,
+    0.02
+   ],
+   "at": [
+    0.12,
+    0.15,
+    0.03
+   ],
+   "colour": "#ff5a8a",
+   "look": "plain"
+  },
+  {
+   "name": "girl_head",
+   "size": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "at": [
+    0.12,
+    0.3,
+    0.03
+   ],
+   "colour": "#e9b08a",
+   "look": "plain"
+  },
+  {
+   "name": "balloon",
+   "size": [
+    0.14,
+    0.17,
+    0.02
+   ],
+   "at": [
+    0.27,
+    0.45,
+    0.03
+   ],
+   "colour": "#e8262c",
+   "look": "plain",
+   "shape": "ball"
+  },
+  {
+   "name": "string",
+   "size": [
+    0.012,
+    0.2,
+    0.012
+   ],
+   "at": [
+    0.22,
+    0.28,
+    0.03
+   ],
+   "colour": "#555555",
+   "look": "plain"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "about": "a red balloon on a long string, its knot at the floor",
+ "parts": [
+  {
+   "name": "skin",
+   "size": [
+    0.46,
+    0.56,
+    0.46
+   ],
+   "at": [
+    0,
+    1.75,
+    0
+   ],
+   "colour": "#e8262c",
+   "look": "plain",
+   "shape": "ball"
+  },
+  {
+   "name": "knot",
+   "size": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "at": [
+    0,
+    1.45,
+    0
+   ],
+   "colour": "#b8151c",
+   "look": "plain",
+   "shape": "ball"
+  },
+  {
+   "name": "string",
+   "size": [
+    0.02,
+    1.45,
+    0.02
+   ],
+   "at": [
+    0,
+    0.72,
+    0
+   ],
+   "colour": "#f2f2f2",
+   "look": "plain",
+   "shape": "cylinder"
+  }
+ ]
+}
