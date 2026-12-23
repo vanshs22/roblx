@@ -135,7 +135,7 @@
    ],
    "angles": [
     {
-     "see": "over bruno to=kai"
+     "see": "side bruno to=kai near:0.85"
     },
     {
      "on": "find",
@@ -401,7 +401,7 @@
       -0.75,
       1.0
      ],
-     "turn": 70,
+     "turn": 45,
      "do": [
       "look bruno",
       "point bin @there"
@@ -417,7 +417,7 @@
       1.15,
       0.5
      ],
-     "turn": -75,
+     "turn": -40,
      "do": [
       "look kai",
       "look bin @yours"
@@ -545,29 +545,46 @@
    "who": {
     "bruno": {
      "at": [
-      0.95,
+      0.62,
       0.3
      ],
-     "turn": -90,
+     "turn": -80,
      "do": [
-      "pick_up lunchbox @arm"
+      "crouch",
+      "point 0.15,0.35,0.35 @who for 4"
      ],
      "feel": [
-      "embarrassed"
+      "embarrassed",
+      "disgusted@arm"
      ]
     },
     "kai": {
      "at": [
       -0.95,
-      0.0
+      0.2
      ],
-     "turn": 60,
+     "turn": 50,
      "do": [
       "arms_crossed",
       "look bruno"
      ],
      "feel": [
       "smug"
+     ]
+    },
+    "p1": {
+     "at": [
+      -0.5,
+      -1.5
+     ],
+     "turn": 20,
+     "do": [
+      "look bruno",
+      "laugh @trash"
+     ],
+     "feel": [
+      "surprised",
+      "laugh@trash"
      ]
     }
    },
@@ -579,15 +596,6 @@
       0.1,
       0.3
      ]
-    },
-    {
-     "thing": "lunchbox",
-     "name": "lunchbox",
-     "at": [
-      0.1,
-      0.62,
-      0.3
-     ]
     }
    ],
    "angles": [
@@ -595,8 +603,8 @@
      "see": "side bruno to=kai"
     },
     {
-     "on": "trash-0.1",
-     "see": "face kai to=bruno"
+     "on": "arm",
+     "see": "face bruno to=kai"
     }
    ],
    "sound": [
