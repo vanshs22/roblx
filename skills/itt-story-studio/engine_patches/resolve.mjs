@@ -517,7 +517,8 @@ const STANDS = [...STANCES, 'crouch', 'cower', 'guard', 'arms_crossed', 'hands_o
 // One performance for the whole scene, and every shot of it is a window: nobody can jump, change hands or change feeling at a cut.
 const shiftScene = (raw, by) => {
 	const move = (t) => (typeof t === 'number' ? Math.round((t - by) * 10000) / 10000 || 0.0001 : fail(`A scene file's times are numbers (seconds from the start of the scene), not "${t}".`));
-	const first = (each) => (each.at <= 0 && STANDS.includes(each.move) ? LONG_AGO : move(each.at));
+	// somebody who already stands, sits or lies did so long ago; somebody who has somewhere to go has not arrived yet
+	const first = (each) => (each.at <= 0 && !each.to && STANDS.includes(each.move) ? LONG_AGO : move(each.at));
 	return {
 		...raw,
 		figures: (raw.figures ?? []).map((figure) => ({...figure, moves: (figure.moves ?? []).map((each) => ({...each, at: first(each)})), faces: (figure.faces ?? [[0, 'smile']]).map(([at, ...rest], i) => [i === 0 && at <= 0 ? LONG_AGO : move(at), ...rest])})),

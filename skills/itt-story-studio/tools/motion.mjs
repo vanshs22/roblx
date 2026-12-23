@@ -197,12 +197,42 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 		const sounds = [...stage.report().contacts.filter(({t}) => t >= 0 && t < long).map((each) => ({...each, ...heard(each.t, each.spot)})),
 			...[...stage.world.actors].flatMap(([who, actor]) => footsteps(actor, long).map((t) => ({t, kind: 'step', who, ...heard(t, walkAt(actor, t).place.toArray())})))];
 		const people = Object.fromEntries([...stage.world.actors].map(([who, actor]) => [who, heard(long / 2, walkAt(actor, long / 2).place.toArray()).pan]));
-		shots.push({name: shot.name, head: nearest, from: shot.from, to: shot.to, people, sounds, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
+		// Who has somewhere to go, and how far the camera sees them get.
+		const went = {};
+		for (const [who, actor] of stage.world.actors) {
+			if (!actor.plan.moves.some((m) => ['walk', 'run', 'back_off'].includes(m.move) && m.to)) continue;
+			let [far, before] = [0, null];
+			for (let t = 0; t < long; t += 0.1) {
+				stage.pose(t);
+				const [x0, y0, x1, y1] = stage.boxOf(who, 'skull');
+				const at = walkAt(actor, t).place.clone();
+				if (before && x1 > 0 && x0 < plan.width && y1 > 0 && y0 < plan.height) far += at.distanceTo(before);
+				before = at;
+			}
+			went[who] = far;
+		}
+		shots.push({went, scene: shot.scene, name: shot.name, head: nearest, from: shot.from, to: shot.to, people, sounds, contacts: stage.report().contacts, tracks: Object.fromEntries([...tracks].map(([who, track]) => [who, track.filter((_, i) => i % (rate / 30) === 0).map(({at}) => at)]))});
 	}
 	return {faults, shots};
 };
 
+// Said to walk or run, but in all the shots of its scene the camera never sees it get anywhere.
+export const nowhere = (shots) => {
+	const far = new Map();
+	for (const {scene, name, went = {}} of shots) for (const [who, metres] of Object.entries(went)) {
+		const key = `${scene}|${who}`;
+		const was = far.get(key) ?? {who, shot: name, metres: 0};
+		far.set(key, {...was, metres: was.metres + metres});
+	}
+	return [...far.values()].filter(({metres}) => metres < 0.5).map(({who, shot, metres}) => ({kind: 'stands', shot, t: 0, size: 1, text: `${shot}: ${who} is told to walk or run, but the camera sees only ${Math.round(metres * 100)} cm of it`}));
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+	if (process.argv.includes('--selftest')) {
+		const two = (a, b) => [{scene: 's', name: '01', went: {kai: a}}, {scene: 's', name: '02', went: {kai: b}}];
+		if (nowhere(two(0, 0)).length !== 1 || nowhere(two(0, 2)).length) process.exit(1);
+		console.log('selftest ok'); process.exit(0);
+	}
 	const [engine, folder, ...rest] = process.argv.slice(2);
 	const option = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : null);
 	const {resolveShort} = await import(pathToFileURL(join(resolve(engine), 'render/resolve.mjs')).href);
@@ -235,6 +265,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const heads = shots.filter(({head}) => head > 0.4).map(({name}) => name);
 	if (heads.length > Math.max(3, shots.length * 0.4)) faults.push({kind: 'close', shot: heads[3], t: 0, size: heads.length, text: `${heads.length} of ${shots.length} pictures are nothing but a head (${heads.join(', ')}): four in ten at most, step back`});
 	if (option('--json')) writeFileSync(option('--json'), JSON.stringify({faults, shots}));
+	for (const fault of nowhere(shots)) faults.push(fault);
 	for (const {kind, text} of faults) console.log(`${kind.toUpperCase().padEnd(7)}${text}`);
 	console.log(`motion: ${faults.length} faults in ${shots.length} shots, ${((Date.now() - began) / 1000).toFixed(1)} s`);
 	process.exit(faults.length ? 3 : 0);
