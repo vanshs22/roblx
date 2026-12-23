@@ -4,7 +4,7 @@ usage: watch.py <project> <film.mp4> <out_folder>   then give out_folder/brief.t
 The frames are cut above the captions and below the title line. Then a second fresh helper judges:
   watch.py <project> --judge answer.txt      writes judge.txt next to the answer: what every sentence had to say ("must" in story.json) against what was seen
   watch.py <project> --score verdict.txt     exits 3 while any sentence was not understood"""
-import json, pathlib, re, subprocess, sys
+import hashlib, json, pathlib, re, subprocess, sys
 
 ROWS = 5   # pictures on one sheet: larger and a helper cannot see the faces
 BRIEF = """You watch a silent short video. You know nothing about it. Read ONLY these image files: {sheets}
@@ -65,7 +65,8 @@ def cli(a):
     if len(a) == 3 and a[1] == '--judge':
         out = pathlib.Path(a[2]).with_name('judge.txt'); out.write_text(judge(pathlib.Path(a[0]), a[2])); print(f'give {out} to another fresh helper'); return 0
     if len(a) == 3 and a[1] == '--score':
-        bad = score(pathlib.Path(a[2]).read_text(), len(json.loads((pathlib.Path(a[0]) / 'story.json').read_text())['lines']))
+        P = pathlib.Path(a[0]).resolve(); story = (P / 'story.json').read_bytes(); bad = score(pathlib.Path(a[2]).read_text(), len(json.loads(story)['lines']))
+        (P.parent / f'{P.name}.watch.json').write_text(json.dumps({'story': hashlib.sha256(story).hexdigest(), 'bad': bad}))
         print(f'not understood: lines {bad}. Direct those pictures again' if bad else 'every sentence was understood'); return 3 if bad else 0
     return main(*a[:3])
 

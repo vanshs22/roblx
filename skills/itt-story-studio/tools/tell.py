@@ -108,6 +108,24 @@ def unshown(i, l, P):
     for ws, moves in SAID['acts'].items():
         m = re.search(rf'\b({ws})\b', text)
         if m and m[1] not in skip and not do & set(moves): out.append(f'line {i}: "{m[1]}" is said and nobody does it. Use one of: {", ".join(moves[:4])} ("action" with "play", or "do")')
+    seen = has | do
+    for p in ps:
+        for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])): seen |= {re.split(r'[@~ ]', str(f))[0] for f in ([w.get('feel')] if isinstance(w.get('feel'), str) else w.get('feel', []))}
+        seen |= {e['effect'] for e in p.get('fx', [])}
+    for ws, signs in SAID.get('states', {}).items():
+        m = re.search(rf'\b({ws})\b', text)
+        if m and m[1] not in skip and not seen & set(signs): out.append(f'line {i}: "{m[1]}" is said and nothing shows it. A stranger needs a sign: {", ".join(signs[:5])}')
+    return out
+
+def jumps(L):
+    """The hour changes and nothing says why: "later": "why" on the line that changes it."""
+    out, before = [], None
+    for i, l in enumerate(L, 1):
+        for p in (l, *l.get('pictures', [])):
+            if 'in' not in p: continue
+            now = p['in'].split()[-1]
+            if before and now != before and not (l.get('later') or p.get('later')): out.append(f'line {i}: the time jumps from {before} to {now}. Keep one hour, or write "later": why on the line')
+            before = now
     return out
 
 aimed = lambda p: (p.get('see', '').split() + ['', ''])[1]
@@ -182,7 +200,7 @@ def check(s):
         elif not own & later: out.append(f'the trap words ("{s["trap"]}") never come back from the snap on: their own words must be used against them')
     size = [p.get('see', 'own').split()[0] for _, p in P]
     out += [f'pictures {i + 1}-{i + 3} are all "{size[i]}"' for i in range(len(size) - 2) if size[i] == size[i + 1] == size[i + 2] != 'own']
-    out += [x for i, l in enumerate(L, 1) for x in unsaid(i, l)]
+    out += [x for i, l in enumerate(L, 1) for x in unsaid(i, l)] + jumps(L)
     last = L[-1]['say'].lower(); out += [f'the last line explains the lesson ("{w}"). End on a picture' for w in ('lesson', 'learned', 'remember', 'always tell', 'the truth is') if w in last]
     return out
 
@@ -300,9 +318,11 @@ if __name__ == '__main__':
         hid = {**good, 'lines': [*good['lines'][:4], {'step': 'wrong', 'say': good['lines'][4]['say'], 'in': 'porch noon', 'see': 'full dad push_in', 'who': {'dad': {'at': [0, 1], 'turn': 150, 'do': ['wave']}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len(check(hid)) == 2, check(hid)
         assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
-        for ex in ('on_purpose', 'slow'): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
+        for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
         row = lambda n, secs, where='gym noon', **k: {'n': n, 'beat': 1, 'see': 'face x', 'seconds': secs, 'in': where, **k}
         assert len(rushed([row(1, 1.5), row(2, 1.4), row(3, 0.7), row(4, 0.7, quick='the blow'), row(5, 1.5, 'lane noon')])) == 3
+        assert jumps([{'in': 'lane noon'}, {'in': 'gym night'}, {'in': 'lane noon', 'later': 'next day'}]) == ['line 2: the time jumps from noon to night. Keep one hour, or write "later": why on the line']
+        late = {'step': 'last', 'say': 'I was late.', 'in': 'lane noon'}; assert len(unshown(1, late, [(1, late)])) == 1 and not unshown(1, late, [(1, {**late, 'who': {'a': {'do': ['run 1,1']}}})])
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

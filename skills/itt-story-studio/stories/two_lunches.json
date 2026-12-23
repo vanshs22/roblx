@@ -227,7 +227,8 @@
    "sound": [
     "a warm evening, crickets -18db"
    ],
-   "rest": 0.35
+   "rest": 0.35,
+   "later": "at home that morning"
   },
   {
    "step": "again",
@@ -304,7 +305,8 @@
    ],
    "sound": [
     "a crowd of kids laughing @yard -11db"
-   ]
+   ],
+   "later": "back in the yard"
   },
   {
    "step": "trap",
@@ -454,7 +456,8 @@
    "sound": [
     "wind over an empty yard -19db",
     "a single deep drum hit @yours -10db"
-   ]
+   ],
+   "later": "the bell has rung, school is over"
   },
   {
    "step": "still",
@@ -702,7 +705,8 @@
    "sound": [
     "two pairs of footsteps on a road -15db",
     "a tin box rattles @box -13db"
-   ]
+   ],
+   "later": "the next morning"
   }
  ]
 }

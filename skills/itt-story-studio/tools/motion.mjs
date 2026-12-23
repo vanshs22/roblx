@@ -268,5 +268,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	for (const fault of nowhere(shots)) faults.push(fault);
 	for (const {kind, text} of faults) console.log(`${kind.toUpperCase().padEnd(7)}${text}`);
 	console.log(`motion: ${faults.length} faults in ${shots.length} shots, ${((Date.now() - began) / 1000).toFixed(1)} s`);
-	process.exit(faults.length ? 3 : 0);
+	// --block: only what a viewer sees as broken stops the film
+	const broken = new Set(['stands', 'through', 'inside', 'lens', 'frame', 'away', 'pop']);
+	process.exit((rest.includes('--block') ? faults.filter(({kind}) => broken.has(kind)) : faults).length ? 3 : 0);
 }

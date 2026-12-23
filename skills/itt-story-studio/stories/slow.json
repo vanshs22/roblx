@@ -326,7 +326,8 @@
    "sound": [
     "a brick breaks loose from a roof @brick -10db",
     "a magical low hum, time stops @never -10db"
-   ]
+   ],
+   "later": "hours pass while it crawls"
   },
   {
    "step": "wrong",
@@ -409,7 +410,8 @@
    ],
    "sound": [
     "heavy monster footsteps @sent -9db"
-   ]
+   ],
+   "later": "later that day"
   },
   {
    "step": "show",
@@ -709,7 +711,8 @@
    ],
    "sound": [
     "a magical low hum, time stops @makes -10db"
-   ]
+   ],
+   "later": "the next day"
   },
   {
    "step": "after",
@@ -756,7 +759,8 @@
    ],
    "sound": [
     "a small ice cream bell @ice -12db"
-   ]
+   ],
+   "later": "that evening"
   },
   {
    "step": "last",
@@ -842,7 +846,8 @@
    "sound": [
     "crickets at night @the -20db",
     "a huge monster falls on the ground, deep thud @sunday+0.2 -5db"
-   ]
+   ],
+   "later": "at night"
   }
  ]
 }
