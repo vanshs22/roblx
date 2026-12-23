@@ -128,6 +128,9 @@ def jumps(L):
             before = now
     return out
 
+# how a line is said: (speed, pitch, loudness in dB). "tone" on the line; a pause before it is "pause"
+TONES = {'plain': (1, 1, 0), 'whisper': (0.9, 0.98, -5), 'shout': (1.08, 1.07, 3), 'cold': (0.9, 0.93, 0), 'scared': (1.1, 1.06, -1), 'soft': (0.92, 1.0, -2)}
+
 aimed = lambda p: (p.get('see', '').split() + ['', ''])[1]
 
 WEAR = {'top': 'hoodie tee jersey stripes knit plaid blazer puffer raincoat overalls', 'legs': 'jeans shorts trousers track skirt', 'hair': 'spiky swept mop long ponytail pigtails bun curls afro buzz bald'}   # all the engine can draw; any other word stops the picture
@@ -221,9 +224,9 @@ def main(path, engine, voices, only_check=False):
     for n, l in enumerate(s['lines'], 1):
         t += l.get('pause', 0); begin = t
         for k, (who, text) in enumerate(spoken(l['say'], l.get('quote'))):
-            v = voice(who); v['pace'] = r2(v['pace'] * l.get('pace', 1)); a, known = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
+            v = voice(who); pace, pitch, gain = TONES[l.get('tone', 'plain')]; v['pace'] = r2(v['pace'] * pace * l.get('pace', 1)); v['pitch'] = r2(v['pitch'] * pitch); a, known = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
             w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = known or np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
-            words += [[x, round(t + b, 3)] for x, b in zip(w, starts)]; takes.append({'at': round(t, 3), 'seconds': round(long, 3), 'who': who, 'text': text, 'file': f, 'beat': n}); t += long + (0.05 if text[-1] == ',' else 0.12)
+            words += [[x, round(t + b, 3)] for x, b in zip(w, starts)]; takes.append({'at': round(t, 3), 'seconds': round(long, 3), 'who': who, 'text': text, 'file': f, 'beat': n, 'gain': gain}); t += long + (0.05 if text[-1] == ',' else 0.12)
         spans.append((begin, t)); t += l.get('rest', 0.02)
     assert t >= words[-1][1], 'the clock of the film ends before its last word'
     spoken_end = t; noises, total = [], t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
@@ -324,5 +327,8 @@ if __name__ == '__main__':
         assert len(rushed([row(1, 1.5), row(2, 1.4), row(3, 0.7), row(4, 0.7, quick='the blow'), row(5, 1.5, 'lane noon')])) == 3
         assert jumps([{'in': 'lane noon'}, {'in': 'gym night'}, {'in': 'lane noon', 'later': 'next day'}]) == ['line 2: the time jumps from noon to night. Keep one hour, or write "later": why on the line']
         late = {'step': 'last', 'say': 'I was late.', 'in': 'lane noon'}; assert len(unshown(1, late, [(1, late)])) == 1 and not unshown(1, late, [(1, {**late, 'who': {'a': {'do': ['run 1,1']}}})])
+        assert all(len(v) == 3 for v in TONES.values()) and TONES['whisper'][2] < 0 < TONES['shout'][2]
+        known = ' '.join(p.read_text(errors='ignore') for p in (pathlib.Path(__file__).parent.parent / 'engine_patches').glob('*.ts')) + ' run clock calendar sign words scared terrified shock sad smug annoyed angry shout'
+        unknown = [w for signs in SAID['states'].values() for w in signs if not re.search(rf'\b{w}', known)]; assert not unknown, f'signs nothing can draw: {unknown}'
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

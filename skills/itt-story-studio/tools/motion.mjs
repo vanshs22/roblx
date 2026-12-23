@@ -108,7 +108,10 @@ export const auditPlan = async (engine, plan, {broken = null, only = null, rate 
 					const d = gap(p, a.at[joint]);
 					most = Math.max(most, d);
 					const before = i > 1 ? gap(a.at[joint], track[i - 2].at[joint]) : d;
-					if (d * (rate / 120) > LIMITS.pop && d > before * 1.8) keep('pop', who + joint, b.t, `${who} ${joint} jumps ${(d * 100).toFixed(0)} cm in one instant`, d);
+					// a limb that strikes, or a body that is struck, is meant to move in an instant
+					const actor = world.actors.get(who);
+					const violent = actor && [...actor.gestures, ...actor.stances].some(({t: from, spec}) => (spec.strikes || spec.hits || spec.low) && b.t >= from && b.t < from + 0.7);
+					if (!violent && d * (rate / 120) > LIMITS.pop && d > before * 1.8) keep('pop', who + joint, b.t, `${who} ${joint} jumps ${(d * 100).toFixed(0)} cm in one instant`, d);
 					if (joint === 'footL' || joint === 'footR') {
 						const down = p[1] - b.floor < 0.022 && a.at[joint][1] - b.floor < 0.022;
 						if (!down) slid[joint] = null;

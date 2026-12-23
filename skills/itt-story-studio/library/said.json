@@ -199,7 +199,7 @@
   "late|hurry|hurried": ["run", "clock"],
   "scared|afraid|terrified": ["scared", "terrified", "shock", "cower", "back_off", "recoil"],
   "secret|secretly": ["smug", "look", "point", "crouch"],
-  "alone": ["alone", "lonely", "sad"],
+  "alone": ["sad"],
   "angry|furious": ["angry", "annoyed", "shout"],
   "strong|stronger": ["lift", "hold_up", "stop_fist", "carry", "push"],
   "every (day|night|week|morning|monday|tuesday|wednesday|thursday|friday|saturday|sunday)": ["words", "clock", "calendar", "sign"]

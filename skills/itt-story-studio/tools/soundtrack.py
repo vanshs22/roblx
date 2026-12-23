@@ -57,6 +57,9 @@ def main(engine, project, out, earshot, cache):
     turn = next((m['at'] for m in mood if m['part'] == 'climax'), None)
     if turn: want(MAP['reveal'], turn - 1.5, 0, 3, 'the climax is coming')
     def make(words, take):
+        # a real recording beats a made one: tools/openverse.py "<words>" fx_<slug> puts it here
+        own = sorted((LIB / 'audio').glob(f"fx_{re.sub(r'[^a-z]+', '_', words.lower())[:40]}.[!j]*")) if (LIB / 'audio').exists() else []
+        if own: return read(own[0])[:SR * 3]
         f = cache / f"{re.sub(r'[^a-z]+', '_', words.lower())[:40]}_{hashlib.sha1(words.encode()).hexdigest()[:6]}_{take}.wav"
         if not f.exists():
             r = subprocess.run([earshot, 'make', words, '--seed', str(take + 1), '-o', str(f)], capture_output=True, text=True)
@@ -84,7 +87,7 @@ def main(engine, project, out, earshot, cache):
     for v in voices:
         with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768; a = np.interp(np.arange(0, len(a), f.getframerate() / SR), np.arange(len(a)), a)
         s = next((s for s in shots if s['from'] <= v['at'] + 0.2 < s['to']), shots[-1]); pan = s['people'].get(v['who'], 0) if v['who'] != 'narrator' else 0; a = a - np.convolve(a, np.ones(480) / 480, 'same'); a = np.tanh(a / (np.sqrt((a ** 2).mean()) + 1e-9) * 0.11 * 1.6) / 1.6
-        put('voice', np.repeat(a[:, None], 2, 1), when(v['at']), 0, pan * 0.35)
+        put('voice', np.repeat(a[:, None], 2, 1), when(v['at']), v.get('gain', 0), pan * 0.35)
     # ---- music
     kind = GENRES.get(story.get('genre', 'drama').split('+')[0], {}).get('music', 'tender'); kind = story.get('music', kind); own = next(iter(sorted((LIB / 'audio').glob(f'music_{kind}.[!j]*'))), None) if (LIB / 'audio').exists() else None
     if own: x = read(own); x = np.tile(x, (n // len(x) + 1, 1))[:n]; x *= np.interp(np.arange(n) / SR, [when(m['at']) for m in mood], [0.45 + 0.55 * m['tension'] for m in mood])[:, None]; x[-SR // 2:] *= np.linspace(1, 0, SR // 2)[:, None]
@@ -108,7 +111,7 @@ def main(engine, project, out, earshot, cache):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *src, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true,aresample=192000,alimiter=limit=0.68:attack=2:release=60:level=false", '-ar', str(SR), '-c:a', 'pcm_s16le', str(out)], check=True)
     json.dump(sorted(cues, key=lambda c: c['at']), open(P / 'sound/cues.json', 'w'), indent=1)
     said = v[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; rest = (mix - v)[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; clear = 20 * np.log10((np.sqrt((said ** 2).mean()) + 1e-9) / (np.sqrt((rest ** 2).mean()) + 1e-9)) if len(said) else 99
-    credits = ['# Sound credits', '', '- Sound effects and ambience: rendered by Earshot (MIT, https://github.com/Leonxlnx/earshot); its sounds are free to use.', '- Voices: Piper text to speech.', f'- Music: {"see below" if own else "composed for this film by tools/music.py"}.'] + [f"- {json.load(open(j))['attribution']}" for j in sorted((LIB / 'audio').glob('*.json')) if any(j.stem == f'ambience_{p}' for p in beds) or own and j.stem == own.stem]
+    credits = ['# Sound credits', '', '- Sound effects and ambience: rendered by Earshot (MIT, https://github.com/Leonxlnx/earshot); its sounds are free to use.', '- Voices: Kokoro text to speech (Apache-2.0).', f'- Music: {"see below" if own else "composed for this film by tools/music.py"}.'] + [f"- {json.load(open(j))['attribution']}" for j in sorted((LIB / 'audio').glob('*.json')) if any(j.stem == f'ambience_{p}' for p in beds) or own and j.stem == own.stem]
     (P / 'CREDITS.md').write_text('\n'.join(credits) + '\n')
     print(f"soundtrack: {seconds:.1f} s, {len(cues)} sounds from {len(need)} takes, music {own.name if own else kind}, words {clear:.1f} dB above the rest"); return 0
 

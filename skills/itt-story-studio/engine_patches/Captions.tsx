@@ -7,7 +7,7 @@ const CAPTION_HEIGHT = 0.77;
 const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: string; colour: string}[], width: number, height: number, at: number, big = 1) => {
 	const fit = (size: number) => {
 		pen.letterSpacing = `${size * 0.02}px`;
-		pen.font = `800 ${size}px "Segoe UI Black", "Segoe UI", "Arial Black", sans-serif`;
+		pen.font = `900 ${size}px "Segoe UI Black", "Arial Black", "Inter", sans-serif`;
 		return pen.measureText(text).width;
 	};
 	const wanted = (98 * big * width) / 1080;
