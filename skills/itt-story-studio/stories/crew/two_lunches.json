@@ -95,5 +95,18 @@
   ],
   "voice": "Line 5 is slower and lower than all others, because he does not need to shout",
   "signed": "f34e0d011f25b24b"
+ },
+ "light": {
+  "mood": [
+   "schoolyard at noon: hard and clear, everybody sees the insult",
+   "porch in golden light: home is warm, somebody loves him",
+   "schoolyard at sunset: the yard is empty and cool, only the windows burn, now it is serious",
+   "school front in golden light: the same warmth as at grandpa's, now for both"
+  ],
+  "change": "At line 5 noon becomes sunset: the bully's day is over, and the calm answer gets a dramatic sky",
+  "first_seen": "Line 7: the lit windows and Bruno's face are brightest, the bin stands dark before them, and the sentence is about the arm in it",
+  "depth": "In line 4 the bin and Bruno in front, the laughing kids and low walls in the middle, the school behind, paler through the air",
+  "darkest": "Line 6 at sunset: the low sun from the side and the warm lamp that follows the faces",
+  "signed": "2a282eafdaee0f96"
  }
 }

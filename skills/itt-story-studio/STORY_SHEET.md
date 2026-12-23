@@ -2,6 +2,24 @@
 
 You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the timing, the cuts, the cameras and the project from it. Never write shot files by hand.
 
+## The crew: nine people make this film, and you are all of them, one at a time
+
+`python3 tools/crew.py stories/<n>.json` says who is next, what they own, what they must answer, and the numbers they need. Be only that person, change the story file wherever an answer comes out weak, write the answers in `stories/crew/<n>.json`, then `--sign <role>`.
+
+| When | Role | Guards |
+|---|---|---|
+| on paper, before the pictures | `writer` | want, obstacle, turn. Every line follows with "but" or "so", never "and then". What pays off late is planted early |
+| | `producer` | one promise, one picture nobody has seen, every place earns its scene |
+| | `director` | the film works with the sound off; every camera has a reason |
+| | `light` | warm against cold, thick or clear air, a change of light at the turn; faces are lit in every picture |
+| | `animator` | wind-up, contact, follow-through; in every line somebody reacts |
+| | `sound` | where it goes silent; three moments with layers |
+| with the drawn pictures | `editor` | takes away; the end leads into the start |
+| | `analyst` | the three places where strangers leave, and what was changed there |
+| | `critic` | the three weakest pictures, what was there before and what is there now. A mark below 7 goes back to its owner |
+
+`make.py --stills` waits for the first six, `make.py --video` for all nine. A signature falls when somebody changes what that role owns, so a new sentence sends the script through the writer again. That is wanted. Answers are checked against the story file: quoted words must stand in it, thrown-out ones must be gone. Do not write to please the check: an honest weak answer shows you what to repair. What this found in our own stories: nobody knew why there was a lunch for the bully (now grandpa "always packs two" in line 2), and the strongest girl in school was cowering (now she is only annoyed). Examples: `stories/crew/two_lunches.json`, `on_purpose.json`. A fresh helper as `analyst` or `critic` is better than you, because it did not write the story; one is enough.
+
 ## 0. What kind of story is it?
 
 Set `"form"`. `library/forms.json` says for each form which steps, how many words, how fast the cuts.
@@ -199,6 +217,20 @@ Looks (`library/looks.json`): `hidden_hero` (yellow hoodie boy), `little_sister`
 **Voices.** `pip install kokoro-onnx`; put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0, free, Apache-2.0) in `<dir>/kokoro`. `af_heart` is the best narrator. `pip install onnx` too: then every word's time is exact, and captions, cuts and sounds land on it.
 
 ## New places and things
+
+**Real surfaces come by themselves.** `tools/polyhaven.py` fetches 16 photographed surfaces, 4 real skies for the light and 11 scanned things from polyhaven.com (CC0) once; `make.py` runs it. Ground and walls take the photo in the colour you ask for. In a build, `"look"` may be `brick tiles boards roof rock paving stone wood cloth`. Scanned things for any scene: `hydrant trash_can utility_box drum wood_box carton tyre boulder pot_plant fern floor_sign`.
+**Light, shade and air come with the time of day** (`"in": "schoolyard golden"`), from `AIR` and `TIMES` in the engine's `light.ts`: sunbeams cut by real shadows, low mist that thickens with distance, dust in the light, leaf shade at the edges, cool shade against warm light, a darker upper edge. You choose the time and how thick the air is: `"air": 0` clear, `1` normal, `2` to `3` thick (a horror street, a morning field, after an explosion).
+
+| Light | Says | Use it for |
+|---|---|---|
+| `noon` | clear, hard, ordinary | insults, jokes, school |
+| `morning` | fresh, long beams | a new start, the last picture |
+| `golden` | warm, home | love, memory, a reward |
+| `sunset` | cool violet ground, burning windows | the turn, waiting, revenge |
+| `overcast` | flat, thick | loss, dread, zombies |
+| `night` | blue air, warm lamps | secrets, creatures; with `"lamps": 0` inside: a fight, fear |
+
+Use at least two lights in a story and change at the turn. **Every picture needs a front, a middle and a back.** `library/dressing.json` puts low walls, plants and street things into every scene of a place. A picture is about 3 m wide at the people and 5 m wide 6 m behind them: what stands farther out is never seen. Add a line there for a new place, and keep the acting space free.
 
 `generators/moon_room.py` makes a creature with a face, a room and its furniture; copy it.
 

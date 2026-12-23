@@ -219,7 +219,7 @@ def main(path, engine, voices, only_check=False):
         for f in scene['figures'] if do else []:   # the action first, then what the story adds to it
             if f['who'] in do['who']: d = do['who'][f['who']]; q = people[f['who']]; f.update({'at': d['at'], 'facing': d['facing'], 'moves': sorted(d['moves'] + [m for m in (f['moves'] if q.get('do') else []) if m['at'] > 0], key=lambda m: m['at']), 'faces': sorted(d['faces'] + (f['faces'] if q.get('feel') else []), key=lambda x: x[0])})
         timed = lambda d: {k: at(v) if k in ('at', 'from', 'to', 'thrown', 'lifts') and isinstance(v, str) and v not in people and v not in [t.get('name') for t in p.get('things', [])] else v for k, v in d.items()}
-        for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'captions'):
+        for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'air', 'captions'):
             if k in p: scene[k] = p[k]
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
         if light == 'night' and place: scene.setdefault('lamps', 1.7)   # warm street lamps against a blue night, also on the faces

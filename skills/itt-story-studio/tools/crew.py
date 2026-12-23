@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The film crew: writer, producer, director, animator, sound, editor, analyst, critic. Nobody films before all have signed.
+"""The film crew: writer, producer, director, light, animator, sound, editor, analyst, critic. Nobody films before all have signed.
   crew.py stories/<n>.json                who is next, their job, their questions, the numbers they need
   crew.py stories/<n>.json --sign critic  checks what you wrote under "critic" in stories/crew/<n>.json, then signs
   crew.py stories/<n>.json --gate paper   exits 3 while somebody of that stage has not signed (paper: before the pictures; stills: before the video)
@@ -15,13 +15,15 @@ def owned(d, keys):
     if not isinstance(d, dict): return None
     return [x for x in ([k, v] if k in keys else owned(v, keys) for k, v in d.items() if k != 'cast' or 'who' in keys) if x]
 
+lights = lambda story: list(dict.fromkeys(x for l in story.get('lines', []) for p in (l, *l.get('pictures', [])) if 'in' in p for x in [p['in'] + (' lamps off' if p.get('lamps') == 0 else '')]))   # 'place time' in the order of the film
+
 mark = lambda story, role: hashlib.sha256(json.dumps(owned(story, ROLES[role]['owns']), sort_keys=True).encode()).hexdigest()[:16]
 
 def texts(d): return [t for v in (d.values() if isinstance(d, dict) else d) for t in texts(v)] if isinstance(d, (dict, list)) else [plain(d)]
 
 def faults(story, role, given):
     """What is wrong with the answers of one role: [] when they can be signed."""
-    lines = story.get('lines', []); counts = {'lines': len(lines), 'lines-1': len(lines) - 1, 'places': len({l['in'].split()[0] for l in lines if 'in' in l})}; held = texts(story); out = []; seen = {}
+    lines = story.get('lines', []); counts = {'lines': len(lines), 'lines-1': len(lines) - 1, 'places': len({x.split()[0] for x in lights(story)}), 'lights': len(lights(story))}; held = texts(story); out = []; seen = {}
     has = lambda x: any(re.search(rf'(?<!\w){re.escape(plain(x))}(?!\w)', t) for t in held)
     for k, a in ROLES[role]['asks'].items():
         v = given.get(k)
@@ -48,7 +50,7 @@ def state(story, book):
 def numbers(story):
     L = story.get('lines', []); say = [l.get('say', '') for l in L]; cams = [a.get('see', '') for l in L for a in (l.get('angles') or [l]) if a.get('see')]; kinds = {}
     for c in cams: kinds[c.split()[0]] = kinds.get(c.split()[0], 0) + 1
-    return [f'{len(L)} lines, {sum(len(s.split()) for s in say)} words, longest sentence {max((len(x.split()) for s in say for x in re.split(r"[.?!]+", s)), default=0)} words', 'cameras: ' + ', '.join(f'{k} {v}' for k, v in sorted(kinds.items(), key=lambda q: -q[1])), *[f'{i}. [{l.get("step", "")}] {l.get("say", "")}{" {" + l["action"]["play"] + "}" if "action" in l else ""}  <- {", ".join(a.get("see", "") for a in (l.get("angles") or [l]) if a.get("see"))}' for i, l in enumerate(L, 1)]]
+    return [f'{len(L)} lines, {sum(len(s.split()) for s in say)} words, longest sentence {max((len(x.split()) for s in say for x in re.split(r"[.?!]+", s)), default=0)} words', 'cameras: ' + ', '.join(f'{k} {v}' for k, v in sorted(kinds.items(), key=lambda q: -q[1])), 'lights: ' + ', '.join(lights(story)), *[f'{i}. [{l.get("step", "")}] {l.get("say", "")}{" {" + l["action"]["play"] + "}" if "action" in l else ""}  <- {", ".join(a.get("see", "") for a in (l.get("angles") or [l]) if a.get("see"))}' for i, l in enumerate(L, 1)]]
 
 def selftest():
     s = {'form': 'comeback', 'lines': [{'say': 'I lost my lunch.', 'in': 'gym noon', 'see': 'face kai'}, {'say': 'He laughed.', 'see': 'side bruno'}]}

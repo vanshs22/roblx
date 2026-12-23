@@ -2,7 +2,7 @@
 """One story file in, one film out. Every check on the way, in the right order.
   make.py --doctor                       what is missing on this machine and how to get it
   make.py stories/<n>.json --stills      the crew (tools/crew.py) has signed the paper; check the story, voices, timing, motion; one sheet with every picture and its words. Show it to the user
-  make.py stories/<n>.json --video       after the user's yes and all eight signatures: render, sound, edit, quality check, comparison with real videos (about 8 minutes for 25 s; run it detached)
+  make.py stories/<n>.json --video       after the user's yes and all nine signatures: render, sound, edit, quality check, comparison with real videos (about 8 minutes for 25 s; run it detached)
   make.py stories/<n>.json --video --hd  1080x1920, about 2 minutes for a second of film
 Where things are: --engine --voices --earshot --out, or the variables ITT_ENGINE ITT_VOICES ITT_EARSHOT ITT_OUT. selftest: --selftest"""
 import argparse, json, os, pathlib, shutil, subprocess, sys, time

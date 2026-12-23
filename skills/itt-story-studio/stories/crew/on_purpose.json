@@ -1,0 +1,127 @@
+{
+ "writer": {
+  "pitches": [
+   "A boy who can break walls loses every fight on purpose, until the bully picks his little sister, and she turns out to be stronger than him",
+   "A bodyguard for the smallest kid in school takes every punch, but nobody knows the small kid pays him to look weak",
+   "Two brothers fake a fight every Friday for lunch money, until one of them stops pretending in front of everybody"
+  ],
+  "picked": "The first: he loses on purpose, and then his tiny sister lifts a bus",
+  "hooks": [
+   "Impossible claim in a blow: \"I have lost every fight at this school. On purpose.\" A fist lands, he falls, he smiles",
+   "Unfair rule: \"Every Friday, Bruno gets one free punch.\" A queue of kids and one huge fist",
+   "Damage first: \"This used to be our gym.\" A boy alone in front of a hole as big as a house",
+   "Wrong reaction: \"He hit me. So I said sorry to the wall.\" Cracks run up behind a small boy",
+   "Countdown: \"Three walls. That is how far he flew.\" A body comes over the lens"
+  ],
+  "opening": "I have lost every fight at this school. On purpose.",
+  "want": "Kai wants to stay unnoticed; if he hits back, people get hurt and everybody will know",
+  "links": [
+   "so we ask why, and the answer is a destroyed gym",
+   "so he pays for the secret with one punch every week",
+   "but this Friday he is late and the punch goes to his sister",
+   "so he steps in and still refuses to hit",
+   "but dodging does not end it, so he stops the fist",
+   "so Bruno understands he has been wrong about him for years",
+   "so Kai must do something, the smallest thing he can",
+   "so even the smallest thing breaks three walls",
+   "but the one he saved is not impressed at all",
+   "so we learn whom he was really holding back for"
+  ],
+  "wrong_belief": "That Kai is the strongest and Mia is the victim; line 4, \"he picked my little sister\", makes us believe it",
+  "cut": "And his fist just stops",
+  "signed": "ffdc7d533b2dbdc2"
+ },
+ "producer": {
+  "promise": "Somebody weak is secretly strong; line 9 pays with three broken walls, and line 11 tops it with a bus",
+  "only_here": "A tiny girl in pink holds a school bus over her head and looks bored",
+  "audience": "A boy sends it to his little sister, or she to him: see, told you",
+  "risk": "A fight in a corridor looks stiff; so three attacks miss, one stops dead, one flick sends him away, each from another side",
+  "places": [
+   "school hall: lockers and doors close them in, plants and posters stand behind",
+   "gym: the proof, a hole as big as a house with daylight behind",
+   "school front: the run and the bus need open sky, low walls and the school behind",
+   "broken hall: three walls in a row, all seen through the holes"
+  ],
+  "signed": "2ff9ab8c4fb0a3c3"
+ },
+ "director": {
+  "silent": [
+   "A punch lands, the boy falls and smiles secretly",
+   "The same boy in front of a hole as big as a house, ashamed",
+   "The big one winds up again, everybody cheers",
+   "The boy runs; inside, a girl stands before the giant, not afraid",
+   "Three swings, three misses, the boy leans away",
+   "The fist stops in the small hand, light bursts out",
+   "The giant's face, eyes wide open",
+   "One finger, and the giant flies over us",
+   "He goes through three walls, one after the other",
+   "The girl shakes her head at the boy",
+   "The girl holds a bus over her head"
+  ],
+  "camera": [
+   "over the shoulder first, then the contact, then the floor: we fall with him",
+   "from behind to see the hole, then his face that says sorry",
+   "low on Bruno, because he owns this hall",
+   "running with him, then over the girl up to the giant",
+   "the fists come past the lens, so we dodge too",
+   "tight on the hand, because the whole film turns on it",
+   "his face alone, nothing else matters now",
+   "behind Bruno, so that the body comes over the lens",
+   "down the corridor through all three holes at once",
+   "over Kai to the girl, she is the judge",
+   "starts near on her face, then goes back until the bus fits"
+  ],
+  "biggest": "Line 11, the bus; it is hidden until the camera goes back, and all before it stays inside a corridor",
+  "first_picture": "Bruno's arm is already swinging; the eye goes along it to the small yellow hoodie",
+  "last_picture": "First a boy on the floor under a giant, at the end a girl under a bus, standing",
+  "signed": "97272e3d1d300ee3"
+ },
+ "animator": {
+  "deeds": [
+   "Free punch: a third of a second back with the shoulder, contact freezes, then Kai folds and slides half a metre",
+   "Stopped fist: full swing, dead stop in one frame, the light bursts, the sleeve still moves",
+   "Flick: the finger is pulled back slowly, a tiny snap, then Bruno flies for nearly a second"
+  ],
+  "reactions": [
+   "three kids laugh and cheer, Kai smiles where they cannot see",
+   "Kai looks at the hole, then shrugs at us",
+   "one kid pumps his fist, one cheers",
+   "a boy recoils, Mia only crosses her arms",
+   "a boy recoils again, Mia shakes her head",
+   "Bruno stares at his own fist",
+   "his mouth opens, nobody laughs any more",
+   "Kai stays flat, Bruno's eyes go wide in the air",
+   "Kai is embarrassed and points at the holes",
+   "Mia is annoyed, Kai lifts his shoulders",
+   "Mia looks at us and is a little proud"
+  ],
+  "contrast": "Line 7: nobody moves, no music, one whisper, and then the flick",
+  "alive": "Kids along the lockers, dust in the light, smoke from the holes",
+  "signed": "028a5618d36fc595"
+ },
+ "sound": {
+  "silence": "Before the stopped fist and before the flick the air is taken away for half a second",
+  "layers": [
+   "The punch: low body thud, sharp slap, then shoes sliding on tiles",
+   "The stopped fist: a deep boom, glass-like ring, then nothing",
+   "Three walls: three falling hits, each deeper and farther away, then crumbs"
+  ],
+  "voice": "\"What are you?\" is whispered, the last line is dry and a little slower",
+  "signed": "ad0649c594209c3e"
+ },
+ "light": {
+  "mood": [
+   "lamps on in the hall: loud and ordinary, a public joke",
+   "gym at noon: hard daylight falls through the hole, nothing can be hidden",
+   "school front at noon: clear air, he runs, no time",
+   "hall with the lamps off: cold blue, now nobody plays any more",
+   "broken hall in the dark: only dust and moonlight in the holes",
+   "school front in the morning: clean, fresh, the joke is allowed again"
+  ],
+  "change": "At line 4 the lamps go out, exactly when his sister is picked; at line 11 it is morning",
+  "first_seen": "The stopped fist: the golden burst between the two is brightest, both bodies stand dark against it, the sentence is about the fist",
+  "depth": "Line 9: Kai in front, three holes one behind the other in the middle, dust and dark at the end, each wall paler",
+  "darkest": "Line 5 with lamps off: a blue edge from behind, and the golden light round Kai reaches the faces",
+  "signed": "10538471f17a9158"
+ }
+}

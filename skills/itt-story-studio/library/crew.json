@@ -102,7 +102,6 @@
     "see",
     "angles",
     "in",
-    "lamps",
     "at",
     "turn"
    ],
@@ -128,6 +127,39 @@
     "last_picture": {
      "ask": "How the last picture answers the first one",
      "words": 8
+    }
+   }
+  },
+  "light": {
+   "job": "Paints with light, shade and air. Decides where it is warm and where cold, how thick the air is, and what the eye finds first.",
+   "when": "paper",
+   "owns": [
+    "in",
+    "lamps",
+    "air",
+    "fx"
+   ],
+   "asks": {
+    "mood": {
+     "ask": "For every place and light of the story: what the light says about the feeling there",
+     "n": "lights",
+     "words": 6
+    },
+    "change": {
+     "ask": "Where the light changes in the story, and which turn it marks. A story that begins and ends in the same light has not moved",
+     "words": 10
+    },
+    "first_seen": {
+     "ask": "In the biggest picture: what is brightest, what stands dark against it, and is it the thing the sentence is about",
+     "words": 12
+    },
+    "depth": {
+     "ask": "What stands in front, in the middle and behind in the widest picture, and how the air parts them (mist, beams, a lit window)",
+     "words": 12
+    },
+    "darkest": {
+     "ask": "The darkest picture: where the light on the faces comes from",
+     "words": 6
     }
    }
   },

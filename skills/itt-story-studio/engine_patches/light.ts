@@ -83,10 +83,25 @@ export const TIMES: Record<string, TimeOfDay> = {
 	},
 };
 
+// The air and the colour gradient of each light. mist: how thick, low: how high it lies (m), beams: sunbeams, dust: motes, slats: window beams in a room.
+// shade and light tint the dark and the bright parts (1 = as it is); top darkens the upper edge, so that the eye goes down to the people.
+export type Air = {mist: number; low: number; colour: string; beams: number; beam: string; dust: number; slats?: number; shade: [number, number, number]; light: [number, number, number]; top: number};
+
+export const AIR: Record<string, Air> = {
+	noon: {mist: 0.006, low: 5, colour: '#b7cfe6', beams: 0.35, beam: '#ffe9c4', dust: 60, shade: [0.93, 0.98, 1.1], light: [1.03, 1.01, 0.96], top: 0.1},
+	morning: {mist: 0.022, low: 3.2, colour: '#d9dbe0', beams: 1.0, beam: '#ffdfae', dust: 110, shade: [0.92, 0.98, 1.12], light: [1.05, 1.01, 0.93], top: 0.1},
+	golden: {mist: 0.018, low: 3.6, colour: '#e8c9a0', beams: 1.15, beam: '#ffc884', dust: 140, shade: [0.94, 0.95, 1.12], light: [1.07, 1.01, 0.9], top: 0.14},
+	sunset: {mist: 0.02, low: 3, colour: '#c98f92', beams: 1.1, beam: '#ff9c5c', dust: 120, shade: [0.95, 0.9, 1.16], light: [1.08, 1, 0.9], top: 0.18},
+	overcast: {mist: 0.035, low: 5, colour: '#97a5b3', beams: 0.05, beam: '#e6eef6', dust: 30, shade: [0.92, 1, 1.08], light: [0.99, 1.01, 1.02], top: 0.16},
+	night: {mist: 0.03, low: 2.4, colour: '#2c4378', beams: 0.4, beam: '#9db8ff', dust: 40, shade: [0.86, 0.96, 1.2], light: [1.07, 1.01, 0.92], top: 0.2},
+	room: {mist: 0, low: 3, colour: '#d9cfc0', beams: 0.55, beam: '#ffe8c0', dust: 120, slats: 34, shade: [0.95, 0.97, 1.08], light: [1.04, 1.01, 0.95], top: 0.14},
+	dark_room: {mist: 0.02, low: 1.6, colour: '#26355f', beams: 0.7, beam: '#8fadff', dust: 90, slats: 34, shade: [0.84, 0.95, 1.22], light: [1.08, 1.02, 0.9], top: 0.22},
+};
+
 export const FINISH = {
 	blur: {scale: 1.05, radius: 9},
 	bloom: {strength: 0.2, radius: 0.45, threshold: 2.2},
-	shade: {radius: 0.32, strength: 1},
+	shade: {radius: 0.5, strength: 1},
 	grain: 0.012,
 	vignette: 0.24,
 	black: 0.028,

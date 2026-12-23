@@ -279,7 +279,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	const birds = shot.birds.map((each) => buildBirds(each));
 	for (const {group} of [...ropes, ...piles, ...birds]) scene.add(group);
 	for (const crowd of crowds) scene.add(crowd.group);
-	const around = buildPlace(renderer, scene, shot.place, shot.time, centre, footprints(0.5), {width, height, fine: plan.fine, lamps: shot.lamps});
+	const around = buildPlace(renderer, scene, shot.place, shot.time, centre, footprints(0.5), {width, height, fine: plan.fine, lamps: shot.lamps, air: shot.air, room: shot.builds.some(({name}) => name === 'ceiling')});
 	const shades = [...actors.values()].map((actor) => {
 		const under = softShadow(4.2 * STUD * actor.scale, SHADE);
 		scene.add(under);
@@ -305,7 +305,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	};
 	const effects = buildEffects(shot.effects, spotOf, (who) => actors.get(who)!.figure);
 	scene.add(effects.group);
-	const finish = buildFinish(renderer, scene, camera, around.exposure);
+	const finish = buildFinish(renderer, scene, camera, around.exposure, around.air, centre);
 	const face = new PointLight(FACE_LIGHT[shot.time]?.[0] ?? '#fff1de', FACE_LIGHT[shot.time]?.[1] ?? 3, 7, 1.6);
 	scene.add(face);
 	const toLens = new Vector3();
@@ -383,7 +383,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			around.mirror.draw(renderer, scene, camera);
 			for (const object of around.dry) object.visible = true;
 		}
-		finish.draw(Math.round((shot.from + t) * plan.fps) * 0.37, focus, effects.drained(t));
+		finish.draw(Math.round((shot.from + t) * plan.fps) * 0.37, focus, effects.drained(t), shot.from + t);
 	};
 
 	const ray = new Raycaster();

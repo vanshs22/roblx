@@ -366,7 +366,7 @@ const withBlinks = (faces, length, offset, since = 0) => {
 	return out.sort((a, b) => a.t - b.t);
 };
 
-const SHOT = ['place', 'time', 'lamps', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about', 'scene', 'scene_from', 'events', 'warp'];
+const SHOT = ['place', 'time', 'lamps', 'air', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about', 'scene', 'scene_from', 'events', 'warp'];
 const FIGURE = ['who', 'at', 'lift', 'facing', 'moves', 'faces', 'says', 'still', 'rides', 'seat'];
 const BUILD = ['build', 'name', 'at', 'facing', 'height', 'moves', 'faces', 'on', 'says'];
 const WORN_ON = ['head', 'body', 'hips', 'hand_left', 'hand_right', 'arm_left', 'arm_right', 'leg_left', 'leg_right', 'forearm_left', 'forearm_right', 'shin_left', 'shin_right', 'foot_left', 'foot_right'];
@@ -510,7 +510,7 @@ const whatMatters = (things, figures, words, cameraOn, length) => {
 	return out.filter(({from, to}) => from < length && to > 0).map((entry) => ({...entry, from: Math.max(0, entry.from), to: Math.min(length, entry.to)}));
 };
 
-const SCENE = ['place', 'time', 'lamps', 'figures', 'things', 'builds', 'crowds', 'ropes', 'effects', 'sounds', 'events', 'about'];
+const SCENE = ['place', 'time', 'lamps', 'air', 'figures', 'things', 'builds', 'crowds', 'ropes', 'effects', 'sounds', 'events', 'about'];
 const LONG_AGO = -60;
 const STANDS = [...STANCES, 'crouch', 'cower', 'guard', 'arms_crossed', 'hands_on_hips', 'weep', 'lie_down', 'stand', 'fall', 'fall_front', 'cheer', 'dance'];
 
@@ -644,7 +644,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 	const buildsSeen = watched.filter(({who}) => buildNames.includes(who));
 	const heard = words.filter((word) => word.start >= timing.from - 0.1 && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from}));
 	const matters = whatMatters(things, built, heard, watched.filter(({who}) => !names.includes(who)), length);
-	return {shot: {...(raw.warp ? {warp: raw.warp} : {}), name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, clock: raw.scene_from ?? 0, scene: raw.scene, events: raw.events?.map(({at, what}) => ({t: at, what})), things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}).filter((each) => !raw.scene || (each.t ?? each.at ?? 0) >= -0.02), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
+	return {shot: {...(raw.warp ? {warp: raw.warp} : {}), name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, air: raw.air, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, clock: raw.scene_from ?? 0, scene: raw.scene, events: raw.events?.map(({at, what}) => ({t: at, what})), things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}).filter((each) => !raw.scene || (each.t ?? each.at ?? 0) >= -0.02), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
 };
 
 const SIZES = {draft: {size: [540, 960], fps: 30, fine: false}, full: {size: [1080, 1920], fps: 60, fine: true}};

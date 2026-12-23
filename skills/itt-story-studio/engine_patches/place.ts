@@ -1,9 +1,9 @@
-import {AmbientLight, CanvasTexture, Color, DirectionalLight, Fog, Mesh, MeshBasicMaterial, type MeshStandardMaterial, type Object3D, PlaneGeometry, type Scene, SRGBColorSpace, Vector3, type WebGLRenderer} from 'three';
+import {AmbientLight, BufferGeometry, DoubleSide, Float32BufferAttribute, CanvasTexture, Color, DirectionalLight, Fog, Mesh, MeshBasicMaterial, type MeshStandardMaterial, type Object3D, PlaneGeometry, type Scene, SRGBColorSpace, Vector3, type WebGLRenderer} from 'three';
 import {photoLight} from './photo';
 import {buildBackdrop, buildScatter, type Spot} from './backdrop';
 import {matte} from './body';
-import {TIMES, type TimeOfDay} from './light';
-import {canvasOf} from './pen';
+import {AIR, type Air, TIMES, type TimeOfDay} from './light';
+import {canvasOf, seeded} from './pen';
 import type {PlacePlan, ThingPlan} from './plan';
 import {buildSky, skyLight} from './sky';
 import {sheet} from './surfaces';
@@ -68,6 +68,31 @@ const addLight = (scene: Scene, colour: string, strength: number, toward: Vector
 	scene.add(light);
 };
 
+/** Leaves that nobody sees: they stand between the sun and the edges of the acting space, so light falls in patches and beams have edges. */
+const leafShade = (toward: Vector3, centre: Vector3) => {
+	const roll = seeded(31);
+	const sun = toward.clone().normalize();
+	const spots: number[] = [];
+	for (const [x, z, wide] of [[-3.4, -3.6, 1.7], [3.3, -4.6, 1.9], [-2.7, 3.2, 1.3], [3.1, 2.6, 1.2], [0.4, -7.2, 1.8], [-4.9, -6, 1.7], [4.9, -7, 1.8], [-3.2, -9, 2]]) {
+		const steps = Array.from({length: 30}, (_, i) => (i / 29) * (2.6 / sun.y));
+		if (steps.some((t) => Math.abs(x + sun.x * t) < 1.9 + wide && z + sun.z * t > -2.4 - wide && z + sun.z * t < 2.2 + wide && t > 0)) continue;   // it would fall on a face
+		for (let i = 0; i < 90; i++) {
+			const a = roll() * 6.283;
+			const r = Math.sqrt(roll()) * wide;
+			const p = new Vector3(centre.x + x + Math.cos(a) * r, 0, centre.z + z + Math.sin(a) * r).addScaledVector(sun, 9 + roll() * 1.5);
+			const corner = () => [p.x + (roll() - 0.5) * 0.5, p.y + (roll() - 0.5) * 0.5, p.z + (roll() - 0.5) * 0.5];
+			spots.push(...corner(), ...corner(), ...corner());
+		}
+	}
+	const geometry = new BufferGeometry();
+	geometry.setAttribute('position', new Float32BufferAttribute(spots, 3));
+	geometry.computeVertexNormals();
+	const leaves = new Mesh(geometry, new MeshBasicMaterial({colorWrite: false, depthWrite: false, side: DoubleSide}));
+	leaves.castShadow = true;
+	leaves.userData.flat = true;
+	return leaves;
+};
+
 const LOW_SUN = {back: 0, right: -90, front: 180, left: 90};
 
 const sunsetOver = (time: TimeOfDay, side: PlacePlan['sunset_over']): TimeOfDay => {
@@ -75,13 +100,14 @@ const sunsetOver = (time: TimeOfDay, side: PlacePlan['sunset_over']): TimeOfDay 
 	return {...time, sky: {...time.sky, sun: [sun.x, sun.y, sun.z]}};
 };
 
-const lightOutdoors = (renderer: WebGLRenderer, scene: Scene, time: TimeOfDay, centre: Vector3, fine: boolean) => {
+const lightOutdoors = (renderer: WebGLRenderer, scene: Scene, time: TimeOfDay, centre: Vector3, fine: boolean, leafy: boolean) => {
 	scene.add(buildSky(renderer, time.sky));
-	scene.environment = photoLight(renderer, time.sky.stars ? 'night' : time.sky.sun[1] < 0.35 ? 'low' : 'day', [time.sky.zenith, time.sky.horizon, time.sky.haze, time.sky.ground, time.sky.ground]) ?? skyLight(renderer, time.sky);
+	scene.environment = photoLight(renderer, time.sky.stars ? 'night' : time.sky.sun[1] < 0.35 ? 'low' : 'day', [time.sky.zenith, time.sky.zenith, time.sky.zenith, time.sky.horizon, time.sky.haze, time.sky.ground]) ?? skyLight(renderer, time.sky);
 	scene.environmentIntensity = time.fill * (time.sky.stars && !time.lamps ? 1.45 : 1);
 	scene.fog = new Fog(time.fog.colour, time.fog.near, time.fog.far);
 	const sun = new Vector3(...time.sky.sun);
 	castSun(scene, time.sun.colour, time.sun.strength, sun.clone().setY(Math.max(sun.y, 0.2)), centre, 22, fine ? 4096 : 2048);
+	if (!time.sky.stars && leafy) scene.add(leafShade(sun.clone().setY(Math.max(sun.y, 0.2)), centre));
 	addLight(scene, time.rim.colour, time.rim.strength, new Vector3(-sun.x, 0.6, sun.z < 0 ? 1 : -sun.z * 0.6));
 	if (time.lamps > 1.2) addLight(scene, '#ffc489', 1.5, new Vector3(-0.75, 0.35, 1));
 	return {lamps: time.lamps, exposure: time.exposure};
@@ -101,17 +127,17 @@ export const lampsAt = (plan: PlacePlan, time: string, lamps?: number) => lamps 
 
 const UNLIT = 0.62;   // lamps off: moonlight, a dark room, and a strong blue edge on people
 
-export type Surroundings = {mirror: Mirror | null; dry: Object3D[]; lamps: number; exposure: number};
+export type Surroundings = {air: Air; mirror: Mirror | null; dry: Object3D[]; lamps: number; exposure: number};
 
 const FAR = 2400;
 
-export const buildPlace = (renderer: WebGLRenderer, scene: Scene, plan: PlacePlan, time: string, centre: Vector3, avoid: Spot[], size: {lamps?: number; width: number; height: number; fine: boolean}): Surroundings => {
+export const buildPlace = (renderer: WebGLRenderer, scene: Scene, plan: PlacePlan, time: string, centre: Vector3, avoid: Spot[], size: {lamps?: number; air?: number; room?: boolean; width: number; height: number; fine: boolean}): Surroundings => {
 	const lamps = lampsAt(plan, time, size.lamps);
 	const room = ROOMS[ROOM_TIMES[time]];
 	const out = plan.indoors && !lamps && room.lamps > 1;
 	const light = plan.indoors
 		? lightIndoors(renderer, scene, {...room, lamps, ...(out ? {key: '#c6d0ff', strength: room.strength * UNLIT, fill: room.fill * 0.42, beamStrength: room.beamStrength * 2.2, exposure: 1.05} : {})}, centre, size.fine)
-		: lightOutdoors(renderer, scene, {...(time === 'sunset' ? sunsetOver(TIMES.sunset, plan.sunset_over) : TIMES[time]), lamps}, centre, size.fine);
+		: lightOutdoors(renderer, scene, {...(time === 'sunset' ? sunsetOver(TIMES.sunset, plan.sunset_over) : TIMES[time]), lamps}, centre, size.fine, !size.room && time !== 'overcast');
 	const farGround = plan.far && !plan.indoors ? [plan.far.surface === 'sea' ? {surface: 'sand', colour: plan.far.colour, size: [FAR, FAR] as [number, number], at: [0, 0] as [number, number], lift: -0.05, wet: 1, shore: -FAR} : {surface: plan.far.surface, colour: plan.far.colour, size: [FAR, FAR] as [number, number], at: [0, 0] as [number, number], lift: -0.05, wet: 0}] : [];
 	const grounds = [...plan.ground, ...farGround];
 	const isWet = (ground: PlacePlan['ground'][number]) => ground.wet > 0 || ground.shore !== undefined;
@@ -139,5 +165,8 @@ export const buildPlace = (renderer: WebGLRenderer, scene: Scene, plan: PlacePla
 	for (const backdrop of plan.backdrop) scene.add(buildBackdrop(backdrop));
 	plan.things.forEach((thing, i) => scene.add(makeThing(thing, light.lamps, i + 1, size.lamps === 0)));
 	for (const scatter of plan.scatter) scene.add(buildScatter(scatter, avoid));
-	return {mirror, dry, ...light};
+	const thick = size.air ?? 1;
+	const kind = plan.indoors || size.room ? AIR[lamps ? 'room' : 'dark_room'] : AIR[time];
+	const air = {...kind, mist: kind.mist * thick, beams: kind.beams * Math.sqrt(thick), dust: Math.round(kind.dust * Math.min(2, thick))};
+	return {mirror, dry, air, ...light};
 };

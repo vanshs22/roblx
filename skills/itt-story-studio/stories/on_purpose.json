@@ -307,11 +307,11 @@
        ],
        "turn": -90,
        "do": [
-        "back_off 0.9,0.9 @picked"
+        "arms_crossed @picked"
        ],
        "feel": [
-        "worried",
-        "scared @picked"
+        "flat",
+        "annoyed @picked"
        ]
       },
       "p4": {
@@ -362,11 +362,11 @@
      ],
      "turn": -70,
      "do": [
-      "cower"
+      "arms_crossed",
+      "shake_head @again"
      ],
      "feel": [
-      "scared",
-      "surprised @not"
+      "annoyed"
      ]
     },
     "p2": {
@@ -411,12 +411,10 @@
      ],
      "turn": -90,
      "do": [
-      "cower",
-      "stand @stops+0.6"
+      "arms_crossed"
      ],
      "feel": [
-      "terrified",
-      "happy @stops+0.6"
+      "annoyed"
      ]
     }
    },
