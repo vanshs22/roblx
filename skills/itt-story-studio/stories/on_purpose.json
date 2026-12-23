@@ -661,18 +661,6 @@
       "smile",
       "smug @one"
      ]
-    },
-    "kai": {
-     "at": [
-      1.0,
-      2.5
-     ],
-     "turn": -25,
-     "do": [
-      "look 0,2.6,1",
-      "shrug @one"
-     ],
-     "feel": "embarrassed"
     }
    },
    "builds": [
