@@ -14,7 +14,8 @@ const {plan} = resolveShort(resolve(folder), {quality: rest.includes('--full') ?
 for (const pair of rest.filter((each, i) => rest[i - 1] === '--set')) plan[pair.split('=')[0]] = JSON.parse(pair.split('=')[1]);
 const shot = plan.shots.find(({name}) => name === option('--shot', plan.shots[0].name));
 const code = need('esbuild').buildSync({stdin: {contents: `
-	import {buildRenderer} from './pipeline'; import {buildStage} from './stage'; import {addFaces} from './faces';
+	import {buildRenderer} from './pipeline'; import {buildStage} from './stage'; import {addFaces} from './faces'; import {photosReady} from './photo';
+	window.ready = photosReady.then(() => true);
 	window.start = (plan, shot) => {
 		addFaces(plan.faces);
 		const canvas = document.createElement('canvas');
@@ -42,6 +43,7 @@ const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swi
 const page = await browser.newPage();
 page.on('pageerror', (error) => console.error(String(error)));
 await page.addScriptTag({content: code});
+await page.evaluate(() => window.ready);
 const {built, gpu} = await page.evaluate(([p, s]) => window.start(p, s), [plan, shot]);
 const n = Number(option('--frames', 3));
 const all = [];

@@ -14,7 +14,7 @@ save('builds', 'lockers', {'about': 'eight school lockers, 6 m, back to the wall
     p('top', [6, .14, .4], [0, 2.02, 0], trim), p('foot', [6, .1, .4], [0, .05, 0], trim)]})
 W, H = 20, 3.3
 save('builds', 'school_hall', {'about': 'a long school corridor, lockers on both sides, doors at both ends; it throws no shadow, or the sun would never get in', 'parts': [
-    p('floor', [W, .1, 8.6], [0, -.03, 2.4], '#cfc6b2', look='stone'), *[p(f'line{i}', [W, .012, .1], [0, .028, z], '#3f8f8a') for i, z in enumerate((-.9, 5.4))],
+    p('floor', [W, .1, 8.6], [0, -.03, 2.4], '#cfc6b2', look='tiles'), *[p(f'line{i}', [W, .012, .1], [0, .028, z], '#3f8f8a') for i, z in enumerate((-.9, 5.4))],
     *[p(f'tile{i}', [.95, .012, .95], [-9 + (i % 10) * 2, .026, [.2, 1.8][i // 10]], '#b9d0c4') for i in range(3, 17)],
     p('back', [W, H, .2], [0, H / 2, -1.7], wall), p('front', [W, H, .2], [0, H / 2, 6.7], wall), p('step', [W, .1, .5], [0, .05, -1.45], trim), p('step2', [W, .1, .5], [0, .05, 6.45], trim),
     p('board', [1.7, 1.15, .06], [3.2, 1.55, -1.56], '#c98f54', look='cloth'), p('frame', [1.86, 1.3, .04], [3.2, 1.55, -1.585], '#7a4f2c', look='wood'),
@@ -34,6 +34,9 @@ def holed(x, colour, n):   # a wall across the corridor with the hole a flying b
     bits = [p(f'b{n}_{i}', [s, s * .7, s * 1.1], [x + dx, s * .3, c + dz], d if i % 2 else colour, look='stone', turn=[10 * i, 25 * i, 0]) for i, (dx, dz, s) in enumerate([(.5, -.9, .3), (.8, .6, .22), (-.4, .9, .25), (1.1, -.2, .16), (.3, 1.4, .2), (.9, -1.5, .24), (1.4, .8, .14)])]
     return [*row(0, 0, .95, .5), *row(1, .95, 1.7, 1.02), *row(2, 1.7, 2.35, .42), p(f'w{n}_top', [.28, H - 2.35, 8.2], [x, (H + 2.35) / 2, 2.5], colour, look='stone'), *[p(f'e{n}_{i}', [.3, .16, .16], [x, y, c + z], d, look='stone', turn=[35 * i, 0, 0]) for i, (y, z) in enumerate([(.95, .55), (.95, -.55), (1.7, 1.0), (1.7, -1.0), (2.3, .45), (2.3, -.42), (1.3, 1.05), (.4, -.52)])], *bits]
 save('builds', 'three_walls', {'about': 'three walls in a row, each with the hole of somebody who flew through them. Stand at x 0, look along +x', 'parts': [*holed(2.2, '#d9785f', 1), *holed(4.3, '#7fa8c9', 2), *holed(6.4, '#e2c069', 3)]})
+
+save('builds', 'low_wall', {'about': 'a low brick wall with a stone cap, 3 m; put it behind the people: it gives every picture a middle layer', 'parts': [
+    p('wall', [3, .55, .3], [0, .275, 0], '#a8503c', look='brick'), p('cap', [3.1, .1, .42], [0, .6, 0], '#d8cfbd', look='stone'), *[p(f'post{s}', [.46, .82, .46], [s * 1.5, .41, 0], '#a8503c', look='brick') for s in (1, -1)], *[p(f'top{s}', [.58, .1, .58], [s * 1.5, .87, 0], '#d8cfbd', look='stone') for s in (1, -1)]]})
 
 save('builds', 'gym', {'about': 'a school gym; the back wall has a ragged hole as big as a house, daylight behind it', 'ground': False, 'parts': [
     p('floor', [14, .1, 10], [0, -.03, 0], '#d79a55', look='wood'), p('ring', [3.4, .012, 3.4], [0, .03, 1], '#b5402f', shape='cylinder'), p('ring_in', [3.2, .014, 3.2], [0, .032, 1], '#d79a55', shape='cylinder'), p('line', [14, .013, .1], [0, .031, 1], '#ffffff'),

@@ -1,0 +1,95 @@
+{
+ "about": "a low brick wall with a stone cap, 3 m; put it behind the people: it gives every picture a middle layer",
+ "parts": [
+  {
+   "name": "wall",
+   "size": [
+    3,
+    0.55,
+    0.3
+   ],
+   "at": [
+    0,
+    0.275,
+    0
+   ],
+   "colour": "#a8503c",
+   "look": "brick"
+  },
+  {
+   "name": "cap",
+   "size": [
+    3.1,
+    0.1,
+    0.42
+   ],
+   "at": [
+    0,
+    0.6,
+    0
+   ],
+   "colour": "#d8cfbd",
+   "look": "stone"
+  },
+  {
+   "name": "post1",
+   "size": [
+    0.46,
+    0.82,
+    0.46
+   ],
+   "at": [
+    1.5,
+    0.41,
+    0
+   ],
+   "colour": "#a8503c",
+   "look": "brick"
+  },
+  {
+   "name": "post-1",
+   "size": [
+    0.46,
+    0.82,
+    0.46
+   ],
+   "at": [
+    -1.5,
+    0.41,
+    0
+   ],
+   "colour": "#a8503c",
+   "look": "brick"
+  },
+  {
+   "name": "top1",
+   "size": [
+    0.58,
+    0.1,
+    0.58
+   ],
+   "at": [
+    1.5,
+    0.87,
+    0
+   ],
+   "colour": "#d8cfbd",
+   "look": "stone"
+  },
+  {
+   "name": "top-1",
+   "size": [
+    0.58,
+    0.1,
+    0.58
+   ],
+   "at": [
+    -1.5,
+    0.87,
+    0
+   ],
+   "colour": "#d8cfbd",
+   "look": "stone"
+  }
+ ]
+}

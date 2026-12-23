@@ -1,4 +1,5 @@
 import {AmbientLight, CanvasTexture, Color, DirectionalLight, Fog, Mesh, MeshBasicMaterial, type MeshStandardMaterial, type Object3D, PlaneGeometry, type Scene, SRGBColorSpace, Vector3, type WebGLRenderer} from 'three';
+import {photoLight} from './photo';
 import {buildBackdrop, buildScatter, type Spot} from './backdrop';
 import {matte} from './body';
 import {TIMES, type TimeOfDay} from './light';
@@ -76,7 +77,7 @@ const sunsetOver = (time: TimeOfDay, side: PlacePlan['sunset_over']): TimeOfDay 
 
 const lightOutdoors = (renderer: WebGLRenderer, scene: Scene, time: TimeOfDay, centre: Vector3, fine: boolean) => {
 	scene.add(buildSky(renderer, time.sky));
-	scene.environment = skyLight(renderer, time.sky);
+	scene.environment = photoLight(renderer, time.sky.stars ? 'night' : time.sky.sun[1] < 0.35 ? 'low' : 'day', [time.sky.zenith, time.sky.horizon, time.sky.haze, time.sky.ground, time.sky.ground]) ?? skyLight(renderer, time.sky);
 	scene.environmentIntensity = time.fill * (time.sky.stars && !time.lamps ? 1.45 : 1);
 	scene.fog = new Fog(time.fog.colour, time.fog.near, time.fog.far);
 	const sun = new Vector3(...time.sky.sun);

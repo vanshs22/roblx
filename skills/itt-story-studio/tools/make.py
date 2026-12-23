@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One story file in, one film out. Every check on the way, in the right order.
   make.py --doctor                       what is missing on this machine and how to get it
-  make.py stories/<n>.json --stills      check the story, voices, timing, motion; one sheet with every picture and its words. Show it to the user
-  make.py stories/<n>.json --video       after the user's yes: render, sound, edit, quality check, comparison with real videos (about 8 minutes for 25 s; run it detached)
+  make.py stories/<n>.json --stills      the crew (tools/crew.py) has signed the paper; check the story, voices, timing, motion; one sheet with every picture and its words. Show it to the user
+  make.py stories/<n>.json --video       after the user's yes and all eight signatures: render, sound, edit, quality check, comparison with real videos (about 8 minutes for 25 s; run it detached)
   make.py stories/<n>.json --video --hd  1080x1920, about 2 minutes for a second of film
 Where things are: --engine --voices --earshot --out, or the variables ITT_ENGINE ITT_VOICES ITT_EARSHOT ITT_OUT. selftest: --selftest"""
 import argparse, json, os, pathlib, shutil, subprocess, sys, time
@@ -17,6 +17,9 @@ def patch(engine):
     """The engine as this skill needs it. Copies only what differs."""
     new = [f for f in sorted(PATCHES.iterdir()) if f.is_file() and (not target(engine, f.name).exists() or target(engine, f.name).read_bytes() != f.read_bytes())]
     for f in new: shutil.copy(f, target(engine, f.name))
+    photos = engine / 'render/src/photo-data.ts'; old = photos.exists() and photos.stat().st_mtime >= (T / 'polyhaven.py').stat().st_mtime
+    if not old and subprocess.run([sys.executable, str(T / 'polyhaven.py'), str(engine)]).returncode and not photos.exists():
+        say('NOTE no photos from polyhaven.com (no network?): surfaces are painted by hand, scanned things are plain shapes'); photos.write_text('type Any = Record<string, any>;\nexport const PHOTOS: Any = {};\nexport const LIGHTS: Any = {};\nexport const MODELS: Any = {};\n')
     return [f.name for f in new]
 
 def doctor(o):
@@ -49,11 +52,12 @@ def main():
         return r.returncode
     py = sys.executable; new = patch(E); say(f'engine: {len(new)} files brought up to date' if new else 'engine: up to date')
     same = (P / 'story.json').exists() and (P / 'story.json').read_bytes() == pathlib.Path(o.story).read_bytes() and (P / 'short.json').exists()
+    run('crew', py, T / 'crew.py', o.story, '--gate', 'paper' if o.stills else 'stills')
     if o.stills or not same: run('story', py, T / 'tell.py', o.story, E, '--voices', o.voices)
     if o.stills:
         run('motion (SLIDE, THROUGH, WHIRL and INSIDE are worth a fix; the rest is often on purpose)', 'node', T / 'motion.mjs', E, P, stop=(1, 2))
         run('stills', py, T / 'look.py', E, n, out / f'{n}_check.jpg', stop=()); run('sheet', py, T / 'look.py', E, n, out / f'{n}_sheet.jpg', '--words')
-        say(f'LOOK at {out / (n + "_check.jpg")} (start and end of every picture). Show the user {out / (n + "_sheet.jpg")} and wait for a yes.'); return 0
+        say(f'LOOK at {out / (n + "_check.jpg")} (start and end of every picture). Then editor, analyst and critic: python3 tools/crew.py {o.story}. When all have signed, show the user {out / (n + "_sheet.jpg")} and wait for a yes.'); return 0
     film = out / f'{n}.{o.name}.mp4'
     run('render', py, '-I', T / 'gate.py', E / 'render', P, o.name, '--full' if o.hd else '--draft', *(['--final'] if o.hd else []), stop=(2,))
     run('sound', py, T / 'soundtrack.py', E, P, out / f'{n}.wav', '--earshot', o.earshot, '--cache', out / 'takes'); run('edit', py, '-I', T / 'finish.py', P, o.name, film, '--sound', out / f'{n}.wav')

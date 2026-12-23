@@ -1,0 +1,306 @@
+{
+ "_about": "The film crew. One model plays them one after another, each with only its own job in mind; tools/crew.py hands out the briefs, checks the answers against the story file and keeps the signatures. owns = the fields whose change takes the signature away. An answer is text, or a list (n = how many; \"lines\" = one for each line of the story). words = the least number of words. in_story: these words must stand in the story file. not_in_story: must be gone from it. starts: it begins with one of these.",
+ "roles": {
+  "writer": {
+   "job": "Makes somebody care in three seconds and need the next sentence until the last one. Thinks in wants, obstacles and turns, never in facts.",
+   "when": "paper",
+   "owns": [
+    "say",
+    "twist",
+    "insult",
+    "trap",
+    "rule",
+    "odd",
+    "secret",
+    "price",
+    "joke",
+    "sign",
+    "law",
+    "lie"
+   ],
+   "asks": {
+    "pitches": {
+     "ask": "Three really different stories for this topic, one sentence each: who wants what, what stands in the way, what turns round",
+     "n": 3,
+     "words": 14
+    },
+    "picked": {
+     "ask": "Which one, and what a stranger would tell a friend about it",
+     "words": 12
+    },
+    "hooks": {
+     "ask": "Five openings that work in different ways (in the middle of the action, impossible fact, unfair insult, countdown, odd object, broken rule, secret, wrong reaction): the first words and what is seen",
+     "n": 5,
+     "words": 8
+    },
+    "opening": {
+     "ask": "The one you took, exactly as it stands in the story",
+     "words": 3,
+     "in_story": true
+    },
+    "want": {
+     "ask": "What the hero wants in this minute, and what they lose if they fail",
+     "words": 10
+    },
+    "links": {
+     "ask": "For every line after the first: how it follows from the line before. \"but\" = something gets in the way, \"so\" = because of it. \"And then\" is not a story: rewrite that line",
+     "n": "lines-1",
+     "words": 5,
+     "starts": [
+      "but",
+      "so"
+     ]
+    },
+    "wrong_belief": {
+     "ask": "What the viewer believes until the turn, and which earlier line makes them believe it",
+     "words": 12
+    },
+    "cut": {
+     "ask": "One sentence or phrase you threw out because it explained something the picture shows",
+     "words": 2,
+     "not_in_story": true
+    }
+   }
+  },
+  "producer": {
+   "job": "Guards the promise and the means: one clear idea, a picture nobody has seen, only things we can really show.",
+   "when": "paper",
+   "owns": [
+    "form",
+    "genre",
+    "title",
+    "in"
+   ],
+   "asks": {
+    "promise": {
+     "ask": "What the first three seconds promise, and in which line it is paid back bigger than expected",
+     "words": 12
+    },
+    "only_here": {
+     "ask": "The one picture of this video that no other video has",
+     "words": 8
+    },
+    "audience": {
+     "ask": "Who sends it to whom, and with which words",
+     "words": 8
+    },
+    "risk": {
+     "ask": "The thing most likely to look cheap or wrong here, and how the story goes round it",
+     "words": 12
+    },
+    "places": {
+     "ask": "For every place: why the story needs it there and what stands behind the people",
+     "n": "places",
+     "words": 6
+    }
+   }
+  },
+  "director": {
+   "job": "Decides what is seen, from where and why, so that it can be understood with the sound off.",
+   "when": "paper",
+   "owns": [
+    "see",
+    "angles",
+    "in",
+    "lamps",
+    "at",
+    "turn"
+   ],
+   "asks": {
+    "silent": {
+     "ask": "For every line: what somebody without sound understands from its pictures",
+     "n": "lines",
+     "words": 6
+    },
+    "camera": {
+     "ask": "For every line: why the camera stands there. Near is for a feeling, wide for a situation, low for power, high for somebody small",
+     "n": "lines",
+     "words": 5
+    },
+    "biggest": {
+     "ask": "The biggest picture, in which line, and what is kept small before it so that it feels big",
+     "words": 12
+    },
+    "first_picture": {
+     "ask": "What moves in the first half second and where the eye goes",
+     "words": 8
+    },
+    "last_picture": {
+     "ask": "How the last picture answers the first one",
+     "words": 8
+    }
+   }
+  },
+  "animator": {
+   "job": "Gives everybody weight and thought: a wind-up, a contact, a follow-through; and nobody stands like a post.",
+   "when": "paper",
+   "owns": [
+    "do",
+    "action",
+    "feel",
+    "who",
+    "fx",
+    "things",
+    "crowds"
+   ],
+   "asks": {
+    "deeds": {
+     "ask": "The three most important movements: wind-up, contact, what follows, and how long each lasts",
+     "n": 3,
+     "words": 12
+    },
+    "reactions": {
+     "ask": "For every line: who reacts to what, with the face and with the body",
+     "n": "lines",
+     "words": 5
+    },
+    "contrast": {
+     "ask": "Where everything stands still so that the next movement hits",
+     "words": 8
+    },
+    "alive": {
+     "ask": "What moves in the background",
+     "words": 5
+    }
+   }
+  },
+  "sound": {
+   "job": "Makes it felt with the eyes closed: the place, the touch, the silence.",
+   "when": "paper",
+   "owns": [
+    "sounds",
+    "narrator",
+    "music",
+    "hold",
+    "rest",
+    "quote",
+    "sound"
+   ],
+   "asks": {
+    "silence": {
+     "ask": "Where music and air stop, and for which contact or word",
+     "words": 8
+    },
+    "layers": {
+     "ask": "The three moments that need more than one sound: the low body, the hard contact, the small detail after it",
+     "n": 3,
+     "words": 8
+    },
+    "voice": {
+     "ask": "Which line is said quieter, slower or faster than the others, and why",
+     "words": 8
+    }
+   }
+  },
+  "editor": {
+   "job": "Looks at the drawn pictures and takes away. Every cut has a reason, no picture outstays its welcome.",
+   "when": "stills",
+   "owns": [
+    "say",
+    "see",
+    "angles",
+    "rest",
+    "hold",
+    "on"
+   ],
+   "look": "the sheet with every picture",
+   "asks": {
+    "order": {
+     "ask": "Read the pictures without the words, left to right: tell what happens. Where it was not clear, it is now changed",
+     "words": 30
+    },
+    "longest": {
+     "ask": "The longest picture: why it may last, or what now happens in it",
+     "words": 8
+    },
+    "rhythm": {
+     "ask": "Where cuts are quick, where slow, and which line is the breath before the climax",
+     "words": 12
+    },
+    "loop": {
+     "ask": "How the end leads back into the first picture, so that it is watched twice",
+     "words": 6
+    }
+   }
+  },
+  "analyst": {
+   "job": "Is ten strangers with a thumb. Counts, does not hope. Reads the numbers above and the sheet.",
+   "when": "stills",
+   "owns": [
+    "say",
+    "see",
+    "angles",
+    "action"
+   ],
+   "look": "the sheet, and the answer of tools/panel.py if a fresh helper was asked",
+   "asks": {
+    "leave": {
+     "ask": "The three moments where most people would leave (second or line), and the reason in their own words",
+     "n": 3,
+     "words": 10
+    },
+    "fixes": {
+     "ask": "What was changed for each of the three: the words or cameras as they now stand in the story",
+     "n": 3,
+     "words": 2,
+     "in_story": true
+    },
+    "numbers": {
+     "ask": "Which number above is the furthest from the real videos, and what it means for this film",
+     "words": 10
+    }
+   }
+  },
+  "critic": {
+   "job": "Has seen a thousand of these and is hard to please. Did not write a word of it. Finds what everybody was too kind to say.",
+   "when": "stills",
+   "owns": [
+    "say",
+    "see",
+    "angles",
+    "action",
+    "who",
+    "do",
+    "feel",
+    "in",
+    "things"
+   ],
+   "look": "the sheet, picture by picture, at full size where something looks odd",
+   "asks": {
+    "weakest": {
+     "ask": "The three weakest pictures or lines, each with its fault. \"Nothing\" is not an answer",
+     "n": 3,
+     "words": 8
+    },
+    "was": {
+     "ask": "For at least two of them: the words, camera or action that were there before. They must be gone",
+     "n": 2,
+     "words": 1,
+     "not_in_story": true
+    },
+    "now": {
+     "ask": "What stands there now",
+     "n": 2,
+     "words": 1,
+     "in_story": true
+    },
+    "scores": {
+     "ask": "Marks from 1 to 10 for hook, story, pictures, movement, places, ending. Below 7 goes back to the one who owns it",
+     "marks": [
+      "hook",
+      "story",
+      "pictures",
+      "movement",
+      "places",
+      "ending"
+     ],
+     "least": 7
+    },
+    "envy": {
+     "ask": "What a good channel would still do better. Be exact",
+     "words": 12
+    }
+   }
+  }
+ }
+}

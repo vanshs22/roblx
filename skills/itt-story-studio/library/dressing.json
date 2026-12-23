@@ -1,0 +1,648 @@
+{
+ "_note": "Scanned things from Poly Haven and low walls that stand in every scene of a place, so every picture has a front, a middle and a back. A picture is only about 3 m wide at the people and 5 m wide 6 m behind them: what stands farther out is never seen. Keep x -1.8..1.8, z -2.4..4 free for the acting.",
+ "schoolyard": {
+  "builds": [
+   {
+    "build": "low_wall",
+    "name": "low0",
+    "at": [
+     -9.4,
+     -6.2
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low1",
+    "at": [
+     -6.2,
+     -6.2
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low2",
+    "at": [
+     -3.0,
+     -6.2
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low3",
+    "at": [
+     3.0,
+     -6.2
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low4",
+    "at": [
+     6.2,
+     -6.2
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low5",
+    "at": [
+     9.4,
+     -6.2
+    ],
+    "facing": 0
+   }
+  ],
+  "things": [
+   {
+    "thing": "fern",
+    "at": [
+     -8.6,
+     -6.75
+    ],
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -6.9,
+     -6.75
+    ],
+    "turn": 50,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -5.3,
+     -6.75
+    ],
+    "turn": 100,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -3.6,
+     -6.75
+    ],
+    "turn": 150,
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -2.4,
+     -6.75
+    ],
+    "turn": 200,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     2.5,
+     -6.75
+    ],
+    "turn": 250,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     3.7,
+     -6.75
+    ],
+    "turn": 300,
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     5.2,
+     -6.75
+    ],
+    "turn": 350,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     6.8,
+     -6.75
+    ],
+    "turn": 400,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     8.5,
+     -6.75
+    ],
+    "turn": 450,
+    "scale": 1.5
+   },
+   {
+    "thing": "hydrant",
+    "at": [
+     -2.0,
+     -5.2
+    ]
+   },
+   {
+    "thing": "trash_can",
+    "at": [
+     2.1,
+     -5.5
+    ]
+   },
+   {
+    "thing": "utility_box",
+    "at": [
+     -4.5,
+     -7.6
+    ]
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     -1.7,
+     -10
+    ],
+    "scale": 1.8
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     1.7,
+     -10
+    ],
+    "turn": 40,
+    "scale": 1.8
+   },
+   {
+    "thing": "tyre",
+    "at": [
+     4.3,
+     -4.9
+    ],
+    "turn": 30
+   },
+   {
+    "thing": "boulder",
+    "at": [
+     -4.6,
+     -4.9
+    ],
+    "turn": 20
+   },
+   {
+    "thing": "boulder",
+    "at": [
+     6.4,
+     3.2
+    ],
+    "turn": 120
+   }
+  ]
+ },
+ "school_front": {
+  "builds": [
+   {
+    "build": "low_wall",
+    "name": "low0",
+    "at": [
+     -9.2,
+     -5.6
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low1",
+    "at": [
+     -6.0,
+     -5.6
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low2",
+    "at": [
+     -2.8,
+     -5.6
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low3",
+    "at": [
+     2.8,
+     -5.6
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low4",
+    "at": [
+     6.0,
+     -5.6
+    ],
+    "facing": 0
+   },
+   {
+    "build": "low_wall",
+    "name": "low5",
+    "at": [
+     9.2,
+     -5.6
+    ],
+    "facing": 0
+   }
+  ],
+  "things": [
+   {
+    "thing": "fern",
+    "at": [
+     -8.4,
+     -6.15
+    ],
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -6.7,
+     -6.15
+    ],
+    "turn": 50,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -5.1,
+     -6.15
+    ],
+    "turn": 100,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -3.4,
+     -6.15
+    ],
+    "turn": 150,
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     -2.2,
+     -6.15
+    ],
+    "turn": 200,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     2.3,
+     -6.15
+    ],
+    "turn": 250,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     3.5,
+     -6.15
+    ],
+    "turn": 300,
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     5.0,
+     -6.15
+    ],
+    "turn": 350,
+    "scale": 1.75
+   },
+   {
+    "thing": "fern",
+    "at": [
+     6.6,
+     -6.15
+    ],
+    "turn": 400,
+    "scale": 2.0
+   },
+   {
+    "thing": "fern",
+    "at": [
+     8.3,
+     -6.15
+    ],
+    "turn": 450,
+    "scale": 1.5
+   },
+   {
+    "thing": "hydrant",
+    "at": [
+     -1.9,
+     -2.9
+    ]
+   },
+   {
+    "thing": "trash_can",
+    "at": [
+     2.0,
+     -4.7
+    ]
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     -1.7,
+     -7.8
+    ],
+    "scale": 1.8
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     1.7,
+     -7.8
+    ],
+    "turn": 40,
+    "scale": 1.8
+   },
+   {
+    "thing": "utility_box",
+    "at": [
+     -6.4,
+     -4.7
+    ]
+   }
+  ],
+  "scatter": [
+   {
+    "kind": "leaves",
+    "count": 220,
+    "area": [
+     -9,
+     -5,
+     9,
+     6
+    ]
+   },
+   {
+    "kind": "tufts",
+    "count": 900,
+    "area": [
+     -16,
+     -9,
+     -3,
+     -5
+    ]
+   },
+   {
+    "kind": "tufts",
+    "count": 900,
+    "area": [
+     3,
+     -9,
+     16,
+     -5
+    ]
+   }
+  ]
+ },
+ "high_street": {
+  "things": [
+   {
+    "thing": "hydrant",
+    "at": [
+     -1.9,
+     -2.5
+    ]
+   },
+   {
+    "thing": "trash_can",
+    "at": [
+     1.9,
+     -3.3
+    ]
+   },
+   {
+    "thing": "utility_box",
+    "at": [
+     -4.2,
+     -3.2
+    ]
+   },
+   {
+    "thing": "carton",
+    "at": [
+     2.5,
+     -3.2
+    ],
+    "turn": 20
+   },
+   {
+    "thing": "carton",
+    "at": [
+     2.7,
+     -2.7
+    ],
+    "turn": 70
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     -1.2,
+     -3.7
+    ],
+    "scale": 1.7
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     0.9,
+     -3.7
+    ],
+    "turn": 50,
+    "scale": 1.7
+   }
+  ]
+ },
+ "school_hall": {
+  "things": [
+   {
+    "thing": "pot_plant",
+    "at": [
+     2.35,
+     -1.2
+    ],
+    "scale": 1.8
+   },
+   {
+    "thing": "trash_can",
+    "at": [
+     4.1,
+     -1.1
+    ]
+   },
+   {
+    "thing": "floor_sign",
+    "at": [
+     -3.9,
+     -1.0
+    ],
+    "turn": 30
+   },
+   {
+    "thing": "carton",
+    "at": [
+     4.8,
+     -1.1
+    ],
+    "turn": 15
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     -9.4,
+     -1.1
+    ],
+    "scale": 1.8
+   }
+  ]
+ },
+ "lane": {
+  "things": [
+   {
+    "thing": "fern",
+    "at": [
+     -4.3,
+     2.4
+    ],
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     4.4,
+     -1.2
+    ],
+    "turn": 60,
+    "scale": 1.5
+   },
+   {
+    "thing": "boulder",
+    "at": [
+     4.6,
+     2.6
+    ],
+    "turn": 40
+   },
+   {
+    "thing": "wood_box",
+    "at": [
+     -4.1,
+     -1.3
+    ],
+    "turn": 10
+   }
+  ]
+ },
+ "square": {
+  "things": [
+   {
+    "thing": "fern",
+    "at": [
+     -4.3,
+     2.4
+    ],
+    "scale": 1.5
+   },
+   {
+    "thing": "fern",
+    "at": [
+     4.4,
+     -1.2
+    ],
+    "turn": 60,
+    "scale": 1.5
+   },
+   {
+    "thing": "boulder",
+    "at": [
+     4.6,
+     2.6
+    ],
+    "turn": 40
+   },
+   {
+    "thing": "wood_box",
+    "at": [
+     -4.1,
+     -1.3
+    ],
+    "turn": 10
+   }
+  ]
+ },
+ "gym": {
+  "things": [
+   {
+    "thing": "carton",
+    "at": [
+     4.6,
+     -2.6
+    ],
+    "turn": 20
+   }
+  ]
+ },
+ "market": {
+  "things": [
+   {
+    "thing": "wood_box",
+    "at": [
+     -3.6,
+     -2.2
+    ],
+    "turn": 15
+   },
+   {
+    "thing": "fern",
+    "at": [
+     4.2,
+     -0.4
+    ],
+    "scale": 1.4
+   },
+   {
+    "thing": "pot_plant",
+    "at": [
+     3.4,
+     -2.6
+    ],
+    "scale": 1.4
+   }
+  ]
+ }
+}

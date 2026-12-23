@@ -1,0 +1,99 @@
+{
+ "writer": {
+  "pitches": [
+   "A boy wants to eat in peace, but the bully throws his lunch in the bin, until it turns out half of it was packed for the bully",
+   "A girl sells her seat at the lunch table every day, but one day nobody pays, and she learns who had been paying for her",
+   "A new kid eats alone and wants one friend, but the box he guards so carefully is empty, and the bully is the first to notice"
+  ],
+  "picked": "The first: a bully threw a lunch into the bin and it was his own lunch",
+  "hooks": [
+   "Unfair insult: \"Nice lunch box. Did you find it in the trash?\" A huge boy points down at a small one with an orange box",
+   "In the middle: \"That was your lunch, Bruno.\" The bully's arm is in a bin up to the shoulder",
+   "Odd object: \"This box has hit four people.\" A dented orange lunch box on an empty yard",
+   "Wrong reaction: \"He threw my lunch away. So I smiled.\" A small boy grins next to a bin",
+   "Countdown: \"In ten seconds he will beg me for that sandwich.\" The box flies through the air"
+  ],
+  "opening": "Nice lunch box. Did you find it in the trash?",
+  "want": "Kai wants to share his grandpa's lunch; he loses it, and his dignity in front of the whole yard",
+  "links": [
+   "but Kai does not get angry, he only says something odd about two lunches",
+   "but calm makes Bruno look small, so he takes the box",
+   "so now he has to finish the joke he started, in front of everybody",
+   "but the joke turns: half of what he threw away was his",
+   "so the laughing yard has nothing left to laugh about",
+   "so Bruno has to dig for the thing he called trash",
+   "so he guards the box himself from now on"
+  ],
+  "wrong_belief": "We think \"packs two\" is a silly answer of a hungry kid; line 2 says it like a joke, line 5 makes it the point",
+  "cut": "It was my grandpa's",
+  "signed": "5feca7093bad31ab"
+ },
+ "producer": {
+  "promise": "A small boy is insulted and we want to see him win; line 5 pays it back with one calm sentence instead of a punch",
+  "only_here": "The huge bully kneels with his whole arm in the bin while the small one waits",
+  "audience": "A twelve-year-old sends it to a friend: this is so you when I bring snacks",
+  "risk": "Two people talking in front of a school looks cheap; so a thing is grabbed, thrown and dug out, and grandpa's evening porch cuts in between",
+  "places": [
+   "schoolyard: everybody has to see the insult; school, low walls and three laughing kids stand behind them",
+   "porch: the box comes from a warm home; door, flowers and evening light stand behind them",
+   "school front: the next morning, the same way together; school and trees stand behind them"
+  ],
+  "signed": "9f1502e4b77554a5"
+ },
+ "director": {
+  "silent": [
+   "A huge boy points at a small boy's box, others laugh",
+   "The small boy and an old man at home, two of them, one box",
+   "The big one rips the box away, he looms, the others laugh",
+   "He drops it into the bin; the small one just watches",
+   "Evening, the small one points at the bin, the big one's face falls",
+   "The three who laughed stare with open mouths",
+   "The big one kneels, an arm in the bin, disgusted",
+   "Both walk to school, the big one carries the box"
+  ],
+  "camera": [
+   "side shows how much bigger Bruno is, then low for his power",
+   "wide and still, because home is quiet",
+   "side for the grab, low for power, low along the laughing kids",
+   "over Kai's shoulder we stand on his side, then his face on the insult",
+   "over Bruno: for the first time we look past the big one",
+   "low and wide, three small people and much empty yard",
+   "side so that arm and bin are seen, then his face",
+   "side for walking together, then low: he looks proud of it"
+  ],
+  "biggest": "Line 7, Bruno on his knees at the bin; before it only standing people, so kneeling is the big change",
+  "first_picture": "Bruno's arm swings out to the orange box; the eye goes from the red sleeve to the box",
+  "last_picture": "First Bruno points at the box and laughs, at the end he carries it himself",
+  "signed": "52c3aca1ff630b2b"
+ },
+ "animator": {
+  "deeds": [
+   "Snatch: Bruno leans back a moment, the arm shoots out, the box stays with his hand while Kai's hands stay empty in the air",
+   "Throw: he lifts the box to his shoulder, lets go above the bin, the lid shakes, he wipes his hands",
+   "Bin: he bends his knees, the arm sinks in, the shoulder jerks twice while he searches"
+  ],
+  "reactions": [
+   "the three kids laugh with their heads back, Kai looks down",
+   "grandpa waves and is proud, Kai holds the box up",
+   "the yard laughs, Kai looks at his empty hands",
+   "Kai does not move, only his eyes follow",
+   "Bruno's grin falls, then he looks at the bin",
+   "all three stand with open mouths, nobody moves",
+   "Bruno is disgusted, the girl behind him laughs",
+   "Bruno looks at the box and smiles, Kai looks at us"
+  ],
+  "contrast": "Line 6: nobody moves for almost a second, only a crow is heard",
+  "alive": "Leaves on the ground, clouds, the kids behind them",
+  "signed": "3c5274acff097ac9"
+ },
+ "sound": {
+  "silence": "Before line 6 the music stops with the word yours, only wind and a crow are left",
+  "layers": [
+   "The snatch: cloth, the box rattles, a short breath of the kids",
+   "The bin: tin on metal, deep echo inside, the lid clatters after",
+   "The word yours: a deep drum, music gone, then wind"
+  ],
+  "voice": "Line 5 is slower and lower than all others, because he does not need to shout",
+  "signed": "f34e0d011f25b24b"
+ }
+}

@@ -1,5 +1,6 @@
 import {BoxGeometry, Mesh, MeshStandardMaterial, PlaneGeometry, Vector2} from 'three';
 import {tint} from './garments';
+import {photo} from './photo';
 import {canvasOf, fbm, normalTexture, type Pen, seeded, wrap} from './pen';
 
 type Maker = (colour: string) => {paint: (pen: Pen, size: number) => void; height: (u: number, v: number) => number; strength: number; metres: number; roughness: number};
@@ -313,6 +314,11 @@ export const surface = (kind: string, colour = DEFAULT_COLOUR[kind]) => {
 	const key = `${kind} ${colour}`;
 	const known = made.get(key);
 	if (known) return known;
+	const real = photo(kind, colour);
+	if (real) {
+		made.set(key, real);
+		return real;
+	}
 	const maker = MAKERS[kind](colour);
 	const {canvas, pen} = canvasOf(SIZE, SIZE);
 	maker.paint(pen, SIZE);

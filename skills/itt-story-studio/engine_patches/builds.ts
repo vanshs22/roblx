@@ -3,6 +3,7 @@ import {Box3, type BufferGeometry, CylinderGeometry, Euler, ExtrudeGeometry, Gro
 import {rounded, solid} from './body';
 import {FACE_PARTS, type FacePart, type FaceStyle, faceTexture} from './faces';
 import {asTexture, canvasOf, seeded} from './pen';
+import {layFlat, photo} from './photo';
 import type {BuildFace, BuildFile, BuildMove, BuildPart, BuildPlan, BuildSwing, ShotWord, Target, Vec3} from './plan';
 import {EYES} from './wardrobe';
 
@@ -11,7 +12,7 @@ const DEG = Math.PI / 180;
 
 export const PART_SHAPES = ['box', 'ball', 'cylinder', 'cone', 'wedge', 'wheel'];
 export const PART_KINDS = ['body', 'head', 'leg', 'arm', 'wing', 'tail', 'ear', 'jaw', 'wheel', 'segment', 'loose', 'fixed'];
-export const PART_LOOKS = ['plain', 'fur', 'scales', 'metal', 'glass', 'stone', 'wood', 'spots', 'stripes', 'cloth', 'glow'];
+export const PART_LOOKS = ['plain', 'fur', 'scales', 'metal', 'glass', 'stone', 'wood', 'spots', 'stripes', 'cloth', 'glow', 'brick', 'tiles', 'boards', 'roof', 'rock', 'paving'];   // the last six need the photos of tools/polyhaven.py
 export const FACE_SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom', 'out'];
 export const SWING_TIMES = ['always', 'moving', 'standing', 'flying'];
 export const BUILD_MOVES = ['stand', 'walk', 'run', 'crawl', 'drive', 'fly', 'float', 'rise', 'sink', 'jump', 'turn', 'look', 'roar', 'wave'];
@@ -137,7 +138,7 @@ const paintLook = (look: string, colour: string, trim: string, seed: number) => 
 const surfaceOf = (part: BuildPart, seed: number, scale: number): Material => {
 	const canvas = paintLook(part.look, part.colour, part.trim, seed);
 	const across = Math.max(part.size[0], part.size[1], part.size[2]) * scale;
-	const repeat = Math.max(1, Math.round(across / TILE[part.look]));
+	const repeat = Math.max(1, Math.round(across / (TILE[part.look] ?? 1)));
 	const map = asTexture(canvas);
 	map.wrapS = RepeatWrapping;
 	map.wrapT = RepeatWrapping;
@@ -325,7 +326,8 @@ const partsBody = (list: BuildPart[], seed: number, scale: number, faces: Mesh[]
 		const parentJoint = parent ? parent.part.joint : [0, 0, 0];
 		pivot.position.set(part.joint[0] - parentJoint[0], part.joint[1] - parentJoint[1], part.joint[2] - parentJoint[2]);
 		(parent ? parent.pivot : group).add(pivot);
-		const mesh = solid(geometryOf(part), surfaceOf(part, seed * 31 + i * 7, scale));
+		const real = photo(part.look, part.colour);
+		const mesh = real ? solid(layFlat(geometryOf(part), real.metres / scale), real.material) : solid(geometryOf(part), surfaceOf(part, seed * 31 + i * 7, scale));
 		mesh.name = part.name;
 		mesh.position.set(part.at[0] - part.joint[0], part.at[1] - part.joint[1], part.at[2] - part.joint[2]);
 		mesh.rotation.set(part.turn[0] * DEG, part.turn[1] * DEG, part.turn[2] * DEG);

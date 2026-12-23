@@ -150,7 +150,7 @@
   },
   {
    "step": "calm",
-   "say": "\"It was my grandpa's,\" I said.",
+   "say": "\"My grandpa always packs two,\" I said.",
    "quote": "kai",
    "in": "porch golden",
    "who": {
@@ -176,7 +176,7 @@
      "turn": -55,
      "do": [
       "look grandpa",
-      "hold_up lunchbox @grandpa's for 1.4"
+      "hold_up lunchbox @two for 1.2"
      ],
      "feel": [
       "happy"

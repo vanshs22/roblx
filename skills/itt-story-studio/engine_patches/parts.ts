@@ -216,7 +216,35 @@ export const foliage = (radius: number, colour: string, seed: number, blobs = 8,
 		geometry.computeVertexNormals();
 		pieces.push(geometry);
 	}
-	return solid(mergeGeometries(pieces, false)!, new MeshStandardMaterial({vertexColors: true, roughness: 0.95}));
+	const crown = mergeGeometries(pieces, false)!;
+	const from = crown.attributes.position;
+	const facing = crown.attributes.normal;
+	const spots: number[] = [];
+	const tones: number[] = [];
+	const [p, n, along, wide, tip] = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+	const every = Math.max(1, Math.floor(from.count / Math.min(9000, 2600 + radius * 3600)));
+	for (let k = 0; k < from.count; k += every) {   // real leaves on the crown: the outline breaks up and light falls between them
+		p.fromBufferAttribute(from, k);
+		n.fromBufferAttribute(facing, k);
+		along.set(roll() - 0.5, roll() - 0.75, roll() - 0.5).addScaledVector(n, 0.75).normalize();
+		wide.set(roll() - 0.5, roll() - 0.5, roll() - 0.5).cross(along).normalize();
+		const long = (0.1 + roll() * 0.09) * Math.min(1.25, 0.55 + radius * 0.5);
+		p.addScaledVector(n, -0.02);
+		tip.copy(p).addScaledVector(along, long);
+		const middle = p.clone().addScaledVector(along, long * 0.45);
+		const [left, right] = [middle.clone().addScaledVector(wide, long * 0.3), middle.clone().addScaledVector(wide, -long * 0.3)];
+		for (const each of [p, left, tip, p, tip, right]) spots.push(each.x, each.y, each.z);
+		const light = (0.7 + roll() * 0.65) * (0.62 + 0.45 * Math.min(1, Math.max(0, p.y / radius + 0.6)));
+		const warm = 1 + (roll() - 0.4) * 0.3;
+		for (let c = 0; c < 6; c++) tones.push(base.r * light * warm, base.g * light, base.b * light * 0.85);
+	}
+	const leaves = new BufferGeometry();
+	leaves.setAttribute('position', new Float32BufferAttribute(spots, 3));
+	leaves.setAttribute('color', new Float32BufferAttribute(tones, 3));
+	leaves.computeVertexNormals();
+	const tree = solid(crown, new MeshStandardMaterial({vertexColors: true, color: '#8c8c8c', roughness: 0.95}));
+	tree.add(solid(leaves, new MeshStandardMaterial({vertexColors: true, roughness: 0.7, side: DoubleSide})));
+	return tree;
 };
 
 export const bulb = (r: number, lamps: number) => new Mesh(new SphereGeometry(r, 18, 12), lamps > 0 ? new MeshBasicMaterial({color: new Color(4.4, 3.3, 1.9).multiplyScalar(0.5 + lamps * 0.5)}) : plain('#f7f1dd', 0.3));

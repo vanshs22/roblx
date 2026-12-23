@@ -13,6 +13,12 @@ NEARER = {'wide': 'whole_body', 'whole_body': 'knees_up', 'knees_up': 'waist_up'
 MOVES = ('push_in', 'pull_out', 'orbit', 'slide', 'static')
 clean = lambda w: re.sub(r"[^\w']", '', w).lower()
 
+def dressed(where, engine):
+    """The place with the scanned things of library/dressing.json; {} when the engine's own file is used as it is."""
+    own, theirs, more = LIB / 'places' / f'{where}.json', pathlib.Path(engine or '') / 'library/places' / f'{where}.json', load(LIB / 'dressing.json').get(where)
+    place = load(own) if own.exists() else load(theirs) if more and theirs.exists() else {}
+    return {**place, **{k: place.get(k, []) + v for k, v in (more or {}).items()}} if place else {}
+
 def pictures(line): return line.get('pictures') or [line]
 
 def shots_of(L):
@@ -207,7 +213,7 @@ def main(path, engine, voices, only_check=False):
             if 'see' not in p and 'angles' not in p and len(g['cams']) == 1: g['cams'] = [{**g['cams'][0], 'see': c, 'at': grid(a + t)} for t, c in do['angles'] if a + t < z - 0.25]
             noises += [{'at': r2(a + t), 'sound': q, 'db': db} for t, q, db in do['sound'] if a + t < total]
             named = [x.get('name') for x in p.get('things', [])]; p['things'] = p.get('things', []) + [x for x in do['things'] if x['name'] not in named]
-        S = clock(slow); at = lambda q: S(film(q)); where, light = p['in'].split(); own = LIB / 'places' / f'{where}.json'; place = load(own) if own.exists() else {}
+        S = clock(slow); at = lambda q: S(film(q)); where, light = p['in'].split(); own = LIB / 'places' / f'{where}.json'; place = dressed(where, engine)
         if place: dump({k: v for k, v in place.items() if k not in ('builds', 'views')}, P / 'places' / own.name)
         people = p.get('who', {}); scene = {'place': f'../places/{where}.json' if place else where, 'time': light, 'figures': [{'who': w, 'at': q.get('at', [0, 0.5]), 'facing': q.get('turn', 0), **({'lift': q['lift']} if 'lift' in q else {}), 'moves': acting(q.get('do', []), at, q.get('at', [0, 0.5]), q.get('turn', 0)), 'faces': feelings(q.get('feel', 'smile'), at)} for w, q in people.items()]}
         for f in scene['figures'] if do else []:   # the action first, then what the story adds to it
