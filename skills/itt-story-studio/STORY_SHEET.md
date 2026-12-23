@@ -39,7 +39,7 @@ Then write the sentences in this order. 65 to 92 words, 12 words at most in a se
 
 Test it: read only the sentences to somebody. Can they say the rule, the problem and the twist? Does each sentence follow with BUT or SO, never AND THEN? Would you tell it to a friend? If not, write it again.
 
-**The scroll test. Do this before you build anything.** Write what each picture shows in its `why`, then `python3 tools/panel.py stories/<n>.json > brief.txt`. Give the file to a FRESH helper that has seen nothing else and may read only that file. Save its answer and run `python3 tools/panel.py --score answer.txt`. While it says BLOCK: fix the moment most viewers name, and ask a new fresh helper. The bar is what the opening of a real viral reference got from the same panel. It is a rehearsal by ten imagined viewers, not a promise of views.
+**The scroll test. Do this before you build anything.** Write what each picture shows in its `why`, then `python3 tools/panel.py stories/<n>.json > brief.txt`. Give the file to a FRESH helper that has seen nothing else and may read only that file. Save its answer and run `python3 tools/panel.py --score answer.txt`. While it says BLOCK: fix the moment most viewers name, and ask a new fresh helper. The bar is what the opening of a real viral reference got from the same panel. It is a rehearsal by ten imagined viewers, not a promise of views. It is noisy: the moon story got 3 or 4 of 10 in every one of five runs, and never passed. So fix what two runs both name, then stop and show the user.
 Show the user the sentences and the picture list first.
 
 ## 2. The pictures
@@ -76,6 +76,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 **The words take the band from 58 to 70% of the height.** Aim the camera lower than the people, so faces and the thing of the sentence stand above the words.
 **A bed, a table or a wall may not fill half the picture.** In front of somebody in bed, stand to the side and higher, and let the creature look in behind.
 **A face hidden behind a wall is a wasted creature.** Lift it above the wall, or put it whole in the window.
+**The second picture decides.** People in front with their faces to us, the creature huge and bright right behind them. A small face in a dark room lost viewers in two tests.
 **One movement a picture.** A giant that goes up and comes down again in two seconds looks like a mistake; let it start half hidden and rise.
 **Somebody always does something.** `tell.py` blocks a picture in which nobody moves.
 

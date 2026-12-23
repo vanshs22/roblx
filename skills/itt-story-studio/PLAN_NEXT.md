@@ -103,3 +103,12 @@ Rule: a lie lifts you off the ground; the bigger the lie, the higher. Odd detail
 | 13 | He stopped. "I'm not fine." | Dad's face, lit from below | sky, night | close, static |
 | 14 | And he came down. | feet touch the ground, a hug | street, night | mid, slow push |
 | 15 | Today he walked me to school. Barefoot. | two pairs of feet; the boots left behind on the porch | street, morning | low, pull out |
+
+## Status after the moon story
+
+Done: creature and hook rules, wider framings, creatures that act, the blind scroll test, exact word times, the example `stories/moon.json`.
+Open:
+- The scroll test bar was first 6 stay / 4 share. It is now 4 / 3, because the opening of one real reference got 4 / 2, in one run and from its script only. The moon story still fails it on "would share" (2 or 3 of 10).
+- The engine gate still lists about 40 BLOCKs for it, mostly moon craters sitting in the moon and legs under a blanket, which are meant. The rest are small arm overlaps, contrast and cut-off faces.
+- No cheap model has yet made a story with this skill alone.
+- Nobody has listened to the sound; it was only measured.
