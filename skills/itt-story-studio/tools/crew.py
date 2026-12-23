@@ -38,7 +38,8 @@ def faults(story, role, given):
             if len(words(x)) < a.get('words', 1): out.append(f'{here}: too short, {a["words"]} words at least')
             if 'starts' in a and plain(x).split(' ')[0] not in a['starts']: out.append(f'{here}: begins with {" or ".join(a["starts"])}; if neither fits, the line does not follow from the one before')
             if a.get('in_story') and not has(x): out.append(f'{here}: "{x}" does not stand in the story')
-            if a.get('not_in_story') and has(x): out.append(f'{here}: "{x}" still stands in the story')
+            m = re.match(r'line (\d+): (.+)', x) if isinstance(x, str) else None   # 'line 3: over kai' is looked for in line 3 alone
+            if a.get('not_in_story') and (plain(m[2]) in plain(json.dumps(story['lines'][int(m[1]) - 1:int(m[1])], ensure_ascii=False)) if m and 0 < int(m[1]) <= len(story['lines']) else has(x)): out.append(f'{here}: "{x}" still stands in the story')
             if (role, plain(x)) in seen: out.append(f'{here}: the same answer as {seen[role, plain(x)]}')
             seen[role, plain(x)] = here
     return out
@@ -57,6 +58,7 @@ def selftest():
     good = {k: ['but he takes it from the hero' if k == 'links' else f'number {i} is a full sentence about {k} with quite enough different words to count' for i in range(a['n'] if isinstance(a['n'], int) else 1)] if 'n' in a else f'a full sentence about {k} with quite enough different words to count as an answer here' for k, a in ROLES['writer']['asks'].items()}
     good.update(opening='I lost my lunch', cut='it was sad'); assert faults(s, 'writer', good) == [], faults(s, 'writer', good)
     assert any('does not stand' in f for f in faults(s, 'writer', {**good, 'opening': 'I found my lunch'})); assert any('still stands' in f for f in faults(s, 'writer', {**good, 'cut': 'He laughed'})); assert any('begins with' in f for f in faults(s, 'writer', {**good, 'links': ['and then he laughed very loud']}))
+    cut = lambda x: any('still stands' in f for f in faults(s, 'writer', {**good, 'cut': x})); assert not cut('line 2: face kai') and cut('line 1: face kai') and cut('face kai')
     book = {'writer': {**good, 'signed': mark(s, 'writer')}}; assert state(s, book)[0] == ('writer', 'signed'); t = json.loads(json.dumps(s)); t['lines'][1]['see'] = 'over kai'; assert state(t, book)[0][1] == 'signed', 'a camera is not the business of the writer'
     t['lines'][1]['say'] = 'He cried.'; assert state(t, book)[0][1] == 'changed'; low = {'scores': {m: 6 for m in ROLES['critic']['asks']['scores']['marks']}}; assert sum('the least' in f for f in faults(s, 'critic', low)) == 6; print('selftest ok')
 

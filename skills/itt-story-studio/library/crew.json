@@ -305,7 +305,7 @@
      "words": 8
     },
     "was": {
-     "ask": "For at least two of them: the words, camera or action that were there before. They must be gone",
+     "ask": "For at least two of them: the words, camera or action that were there before. They must be gone (\"line 3: over kai\" when other lines may keep it)",
      "n": 2,
      "words": 1,
      "not_in_story": true
