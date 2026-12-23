@@ -1,0 +1,73 @@
+{
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    200,
+    200
+   ],
+   "lift": -0.09
+  }
+ ],
+ "far": "grass",
+ "ambience": "birds",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -60
+   ]
+  }
+ ],
+ "things": [
+  {
+   "thing": "tree",
+   "at": [
+    -3,
+    -11
+   ],
+   "scale": 1.2
+  },
+  {
+   "thing": "tree",
+   "at": [
+    2.6,
+    -13
+   ],
+   "scale": 1.4
+  },
+  {
+   "thing": "house",
+   "at": [
+    0.5,
+    -20
+   ]
+  }
+ ],
+ "builds": [
+  {
+   "build": "gym",
+   "name": "gym",
+   "at": [
+    0,
+    0
+   ]
+  }
+ ],
+ "views": {
+  "hole": {
+   "from": [
+    1.6,
+    0.7,
+    5.2
+   ],
+   "look": [
+    -0.2,
+    2.1,
+    -4
+   ],
+   "fov": 58
+  }
+ }
+}

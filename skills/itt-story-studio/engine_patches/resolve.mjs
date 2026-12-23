@@ -308,11 +308,12 @@ const readMoves = (figure, context) => {
 		if (entry.move === 'float' && !(entry.height >= 0 && entry.height <= 40)) fail(`${here}: give "height", how many metres above the ground, from 0 to 40.`);
 		if (entry.move === 'grab' && !ropes.includes(entry.rope)) fail(`${here}: "rope" must be the "name" of a rope listed in this shot file. Ropes: ${ropes.join(', ') || 'none'}.`);
 		if (['walk', 'run'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
+		if (entry.move === 'launched' && !entry.to) fail(`${here}: give "to": [x, z], where they land.`);
 		if (entry.move === 'turn' && entry.facing === undefined) fail(`${here}: give "facing" in degrees.`);
 		if (['look', 'point'].includes(entry.move) && !move.target && !(entry.move === 'look' && entry.target === null)) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
 		if ((['pick_up', 'put_down', 'hand_over', 'drop', 'equip', 'unequip'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
 		if (entry.move === 'put_down' && !entry.to) fail(`${here}: give "to": [x, z], where the thing goes.`);
-		if (['back_off', 'shove_along'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
+		if (['back_off', 'shove_along', 'stagger'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if ((entry.move === 'drop' || (entry.move === 'throw' && entry.thing && !entry.who)) && !entry.to) fail(`${here}: give "to": [x, z], where the thing lands.`);
 		if (entry.move === 'throw' && entry.who && entry.thing) {
 			if (!names.includes(entry.who) || entry.who === figure.who) fail(`${here}: "who" must name the other figure who catches it.`);
@@ -365,7 +366,7 @@ const withBlinks = (faces, length, offset, since = 0) => {
 	return out.sort((a, b) => a.t - b.t);
 };
 
-const SHOT = ['place', 'time', 'lamps', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about', 'scene', 'scene_from', 'events'];
+const SHOT = ['place', 'time', 'lamps', 'figures', 'crowds', 'things', 'builds', 'ropes', 'piles', 'birds', 'effects', 'sounds', 'auto_sounds', 'camera', 'captions', 'about', 'scene', 'scene_from', 'events', 'warp'];
 const FIGURE = ['who', 'at', 'lift', 'facing', 'moves', 'faces', 'says', 'still', 'rides', 'seat'];
 const BUILD = ['build', 'name', 'at', 'facing', 'height', 'moves', 'faces', 'on', 'says'];
 const WORN_ON = ['head', 'body', 'hips', 'hand_left', 'hand_right', 'arm_left', 'arm_right', 'leg_left', 'leg_right', 'forearm_left', 'forearm_right', 'shin_left', 'shin_right', 'foot_left', 'foot_right'];
@@ -405,8 +406,8 @@ const readBuildsIn = (list, {time, names, things, where, builds, words, length, 
 		return {build: entry.build, name, at: spot3(entry.at, here), facing: entry.facing ?? 0, height: entry.height ?? null, moves, faces: readFaces({who: name, faces: entry.faces}, context, words, length), words: words.map(({text, start}) => ({text, start: Math.round(start * 1000) / 1000})), shot: {name: shot, length}, ...(on ? {on} : {})};
 	});
 const EFFECT = ['effect', 'on', 'hand', 'at', 'from', 'to', 'rise', 'size', 'amount', 'colour', 'text'];
-const EVERYWHERE = ['rain', 'snow', 'drain', 'shake'];
-const BRIEF = {puff: 0.9, confetti: 3.5, words: 1.6, lightning: 2, shake: 0.6};
+const EVERYWHERE = ['rain', 'snow', 'drain', 'shake', 'speed_lines'];
+const BRIEF = {impact: 0.26, puff: 0.9, confetti: 3.5, words: 1.6, lightning: 2, shake: 0.6};
 
 const readEffects = (list, {time, names, things, length, where, isPart}) =>
 	(list ?? []).map((entry, i) => {
@@ -643,7 +644,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 	const buildsSeen = watched.filter(({who}) => buildNames.includes(who));
 	const heard = words.filter((word) => word.start >= timing.from - 0.1 && word.start < timing.to).map((word) => ({...word, start: word.start - timing.from}));
 	const matters = whatMatters(things, built, heard, watched.filter(({who}) => !names.includes(who)), length);
-	return {shot: {name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, clock: raw.scene_from ?? 0, scene: raw.scene, events: raw.events?.map(({at, what}) => ({t: at, what})), things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}).filter((each) => !raw.scene || (each.t ?? each.at ?? 0) >= -0.02), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
+	return {shot: {...(raw.warp ? {warp: raw.warp} : {}), name: entry.name, from: timing.from, to: timing.to, time: raw.time ?? 'noon', lamps: raw.lamps, place: rainedOn(readPlace(raw.place, dirname(path)), effects), figures: built, crowds, captions: raw.captions, clock: raw.scene_from ?? 0, scene: raw.scene, events: raw.events?.map(({at, what}) => ({t: at, what})), things, ropes, piles: readPiles(raw.piles, {time, where}), birds: readBirds(raw.birds, {where}), builds: shotBuilds, builds_seen: buildsSeen, parts: [...parts].map(([name, here]) => ({name, where: here})), effects, says, sounds: readSounds(raw.sounds, {time, where, root: folder}).filter((each) => !raw.scene || (each.t ?? each.at ?? 0) >= -0.02), auto_sounds: raw.auto_sounds ?? autoSounds, camera, must_see: people, matters}, unposed: people.filter(({who}) => !built.find((figure) => figure.who === who)?.moves.length).map(({who}) => who)};
 };
 
 const SIZES = {draft: {size: [540, 960], fps: 30, fine: false}, full: {size: [1080, 1920], fps: 60, fine: true}};

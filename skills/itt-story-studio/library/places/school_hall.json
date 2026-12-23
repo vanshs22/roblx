@@ -1,0 +1,102 @@
+{
+ "ground": [
+  {
+   "surface": "paving",
+   "size": [
+    60,
+    60
+   ],
+   "lift": -0.09
+  }
+ ],
+ "ambience": "crowd",
+ "things": [],
+ "builds": [
+  {
+   "build": "school_hall",
+   "name": "hall",
+   "at": [
+    0,
+    0
+   ]
+  },
+  {
+   "build": "school_ceiling",
+   "name": "ceiling",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "build": "lockers",
+   "name": "row0",
+   "at": [
+    -0.8,
+    -1.45
+   ],
+   "facing": 0
+  },
+  {
+   "build": "lockers",
+   "name": "row1",
+   "at": [
+    -6.9,
+    -1.45
+   ],
+   "facing": 0
+  },
+  {
+   "build": "lockers",
+   "name": "row2",
+   "at": [
+    7.3,
+    -1.45
+   ],
+   "facing": 0
+  },
+  {
+   "build": "lockers",
+   "name": "row3",
+   "at": [
+    -6.2,
+    6.45
+   ],
+   "facing": 180
+  },
+  {
+   "build": "lockers",
+   "name": "row4",
+   "at": [
+    0,
+    6.45
+   ],
+   "facing": 180
+  },
+  {
+   "build": "lockers",
+   "name": "row5",
+   "at": [
+    6.2,
+    6.45
+   ],
+   "facing": 180
+  }
+ ],
+ "views": {
+  "hall": {
+   "from": [
+    -3,
+    1.5,
+    2.6
+   ],
+   "look": [
+    2,
+    1.1,
+    0.2
+   ],
+   "fov": 58
+  }
+ }
+}

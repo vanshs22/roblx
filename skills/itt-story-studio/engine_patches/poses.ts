@@ -267,7 +267,7 @@ export const MOVES: Record<string, Spec> = {
 			const load = smooth(s / 0.2);
 			const jab = smooth((s - 0.25) / 0.1) * (1 - 0.75 * smooth((s - 0.45) / 0.22));
 			const [l, r] = step(side, -0.6, 0.4 + 0.35 * jab);
-			return {air: 0.3 * Math.sin(Math.PI * clamp(s / 0.2)), ...feet(1.84 - 0.08 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0.45 * Math.sin(Math.PI * clamp((s - 0.25) / 0.1)))}), hips: {x: 0.06 * jab, y: side * (-0.12 * load + 0.3 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: side * (-0.58 * load + 1.3 * jab)}, head: {x: 0.02, y: side * (0.5 * load - 1.1 * jab)}, [armOf(side)]: {x: -0.35 - 1.2 * jab, y: 0.3 * -side * (1 - jab), bend: 2.0 * load * (1 - jab) + 0.04}, [other(side)]: {x: -1, y: 0.4 * side, bend: 1.7}};
+			return {air: 0.3 * Math.sin(Math.PI * clamp(s / 0.2)), ...feet(1.84 - 0.08 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0.45 * Math.sin(Math.PI * clamp((s - 0.25) / 0.1)))}), hips: {x: 0.06 * jab, y: -side * (-0.12 * load + 0.3 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: -side * (-0.5 * load + 0.95 * jab)}, head: {x: 0.02, y: -side * (0.45 * load - 0.95 * jab)}, [armOf(side)]: {x: -0.35 - 1.2 * jab, y: 0.3 * -side * (1 - jab), bend: 2.0 * load * (1 - jab) + 0.04}, [other(side)]: {x: -1, y: 0.4 * side, bend: 1.7}};
 		},
 	},
 	kick: {
@@ -278,6 +278,45 @@ export const MOVES: Record<string, Spec> = {
 			const legs = feet(1.88, 0, 0);
 			const leg = side === 1 ? 'legL' : 'legR';
 			return {...legs, [leg]: {x: -1.15 * chamber - 0.35 * snap, bend: 1.7 * chamber * (1 - snap) + 0.05, foot: 0.3 * chamber}, hips: {x: -0.12 * snap}, chest: {x: -0.12 * chamber - 0.12 * snap}, head: {x: 0.12}, [armOf(side)]: {x: 0.35 * snap - 0.5, bend: 1.3}, [other(side)]: {x: -0.9, bend: 1.5}};
+		},
+	},
+	flick: {   // one finger is enough: the arm comes up slowly, the hand snaps, nothing else moves
+		wide: true, length: 1.3, enter: 0.3, leave: 0.4, strikes: 0.55,
+		pose: ({s, side}) => {
+			const up = smooth(s / 0.42);
+			const snap = smooth((s - 0.5) / 0.05) * (1 - 0.6 * smooth((s - 0.62) / 0.3));
+			return {...feet(1.96, 0.1, -0.12), chest: {y: -side * (0.12 * up + 0.2 * snap), x: 0.03}, head: {x: 0.02}, [armOf(side)]: {x: -1.45 * up - 0.1 * snap, z: side * 0.04, bend: 0.75 * up * (1 - snap), wrist: 0.7 * up * (1 - snap) - 0.35 * snap}};
+		},
+	},
+	stop_fist: {   // the open hand is simply there. The feet do not give way
+		wide: true, length: 1.4, enter: 0.14, leave: 0.4, strikes: 0.2,
+		pose: ({s, side}) => {
+			const jar = Math.exp(-Math.max(0, s - 0.2) * 9) * smooth((s - 0.17) / 0.04);
+			return {...feet(1.9 - 0.06 * jar, 0.34, -0.42, {pitch: [0, 0.2], up: [0, 0.09]}), hips: {y: -side * 0.18}, chest: {x: 0.05 - 0.05 * jar, y: -side * 0.4}, head: {x: 0.03, y: side * 0.5}, [armOf(side)]: {x: -1.5 + 0.1 * jar, bend: 0.15 + 0.25 * jar, wrist: -0.9}, [other(side)]: {x: 0.12, bend: 0.25}};
+		},
+	},
+	lean_away: {   // the whole upper body goes back under the fist, the feet stay
+		wide: true, length: 1, enter: 0.14, leave: 0.35,
+		pose: ({s, side}) => {
+			const back = smooth(s / 0.17) * (1 - 0.9 * smooth((s - 0.55) / 0.35));
+			return {...feet(1.92 - 0.2 * back, 0.36, -0.4, {pitch: [0, 0.2], up: [0, 0.09]}), hips: {x: -0.28 * back, z: 0.1 * side * back}, chest: {x: -0.62 * back, z: 0.2 * side * back}, head: {x: 0.25 * back}, armL: {x: 0.35 * back, z: 0.55 * back, bend: 0.5}, armR: {x: 0.35 * back, z: -0.55 * back, bend: 0.5}};
+		},
+	},
+	sweep: {   // down on one leg, the other goes round at the height of the ankles
+		wide: true, length: 1.05, enter: 0.16, leave: 0.4, strikes: 0.42,
+		pose: ({s, side}) => {
+			const down = smooth(s / 0.24) * (1 - smooth((s - 0.72) / 0.3));
+			const round = smooth((s - 0.24) / 0.22);
+			const [near, far] = side === 1 ? (['legL', 'legR'] as const) : (['legR', 'legL'] as const);
+			return {...feet(1.95 - 1.0 * down, 0.2, -0.2), [near]: {x: -1.35 * down, z: side * (0.7 - 1.3 * round) * down, bend: 0.08, foot: 0.1}, [far]: {x: -1.2 * down, bend: 2.2 * down, foot: 0.4 * down}, hips: {y: side * (0.7 - 1.5 * round) * down}, chest: {x: 0.35 * down, y: -side * 0.4 * down}, armL: {x: 0.2, z: 0.7 * down, bend: 0.4}, armR: {x: 0.2, z: -0.7 * down, bend: 0.4}};
+		},
+	},
+	stagger: {stance: true, wide: true, travels: {speed: 1.7, stride: 0.8, keeps: true}, length: Infinity, enter: 0.1, leave: 0, pose: ({phase, stride, veer, s}) => ({...gait({veer, phase, stride, duty: 0.55, high: 1.72, bob: 0.06, lift: 0.3, kick: 0}), hips: {x: -0.16, z: 0.1 * Math.sin(s * 9)}, chest: {x: -0.2, z: 0.12 * Math.sin(s * 9 + 1)}, head: {x: 0.15}, armL: {x: -0.9 + 0.5 * Math.sin(s * 13), z: 0.9, bend: 0.5}, armR: {x: -0.9 - 0.5 * Math.sin(s * 13), z: -0.9, bend: 0.5}})},
+	launched: {   // folded round the blow, off the ground; give "to" and "for". A "fall" at the end puts them down
+		stance: true, wide: true, low: true, length: Infinity, enter: 0.05, leave: 0,
+		pose: ({s}) => {
+			const open = smooth((s - 0.12) / 0.3);
+			return {hips: {x: -0.35 - 0.5 * open + 0.1 * Math.sin(s * 9)}, chest: {x: 0.75 - 0.6 * open}, head: {x: 0.45 - 0.3 * open}, armL: {x: -1.55 + 0.25 * Math.sin(s * 17), z: 0.35 + 0.35 * open, bend: 0.12}, armR: {x: -1.5 - 0.25 * Math.sin(s * 19), z: -0.35 - 0.35 * open, bend: 0.12}, legL: {x: -1.25 + 0.2 * open, z: 0.12, bend: 0.25}, legR: {x: -1.05 + 0.1 * open, z: -0.12, bend: 0.45}, air: 2.0 * smooth(s / 0.14)};
 		},
 	},
 	block: {wide: true, length: 1.1, enter: 0.24, leave: 0.3, pose: ({s}) => {

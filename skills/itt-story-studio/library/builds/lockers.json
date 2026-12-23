@@ -1,0 +1,411 @@
+{
+ "about": "eight school lockers, 6 m, back to the wall",
+ "parts": [
+  {
+   "name": "door0",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    -2.62,
+    1.03,
+    0.06
+   ],
+   "colour": "#2f8fa8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit0",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    -2.62,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip0",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    -2.39,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door1",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    -1.87,
+    1.03,
+    0.06
+   ],
+   "colour": "#2b86a0",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit1",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    -1.87,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip1",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    -1.6400000000000001,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door2",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    -1.12,
+    1.03,
+    0.06
+   ],
+   "colour": "#35979f",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit2",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    -1.12,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip2",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    -0.8900000000000001,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door3",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    -0.37,
+    1.03,
+    0.06
+   ],
+   "colour": "#2f8fa8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit3",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    -0.37,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip3",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    -0.13999999999999999,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door4",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    0.38,
+    1.03,
+    0.06
+   ],
+   "colour": "#2b86a0",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit4",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    0.38,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip4",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    0.61,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door5",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    1.13,
+    1.03,
+    0.06
+   ],
+   "colour": "#35979f",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit5",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    1.13,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip5",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    1.3599999999999999,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door6",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    1.88,
+    1.03,
+    0.06
+   ],
+   "colour": "#2f8fa8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit6",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    1.88,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip6",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    2.11,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "door7",
+   "size": [
+    0.7,
+    1.86,
+    0.1
+   ],
+   "at": [
+    2.63,
+    1.03,
+    0.06
+   ],
+   "colour": "#2b86a0",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "slit7",
+   "size": [
+    0.4,
+    0.16,
+    0.03
+   ],
+   "at": [
+    2.63,
+    1.68,
+    0.115
+   ],
+   "colour": "#1d5c70",
+   "shadow": false
+  },
+  {
+   "name": "grip7",
+   "size": [
+    0.05,
+    0.2,
+    0.05
+   ],
+   "at": [
+    2.86,
+    1.02,
+    0.13
+   ],
+   "colour": "#dfe6e8",
+   "look": "metal",
+   "shadow": false
+  },
+  {
+   "name": "top",
+   "size": [
+    6,
+    0.14,
+    0.4
+   ],
+   "at": [
+    0,
+    2.02,
+    0
+   ],
+   "colour": "#2c5f63",
+   "shadow": false
+  },
+  {
+   "name": "foot",
+   "size": [
+    6,
+    0.1,
+    0.4
+   ],
+   "at": [
+    0,
+    0.05,
+    0
+   ],
+   "colour": "#2c5f63",
+   "shadow": false
+  }
+ ]
+}

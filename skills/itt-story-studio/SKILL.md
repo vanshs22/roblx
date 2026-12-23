@@ -3,7 +3,7 @@ name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
 # ITT story studio
-**Start here: read `STORY_SHEET.md`, write one story file, run its steps.** One narrator, one creature with a strange rule, one picture for each sentence, and a blind scroll test before and after. Everything below is reference for when you build new props, looks or places.
+**Start here: read `STORY_SHEET.md`, write one story file, run its steps.** Pick the form (mystery, power), battle 8 hooks, let the user choose, then stills, then the user's yes, then the video. Everything below is reference for when you build new props, looks or places.
 
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
@@ -15,6 +15,7 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | File | Decides |
 |---|---|
 | `tools/tell.py` | **the way to make a video**: checks the story, makes voice, timing, cuts, cameras and the project |
+| `library/forms.json`, `library/action.json`, `tools/angles.py` | the kinds of story and their limits; ready-made fight phrases; named cameras round one performance and slow motion that leaves the voice alone |
 | `tools/look.py` | two stills of every picture on one sheet, before any video |
 | `tools/panel.py` | the scroll test: ten imagined strangers judge the script or the finished pictures; score it until it passes |
 | `tools/direct.py`, `story.py` | the older way, for played scenes with dialogue. The user rejected its videos; `tell.py` uses its voice code |

@@ -111,6 +111,13 @@ export const castActor = (plan: FigurePlan, figure: Figure, scale: number, seed:
 			if (high <= plan.lift) actor.stances.push({t: move.t + length - 0.15, move: {t: move.t + length, move: 'stand', length: null}, spec: MOVES.stand});
 			return;
 		}
+		if (move.move === 'launched' && move.to) {   // thrown through the air: no steps, still facing the way it came from
+			const to = new Vector3(move.to[0], plan.lift, move.to[1]);
+			actor.legs.push({from: spot, to, start: move.t, end: move.t + (move.length ?? 0.6), speed: 0, distance: 0, phase, turns: 0, stride: 1, hop: true});
+			actor.stances.push({t: move.t, move, spec});
+			spot = to;
+			return;
+		}
 		if (spec.travels && move.to) {
 			const to = new Vector3(move.to[0], plan.lift, move.to[1]);
 			const distance = spot.distanceTo(to);
@@ -684,6 +691,10 @@ const stepRound = (actor: Actor, pose: Body, t: number, speed: number) => {
 	return blend(pose, {...feet(1.9, 0.08, -0.08, {up: [0.3 * Math.max(0, beat), 0.3 * Math.max(0, -beat)]})}, w);
 };
 
+// A blow with a longer "for" stays where it landed: the fist in the hand, the arm still out.
+const heldAt = (s: number, length: number, spec: Spec) => (spec.strikes && !spec.aims && length > spec.length + 0.01 ? Math.min(s, Math.max(spec.strikes + 0.03, s - (length - spec.length))) : s);
+const BLOWS = ['punch', 'push', 'flick', 'stop_fist'];
+
 const EARLY = 0.045;
 const LATE = 0.05;
 
@@ -706,7 +717,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 		const w = envelope(s, length, spec);
 		if (s <= -EARLY || s >= length + LATE) continue;
 		const side = sideOf(move);
-		const shape: Body = {...spec.pose({s, length, phase: 0, seed, side, stride: 1, speed: 0, seat: 0, load})};
+		const shape: Body = {...spec.pose({s: heldAt(s, length, spec), length, phase: 0, seed, side, stride: 1, speed: 0, seat: 0, load})};
 		const free = {armL: 1, armR: 1};   // a hand that is holding something does not gesture
 		for (const {hand, w: grasp, style} of held) {
 			if (spec.aims) continue;
@@ -726,8 +737,9 @@ const posed = (world: World, actor: Actor, t: number) => {
 		if (!spec.takesRope && (spec.aims || shape.armL || shape.armR)) pose = legsAside(pose, w * floatingAt(actor, t));
 		const reach = actor.reach.get(move);
 		if (reach) pose = stepTo(pose, reach, w * (spec.reaches && s < length - Math.max(spec.leave, 0.44) ? Math.max(still, 0.15) : 1));   // once it has let go, a step back must not whip the arm down
-		if (spec.strikes && move.target && !move.thing && ['punch', 'push'].includes(move.move)) {
-			const on = smooth((s - spec.strikes + 0.1) / 0.1) * (1 - smooth((s - spec.strikes - 0.05) / 0.14));
+		if (spec.strikes && move.target && !move.thing && BLOWS.includes(move.move)) {
+			const beat = heldAt(s, length, spec);
+			const on = smooth((beat - spec.strikes + 0.1) / 0.1) * (1 - smooth((beat - spec.strikes - 0.05) / 0.14));
 			const to = pointOf(world, move.target, t).add(new Vector3(0, -0.34, 0));
 			const {left} = waysOf(turn);
 			for (const limb of move.move === 'push' ? (['L', 'R'] as const) : [limbOf(move.hand ?? 'right')]) aims.push({limb, to: move.move === 'push' ? to.clone().addScaledVector(left, limb === 'L' ? 0.14 : -0.14) : to, w: on, twist: 0});

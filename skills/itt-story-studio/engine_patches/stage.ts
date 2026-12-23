@@ -329,11 +329,19 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	};
 
 	let before = -1e3;
-	const pose = (t: number) => {
+	const played = (t: number) => {
+		const warp = shot.warp;
+		if (!warp) return t;
+		const i = Math.max(0, Math.min(warp.length - 2, warp.findLastIndex(([at]) => t >= at)));
+		const [[a, p], [b, q]] = [warp[i], warp[i + 1]];
+		return p + ((q - p) * (t - a)) / (b - a);
+	};
+	const pose = (shown: number) => {
+		const t = played(shown);
 		const jumped = Math.abs(t - before) > 0.15;
 		before = t;
 		if (jumped) {   // who reaches for a thing in somebody else's hands needs that body in place first, or the first picture after a cut shows a jump
-			for (let i = 0; i < 2; i++) pose(t);   // body, thing in its hands, hands of the one who reaches
+			for (let i = 0; i < 2; i++) pose(shown);   // body, thing in its hands, hands of the one who reaches
 		}
 		for (const rig of rigs.values()) if (!rig.worn()) rig.pose(t);
 		for (const actor of actors.values()) {
@@ -358,7 +366,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			(under.material as MeshBasicMaterial).opacity = SHADE * (1 - rig.airborne(t));
 			under.position.set(rig.root.position.x, ground + 0.006, rig.root.position.z);
 		}
-		const focus = path.aim(camera, t);
+		const focus = path.aim(camera, shown);
 		lightFace(focus.look);
 		for (const rig of rigs.values()) rig.pose(t);
 		effects.shake(camera, t);

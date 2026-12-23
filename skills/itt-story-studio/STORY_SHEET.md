@@ -1,11 +1,62 @@
 # How to make a video: one story file
 
-You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the timing, the cuts, the cameras and the project from it.
-Copy `stories/moon.json` (a moon that counts the kids) and change it. Never write shot files by hand.
+You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the timing, the cuts, the cameras and the project from it. Never write shot files by hand.
+
+## 0. What kind of story is it?
+
+Set `"form"`. `library/forms.json` says for each form which steps, how many words, how fast the cuts.
+
+| The user wants | `form` | Copy | Read |
+|---|---|---|---|
+| a strange rule, a creature, a town, a secret | `mystery` (the default) | `stories/moon.json` | parts 1 to 4 |
+| a fight, a hidden strength, a duel | `power` | `stories/on_purpose.json` | part 0A, then 3 and 4 |
+
+**The hook comes first, for every form.** Write 8 openings (first words + first picture), each working in a different way: in the middle of the action, an impossible fact, an unfair insult, a countdown, an odd object, a broken rule, a secret, a wrong reaction. Put them in `hooks.json` with the opening of one good reference among them, then `python3 tools/panel.py --hooks hooks.json > brief.txt`, a FRESH helper answers, `python3 tools/panel.py --hooks hooks.json --score answer.txt`. Show the user the best four and let them choose. The votes are a hint: a real video the user likes got 31%.
+
+## 0A. Fights and power (`form: power`)
+
+**Story.** The hero can do something huge and hides it. Say it in the first ten words, show the loss and the secret smile. Steps:
+
+| `step` | Job | Example |
+|---|---|---|
+| `claim` | the impossible claim, in the middle of a blow (12 words at most) | I have lost every fight at this school. On purpose. |
+| `proof` | what happened the one time they did it. Show the damage, not the deed | The last time I hit back, the school needed a new gym. |
+| `cost` | what hiding it costs, every time | So every Friday, Bruno gets one free punch. |
+| `wrong` | today it hits somebody they love | But today I was late, so he picked my little sister. |
+| `clash` | the first proof in front of everybody. Short | He swings. And his fist just stops. |
+| `still` | the enemy understands. Music stops | He whispered, "What are you?" |
+| `turn` | a tiny answer, a tiny movement | "Late," I said. And I flicked him. |
+| `blow` | the damage, counted | One finger. Three walls. |
+| `after`, `last` | somebody makes it small, then one line that turns it all round, with the biggest picture | She's the strong one. |
+
+**One action, many cameras.** Do not invent a fight. Take a phrase from `library/action.json` and say on which word it lands:
+
+```json
+{"in": "school_hall noon", "action": {"play": "free_punch", "a": "bruno", "b": "kai", "hit": "fight", "at": [-0.6, 0.9]},
+ "angles": [{"see": "pov kai"}, {"on": "fight-0.12", "see": "fist kai"}, {"on": "this", "see": "side bruno low"}, {"on": "purpose", "see": "down kai"}]}
+```
+Phrases: `free_punch stop_fist flick_launch lean_punch leg_sweep stare_down`. They bring moves, faces, flash, shake, slow motion and sound. `a` does it and stands left; `"turn": 180` swaps the sides. The voice never slows down. `who` adds bystanders, and extra `do`/`feel` for the two. A line without `"in"` goes on with the same moment: give it only a `see`.
+
+| `see` angle | Shows | Use it for |
+|---|---|---|
+| `pov kai` | what kai sees | the fist comes at YOU; the best first picture |
+| `fist kai` | the contact, kai's side | the moment itself; cut to it 0.1 s before |
+| `side bruno` | who stands where; add `low` | right after the contact |
+| `over kai` | past kai's shoulder | the threat |
+| `face kai` | what it does to them | after the blow, at a quiet line |
+| `hero bruno` | from the floor, tilted | power |
+| `down kai` | the face of somebody on their back | a defeat, a secret smile |
+| `back bruno near:1.8 low static` | from behind, so a flying body comes over the lens | a launch |
+| `feet`, `low`, `top` | a detail, along the floor, from above | |
+
+Add `to=mia` (they face each other, no phrase), `with` (the lens runs along), `tilt:8`, `near:1.2` (further away), `out`, `static`, `flip`, `up:0.2`, `look:0.3`.
+Rules: never the same angle twice in a row; 5 kinds or more in a video; the middle shot 1.3 s or less. Let a sentence end, then give the blow room: `"rest": 0.5` to `1.0`. `fx`: `aura` (light round a body: `"on"`, `"from"`), `speed_lines`, `impact`.
+**People.** One shape and one colour each: small and yellow against huge and wine red.
+**Places.** Rooms are bright: walls and ceilings of a build get `"shadow": false` on every part. The side camera needs 4 m of free space in front of the fighters.
 
 **A video is told, not played.** One narrator tells it. Every sentence gets its own picture, and the picture shows what the sentence NAMES. People standing in a room and talking is not a story.
 
-## 1. The story (do this before any JSON)
+## 1. A mystery (`form: mystery`): the story, before any JSON
 
 Fill these. If one is weak, the video is weak. `node ideas.mjs` in the engine folder deals idea cards.
 
@@ -112,7 +163,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
    - Is the face the right feeling at the START and at the END? Is an arm, hair or a hat in front of it?
    - Is a quarter of it empty ceiling, floor or grass? Come nearer or turn the camera.
    - Is it a different picture from the one before?
-   Fix, then draw only those: `--only 05,06`.
+   Fix, then draw only those: `--only 05,06`. Then `look.py <engine> <n> sheet.jpg --words` and show the user that sheet. Render only after their yes.
 5. `python3 tools/gate.py <engine>/render <engine>/<n> v1 --draft`, `tools/soundtrack.py`, `tools/finish.py`, `tools/video_qa.py`.
 6. Watch two pictures of every second. Fix the largest fault first. Then the scroll test again with the finished pictures: `python3 tools/panel.py stories/<n>.json <engine> --sheet sheet.jpg`. Show the user the draft, then make it HD.
 

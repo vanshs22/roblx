@@ -1,0 +1,88 @@
+{
+ "_about": "What a kind of story needs, measured on the reference videos (structure, never their lines). steps = the order; need = steps that must be there; words = for 20-27 s; told = the least share the narrator says; hook = by which word the viewer knows what is at stake; shot = [longest middle shot, longest single shot] in seconds; angles = different cameras; caption = look of the words.",
+ "mystery": {
+  "for": "a strange rule in a town, a creature, a secret",
+  "steps": {
+   "rule": 0.6,
+   "hook": 0.8,
+   "how": 0.45,
+   "law": 0.6,
+   "person": 0.35,
+   "odd": 0.4,
+   "wrong": 0.8,
+   "try": 0.95,
+   "truth": 0.9,
+   "last": 0.4
+  },
+  "need": [
+   "rule",
+   "hook",
+   "odd",
+   "wrong",
+   "try",
+   "truth",
+   "last"
+  ],
+  "fields": {
+   "rule": "one strange rule you can SEE",
+   "odd": "one detail that looks harmless at first",
+   "twist": "what the odd detail really meant",
+   "feeling": "what the viewer feels at the end"
+  },
+  "words": [
+   65,
+   92
+  ],
+  "told": 0.7,
+  "hook": 24,
+  "settings": 5,
+  "things": 3,
+  "shot": [
+   2.0,
+   3.4
+  ],
+  "angles": 3
+ },
+ "power": {
+  "for": "a fight, a hidden strength, a duel",
+  "steps": {
+   "claim": 0.7,
+   "proof": 0.55,
+   "cost": 0.6,
+   "wrong": 0.8,
+   "clash": 1.0,
+   "still": 0.35,
+   "turn": 0.7,
+   "blow": 1.0,
+   "after": 0.8,
+   "last": 0.4
+  },
+  "need": [
+   "claim",
+   "proof",
+   "wrong",
+   "clash",
+   "blow",
+   "last"
+  ],
+  "fields": {
+   "secret": "what the hero can do and nobody knows",
+   "price": "why they hide it",
+   "twist": "what the last line turns round",
+   "feeling": "what the viewer feels at the end"
+  },
+  "words": [
+   62,
+   92
+  ],
+  "told": 0.6,
+  "hook": 12,
+  "settings": 3,
+  "things": 0,
+  "shot": [
+   1.3,
+   2.4
+  ],
+  "angles": 5
+ }
+}

@@ -1,0 +1,575 @@
+{
+ "_about": "Two bodies in one action, ready to use. a does it, b gets it; a stands left of b (turn the whole with \"turn\"). gap = metres between them for bodies of height 1. Times are seconds before (-) or after the contact. do: [second, move, extras]; to = metres from the own place, + is away from the other. reach = the hand goes to the contact point (height as a share of b, forward as a share of the gap). angles = the cameras if the story names none: [second, see]. slow = [from, to, speed]. Story: \"action\": {\"play\": name, \"a\": who, \"b\": who, \"hit\": word, \"at\": [x, z]}.",
+ "free_punch": {
+  "about": "one clean punch, the other one goes down",
+  "gap": 1.05,
+  "contact": [
+   0.79,
+   0.78
+  ],
+  "lead": 0.75,
+  "tail": 1.3,
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.36,
+    "punch",
+    {
+     "reach": true,
+     "for": 0.95,
+     "hand": "left"
+    }
+   ],
+   [
+    1.0,
+    "hands_on_hips"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    0.0,
+    "hit",
+    {
+     "for": 0.4
+    }
+   ],
+   [
+    0.2,
+    "fall"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "smug"
+   ],
+   [
+    -0.3,
+    "angry"
+   ],
+   [
+    0.6,
+    "laugh"
+   ]
+  ],
+  "b_feel": [
+   [
+    0,
+    "hurt"
+   ]
+  ],
+  "fx": [
+   [
+    "impact",
+    0,
+    0.26,
+    1.0
+   ],
+   [
+    "shake",
+    0,
+    0.35,
+    1.6
+   ]
+  ],
+  "slow": [
+   [
+    -0.12,
+    0.1,
+    0.35
+   ]
+  ],
+  "sound": [
+   [
+    "a heavy punch hit",
+    0,
+    -9
+   ],
+   [
+    "a body falls on a wooden floor",
+    0.72,
+    -13
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a low"
+   ],
+   [
+    -0.12,
+    "fist b"
+   ],
+   [
+    0.55,
+    "down b"
+   ]
+  ]
+ },
+ "stop_fist": {
+  "about": "the big punch is caught in one open hand and stays there",
+  "gap": 1.2,
+  "contact": [
+   0.62,
+   0.74
+  ],
+  "lead": 0.75,
+  "tail": 9,
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.36,
+    "punch",
+    {
+     "reach": true,
+     "for": 9,
+     "hand": "left"
+    }
+   ]
+  ],
+  "b": [
+   [
+    -0.2,
+    "stop_fist",
+    {
+     "reach": true,
+     "for": 9,
+     "hand": "right"
+    }
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "angry"
+   ],
+   [
+    0.35,
+    "shock"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "determined"
+   ]
+  ],
+  "fx": [
+   [
+    "impact",
+    0,
+    0.26,
+    1.3
+   ],
+   [
+    "shake",
+    0,
+    0.3,
+    2
+   ],
+   [
+    "puff",
+    0.02,
+    0.9,
+    1.4,
+    "b"
+   ]
+  ],
+  "slow": [
+   [
+    -0.16,
+    0.25,
+    0.22
+   ]
+  ],
+  "sound": [
+   [
+    "a hand catches a fist, a hard slap",
+    0,
+    -8
+   ],
+   [
+    "a deep short boom",
+    0.02,
+    -12
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "pov b"
+   ],
+   [
+    -0.14,
+    "fist b"
+   ],
+   [
+    0.35,
+    "side a low"
+   ]
+  ]
+ },
+ "flick_launch": {
+  "about": "one finger, and the other one flies away",
+  "gap": 0.82,
+  "contact": [
+   0.73,
+   0.66
+  ],
+  "lead": 0.7,
+  "tail": 0.8,
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.55,
+    "flick",
+    {
+     "reach": true,
+     "hand": "right"
+    }
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    0.02,
+    "launched",
+    {
+     "to": 7,
+     "for": 0.75
+    }
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "flat"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "scared"
+   ],
+   [
+    0,
+    "shock"
+   ]
+  ],
+  "fx": [
+   [
+    "impact",
+    0,
+    0.3,
+    1.8
+   ],
+   [
+    "shake",
+    0,
+    0.5,
+    3
+   ],
+   [
+    "speed_lines",
+    0.05,
+    0.8,
+    1
+   ],
+   [
+    "puff",
+    0.02,
+    1.0,
+    2,
+    "a"
+   ]
+  ],
+  "slow": [
+   [
+    -0.1,
+    0.04,
+    0.12
+   ],
+   [
+    0.04,
+    0.3,
+    0.4
+   ]
+  ],
+  "sound": [
+   [
+    "a finger snap",
+    0,
+    -10
+   ],
+   [
+    "a huge explosion boom, deep",
+    0.03,
+    -6
+   ],
+   [
+    "a fast heavy whoosh flying past",
+    0.1,
+    -10
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "pov b"
+   ],
+   [
+    -0.25,
+    "over a"
+   ],
+   [
+    0.06,
+    "back b near:1.8 low static"
+   ]
+  ]
+ },
+ "lean_punch": {
+  "about": "the fist goes past, the body leans away under it",
+  "gap": 1.05,
+  "contact": [
+   0.9,
+   0.95
+  ],
+  "lead": 0.6,
+  "tail": 0.7,
+  "a": [
+   [
+    -9,
+    "guard"
+   ],
+   [
+    -0.36,
+    "punch",
+    {
+     "reach": true,
+     "hand": "left"
+    }
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.22,
+    "lean_away",
+    {
+     "for": 1.0
+    }
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "angry"
+   ],
+   [
+    0.3,
+    "shock"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "flat"
+   ]
+  ],
+  "fx": [
+   [
+    "speed_lines",
+    -0.1,
+    0.25,
+    0.8
+   ]
+  ],
+  "slow": [
+   [
+    -0.1,
+    0.2,
+    0.25
+   ]
+  ],
+  "sound": [
+   [
+    "a fast punch whoosh, a miss",
+    -0.05,
+    -10
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "over a"
+   ],
+   [
+    -0.12,
+    "face b"
+   ],
+   [
+    0.3,
+    "side a low"
+   ]
+  ]
+ },
+ "leg_sweep": {
+  "about": "down low, one leg takes both of theirs",
+  "gap": 0.95,
+  "contact": [
+   0.06,
+   0.9
+  ],
+  "lead": 0.6,
+  "tail": 1.2,
+  "a": [
+   [
+    -9,
+    "guard"
+   ],
+   [
+    -0.42,
+    "sweep"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "guard"
+   ],
+   [
+    0.02,
+    "fall"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "determined"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "angry"
+   ],
+   [
+    0,
+    "shock"
+   ]
+  ],
+  "fx": [
+   [
+    "shake",
+    0.52,
+    0.9,
+    1.6
+   ],
+   [
+    "puff",
+    0.52,
+    1.3,
+    1.6,
+    "b"
+   ]
+  ],
+  "slow": [
+   [
+    0.05,
+    0.3,
+    0.4
+   ]
+  ],
+  "sound": [
+   [
+    "a fast low swoosh",
+    -0.1,
+    -11
+   ],
+   [
+    "a body falls hard on the floor",
+    0.55,
+    -9
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a"
+   ],
+   [
+    -0.2,
+    "feet b"
+   ],
+   [
+    0.2,
+    "low b"
+   ]
+  ]
+ },
+ "stare_down": {
+  "about": "two people very near each other, nobody moves first",
+  "gap": 0.95,
+  "contact": [
+   0.9,
+   0.5
+  ],
+  "lead": 0,
+  "tail": 3,
+  "a": [
+   [
+    -9,
+    "hands_on_hips"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "smug"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "flat"
+   ]
+  ],
+  "fx": [],
+  "sound": [],
+  "angles": [
+   [
+    -9,
+    "over b"
+   ],
+   [
+    0.5,
+    "hero b"
+   ]
+  ]
+ }
+}

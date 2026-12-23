@@ -1,3 +1,8 @@
+# Now: one director for every kind of story
+Approved plan, in stages: A fight (`power`), B town mystery, C pet underdog and comeback comedy, D survival and other topics, E a cheap model makes one alone, F 60 s in HD.
+**A is at the stills.** Built: forms, hook battle, action phrases, named angles, slow motion inside the engine (`warp` in a shot file), `aura`, `speed_lines`, `impact`, moves `flick stop_fist lean_away sweep stagger launched`, the school. Fixed: the punch turned the wrong shoulder forward.
+Open: `throw` turns its chest with the same wrong sign as the old punch (not checked); `lean_punch`, `leg_sweep`, `stare_down` have never been looked at; wall cracks; `compare.py`; other forms.
+
 # Plan: from small plays to told stories
 
 Replaces both older plans. (The examples lies and balloon were taken out: they break the newer hook rules. The example is now stories/moon.json.) Status: the user said "fix the skill first, then the video". Built: section 1 and 2 as `tools/tell.py` (one story file, its own checks) with `tools/look.py`, `STORY_SHEET.md` and a town set (`library/places/lane, square, porch`); from section 5 the narrator, story-written sounds and one-word captions. Examples: `stories/lies.json` and `stories/balloon.json` (new topic, written from the guide). Open: section 3 (foreground depth, more places), section 4, 60 s and HD.

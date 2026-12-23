@@ -130,6 +130,7 @@ export type ShotPlan = {
 	clock?: number;
 	scene?: string;
 	events?: {t: number; what: string}[];
+	warp?: [number, number][];   // [second of the shot, second of the performance]: slow motion and frozen frames, while the voice goes on
 	time: string;
 	lamps?: number;
 	place: PlacePlan;

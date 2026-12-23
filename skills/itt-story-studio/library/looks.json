@@ -285,5 +285,71 @@
    }
   ],
   "height": 1.04
+ },
+ "hidden_hero": {
+  "skin": "#f3cfae",
+  "hair": {
+   "style": "mop",
+   "colour": "#23202b"
+  },
+  "top": {
+   "kind": "hoodie",
+   "colour": "#ffc400",
+   "trim": "#fff6d6",
+   "second": "#1f2430"
+  },
+  "legs": {
+   "kind": "track",
+   "colour": "#23262f",
+   "trim": "#ffc400"
+  },
+  "shoes": "#ffffff",
+  "eyes": "sharp",
+  "height": 0.92
+ },
+ "school_giant": {
+  "skin": "#e0ab84",
+  "hair": {
+   "style": "buzz",
+   "colour": "#2b1d18"
+  },
+  "top": {
+   "kind": "blazer",
+   "colour": "#8f1f3a",
+   "trim": "#f0b429"
+  },
+  "legs": {
+   "kind": "trousers",
+   "colour": "#2b2f45"
+  },
+  "shoes": "#2b2b30",
+  "eyes": "bold",
+  "height": 1.32,
+  "extras": [
+   {
+    "kind": "chain",
+    "colour": "#f0b429"
+   }
+  ]
+ },
+ "little_sister": {
+  "skin": "#f3cfae",
+  "hair": {
+   "style": "pigtails",
+   "colour": "#23202b",
+   "band": "#ffc400"
+  },
+  "top": {
+   "kind": "overalls",
+   "colour": "#ff6f91",
+   "trim": "#fff6d6"
+  },
+  "legs": {
+   "kind": "skirt",
+   "colour": "#ff6f91"
+  },
+  "shoes": "#ffc400",
+  "eyes": "big",
+  "height": 0.64
  }
 }
