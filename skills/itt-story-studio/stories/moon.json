@@ -280,9 +280,9 @@
   },
   {
    "step": "how",
-   "say": "If the number's wrong, it opens your house to check.",
+   "say": "When the count is wrong, it tears your house open.",
    "key": {
-    "opens": "#7fd0ff"
+    "tears": "#ff5a4a"
    },
    "in": "square night",
    "camera": {
@@ -337,11 +337,11 @@
      "height": 5.4,
      "do": [
       "float 0",
-      "look man @check"
+      "look man @open"
      ],
      "feel": [
       "thinking",
-      "sideeye@check"
+      "sideeye@open"
      ]
     },
     {
@@ -354,7 +354,7 @@
      ],
      "do": [
       "float 0",
-      "fly 3.2 @opens for 0.7"
+      "fly 3.2 @tears for 0.7"
      ]
     }
    ],
@@ -381,12 +381,12 @@
      ],
      "turn": 40,
      "do": [
-      "look moon @opens",
-      "recoil @house"
+      "look moon @tears",
+      "recoil @open"
      ],
      "feel": [
       "smile",
-      "shock@house"
+      "shock@open"
      ]
     },
     "mom": {
@@ -396,23 +396,23 @@
      ],
      "turn": -40,
      "do": [
-      "look moon @opens",
-      "recoil @house"
+      "look moon @tears",
+      "recoil @open"
      ],
      "feel": [
       "smile",
-      "shock@house"
+      "shock@open"
      ]
     }
    },
    "sound": [
-    "a wooden roof creaking and lifting off @opens -7db"
+    "a wooden roof creaking and lifting off @tears -7db"
    ],
    "why": "The moon lifts the roof off a house like a lid and peers in at a family having dinner."
   },
   {
    "step": "odd",
-   "say": "But my little brother Pip was hiding his dinner.",
+   "say": "My little brother Pip was hiding his dinner.",
    "key": {
     "hiding": "#ffd84a"
    },
@@ -458,7 +458,7 @@
      "turn": 50,
      "do": [
       "look camera",
-      "kneel @brother",
+      "kneel @little",
       "point plate @hiding"
      ],
      "feel": [
@@ -721,7 +721,7 @@
     {
      "effect": "words",
      "at": [
-      1.3,
+      1.55,
       0.5,
       0.3
      ],
@@ -879,13 +879,13 @@
        {
         "at": 0,
         "from": [
-         -0.3,
-         1.5,
-         6.3
+         -2.0,
+         1.9,
+         5.9
         ],
         "look": [
          0,
-         0.85,
+         0.6,
          0.2
         ],
         "fov": 36
@@ -893,13 +893,13 @@
        {
         "at": "end",
         "from": [
-         -0.2,
-         1.4,
-         5.9
+         -1.8,
+         1.8,
+         5.4
         ],
         "look": [
          0,
-         0.8,
+         0.55,
          0.2
         ],
         "fov": 36
@@ -1069,13 +1069,14 @@
    "who": {
     "girl": {
      "at": [
-      -0.72,
-      0.55
+      -0.5,
+      0.5
      ],
      "turn": 35,
      "do": [
-      "cower",
-      "look baby @bed"
+      "stand",
+      "look baby @bed",
+      "recoil @burped"
      ],
      "feel": [
       "terrified",
@@ -1084,8 +1085,8 @@
     },
     "pip": {
      "at": [
-      0.42,
-      0.3
+      0.48,
+      0.25
      ],
      "turn": 30,
      "do": [
@@ -1144,8 +1145,9 @@
   },
   {
    "step": "truth",
-   "say": "A baby moon. Full of my brother's dinner.",
+   "say": "Number three: a baby moon, full of Pip's dinner.",
    "key": {
+    "three": "#ff5a4a",
     "baby": "#ffd84a"
    },
    "in": "kids_room night",
@@ -1155,18 +1157,18 @@
    "who": {
     "pip": {
      "at": [
-      -0.72,
+      -0.55,
       0.7
      ],
      "turn": 35,
      "do": [
       "stand",
       "look baby",
-      "wave @Full"
+      "wave @full"
      ],
      "feel": [
       "smile",
-      "giggle@Full"
+      "giggle@full"
      ]
     }
    },
@@ -1182,11 +1184,11 @@
      "height": 0.75,
      "do": [
       "float 0",
-      "float 0.15 @moon for 0.4"
+      "float 0.15 @baby for 0.4"
      ],
      "feel": [
       "smile",
-      "happy@Full"
+      "happy@full"
      ]
     },
     {
@@ -1205,11 +1207,23 @@
      "on": "baby",
      "colour": "#ffcf6a",
      "size": 0.7
+    },
+    {
+     "effect": "words",
+     "at": [
+      0.3,
+      1.05,
+      0.7
+     ],
+     "text": "3",
+     "from": "three",
+     "colour": "#ff5a4a",
+     "size": 1.3
     }
    ],
    "sound": [
     "a cute magical chime @baby -9db",
-    "tiny happy munching @Full -10db"
+    "tiny happy munching @full -10db"
    ],
    "why": "A tiny round moon with full cheeks beside the empty plate.",
    "of": "baby",
@@ -1379,172 +1393,327 @@
   },
   {
    "step": "last",
-   "say": "Now they both come at six. For dinner.",
+   "say": "Now it counts at six. One, two, three, four for dinner.",
    "key": {
     "dinner": "#ffd84a"
    },
    "rest": 0.5,
-   "in": "kids_room sunset",
-   "without": [
-    "roof",
-    "bed_left",
-    "bed_right"
-   ],
-   "camera": {
-    "keys": [
-     {
-      "at": 0,
-      "from": [
-       0.3,
-       2.0,
-       9.0
-      ],
-      "look": [
-       0,
-       1.7,
-       -1.8
-      ],
-      "fov": 46
+   "pictures": [
+    {
+     "in": "lane sunset",
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.2,
+         1.1,
+         8.6
+        ],
+        "look": [
+         0,
+         2.3,
+         -4
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.15,
+         1.05,
+         8.2
+        ],
+        "look": [
+         0,
+         2.5,
+         -4
+        ],
+        "fov": 46
+       }
+      ]
      },
-     {
-      "at": "end",
-      "from": [
-       0.4,
-       2.2,
-       9.8
-      ],
-      "look": [
-       0,
-       1.9,
-       -2
-      ],
-      "fov": 46
-     }
-    ]
-   },
-   "things": [
-    {
-     "thing": "table",
-     "name": "table",
-     "at": [
-      0,
-      0.5
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        1.0,
+        -17
+       ],
+       "height": 9,
+       "do": [
+        "fly 4.2 @Now for 0.9"
+       ],
+       "feel": [
+        "smile",
+        "happy@counts"
+       ]
+      },
+      {
+       "build": "moon",
+       "name": "baby",
+       "at": [
+        1.25,
+        1.0,
+        0.6
+       ],
+       "height": 0.75,
+       "do": [
+        "float 0.4 @counts for 0.5"
+       ],
+       "feel": [
+        "smile",
+        "laugh@counts"
+       ]
+      }
      ],
-     "size": [
-      2.6,
-      0.75,
-      1.0
-     ]
-    }
-   ],
-   "who": {
-    "girl": {
-     "at": [
-      -1.45,
-      0.9
+     "who": {
+      "girl": {
+       "at": [
+        -0.75,
+        1.9
+       ],
+       "turn": 10,
+       "do": [
+        "wave @it"
+       ],
+       "feel": [
+        "smile",
+        "laugh@six"
+       ]
+      },
+      "pip": {
+       "at": [
+        0.35,
+        1.7
+       ],
+       "turn": -5,
+       "do": [
+        "cheer @counts"
+       ],
+       "feel": [
+        "happy"
+       ]
+      }
+     },
+     "sound": [
+      "a happy dinner bell @six -11db"
      ],
-     "turn": 30,
-     "do": [
-      "stand",
-      "look moon @six",
-      "laugh @dinner"
-     ],
-     "feel": [
-      "smile",
-      "laugh@dinner"
-     ]
-    },
-    "pip": {
-     "at": [
-      1.45,
-      0.9
-     ],
-     "turn": -30,
-     "do": [
-      "stand",
-      "look baby @both",
-      "cheer @dinner"
-     ],
-     "feel": [
-      "happy",
-      "laugh@dinner"
-     ]
-    }
-   },
-   "builds": [
-    {
-     "build": "moon",
-     "name": "moon",
-     "at": [
-      0,
-      3.3,
-      -5.0
-     ],
-     "height": 4.2,
-     "do": [
-      "float 0",
-      "look table @dinner"
-     ],
-     "feel": [
-      "happy",
-      "laugh@dinner"
-     ]
+     "why": "The first street again, but at sunset: the moon rises and the kids wave, the baby moon beside them."
     },
     {
-     "build": "moon",
-     "name": "baby",
-     "at": [
-      0.55,
-      0.85,
-      -0.45
+     "in": "kids_room sunset",
+     "without": [
+      "roof",
+      "bed_left",
+      "bed_right"
      ],
-     "height": 0.75,
-     "do": [
-      "float 0",
-      "float 0.2 @dinner for 0.3"
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         0.3,
+         2.0,
+         9.0
+        ],
+        "look": [
+         0,
+         1.7,
+         -1.8
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         0.4,
+         2.2,
+         9.8
+        ],
+        "look": [
+         0,
+         1.9,
+         -2
+        ],
+        "fov": 46
+       }
+      ]
+     },
+     "things": [
+      {
+       "thing": "table",
+       "name": "table",
+       "at": [
+        0,
+        0.5
+       ],
+       "size": [
+        2.6,
+        0.75,
+        1.0
+       ]
+      }
      ],
-     "feel": [
-      "smile",
-      "laugh@dinner"
-     ]
-    },
-    {
-     "build": "dinner",
-     "name": "small_plate",
-     "at": [
-      0.75,
-      0.76,
-      0.7
+     "who": {
+      "girl": {
+       "at": [
+        -1.45,
+        0.9
+       ],
+       "turn": 30,
+       "do": [
+        "stand",
+        "look moon @One",
+        "laugh @dinner"
+       ],
+       "feel": [
+        "smile",
+        "laugh@dinner"
+       ]
+      },
+      "pip": {
+       "at": [
+        1.45,
+        0.9
+       ],
+       "turn": -30,
+       "do": [
+        "stand",
+        "look baby @two",
+        "cheer @dinner"
+       ],
+       "feel": [
+        "happy",
+        "laugh@dinner"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        3.3,
+        -5.0
+       ],
+       "height": 4.2,
+       "do": [
+        "float 0",
+        "look table @dinner"
+       ],
+       "feel": [
+        "happy",
+        "laugh@dinner"
+       ]
+      },
+      {
+       "build": "moon",
+       "name": "baby",
+       "at": [
+        0.55,
+        0.85,
+        -0.45
+       ],
+       "height": 0.75,
+       "do": [
+        "float 0",
+        "float 0.2 @dinner for 0.3"
+       ],
+       "feel": [
+        "smile",
+        "laugh@dinner"
+       ]
+      },
+      {
+       "build": "dinner",
+       "name": "small_plate",
+       "at": [
+        0.75,
+        0.76,
+        0.7
+       ],
+       "height": 0.25
+      },
+      {
+       "build": "dinner",
+       "name": "big_plate",
+       "at": [
+        -0.45,
+        0.76,
+        0.5
+       ],
+       "height": 0.45
+      }
      ],
-     "height": 0.25
-    },
-    {
-     "build": "dinner",
-     "name": "big_plate",
-     "at": [
-      -0.45,
-      0.76,
-      0.5
+     "fx": [
+      {
+       "effect": "confetti",
+       "at": [
+        0,
+        3.2,
+        0.3
+       ],
+       "from": "dinner"
+      },
+      {
+       "effect": "words",
+       "on": "girl",
+       "text": "1",
+       "from": "One",
+       "colour": "#ffd84a",
+       "size": 2.2,
+       "rise": -0.1,
+       "to": "end"
+      },
+      {
+       "effect": "words",
+       "on": "pip",
+       "text": "2",
+       "from": "two",
+       "colour": "#ffd84a",
+       "size": 2.2,
+       "rise": -0.1,
+       "to": "end"
+      },
+      {
+       "effect": "words",
+       "on": "baby",
+       "text": "3",
+       "from": "three",
+       "colour": "#ffd84a",
+       "size": 2.2,
+       "rise": 0.45,
+       "to": "end"
+      },
+      {
+       "effect": "words",
+       "at": [
+        -0.55,
+        2.15,
+        -2.2
+       ],
+       "text": "4",
+       "from": "four",
+       "colour": "#ffd84a",
+       "size": 3.2,
+       "to": "end"
+      }
      ],
-     "height": 0.45
+     "sound": [
+      "a bright pop @One -11db",
+      "a bright pop @two -11db",
+      "a bright pop @three -11db",
+      "a big low bell @four -9db",
+      "two giant and tiny burps @dinner+0.5 -8db"
+     ],
+     "why": "Everybody at one table; 1, 2, 3 and a big 4 pop over the girl, Pip, the baby moon and the giant moon.",
+     "on": "One"
     }
-   ],
-   "fx": [
-    {
-     "effect": "confetti",
-     "at": [
-      0,
-      3.2,
-      0.3
-     ],
-     "from": "dinner"
-    }
-   ],
-   "sound": [
-    "a happy dinner bell @six -11db",
-    "two giant and tiny burps @dinner+0.5 -8db"
-   ],
-   "why": "One tiny plate, one gigantic plate, both moons leaning in."
+   ]
   }
  ]
 }

@@ -23,27 +23,46 @@ def cast_voices(s):
         used.add(name); out[w] = {'kokoro': name, 'pitch': pitch, 'pace': r2(pace * 1.1)}   # a short is told briskly
     return out, v['feel']
 
+def timed_model(folder):
+    """The model knows how long it speaks each sound but does not say so. Add that as an output, once."""
+    out = folder / 'kokoro-timed.onnx'
+    if out.exists(): return out
+    try: import onnx   # pip install onnx
+    except ImportError: print('NOTE pip install onnx: then captions, cuts and sounds land exactly on the words'); return folder / 'kokoro-v1.0.onnx'
+    m = onnx.load(str(folder / 'kokoro-v1.0.onnx')); inside = '/encoder/Gather_output_0'
+    if not any(inside in n.output for n in m.graph.node): return folder / 'kokoro-v1.0.onnx'
+    m.graph.node.append(onnx.helper.make_node('Identity', [inside], ['duration'])); m.graph.output.append(onnx.helper.make_tensor_value_info('duration', onnx.TensorProto.INT64, [None])); onnx.save(m, str(out)); return out
+
+
 def kokoro(text, voice, folder, out):
     if not _KOKORO:
         from kokoro_onnx import Kokoro   # pip install kokoro-onnx
-        _KOKORO.append(Kokoro(str(folder / 'kokoro-v1.0.onnx'), str(folder / 'voices-v1.0.bin')))
-    a, sr = _KOKORO[0].create(text, voice=voice['kokoro'], speed=max(0.5, min(2, voice['pace'] / voice['pitch'])), lang='en-gb' if voice['kokoro'][0] == 'b' else 'en-us')   # the pitch makes it faster: ask for that much slower
+        _KOKORO.append(Kokoro(str(timed_model(folder)), str(folder / 'voices-v1.0.bin')))
+    speed = max(0.5, min(2, voice['pace'] / voice['pitch'])); lang = 'en-gb' if voice['kokoro'][0] == 'b' else 'en-us'   # the pitch makes it faster: ask for that much slower
+    a, sr, sounds = _KOKORO[0].create_timed(text, voice=voice['kokoro'], speed=speed, lang=lang, sentence_pause=0.12, clause_pause=0.04)
     with wave.open(str(out), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+    starts, fresh = [], True
+    for x in sounds:
+        if x.phoneme == ' ': fresh = True
+        elif fresh: starts.append(x.start); fresh = False
+    return starts if len(starts) == len(text.split()) else None
+
 
 def speak(text, voice, voices, out):
     """Piper line as mono float at RATE; quiet edges trimmed. No voices dir -> silence of a natural length."""
-    if not voices: return np.zeros(int(RATE * (0.25 + len(text) / 15)))
-    kept = voices / 'takes' / (hashlib.sha1(json.dumps([text, voice['kokoro'], voice['pitch'], voice['pace']] if 'kokoro' in voice else [text, voice['model'], voice.get('slow', 1.0)]).encode()).hexdigest()[:16] + '.wav')   # the voice never says a line twice the same way: keep the take, so the timing of a film stays put
+    if not voices: return np.zeros(int(RATE * (0.25 + len(text) / 15))), None
+    kept = voices / 'takes' / (hashlib.sha1(json.dumps(['timed', text, voice['kokoro'], voice['pitch'], voice['pace']] if 'kokoro' in voice else [text, voice['model'], voice.get('slow', 1.0)]).encode()).hexdigest()[:16] + '.wav')   # the voice never says a line twice the same way: keep the take, so the timing of a film stays put
     if not kept.exists():
         kept.parent.mkdir(exist_ok=True)
-        if 'kokoro' in voice: kokoro(text, voice, voices / 'kokoro', out)
+        if 'kokoro' in voice: kept.with_suffix('.json').write_text(json.dumps(kokoro(text, voice, voices / 'kokoro', out)))
         else: subprocess.run(['piper', '-m', str(voices / f"{voice['model']}.onnx"), '-f', str(out), '--length-scale', str(voice.get('slow', 1.0))], input=text.encode(), check=True, capture_output=True)
         shutil.copy(out, kept)
     out = kept
     with wave.open(str(out)) as f: a, sr = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768, f.getframerate()
     n = int(len(a) * RATE / sr / voice.get('pitch', 1.0)); a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a)  # pitch: >1 is a child
     loud = np.where(np.abs(a) > 0.015)[0]
-    return a[loud[0]:loud[-1] + 1] if len(loud) else a
+    a, first = (a[loud[0]:loud[-1] + 1], loud[0] / RATE) if len(loud) else (a, 0); times = kept.with_suffix('.json'); starts = json.loads(times.read_text()) if times.exists() else None
+    return a, starts and [max(0, x / voice.get('pitch', 1.0) - first) for x in starts]   # the sound, and when each word starts (None: not known)
 
 def save(a, path):
     with wave.open(str(path), 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
@@ -96,7 +115,7 @@ def main(story_path, engine, voices):
     # every sentence is its own take, spoken at the same time by as many voices as there are cores
     jobs = [(b['n'], j, k, who, part.strip()) for b in beats for j, (who, text, *_) in enumerate(lines(b)) for k, part in enumerate(re.findall(r'[^.!?]+[.!?]*', text))]
     feels = {b['n']: b.get('feel', {}) for b in beats}
-    with ThreadPoolExecutor(1 if better else 4) as pool: said = list(pool.map(lambda q: speak(q[4], voice_of(q[3], feels[q[0]].get(q[3])), voices, P / f'sound/takes/raw_{q[0]}_{q[1]}_{q[2]}.wav'), jobs))
+    with ThreadPoolExecutor(1 if better else 4) as pool: said = list(pool.map(lambda q: speak(q[4], voice_of(q[3], feels[q[0]].get(q[3])), voices, P / f'sound/takes/raw_{q[0]}_{q[1]}_{q[2]}.wav')[0], jobs))
     takes = {q[:3]: (q[4], a) for q, a in zip(jobs, said)}
     known, memory, offset, visited = {}, {'holds': {}, 'moved': set()}, 0.0, set()   # per place: who stands where and what lies there. That is the continuity
     words, spoken, shots, cuts, slow, board, log, sounds_at = [], [], [], [], [], [], [], []

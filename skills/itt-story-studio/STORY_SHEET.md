@@ -27,8 +27,8 @@ Then write the sentences in this order. 65 to 92 words, 12 words at most in a se
 | `odd` | our person and their detail, as a small joke | And my little brother Pip was hiding his dinner. |
 | `wrong` | it comes for us, step by step, one action a sentence | One. That's me. Two. That's Pip. / Three. / We don't have a three. |
 | `try` | the first try fails, and the biggest picture of the video happens | I pulled Pip down. Off came the roof. |
-| `truth` | a joke breaks the fear, then the reveal, then the creature's reason | And under Pip's bed, something burped. / A baby moon. / It was looking for its kid. |
-| `last` | the first line again, now friendly | Now they both come at six. For dinner. |
+| `truth` | a joke breaks the fear, then the reveal, then the creature's reason | And under Pip's bed, something burped. / Number three: a baby moon, full of Pip's dinner. / It was looking for its kid. |
+| `last` | the first line again, now friendly, with the thing that was counted or feared turned into a joke. The first picture comes back too, with the mood reversed | Now it counts at six. One, two, three, four for dinner. |
 
 (`law` and `person` may be added.) Rules that blind viewers taught us:
 - Name nobody who does not come back. Every person is the narrator, their family or the creature.
@@ -115,7 +115,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 5. `python3 tools/gate.py <engine>/render <engine>/<n> v1 --draft`, `tools/soundtrack.py`, `tools/finish.py`, `tools/video_qa.py`.
 6. Watch two pictures of every second. Fix the largest fault first. Then the scroll test again with the finished pictures: `python3 tools/panel.py stories/<n>.json <engine> --sheet sheet.jpg`. Show the user the draft, then make it HD.
 
-**Voices.** `pip install kokoro-onnx`; put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0, free, Apache-2.0) in `<dir>/kokoro`. `af_heart` is the best narrator.
+**Voices.** `pip install kokoro-onnx`; put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0, free, Apache-2.0) in `<dir>/kokoro`. `af_heart` is the best narrator. `pip install onnx` too: then every word's time is exact, and captions, cuts and sounds land on it.
 
 ## New places and things
 

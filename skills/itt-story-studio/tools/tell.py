@@ -130,8 +130,8 @@ def main(path, engine, voices, only_check=False):
     for n, l in enumerate(s['lines'], 1):
         t += l.get('pause', 0); begin = t
         for k, (who, text) in enumerate(spoken(l['say'], l.get('quote'))):
-            v = voice(who); v['pace'] = r2(v['pace'] * l.get('pace', 1)); a = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
-            w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
+            v = voice(who); v['pace'] = r2(v['pace'] * l.get('pace', 1)); a, known = speak(text, v, voices, P / 'sound/takes/raw.wav'); f = f'sound/takes/{n:02d}_{k}.wav'; save(a, P / f); long = len(a) / RATE
+            w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = known or np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
             words += [[x, round(t + b, 3)] for x, b in zip(w, starts)]; takes.append({'at': round(t, 3), 'seconds': round(long, 3), 'who': who, 'text': text, 'file': f, 'beat': n}); t += long + (0.05 if text[-1] == ',' else 0.12)
         spans.append((begin, t)); t += l.get('rest', 0.02)
     noises, total = [], t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
