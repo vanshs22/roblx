@@ -394,7 +394,7 @@
    "pictures": [
     {
      "in": "high_street night",
-     "see": "dutch rook side:35",
+     "see": "full rook side:35",
      "who": {
       "rook": {
        "at": [
@@ -725,15 +725,7 @@
        ]
       }
      },
-     "on": "never",
-     "fx": [
-      {
-       "effect": "glow_eyes",
-       "on": "stranger",
-       "from": "seen",
-       "to": "end"
-      }
-     ]
+     "on": "never"
     }
    ],
    "sound": [
