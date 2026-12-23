@@ -252,3 +252,18 @@ Use at least two lights in a story and change at the turn. **Every picture needs
 `generators/moon_room.py` makes a creature with a face, a room and its furniture; copy it.
 
 Streets are wet (`"wet": 0.75` on the paving): puddles that mirror lamps and houses give more depth than anything else. A place is a file in `library/places` with `builds` and `views` (`from`, `look`, `fov`). It needs a landmark at the end of the street, houses on both sides, lamps, clutter, and something near the lens. A thing is a file in `library/builds`: a flat list of parts. Give it one or two features that name it at a glance, in the same colours as when somebody wears it.
+
+## Characters (the character designer's job)
+
+Every figure is the human build: shaped shoulders and waist, a neck, round limbs, fingers. Give a cast entry `"build": "blocky"` only for a deliberate toy or statue.
+
+Start from `library/cast10.json` (ten designed characters) and change it; do not invent a figure from nothing. Draw a sheet and look at it before any story shot: `python3 tools/cast_sheet.py <engine> sheet.jpg <roster.json>`.
+
+A character the viewer can tell apart in half a second has:
+- one hair silhouette nobody else in the story has (`curtain long spiky swept ponytail pigtails bun curls afro mop buzz bald`);
+- one main colour of its own; two people never share it;
+- one thing on the body that says who they are (`drape cloak brooch sash chain satchel apron rope scarf glasses beard`);
+- eyes and a resting face that match the temper (`calm stern smug happy smile surprised`);
+- a `height` when age or size matters (child 0.78, big 1.18).
+
+The lead gets the richest outfit (`drape` with gold), the others get less, so the eye goes to the lead. Story-only words for captions: `"caption_style": "cinematic"` in the words file gives the cream-to-gold serif.

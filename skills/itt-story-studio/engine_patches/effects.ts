@@ -185,6 +185,25 @@ const sparks: Maker = ({amount, size, colour}, roll) => {
 	);
 };
 
+// thin gold threads of light that wind round somebody, passing in front and behind
+const ribbons: Maker = ({amount, size, colour}, roll) => {
+	const each = 70;
+	const seeds = seedsFor(Math.round(4 * amount), roll);
+	const tone = hot(colour ?? '#ffcc66', 2.6);
+	return together(
+		swarm(seeds.length * each, flat({map: softDot(), color: tone, blending: AdditiveBlending}), (i, {t, spot, strength}) => {
+			const [a, b, c] = seeds[Math.floor(i / each)];
+			const along = (i % each) / each;   // 0 the thin tail, 1 the bright head
+			const turn = (t * (0.35 + b * 0.2) + a) * 6.283 - (1 - along) * 2.6;
+			const reach = size * (0.75 + c * 0.45);
+			const at = new Vector3(spot.x + Math.cos(turn) * reach, spot.y - size * (1.15 - 0.55 * b - 0.18 * Math.sin(turn * 1.7 + c * 6)), spot.z + Math.sin(turn) * reach * 0.8);
+			const wide = 0.11 * along * strength * size;
+			return {at, size: [wide, wide]};
+		}),
+		lamp(colour ?? '#ffcc66', 1.4 * size, 4, 0.5),
+	);
+};
+
 const puffs = (count: number, colour: string, opacity: number, place: (seed: number[], frame: Frame) => {at: Vector3; size: number} | null, roll: () => number) => {
 	const seeds = seedsFor(count, roll);
 	const {canvas, pen} = canvasOf(160, 160);
@@ -427,7 +446,7 @@ const impact: Maker = ({colour, size}, roll) => {
 };
 const TURN = Math.PI * 2;
 
-const MAKERS: Record<string, Maker> = {aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
+const MAKERS: Record<string, Maker> = {ribbons, aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
 const ON_THE_PICTURE = ['glow_eyes', 'drain', 'shake'];
 
 export const EFFECT_NAMES = [...Object.keys(MAKERS), ...ON_THE_PICTURE];

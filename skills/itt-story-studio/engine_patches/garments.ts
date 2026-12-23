@@ -351,6 +351,21 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 			if (side === 'pz' || side === 'nz') collar(pen, w, ppu, g.trim, tint(g.trim, -0.4));
 		},
 	}),
+	// a long dark coat closed to the neck, one stitched gold edge down the front
+	tunic: (g) => ({
+		length: 2.5,
+		cuff: 'rib',
+		roughness: 0.93,
+		bumpScale: 1.6,
+		bump: (_side, pen, w, h, ppu) => weave(pen, w, h, Math.max(3, ppu * 0.02), 70),
+		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
+		torso: (side, pen, w, h, ppu) => {
+			fill(pen, w, h, g.colour, 5);
+			if (isCap(side)) return;
+			band(pen, w, 0, 0.16 * ppu, tint(g.colour, 0.08), ppu);
+			if (side === 'pz') outline(pen, [[w * 0.62, 0.16 * ppu], [w * 0.56, h * 0.42], [w * 0.57, h]], ppu * 0.03, g.trim, false);
+		},
+	}),
 	knit: (g) => ({
 		length: 1.62,
 		cuff: 'rib',

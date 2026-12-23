@@ -1,0 +1,322 @@
+{
+ "_": "Ten designed characters, one style (the human build), each told apart by hair, silhouette and one colour. Copy an entry's \"cast\" into a story's cast; change colours for a relative or a crowd member.",
+ "kael": {
+  "note": "the quiet hero: a heavy green drape, one eye behind the hair",
+  "face": "calm",
+  "cast": {
+   "skin": "#b07c5c",
+   "hair": {
+    "style": "curtain",
+    "colour": "#1b1620"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#22232b",
+    "trim": "#c9a45c"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#1b1a22",
+    "trim": "#c9a45c"
+   },
+   "shoes": "#17141a",
+   "eyes": "sharp",
+   "extras": [
+    {
+     "kind": "drape",
+     "colour": "#2b3325"
+    }
+   ]
+  }
+ },
+ "mira": {
+  "note": "the bright one: long copper hair, a wine cloak",
+  "face": "happy",
+  "cast": {
+   "skin": "#f0c6a0",
+   "hair": {
+    "style": "long",
+    "colour": "#a4461f"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#6e2436",
+    "trim": "#e6c27a"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#3a2230",
+    "trim": "#e6c27a"
+   },
+   "shoes": "#17141a",
+   "eyes": "big",
+   "extras": [
+    {
+     "kind": "cloak",
+     "colour": "#8d2f3f"
+    },
+    {
+     "kind": "brooch"
+    }
+   ]
+  }
+ },
+ "rook": {
+  "note": "the rival: white spikes, a red sash, a gold chain",
+  "face": "smug",
+  "cast": {
+   "skin": "#8d5a3c",
+   "hair": {
+    "style": "spiky",
+    "colour": "#e9e6ee"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#30343c",
+    "trim": "#d8d8e0"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#23252c",
+    "trim": "#d8d8e0"
+   },
+   "shoes": "#17141a",
+   "eyes": "sharp",
+   "extras": [
+    {
+     "kind": "sash",
+     "colour": "#b3282d"
+    },
+    {
+     "kind": "chain"
+    }
+   ]
+  }
+ },
+ "oren": {
+  "note": "the old teacher: bald, white beard, round glasses",
+  "face": "smile",
+  "cast": {
+   "skin": "#d9a47e",
+   "hair": {
+    "style": "bald",
+    "colour": "#000000"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#6b4a32",
+    "trim": "#c9a45c"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#3f3026",
+    "trim": "#c9a45c"
+   },
+   "shoes": "#17141a",
+   "eyes": "small",
+   "extras": [
+    {
+     "kind": "beard",
+     "colour": "#ece8e0"
+    },
+    {
+     "kind": "glasses",
+     "colour": "#8a6a34"
+    },
+    {
+     "kind": "cloak",
+     "colour": "#4c3b2a"
+    }
+   ]
+  }
+ },
+ "sable": {
+  "note": "the hunter: a violet ponytail, hard eyes",
+  "face": "stern",
+  "cast": {
+   "skin": "#c68a66",
+   "hair": {
+    "style": "ponytail",
+    "colour": "#43215e"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#1c1a24",
+    "trim": "#b48ce0"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#17151d",
+    "trim": "#b48ce0"
+   },
+   "shoes": "#17141a",
+   "eyes": "bold",
+   "extras": [
+    {
+     "kind": "cloak",
+     "colour": "#4a2d6b"
+    },
+    {
+     "kind": "brooch",
+     "colour": "#cfd2dc"
+    }
+   ]
+  }
+ },
+ "pip": {
+  "note": "the kid: ginger mop, a satchel nearly as big as him",
+  "face": "surprised",
+  "cast": {
+   "skin": "#f4cfae",
+   "hair": {
+    "style": "mop",
+    "colour": "#d9691f"
+   },
+   "top": {
+    "kind": "knit",
+    "colour": "#d69a2d",
+    "trim": "#fff1c8"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#5a4632",
+    "trim": "#fff1c8"
+   },
+   "shoes": "#17141a",
+   "eyes": "big",
+   "extras": [
+    {
+     "kind": "satchel",
+     "colour": "#d9c9a0"
+    }
+   ],
+   "height": 0.78
+  }
+ },
+ "brisa": {
+  "note": "the elder: a silver bun and a teal drape",
+  "face": "calm",
+  "cast": {
+   "skin": "#a9704e",
+   "hair": {
+    "style": "bun",
+    "colour": "#b9c3d1"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#173f45",
+    "trim": "#e0c890"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#102c31",
+    "trim": "#e0c890"
+   },
+   "shoes": "#17141a",
+   "eyes": "round",
+   "extras": [
+    {
+     "kind": "drape",
+     "colour": "#1f6a6c"
+    }
+   ]
+  }
+ },
+ "bront": {
+  "note": "the big one: cropped hair, a leather apron and a coil of rope",
+  "face": "smile",
+  "cast": {
+   "skin": "#7a4a32",
+   "hair": {
+    "style": "buzz",
+    "colour": "#2a1a12"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#8a5a34",
+    "trim": "#d9b377"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#3d2c1f",
+    "trim": "#d9b377"
+   },
+   "shoes": "#17141a",
+   "eyes": "small",
+   "extras": [
+    {
+     "kind": "apron",
+     "colour": "#4f3524"
+    },
+    {
+     "kind": "rope"
+    }
+   ],
+   "height": 1.18
+  }
+ },
+ "nyx": {
+  "note": "the runner: teal pigtails and a red scarf",
+  "face": "smile",
+  "cast": {
+   "skin": "#f1c6a2",
+   "hair": {
+    "style": "pigtails",
+    "colour": "#12a5a0"
+   },
+   "top": {
+    "kind": "hoodie",
+    "colour": "#22202a",
+    "trim": "#7ff0e6"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#2a2733",
+    "trim": "#7ff0e6"
+   },
+   "shoes": "#17141a",
+   "eyes": "wide",
+   "extras": [
+    {
+     "kind": "scarf",
+     "colour": "#d8402f"
+    }
+   ],
+   "height": 0.92
+  }
+ },
+ "vesper": {
+  "note": "the stranger: long white hair and a black cloak",
+  "face": "stern",
+  "cast": {
+   "skin": "#e8ddd6",
+   "hair": {
+    "style": "curtain",
+    "colour": "#d9d6e4"
+   },
+   "top": {
+    "kind": "tunic",
+    "colour": "#101014",
+    "trim": "#8d8d9c"
+   },
+   "legs": {
+    "kind": "track",
+    "colour": "#0d0d11",
+    "trim": "#8d8d9c"
+   },
+   "shoes": "#17141a",
+   "eyes": "sharp",
+   "extras": [
+    {
+     "kind": "cloak",
+     "colour": "#15141b"
+    },
+    {
+     "kind": "brooch",
+     "colour": "#8fb8d8"
+    }
+   ],
+   "height": 1.08
+  }
+ }
+}

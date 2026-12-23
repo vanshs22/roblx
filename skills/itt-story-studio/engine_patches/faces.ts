@@ -317,6 +317,13 @@ const FACES: Record<string, Drawing> = {
 		const [x, y] = h.m;
 		h.curve([x - h.w * 0.6, y + h.w * 0.2], [x - h.w * 0.06, y - h.w * 0.18], [x + h.w * 0.6, y + h.w * 0.06], h.t * 1.05, 0.6);
 	},
+	calm: (h) => {   // heavy lids, a short straight mouth: somebody nothing surprises
+		h.ring(-1, {dot: 0.95, pupil: [0.1, -0.25], lid: {close: 0.56, tilt: 0.12, weight: 2.4}});
+		h.ring(1, {dot: 0.95, pupil: [0.1, -0.25], size: 0.98, lid: {close: 0.54, tilt: 0.12, weight: 2.4}});
+		brow(h, -1, 1.55, 1.6, 0.6);
+		brow(h, 1, 1.55, 1.6, 0.6);
+		flatMouth(h, 0.45, -0.04);
+	},
 	smug: (h) => {
 		h.ring(-1, {pupil: [0.35, -0.2], lid: {close: 0.4, tilt: 0.05, weight: 1.5}});
 		h.ring(1, {pupil: [0.35, -0.2], size: 0.97, lid: {close: 0.36, tilt: 0.05, weight: 1.5}});

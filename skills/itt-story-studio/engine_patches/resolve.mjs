@@ -62,7 +62,7 @@ const readCast = (path) => {
 	const cast = readJson(path);
 	for (const [who, entry] of Object.entries(cast)) {
 		const where = `cast "${who}"`;
-		allow(entry, ['skin', 'hair', 'eyes', 'top', 'legs', 'shoes', 'soles', 'feet', 'hat', 'extras', 'height'], where);
+		allow(entry, ['skin', 'hair', 'eyes', 'top', 'legs', 'shoes', 'soles', 'feet', 'hat', 'extras', 'height', 'build'], where);
 		if (!entry.skin || !entry.top || !entry.legs || !entry.hair) fail(`${where} is unfinished. Every figure needs skin, hair, top and legs. Use {"style": "bald", "colour": "#000000"} for no hair.`);
 		allow(entry.hair, ['style', 'colour', 'band'], `${where} hair`);
 		need(entry.hair, ['style', 'colour'], `${where} hair`);
@@ -652,7 +652,7 @@ const SIZES = {draft: {size: [540, 960], fps: 30, fine: false}, full: {size: [10
 
 export const resolveShort = (folder, {quality = 'draft', final = false, stills = false} = {}) => {
 	const raw = need(allow(readJson(join(folder, 'short.json')), ['name', 'words', 'cast', 'faces', 'shots', 'cut_lead', 'hold_after', 'fps', 'music', 'music_level', 'auto_sounds'], 'short.json'), ['name', 'words', 'cast', 'shots'], 'short.json');
-	const spokenWords = need(allow(readJson(join(folder, raw.words)), ['voice_seconds', 'words', 'shown_as', 'coloured', 'measured', 'caption_words', 'caption_size'], raw.words), ['voice_seconds', 'words'], raw.words);
+	const spokenWords = need(allow(readJson(join(folder, raw.words)), ['voice_seconds', 'words', 'shown_as', 'coloured', 'measured', 'caption_words', 'caption_size', 'caption_style'], raw.words), ['voice_seconds', 'words'], raw.words);
 	const words = spokenWords.words.map(([text, start]) => ({text, start, key: spoken(text)}));
 	words.forEach((word, i) => {
 		if (i && word.start < words[i - 1].start) fail(`${raw.words}: "${word.text}" starts before the word in front of it.`);
@@ -690,8 +690,9 @@ export const resolveShort = (folder, {quality = 'draft', final = false, stills =
 	}
 	const captions = phrases(words, shown, spokenWords.caption_words).flatMap((phrase) => phrase.map((word) => {
 		const i = words.indexOf(word);
-		const parts = phrase.map((other) => ({text: captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
-		return {text: parts.map(({text}) => text).join(' '), parts, ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + (words[i + 1] && words[i + 1].start - word.start > 0.9 ? 0.65 : 1.0))};
+		const cinema = spokenWords.caption_style === 'cinematic';
+		const parts = phrase.map((other) => ({text: cinema ? captionText(other.text, shown) : captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
+		return {text: parts.map(({text}) => text).join(' '), parts, ...(cinema ? {style: 'cinematic'} : {}), ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + (words[i + 1] && words[i + 1].start - word.start > 0.9 ? 0.65 : 1.0))};
 	}));
 	const faces = {...(existsSync(SHARED_FACES) ? readJson(SHARED_FACES) : {}), ...(raw.faces ? readJson(join(folder, raw.faces)) : {})};
 	const plan = {name: raw.name, fps, width: size[0], height: size[1], frames, fine, preview: final ? '' : `${raw.name} ${quality} preview`, cast, builds: buildFiles, faces, captions, shots: read.map(({shot}) => shot), sheet: null, voiced: Boolean(spokenWords.measured), music: raw.music ?? 'tune', music_level: raw.music_level ?? 0, measure: true, every_picture: stills};

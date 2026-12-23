@@ -8,6 +8,7 @@ export type Garment = {kind: string; colour: string; trim?: string; second?: str
 export type Feet = {kind: string; colour?: string; trim?: string; size?: number; off?: 'left' | 'right'};
 export type CastEntry = {
 	skin: string;
+	build?: 'human' | 'blocky';   // human unless a cast entry asks for the old box figure
 	hair?: {style: string; colour: string; band?: string};
 	eyes?: string;
 	top: Garment;
@@ -152,7 +153,7 @@ export type ShotPlan = {
 	matters: {thing: string; from: number; to: number; why: string}[];
 };
 
-export type Caption = {text: string; start: number; end: number; colour?: string; size?: number; parts?: {text: string; colour: string}[]};
+export type Caption = {text: string; start: number; end: number; colour?: string; size?: number; parts?: {text: string; colour: string}[]; style?: 'cinematic'};
 
 export type SheetPlan =
 	| {kind: 'cast'; who: string[]}

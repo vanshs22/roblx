@@ -4,6 +4,7 @@ import {type Bender, makeBender} from './bend';
 import {type FaceName, type FaceStyle, faceTexture} from './faces';
 import {asHeight, asTexture, canvasOf, type Pen} from './pen';
 
+import {ARM, LEG, neckAndHands, reshape, roundLimb, TORSO} from './human';
 export const STUD = 0.33;
 export const BODY = {torso: {w: 2, h: 2, d: 1}, arm: {w: 1, h: 2, d: 1}, leg: {w: 1, h: 2, d: 1}};
 export const SHOULDER = {x: BODY.torso.w / 2, y: BODY.torso.h / 2 + 0.5};
@@ -16,11 +17,13 @@ export type Side = 'px' | 'nx' | 'py' | 'ny' | 'pz' | 'nz';
 export type Limb = 'L' | 'R';
 export type Paint = (side: Side, pen: Pen, w: number, h: number, ppu: number) => void;
 export type Surface = {paint: Paint; bump?: Paint; bumpScale?: number; roughness?: number};
-export type Detail = {ppu: number; bump: boolean};
+export type Detail = {ppu: number; bump: boolean; human?: boolean};
 
 export type HeadShape = {w: number; h: number; d: number; r: number; taper: number; colour: string; sink: number; square?: number; bottom?: number};
 
-export const headShape = (colour: string): HeadShape => ({w: 1.32, h: 1.46, d: 1.24, r: 0.45, taper: 0.02, square: 3.1, bottom: 0.2, colour, sink: 0.03});
+export const headShape = (colour: string, human = false): HeadShape => human
+	? {w: 1.14, h: 1.34, d: 1.12, r: 0.48, taper: 0.03, square: 2.7, bottom: 0.4, colour, sink: -0.2}
+	: ({w: 1.32, h: 1.46, d: 1.24, r: 0.45, taper: 0.02, square: 3.1, bottom: 0.2, colour, sink: 0.03});
 
 export type Look = {
 	head: HeadShape;
@@ -145,7 +148,7 @@ export const paintedBox = (w: number, h: number, d: number, r: number, surface: 
 		material.bumpMap = asHeight(paintAtlas(layout, surface.bump, detail.ppu, '#808080'));
 		material.bumpScale = surface.bumpScale ?? 1;
 	}
-	return solid(mapToAtlas(rounded(w, h, d, r), layout), material);
+	return solid(mapToAtlas(detail.human ? roundLimb(w, h, d) : rounded(w, h, d, r), layout), material);
 };
 
 const headProfile = (shape: HeadShape): [number, number][] => {
@@ -324,6 +327,12 @@ export const buildFigure = (look: Look, stiff = false): Figure => {
 	const figure: Figure = {root, hips, chest, head, armL: left.pivot, armR: right.pivot, legL: legL.pivot, legR: legR.pivot, handL: left.hand, handR: right.hand, foreL: left.bender.frames[0], foreR: right.bender.frames[0], shinL: legL.bender.frames[0], shinR: legR.bender.frames[0], footL: legL.bender.frames[1], footR: legR.bender.frames[1], bends: {armL: left.bender, armR: right.bender, legL: legL.bender, legR: legR.bender}, look, setPose, setFace};
 	setPose({}, {x: 0, y: 0, z: 0, turn: 0});
 	look.dress(figure);
+	if (look.detail.human) {
+		reshape(chest, [head, left.pivot, right.pivot], TORSO, 0);
+		for (const [{pivot, bender}, side] of [[left, 1], [right, -1]] as const) reshape(pivot, bender.frames, ARM, side * (HAND.x + 0.002), 0.09);
+		for (const [{pivot, bender}, side] of [[legL, 1], [legR, -1]] as const) reshape(pivot, bender.frames, LEG, -side * (BODY.leg.w / 2), 0.02, -1.75);
+		neckAndHands(chest, [left.hand, right.hand], look.head.colour, BODY.torso.h);
+	}
 	for (const bender of Object.values(figure.bends)) {
 		bender.stiff = stiff;
 		if (!stiff) bender.skin();

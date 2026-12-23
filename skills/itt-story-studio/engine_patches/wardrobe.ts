@@ -1,4 +1,4 @@
-import {BoxGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, DoubleSide, Group, IcosahedronGeometry, LatheGeometry, type Material, type Mesh, MeshStandardMaterial, SphereGeometry, TorusGeometry, Vector2, Vector3} from 'three';
+import {BoxGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, TubeGeometry, DoubleSide, Group, IcosahedronGeometry, LatheGeometry, type Material, type Mesh, MeshStandardMaterial, SphereGeometry, TorusGeometry, Vector2, Vector3} from 'three';
 import {type Detail, type Figure, headShape, type Look, matte, type Paint, paintedBox, rounded, solid, type Surface} from './body';
 import type {FaceStyle} from './faces';
 import {FEET_NAMES, footwearOf} from './feet';
@@ -266,6 +266,84 @@ const EXTRAS: Record<string, (figure: Figure, colour: string | undefined, detail
 		inner.rotation.x = Math.PI / 2;
 		figure.chest.add(medal, inner);
 	},
+	// shortcut: the cloak is one stiff curved sheet, give it spring follow-through when somebody has to run in it
+	cloak: (figure, colour = '#2a2438') => {
+		const wool = matte({color: colour, roughness: 0.9});
+		wool.side = DoubleSide;
+		const gold = matte({color: '#d8b25a', metalness: 0.75, roughness: 0.32});
+		// an arc behind the back and over the sides, wider at the hem
+		const sheet = solid(new CylinderGeometry(1.75, 2.35, 3.4, 48, 8, true, Math.PI * 0.58, Math.PI * 0.84), wool);
+		sheet.scale.z = 0.42;
+		figure.chest.add(put(sheet, 0, 0.42, -0.02));
+		for (const [y, r] of [[2.1, 1.76], [-1.3, 2.35]]) {
+			const hem = solid(new TorusGeometry(r, 0.045, 8, 48, Math.PI * 0.84), gold);
+			hem.rotation.x = Math.PI / 2;
+			hem.rotation.z = Math.PI * 1.08;
+			hem.scale.y = 0.42;
+			figure.chest.add(put(hem, 0, y, -0.02));
+		}
+		for (const s of [-1, 1]) {
+			const collar = put(solid(rounded(0.86, 0.26, 1.16, 0.12), wool), s * 0.94, 2.06, -0.05);
+			collar.rotation.z = -s * 0.16;
+			figure.chest.add(collar);
+		}
+	},
+	// a heavy cloth thrown over one shoulder, with stitched gold, cords and a buckled strap
+	drape: (figure, colour = '#22261f') => {
+		const wool = matte({color: colour, roughness: 0.95});
+				const gold = matte({color: '#b9974e', metalness: 0.6, roughness: 0.42});
+		const rope = (points: number[][], wide: number, material: Material) =>
+			solid(new TubeGeometry(new CatmullRomCurve3(points.map(([x, y, z]) => new Vector3(x, y, z))), 48, wide, 10), material);
+		// cloth with real folds: a cone whose radius ripples round it, deeper toward the hem
+		const folds = (top: number, hem: number, high: number, y: number, lean: number) => {
+			const shape = new CylinderGeometry(top, hem, high, 96, 16, true);
+			const points = shape.attributes.position;
+			for (let i = 0; i < points.count; i++) {
+				const [x, up, z] = [points.getX(i), points.getY(i), points.getZ(i)];
+				const down = 0.5 - up / high;
+				const ripple = 1 + (0.02 + 0.11 * down) * Math.sin(Math.atan2(x, z) * 9 + down * 2.2);
+				points.setXYZ(i, x * ripple, up, z * ripple);
+			}
+			shape.computeVertexNormals();
+			const sheet = solid(shape, wool);
+			wool.side = DoubleSide;
+			sheet.scale.z = 0.72;
+			sheet.rotation.z = lean;
+			figure.chest.add(put(sheet, -1.45, y, -0.02));
+		};
+		folds(0.5, 1.12, 1.25, 1.62, -0.32);   // over the shoulder
+		folds(0.86, 1.2, 3.1, -0.1, -0.04);   // hanging to the knee
+		// the stitched loop on the shoulder
+		const loop: number[][] = [];
+		for (let i = 0; i <= 24; i++) {
+			const a = (i / 24) * Math.PI * 2;
+			loop.push([-1.45 + 0.36 * Math.sin(a), 1.3 + 0.15 * Math.sin(a * 2), 0.82]);
+		}
+		figure.chest.add(rope(loop, 0.022, gold));
+		for (const dx of [-0.07, 0.03, 0.13]) figure.chest.add(rope([[-0.55 + dx, 1.6, 0.66], [-0.72 + dx * 2, 0.7, 0.8], [-0.62 + dx, -0.4, 0.72]], 0.024, gold));
+		figure.chest.add(strap(new Vector3(-0.5, 1.6, 0.62), new Vector3(0.28, 0.2, 0.64), 0.15, matte({color: '#3b2a20', roughness: 0.6})));
+		for (const [y, w] of [[0.18, 0.5], [-0.08, 0.5]]) figure.chest.add(put(solid(rounded(w, 0.07, 0.09, 0.02), gold), 0.3, y, 0.66));
+		for (const x of [0.08, 0.52]) figure.chest.add(put(solid(rounded(0.07, 0.3, 0.09, 0.02), gold), x, 0.05, 0.66));
+		const disc = put(solid(new TorusGeometry(0.23, 0.055, 10, 28), gold), -0.52, 1.72, 0.72);
+		figure.chest.add(disc, put(solid(new SphereGeometry(0.11, 16, 12), gold), -0.52, 1.72, 0.72));
+		for (let i = 0; i < 8; i++) {
+			const spoke = put(solid(rounded(0.035, 0.42, 0.035, 0.01), gold), -0.52, 1.72, 0.72);
+			spoke.rotation.z = (i / 8) * Math.PI;
+			figure.chest.add(spoke);
+		}
+		figure.chest.add(put(solid(new ConeGeometry(0.11, 0.5, 14), matte({color: '#7a3b32', roughness: 0.9})), -0.5, 0.82, 0.86));
+		figure.chest.add(rope([[-0.52, 1.5, 0.74], [-0.49, 1.25, 0.86], [-0.5, 1.05, 0.86]], 0.02, gold));
+	},
+	brooch: (figure, colour = '#e0b85a') => {
+		const gold = matte({color: colour, metalness: 0.8, roughness: 0.25});
+		const gem = matte({color: '#7a1f3d', metalness: 0.3, roughness: 0.15});
+		const disc = put(solid(new CylinderGeometry(0.19, 0.19, 0.07, 24), gold), 0.55, 1.78, 0.6);
+		disc.rotation.x = Math.PI / 2;
+		figure.chest.add(disc, put(solid(new SphereGeometry(0.09, 16, 12), gem), 0.55, 1.78, 0.66));
+		for (const [x, long] of [[0.47, 0.62], [0.63, 0.46]]) {
+			figure.chest.add(put(solid(new CylinderGeometry(0.016, 0.016, long, 8), gold), x, 1.72 - long / 2, 0.62), put(solid(new ConeGeometry(0.07, 0.2, 12), gold), x, 1.64 - long, 0.62));
+		}
+	},
 	sash: (figure, colour = '#c8322b') => {
 		const silk = matte({color: colour, roughness: 0.55});
 		const edge = matte({color: tint(colour, 0.45), roughness: 0.5});
@@ -318,6 +396,7 @@ const dressed = (g: Garment, trim: string, second: string): Trim => ({colour: g.
 const PAPER = '#f3f1ec';
 
 export const lookOf = (entry: CastEntry, detail: Detail, seed: number): Look => {
+	if (entry.build !== 'blocky') detail = {...detail, human: true};
 	const top = TOPS[entry.top.kind](dressed(entry.top, PAPER, entry.top.kind === 'overalls' ? '#d8402f' : '#f6f3ea'));
 	const leg = LEGS[entry.legs.kind](dressed(entry.legs, PAPER, PAPER));
 	const tone = litSkin(entry.skin);
@@ -349,7 +428,7 @@ export const lookOf = (entry: CastEntry, detail: Detail, seed: number): Look => 
 		}
 	};
 	return {
-		head: headShape(tone),
+		head: headShape(tone, entry.build !== 'blocky'),
 		detail,
 		face: {tall: 1, line: 0.02, thick: 0.038, pupil: 0.03, look: [0, 0], mouthWidth: 0.3, seed, eyeL: [-0.24, 0.8], eyeR: [0.21, 0.79], radiusL: 0.165, radiusR: 0.185, mouth: [0, 0.46], ...EYES[entry.eyes ?? 'round']},
 		torso: {paint: top.torso, bump: top.bump, roughness: top.roughness, bumpScale: top.bumpScale},
@@ -361,8 +440,15 @@ export const lookOf = (entry: CastEntry, detail: Detail, seed: number): Look => 
 			dressLegs(figure);
 			const hair = entry.hair ?? {style: 'bald', colour: '#000000'};
 			figure.head.add(buildHair(figure.look.head, hair.style, hair.colour, hair.band, entry.hat ? COVERS[entry.hat.kind] : null));
+			const worn = figure.head.children.length;
 			if (entry.hat) figure.head.add(HATS[entry.hat.kind](dressed(entry.hat, PAPER, PAPER)));
 			for (const extra of entry.extras ?? []) EXTRAS[extra.kind](figure, extra.colour, detail);
+			// hats, glasses and beards are measured for the blocky head: shrink them onto the head this figure has
+			const fit = new Vector3(figure.look.head.w / 1.32, figure.look.head.h / 1.46, figure.look.head.d / 1.24);
+			for (const piece of figure.head.children.slice(worn)) {
+				piece.position.multiply(fit);
+				piece.scale.multiply(fit);
+			}
 		},
 	};
 };

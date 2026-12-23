@@ -207,6 +207,19 @@ const STYLES: Record<string, (roll: Roll) => Style> = {
 			...[-1, 1].flatMap((side) => [0, 1, 2].map((k): Lock => ({path: [[side * 14, 0.04, 0.08], [side * (24 + k * 17), 0.46 + k * 0.05, 0.17 - k * 0.012], [side * (60 + k * 10), 1.0 + k * 0.05, 0.12]], width: 0.42, thick: 0.13}))),
 		],
 	}),
+	// long and layered, the front swept across one eye
+	curtain: (roll) => ({
+		hairline: trimmed(1.32, 0.5, 0.1),
+		locks: [
+			...spread(128, 232, 9).map((angle, i): Lock => ({path: [[angle, 0.14, 0.05], [angle, 0.8, 0.2], [angle, 1.5, 0.18], [angle + near(roll, 6), 2.3 + (i % 3) * 0.2, 0.34]], width: 0.4, thick: 0.14})),
+			...[-1, 1].flatMap((side) => [66, 86, 108].map((angle, i): Lock => ({path: [[side * 10, 0.06, 0.1], [side * angle, 0.66, 0.2], [side * (angle + 4), 1.2, 0.17], [side * (angle + near(roll, 6)), 1.7 + i * 0.16, 0.3]], width: 0.36, thick: 0.14}))),
+			...spread(-52, 52, 9).map((angle, i): Lock => ({path: [[angle * 0.3, 0.02, 0.18], [angle * 0.8, 0.26, 0.3], [angle + near(roll, 8), 0.56 + (i % 3) * 0.1, 0.14]], width: 0.34, thick: 0.12})),
+			...spread(-180, 150, 12).map((angle): Lock => ({path: [[angle, 0.02, 0.2], [angle + 16, 0.4, 0.34], [angle + 26, 0.9, 0.24]], width: 0.44, thick: 0.16})),
+			...[0, 1, 2, 3].map((k): Lock => ({path: [[-24 + k * 6, 0.02, 0.12], [2 + k * 9, 0.34 + k * 0.03, 0.28], [22 + k * 9, 0.78 + k * 0.06, 0.2], [34 + k * 11, 1.32 + k * 0.1, 0.16]], width: 0.32, thick: 0.1})),
+			...[0, 1, 2].map((k): Lock => ({path: [[-30 - k * 8, 0.04, 0.12], [-36 - k * 12, 0.45, 0.26], [-54 - k * 10, 1.0, 0.2], [-60 - k * 10, 1.6 + k * 0.14, 0.24]], width: 0.3, thick: 0.1})),
+			...spread(-60, 60, 6).map((angle): Lock => ({path: [[180, 0.1, 0.1], [angle + 100, 0.02, 0.36], [angle + 40, 0.14, 0.3], [angle, 0.34, 0.14]], width: 0.4, thick: 0.14})),
+		],
+	}),
 	ponytail: (roll) => ({
 		hairline: trimmed(1.16, 0.66, 0.42),
 		locks: [

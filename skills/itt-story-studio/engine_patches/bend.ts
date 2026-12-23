@@ -44,7 +44,7 @@ export const bentPoint = (hinges: Hinge[], angles: number[], p: Vector3) => {
 };
 
 // Cut every triangle at the given heights so that the limb has rings to bend at.
-const sliced = (geometry: BufferGeometry, cuts: number[]) => {
+export const sliced = (geometry: BufferGeometry, cuts: number[]) => {
 	const g = geometry.index ? geometry.toNonIndexed() : geometry;
 	const names = ['position', 'normal', 'uv'].filter((name) => g.attributes[name]);
 	const sizes = names.map((name) => g.attributes[name].itemSize);
