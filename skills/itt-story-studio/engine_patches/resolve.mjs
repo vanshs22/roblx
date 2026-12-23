@@ -690,7 +690,7 @@ export const resolveShort = (folder, {quality = 'draft', final = false, stills =
 	const captions = phrases(words, shown, spokenWords.caption_words).flatMap((phrase) => phrase.map((word) => {
 		const i = words.indexOf(word);
 		const parts = phrase.map((other) => ({text: captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
-		return {text: parts.map(({text}) => text).join(' '), parts, ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + 1.2)};
+		return {text: parts.map(({text}) => text).join(' '), parts, ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + (words[i + 1] && words[i + 1].start - word.start > 0.9 ? 0.65 : 1.0))};
 	}));
 	const faces = {...(existsSync(SHARED_FACES) ? readJson(SHARED_FACES) : {}), ...(raw.faces ? readJson(join(folder, raw.faces)) : {})};
 	const plan = {name: raw.name, fps, width: size[0], height: size[1], frames, fine, preview: final ? '' : `${raw.name} ${quality} preview`, cast, builds: buildFiles, faces, captions, shots: read.map(({shot}) => shot), sheet: null, voiced: Boolean(spokenWords.measured), music: raw.music ?? 'tune', music_level: raw.music_level ?? 0, measure: true, every_picture: stills};

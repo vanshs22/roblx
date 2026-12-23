@@ -1,7 +1,7 @@
 # Now: one director for every kind of story
 Approved plan, in stages: A fight (`power`), B town mystery, C pet underdog and comeback comedy, D survival and other topics, E a cheap model makes one alone, F 60 s in HD.
-**A is at the stills.** Built: forms, hook battle, action phrases, named angles, slow motion inside the engine (`warp` in a shot file), `aura`, `speed_lines`, `impact`, moves `flick stop_fist lean_away sweep stagger launched`, the school. Fixed: the punch turned the wrong shoulder forward.
-Open: `throw` turns its chest with the same wrong sign as the old punch (not checked); `lean_punch`, `leg_sweep`, `stare_down` have never been looked at; wall cracks; `compare.py`; other forms.
+Built: all five forms with limits and captions, hook battle, action phrases, named angles (people and creatures), slow motion inside the engine, silence before a blow, creatures, `compare.py`, `make.py`. Examples: `on_purpose` (power), `slow` (underdog), `moon` (mystery).
+Open: 60 s versions; shop, arena and night city places; looks for mage and survivor; wall cracks; nobody has listened to the sound.
 
 # Plan: from small plays to told stories
 

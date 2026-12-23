@@ -47,7 +47,7 @@ def check(film, project=None):
         P = pathlib.Path(project); when = stretched(edit['slow']); planned = [when(t) for t, k in edit['cuts'] if k == 'cut' and t > 0]
         for t in planned:
             if not any(abs(t - c) < 2.5 / fps for c in cuts): out.setdefault('soft_cuts', []).append(round(t, 2))   # two alike pictures: worth a look, not a fault
-        soft = [when(t) for t, k in edit['cuts'] if k != 'cut']
+        soft = [when(t) for t, k in edit['cuts'] if k != 'cut'] + [when(m['hit']) for m in json.load(open(P / 'mood.json')) if 'hit' in m]   # the white flash of a blow is no jump
         for c in cuts:
             if not any(abs(c - t) < 2.5 / fps for t in planned) and not any(abs(c - t) < 0.6 for t in soft): bad('JUMP', c, 'the picture jumps where no cut is planned')
         x = sound(film); hop = SR // 200; e = np.sqrt((x[:len(x) // hop * hop].reshape(-1, hop) ** 2).mean(1)); offs = []

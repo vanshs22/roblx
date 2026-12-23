@@ -389,17 +389,19 @@ const speed_lines: Maker = ({colour, amount}, roll) => {
 	const [right, up, ahead] = [new Vector3(), new Vector3(), new Vector3()];
 	return swarm(seeds.length, flat({color: new Color(colour ?? '#ffffff'), opacity: 0.8, depthTest: false}), (i, {t, camera, strength}) => {
 		const [a, b, c, d] = seeds[i];
-		const beat = Math.floor(t * 12);
+		const way = c + t * (2.6 + 1.6 * b);   // each line streams outward and comes back elsewhere: a strobe hurts the eye
+		const beat = Math.floor(way);
+		const gone = way - beat;
 		const angle = TURN * wrap(a + beat * 0.377 * (0.5 + b), 1);
 		const tall = Math.tan((camera.fov * Math.PI) / 360);
 		right.set(1, 0, 0).applyQuaternion(camera.quaternion);
 		up.set(0, 1, 0).applyQuaternion(camera.quaternion);
 		ahead.set(0, 0, -1).applyQuaternion(camera.quaternion);
-		const inner = 0.5 + 0.35 * wrap(c + beat * 0.21, 1);
-		const long = 0.75;
+		const inner = 0.42 + 0.7 * gone;
+		const long = 0.6;
 		const far = (inner + long / 2) * tall;
 		const at = camera.position.clone().addScaledVector(ahead, 1).addScaledVector(right, Math.cos(angle) * far * 0.8).addScaledVector(up, Math.sin(angle) * far);
-		return {at, size: [long * tall, (0.004 + 0.012 * d) * tall * strength], spin: angle};
+		return {at, size: [long * tall, (0.005 + 0.014 * d) * tall * strength * Math.sin(Math.PI * gone)], spin: angle};
 	});
 };
 

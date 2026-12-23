@@ -139,6 +139,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 | `square` | `tied` | a statue, a sign, a speech |
 | `kids_room` | `room window down under_bed` | a bedroom with a huge window, two high beds and a roof that comes off |
 | `porch` | `front` | home. People stand at z 0.5 to 2 |
+| `school_hall school_front gym broken_hall` | none: use named angles | corridor with lockers, the front with the clock and a road, a gym with a hole, a corridor with three broken walls |
 | `classroom schoolyard room bedroom shop_inside park beach forest` | none: use a person, a thing or your own camera | engine places |
 
 **Distance.** Show people with the room round them. Most pictures are `mid`, `full` or your own camera with everybody in it; `close` is for one feeling, `extreme` at most once. Two people who act together are both whole in the picture. A 9:16 picture is narrow: to get 4 metres of width at `fov` 40, stand 10 metres back.
@@ -150,6 +151,9 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 **Somebody always does something.** `tell.py` blocks a picture in which nobody moves.
 
 ## 3. People and things
+
+The head of the file: `title form genre narrator cast lines` and the fields your form asks for (`fields` in `library/forms.json`). Copy the head of an example. `"cast": {"kai": {"look": "hidden_hero", "voice": {"kokoro": "am_onyx", "pitch": 0.95}}}`: a voice only for somebody who speaks.
+Looks (`library/looks.json`): `hidden_hero` (yellow hoodie boy), `little_sister` (pink, pigtails), `school_giant` (huge, wine red, gold chain), `hero_boy hero_girl small_kid rival best_friend teacher grandpa grandma king knight inventor shopkeeper`. Narrator voices: `af_heart` (woman, warm), `am_puck` (boy, cheeky), `am_onyx` (deep).
 
 ```json
 "who": {"mia": {"at": [0, 0.6], "turn": 10, "do": ["look dad", "recoil @snapped"], "feel": ["worried", "shock@snapped"]}}
@@ -172,6 +176,8 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 
 ## 4. Steps
 
+**One command does the chain.** `python3 tools/make.py --doctor` first: it names what this machine lacks and how to get it. `python3 tools/make.py stories/<n>.json --stills` runs steps 1 to 4. Use the single tools to repeat one step (`<engine>` is `$ITT_ENGINE`, `<dir>` is `$ITT_VOICES`).
+
 1. `python3 tools/tell.py stories/<n>.json <engine> --check`: fix every BLOCK. They are what good videos have and weak ones lack.
 2. `python3 tools/tell.py stories/<n>.json <engine> --voices <dir>`: 20 to 27 s, no picture over 3.4 s.
 3. `node tools/motion.mjs <engine> <engine>/<n>`: fix SLIDE, THROUGH, WHIRL, INSIDE. FRAME and AWAY are fine where you did it on purpose.
@@ -182,7 +188,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
    - Is a quarter of it empty ceiling, floor or grass? Come nearer or turn the camera.
    - Is it a different picture from the one before?
    Fix, then draw only those: `--only 05,06`. Then `look.py <engine> <n> sheet.jpg --words` and show the user that sheet. Render only after their yes.
-5. `python3 tools/gate.py <engine>/render <engine>/<n> v1 --draft`, `tools/soundtrack.py`, `tools/finish.py`, `tools/video_qa.py`.
+5. The video, after their yes: `python3 tools/make.py stories/<n>.json --video`. It does render, sound, edit, `video_qa.py` and `compare.py` (your film beside real ones of the same form). 25 s take about 8 minutes: start it detached (`setsid nohup ... &`).
 6. Watch two pictures of every second. Fix the largest fault first. Then the scroll test again with the finished pictures: `python3 tools/panel.py stories/<n>.json <engine> --sheet sheet.jpg`. Show the user the draft, then make it HD.
 
 **Voices.** `pip install kokoro-onnx`; put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0, free, Apache-2.0) in `<dir>/kokoro`. `af_heart` is the best narrator. `pip install onnx` too: then every word's time is exact, and captions, cuts and sounds land on it.

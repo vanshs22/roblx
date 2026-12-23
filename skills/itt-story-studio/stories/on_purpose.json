@@ -125,7 +125,7 @@
      "see": "side bruno low tilt:7"
     },
     {
-     "on": "purpose-0.35",
+     "on": "purpose-0.12",
      "see": "down kai",
      "why": "on the floor, a tiny secret smile"
     }
@@ -433,7 +433,7 @@
    ],
    "angles": [
     {
-     "see": "pov bruno"
+     "see": "pov bruno out"
     },
     {
      "on": "flicked",
@@ -490,20 +490,20 @@
      "effect": "smoke",
      "at": [
       3,
-      0.2,
+      0.1,
       1.2
      ],
-     "size": 1.2,
+     "size": 0.6,
      "colour": "#d8cbb5"
     },
     {
      "effect": "smoke",
      "at": [
       5.6,
-      0.2,
+      0.1,
       0.6
      ],
-     "size": 1.2,
+     "size": 0.6,
      "colour": "#d8cbb5"
     }
    ],
@@ -560,7 +560,7 @@
          2.3
         ],
         "look": [
-         7.3,
+         7.95,
          0.9,
          0.85
         ],
@@ -576,7 +576,7 @@
          2.4
         ],
         "look": [
-         7.3,
+         7.95,
          0.95,
          0.85
         ],
@@ -717,7 +717,7 @@
       "from": [
        1.0,
        0.6,
-       7.8
+       7.1
       ],
       "look": [
        0.1,
@@ -733,7 +733,7 @@
       "from": [
        1.0,
        0.6,
-       8.200000000000001
+       7.500000000000001
       ],
       "look": [
        0.1,

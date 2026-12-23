@@ -45,8 +45,8 @@
    "who": {
     "bruno": {
      "at": [
-      1.35,
-      1.3
+      1.5,
+      -0.5
      ],
      "turn": -5,
      "do": [
@@ -129,11 +129,11 @@
      ],
      "height": 0.95,
      "do": [
-      "look kai @snail"
+      "look camera @snail"
      ],
      "feel": [
       "smile",
-      "blink @snail"
+      "sideeye @snail"
      ]
     }
    ],
@@ -695,7 +695,7 @@
      "from": "makes",
      "to": "end",
      "colour": "#a78bff",
-     "size": 1.6
+     "size": 0.7
     }
    ],
    "angles": [
