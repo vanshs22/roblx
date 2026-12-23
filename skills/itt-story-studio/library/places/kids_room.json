@@ -1,0 +1,173 @@
+{
+ "ground": [
+  {
+   "surface": "grass",
+   "size": [
+    200,
+    200
+   ],
+   "lift": -0.08
+  }
+ ],
+ "far": "grass",
+ "backdrop": [
+  {
+   "kind": "hills",
+   "at": [
+    0,
+    -60
+   ]
+  }
+ ],
+ "ambience": "crickets",
+ "things": [
+  {
+   "thing": "timber_house",
+   "at": [
+    -7.2,
+    -15
+   ]
+  },
+  {
+   "thing": "house",
+   "at": [
+    7.4,
+    -16
+   ]
+  },
+  {
+   "thing": "tree",
+   "at": [
+    -6,
+    -10
+   ],
+   "scale": 1.2
+  },
+  {
+   "thing": "tree",
+   "at": [
+    6,
+    -9.5
+   ]
+  },
+  {
+   "thing": "rug",
+   "at": [
+    0,
+    0.6
+   ]
+  },
+  {
+   "thing": "backpack",
+   "at": [
+    -0.35,
+    -2.0
+   ]
+  },
+  {
+   "thing": "ball",
+   "at": [
+    -2.55,
+    0.9
+   ]
+  },
+  {
+   "thing": "globe",
+   "at": [
+    0.6,
+    1.06,
+    -2.42
+   ],
+   "scale": 0.7
+  }
+ ],
+ "builds": [
+  {
+   "build": "kids_room",
+   "name": "room",
+   "at": [
+    0,
+    0
+   ]
+  },
+  {
+   "build": "kids_roof",
+   "name": "roof",
+   "at": [
+    0,
+    3.42,
+    0
+   ]
+  },
+  {
+   "build": "bed_red",
+   "name": "bed_left",
+   "at": [
+    -1.75,
+    -1.15
+   ]
+  },
+  {
+   "build": "bed_green",
+   "name": "bed_right",
+   "at": [
+    1.75,
+    -1.15
+   ]
+  }
+ ],
+ "views": {
+  "room": {
+   "from": [
+    0.3,
+    2.0,
+    8.6
+   ],
+   "look": [
+    0,
+    1.5,
+    -2
+   ],
+   "fov": 42
+  },
+  "window": {
+   "from": [
+    0.2,
+    1.6,
+    2.6
+   ],
+   "look": [
+    0,
+    1.9,
+    -3
+   ],
+   "fov": 40
+  },
+  "down": {
+   "from": [
+    0,
+    8.5,
+    3.4
+   ],
+   "look": [
+    0,
+    0.6,
+    -0.9
+   ],
+   "fov": 44
+  },
+  "under_bed": {
+   "from": [
+    1.15,
+    0.42,
+    2.9
+   ],
+   "look": [
+    1.75,
+    0.42,
+    -0.6
+   ],
+   "fov": 34
+  }
+ }
+}

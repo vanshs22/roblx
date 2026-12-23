@@ -1,0 +1,164 @@
+{
+ "about": "a plate with a sandwich and peas",
+ "parts": [
+  {
+   "name": "plate",
+   "size": [
+    0.6,
+    0.05,
+    0.6
+   ],
+   "at": [
+    0,
+    0.03,
+    0
+   ],
+   "colour": "#ffffff",
+   "shape": "cylinder"
+  },
+  {
+   "name": "rim",
+   "size": [
+    0.68,
+    0.03,
+    0.68
+   ],
+   "at": [
+    0,
+    0.045,
+    0
+   ],
+   "colour": "#6fa8dc",
+   "shape": "cylinder",
+   "on": "plate"
+  },
+  {
+   "name": "bread",
+   "size": [
+    0.34,
+    0.07,
+    0.3
+   ],
+   "at": [
+    -0.04,
+    0.1,
+    0
+   ],
+   "colour": "#e0a860",
+   "look": "cloth",
+   "round": 0.4,
+   "on": "plate"
+  },
+  {
+   "name": "salad",
+   "size": [
+    0.38,
+    0.035,
+    0.34
+   ],
+   "at": [
+    -0.04,
+    0.15,
+    0
+   ],
+   "colour": "#69b34c",
+   "on": "plate"
+  },
+  {
+   "name": "cheese",
+   "size": [
+    0.35,
+    0.03,
+    0.32
+   ],
+   "at": [
+    -0.04,
+    0.18,
+    0
+   ],
+   "colour": "#ffc93c",
+   "on": "plate"
+  },
+  {
+   "name": "top",
+   "size": [
+    0.34,
+    0.1,
+    0.3
+   ],
+   "at": [
+    -0.04,
+    0.24,
+    0
+   ],
+   "colour": "#d1934a",
+   "look": "cloth",
+   "round": 0.45,
+   "on": "plate"
+  },
+  {
+   "name": "pea_0",
+   "size": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.2,
+    0.09,
+    0.08
+   ],
+   "colour": "#7ac74f",
+   "shape": "ball",
+   "on": "plate"
+  },
+  {
+   "name": "pea_1",
+   "size": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.24,
+    0.09,
+    0
+   ],
+   "colour": "#7ac74f",
+   "shape": "ball",
+   "on": "plate"
+  },
+  {
+   "name": "pea_2",
+   "size": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.19,
+    0.09,
+    -0.08
+   ],
+   "colour": "#7ac74f",
+   "shape": "ball",
+   "on": "plate"
+  },
+  {
+   "name": "pea_3",
+   "size": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "at": [
+    0.22,
+    0.09,
+    0.15
+   ],
+   "colour": "#7ac74f",
+   "shape": "ball",
+   "on": "plate"
+  }
+ ]
+}

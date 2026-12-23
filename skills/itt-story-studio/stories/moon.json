@@ -1,0 +1,1444 @@
+{
+ "title": "The Moon Counts The Kids",
+ "rule": "every night at nine the moon comes down and counts the kids; a wrong number, and it opens your house",
+ "odd": "Pip hides his dinner",
+ "twist": "the moon never wanted us: its own kid was under Pip's bed, eating the dinner",
+ "feeling": "dread, a laugh, then warmth",
+ "genre": "mystery",
+ "narrator": {
+  "kokoro": "af_heart",
+  "pitch": 1.12,
+  "pace": 1.12
+ },
+ "cast": {
+  "girl": {
+   "look": "small_kid",
+   "change": {
+    "height": 0.8,
+    "skin": "#f1c9a5",
+    "hair": {
+     "style": "pigtails",
+     "colour": "#2f2320",
+     "band": "#ff7a59"
+    },
+    "top": {
+     "kind": "stripes",
+     "colour": "#ff8f5a",
+     "trim": "#fff3df"
+    },
+    "legs": {
+     "kind": "track",
+     "colour": "#ff8f5a",
+     "trim": "#fff3df"
+    },
+    "feet": {
+     "kind": "bare",
+     "colour": "#f1c9a5"
+    },
+    "hat": null,
+    "extras": null
+   }
+  },
+  "pip": {
+   "look": "small_kid",
+   "voice": {
+    "kokoro": "af_nicole"
+   },
+   "change": {
+    "height": 0.62,
+    "skin": "#f1c9a5",
+    "hair": {
+     "style": "mop",
+     "colour": "#2f2320"
+    },
+    "top": {
+     "kind": "tee",
+     "colour": "#4f7fd9",
+     "emblem": "star",
+     "trim": "#ffd84a"
+    },
+    "legs": {
+     "kind": "track",
+     "colour": "#4f7fd9"
+    },
+    "feet": {
+     "kind": "bare",
+     "colour": "#f1c9a5"
+    },
+    "hat": null,
+    "extras": null
+   }
+  },
+  "man": {
+   "look": "shopkeeper",
+   "change": {
+    "hair": {
+     "style": "swept",
+     "colour": "#7a4a2a"
+    },
+    "top": {
+     "kind": "knit",
+     "colour": "#4f9a5e"
+    },
+    "extras": null,
+    "hat": null
+   }
+  },
+  "mom": {
+   "look": "teacher"
+  }
+ },
+ "lines": [
+  {
+   "step": "rule",
+   "say": "Every night at nine, the moon counts the kids.",
+   "key": {
+    "moon": "#ffd84a"
+   },
+   "in": "lane night",
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.2,
+       1.1,
+       8.6
+      ],
+      "look": [
+       0,
+       2.9,
+       -4
+      ],
+      "fov": 46
+     },
+     {
+      "at": "end",
+      "from": [
+       0.15,
+       1.05,
+       8.3
+      ],
+      "look": [
+       0,
+       2.8,
+       -4
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "moon",
+     "at": [
+      0,
+      0,
+      -17
+     ],
+     "height": 9,
+     "do": [
+      "float 11",
+      "float 1.2 @nine for 1.1"
+     ],
+     "feel": [
+      "smile",
+      "sideeye@counts"
+     ]
+    }
+   ],
+   "who": {
+    "girl": {
+     "at": [
+      -0.55,
+      -1.9
+     ],
+     "turn": 0,
+     "do": [
+      "run -0.62,2.6"
+     ],
+     "feel": "scared"
+    },
+    "pip": {
+     "at": [
+      0.5,
+      -2.7
+     ],
+     "turn": 0,
+     "do": [
+      "run 0.62,2.1"
+     ],
+     "feel": "terrified"
+    }
+   },
+   "sound": [
+    "a deep magical descending hum @0.1 -9db",
+    "small feet running on wet stone @0.4 -13db"
+   ],
+   "why": "A gigantic glowing moon with a face drops between the houses. Kids run home toward us."
+  },
+  {
+   "step": "hook",
+   "say": "Last night, it counted one too many.",
+   "key": {
+    "many": "#ff5a4a"
+   },
+   "in": "kids_room night",
+   "see": "view room push_in",
+   "who": {
+    "girl": {
+     "at": [
+      -1.75,
+      -1.55
+     ],
+     "turn": 0,
+     "lift": 0.95,
+     "do": [
+      "sit 0.02",
+      "look moon"
+     ],
+     "feel": [
+      "scared"
+     ]
+    },
+    "pip": {
+     "at": [
+      1.75,
+      -1.55
+     ],
+     "turn": 0,
+     "lift": 0.95,
+     "do": [
+      "sit 0.02",
+      "look moon"
+     ],
+     "feel": [
+      "worried"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "moon",
+     "at": [
+      0,
+      0.4,
+      -5.4
+     ],
+     "height": 3.4,
+     "facing": 0,
+     "do": [
+      "float 0",
+      "float 0.35 @many for 0.4"
+     ],
+     "feel": [
+      "sideeye",
+      "shock@many"
+     ]
+    }
+   ],
+   "sound": [
+    "a low ominous tone @0 -14db",
+    "a dramatic sting @many -9db"
+   ],
+   "why": "The moon's face fills the bedroom window; its eyes go wide.",
+   "of": "moon"
+  },
+  {
+   "step": "how",
+   "say": "If the number's wrong, it opens your house to check.",
+   "key": {
+    "opens": "#7fd0ff"
+   },
+   "in": "square night",
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       2.0,
+       6.0,
+       11.4
+      ],
+      "look": [
+       0,
+       3.0,
+       -2
+      ],
+      "fov": 46
+     },
+     {
+      "at": "end",
+      "from": [
+       1.6,
+       5.6,
+       10.8
+      ],
+      "look": [
+       0,
+       3.4,
+       -2
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "builds": [
+    {
+     "build": "kids_room",
+     "name": "room",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "build": "moon",
+     "name": "moon",
+     "at": [
+      0,
+      3.5,
+      -6.2
+     ],
+     "height": 5.4,
+     "do": [
+      "float 0",
+      "look man @check"
+     ],
+     "feel": [
+      "thinking",
+      "sideeye@check"
+     ]
+    },
+    {
+     "build": "kids_roof",
+     "name": "roof",
+     "at": [
+      0,
+      3.42,
+      0
+     ],
+     "do": [
+      "float 0",
+      "fly 3.2 @opens for 0.7"
+     ]
+    }
+   ],
+   "things": [
+    {
+     "thing": "table",
+     "name": "table",
+     "at": [
+      0,
+      0.4
+     ],
+     "size": [
+      1.8,
+      0.75,
+      0.9
+     ]
+    }
+   ],
+   "who": {
+    "man": {
+     "at": [
+      -1.2,
+      0.2
+     ],
+     "turn": 40,
+     "do": [
+      "look moon @opens",
+      "recoil @house"
+     ],
+     "feel": [
+      "smile",
+      "shock@house"
+     ]
+    },
+    "mom": {
+     "at": [
+      1.2,
+      0.2
+     ],
+     "turn": -40,
+     "do": [
+      "look moon @opens",
+      "recoil @house"
+     ],
+     "feel": [
+      "smile",
+      "shock@house"
+     ]
+    }
+   },
+   "sound": [
+    "a wooden roof creaking and lifting off @opens -7db"
+   ],
+   "why": "The moon lifts the roof off a house like a lid and peers in at a family having dinner."
+  },
+  {
+   "step": "odd",
+   "say": "And my little brother Pip was hiding his dinner.",
+   "key": {
+    "hiding": "#ffd84a"
+   },
+   "in": "kids_room golden",
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.1,
+       1.05,
+       4.2
+      ],
+      "look": [
+       1.55,
+       0.75,
+       -0.3
+      ],
+      "fov": 36
+     },
+     {
+      "at": "end",
+      "from": [
+       0.35,
+       0.85,
+       3.7
+      ],
+      "look": [
+       1.6,
+       0.6,
+       -0.4
+      ],
+      "fov": 36
+     }
+    ]
+   },
+   "who": {
+    "pip": {
+     "at": [
+      1.0,
+      0.9
+     ],
+     "turn": 50,
+     "do": [
+      "look camera",
+      "kneel @brother",
+      "point plate @hiding"
+     ],
+     "feel": [
+      "sideeye",
+      "smug@hiding"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "dinner",
+     "name": "plate",
+     "at": [
+      1.75,
+      0.75
+     ],
+     "height": 0.27,
+     "do": [
+      "stand",
+      "walk 1.75,-0.6 @hiding"
+     ]
+    }
+   ],
+   "sound": [
+    "a plate sliding on a wooden floor @hiding -9db",
+    "a tiny quick gulp @dinner -11db"
+   ],
+   "why": "Tiny Pip checks left and right and slides his plate under the bed.",
+   "of": "plate"
+  },
+  {
+   "step": "wrong",
+   "say": "Nine o'clock. One. That's me. Two. That's Pip.",
+   "pace": 0.95,
+   "pictures": [
+    {
+     "in": "kids_room night",
+     "see": "view window push_in",
+     "of": "moon",
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        0.4,
+        -5.4
+       ],
+       "height": 3.4,
+       "do": [
+        "float 0.1",
+        "float 0.3 @o'clock for 0.4"
+       ],
+       "feel": [
+        "sideeye"
+       ]
+      }
+     ],
+     "sound": [
+      "a clock striking @0 -12db"
+     ],
+     "why": "The moon squints in at the window."
+    },
+    {
+     "on": "One",
+     "in": "kids_room night",
+     "see": "mid girl push_in",
+     "who": {
+      "girl": {
+       "at": [
+        -1.75,
+        -1.55
+       ],
+       "turn": 0,
+       "lift": 0.95,
+       "do": [
+        "sit 0.02",
+        "look moon",
+        "wave @me"
+       ],
+       "feel": [
+        "scared"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        0.4,
+        -5.4
+       ],
+       "height": 3.4,
+       "do": [
+        "float 0.2",
+        "look girl"
+       ],
+       "feel": [
+        "thinking"
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "effect": "words",
+       "on": "girl",
+       "text": "1",
+       "from": "One",
+       "colour": "#ffd84a"
+      }
+     ],
+     "sound": [
+      "a bright pop @One -10db"
+     ],
+     "why": "A big 1 pops over the girl."
+    },
+    {
+     "on": "Two",
+     "in": "kids_room night",
+     "see": "mid pip push_in",
+     "who": {
+      "pip": {
+       "at": [
+        1.75,
+        -1.55
+       ],
+       "turn": 0,
+       "lift": 0.95,
+       "do": [
+        "sit 0.02",
+        "look moon",
+        "wave @Pip"
+       ],
+       "feel": [
+        "worried"
+       ]
+      }
+     },
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        0.4,
+        -5.4
+       ],
+       "height": 3.4,
+       "do": [
+        "float 0.2",
+        "look pip"
+       ],
+       "feel": [
+        "thinking"
+       ]
+      }
+     ],
+     "fx": [
+      {
+       "effect": "words",
+       "on": "pip",
+       "text": "2",
+       "from": "Two",
+       "colour": "#ffd84a"
+      }
+     ],
+     "sound": [
+      "a bright pop @Two -10db"
+     ],
+     "why": "A 2 pops over Pip."
+    }
+   ]
+  },
+  {
+   "step": "wrong",
+   "say": "Three.",
+   "key": {
+    "Three": "#ff5a4a"
+   },
+   "hush": true,
+   "pause": 0.25,
+   "rest": 0.35,
+   "in": "kids_room night",
+   "see": "view under_bed push_in",
+   "fx": [
+    {
+     "effect": "glow",
+     "at": [
+      1.75,
+      0.25,
+      -1.6
+     ],
+     "colour": "#ffb24a",
+     "size": 0.35
+    }
+   ],
+   "builds": [
+    {
+     "build": "moon",
+     "name": "baby",
+     "at": [
+      1.75,
+      0.02,
+      -0.5
+     ],
+     "height": 0.5,
+     "feel": [
+      "blink",
+      "surprised@Three+0.15"
+     ],
+     "do": [
+      "float 0.02",
+      "float 0.1 @Three for 0.2"
+     ]
+    }
+   ],
+   "sound": [
+    "a deep scary hit @Three -7db"
+   ],
+   "why": "Two eyes shine in the dark gap under Pip's bed."
+  },
+  {
+   "step": "wrong",
+   "say": "We don't have a three.",
+   "in": "kids_room night",
+   "who": {
+    "girl": {
+     "at": [
+      -0.55,
+      0.2
+     ],
+     "turn": 20,
+     "do": [
+      "look pip @three"
+     ],
+     "feel": [
+      "shock",
+      "worried@have"
+     ]
+    },
+    "pip": {
+     "at": [
+      0.6,
+      0.2
+     ],
+     "turn": -12,
+     "do": [
+      "shrug @three"
+     ],
+     "feel": [
+      "smile",
+      "embarrassed@three"
+     ]
+    }
+   },
+   "sound": [
+    "one slow heartbeat @0 -11db"
+   ],
+   "why": "She slowly turns to Pip. Pip smiles, guilty.",
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.4,
+       1.35,
+       6.0
+      ],
+      "look": [
+       0.0,
+       1.0,
+       0
+      ],
+      "fov": 36
+     },
+     {
+      "at": "end",
+      "from": [
+       0.3,
+       1.3,
+       5.6
+      ],
+      "look": [
+       0.0,
+       1.0,
+       0
+      ],
+      "fov": 36
+     }
+    ]
+   }
+  },
+  {
+   "step": "try",
+   "say": "I pulled Pip down. Off came the roof.",
+   "key": {
+    "Off": "#ff5a4a"
+   },
+   "rest": 0.2,
+   "pictures": [
+    {
+     "in": "kids_room night",
+     "who": {
+      "girl": {
+       "at": [
+        -0.6,
+        0.4
+       ],
+       "turn": 20,
+       "do": [
+        "cower @down"
+       ],
+       "feel": "terrified"
+      },
+      "pip": {
+       "at": [
+        0.62,
+        0.35
+       ],
+       "turn": -15,
+       "do": [
+        "cower @down"
+       ],
+       "feel": "scared"
+      }
+     },
+     "fx": [
+      {
+       "effect": "shake",
+       "from": 0.6,
+       "to": 1.2,
+       "size": 0.5
+      }
+     ],
+     "why": "They hide; the room shakes.",
+     "sound": [
+      "two kids dropping to a wooden floor @0.1 -12db",
+      "a house rumbling @pulled -11db"
+     ],
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         -0.3,
+         1.5,
+         6.3
+        ],
+        "look": [
+         0,
+         0.85,
+         0.2
+        ],
+        "fov": 36
+       },
+       {
+        "at": "end",
+        "from": [
+         -0.2,
+         1.4,
+         5.9
+        ],
+        "look": [
+         0,
+         0.8,
+         0.2
+        ],
+        "fov": 36
+       }
+      ]
+     }
+    },
+    {
+     "on": "Off",
+     "in": "kids_room night",
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         1.6,
+         5.8,
+         8.8
+        ],
+        "look": [
+         0,
+         2.4,
+         -1.6
+        ],
+        "fov": 46
+       },
+       {
+        "at": "end",
+        "from": [
+         1.4,
+         5.4,
+         8.2
+        ],
+        "look": [
+         0,
+         3.0,
+         -1.8
+        ],
+        "fov": 46
+       }
+      ]
+     },
+     "builds": [
+      {
+       "build": "moon",
+       "name": "moon",
+       "at": [
+        0,
+        2.2,
+        -6.6
+       ],
+       "height": 6.4,
+       "do": [
+        "float 0",
+        "float 0.6 @came for 0.5"
+       ],
+       "feel": [
+        "angry"
+       ]
+      },
+      {
+       "build": "kids_roof",
+       "name": "roof",
+       "at": [
+        0,
+        3.42,
+        0
+       ],
+       "do": [
+        "float 0",
+        "fly 6 @Off for 0.8"
+       ]
+      }
+     ],
+     "who": {
+      "girl": {
+       "at": [
+        -0.6,
+        0.4
+       ],
+       "turn": 20,
+       "do": [
+        "cower"
+       ],
+       "feel": "terrified"
+      },
+      "pip": {
+       "at": [
+        0.62,
+        0.35
+       ],
+       "turn": -15,
+       "do": [
+        "cower"
+       ],
+       "feel": "scared"
+      }
+     },
+     "fx": [
+      {
+       "effect": "puff",
+       "at": [
+        0,
+        3.4,
+        0
+       ],
+       "from": "Off"
+      },
+      {
+       "effect": "shake",
+       "from": 0,
+       "to": 0.3,
+       "size": 0.7
+      }
+     ],
+     "sound": [
+      "a huge wooden roof ripping off @Off -5db"
+     ],
+     "why": "The whole roof flies off; the angry moon bends into the room."
+    }
+   ]
+  },
+  {
+   "step": "truth",
+   "say": "And under Pip's bed, something burped.",
+   "key": {
+    "burped": "#7fd0ff"
+   },
+   "hush": true,
+   "rest": 0.3,
+   "in": "kids_room night",
+   "without": [
+    "roof"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.3,
+       1.6,
+       7.9
+      ],
+      "look": [
+       0.4,
+       0.95,
+       -0.4
+      ],
+      "fov": 40
+     },
+     {
+      "at": "end",
+      "from": [
+       0.4,
+       1.45,
+       7.4
+      ],
+      "look": [
+       0.45,
+       0.9,
+       -0.4
+      ],
+      "fov": 40
+     }
+    ]
+   },
+   "who": {
+    "girl": {
+     "at": [
+      -0.75,
+      0.5
+     ],
+     "turn": 35,
+     "do": [
+      "cower",
+      "look baby @bed"
+     ],
+     "feel": [
+      "terrified",
+      "shock@burped"
+     ]
+    },
+    "pip": {
+     "at": [
+      0.2,
+      0.4
+     ],
+     "turn": 30,
+     "do": [
+      "stand",
+      "look baby @bed",
+      "shrug @burped"
+     ],
+     "feel": [
+      "scared",
+      "embarrassed@burped"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "baby",
+     "at": [
+      1.6,
+      0.02,
+      -0.35
+     ],
+     "height": 0.5,
+     "do": [
+      "float 0",
+      "float 0.08 @burped for 0.2"
+     ],
+     "feel": [
+      "blink",
+      "surprised@burped"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "effect": "glow",
+     "on": "baby",
+     "colour": "#ffcf6a",
+     "size": 0.7
+    },
+    {
+     "effect": "puff",
+     "at": [
+      1.75,
+      0.35,
+      0.1
+     ],
+     "from": "burped",
+     "size": 0.35
+    }
+   ],
+   "sound": [
+    "a small cute cartoon burp @burped -5db"
+   ],
+   "why": "Everybody freezes. A warm light and a small burp from under the bed."
+  },
+  {
+   "step": "truth",
+   "say": "A baby moon. Full of my brother's dinner.",
+   "key": {
+    "baby": "#ffd84a"
+   },
+   "in": "kids_room night",
+   "without": [
+    "roof"
+   ],
+   "who": {
+    "pip": {
+     "at": [
+      -0.72,
+      0.7
+     ],
+     "turn": 35,
+     "do": [
+      "stand",
+      "look baby",
+      "wave @Full"
+     ],
+     "feel": [
+      "smile",
+      "giggle@Full"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "baby",
+     "at": [
+      0.25,
+      0.35,
+      0.6
+     ],
+     "height": 0.75,
+     "do": [
+      "float 0",
+      "float 0.15 @moon for 0.4"
+     ],
+     "feel": [
+      "smile",
+      "happy@Full"
+     ]
+    },
+    {
+     "build": "dinner",
+     "name": "plate",
+     "at": [
+      0.75,
+      1.5
+     ],
+     "height": 0.2
+    }
+   ],
+   "fx": [
+    {
+     "effect": "glow",
+     "on": "baby",
+     "colour": "#ffcf6a",
+     "size": 0.7
+    }
+   ],
+   "sound": [
+    "a cute magical chime @baby -9db",
+    "tiny happy munching @Full -10db"
+   ],
+   "why": "A tiny round moon with full cheeks beside the empty plate.",
+   "of": "baby",
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.0,
+       1.05,
+       5.6
+      ],
+      "look": [
+       -0.15,
+       0.8,
+       0.6
+      ],
+      "fov": 36
+     },
+     {
+      "at": "end",
+      "from": [
+       -0.05,
+       1.0,
+       5.2
+      ],
+      "look": [
+       -0.15,
+       0.8,
+       0.6
+      ],
+      "fov": 36
+     }
+    ]
+   }
+  },
+  {
+   "step": "truth",
+   "say": "It wasn't counting us. It was looking for its kid.",
+   "key": {
+    "kid": "#ffd84a"
+   },
+   "rest": 0.35,
+   "in": "kids_room night",
+   "without": [
+    "roof"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.5,
+       2.0,
+       10.2
+      ],
+      "look": [
+       0,
+       3.0,
+       -2.4
+      ],
+      "fov": 46
+     },
+     {
+      "at": "end",
+      "from": [
+       0.3,
+       1.8,
+       9.6
+      ],
+      "look": [
+       0,
+       3.3,
+       -2.6
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "who": {
+    "girl": {
+     "at": [
+      -0.95,
+      1.0
+     ],
+     "turn": 140,
+     "do": [
+      "look moon"
+     ],
+     "feel": [
+      "shock",
+      "happy@kid"
+     ]
+    },
+    "pip": {
+     "at": [
+      0.1,
+      1.2
+     ],
+     "turn": 165,
+     "do": [
+      "look moon",
+      "wave @kid"
+     ],
+     "feel": [
+      "smile",
+      "happy@kid"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "moon",
+     "at": [
+      0,
+      3.3,
+      -5.2
+     ],
+     "height": 4.2,
+     "do": [
+      "float 0",
+      "look baby @looking"
+     ],
+     "feel": [
+      "sad",
+      "crying@looking",
+      "happy@kid"
+     ]
+    },
+    {
+     "build": "moon",
+     "name": "baby",
+     "at": [
+      0.95,
+      0.4,
+      0.2
+     ],
+     "height": 0.75,
+     "do": [
+      "float 0.2",
+      "float 2.4 @looking for 1.2"
+     ],
+     "feel": [
+      "smile",
+      "laugh@looking"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "effect": "glow",
+     "on": "baby",
+     "colour": "#ffcf6a",
+     "size": 0.8
+    },
+    {
+     "effect": "sparks",
+     "on": "baby",
+     "from": "kid"
+    }
+   ],
+   "sound": [
+    "a warm emotional choir swell @looking -9db"
+   ],
+   "why": "The baby moon floats up to the giant one, who cries and smiles."
+  },
+  {
+   "step": "last",
+   "say": "Now they both come at six. For dinner.",
+   "key": {
+    "dinner": "#ffd84a"
+   },
+   "rest": 0.5,
+   "in": "kids_room sunset",
+   "without": [
+    "roof",
+    "bed_left",
+    "bed_right"
+   ],
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.3,
+       2.0,
+       9.4
+      ],
+      "look": [
+       0,
+       2.5,
+       -1.8
+      ],
+      "fov": 44
+     },
+     {
+      "at": "end",
+      "from": [
+       0.4,
+       2.2,
+       10.4
+      ],
+      "look": [
+       0,
+       2.8,
+       -2
+      ],
+      "fov": 46
+     }
+    ]
+   },
+   "things": [
+    {
+     "thing": "table",
+     "name": "table",
+     "at": [
+      0,
+      0.5
+     ],
+     "size": [
+      2.6,
+      0.75,
+      1.0
+     ]
+    }
+   ],
+   "who": {
+    "girl": {
+     "at": [
+      -1.45,
+      0.9
+     ],
+     "turn": 30,
+     "do": [
+      "stand",
+      "look moon @six",
+      "laugh @dinner"
+     ],
+     "feel": [
+      "smile",
+      "laugh@dinner"
+     ]
+    },
+    "pip": {
+     "at": [
+      1.45,
+      0.9
+     ],
+     "turn": -30,
+     "do": [
+      "stand",
+      "look baby @both",
+      "cheer @dinner"
+     ],
+     "feel": [
+      "happy",
+      "laugh@dinner"
+     ]
+    }
+   },
+   "builds": [
+    {
+     "build": "moon",
+     "name": "moon",
+     "at": [
+      0,
+      3.3,
+      -5.0
+     ],
+     "height": 4.2,
+     "do": [
+      "float 0",
+      "look table @dinner"
+     ],
+     "feel": [
+      "happy",
+      "laugh@dinner"
+     ]
+    },
+    {
+     "build": "moon",
+     "name": "baby",
+     "at": [
+      0.55,
+      0.85,
+      -0.45
+     ],
+     "height": 0.75,
+     "do": [
+      "float 0",
+      "float 0.2 @dinner for 0.3"
+     ],
+     "feel": [
+      "smile",
+      "laugh@dinner"
+     ]
+    },
+    {
+     "build": "dinner",
+     "name": "small_plate",
+     "at": [
+      0.75,
+      0.76,
+      0.7
+     ],
+     "height": 0.25
+    },
+    {
+     "build": "dinner",
+     "name": "big_plate",
+     "at": [
+      -0.45,
+      0.76,
+      0.5
+     ],
+     "height": 0.45
+    }
+   ],
+   "fx": [
+    {
+     "effect": "confetti",
+     "at": [
+      0,
+      3.2,
+      0.3
+     ],
+     "from": "dinner"
+    }
+   ],
+   "sound": [
+    "a happy dinner bell @six -11db",
+    "two giant and tiny burps @dinner+0.5 -8db"
+   ],
+   "why": "One tiny plate, one gigantic plate, both moons leaning in."
+  }
+ ]
+}

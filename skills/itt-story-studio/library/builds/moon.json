@@ -1,0 +1,123 @@
+{
+ "about": "a fat full moon with a big face, craters and a sleepy cloud round its belly",
+ "ground": false,
+ "shadow": false,
+ "parts": [
+  {
+   "name": "head",
+   "size": [
+    4,
+    4,
+    3
+   ],
+   "at": [
+    0,
+    2,
+    0
+   ],
+   "colour": "#ffe7a3",
+   "look": "glow",
+   "round": 0.5,
+   "face": {
+    "draw": [
+     "eyes",
+     "brows",
+     "mouth"
+    ],
+    "size": 0.8,
+    "eyes": "big"
+   }
+  },
+  {
+   "name": "crater_0",
+   "size": [
+    0.68,
+    0.68,
+    0.3
+   ],
+   "at": [
+    -1.35,
+    3.15,
+    1.12
+   ],
+   "colour": "#e9c777",
+   "shape": "ball"
+  },
+  {
+   "name": "crater_1",
+   "size": [
+    0.48,
+    0.48,
+    0.3
+   ],
+   "at": [
+    1.45,
+    2.9,
+    1.12
+   ],
+   "colour": "#e9c777",
+   "shape": "ball"
+  },
+  {
+   "name": "crater_2",
+   "size": [
+    0.8,
+    0.8,
+    0.3
+   ],
+   "at": [
+    1.55,
+    0.95,
+    1.12
+   ],
+   "colour": "#e9c777",
+   "shape": "ball"
+  },
+  {
+   "name": "crater_3",
+   "size": [
+    0.44,
+    0.44,
+    0.3
+   ],
+   "at": [
+    -1.6,
+    1.0,
+    1.12
+   ],
+   "colour": "#e9c777",
+   "shape": "ball"
+  },
+  {
+   "name": "crater_4",
+   "size": [
+    0.4,
+    0.4,
+    0.3
+   ],
+   "at": [
+    0.5,
+    3.55,
+    1.12
+   ],
+   "colour": "#e9c777",
+   "shape": "ball"
+  },
+  {
+   "name": "cheek",
+   "size": [
+    0.62,
+    0.3,
+    0.12
+   ],
+   "at": [
+    1.2,
+    1.35,
+    1.46
+   ],
+   "colour": "#ffb58a",
+   "shape": "ball",
+   "pair": true
+  }
+ ]
+}

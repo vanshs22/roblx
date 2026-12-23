@@ -6,9 +6,9 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from direct import LIB, RATE, dump, load, r2, save, speak
 
-STEPS = {'rule': 0.6, 'how': 0.45, 'law': 0.6, 'person': 0.35, 'odd': 0.4, 'wrong': 0.8, 'try': 0.95, 'truth': 0.9, 'last': 0.4}   # in this order; the number is how hard the music pushes
-SIZES = {'extreme': 'face', 'close': 'chest_up', 'mid': 'waist_up', 'full': 'whole_body', 'wide': 'wide'}
-NEARER = {'whole_body': 'waist_up', 'waist_up': 'chest_up', 'chest_up': 'face', 'wide': 'whole_body', 'face': 'face'}
+STEPS = {'rule': 0.6, 'hook': 0.8, 'how': 0.45, 'law': 0.6, 'person': 0.35, 'odd': 0.4, 'wrong': 0.8, 'try': 0.95, 'truth': 0.9, 'last': 0.4}   # in this order; the number is how hard the music pushes
+SIZES = {'extreme': 'chest_up', 'close': 'waist_up', 'mid': 'knees_up', 'full': 'whole_body', 'wide': 'wide'}   # the user finds nearer than this too zoomed in
+NEARER = {'wide': 'whole_body', 'whole_body': 'knees_up', 'knees_up': 'waist_up', 'waist_up': 'chest_up', 'chest_up': 'chest_up'}
 MOVES = ('push_in', 'pull_out', 'orbit', 'slide', 'static')
 clean = lambda w: re.sub(r"[^\w']", '', w).lower()
 
@@ -39,7 +39,7 @@ def acting(orders, at, spot=(0, 0.5), turn=0):
         d = {'at': t, 'move': verb}
         for a in rest:
             if a in ('left', 'right'): d['hand'] = a
-            elif verb == 'float': d['height'] = float(a)
+            elif verb in ('float', 'fly'): d['height'] = float(a)
             elif verb in ('walk', 'run', 'back_off'): d['to'] = [float(x) for x in a.split(',')]
             elif verb == 'turn': d['facing'] = float(a)
             elif verb in ('look', 'point') and a == 'down': d['target'] = [r2(spot[0] + math.sin(math.radians(turn)) * 1.2), 0.2, r2(spot[1] + math.cos(math.radians(turn)) * 1.2)]
@@ -68,7 +68,7 @@ def looked_at(see, place, people, at, builds=(), things=(), held=()):
         if move == 'static': end = [r2(p + (q - p) * 0.02) for p, q in zip(a['from'], a['look'])]
         focus = next(iter(people), None); return {'keys': [{'at': 0, 'from': a['from'], 'look': a['look'], 'fov': a.get('fov', 42), **({'focus': focus} if focus else {})}, {'at': 'end', 'from': end, 'look': a['look'], 'fov': a.get('fov', 42), **({'focus': focus} if focus else {})}]}
     rise = -0.55 if 'low' in t else 0.9 if 'high' in t else None; person = about in people
-    f0 = SIZES[size] if person else {'close': 'face', 'extreme': 'face', 'mid': 'chest_up'}.get(size, 'whole_body'); f1 = {'push_in': NEARER[f0], 'pull_out': next((k for k, v in NEARER.items() if v == f0 and k != v), f0)}.get(move, f0)
+    f0 = SIZES[size] if person else {'close': 'chest_up', 'extreme': 'face', 'mid': 'waist_up'}.get(size, 'whole_body'); f1 = {'push_in': NEARER[f0], 'pull_out': next((k for k, v in NEARER.items() if v == f0 and k != v), f0)}.get(move, f0)
     if about in builds: f0 = {'close': 'waist_up', 'extreme': 'chest_up'}.get(size, 'whole_body'); f1 = {'push_in': f0, 'pull_out': 'whole_body'}.get(move, f0)   # a build is small: whole in the picture
     if held and person and size in ('mid', 'full'): f0 = f1 = 'wide'   # what is held up stands above the head: without room the face slides under the caption
     side = num.get('side', 0); turn = people[about].get('turn', 0) if person else 0
@@ -84,17 +84,20 @@ def check(s):
     for k, why in (('rule', 'one strange rule you can SEE'), ('odd', 'one detail that looks harmless at first'), ('twist', 'what the odd detail really meant'), ('feeling', 'what the viewer feels at the end')):
         if not s.get(k): out.append(f'"{k}" is empty: {why}')
     steps = [l.get('step') for l in L]; order = [list(STEPS).index(x) for x in steps if x in STEPS]
-    out += [f'line {i}: "step" must be one of {", ".join(STEPS)}' for i, x in enumerate(steps, 1) if x not in STEPS] + [f'no line is the "{x}"' for x in ('rule', 'how', 'person', 'odd', 'wrong', 'try', 'truth', 'last') if x not in steps]
+    out += [f'line {i}: "step" must be one of {", ".join(STEPS)}' for i, x in enumerate(steps, 1) if x not in STEPS] + [f'no line is the "{x}"' for x in ('rule', 'hook', 'odd', 'wrong', 'try', 'truth', 'last') if x not in steps]
     if order != sorted(order): out.append('the steps are out of order: ' + ' > '.join(STEPS))
     if not s.get('long') and not 65 <= len(words) <= 92: out.append(f'{len(words)} words; 65 to 92 fill 20-27 seconds')
     if told < 0.7 * len(words): out.append(f'the narrator says {told} of {len(words)} words: this is told, not played. Quotes are short')
+    said_by = sum(len(l['say'].split()) for l in L[:next((i for i, x in enumerate(steps) if x == 'hook'), 9) + 1])
+    if 'hook' in steps and said_by > 24: out.append(f'the "hook" ends after {said_by} words; what went wrong has to be told within 24 (7 seconds)')
+    if re.match(r'in (this|my|our) (town|world|village|city)\b', L[0]['say'].lower()): out.append('"In this town" is worn out: viewers leave on it. Start with the time, the thing or what it does ("Every night at nine, the moon ...")')
     if len(L[0]['say'].split()) > 13: out.append('the first sentence is longer than 13 words')
     out += [f'line {i}: {len(l["say"].split())} words in one sentence; 12 at most, or give it two "pictures"' for i, l in enumerate(L, 1) if len(l['say'].split()) > 12 and not l.get('pictures')]
     P = [(i, p) for i, l in enumerate(L, 1) for p in pictures(l)]; per = max(1, len(words) / 3.3 / 25)
     out += [f'line {i}: needs "in" (place and time) and "see" or "camera"' for i, p in P if 'in' not in p or not ('see' in p or 'camera' in p)]
-    if len({p.get('in') for _, p in P}) < 5 * per: out.append(f'{len({p.get("in") for _, p in P})} settings (place + time of day); 5 or more keep people watching')
+    if len({p.get('in') for _, p in P}) < int(5 * per): out.append(f'{len({p.get("in") for _, p in P})} settings (place + time of day); 5 or more keep people watching')
     aim = lambda p: (p.get('see', '').split() + ['', ''])[:2]; bare = [i for i, p in P if p.get('of') or not p.get('who') or 'see' in p and aim(p)[0] != 'view' and aim(p)[1] not in p['who']]
-    if len(bare) < 3 * per: out.append(f'{len(bare)} pictures of a thing or a place; 3 or more. Show what the sentence names')
+    if len(bare) < int(3 * per): out.append(f'{len(bare)} pictures of a thing or a place; 3 or more. Show what the sentence names')
     for i, p in P:   # what hid a face in the test films
         who = p.get('who', {}).get(aim(p)[1]); x, z = who.get('at', [0, 0.5]) if who else (0, 0)
         if not who or p.get('back') or aim(p)[0] == 'view': continue
@@ -105,6 +108,7 @@ def check(s):
     for (_, a), (i, b) in zip(P, P[1:]):
         turned = lambda p: next((float(t[5:]) for t in p['see'].split() if t.startswith('side:')), 0)
         if 'see' in a and 'see' in b and a.get('in') == b.get('in') and aimed(a) == aimed(b) and aimed(a) in b.get('who', {}) and abs(turned(a) - turned(b)) < 25: out.append(f'line {i}: {aimed(b)} again, in the same place from the same side. Show what they talk about, another place, or side:30 further round')
+    out += [f'line {i}: nothing moves. Give somebody (or a build) something to "do" on a word' for i, p in P if not any('@' in str(o) or str(o).split()[0] in ('walk', 'run', 'float', 'fly', 'wave', 'cheer', 'laugh', 'dance', 'clap', 'beg', 'cower', 'back_off', 'sink', 'rise', 'roar') for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])) for o in w.get('do', w.get('moves', []))) and not p.get('fx')]
     size = [p.get('see', 'own').split()[0] for _, p in P]
     out += [f'pictures {i + 1}-{i + 3} are all "{size[i]}"' for i in range(len(size) - 2) if size[i] == size[i + 1] == size[i + 2] != 'own']
     last = L[-1]['say'].lower(); out += [f'the last line explains the lesson ("{w}"). End on a picture' for w in ('lesson', 'learned', 'remember', 'always tell', 'the truth is') if w in last]
@@ -144,7 +148,8 @@ def main(path, engine, voices, only_check=False):
             if k in p: scene[k] = p[k]
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
         if light == 'night' and place: scene.setdefault('lamps', 1.7)   # warm street lamps against a blue night, also on the faces
-        scene['builds'] = [*place.get('builds', []), *p.get('builds', [])]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])]; cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
+        mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
+        scene['builds'] = [b for b in place.get('builds', []) if b['name'] not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])]; cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
         scene['events'] = [{'at': b, 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
         nn = f'{i:02d}_{l["step"]}'; dump(scene, P / f'scenes/{i:02d}.json'); dump({'events': [], 'acts': [], 'speech': [], 'feelings': [{'who': g['who'], 'at': f[0], 'feeling': f[1], 'cause': 'the words: ' + ' '.join(w for w, _ in here)} for g in scene['figures'] for f in g['faces']]}, P / f'scenes/{i:02d}.events.json'); cam = p.get('camera') or looked_at(p['see'], place, people, at, [b['name'] for b in p.get('builds', [])], [x['name'] for x in p.get('things', []) if 'name' in x], [x['name'] for x in p.get('things', []) if 'name' in x and x.get('held_by') in ((aimed(p),) if aimed(p) and p['see'].startswith('mid') else people)])
         cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else at(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
@@ -175,9 +180,9 @@ if __name__ == '__main__':
         w = [('The', 0.0), ('boots', 0.4), ('boots.', 0.9)]; assert when('boots', w, 2) == 0.4 and when('boots#2+0.2', w, 2) == 1.1 and when('end-0.5', w, 2) == 1.5
         m = acting(['float 3 @boots for 1.2', 'look up'], lambda q: when(q, w, 2)); assert m[0]['move'] == 'stand' and m[1] == {'at': 0.4, 'move': 'float', 'height': 3.0, 'for': 1.2} and m[2]['high'] and acting(['look down'], lambda q: 0, (1, 0), 90)[1]['target'] == [2.2, 0.2, 0.0]
         assert looked_at('full mia static', {}, {'mia': {'do': ['look cat']}}, None, (), ['cat', 'dog'])['keys'][0]['include'] == ['cat'] and looked_at('full mia static', {}, {'mia': {}}, None, (), ['cat'], ['cat'])['keys'][0]['include'] == ['cat']
-        assert looked_at('close mia push_in low', {}, {'mia': {}}, None)['keys'][1]['framing'] == 'face'
-        good = load(pathlib.Path(__file__).parent.parent / 'stories/lies.json'); assert check(good) == [], check(good)
+        assert looked_at('close mia push_in low', {}, {'mia': {}}, None)['keys'][1]['framing'] == 'chest_up'
+        good = load(pathlib.Path(__file__).parent.parent / 'stories/moon.json'); assert check(good) == [], check(good)
         play = {**good, 'lines': [{**l, 'in': 'lane noon', 'quote': 'dad', 'say': f'"{l["say"]}"'.replace('""', '"')} for l in good['lines']]}; assert any('settings' in b for b in check(play)) and any('told, not played' in b for b in check(play))
-        hid = {**good, 'lines': [*good['lines'][:4], {**good['lines'][4], 'who': {'dad': {'at': [0, 1], 'turn': 150}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len(check(hid)) == 2, check(hid)
+        hid = {**good, 'lines': [*good['lines'][:4], {'step': 'wrong', 'say': good['lines'][4]['say'], 'in': 'porch noon', 'see': 'full dad push_in', 'who': {'dad': {'at': [0, 1], 'turn': 150, 'do': ['wave']}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len(check(hid)) == 2, check(hid)
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

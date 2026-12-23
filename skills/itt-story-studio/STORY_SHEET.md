@@ -1,7 +1,7 @@
 # How to make a video: one story file
 
 You write ONE file, `stories/<name>.json`. `tools/tell.py` makes the voice, the timing, the cuts, the cameras and the project from it.
-Copy `stories/lies.json` (a father who lies) or `stories/balloon.json` (a baker without a balloon) and change it. Never write shot files by hand.
+Copy `stories/moon.json` (a moon that counts the kids) and change it. Never write shot files by hand.
 
 **A video is told, not played.** One narrator tells it. Every sentence gets its own picture, and the picture shows what the sentence NAMES. People standing in a room and talking is not a story.
 
@@ -11,26 +11,35 @@ Fill these. If one is weak, the video is weak. `node ideas.mjs` in the engine fo
 
 | Field | Question | Example |
 |---|---|---|
-| `rule` | What strange rule does this town have? You must SEE it, and it must come in small and big. | a lie lifts you off the ground |
-| `odd` | Which harmless detail does the hero's person have? | Dad wears iron boots |
-| `twist` | What did that detail really mean? No new magic. | not for work: they hide that he is not fine |
-| `feeling` | What does the viewer feel at the end? | a lump in the throat, then a smile |
+| creature | WHO will they remember? One creature or giant thing with a face, a shape a child could draw, that is in most pictures and WANTS something | a giant moon that counts the kids |
+| `rule` | What does it do, when, and what happens if you get it wrong? You must SEE it. | at nine it counts; a wrong number, and it opens your house |
+| `odd` | Which harmless detail does the hero's person have? | Pip hides his dinner |
+| `twist` | What did that detail really mean? No new magic. The scary one had a good reason. | its own kid was under the bed, eating it |
+| `feeling` | What does the viewer feel, in order? | dread, a laugh, then warmth |
 
 Then write the sentences in this order. 65 to 92 words, 12 words at most in a sentence, words a ten-year-old says.
 
 | `step` | Job | Example |
 |---|---|---|
-| `rule` | start with "In this town" and the rule | In this town, every lie lifts you off the ground. |
-| `how` | the small one, then the big one, as a joke | Small lie? One inch. / Big lie? We tie the mayor to his statue. |
-| `law` | what may never happen (may be left out) | One law: never lie outside. |
-| `person` | somebody we like | My dad never floats. |
-| `odd` | the detail, waved away | Just iron boots. "For work," he says. |
-| `wrong` | it breaks, step by step, one action a sentence | Then the boots broke. / "Dad, are you okay?" / "I'm fine," he said. / And up he went. |
-| `try` | the first try fails | I grabbed the rope. It snapped. |
-| `truth` | somebody says or does the hard thing, and that solves it | I shouted, "I miss Mom too!" / He stopped. "I'm not fine." / And he came down. |
-| `last` | the odd detail again, now changed. Never explain a lesson | Today he walked me to school. Barefoot. |
+| `rule` | when, who, what it does. The creature is already on screen, doing it, with somebody running from it. Never "In this town ...": viewers leave on it | Every night at nine, the moon counts the kids. |
+| `hook` | what went WRONG last night. Told within 24 words (7 seconds). It raises one question the end answers | Last night, it counted one too many. |
+| `how` | the price, seen on somebody else | If the number's wrong, it opens your house to check. |
+| `odd` | our person and their detail, as a small joke | And my little brother Pip was hiding his dinner. |
+| `wrong` | it comes for us, step by step, one action a sentence | One. That's me. Two. That's Pip. / Three. / We don't have a three. |
+| `try` | the first try fails, and the biggest picture of the video happens | I pulled Pip down. Off came the roof. |
+| `truth` | a joke breaks the fear, then the reveal, then the creature's reason | And under Pip's bed, something burped. / A baby moon. / It was looking for its kid. |
+| `last` | the first line again, now friendly | Now they both come at six. For dinner. |
+
+(`law` and `person` may be added.) Rules that blind viewers taught us:
+- Name nobody who does not come back. Every person is the narrator, their family or the creature.
+- A number, a name or a rule that is said is also SEEN in the same picture.
+- Say who somebody is in the same breath: "my little brother Pip".
+- Whatever is hidden is hinted at early, so the reveal pays off.
+- Fear, joke, fear, joke. Two pictures of the same mood in a row lose people.
 
 Test it: read only the sentences to somebody. Can they say the rule, the problem and the twist? Does each sentence follow with BUT or SO, never AND THEN? Would you tell it to a friend? If not, write it again.
+
+**The scroll test. Do this before you build anything.** Write what each picture shows in its `why`, then `python3 tools/panel.py stories/<n>.json > brief.txt`. Give the file to a FRESH helper that has seen nothing else and may read only that file. Save its answer and run `python3 tools/panel.py --score answer.txt`. While it says BLOCK: fix the moment most viewers name, and ask a new fresh helper. The bar is what the opening of a real viral reference got from the same panel. It is a rehearsal by ten imagined viewers, not a promise of views.
 Show the user the sentences and the picture list first.
 
 ## 2. The pictures
@@ -59,8 +68,12 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 |---|---|---|
 | `lane` | `long low above sky` | the town street with the clock tower; crowds, night, walking |
 | `square` | `tied` | a statue, a sign, a speech |
+| `kids_room` | `room window down under_bed` | a bedroom with a huge window, two high beds and a roof that comes off |
 | `porch` | `front` | home. People stand at z 0.5 to 2 |
 | `classroom schoolyard room bedroom shop_inside park beach forest` | none: use a person, a thing or your own camera | engine places |
+
+**Distance.** Show people with the room round them. Most pictures are `mid`, `full` or your own camera with everybody in it; `close` is for one feeling, `extreme` at most once. Two people who act together are both whole in the picture. A 9:16 picture is narrow: to get 4 metres of width at `fov` 40, stand 10 metres back.
+**Somebody always does something.** `tell.py` blocks a picture in which nobody moves.
 
 ## 3. People and things
 
@@ -75,6 +88,7 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 - `"quote": "dad"`: words in quotation marks are spoken by dad's own voice.
 - Small things need a place at eye height: `{"thing": "table", "at": [0, 1.2]}` and `{"thing": "bread", "name": "bread", "at": [0, 0.8, 1.2]}` ([right, height, toward us]). Balloons and lanterns hang in the air the same way.
 - Keep the space in front of a face free. Put many things round and behind the person.
+- A creature or a prop from `library/builds` acts like a person: `{"build": "moon", "name": "moon", "at": [0, 0.4, -5.4], "height": 3.4, "do": ["float 0.6 @many for 0.4", "look pip @Two"], "feel": ["sideeye", "shock@many"]}`. The same build with another `height` is its child. Faces: `sideeye crying angry laugh surprised blink` too. A build with the `name` of one in the place takes its position (a roof that does `fly 6 @Off for 0.8`); `"without": ["roof"]` leaves it out from then on.
 - `things`, `builds`, `crowds`, `ropes`, `fx`: the engine's own fields. `fx`: `sparks shake glow rain snow fire smoke puff confetti lightning`, and `words` for letters that rise from a head.
 - Name a thing and let somebody `look` at it, `point` at it or `give` it: in `mid`, `full` and `wide` pictures the camera then keeps it in.
 - `sound`: `["a thick rope snapping @snapped -7db"]`, what the picture sounds like in plain words. Give nearly every picture one. Main event -7 to -10db, small ones -11 to -15db, air and crowds -19db.
@@ -94,10 +108,12 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
    - Is it a different picture from the one before?
    Fix, then draw only those: `--only 05,06`.
 5. `python3 tools/gate.py <engine>/render <engine>/<n> v1 --draft`, `tools/soundtrack.py`, `tools/finish.py`, `tools/video_qa.py`.
-6. Watch two pictures of every second. Fix the largest fault first. Show the user the draft, then make it HD.
+6. Watch two pictures of every second. Fix the largest fault first. Then the scroll test again with the finished pictures: `python3 tools/panel.py stories/<n>.json <engine> --sheet sheet.jpg`. Show the user the draft, then make it HD.
 
 **Voices.** `pip install kokoro-onnx`; put `kokoro-v1.0.onnx` and `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0, free, Apache-2.0) in `<dir>/kokoro`. `af_heart` is the best narrator.
 
 ## New places and things
+
+`generators/moon_room.py` makes a creature with a face, a room and its furniture; copy it.
 
 Streets are wet (`"wet": 0.75` on the paving): puddles that mirror lamps and houses give more depth than anything else. A place is a file in `library/places` with `builds` and `views` (`from`, `look`, `fov`). It needs a landmark at the end of the street, houses on both sides, lamps, clutter, and something near the lens. A thing is a file in `library/builds`: a flat list of parts. Give it one or two features that name it at a glance, in the same colours as when somebody wears it.
