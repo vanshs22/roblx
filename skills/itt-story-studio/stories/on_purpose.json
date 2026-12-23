@@ -184,7 +184,8 @@
    "sound": [
     "bricks and rubble falling @last -14db"
    ],
-   "rest": 1.05
+   "rest": 1.05,
+   "cut": "flash"
   },
   {
    "step": "cost",
@@ -233,7 +234,8 @@
      "see": "hero bruno"
     }
    ],
-   "rest": 1.5
+   "rest": 1.5,
+   "cut": "dissolve"
   },
   {
    "step": "wrong",
@@ -701,7 +703,8 @@
      ]
     }
    ],
-   "pace": 0.8
+   "pace": 0.8,
+   "cut": "whip"
   },
   {
    "step": "after",
@@ -747,7 +750,8 @@
     }
    ],
    "lamps": 0,
-   "rest": 0.4
+   "rest": 0.4,
+   "cut": "dip"
   },
   {
    "step": "last",
@@ -857,7 +861,8 @@
       "focus": "mia"
      }
     ]
-   }
+   },
+   "cut": "dissolve"
   }
  ],
  "hold": 1.0
