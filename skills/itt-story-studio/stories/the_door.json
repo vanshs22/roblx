@@ -110,7 +110,8 @@
    "sound": [
     "cold wind at night -15db",
     "ice cracks as it freezes @froze -8db"
-   ]
+   ],
+   "air": 2
   },
   {
    "step": "shelter",
@@ -400,11 +401,12 @@
    ],
    "sound": [
     "a heavy door opens slowly @opened -8db"
-   ]
+   ],
+   "air": 2.4
   },
   {
    "step": "truth",
-   "say": "And behind it, there stood my dad.",
+   "say": "Behind it stood my dad.",
    "rest": 0.2,
    "pictures": [
     {
@@ -438,7 +440,8 @@
      ],
      "sound": [
       "slow heavy footsteps in snow @behind -13db"
-     ]
+     ],
+     "air": 2
     },
     {
      "in": "school_front night",
@@ -500,7 +503,8 @@
      "sound": [
       "a warm rising chord @dad -11db"
      ],
-     "on": "there"
+     "on": "there",
+     "air": 1
     }
    ]
   },
@@ -620,12 +624,13 @@
    ],
    "sound": [
     "slow heavy footsteps in snow @They -12db"
-   ]
+   ],
+   "air": 0.7
   },
   {
    "step": "last",
    "say": "Now the tall one lives here too. He holds the lamp.",
-   "in": "school_hall night",
+   "in": "school_hall golden",
    "who": {
     "mia": {
      "at": [

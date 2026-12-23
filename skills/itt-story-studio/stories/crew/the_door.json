@@ -1,0 +1,114 @@
+{
+ "writer": {
+  "pitches": [
+   "A boy hides with others from tall men who freeze people, but one night his frozen father knocks at the door, and the tall men turn out to bring people home",
+   "Two sisters guard the last lamp in a dark town, but one of them trades it for bread, and the dark turns out to be friendly",
+   "A bus driver collects survivors every night, but one passenger never pays, and he is the reason the monsters stay away"
+  ],
+  "picked": "The first: they were afraid of the wrong thing the whole time, the monsters were bringing people home",
+  "hooks": [
+   "Loss at once: \"My dad went outside for one minute. He froze.\" A man under a giant without a face, ice light",
+   "Rule: \"Never open the door at night.\" A hand on the handle, a shadow under it",
+   "Countdown: \"You have one minute outside.\" Breath in the cold, a tall hat behind",
+   "Secret: \"I opened the door. I am sorry.\" An open door and snow blowing in",
+   "Odd object: \"This lamp is the reason we are alive.\" A small lantern among sleeping children"
+  ],
+  "opening": "My dad went outside for one minute. He froze.",
+  "want": "Kai wants his father back, and may lose everybody in the school if he opens",
+  "links": [
+   "so nobody dares to live at home any more",
+   "so there is a rule that keeps all of them alive",
+   "but somebody uses the one knock he cannot ignore",
+   "so he breaks the rule",
+   "but it is not a monster, it is the man he lost",
+   "so everything they believed about the tall men was wrong",
+   "so the thing they feared gets a place beside the lamp"
+  ],
+  "wrong_belief": "That the tall men freeze people; line 1 shows the giant beside the frozen father and lets us draw the wrong conclusion",
+  "cut": "And behind it, there stood",
+  "signed": "1c4b1f1c52342306"
+ },
+ "producer": {
+  "promise": "The first sentence promises a monster at the door; line 6 opens it and gives the father back instead",
+  "only_here": "A faceless giant with a top hat sits among children and holds their lamp",
+  "audience": "A girl sends it to her best friend: wait for the end, I cried a bit",
+  "risk": "Dark pictures look like nothing on a phone; so every face has a lamp, a window or a glow beside it",
+  "places": [
+   "high street: the lost world, a bakery and hydrant behind them",
+   "school hall: the shelter, lockers and sleeping mats behind them",
+   "school front: the danger outside, lit windows and low walls behind them",
+   "porch: a real home, door and flowers behind them"
+  ],
+  "signed": "b300afa1daff9c04"
+ },
+ "director": {
+  "silent": [
+   "A man, a giant behind him, the man stiff with blue light",
+   "Children sit close round one small lamp in a dark hall",
+   "A girl points at a door, afraid",
+   "The door shakes, a boy recognises something",
+   "A giant in the doorway, seen by the small boy",
+   "The giant steps aside, father and son meet",
+   "Three giants bring people to a house",
+   "The giant sits with the children, lamp in hand"
+  ],
+  "camera": [
+   "starts on the father, so we love him before we lose him",
+   "from the side, a circle round the lamp",
+   "over the girl to the door, then her fear",
+   "from the side so that the shaking door is seen, then his face",
+   "over the giant down to the boy, then the boy's own eyes",
+   "low on the giant, then level with the two people",
+   "wide, so that three giants and the house fit",
+   "wide on the family, then near on the lamp"
+  ],
+  "biggest": "Line 5, the giant over the lens; before it he is only seen small and far in the snow",
+  "first_picture": "Snow falls and the father turns his head; the eye goes to his face",
+  "last_picture": "First the giant takes light away from a man, at the end he holds it for everybody",
+  "signed": "f4fe3f683bc34d2f"
+ },
+ "light": {
+  "mood": [
+   "high street at night with thick air: the cold itself is the enemy",
+   "hall with lamps off: blue walls, one warm lamp, that is all they have",
+   "school front at night: mist hides what stands there until it is too near",
+   "porch at night with clearer air: warm windows, one can breathe again",
+   "hall in golden light: the lamp is no longer needed against fear"
+  ],
+  "change": "Line 6: the mist gets thin at the moment the father appears, and line 8 is golden for the first time",
+  "first_seen": "Line 5: the warm light of the open door is brightest, the giant stands dark before it, and the sentence is about opening",
+  "depth": "Line 7: walking people in front, three giants in the middle, the lit house behind, night air between them",
+  "darkest": "Line 4 behind the door: the lantern on the floor lights the faces from below",
+  "signed": "b1c836b1db2ec9a2"
+ },
+ "animator": {
+  "deeds": [
+   "Freezing: the father hunches in a moment, then nothing moves on him while the snow goes on",
+   "The knock: the whole picture shakes three times, the boy flinches a little later each time",
+   "The giant steps aside: slow, one leg after the other, the hat stays level"
+  ],
+  "reactions": [
+   "the father looks up at the giant, his mouth opens",
+   "a girl looks into the lamp, a boy at her",
+   "the girl points and draws her shoulders in",
+   "the boy is shocked, the girl ducks",
+   "he looks up and steps back",
+   "he jumps, the father waves",
+   "two sleepy people begin to smile",
+   "all of them look at the giant and laugh"
+  ],
+  "contrast": "Line 5: no music, he only looks up, and nobody moves",
+  "alive": "Snow, breath of mist, the flame of the lamp",
+  "signed": "08a56bc5bce22063"
+ },
+ "sound": {
+  "silence": "Line 5: music and wind stop when the door is open",
+  "layers": [
+   "Freezing: wind, a crack of ice, then no wind",
+   "The knock: deep wood, a rattling lock, a held breath",
+   "The door: a heavy hinge, wind rushing in, then snow silence"
+  ],
+  "voice": "Line 5 is said almost without voice, line 8 is warm and slower",
+  "signed": "6d81e14108937ad7"
+ }
+}
