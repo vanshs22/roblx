@@ -44,12 +44,12 @@ const captionText = (word, shown) => {
 };
 
 // up to three words that belong together stand in one caption; a stop, a comma or a silence ends it
-const phrases = (words, shown) => {
+const phrases = (words, shown, most = 3) => {
 	const out = [];
 	words.forEach((word, i) => {
 		const last = out.at(-1);
 		const before = words[i - 1];
-		const fits = last && last.length < 3 && [...last, word].map((each) => captionText(each.text, shown)).join(' ').length <= 15;
+		const fits = last && last.length < most && [...last, word].map((each) => captionText(each.text, shown)).join(' ').length <= 15;
 		if (fits && !/[.,!?;:]["”]?$/.test(before.text) && word.start - before.start < 0.9) last.push(word);
 		else out.push([word]);
 	});
@@ -651,7 +651,7 @@ const SIZES = {draft: {size: [540, 960], fps: 30, fine: false}, full: {size: [10
 
 export const resolveShort = (folder, {quality = 'draft', final = false, stills = false} = {}) => {
 	const raw = need(allow(readJson(join(folder, 'short.json')), ['name', 'words', 'cast', 'faces', 'shots', 'cut_lead', 'hold_after', 'fps', 'music', 'music_level', 'auto_sounds'], 'short.json'), ['name', 'words', 'cast', 'shots'], 'short.json');
-	const spokenWords = need(allow(readJson(join(folder, raw.words)), ['voice_seconds', 'words', 'shown_as', 'coloured', 'measured'], raw.words), ['voice_seconds', 'words'], raw.words);
+	const spokenWords = need(allow(readJson(join(folder, raw.words)), ['voice_seconds', 'words', 'shown_as', 'coloured', 'measured', 'caption_words', 'caption_size'], raw.words), ['voice_seconds', 'words'], raw.words);
 	const words = spokenWords.words.map(([text, start]) => ({text, start, key: spoken(text)}));
 	words.forEach((word, i) => {
 		if (i && word.start < words[i - 1].start) fail(`${raw.words}: "${word.text}" starts before the word in front of it.`);
@@ -687,10 +687,10 @@ export const resolveShort = (folder, {quality = 'draft', final = false, stills =
 		if (!/^#[0-9a-f]{6}$/i.test(value)) fail(`${raw.words}: "coloured" needs a colour like "#ffd84a" for "${key}".`);
 		if (!words.some((word) => word.key === key)) fail(`${raw.words}: "coloured" names "${key}", which is not one of the words.`);
 	}
-	const captions = phrases(words, shown).flatMap((phrase) => phrase.map((word) => {
+	const captions = phrases(words, shown, spokenWords.caption_words).flatMap((phrase) => phrase.map((word) => {
 		const i = words.indexOf(word);
 		const parts = phrase.map((other) => ({text: captionText(other.text, shown).toUpperCase(), colour: coloured[other.key] ?? (other === word ? '#ffd84a' : '#ffffff')}));
-		return {text: parts.map(({text}) => text).join(' '), parts, start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + 1.2)};
+		return {text: parts.map(({text}) => text).join(' '), parts, ...(spokenWords.caption_size ? {size: spokenWords.caption_size} : {}), start: word.start, end: Math.min(words[i + 1]?.start ?? end, word.start + 1.2)};
 	}));
 	const faces = {...(existsSync(SHARED_FACES) ? readJson(SHARED_FACES) : {}), ...(raw.faces ? readJson(join(folder, raw.faces)) : {})};
 	const plan = {name: raw.name, fps, width: size[0], height: size[1], frames, fine, preview: final ? '' : `${raw.name} ${quality} preview`, cast, builds: buildFiles, faces, captions, shots: read.map(({shot}) => shot), sheet: null, voiced: Boolean(spokenWords.measured), music: raw.music ?? 'tune', music_level: raw.music_level ?? 0, measure: true, every_picture: stills};

@@ -1,5 +1,5 @@
 {
- "_about": "What a kind of story needs, measured on the reference videos (structure, never their lines). steps = the order; need = steps that must be there; words = for 20-27 s; told = the least share the narrator says; hook = by which word the viewer knows what is at stake; shot = [longest middle shot, longest single shot] in seconds; angles = different cameras; caption = look of the words.",
+ "_about": "What a kind of story needs, measured on the reference videos (structure, never their lines). steps = the order; need = steps that must be there; words = for 20-27 s; told = the least share the narrator says; hook = by which word the viewer knows what is at stake; shot = [longest middle shot, longest single shot] in seconds; angles = different cameras; caption = look of the words. A step of 0.9 or more is a climax: music and sound go there.",
  "mystery": {
   "for": "a strange rule in a town, a creature, a secret",
   "steps": {
@@ -41,7 +41,11 @@
    2.0,
    3.4
   ],
-  "angles": 3
+  "angles": 3,
+  "caption": {
+   "words": 3,
+   "size": 1.0
+  }
  },
  "power": {
   "for": "a fight, a hidden strength, a duel",
@@ -83,6 +87,144 @@
    1.3,
    2.4
   ],
-  "angles": 5
+  "angles": 5,
+  "caption": {
+   "words": 2,
+   "size": 1.12
+  }
+ },
+ "underdog": {
+  "for": "everybody got something great, the hero got a joke, and the joke wins",
+  "steps": {
+   "rank": 0.5,
+   "mine": 0.6,
+   "laugh": 0.65,
+   "sign": 0.7,
+   "wrong": 0.8,
+   "show": 1.0,
+   "reveal": 0.9,
+   "after": 0.6,
+   "last": 0.4
+  },
+  "need": [
+   "rank",
+   "mine",
+   "laugh",
+   "sign",
+   "show",
+   "reveal",
+   "last"
+  ],
+  "fields": {
+   "joke": "the worthless thing the hero gets, one shape a child can draw",
+   "sign": "the first small thing that is not normal about it",
+   "twist": "what it really is",
+   "feeling": "what the viewer feels at the end"
+  },
+  "told": 0.55,
+  "hook": 24,
+  "words": [
+   62,
+   92
+  ],
+  "settings": 4,
+  "things": 0,
+  "shot": [
+   1.5,
+   2.6
+  ],
+  "angles": 4,
+  "caption": {
+   "words": 2,
+   "size": 1.05
+  }
+ },
+ "comeback": {
+  "for": "somebody insults the hero, and the calm answer wins",
+  "steps": {
+   "insult": 0.7,
+   "calm": 0.4,
+   "again": 0.65,
+   "trap": 0.75,
+   "snap": 1.0,
+   "still": 0.35,
+   "after": 0.7,
+   "last": 0.5
+  },
+  "need": [
+   "insult",
+   "calm",
+   "trap",
+   "snap",
+   "last"
+  ],
+  "fields": {
+   "insult": "the unfair thing that is said, in the first sentence",
+   "trap": "what the bully says or does that will be used against them",
+   "twist": "the fact only the hero knew",
+   "feeling": "what the viewer feels at the end"
+  },
+  "told": 0.3,
+  "hook": 16,
+  "words": [
+   62,
+   92
+  ],
+  "settings": 3,
+  "things": 0,
+  "shot": [
+   2.0,
+   3.0
+  ],
+  "angles": 4,
+  "caption": {
+   "words": 2,
+   "size": 1.05
+  }
+ },
+ "survival": {
+  "for": "the world has ended, one place is safe, and it has a rule",
+  "steps": {
+   "loss": 0.8,
+   "shelter": 0.5,
+   "law": 0.65,
+   "quiet": 0.4,
+   "tempt": 0.75,
+   "open": 1.0,
+   "truth": 0.9,
+   "last": 0.5
+  },
+  "need": [
+   "loss",
+   "shelter",
+   "law",
+   "tempt",
+   "open",
+   "truth",
+   "last"
+  ],
+  "fields": {
+   "danger": "what is outside, and what one touch of it does",
+   "law": "the one thing nobody may do",
+   "twist": "why breaking it was right, or what was really outside",
+   "feeling": "what the viewer feels at the end"
+  },
+  "told": 0.65,
+  "hook": 18,
+  "words": [
+   62,
+   92
+  ],
+  "settings": 4,
+  "things": 0,
+  "shot": [
+   1.9,
+   3.2
+  ],
+  "angles": 4,
+  "caption": {
+   "words": 3,
+   "size": 1.0
+  }
  }
 }

@@ -4,13 +4,13 @@ import type {Caption} from './plan';
 
 const CAPTION_HEIGHT = 0.77;
 
-const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: string; colour: string}[], width: number, height: number, at: number) => {
+const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: string; colour: string}[], width: number, height: number, at: number, big = 1) => {
 	const fit = (size: number) => {
 		pen.letterSpacing = `${size * 0.02}px`;
 		pen.font = `800 ${size}px "Segoe UI Black", "Segoe UI", "Arial Black", sans-serif`;
 		return pen.measureText(text).width;
 	};
-	const wanted = (98 * width) / 1080;
+	const wanted = (98 * big * width) / 1080;
 	const size = wanted * Math.min(1, (width * 0.86) / fit(wanted));
 	const long = fit(size);
 	const x = width / 2;
@@ -35,14 +35,14 @@ const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: str
 
 export const Captions: React.FC<{at?: number; captions: Caption[]; t: number; width: number; height: number; measure: boolean}> = ({at = CAPTION_HEIGHT, captions, t, width, height, measure}) => {
 	const canvas = useRef<HTMLCanvasElement>(null);
-	const {text = '', colour = '#ffffff', parts} = captions.find((entry) => t >= entry.start && t < entry.end) ?? {};
+	const {text = '', colour = '#ffffff', parts, size} = captions.find((entry) => t >= entry.start && t < entry.end) ?? {};
 	useLayoutEffect(() => {
 		const pen = canvas.current!.getContext('2d')!;
 		pen.clearRect(0, 0, width, height);
 		if (!text) return;
-		const room = drawWord(pen, text, parts ?? [{text, colour}], width, height, at);
+		const room = drawWord(pen, text, parts ?? [{text, colour}], width, height, at, size);
 		if (measure) console.debug(`KIT|${JSON.stringify({caption: text, at, ...room})}`);
-	}, [text, parts, at, colour, width, height, measure]);
+	}, [text, parts, size, at, colour, width, height, measure]);
 	return (
 		<AbsoluteFill>
 			<canvas ref={canvas} width={width} height={height} style={{width, height}} />

@@ -58,6 +58,22 @@
   "cottage": [
    "a small fireplace crackling",
    -33
+  ],
+  "school_hall": [
+   "a crowd murmur",
+   -36
+  ],
+  "broken_hall": [
+   "a quiet room tone",
+   -36
+  ],
+  "gym": [
+   "forest birds ambience in the morning",
+   -33
+  ],
+  "school_front": [
+   "forest birds ambience in the morning",
+   -31
   ]
  },
  "events": {
@@ -189,7 +205,10 @@
   "classroom": 0.24,
   "kitchen": 0.22,
   "throne_room": 0.42,
-  "cottage": 0.14
+  "cottage": 0.14,
+  "school_hall": 0.24,
+  "gym": 0.35,
+  "broken_hall": 0.2
  },
  "reveal": [
   "a tension riser",

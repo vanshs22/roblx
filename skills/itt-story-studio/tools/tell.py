@@ -66,7 +66,9 @@ def acting(orders, at, spot=(0, 0.5), turn=0):
 def feelings(f, at):
     out = []
     for x in [f] if isinstance(f, str) else f:
-        m = re.fullmatch(r'([\w~-]+)(?:\s*@(\S+))?(?:\s+for\s+([\d.]+))?', x.strip()); out.append([at(m[2] or 0), m[1], *([float(m[3])] if m[3] else [])])
+        m = re.fullmatch(r'([\w~-]+)(?:\s*@(\S+))?(?:\s+for\s+([\d.]+))?', x.strip()); t, (word, _, mood) = at(m[2] or 0), m[1].partition('~')
+        if mood: out.append([max(0, r2(t - 0.02)), mood])   # talk~annoyed: the feeling first, then the mouth on top of it
+        out.append([t if not mood else max(0.02, t), word, *([float(m[3])] if m[3] else [])])
     return out
 
 def looked_at(see, place, people, at, builds=(), things=(), held=()):
@@ -106,7 +108,7 @@ def check(s):
     if re.match(r'in (this|my|our) (town|world|village|city)\b', L[0]['say'].lower()): out.append('"In this town" is worn out: viewers leave on it. Start with the time, the thing or what it does ("Every night at nine, the moon ...")')
     if len(L[0]['say'].split()) > 13: out.append('the first sentence is longer than 13 words')
     out += [f'line {i}: {len(l["say"].split())} words in one sentence; 12 at most, or give it two "pictures"' for i, l in enumerate(L, 1) if len(l['say'].split()) > 12 and not l.get('pictures')]
-    P = shots_of(L); kinds = [p['see'].split()[0] for _, p in P if 'see' in p]; bad_see = [f'line {i}: "{p["see"]}": an angle of a scene is one of {", ".join(ANGLES)}, then who' for i, p in P if p.get('angle') and 'see' in p and (p['see'].split()[0] not in ANGLES or p['see'].split()[1] not in {*p.get('who', {}), *(p['action'][k] for k in 'ab' if 'action' in p)})]
+    P = shots_of(L); kinds = [p['see'].split()[0] for _, p in P if 'see' in p]; bad_see = [f'line {i}: "{p["see"]}": an angle of a scene is one of {", ".join(ANGLES)}, then who' for i, p in P if p.get('angle') and 'see' in p and (p['see'].split()[0] not in ANGLES or p['see'].split()[1] not in {*p.get('who', {}), *(b.get('name') for b in p.get('builds', [])), *(p['action'][k] for k in 'ab' if 'action' in p)})]
     if bad_see: return out + bad_see
     out += [f'line {i}: there is no action "{p["action"]["play"]}"; there are {", ".join(k for k in ACTIONS if k[0] != "_")}' for i, p in P if 'action' in p and p['action']['play'] not in ACTIONS]
     if len(kinds) > len(P) / 2 and len(set(kinds)) < F['angles']: out.append(f'only {len(set(kinds))} kinds of camera; {F["angles"]} or more keep the eye busy')
@@ -194,13 +196,15 @@ def main(path, engine, voices, only_check=False):
         scene['events'] = [{'at': S(b), 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
         dump(scene, P / f'scenes/{i:02d}.json'); dump({'events': [], 'acts': [], 'speech': [], 'feelings': [{'who': g['who'], 'at': f[0], 'feeling': f[1], 'cause': 'the words: ' + ' '.join(w for w, _ in here)} for g in scene['figures'] for f in g['faces']]}, P / f'scenes/{i:02d}.events.json')
         bodies = {f['who']: {**f, 'height': size_of(f['who']), **({'with': next(w for w in do['who'] if w != f['who']), 'gets': f['who'] == p['action']['b']} if do and f['who'] in do['who'] else {})} for f in scene['figures']}
+        for x in p.get('builds', []):   # a creature gets the same cameras as a person
+            if 'name' in x and x.get('at'): bodies[x['name']] = {'at': [x['at'][0], x['at'][-1]], 'lift': x['at'][1] if len(x['at']) == 3 else 0, 'facing': x.get('facing', 0), 'height': x.get('height', 1.6) / 1.6, 'moves': [m for m in acting([o for o in x.get('do', []) if isinstance(o, str)], at, (x['at'][0], x['at'][-1]))]}
         for c, e in zip(g['cams'], [x['at'] for x in g['cams'][1:]] + [z]):
             b, l, n = c['at'], c['l'], c['n']; see = c.get('see', ''); q = {**p, 'see': see}; seen_shots += 1; nn = f'{seen_shots:02d}_{l["step"]}'; b0, e0 = S(b - a), S(e - a)
             cam = c.get('camera') or (camera(see, bodies, b0, e0, do and do['contact']) if see.split()[0] in ANGLES else looked_at(see, place, people, at, [x['name'] for x in p.get('builds', [])], [x['name'] for x in p.get('things', []) if 'name' in x], [x['name'] for x in p.get('things', []) if 'name' in x and x.get('held_by') in ((aimed(q),) if aimed(q) and see.startswith('mid') else people)]))
             cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else film(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
             bend = warp(slow, b - a, e - a); dump({'scene': f'scenes/{i:02d}.json', 'scene_from': b0, **({'warp': bend} if bend else {}), **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(b, 4)}); cuts.append([round(b, 4), c.get('cut', 'cut')])
             board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', ''))})
-            mood.append({'at': r2(b), 'to': r2(e), 'part': {'try': 'climax', 'truth': 'climax', 'clash': 'climax', 'blow': 'climax', 'last': 'payoff'}.get(l['step'], l['step']), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
+            mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
         if i > 1 and p['in'] != plan[i - 2]['p']['in'] and not p.get('sound') and not do: noises.append({'at': r2(a), 'sound': 'a soft fast whoosh', 'db': -21})
     track = np.zeros(int((total + 0.5) * RATE))
@@ -209,7 +213,7 @@ def main(path, engine, voices, only_check=False):
         with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768
         k = int(v['at'] * RATE); track[k:k + len(a)] += a[:len(track) - k]
     (P / 'sound/takes/raw.wav').unlink(missing_ok=True); save(track, P / 'sound/voice.wav'); keys = {clean(w): c for l in s['lines'] for w, c in l.get('key', {}).items() if all(clean(w) in map(clean, m.get('key', {})) or clean(w) not in map(clean, m['say'].split()) for m in s['lines'])}   # a word is coloured everywhere or nowhere
-    dump({'voice_seconds': round(t, 3), 'words': words, 'measured': bool(voices), **({'coloured': keys} if keys else {})}, P / 'words.json')
+    dump({'voice_seconds': round(t, 3), 'words': words, 'measured': bool(voices), 'caption_words': F['caption']['words'], 'caption_size': F['caption']['size'], **({'coloured': keys} if keys else {})}, P / 'words.json')
     for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': []}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - t), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
     shutil.copy(path, P / 'story.json')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
@@ -231,5 +235,6 @@ if __name__ == '__main__':
         good = load(pathlib.Path(__file__).parent.parent / 'stories/moon.json'); assert check(good) == [], check(good)
         play = {**good, 'lines': [{**l, 'in': 'lane noon', 'quote': 'dad', 'say': f'"{l["say"]}"'.replace('""', '"')} for l in good['lines']]}; assert any('settings' in b for b in check(play)) and any('told, not played' in b for b in check(play))
         hid = {**good, 'lines': [*good['lines'][:4], {'step': 'wrong', 'say': good['lines'][4]['say'], 'in': 'porch noon', 'see': 'full dad push_in', 'who': {'dad': {'at': [0, 1], 'turn': 150, 'do': ['wave']}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len(check(hid)) == 2, check(hid)
+        assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

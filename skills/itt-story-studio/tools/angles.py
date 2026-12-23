@@ -26,6 +26,13 @@ def spot(who, t):
         k = min(1, (t - m['at']) / max(long, 0.01)); x += (m['to'][0] - x) * k; z += (m['to'][1] - z) * k
     return x, z
 
+def aloft(who, t):
+    """How high over the ground: its place, then what "float" did."""
+    y = who.get('lift', 0)
+    for m in who['moves']:
+        if m['move'] == 'float' and t > m['at']: y += (who.get('lift', 0) + m.get('height', 1) - y) * min(1, (t - m['at']) / max(m.get('for', 1), 0.01))
+    return y
+
 def camera(see, people, t0, t1, contact=None):
     """'hero ben tilt:-8 near:1.2 out flip' -> two camera keys. people: {name: {at, facing, height, moves}}; t0, t1 = seconds of the performance."""
     words = see.split(); kind, name = words[0], words[1]; num = {k: float(v) for k, v in (w.split(':') for w in words if ':' in w)}; me = people[name]; H = me['height']
@@ -37,15 +44,16 @@ def camera(see, people, t0, t1, contact=None):
         if 'flip' in words: n = (-n[0], -n[1])
         ox, oz = o or (x + u[0] * 2.5, z + u[1] * 2.5); oh = other['height'] if other else H; mid = ((x + ox) / 2, (z + oz) / 2) if o else (x, z)
         go = lambda p, a, b, y: [p[0] + u[0] * a + n[0] * b, y, p[1] + u[1] * a + n[1] * b]
-        big = max(H, oh) if o else H; wide = 1.7 * big + 0.55 * (math.dist(mid, (x, z)) * 2) + 0.35
+        big = max(H, oh) if o else H; half = math.dist(mid, (x, z)); wide = max(1.7 * big + 1.1 * half + 0.35, (half + 0.42 * big) / 0.262 if o else 0)   # both whole between the edges of a 9:16 picture
         v = u if me.get('gets') else (-u[0], -u[1])   # the lens stands on the side of the one who hits: no arm in front of the hand
         c = contact or [x + u[0] * 0.3, 1.2 * H, z + u[1] * 0.3]
         at, look, fov, tilt = {
             # low looks at the head of somebody who fell backwards
             'side': lambda: (go(mid, 0, wide, 1.0 * big), [mid[0], 0.86 * big, mid[1]], 50, 0), 'over': lambda: (go((x, z), -1.35 * H, 1.15 * H, 1.75 * H + 0.9 * max(0, H - oh)), [x * 0.25 + ox * 0.75, 0.95 * oh + 0.15, z * 0.25 + oz * 0.75], 50, -5), 'fist': lambda: ([c[0] + v[0] * 0.62 + n[0] * 1.55, c[1] + 0.22, c[2] + v[1] * 0.62 + n[1] * 1.55], [c[0], c[1] - 0.05, c[2]], 50, 10),
             'face': lambda: (go((x, z), 0.6 * H + 0.2, 1.8 * H + 0.3, 1.3 * H), [x, 1.2 * H, z], 48, 6), 'hero': lambda: (go((x, z), 1.4 * H, 1.45 * H, 0.45), [x, 1.02 * H, z], 56, -8), 'low': lambda: (go((x, z), -1.0 * H, 1.55, 0.75), [x - u[0] * 0.95 * H, 0.3, z - u[1] * 0.95 * H], 50, 9),
-            'pov': lambda: (go((x, z), 0.28 * H, 0, 1.45 * min(H, oh * 1.2)), [ox, (1.32 if oh >= H else 1.12) * oh, oz], 68, 4), 'feet': lambda: (go((x, z), 0.35, 1.25, 0.24), [x, 0.3, z], 50, 6), 'down': lambda: (go((x, z), -0.75 * H, 0.75, 1.75), [x - u[0] * 1.05 * H, 0.2, z - u[1] * 1.05 * H], 46, -50), 'top': lambda: (go((x, z), 0.3, 0.9, 3.0), [x, 0.2, z], 52, 8), 'back': lambda: (go((x, z), -1.9 * H, 0.55, 1.25 * H), [x + u[0] * 3, 1.0 * H, z + u[1] * 3], 56, 0)}[kind]()
+            'pov': lambda: (go((x, z), 0.28 * H, 0, 1.45 * min(H, oh * 1.2)), [ox, (1.32 if oh >= H else 1.12) * oh, oz], 68, 4), 'feet': lambda: (go(mid if half < 1.2 else (x, z), 0, 1.0 + 1.0 * big, 0.3), [*(lambda q: (q[0], 0.42, q[1]))(mid if half < 1.2 else (x, z))], 50, 6), 'down': lambda: (go((x, z), -0.75 * H, 0.75, 1.75), [x - u[0] * 1.05 * H, 0.2, z - u[1] * 1.05 * H], 46, -50), 'top': lambda: (go((x, z), 0.3, 0.9, 3.0), [x, 0.2, z], 52, 8), 'back': lambda: (go((x, z), -1.9 * H, 0.55, 1.25 * H), [x + u[0] * 3, 1.0 * H, z + u[1] * 3], 56, 0)}[kind]()
         if 'low' in words: at[1] = 0.42
+        up = 0 if kind in ('fist', 'over', 'pov') else aloft(me, t); at = [at[0], at[1] + up * (0.35 if kind == 'hero' else 1), at[2]]; look = [look[0], look[1] + up, look[2]]
         near = num.get('near', 1) * k; at = [l + (a - l) * near for a, l in zip(at, look)]
         if 'round' in words: q = math.radians(12 * (1 if t == t1 else -1)); dx, dz = at[0] - look[0], at[2] - look[2]; at[0], at[2] = look[0] + dx * math.cos(q) - dz * math.sin(q), look[2] + dx * math.sin(q) + dz * math.cos(q)
         at = [at[0], max(0.22, at[1] + num.get('up', 0)), at[2]]; look = [look[0], look[1] + num.get('look', 0), look[2]]
@@ -64,7 +72,8 @@ def act(order, heights, hit):
         moves = []
         for t, move, *more in A[r]:
             m = {**(more[0] if more else {})}; reach = m.pop('reach', 0)
-            if reach: m['target'] = [c[0], r3(c[1] + 0.34), c[2]]
+            short = 0 if reach is True else reach   # two hands that meet stop side by side
+            if reach: m['target'] = [r3(c[0] + u[0] * back[w] * short), r3(c[1] + 0.34), r3(c[2] + u[1] * back[w] * short)]
             if 'to' in m: m['to'] = [r3(place[w][0] + u[0] * back[w] * m['to']), r3(place[w][1] + u[1] * back[w] * m['to'])]
             moves.append({'at': max(0, r3(now + t)), 'move': move, **m})
         faces = [[max(0, r3(now + t)), v] for t, v in A.get(r + '_feel', [])]
@@ -83,4 +92,4 @@ if __name__ == '__main__':
         for _, see in d['angles']: assert see.split()[0] in ANGLES and len(camera(see, people, 0, 1, d['contact'])['keys']) == 2
     left = {'x': {'at': [0, 1], 'facing': 90, 'height': 1, 'moves': [], 'with': 'y'}, 'y': {'at': [1, 1], 'facing': -90, 'height': 1, 'moves': [], 'with': 'x'}}
     assert all(camera(f'{k} {n}', left, 0, 1)['keys'][0]['from'][2] > 1 for k in ('side', 'over', 'face', 'hero') for n in 'xy'), 'the camera crossed the line'
-    assert spot({'at': [0, 0], 'moves': [{'at': 1, 'move': 'launched', 'to': [6, 0], 'for': 0.6}]}, 1.3)[0] - 3 < 1e-6; print('selftest ok')
+    assert aloft({'moves': [{'at': 1, 'move': 'float', 'height': 2, 'for': 1}]}, 1.5) == 1.0; assert spot({'at': [0, 0], 'moves': [{'at': 1, 'move': 'launched', 'to': [6, 0], 'for': 0.6}]}, 1.3)[0] - 3 < 1e-6; print('selftest ok')

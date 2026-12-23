@@ -1,0 +1,21 @@
+{
+ "about": "one red brick, to fall or to hang in the air",
+ "ground": false,
+ "parts": [
+  {
+   "name": "brick",
+   "size": [
+    0.42,
+    0.2,
+    0.22
+   ],
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "colour": "#c4533c",
+   "look": "stone"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_about": "Two bodies in one action, ready to use. a does it, b gets it; a stands left of b (turn the whole with \"turn\"). gap = metres between them for bodies of height 1. Times are seconds before (-) or after the contact. do: [second, move, extras]; to = metres from the own place, + is away from the other. reach = the hand goes to the contact point (height as a share of b, forward as a share of the gap). angles = the cameras if the story names none: [second, see]. slow = [from, to, speed]. Story: \"action\": {\"play\": name, \"a\": who, \"b\": who, \"hit\": word, \"at\": [x, z]}.",
+ "_about": "Two bodies in one action, ready to use. a does it, b gets it; a stands left of b (turn the whole with \"turn\"). gap = metres between them for bodies of height 1. Times are seconds before (-) or after the contact. do: [second, move, extras]; to = metres from the own place, + is away from the other. reach = the hand goes to the contact point (height as a share of b, forward as a share of the gap; a number = metres it stops short of it, when two hands meet). angles = the cameras if the story names none: [second, see]. slow = [from, to, speed]. Story: \"action\": {\"play\": name, \"a\": who, \"b\": who, \"hit\": word, \"at\": [x, z]}.",
  "free_punch": {
   "about": "one clean punch, the other one goes down",
   "gap": 1.05,
@@ -96,6 +96,11 @@
     "a body falls on a wooden floor",
     0.72,
     -13
+   ],
+   [
+    "a deep short boom",
+    0.02,
+    -15
    ]
   ],
   "angles": [
@@ -131,7 +136,7 @@
     -0.36,
     "punch",
     {
-     "reach": true,
+     "reach": 0.17,
      "for": 9,
      "hand": "left"
     }
@@ -142,7 +147,7 @@
     -0.2,
     "stop_fist",
     {
-     "reach": true,
+     "reach": 0.17,
      "for": 9,
      "hand": "right"
     }
@@ -444,7 +449,7 @@
   "a": [
    [
     -9,
-    "guard"
+    "stand"
    ],
    [
     -0.42,
@@ -454,7 +459,7 @@
   "b": [
    [
     -9,
-    "guard"
+    "stand"
    ],
    [
     0.02,

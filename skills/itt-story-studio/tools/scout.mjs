@@ -21,6 +21,8 @@ const faults = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jso
 try {
 	const {resolveShort} = await import(pathToFileURL(join(engine, 'resolve.mjs')));
 	resolveShort(folder, {quality: 'draft', final: false, stills: true});
+	const listed = [...readFileSync(join(engine, 'src/faces.ts'), 'utf8').matchAll(/^\t([a-z_]+): \(/gm)].map((m) => m[1]), known = new Set([...listed.slice(listed.indexOf('smile')), 'talk']);   // the engine names these only after a minute of drawing
+	for (const f of existsSync(join(folder, 'scenes')) ? readdirSync(join(folder, 'scenes')).filter((f) => /^\d+\.json$/.test(f)) : []) for (const who of JSON.parse(readFileSync(join(folder, 'scenes', f))).figures ?? []) for (const [, face] of who.faces ?? []) if (known.size > 9 && !known.has(face)) faults.push(`${f} ${who.who}: there is no feeling "${face}". Choose from ${[...known].join(', ')}`);
 } catch (e) { faults.push(e.message); }
 console.log(faults.length ? faults.map((f) => '- ' + f).join('\n') : 'scout: clean');
 process.exit(faults.length ? 1 : 0);

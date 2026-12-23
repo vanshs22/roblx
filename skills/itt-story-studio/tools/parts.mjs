@@ -25,7 +25,7 @@ const {resolveShort} = await import(pathToFileURL(join(root, 'resolve.mjs')));
 const groups = split(resolveShort(project, {quality: rest.includes('--full') ? 'full' : 'draft'}).plan.shots, Number(n));
 const codes = await Promise.all(groups.map((shots, i) => existsSync(out(`.p${i}-checks.md`)) ? 0 : new Promise((done) => {
 	const child = spawn('node', ['short.mjs', project, '--name', `${name}.p${i}`, '--shots', ...shots, ...rest], {cwd: root, stdio: ['ignore', 'ignore', 'pipe']});
-	let error = ''; child.stderr.on('data', (d) => { error = (error + d).slice(-600); });
+	let error = ''; child.stderr.on('data', (d) => { error = (error + d).slice(0, 700); });
 	child.on('exit', (code) => { if (![0, 3].includes(code)) console.error(`part ${i}: ${error}`); done(code); });
 })));
 if (codes.some((code) => ![0, 3].includes(code))) process.exit(2);

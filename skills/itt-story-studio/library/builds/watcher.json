@@ -1,0 +1,155 @@
+{
+ "about": "a very tall thin figure in a black coat with no face, only two lit eyes, and a tall hat. Best at night, 3 m high. It looks along +z",
+ "parts": [
+  {
+   "name": "coat",
+   "size": [
+    0.9,
+    2.3,
+    0.6
+   ],
+   "at": [
+    0,
+    1.15,
+    0
+   ],
+   "colour": "#17181f",
+   "look": "cloth",
+   "round": 0.25
+  },
+  {
+   "name": "collar",
+   "size": [
+    0.72,
+    0.3,
+    0.56
+   ],
+   "at": [
+    0,
+    2.4,
+    0
+   ],
+   "colour": "#23252f",
+   "on": "coat",
+   "look": "cloth"
+  },
+  {
+   "name": "arm",
+   "size": [
+    0.2,
+    1.7,
+    0.22
+   ],
+   "at": [
+    0.56,
+    1.45,
+    0.04
+   ],
+   "colour": "#17181f",
+   "pair": true,
+   "on": "coat",
+   "kind": "arm",
+   "look": "cloth"
+  },
+  {
+   "name": "hand",
+   "size": [
+    0.2,
+    0.42,
+    0.16
+   ],
+   "at": [
+    0.56,
+    0.46,
+    0.06
+   ],
+   "colour": "#e9e4d8",
+   "pair": true,
+   "on": "arm",
+   "round": 0.3
+  },
+  {
+   "name": "head",
+   "size": [
+    0.56,
+    0.66,
+    0.5
+   ],
+   "at": [
+    0,
+    2.82,
+    0
+   ],
+   "colour": "#e9e4d8",
+   "on": "collar",
+   "kind": "head",
+   "round": 0.4
+  },
+  {
+   "name": "eye",
+   "size": [
+    0.13,
+    0.13,
+    0.05
+   ],
+   "at": [
+    0.13,
+    2.86,
+    0.25
+   ],
+   "colour": "#ffd84a",
+   "shape": "ball",
+   "look": "glow",
+   "pair": true,
+   "on": "head"
+  },
+  {
+   "name": "brim",
+   "size": [
+    0.95,
+    0.06,
+    0.95
+   ],
+   "at": [
+    0,
+    3.16,
+    0
+   ],
+   "colour": "#101117",
+   "on": "head",
+   "shape": "cylinder"
+  },
+  {
+   "name": "hat",
+   "size": [
+    0.6,
+    0.62,
+    0.6
+   ],
+   "at": [
+    0,
+    3.48,
+    0
+   ],
+   "colour": "#101117",
+   "on": "head",
+   "shape": "cylinder"
+  },
+  {
+   "name": "band",
+   "size": [
+    0.62,
+    0.1,
+    0.62
+   ],
+   "at": [
+    0,
+    3.24,
+    0
+   ],
+   "colour": "#b3262e",
+   "on": "head",
+   "shape": "cylinder"
+  }
+ ]
+}

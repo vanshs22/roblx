@@ -100,6 +100,8 @@ def main(engine, project, out, earshot, cache):
     bus['music'] = bus['music'] + np.stack([side, -side], 1)
     for at in [when(m['at']) for m in mood if m.get('hush')]:   # the breath before the secret
         gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.25, at + 0.55, at + 1.5], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.4 + 0.6 * gain)[:, None]
+    for at in [when(m['blow']) for m in mood if 'blow' in m]:   # half a second of nothing makes the hit twice as big
+        gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.4, at - 0.03, at], [1, 0, 0, 1])[:, None]; bus['music'] *= gain; bus['ambience'] *= gain; bus['foley'] *= 0.25 + 0.75 * gain
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'mix.raw'; mix.astype(np.float32).tofile(tmp); src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(tmp)]
     said = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(said[said.rindex('{'):])

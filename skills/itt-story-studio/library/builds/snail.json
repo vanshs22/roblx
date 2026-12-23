@@ -1,0 +1,184 @@
+{
+ "about": "a small round snail with a big spiral shell, eyes on stalks and a shy face. It looks along +z",
+ "parts": [
+  {
+   "name": "foot",
+   "size": [
+    0.62,
+    0.2,
+    1.3
+   ],
+   "at": [
+    0,
+    0.1,
+    0.1
+   ],
+   "colour": "#ffb7a1",
+   "round": 0.45
+  },
+  {
+   "name": "neck",
+   "size": [
+    0.44,
+    0.62,
+    0.4
+   ],
+   "at": [
+    0,
+    0.42,
+    0.58
+   ],
+   "colour": "#ffb7a1",
+   "round": 0.45,
+   "on": "foot"
+  },
+  {
+   "name": "head",
+   "size": [
+    0.7,
+    0.56,
+    0.5
+   ],
+   "at": [
+    0,
+    0.8,
+    0.68
+   ],
+   "colour": "#ffc7b3",
+   "round": 0.45,
+   "on": "neck",
+   "kind": "head",
+   "face": {
+    "draw": [
+     "eyes",
+     "brows",
+     "mouth"
+    ],
+    "size": 0.95,
+    "eyes": "big"
+   }
+  },
+  {
+   "name": "horn",
+   "size": [
+    0.08,
+    0.42,
+    0.08
+   ],
+   "at": [
+    0.2,
+    1.22,
+    0.62
+   ],
+   "colour": "#ffb7a1",
+   "pair": true,
+   "on": "head",
+   "turn": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "name": "knob",
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "at": [
+    0.24,
+    1.46,
+    0.62
+   ],
+   "colour": "#ff8f77",
+   "shape": "ball",
+   "pair": true,
+   "on": "head"
+  },
+  {
+   "name": "shell",
+   "size": [
+    0.72,
+    1.24,
+    1.24
+   ],
+   "at": [
+    0,
+    0.78,
+    -0.22
+   ],
+   "colour": "#7a5cff",
+   "shape": "ball",
+   "on": "foot"
+  },
+  {
+   "name": "swirl_0",
+   "size": [
+    0.05,
+    0.92,
+    0.92
+   ],
+   "at": [
+    0.31499999999999995,
+    0.8,
+    -0.22
+   ],
+   "colour": "#ffd84a",
+   "shape": "ball",
+   "pair": true,
+   "on": "shell"
+  },
+  {
+   "name": "swirl_1",
+   "size": [
+    0.05,
+    0.66,
+    0.66
+   ],
+   "at": [
+    0.345,
+    0.8,
+    -0.22
+   ],
+   "colour": "#7a5cff",
+   "shape": "ball",
+   "pair": true,
+   "on": "shell"
+  },
+  {
+   "name": "swirl_2",
+   "size": [
+    0.05,
+    0.4,
+    0.4
+   ],
+   "at": [
+    0.345,
+    0.8,
+    -0.22
+   ],
+   "colour": "#ffd84a",
+   "shape": "ball",
+   "pair": true,
+   "on": "shell"
+  },
+  {
+   "name": "swirl_3",
+   "size": [
+    0.05,
+    0.18,
+    0.18
+   ],
+   "at": [
+    0.345,
+    0.8,
+    -0.22
+   ],
+   "colour": "#7a5cff",
+   "shape": "ball",
+   "pair": true,
+   "on": "shell"
+  }
+ ]
+}

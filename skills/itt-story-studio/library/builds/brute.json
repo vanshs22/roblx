@@ -1,0 +1,197 @@
+{
+ "about": "a huge hairy monster with four horns, long arms and two big teeth. It looks along +z",
+ "parts": [
+  {
+   "name": "leg",
+   "size": [
+    0.62,
+    0.8,
+    0.66
+   ],
+   "at": [
+    0.5,
+    0.4,
+    0
+   ],
+   "colour": "#b3262e",
+   "pair": true,
+   "on": "body",
+   "kind": "leg",
+   "look": "fur",
+   "round": 0.3
+  },
+  {
+   "name": "toe",
+   "size": [
+    0.7,
+    0.2,
+    0.9
+   ],
+   "at": [
+    0.5,
+    0.1,
+    0.14
+   ],
+   "colour": "#5b1418",
+   "pair": true,
+   "on": "leg",
+   "round": 0.4
+  },
+  {
+   "name": "body",
+   "size": [
+    2.0,
+    1.7,
+    1.3
+   ],
+   "at": [
+    0,
+    1.55,
+    0
+   ],
+   "colour": "#c72f36",
+   "look": "fur",
+   "round": 0.4
+  },
+  {
+   "name": "belly",
+   "size": [
+    1.3,
+    1.1,
+    0.2
+   ],
+   "at": [
+    0,
+    1.35,
+    0.62
+   ],
+   "colour": "#f0a58c",
+   "on": "body",
+   "look": "fur",
+   "round": 0.45
+  },
+  {
+   "name": "arm",
+   "size": [
+    0.52,
+    1.6,
+    0.56
+   ],
+   "at": [
+    1.26,
+    1.45,
+    0.06
+   ],
+   "colour": "#b3262e",
+   "pair": true,
+   "on": "body",
+   "kind": "arm",
+   "look": "fur",
+   "round": 0.35
+  },
+  {
+   "name": "fist",
+   "size": [
+    0.66,
+    0.56,
+    0.7
+   ],
+   "at": [
+    1.26,
+    0.66,
+    0.08
+   ],
+   "colour": "#5b1418",
+   "pair": true,
+   "on": "arm",
+   "round": 0.4
+  },
+  {
+   "name": "head",
+   "size": [
+    1.5,
+    1.15,
+    1.1
+   ],
+   "at": [
+    0,
+    2.75,
+    0.2
+   ],
+   "colour": "#d8383f",
+   "on": "body",
+   "kind": "head",
+   "look": "fur",
+   "round": 0.35,
+   "face": {
+    "draw": [
+     "eyes",
+     "brows",
+     "mouth"
+    ],
+    "size": 1.0,
+    "eyes": "big"
+   }
+  },
+  {
+   "name": "horn_a",
+   "size": [
+    0.24,
+    0.72,
+    0.24
+   ],
+   "at": [
+    0.52,
+    3.5,
+    0.15
+   ],
+   "colour": "#ffe9c4",
+   "shape": "cone",
+   "pair": true,
+   "on": "head",
+   "turn": [
+    0,
+    0,
+    -18
+   ]
+  },
+  {
+   "name": "horn_b",
+   "size": [
+    0.2,
+    0.5,
+    0.2
+   ],
+   "at": [
+    0.82,
+    3.1,
+    0.15
+   ],
+   "colour": "#ffe9c4",
+   "shape": "cone",
+   "pair": true,
+   "on": "head",
+   "turn": [
+    0,
+    0,
+    -55
+   ]
+  },
+  {
+   "name": "tooth",
+   "size": [
+    0.16,
+    0.26,
+    0.1
+   ],
+   "at": [
+    0.34,
+    2.28,
+    0.74
+   ],
+   "colour": "#ffffff",
+   "pair": true,
+   "on": "head"
+  }
+ ]
+}
