@@ -123,7 +123,8 @@
     }
    ],
    "slow": [],
-   "rest": 1.25
+   "rest": 1.25,
+   "must": "The small boy in yellow takes a punch without defending himself and secretly smiles: he lets himself lose"
   },
   {
    "step": "proof",
@@ -185,7 +186,8 @@
     "bricks and rubble falling @last -14db"
    ],
    "rest": 1.05,
-   "cut": "flash"
+   "cut": "flash",
+   "must": "The small boy once smashed the gym wall himself with one hit"
   },
   {
    "step": "cost",
@@ -235,7 +237,8 @@
     }
    ],
    "rest": 1.5,
-   "cut": "dissolve"
+   "cut": "dissolve",
+   "must": "It is a weekly rule: on Friday the big boy gets to punch him once"
   },
   {
    "step": "wrong",
@@ -325,7 +328,8 @@
      "lamps": 0
     }
    ],
-   "rest": 1.25
+   "rest": 1.25,
+   "must": "He is running because he is late, and the big one has chosen his little sister instead"
   },
   {
    "step": "clash",
@@ -371,7 +375,8 @@
      ]
     }
    },
-   "lamps": 0
+   "lamps": 0,
+   "must": "The big one swings twice and the small boy just leans out of the way"
   },
   {
    "step": "clash",
@@ -423,7 +428,8 @@
      "see": "side kai low"
     }
    ],
-   "lamps": 0
+   "lamps": 0,
+   "must": "The big one's fist is stopped dead by the small boy's hand"
   },
   {
    "step": "still",
@@ -431,7 +437,8 @@
    "quote": "bruno",
    "hush": true,
    "see": "face bruno",
-   "lamps": 0
+   "lamps": 0,
+   "must": "The big one is frightened and asks what he is"
   },
   {
    "step": "turn",
@@ -483,7 +490,8 @@
      ]
     }
    },
-   "lamps": 0
+   "lamps": 0,
+   "must": "The small boy flicks him with one finger and he flies"
   },
   {
    "step": "blow",
@@ -704,7 +712,8 @@
     }
    ],
    "pace": 0.8,
-   "cut": "whip"
+   "cut": "whip",
+   "must": "That one finger sent him through three walls"
   },
   {
    "step": "after",
@@ -751,7 +760,8 @@
    ],
    "lamps": 0,
    "rest": 0.4,
-   "cut": "dip"
+   "cut": "dip",
+   "must": "His little sister is bored and annoyed that he held back"
   },
   {
    "step": "last",
@@ -862,7 +872,8 @@
      }
     ]
    },
-   "cut": "dissolve"
+   "cut": "dissolve",
+   "must": "The little sister is even stronger: she lifts a bus"
   }
  ],
  "hold": 1.0
