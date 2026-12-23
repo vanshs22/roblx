@@ -21,11 +21,11 @@
     "hat": null,
     "extras": [],
     "hair": {
-     "style": "short",
+     "style": "buzz",
      "colour": "#2b2220"
     },
     "top": {
-     "kind": "jacket",
+     "kind": "puffer",
      "colour": "#2f6fb5",
      "trim": "#f3d9a8"
     }
@@ -242,7 +242,7 @@
    ],
    "angles": [
     {
-     "see": "over mia to=door"
+     "see": "over mia to=door near:1.2"
     },
     {
      "on": "Never",
@@ -316,7 +316,7 @@
    ],
    "angles": [
     {
-     "see": "side kai to=door"
+     "see": "side kai to=door near:0.75"
     },
     {
      "on": "Three",
@@ -324,7 +324,7 @@
     },
     {
      "on": "That's",
-     "see": "over kai to=door"
+     "see": "over kai to=door near:1.2"
     }
    ],
    "sound": [

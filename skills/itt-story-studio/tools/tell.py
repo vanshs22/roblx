@@ -106,11 +106,16 @@ def unshown(i, l, P):
 
 aimed = lambda p: (p.get('see', '').split() + ['', ''])[1]
 
+WEAR = {'top': 'hoodie tee jersey stripes knit plaid blazer puffer raincoat overalls', 'legs': 'jeans shorts trousers track skirt', 'hair': 'spiky swept mop long ponytail pigtails bun curls afro buzz bald'}   # all the engine can draw; any other word stops the picture
+
 def check(s):
     """What the reference videos have and a weak story lacks."""
     out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
     if s.get('form', 'mystery') not in FORMS: return [f'"form" must be one of: ' + '; '.join(f'{k} ({v["for"]})' for k, v in FORMS.items())]
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']
+    for w, c in s.get('cast', {}).items():
+        for k, v in (c.get('change') or {}).items():
+            if k in WEAR and v and (v.get('style') or v.get('kind')) not in WEAR[k].split(): out.append(f'{w}: no {k} called "{v.get("style") or v.get("kind")}"; choose from {WEAR[k]}')
     for k, why in F['fields'].items():
         if not s.get(k): out.append(f'"{k}" is empty: {why}')
     steps = [l.get('step') for l in L]; order = [list(STEPS).index(x) for x in steps if x in STEPS]
