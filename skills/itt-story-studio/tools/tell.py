@@ -207,7 +207,8 @@ def main(path, engine, voices, only_check=False):
             w = text.split(); weigh = np.array([len(clean(x)) + 1.5 + (2.5 if x[-1] in ',;:' else 0) for x in w], float); starts = known or np.r_[0, np.cumsum(weigh)[:-1]] / weigh.sum() * long
             words += [[x, round(t + b, 3)] for x, b in zip(w, starts)]; takes.append({'at': round(t, 3), 'seconds': round(long, 3), 'who': who, 'text': text, 'file': f, 'beat': n}); t += long + (0.05 if text[-1] == ',' else 0.12)
         spans.append((begin, t)); t += l.get('rest', 0.02)
-    noises, total = [], t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
+    assert t >= words[-1][1], 'the clock of the film ends before its last word'
+    spoken_end = t; noises, total = [], t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
     for n, (l, (a, z)) in enumerate(zip(s['lines'], spans), 1):
         ps = pictures(l); inside = [(w, b) for w, b in words if a - 0.01 <= b < z]; start = lambda q, first: grid(a - 0.08) if first else grid(when(q, inside, z) - 0.06)
         for j, p in enumerate(ps):
@@ -229,8 +230,8 @@ def main(path, engine, voices, only_check=False):
             if do['hit'] > film(p['action']['hit']) + 0.02: print(f"NOTE scene {i}: the blow lands {do['hit'] - film(p['action']['hit']):.2f} s after its word; start the scene earlier")
             if 'see' not in p and 'angles' not in p and len(g['cams']) == 1:
                 auto = []   # an action offers many angles: keep only those the eye has time for
-                for t, c in do['angles']:
-                    if not auto or (grid(a + t) - auto[-1]['at'] >= NEW_VIEW and z - grid(a + t) >= NEW_VIEW): auto.append({**g['cams'][0], 'see': c, 'at': grid(a + t)})
+                for dt, c in do['angles']:
+                    if not auto or (grid(a + dt) - auto[-1]['at'] >= NEW_VIEW and z - grid(a + dt) >= NEW_VIEW): auto.append({**g['cams'][0], 'see': c, 'at': grid(a + dt)})
                 g['cams'] = auto
             noises += [{'at': r2(a + t), 'sound': q, 'db': db} for t, q, db in do['sound'] if a + t < total]
             named = [x.get('name') for x in p.get('things', [])]; p['things'] = p.get('things', []) + [x for x in do['things'] if x['name'] not in named]
@@ -272,8 +273,8 @@ def main(path, engine, voices, only_check=False):
         with wave.open(str(P / v['file'])) as f: a = np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768
         k = int(v['at'] * RATE); track[k:k + len(a)] += a[:len(track) - k]
     (P / 'sound/takes/raw.wav').unlink(missing_ok=True); save(track, P / 'sound/voice.wav'); keys = {clean(w): c for l in s['lines'] for w, c in l.get('key', {}).items() if all(clean(w) in map(clean, m.get('key', {})) or clean(w) not in map(clean, m['say'].split()) for m in s['lines'])}   # a word is coloured everywhere or nowhere
-    dump({'voice_seconds': round(t, 3), 'words': words, 'measured': bool(voices), 'caption_words': F['caption']['words'], 'caption_size': F['caption']['size'], **({'coloured': keys} if keys else {})}, P / 'words.json')
-    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': []}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - t), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
+    dump({'voice_seconds': round(spoken_end, 3), 'words': words, 'measured': bool(voices), 'caption_words': F['caption']['words'], 'caption_size': F['caption']['size'], **({'coloured': keys} if keys else {})}, P / 'words.json')
+    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': []}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
     shutil.copy(path, P / 'story.json')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
     if len(noises) < len(board) * 0.6: print(f'NOTE {len(noises)} sounds for {len(board)} pictures: give most pictures a "sound", such as "a thick rope snapping @snapped"')
