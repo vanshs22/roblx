@@ -1,5 +1,6 @@
 {
  "about": "a school gym; the back wall has a ragged hole as big as a house, daylight behind it",
+ "ground": false,
  "parts": [
   {
    "name": "floor",

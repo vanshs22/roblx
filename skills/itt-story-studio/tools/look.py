@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two stills of every picture on one sheet, before any video is drawn. usage: look.py <engine_dir> <project_name> [out.jpg] [--only 05,06] [--words: one big picture a shot with its sentence, from the stills already drawn]   (about 6 s a picture)"""
+"""Two stills of every picture on one sheet, before any video is drawn. usage: look.py <engine_dir> <project_name> [out.jpg] [--only 05,06] [--words: one big picture a shot with its sentence, from the stills already drawn; tell.py clears them, so draw all pictures first]   (about 6 s a picture)"""
 import json, pathlib, shutil, subprocess, sys, textwrap
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont
