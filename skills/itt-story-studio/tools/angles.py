@@ -64,7 +64,7 @@ def camera(see, people, t0, t1, contact=None):
         return {'from': [r3(v) for v in at], 'look': [r3(v) for v in look], 'fov': num.get('fov', fov), 'tilt': num.get('tilt', tilt), 'focus': name if kind not in ('over', 'pov') or not other else next(n for n, q in people.items() if q is other)}
     if 'with' in words and not other:   # the lens runs along: the engine ties it to the body
         key = {'on': name, 'framing': 'whole_body', 'yaw': me['facing'] - num.get('side', 35), 'rise': -0.5, 'tilt': num.get('tilt', -6), 'fov': num.get('fov', 50)}; return {'follow': name, 'keys': [{'at': 0, **key}, {'at': 'end', **key, 'yaw': key['yaw'] + 12}]}
-    first, last = (1, 1.14) if 'out' in words else (1, 1) if 'static' in words or 'round' in words else (1.08, 0.94)
+    first, last = (1, 1.14) if 'out' in words else (1.03, 0.97) if 'static' in words or 'round' in words else (1.08, 0.94)
     return {'keys': [{'at': 0, **one(t0, first)}, {'at': 'end', **one(t1 if 'with' in words else t0 + min(0.05, t1 - t0), last)}], **({'sway': num['sway']} if 'sway' in num else {})}
 
 def seen(key, point):

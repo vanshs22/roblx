@@ -117,21 +117,13 @@
      "see": "over kai to=bruno"
     },
     {
-     "on": "fight-0.12",
-     "see": "fist kai"
-    },
-    {
-     "on": "this",
-     "see": "side bruno low tilt:7"
-    },
-    {
-     "on": "purpose-0.12",
+     "on": "purpose",
      "see": "down kai",
      "why": "on the floor, a tiny secret smile"
     }
    ],
    "slow": [],
-   "rest": 0.15
+   "rest": 1.25
   },
   {
    "step": "proof",
@@ -185,13 +177,14 @@
      "see": "back kai near:1.25 out"
     },
     {
-     "on": "school",
+     "on": "new-0.05",
      "see": "face kai"
     }
    ],
    "sound": [
     "bricks and rubble falling @last -14db"
-   ]
+   ],
+   "rest": 1.05
   },
   {
    "step": "cost",
@@ -236,15 +229,11 @@
      "see": "side kai to=bruno"
     },
     {
-     "on": "bruno",
+     "on": "punch-0.05",
      "see": "hero bruno"
-    },
-    {
-     "on": "punch-0.25",
-     "see": "side bruno"
     }
    ],
-   "rest": 0.45
+   "rest": 1.5
   },
   {
    "step": "wrong",
@@ -286,7 +275,7 @@
      ]
     },
     {
-     "on": "so",
+     "on": "my+0.2",
      "in": "school_hall night",
      "who": {
       "bruno": {
@@ -307,11 +296,11 @@
        ],
        "turn": -90,
        "do": [
-        "arms_crossed @picked"
+        "arms_crossed @little"
        ],
        "feel": [
         "flat",
-        "annoyed @picked"
+        "annoyed @little"
        ]
       },
       "p4": {
@@ -322,22 +311,19 @@
        "turn": -40,
        "feel": "shock",
        "do": [
-        "recoil @picked"
+        "recoil @little"
        ]
       }
      },
      "angles": [
       {
        "see": "over mia to=bruno"
-      },
-      {
-       "on": "little",
-       "see": "hero mia to=bruno"
       }
      ],
      "lamps": 0
     }
-   ]
+   ],
+   "rest": 1.25
   },
   {
    "step": "clash",
@@ -391,7 +377,7 @@
    "key": {
     "stops": "#ffc400"
    },
-   "rest": 0.55,
+   "rest": 1.6,
    "in": "school_hall night",
    "action": {
     "play": "stop_fist",
@@ -428,14 +414,10 @@
    ],
    "angles": [
     {
-     "see": "over kai to=bruno"
-    },
-    {
-     "on": "stops-0.15",
      "see": "fist kai"
     },
     {
-     "on": "stops+0.35",
+     "on": "stops+0.65",
      "see": "side kai low"
     }
    ],
@@ -487,14 +469,10 @@
     },
     {
      "on": "flicked",
-     "see": "over kai"
-    },
-    {
-     "on": "him+0.45",
      "see": "back bruno near:1.8 low static"
     }
    ],
-   "rest": 1.0,
+   "rest": 1.6,
    "who": {
     "kai": {
      "feel": [
@@ -511,7 +489,7 @@
    "key": {
     "walls": "#ffc400"
    },
-   "rest": 0.4,
+   "rest": 1.2,
    "pictures": [
     {
      "in": "broken_hall night",
@@ -649,7 +627,7 @@
      ]
     },
     {
-     "on": "three",
+     "on": "walls+0.4",
      "in": "broken_hall night",
      "lamps": 0,
      "who": {
@@ -719,10 +697,11 @@
       }
      ],
      "sound": [
-      "a last brick drops on the floor @walls+0.2 -14db"
+      "a last brick drops on the floor 0.2 -14db"
      ]
     }
-   ]
+   ],
+   "pace": 0.8
   },
   {
    "step": "after",
@@ -763,11 +742,12 @@
      "see": "over kai to=mia"
     },
     {
-     "on": "you",
+     "on": "you+0.3",
      "see": "face mia to=kai"
     }
    ],
-   "lamps": 0
+   "lamps": 0,
+   "rest": 0.4
   },
   {
    "step": "last",

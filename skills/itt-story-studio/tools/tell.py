@@ -120,6 +120,16 @@ def unsaid(i, l):
     names = [m.lower() for m in re.findall(r"@([A-Za-z][\w']*)", json.dumps({k: v for k, v in l.items() if k != 'say'}))] + [m[0].lower() for o in ons for m in [re.match(r"[A-Za-z][\w']*", o)] if m]
     return [f'line {i}: something waits for the word "{w}", but the line does not say it' for w in dict.fromkeys(names) if clean(w) not in say]
 
+NEW_PLACE, NEW_VIEW = 1.8, 1.3   # seconds an eye needs: to find itself in a new place, to read a new view of a known one
+def rushed(board):
+    """Pictures gone before they can be read. The director may keep one with "quick": "why it must be that short"."""
+    out, before = [], None
+    for x in board:
+        need = NEW_VIEW if x['in'] == before else NEW_PLACE; before = x['in']
+        if x['seconds'] < need - 0.05 and not x.get('quick'):
+            out.append(f"picture {x['n']} (line {x['beat']}, {x['see']}) lasts {x['seconds']} s, the eye needs {need}: drop it, start the next picture later (\"on\": \"word+0.3\"), give the line \"rest\" if it is its last one ({r2(need - x['seconds'] + 0.05)} s short), or say why in \"quick\"")
+    return out
+
 def check(s):
     """What the reference videos have and a weak story lacks."""
     out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
@@ -217,7 +227,11 @@ def main(path, engine, voices, only_check=False):
         if 'action' in p:
             do = act(p['action'], {p['action'][k]: size_of(p['action'][k]) for k in 'ab'}, film(p['action']['hit'])); slow += do['slow']; more = p.get('who', {}); p = {**p, 'who': {**{w: more.get(w, {}) for w in do['who']}, **more}}
             if do['hit'] > film(p['action']['hit']) + 0.02: print(f"NOTE scene {i}: the blow lands {do['hit'] - film(p['action']['hit']):.2f} s after its word; start the scene earlier")
-            if 'see' not in p and 'angles' not in p and len(g['cams']) == 1: g['cams'] = [{**g['cams'][0], 'see': c, 'at': grid(a + t)} for t, c in do['angles'] if a + t < z - 0.25]
+            if 'see' not in p and 'angles' not in p and len(g['cams']) == 1:
+                auto = []   # an action offers many angles: keep only those the eye has time for
+                for t, c in do['angles']:
+                    if not auto or (grid(a + t) - auto[-1]['at'] >= NEW_VIEW and z - grid(a + t) >= NEW_VIEW): auto.append({**g['cams'][0], 'see': c, 'at': grid(a + t)})
+                g['cams'] = auto
             noises += [{'at': r2(a + t), 'sound': q, 'db': db} for t, q, db in do['sound'] if a + t < total]
             named = [x.get('name') for x in p.get('things', [])]; p['things'] = p.get('things', []) + [x for x in do['things'] if x['name'] not in named]
         S = clock(slow); at = lambda q: S(film(q)); where, light = p['in'].split(); own = LIB / 'places' / f'{where}.json'; place = dressed(where, engine)
@@ -248,7 +262,7 @@ def main(path, engine, voices, only_check=False):
             if 'from' in cam.get('keys', [{}])[-1] and bodies: wide.append(whole(cam, bodies, e0))
             cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else film(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
             bend = warp(slow, b - a, e - a); dump({'scene': f'scenes/{i:02d}.json', 'scene_from': b0, **({'warp': bend} if bend else {}), **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(b, 4)}); cuts.append([round(b, 4), c.get('cut', 'cut')])
-            board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', ''))})
+            board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', '')), **({'quick': c.get('quick') or p.get('quick')} if c.get('quick') or p.get('quick') else {})})
             mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
         if i > 1 and p['in'] != plan[i - 2]['p']['in'] and not p.get('sound') and not do: noises.append({'at': r2(a), 'sound': 'a soft fast whoosh', 'db': -21})
@@ -264,10 +278,10 @@ def main(path, engine, voices, only_check=False):
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
     if len(noises) < len(board) * 0.6: print(f'NOTE {len(noises)} sounds for {len(board)} pictures: give most pictures a "sound", such as "a thick rope snapping @snapped"')
     if len(wide) > 6 and sum(wide) < 0.7 * len(wide): lost.append(f'only {sum(wide)} of {len(wide)} pictures show somebody from head to feet; seven of ten or more, or it feels zoomed in and the place is lost. Use side, side low, over with near:1.4, back, or near:1.4 on the others')
+    lost += rushed(board)
     [print('BLOCK ' + x) for x in lost]
     mid = sorted(x['seconds'] for x in board)[len(board) // 2]; print(f'middle shot {mid} s, {len({x["see"].split()[0] for x in board})} kinds of camera, {sum(wide)} of {len(wide)} pictures show a whole body')
-    if mid > F['shot'][0]: print(f'NOTE the middle shot lasts {mid} s; this kind of story wants {F["shot"][0]} or less: more "angles"')
-    slow = [x for x in board if x['seconds'] > F['shot'][1]]; [print(f"NOTE picture {x['n']} stays {x['seconds']} s: give it two pictures or fewer words") for x in slow]
+    [print(f"NOTE picture {x['n']} stays {x['seconds']} s: does something still move in it, and is there still something to see?") for x in board if x['seconds'] > 4.5]
     print(f"{name}: {len(s['lines'])} sentences, {len(board)} pictures, {len({x['in'] for x in board})} settings, {total:.1f} s"); sys.stdout.flush()
     if lost: return 3
     return subprocess.run(['node', str(pathlib.Path(__file__).with_name('scout.mjs')), str(pathlib.Path(engine) / 'render'), str(P)]).returncode   # the engine names a wrong word now, not after ten minutes of drawing
@@ -287,5 +301,7 @@ if __name__ == '__main__':
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('on_purpose', 'slow'): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
+        row = lambda n, secs, where='gym noon', **k: {'n': n, 'beat': 1, 'see': 'face x', 'seconds': secs, 'in': where, **k}
+        assert len(rushed([row(1, 1.5), row(2, 1.4), row(3, 0.7), row(4, 0.7, quick='the blow'), row(5, 1.5, 'lane noon')])) == 3
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))
