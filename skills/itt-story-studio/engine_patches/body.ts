@@ -311,6 +311,11 @@ export const buildFigure = (look: Look, stiff = false): Figure => {
 		root.rotation.set(0, place.turn, 0);
 		hips.position.set(pose.hips?.shift ?? 0, BODY.leg.h + (pose.hips?.lift ?? 0), 0);
 		apply(hips, pose.hips);
+		const loose = chest.getObjectByName('loose');
+		if (loose) {
+			const [ahead, behind] = [pose.legL?.x ?? 0, pose.legR?.x ?? 0];
+			loose.rotation.set(0.28 * Math.min(1.4, Math.abs(ahead - behind)) - 0.6 * (pose.chest?.x ?? 0), 0, 0.05 * (ahead - behind));
+		}
 		apply(chest, pose.chest);
 		apply(head, pose.head);
 		for (const [{pivot, hand, bender}, joint] of [[left, pose.armL], [right, pose.armR]] as const) {
@@ -328,7 +333,7 @@ export const buildFigure = (look: Look, stiff = false): Figure => {
 	setPose({}, {x: 0, y: 0, z: 0, turn: 0});
 	look.dress(figure);
 	if (look.detail.human) {
-		reshape(chest, [head, left.pivot, right.pivot], TORSO, 0);
+		reshape(chest, [head, left.pivot, right.pivot, ...chest.children.filter((child) => child.name === 'loose')], TORSO, 0);
 		for (const [{pivot, bender}, side] of [[left, 1], [right, -1]] as const) reshape(pivot, bender.frames, ARM, side * (HAND.x + 0.002), 0.09);
 		for (const [{pivot, bender}, side] of [[legL, 1], [legR, -1]] as const) reshape(pivot, bender.frames, LEG, -side * (BODY.leg.w / 2), 0.02, -1.75);
 		neckAndHands(chest, [left.hand, right.hand], look.head.colour, BODY.torso.h);

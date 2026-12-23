@@ -141,12 +141,14 @@ def unsaid(i, l):
     names = [m.lower() for m in re.findall(r"@([A-Za-z][\w']*)", json.dumps({k: v for k, v in l.items() if k != 'say'}))] + [m[0].lower() for o in ons for m in [re.match(r"[A-Za-z][\w']*", o)] if m]
     return [f'line {i}: something waits for the word "{w}", but the line does not say it' for w in dict.fromkeys(names) if clean(w) not in say]
 
-NEW_PLACE, NEW_VIEW = 1.8, 1.3   # seconds an eye needs: to find itself in a new place, to read a new view of a known one
+NEW_PLACE, NEW_VIEW, TOO_LONG = 1.4, 1.0, 3.2   # seconds: to find itself in a new place, to read a new view of a known one, and the longest one picture may stay
 def rushed(board):
     """Pictures gone before they can be read. The director may keep one with "quick": "why it must be that short"."""
     out, before = [], None
     for x in board:
         need = NEW_VIEW if x['in'] == before else NEW_PLACE; before = x['in']
+        if x['seconds'] > TOO_LONG + 0.05 and not x.get('slow_ok'):
+            out.append(f"picture {x['n']} (line {x['beat']}, {x['see']}) stays {x['seconds']} s, {TOO_LONG} at most: give its line \"pictures\" with a second view (a face, a reaction, the thing they look at)")
         if x['seconds'] < need - 0.05 and not x.get('quick'):
             out.append(f"picture {x['n']} (line {x['beat']}, {x['see']}) lasts {x['seconds']} s, the eye needs {need}: drop it, start the next picture later (\"on\": \"word+0.3\"), give the line \"rest\" if it is its last one ({r2(need - x['seconds'] + 0.05)} s short), or say why in \"quick\"")
     return out
@@ -230,12 +232,13 @@ def main(path, engine, voices, only_check=False):
         spans.append((begin, t)); t += l.get('rest', 0.02)
     assert t >= words[-1][1], 'the clock of the film ends before its last word'
     spoken_end = t; noises, total = [], t + s.get('hold', 0.7); shots, cuts, board, mood, grid = [], [], [], [], lambda v: round(max(0, v) * 30) / 30; plan = []
+    cards = []
     for n, (l, (a, z)) in enumerate(zip(s['lines'], spans), 1):
         ps = pictures(l); inside = [(w, b) for w, b in words if a - 0.01 <= b < z]; start = lambda q, first: grid(a - 0.08) if first else grid(when(q, inside, z) - 0.06)
         for j, p in enumerate(ps):
             begin = start(p.get('on'), j == 0)
             if 'in' in p: plan.append({'p': p, 'from': begin, 'cams': []})
-            plan[-1]['cams'] += [{**({'cut': p['cut']} if k == 0 and 'cut' in p else {}), **x, 'n': n, 'l': l, 'at': begin if k == 0 else start(x['on'], False)} for k, x in enumerate(p.get('angles') or [{**({'see': p['see']} if 'see' in p else {}), **({'camera': p['camera']} if 'camera' in p else {})}])]
+            plan[-1]['cams'] += [{**({'cut': p['cut']} if k == 0 and 'cut' in p else {}), **({'card': p['card']} if k == 0 and 'card' in p else {}), **x, 'n': n, 'l': l, 'at': begin if k == 0 else start(x['on'], False)} for k, x in enumerate(p.get('angles') or [{**({'see': p['see']} if 'see' in p else {}), **({'camera': p['camera']} if 'camera' in p else {})}])]
     for g, z in zip(plan, [x['from'] for x in plan[1:]] + [grid(total)]):   # an angle needs 0.4 s to be read: a later cut waits, a last one with no room goes
         kept = []
         for c in g['cams']:
@@ -284,6 +287,7 @@ def main(path, engine, voices, only_check=False):
             if 'from' in cam.get('keys', [{}])[-1] and bodies: wide.append(whole(cam, bodies, e0))
             cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else film(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
             bend = warp(slow, b - a, e - a); dump({'scene': f'scenes/{i:02d}.json', 'scene_from': b0, **({'warp': bend} if bend else {}), **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(b, 4)}); cuts.append([round(b, 4), c.get('cut', 'cut')])
+            if 'card' in c: cards.append([round(b, 4), round(e, 4), c['card']])
             board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', '')), **({'quick': c.get('quick') or p.get('quick')} if c.get('quick') or p.get('quick') else {})})
             mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush'))})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
@@ -295,7 +299,7 @@ def main(path, engine, voices, only_check=False):
         k = int(v['at'] * RATE); track[k:k + len(a)] += a[:len(track) - k]
     (P / 'sound/takes/raw.wav').unlink(missing_ok=True); save(track, P / 'sound/voice.wav'); keys = {clean(w): c for l in s['lines'] for w, c in l.get('key', {}).items() if all(clean(w) in map(clean, m.get('key', {})) or clean(w) not in map(clean, m['say'].split()) for m in s['lines'])}   # a word is coloured everywhere or nowhere
     dump({'voice_seconds': round(spoken_end, 3), 'words': words, 'measured': bool(voices), 'caption_words': F['caption']['words'], 'caption_size': F['caption']['size'], **({'coloured': keys} if keys else {})}, P / 'words.json')
-    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': []}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
+    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': [], 'cards': cards}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
     shutil.copy(path, P / 'story.json')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
     if len(noises) < len(board) * 0.6: print(f'NOTE {len(noises)} sounds for {len(board)} pictures: give most pictures a "sound", such as "a thick rope snapping @snapped"')
@@ -324,7 +328,7 @@ if __name__ == '__main__':
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
         row = lambda n, secs, where='gym noon', **k: {'n': n, 'beat': 1, 'see': 'face x', 'seconds': secs, 'in': where, **k}
-        assert len(rushed([row(1, 1.5), row(2, 1.4), row(3, 0.7), row(4, 0.7, quick='the blow'), row(5, 1.5, 'lane noon')])) == 3
+        assert len(rushed([row(1, 1.1), row(2, 1.4), row(3, 0.7), row(4, 0.7, quick='the blow'), row(5, 1.1, 'lane noon'), row(6, 3.6, 'lane noon'), row(7, 3.6, 'lane noon', slow_ok='the reveal')])) == 4
         assert jumps([{'in': 'lane noon'}, {'in': 'gym night'}, {'in': 'lane noon', 'later': 'next day'}]) == ['line 2: the time jumps from noon to night. Keep one hour, or write "later": why on the line']
         late = {'step': 'last', 'say': 'I was late.', 'in': 'lane noon'}; assert len(unshown(1, late, [(1, late)])) == 1 and not unshown(1, late, [(1, {**late, 'who': {'a': {'do': ['run 1,1']}}})])
         assert all(len(v) == 3 for v in TONES.values()) and TONES['whisper'][2] < 0 < TONES['shout'][2]

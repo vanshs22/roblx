@@ -4,7 +4,7 @@ Used by tell.py. selftest: angles.py --selftest"""
 import json, math, pathlib, re, sys
 ACTIONS = json.loads((pathlib.Path(__file__).resolve().parent.parent / 'library/action.json').read_text())
 # why each one: side = who is where. over = what one faces. fist = the contact. face = what it does to them. hero = power, from the floor. low = along the floor. down = the face of somebody lying on their back. pov = it comes at YOU. feet, top, back = a detail, a defeat, a long way to go
-ANGLES = ('side', 'over', 'fist', 'face', 'hero', 'low', 'down', 'pov', 'feet', 'top', 'back')
+ANGLES = ('side', 'over', 'fist', 'face', 'hero', 'low', 'down', 'pov', 'feet', 'top', 'back', 'dutch', 'eye', 'shoulder', 'reveal', 'silhouette')
 # how much farther than a tight frame: people first filled the picture and the place was lost. "near:0.75" gives the tight one back for the one picture that needs it
 WIDER = {'side': 1.12, 'over': 1.25, 'fist': 1.45, 'face': 1.38, 'hero': 1.35, 'low': 1.2, 'back': 1.2}
 r3 = lambda v: round(float(v), 3)
@@ -55,7 +55,10 @@ def camera(see, people, t0, t1, contact=None):
             # low looks at the head of somebody who fell backwards
             'side': lambda: (go(mid, *((wide, 0.3 * wide) if alone else (0, wide)), 1.0 * big), [mid[0], 0.86 * big, mid[1]], 50, 0), 'over': lambda: (go((x, z), -1.35 * H, 1.15 * H, 1.75 * H + 0.9 * max(0, H - oh)), [x * 0.25 + ox * 0.75, 0.95 * oh + 0.15, z * 0.25 + oz * 0.75], 50, -5), 'fist': lambda: ([c[0] + v[0] * 0.62 + n[0] * 1.55, c[1] + 0.22, c[2] + v[1] * 0.62 + n[1] * 1.55], [c[0], c[1] - 0.05, c[2]], 50, 10),
             'face': lambda: (go((x, z), *((1.8 * H + 0.4, 0.55 * H) if alone else (1.15 * H + 0.2, 1.5 * H + 0.3)), 1.3 * H), [x, 1.2 * H, z], 48, 6), 'hero': lambda: (go((x, z), *((1.95 * H, 0.6 * H) if alone else (1.4 * H, 1.45 * H)), 0.45), [x, 1.02 * H, z], 56, -8), 'low': lambda: (go((x, z), -1.0 * H, 1.55, 0.75), [x - u[0] * 0.95 * H, 0.3, z - u[1] * 0.95 * H], 50, 9) if lying else (go((x, z), *((2.3 * H, 0.7 * H) if alone else (0.9 * H, 2.1 * H)), 0.3), [x, 0.8 * H, z], 52, 7),
-            'pov': lambda: (go((x, z), 0.28 * H, 0, 1.45 * min(H, oh * 1.2)), [ox, (1.32 if oh >= H else 1.12) * oh, oz], 84, 4), 'feet': lambda: (go(mid if half < 1.2 else (x, z), 0, 1.0 + 1.0 * big, 0.3), [*(lambda q: (q[0], 0.42, q[1]))(mid if half < 1.2 else (x, z))], 50, 6), 'down': lambda: (go((x, z), -0.75 * H, 0.75, 1.75), [x - u[0] * 1.05 * H, 0.2, z - u[1] * 1.05 * H], 46, -50), 'top': lambda: (go((x, z), 0.3, 0.9, 3.0), [x, 0.2, z], 52, 8), 'back': lambda: (go((x, z), -1.9 * H, 0.55, 1.25 * H), [x + u[0] * 3, 1.0 * H, z + u[1] * 3], 56, 0)}[kind]()
+            'pov': lambda: (go((x, z), 0.28 * H, 0, 1.45 * min(H, oh * 1.2)), [ox, (1.32 if oh >= H else 1.12) * oh, oz], 84, 4), 'feet': lambda: (go(mid if half < 1.2 else (x, z), 0, 1.0 + 1.0 * big, 0.3), [*(lambda q: (q[0], 0.42, q[1]))(mid if half < 1.2 else (x, z))], 50, 6), 'down': lambda: (go((x, z), -0.75 * H, 0.75, 1.75), [x - u[0] * 1.05 * H, 0.2, z - u[1] * 1.05 * H], 46, -50), 'top': lambda: (go((x, z), 0.3, 0.9, 3.0), [x, 0.2, z], 52, 8), 'back': lambda: (go((x, z), -1.9 * H, 0.55, 1.25 * H), [x + u[0] * 3, 1.0 * H, z + u[1] * 3], 56, 0),
+            'dutch': lambda: (go((x, z), 0.8 * H, 2.6 * H, 0.9 * H), [x, 0.9 * H, z], 48, 14), 'eye': lambda: (go((x, z), 1.15 * H, 0.25 * H, 1.38 * H), [x, 1.36 * H, z], 18, 3),
+            'shoulder': lambda: (go((ox, oz), 0.95 * oh, 0.75 * oh, 1.5 * oh), [x, 1.2 * H, z], 38, 0), 'reveal': lambda: (go((x, z), *((2.4 * H, 0.8 * H) if alone else (1.2 * H, 2.2 * H)), 0.4), [x, 1.0 * H, z], 52, -4),
+            'silhouette': lambda: (go((x, z), *((3.4 * H, 0.8 * H) if alone else (2.0 * H, 3.2 * H)), 0.5), [x, 1.15 * H, z], 50, 0)}[kind]()
         if 'low' in words: at[1] = 0.42
         up = 0 if kind in ('fist', 'over', 'pov') else aloft(me, t); at = [at[0], at[1] + up * (0.35 if kind == 'hero' else 1), at[2]]; look = [look[0], look[1] + up, look[2]]
         near = num.get('near', 1 if other else me.get('broad', 1)) * WIDER.get(kind, 1) * k; at = [l + (a - l) * near for a, l in zip(at, look)]
@@ -65,7 +68,9 @@ def camera(see, people, t0, t1, contact=None):
     if 'with' in words and not other:   # the lens runs along: the engine ties it to the body
         key = {'on': name, 'framing': 'whole_body', 'yaw': me['facing'] - num.get('side', 35), 'rise': -0.5, 'tilt': num.get('tilt', -6), 'fov': num.get('fov', 50)}; return {'follow': name, 'keys': [{'at': 0, **key}, {'at': 'end', **key, 'yaw': key['yaw'] + 12}]}
     first, last = (1, 1.14) if 'out' in words else (1.03, 0.97) if 'static' in words or 'round' in words else (1.08, 0.94)
-    return {'keys': [{'at': 0, **one(t0, first)}, {'at': 'end', **one(t1 if 'with' in words else t0 + min(0.05, t1 - t0), last)}], **({'sway': num['sway']} if 'sway' in num else {})}
+    keys = [{'at': 0, **one(t0, first)}, {'at': 'end', **one(t1 if 'with' in words else t0 + min(0.05, t1 - t0), last)}]
+    if kind == 'reveal': keys[0]['look'] = [keys[0]['look'][0], 0.15, keys[0]['look'][2]]   # tilt up from the feet to the head
+    return {'keys': keys, **({'sway': num['sway']} if 'sway' in num else {'sway': 2.5} if kind == 'shoulder' else {})}
 
 def seen(key, point):
     """Is a point of the world inside the 9:16 picture of this camera key? (tilt left out: a few degrees)"""

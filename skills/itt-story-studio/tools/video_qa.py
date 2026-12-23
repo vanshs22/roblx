@@ -27,6 +27,12 @@ def check(film, project=None):
     for i, s in enumerate(same):   # one repeated picture is a held pose; three in a row is a frozen film
         run = run + 1 if s else 0
         if run == 3: bad('FROZEN', i / fps, 'the picture stands completely still')
+    flat = g.std((1, 2)) < 14   # one grey all over: nothing stands out from the background
+    if flat.mean() > 0.25: bad('FLAT', float(np.argmax(flat)) / fps, f'{flat.mean():.0%} of the film is flat grey: more light on the figure, a darker or softer background')
+    idle = 0
+    for i, m in enumerate(d):
+        idle = idle + 1 if m < 0.15 else 0
+        if idle == int(3.5 * fps): bad('STILL', i / fps - 3.5, 'almost nothing moves for 3.5 s: move the camera or somebody')
     dips = []
     if project:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from soundtrack import stretched

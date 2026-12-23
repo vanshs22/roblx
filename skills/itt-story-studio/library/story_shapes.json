@@ -4,65 +4,358 @@
   "say": "Somebody small carries a worthless thing to somebody powerful. It is the one thing that person lost.",
   "good_for": "family, drama, comedy; kings, bosses, stars, strict teachers",
   "steps": [
-   {"part": "hook", "where": "the powerful one's own room", "shows": "they refuse something precious in a rude, funny way", "asks": "what would make them happy?"},
-   {"part": "setup", "where": "the hero's home, the same evening", "shows": "an old person gives the hero the small thing and says who lost it", "asks": "will they get it there?", "how": "the hero decides to go and walks out with it"},
-   {"part": "problem", "where": "the door or gate of the powerful one", "shows": "a guard says no; the thing looks worthless", "asks": "how does she get in?", "how": "the hero walks up the road with the thing in the hands"},
-   {"part": "try", "where": "the same gate", "shows": "the hero finds a way: runs under an arm, trades, tricks", "asks": "will the powerful one throw it away too?"},
-   {"part": "turn", "where": "the powerful one's room", "shows": "it is nearly refused; then it is opened and the face changes", "asks": "why does this matter?", "how": "the hero runs in, the guard behind"},
-   {"part": "climax", "where": "the same room", "shows": "who kept it? the old one; the powerful one goes to them or calls them in", "asks": "are they friends again?"},
-   {"part": "payoff", "where": "the same room or the hero's home", "shows": "the picture of the hook again, now kind: the rude one gives something", "asks": ""}
+   {
+    "part": "hook",
+    "where": "the powerful one's own room",
+    "shows": "they refuse something precious in a rude, funny way",
+    "asks": "what would make them happy?"
+   },
+   {
+    "part": "setup",
+    "where": "the hero's home, the same evening",
+    "shows": "an old person gives the hero the small thing and says who lost it",
+    "asks": "will they get it there?",
+    "how": "the hero decides to go and walks out with it"
+   },
+   {
+    "part": "problem",
+    "where": "the door or gate of the powerful one",
+    "shows": "a guard says no; the thing looks worthless",
+    "asks": "how does she get in?",
+    "how": "the hero walks up the road with the thing in the hands"
+   },
+   {
+    "part": "try",
+    "where": "the same gate",
+    "shows": "the hero finds a way: runs under an arm, trades, tricks",
+    "asks": "will the powerful one throw it away too?"
+   },
+   {
+    "part": "turn",
+    "where": "the powerful one's room",
+    "shows": "it is nearly refused; then it is opened and the face changes",
+    "asks": "why does this matter?",
+    "how": "the hero runs in, the guard behind"
+   },
+   {
+    "part": "climax",
+    "where": "the same room",
+    "shows": "who kept it? the old one; the powerful one goes to them or calls them in",
+    "asks": "are they friends again?"
+   },
+   {
+    "part": "payoff",
+    "where": "the same room or the hero's home",
+    "shows": "the picture of the hook again, now kind: the rude one gives something",
+    "asks": ""
+   }
   ]
  },
  "wrong_blame": {
   "say": "Everybody is sure who did it. The one they blame was helping.",
   "good_for": "mystery, school, crime, family",
   "steps": [
-   {"part": "hook", "where": "a public place", "shows": "somebody is caught with the thing in the hands", "asks": "did they do it?"},
-   {"part": "setup", "where": "the same place", "shows": "the owner arrives and accuses", "asks": "why do they not deny it?"},
-   {"part": "problem", "where": "the same place", "shows": "the one blamed runs, or is sent away", "asks": "where to?", "how": "they run off, the owner follows"},
-   {"part": "try", "where": "a hidden place", "shows": "the owner sees whom the thing was really for", "asks": "what now?", "how": "the owner walks in quietly and stays at the edge"},
-   {"part": "turn", "where": "the hidden place", "shows": "the owner's face changes; the owner steps forward", "asks": "will there be trouble?"},
-   {"part": "climax", "where": "the hidden place", "shows": "the owner gives more instead of taking back", "asks": "is it forgiven?"},
-   {"part": "payoff", "where": "the public place again", "shows": "the same two, the same thing, now given freely", "asks": ""}
+   {
+    "part": "hook",
+    "where": "a public place",
+    "shows": "somebody is caught with the thing in the hands",
+    "asks": "did they do it?"
+   },
+   {
+    "part": "setup",
+    "where": "the same place",
+    "shows": "the owner arrives and accuses",
+    "asks": "why do they not deny it?"
+   },
+   {
+    "part": "problem",
+    "where": "the same place",
+    "shows": "the one blamed runs, or is sent away",
+    "asks": "where to?",
+    "how": "they run off, the owner follows"
+   },
+   {
+    "part": "try",
+    "where": "a hidden place",
+    "shows": "the owner sees whom the thing was really for",
+    "asks": "what now?",
+    "how": "the owner walks in quietly and stays at the edge"
+   },
+   {
+    "part": "turn",
+    "where": "the hidden place",
+    "shows": "the owner's face changes; the owner steps forward",
+    "asks": "will there be trouble?"
+   },
+   {
+    "part": "climax",
+    "where": "the hidden place",
+    "shows": "the owner gives more instead of taking back",
+    "asks": "is it forgiven?"
+   },
+   {
+    "part": "payoff",
+    "where": "the public place again",
+    "shows": "the same two, the same thing, now given freely",
+    "asks": ""
+   }
   ]
  },
  "the_bet": {
   "say": "The proud one bets against the small one. The small one wins by being kind or clever, not strong.",
   "good_for": "comedy, sport, school, adventure",
   "steps": [
-   {"part": "hook", "where": "where everybody watches", "shows": "the proud one does something impressive and laughs at the hero", "asks": "who will stop them?"},
-   {"part": "setup", "where": "the same place", "shows": "the bet: what is won, what is lost", "asks": "can the hero do it?"},
-   {"part": "problem", "where": "the same place", "shows": "the hero's first try fails, everybody sees", "asks": "will the hero give up?"},
-   {"part": "try", "where": "alone somewhere", "shows": "the hero learns or finds the small thing that helps", "asks": "will it work?", "how": "the hero walks away with a low head; somebody follows with help"},
-   {"part": "turn", "where": "back where everybody watches", "shows": "the proud one gets into trouble by their own trick", "asks": "will the hero help or win?", "how": "the hero runs in again"},
-   {"part": "climax", "where": "the same place", "shows": "the hero helps, and by that wins", "asks": "what does the proud one do?"},
-   {"part": "payoff", "where": "the same place", "shows": "the impressive thing of the hook, now done together", "asks": ""}
+   {
+    "part": "hook",
+    "where": "where everybody watches",
+    "shows": "the proud one does something impressive and laughs at the hero",
+    "asks": "who will stop them?"
+   },
+   {
+    "part": "setup",
+    "where": "the same place",
+    "shows": "the bet: what is won, what is lost",
+    "asks": "can the hero do it?"
+   },
+   {
+    "part": "problem",
+    "where": "the same place",
+    "shows": "the hero's first try fails, everybody sees",
+    "asks": "will the hero give up?"
+   },
+   {
+    "part": "try",
+    "where": "alone somewhere",
+    "shows": "the hero learns or finds the small thing that helps",
+    "asks": "will it work?",
+    "how": "the hero walks away with a low head; somebody follows with help"
+   },
+   {
+    "part": "turn",
+    "where": "back where everybody watches",
+    "shows": "the proud one gets into trouble by their own trick",
+    "asks": "will the hero help or win?",
+    "how": "the hero runs in again"
+   },
+   {
+    "part": "climax",
+    "where": "the same place",
+    "shows": "the hero helps, and by that wins",
+    "asks": "what does the proud one do?"
+   },
+   {
+    "part": "payoff",
+    "where": "the same place",
+    "shows": "the impressive thing of the hook, now done together",
+    "asks": ""
+   }
   ]
  },
  "the_stranger": {
   "say": "Nobody lets the strange or frightening one in. They are the one who saves the day.",
   "good_for": "horror that turns warm, adventure, fantasy",
   "steps": [
-   {"part": "hook", "where": "a dark or lonely place", "shows": "the stranger, seen from behind or in shadow, holding something odd", "asks": "are they dangerous?"},
-   {"part": "setup", "where": "where the hero is safe", "shows": "somebody warns the hero", "asks": "will the hero keep away?"},
-   {"part": "problem", "where": "the lonely place", "shows": "the hero gets lost or loses something there", "asks": "who will come?", "how": "the hero walks in to look for a thing we have seen"},
-   {"part": "try", "where": "the lonely place", "shows": "steps behind; the hero runs; falls", "asks": "is this the end?"},
-   {"part": "turn", "where": "the lonely place", "shows": "the stranger holds out the lost thing", "asks": "who are you?"},
-   {"part": "climax", "where": "the lonely place", "shows": "we learn what the odd thing was for", "asks": "will the others believe it?"},
-   {"part": "payoff", "where": "the safe place", "shows": "the one who warned opens the door for both", "asks": "", "how": "both walk in together"}
+   {
+    "part": "hook",
+    "where": "a dark or lonely place",
+    "shows": "the stranger, seen from behind or in shadow, holding something odd",
+    "asks": "are they dangerous?"
+   },
+   {
+    "part": "setup",
+    "where": "where the hero is safe",
+    "shows": "somebody warns the hero",
+    "asks": "will the hero keep away?"
+   },
+   {
+    "part": "problem",
+    "where": "the lonely place",
+    "shows": "the hero gets lost or loses something there",
+    "asks": "who will come?",
+    "how": "the hero walks in to look for a thing we have seen"
+   },
+   {
+    "part": "try",
+    "where": "the lonely place",
+    "shows": "steps behind; the hero runs; falls",
+    "asks": "is this the end?"
+   },
+   {
+    "part": "turn",
+    "where": "the lonely place",
+    "shows": "the stranger holds out the lost thing",
+    "asks": "who are you?"
+   },
+   {
+    "part": "climax",
+    "where": "the lonely place",
+    "shows": "we learn what the odd thing was for",
+    "asks": "will the others believe it?"
+   },
+   {
+    "part": "payoff",
+    "where": "the safe place",
+    "shows": "the one who warned opens the door for both",
+    "asks": "",
+    "how": "both walk in together"
+   }
   ]
  },
  "one_too_few": {
   "say": "There is not enough for everybody. The one with least gives theirs away and gets something better.",
   "good_for": "family, romance, school, holidays",
   "steps": [
-   {"part": "hook", "where": "where things are bought or shared", "shows": "the last one of something; two hands on it", "asks": "who gets it?"},
-   {"part": "setup", "where": "the same place", "shows": "why the hero wants it so much", "asks": "will they fight?"},
-   {"part": "problem", "where": "the same place", "shows": "the other one needs it more", "asks": "will the hero see that?"},
-   {"part": "try", "where": "the same place", "shows": "the hero nearly leaves with it, then stops", "asks": "what will they do?"},
-   {"part": "turn", "where": "the same place", "shows": "the hero gives it", "asks": "and the hero?"},
-   {"part": "climax", "where": "the hero's home or the way there", "shows": "the other one, or somebody who watched, comes with an answer", "asks": "", "how": "the hero walks home with empty hands"},
-   {"part": "payoff", "where": "the same place as the climax", "shows": "both share it", "asks": ""}
+   {
+    "part": "hook",
+    "where": "where things are bought or shared",
+    "shows": "the last one of something; two hands on it",
+    "asks": "who gets it?"
+   },
+   {
+    "part": "setup",
+    "where": "the same place",
+    "shows": "why the hero wants it so much",
+    "asks": "will they fight?"
+   },
+   {
+    "part": "problem",
+    "where": "the same place",
+    "shows": "the other one needs it more",
+    "asks": "will the hero see that?"
+   },
+   {
+    "part": "try",
+    "where": "the same place",
+    "shows": "the hero nearly leaves with it, then stops",
+    "asks": "what will they do?"
+   },
+   {
+    "part": "turn",
+    "where": "the same place",
+    "shows": "the hero gives it",
+    "asks": "and the hero?"
+   },
+   {
+    "part": "climax",
+    "where": "the hero's home or the way there",
+    "shows": "the other one, or somebody who watched, comes with an answer",
+    "asks": "",
+    "how": "the hero walks home with empty hands"
+   },
+   {
+    "part": "payoff",
+    "where": "the same place as the climax",
+    "shows": "both share it",
+    "asks": ""
+   }
+  ]
+ },
+ "rank_reversal": {
+  "say": "Everyone is ranked. The hero is last, with a laughable gift, and the gift turns out to be the dangerous one.",
+  "good_for": "school, contests, guilds, pets and powers",
+  "steps": [
+   {
+    "part": "rule",
+    "where": "the crowded place where ranks are given",
+    "shows": "one picture shows how the world ranks people",
+    "asks": "who will be at the bottom?"
+   },
+   {
+    "part": "shame",
+    "where": "the same place, the rank board or the stage",
+    "shows": "the hero gets the lowest rank and somebody laughs",
+    "asks": "is that really all they have?"
+   },
+   {
+    "part": "secret",
+    "where": "somewhere alone, at night",
+    "shows": "the small gift does one impossible thing that only the hero sees",
+    "asks": "what is it really?"
+   },
+   {
+    "part": "challenge",
+    "where": "in front of everyone again",
+    "shows": "the hero is forced to face the one who laughed",
+    "asks": "will they use it?"
+   },
+   {
+    "part": "reveal",
+    "where": "the same place",
+    "shows": "the gift shows what it is and the strongest person there steps back; end on a new danger",
+    "asks": "who knew already?"
+   }
+  ]
+ },
+ "chaos_first": {
+  "say": "Open in the middle of the worst moment, rewind, then show how it came to that.",
+  "good_for": "comedy, chases, monsters, accidents",
+  "steps": [
+   {
+    "part": "hook",
+    "where": "the wildest moment of the whole story",
+    "shows": "the hero in impossible trouble, one absurd detail",
+    "asks": "how did this happen?"
+   },
+   {
+    "part": "rewind",
+    "where": "the quiet place where it began",
+    "shows": "use the \"rew\" cut; the hero an hour earlier, doing something dull",
+    "asks": "what was the first mistake?"
+   },
+   {
+    "part": "rule",
+    "where": "the same day",
+    "shows": "one rule of the world, said once and shown",
+    "asks": "when will the rule be broken?"
+   },
+   {
+    "part": "escalate",
+    "where": "two or three places",
+    "shows": "each picture worse than the last",
+    "asks": "can it get back to the start?"
+   },
+   {
+    "part": "twist",
+    "where": "the moment from the hook, seen wider",
+    "shows": "what the viewer thought they saw was something else; leave one thing open",
+    "asks": "what now?"
+   }
+  ]
+ },
+ "lose_learn_rematch": {
+  "say": "Told to \"you\": you are about to be hit, you fail, you find something, you train, you face it again.",
+  "good_for": "fights, sport, any rivalry",
+  "steps": [
+   {
+    "part": "hook",
+    "where": "mid-fight, very close",
+    "shows": "the fist a hand from your face",
+    "asks": "do you get out of the way?"
+   },
+   {
+    "part": "failure",
+    "where": "the same place",
+    "shows": "you lose in front of somebody who matters",
+    "asks": "why try again?"
+   },
+   {
+    "part": "discovery",
+    "where": "an unexpected place",
+    "shows": "you find one move, tool or person the rival does not know about",
+    "asks": "does it work?"
+   },
+   {
+    "part": "training",
+    "where": "home or yard, changing light",
+    "shows": "three short pictures, each a little better, one setback",
+    "asks": "is it enough?"
+   },
+   {
+    "part": "rematch",
+    "where": "the first place",
+    "shows": "the first picture again, and this time it goes differently",
+    "asks": "what did the rival see?"
+   }
   ]
  }
 }

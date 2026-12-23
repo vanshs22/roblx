@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The edit the engine cannot do: slow motion and transitions. usage: python3 -I finish.py <project> <render name> <out.mp4> [--sound mix.wav from soundtrack.py]   selftest: --selftest
-Reads edit.json: cuts [[t, cut|whip|flash|dip|zoom|dissolve|wipe]], slow [[from, to, speed]]. Sound is stretched with the picture (pitch kept); direct.py keeps voices out of the slow parts."""
+Reads edit.json: cuts [[t, cut|whip|flash|dip|zoom|dissolve|wipe|rew]], slow [[from, to, speed]]. Sound is stretched with the picture (pitch kept); direct.py keeps voices out of the slow parts."""
 import json, pathlib, subprocess, sys
 import numpy as np, cv2
 
@@ -21,6 +21,13 @@ def look(img, kind, u):
         return blur[:, s:s + w]
     if kind == 'flash': return cv2.addWeighted(img, 1 - 0.8 * k, np.full_like(img, 255), 0.8 * k, 0) if u >= 0 else img
     if kind == 'dip': return (img * (1 - k)).astype(np.uint8)
+    if kind == 'rew':   # tape running backwards: torn scan lines, colours apart, the words on top
+        rows = np.arange(h); roll = (np.sin(rows * 0.11 + u * 40) * w * 0.02 + np.where((rows // 23 + int(u * 17)) % 7 == 0, w * 0.08, 0)) * k
+        img = img[rows[:, None], (np.arange(w)[None, :] + roll[:, None].astype(int)) % w].copy()
+        img[..., 0] = np.roll(img[..., 0], int(w * 0.012 * k), axis=1); img[..., 2] = np.roll(img[..., 2], -int(w * 0.012 * k), axis=1)
+        img[::4] = (img[::4] * (1 - 0.35 * k)).astype(np.uint8)
+        cv2.putText(img, '<< REW', (int(w * 0.07), int(h * 0.12)), cv2.FONT_HERSHEY_DUPLEX, w / 420, (255, 255, 255), max(2, w // 270), cv2.LINE_AA)
+        return img
     if kind == 'zoom':
         z = 1 + 0.25 * k; cw, ch = int(w / z), int(h / z); x, y = (w - cw) // 2, (h - ch) // 2
         return cv2.resize(img[y:y + ch, x:x + cw], (w, h), interpolation=cv2.INTER_LINEAR)
@@ -31,12 +38,24 @@ def join(old, new, kind, u):
     if kind == 'iris':   # the new picture opens from a point
         h, w = new.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.circle(m, (w // 2, h // 2), int(np.hypot(w, h) / 2 * u) + 1, 255, -1); return np.where(m[..., None] > 0, new, old)
     x = int(new.shape[1] * u); out = old.copy(); out[:, :x] = new[:, :x]; return out
-SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16, 'dissolve': 0.45, 'wipe': 0.3, 'iris': 0.5}
+def card(img, c, age):
+    """A see-through screen card: a rank board, a power scan, an error. c: {"title": "RANK", "rows": ["Kai   F"], "colour": [r, g, b]}"""
+    h, w = img.shape[:2]; k = min(1.0, age / 0.18); tint = tuple(reversed(c.get('colour', [90, 220, 255]))); rows = c.get('rows', [])
+    wide, step = int(w * 0.7 * k), int(h * 0.034); tall = step * (len(rows) + 1) + step // 2; x, y = (w - wide) // 2, int(h * 0.13)
+    over = img.copy(); cv2.rectangle(over, (x, y), (x + wide, y + tall), (38, 22, 12), -1); img = cv2.addWeighted(over, 0.68, img, 0.32, 0)
+    cv2.rectangle(img, (x, y), (x + wide, y + tall), tint, max(1, w // 360), cv2.LINE_AA)
+    if k < 1: return img
+    for i, text in enumerate([c.get('title', ''), *rows]):
+        cv2.putText(img, str(text), (x + int(w * 0.04), y + step * (i + 1)), cv2.FONT_HERSHEY_DUPLEX, w / (760 if i == 0 else 900), tint if i == 0 else (245, 245, 245), max(1, w // 500), cv2.LINE_AA)
+    return img
+
+SPAN = {'whip': 0.13, 'flash': 0.2, 'dip': 0.22, 'zoom': 0.16, 'dissolve': 0.45, 'wipe': 0.3, 'iris': 0.5, 'rew': 0.7}
 
 if __name__ == '__main__':
     if sys.argv[1] == '--selftest':
         t = timeline(30, 30, [[0.2, 0.4, 0.5]]); assert abs(len(t) - 36) <= 1 and (np.diff(t) > 0).all()
         g = np.full((40, 30, 3), 90, np.uint8)
+        assert card(g, {'title': 'RANK', 'rows': ['a F']}, 1.0).shape == g.shape and (card(g, {}, 1.0) != g).any()
         assert join(g, g * 0, 'dissolve', 0.5).mean() == 45 and join(g, g * 0, 'wipe', 0.5)[0, 2, 0] == 0
         assert join(g, g * 0, 'iris', 0.3)[20, 15, 0] == 0 and join(g, g * 0, 'iris', 0.3)[0, 0, 0] == 90
         for k in SPAN: assert look(g, k, -0.3).shape == g.shape == look(g, k, 0.0).shape
@@ -66,6 +85,8 @@ if __name__ == '__main__':
             now, nxt, pos = nxt if nxt is not None else now, read(), pos + 1
         img = now
         if f - i > 0.05 and nxt is not None and i + 1 not in hard: img = cv2.addWeighted(now, 1 - (f - i), nxt, f - i, 0)
+        for a, b, c in edit.get('cards', []):
+            if a <= f / fps < b: img = card(img, c, f / fps - a)
         for c, k in cutf:
             u = (f - c) / (SPAN[k] * fps)
             if k in ('dissolve', 'wipe', 'iris'): img = join(held, img, k, u) if 0 <= u < 1 and held is not None else img

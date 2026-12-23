@@ -170,6 +170,18 @@ const strap = (from: Vector3, to: Vector3, width: number, material: Material) =>
 	return belt;
 };
 
+// cloth that hangs free: a group pivoting at the shoulders, swung back by the stride in body.ts
+const hung = (figure: Figure, piece: Mesh) => {
+	let loose = figure.chest.getObjectByName('loose');
+	if (!loose) {
+		loose = put(new Group(), 0, 2.05, 0);
+		loose.name = 'loose';
+		figure.chest.add(loose);
+	}
+	piece.position.y -= 2.05;
+	loose.add(piece);
+};
+
 const canvasCloth = (colour: string): Surface => ({paint: flat(colour), bump: (_side, pen, w, h, ppu) => weave(pen, w, h, Math.max(3, ppu * 0.018), 66), roughness: 0.94, bumpScale: 1.8});
 
 const put = <T extends Mesh | Group>(object: T, x: number, y: number, z: number) => {
@@ -274,13 +286,13 @@ const EXTRAS: Record<string, (figure: Figure, colour: string | undefined, detail
 		// an arc behind the back and over the sides, wider at the hem
 		const sheet = solid(new CylinderGeometry(1.75, 2.35, 3.4, 48, 8, true, Math.PI * 0.58, Math.PI * 0.84), wool);
 		sheet.scale.z = 0.42;
-		figure.chest.add(put(sheet, 0, 0.42, -0.02));
+		hung(figure, put(sheet, 0, 0.42, -0.02));
 		for (const [y, r] of [[2.1, 1.76], [-1.3, 2.35]]) {
 			const hem = solid(new TorusGeometry(r, 0.045, 8, 48, Math.PI * 0.84), gold);
 			hem.rotation.x = Math.PI / 2;
 			hem.rotation.z = Math.PI * 1.08;
 			hem.scale.y = 0.42;
-			figure.chest.add(put(hem, 0, y, -0.02));
+			hung(figure, put(hem, 0, y, -0.02));
 		}
 		for (const s of [-1, 1]) {
 			const collar = put(solid(rounded(0.86, 0.26, 1.16, 0.12), wool), s * 0.94, 2.06, -0.05);
@@ -309,7 +321,7 @@ const EXTRAS: Record<string, (figure: Figure, colour: string | undefined, detail
 			wool.side = DoubleSide;
 			sheet.scale.z = 0.72;
 			sheet.rotation.z = lean;
-			figure.chest.add(put(sheet, -1.45, y, -0.02));
+			hung(figure, put(sheet, -1.45, y, -0.02));
 		};
 		folds(0.5, 1.12, 1.25, 1.62, -0.32);   // over the shoulder
 		folds(0.86, 1.2, 3.1, -0.1, -0.04);   // hanging to the knee

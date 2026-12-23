@@ -38,6 +38,14 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 
+## The six steps of every film, in this order
+1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing.
+2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it.
+3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher.
+4. **Full render.** Shots 1.0 to 3.2 s. Camera words: `side over shoulder fist face eye hero low reveal silhouette dutch pov feet top down back`. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
+5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
+6. **Checks.** `tools/gate.py`, `tools/video_qa.py`, `tools/compare.py`. Fix the story or the skill; never bypass a fault.
+
 ## 0. GATES - nothing is shown to the user until all pass
 Failure that created these: props were built blind from numbers, judged from ONE front still, and shown. Square tyres, a sword not in the hand, a flat helmet reached the user.
 1. **Reference line.** Per prop write 3 silhouette features (Model T: round spoked wheels, upright boxy cabin, brass lamps; sallet: dome, brim, open face, neck tail; sword: hilt+guard+blade, gripped fist).
