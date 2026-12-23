@@ -98,7 +98,7 @@ const lightIndoors = (renderer: WebGLRenderer, scene: Scene, room: Room, centre:
 
 export const lampsAt = (plan: PlacePlan, time: string, lamps?: number) => lamps ?? (plan.indoors ? ROOMS[ROOM_TIMES[time]].lamps : TIMES[time].lamps);
 
-const UNLIT = 0.9;
+const UNLIT = 0.62;   // lamps off: moonlight, a dark room, and a strong blue edge on people
 
 export type Surroundings = {mirror: Mirror | null; dry: Object3D[]; lamps: number; exposure: number};
 
@@ -109,7 +109,7 @@ export const buildPlace = (renderer: WebGLRenderer, scene: Scene, plan: PlacePla
 	const room = ROOMS[ROOM_TIMES[time]];
 	const out = plan.indoors && !lamps && room.lamps > 1;
 	const light = plan.indoors
-		? lightIndoors(renderer, scene, {...room, lamps, ...(out ? {key: '#c6d0ff', strength: room.strength * UNLIT, fill: room.fill * UNLIT} : {})}, centre, size.fine)
+		? lightIndoors(renderer, scene, {...room, lamps, ...(out ? {key: '#c6d0ff', strength: room.strength * UNLIT, fill: room.fill * 0.42, beamStrength: room.beamStrength * 2.2, exposure: 1.05} : {})}, centre, size.fine)
 		: lightOutdoors(renderer, scene, {...(time === 'sunset' ? sunsetOver(TIMES.sunset, plan.sunset_over) : TIMES[time]), lamps}, centre, size.fine);
 	const farGround = plan.far && !plan.indoors ? [plan.far.surface === 'sea' ? {surface: 'sand', colour: plan.far.colour, size: [FAR, FAR] as [number, number], at: [0, 0] as [number, number], lift: -0.05, wet: 1, shore: -FAR} : {surface: plan.far.surface, colour: plan.far.colour, size: [FAR, FAR] as [number, number], at: [0, 0] as [number, number], lift: -0.05, wet: 0}] : [];
 	const grounds = [...plan.ground, ...farGround];

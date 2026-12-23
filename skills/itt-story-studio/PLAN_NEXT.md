@@ -1,6 +1,7 @@
 # Now: one director for every kind of story
 Approved plan, in stages: A fight (`power`), B town mystery, C pet underdog and comeback comedy, D survival and other topics, E a cheap model makes one alone, F 60 s in HD.
 Built: all five forms with limits and captions, hook battle, action phrases, named angles (people and creatures), slow motion inside the engine, silence before a blow, creatures, `compare.py`, `make.py`. Examples: `on_purpose` (power), `slow` (underdog), `moon` (mystery).
+After the user's notes ("too zoomed in, monster not monster-like, fight needs work"): every named angle stands 12 to 45% farther away and 7 of 10 pictures must show a whole body; `brute` rebuilt; `flurry`, a three-attack exchange; `"lamps": 0` really darkens a room. Also new: things in hands (`snatch`, `throw_in` ...), `library/said.json` (said, so seen), an example for `comeback` and `survival`, restartable renders, ground that no longer flips to grass.
 Open: 60 s versions; shop, arena and night city places; looks for mage and survivor; wall cracks; nobody has listened to the sound.
 
 # Plan: from small plays to told stories

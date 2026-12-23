@@ -206,4 +206,11 @@ export const HOME_THINGS: Record<string, ThingMaker> = {
 		}
 		return g;
 	},
+	lunchbox: (o) => {   // an old tin box: a dent, a scratch, a handle
+		const main = o.colour ?? '#ff8a1f', dark = o.trim ?? '#7a3b0c';
+		const g = group(at(box(0.38, 0.26, 0.2, main, 0.05), 0, 0.13, 0), at(box(0.39, 0.02, 0.21, dark, 0.005), 0, 0.17, 0), at(box(0.13, 0.03, 0.03, dark, 0.012), 0, 0.34, 0), at(box(0.06, 0.06, 0.03, '#f7e7b8', 0.01), 0, 0.17, 0.1), at(box(0.12, 0.09, 0.012, tint(main, -0.35), 0.03), -0.09, 0.07, 0.097), at(box(0.09, 0.012, 0.01, '#f7e7b8', 0.003), 0.1, 0.07, 0.1, 0.5));
+		for (const x of [-0.06, 0.06]) g.add(at(box(0.025, 0.09, 0.025, dark, 0.01), x, 0.3, 0));
+		g.scale.setScalar(1.4);
+		return group(g);
+	},
 };

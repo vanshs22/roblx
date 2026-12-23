@@ -1,0 +1,198 @@
+{
+ "_about": "Said, so seen. things: a word in a sentence > the things or builds one of which must then be in a picture of that line. acts: a spoken verb > the moves or phrases one of which must then happen. A story line may carry \"unseen\": [\"word\"] when it is told on purpose without being shown.",
+ "things": {
+  "lunchbox": [
+   "lunchbox"
+  ],
+  "lunch box": [
+   "lunchbox"
+  ],
+  "box": [
+   "box",
+   "lunchbox",
+   "crate",
+   "parcel"
+  ],
+  "bin": [
+   "bin"
+  ],
+  "ball": [
+   "ball"
+  ],
+  "phone": [
+   "phone"
+  ],
+  "book": [
+   "book"
+  ],
+  "key": [
+   "key"
+  ],
+  "letter": [
+   "letter"
+  ],
+  "balloon": [
+   "balloon"
+  ],
+  "umbrella": [
+   "umbrella"
+  ],
+  "cup": [
+   "cup"
+  ],
+  "backpack": [
+   "backpack"
+  ],
+  "bag": [
+   "backpack",
+   "sack"
+  ],
+  "bread": [
+   "bread"
+  ],
+  "lantern": [
+   "lantern"
+  ],
+  "flower": [
+   "flower"
+  ],
+  "bus": [
+   "school_bus"
+  ],
+  "brick": [
+   "brick"
+  ],
+  "snail": [
+   "snail"
+  ],
+  "monster": [
+   "brute",
+   "watcher"
+  ],
+  "dog": [
+   "dog"
+  ],
+  "moon": [
+   "moon"
+  ],
+  "dinner": [
+   "dinner"
+  ],
+  "sword": [
+   "sword"
+  ],
+  "shield": [
+   "shield"
+  ],
+  "torch": [
+   "torch"
+  ],
+  "throne": [
+   "throne"
+  ],
+  "parcel": [
+   "parcel"
+  ],
+  "car": [
+   "car",
+   "tourer"
+  ],
+  "boat": [
+   "boat"
+  ],
+  "duck": [
+   "rubber_duck"
+  ],
+  "mirror": [
+   "mirror"
+  ],
+  "ladder": [
+   "ladder"
+  ]
+ },
+ "acts": {
+  "grabbed|grabs|snatched|snatches|took|takes": [
+   "snatch",
+   "pick_up",
+   "grab",
+   "hand_over"
+  ],
+  "threw|throws|tossed": [
+   "throw",
+   "throw_in"
+  ],
+  "kicked|kicks": [
+   "kick",
+   "kick_away"
+  ],
+  "pushed|pushes|shoved|shoves": [
+   "push",
+   "shove",
+   "shove_along"
+  ],
+  "gave|gives|handed": [
+   "hand_over"
+  ],
+  "dropped|drops": [
+   "drop"
+  ],
+  "slammed|slams": [
+   "slam_down",
+   "put_down",
+   "punch"
+  ],
+  "ran|runs|running": [
+   "run"
+  ],
+  "walked|walks": [
+   "walk"
+  ],
+  "punched|punches": [
+   "punch",
+   "free_punch",
+   "stop_fist",
+   "lean_punch"
+  ],
+  "fell|falls": [
+   "fall",
+   "fall_front",
+   "launched",
+   "leg_sweep",
+   "free_punch",
+   "fly",
+   "float",
+   "sink",
+   "drop"
+  ],
+  "jumped|jumps": [
+   "jump",
+   "float",
+   "fly"
+  ],
+  "laughed|laughs": [
+   "laugh"
+  ],
+  "opened|opens": [
+   "open",
+   "fly",
+   "turn",
+   "swing",
+   "slide",
+   "sink",
+   "rise",
+   "point",
+   "push"
+  ],
+  "pointed|points": [
+   "point"
+  ],
+  "danced|dances": [
+   "dance"
+  ],
+  "knocked|knocks": [
+   "knock",
+   "punch",
+   "wave"
+  ]
+ }
+}

@@ -28,10 +28,10 @@ export const grabTime = (move: string) => (move === 'hand_over' || move === 'rec
 const CARRY: Joint = {x: -0.3, bend: 1.3};
 
 type Grip = 'top' | 'pole' | 'hang';
-const GRIPS: Record<string, Grip> = {umbrella: 'pole', balloon: 'pole', flower: 'pole', placard: 'pole', key: 'pole', note_card: 'pole', bell: 'hang', basket: 'hang', lantern: 'hang', rope_coil: 'hang'};
+const GRIPS: Record<string, Grip> = {umbrella: 'pole', balloon: 'pole', flower: 'pole', placard: 'pole', key: 'pole', note_card: 'pole', bell: 'hang', basket: 'hang', lantern: 'hang', lunchbox: 'hang', rope_coil: 'hang'};
 const LIES_FLAT = ['letter', 'phone', 'note_card', 'key', 'rope_coil'];
 const FLAT = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -Math.PI / 2);
-const HANG: Record<string, number> = {bell: 0.36, lantern: 0.38, basket: 0.44, rope_coil: 0.5};
+const HANG: Record<string, number> = {bell: 0.36, lantern: 0.38, basket: 0.44, rope_coil: 0.5, lunchbox: 0.5};
 
 type Holder = {who: string; hand: 'left' | 'right'};
 // flight: the thing leaves a hand and travels to spot; how: which event made this entry (for sounds and checks)
@@ -611,7 +611,7 @@ export const keepThings = (figures: FigurePlan[], things: ThingPlan[]) => {
 		if (move.move === 'receive') item.keeping.push({t, holder: {who, hand}, spot: null, how: 'pass'});
 		if (move.move === 'catch') item.keeping.push({t, holder: {who, hand}, spot: null, how: 'catch'});
 		if (move.move === 'put_down') item.keeping.push({t, holder: null, spot: new Vector3(move.to![0], move.height ?? 0, move.to![1]), how: 'place'});
-		if ((move.move === 'throw' || move.move === 'drop') && move.to) {
+		if (['throw', 'drop', 'kick'].includes(move.move) && move.to) {
 			const lasts = move.flight ?? 0.6;
 			item.keeping.push({t: move.t + MOVES[move.move].strikes!, holder: null, spot: new Vector3(move.to[0], move.height ?? 0, move.to[1]), how: move.move, flight: {from: null, lasts, up: 0, spins: move.move === 'drop' ? 0 : move.partner ? 1 : 1, caught: move.partner !== undefined}});
 		}
@@ -888,7 +888,7 @@ const handSpot = (world: World, plan: ThingPlan, holder: Holder) => {
 	const grip = GRIPS[plan.thing] ?? 'top';
 	const hand = holder.hand === 'left' ? figure.handL : figure.handR;
 	const spot = hand.localToWorld(grip === 'top' ? new Vector3(0, 0.28, 0.5) : grip === 'pole' ? new Vector3(0, 0.3, 0.1) : new Vector3(0, 0.22, 0));
-	if (grip === 'hang') spot.y -= HANG[plan.thing] * plan.scale;
+	if (grip === 'hang') spot.y -= (HANG[plan.thing] ?? 0.4) * plan.scale;
 	return spot;
 };
 

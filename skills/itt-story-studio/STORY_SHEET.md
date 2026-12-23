@@ -11,8 +11,8 @@ Set `"form"`. `library/forms.json` says for each form which steps, how many word
 | a strange rule, a creature, a town, a secret | `mystery` (the default) | `stories/moon.json` | parts 1 to 4 |
 | a fight, a hidden strength, a duel | `power` | `stories/on_purpose.json` | part 0A, then 3 and 4 |
 | a pet, a joke that wins, a school ranking | `underdog` | `stories/slow.json` | part 0B, then 3 and 4 |
-| an insult, an argument, comedy between people | `comeback` | the nearest of these | part 0C, then 3 and 4 |
-| zombies, a bunker, the end of the world | `survival` | `stories/moon.json` | part 0D, then 2 to 4 |
+| an insult, an argument, comedy between people | `comeback` | `stories/two_lunches.json` | part 0C, then 3 and 4 |
+| zombies, a bunker, the end of the world | `survival` | `stories/the_door.json` | part 0D, then 2 to 4 |
 
 **Any other topic** (fantasy, sport, crime, history, science fiction): ask what carries it. A blow = `power`. A laughed-at person or thing = `underdog`. Words = `comeback`. A danger outside = `survival`. A rule or a secret = `mystery`. Then take the promise, the tempo and the `"genre"` from `library/genres.json`. **The user brings a finished script:** keep their words. Only split them into lines, give each line a step and its pictures, and say which BLOCKs their text causes.
 
@@ -42,11 +42,11 @@ Set `"form"`. `library/forms.json` says for each form which steps, how many word
 {"in": "school_hall noon", "action": {"play": "free_punch", "a": "bruno", "b": "kai", "hit": "fight", "at": [-0.6, 0.9]},
  "angles": [{"see": "pov kai"}, {"on": "fight-0.12", "see": "fist kai"}, {"on": "this", "see": "side bruno low"}, {"on": "purpose", "see": "down kai"}]}
 ```
-Phrases: `free_punch stop_fist flick_launch lean_punch leg_sweep stare_down`. They bring moves, faces, flash, shake, slow motion and sound. `a` does it and stands left; `"turn": 180` swaps the sides. The voice never slows down. `who` adds bystanders, and extra `do`/`feel` for the two. A line without `"in"` goes on with the same moment: give it only a `see`.
+Fight phrases: `free_punch stop_fist flick_launch lean_punch flurry leg_sweep stare_down`. With a thing (`"thing": "lunchbox"`): `snatch hand_over kick_away throw_in slam_down`; `throw_in` brings its own bin, `slam_down` its table. They bring moves, faces, flash, shake, slow motion and sound. `a` does it and stands left; `"turn": 180` swaps the sides. The voice never slows down. `who` adds bystanders, and extra `do`/`feel` for the two. A line without `"in"` goes on with the same moment: give it only a `see`.
 
 | `see` angle | Shows | Use it for |
 |---|---|---|
-| `pov kai` | what kai sees | the fist comes at YOU; the best first picture |
+| `pov kai` | what kai sees | a fist or a creature comes at YOU; once in a video, it is very close |
 | `fist kai` | the contact, kai's side | the moment itself; cut to it 0.1 s before |
 | `side bruno` | who stands where; add `low` | right after the contact |
 | `over kai` | past kai's shoulder | the threat |
@@ -57,20 +57,25 @@ Phrases: `free_punch stop_fist flick_launch lean_punch leg_sweep stare_down`. Th
 | `feet`, `low`, `top` | a detail, along the floor, from above | |
 
 Creatures get the same cameras: `face snail`, `hero brute`, `over kai to=brute` (the build needs a `name`). Something that `float`s takes the camera with it.
+A named thing that stands somewhere is a target too: `face lunchbox`.
 Add `to=mia` (they face each other, no phrase), `with` (the lens runs along), `tilt:8`, `near:1.2` (further away), `out`, `static`, `flip`, `up:0.2`, `look:0.3`.
 The hit: music and air stop for half a second before a big contact, by themselves. Captions follow the form: 2 big words for `power`, 3 for `mystery`.
-Rules: never the same angle twice in a row; 5 kinds or more in a video; the middle shot 1.3 s or less. Let a sentence end, then give the blow room: `"rest": 0.5` to `1.0`. `fx`: `aura` (light round a body: `"on"`, `"from"`), `speed_lines`, `impact`.
+Rules: never the same angle twice in a row; 5 kinds or more in a video; the middle shot 1.3 s or less. Let a sentence end, then give the blow room: `"rest": 0.5` to `1.0`.
+**Not too near.** The angles already stand far enough to show people whole with the place round them. `tell.py` blocks a story when fewer than 7 of 10 pictures show somebody from head to feet. Come closer (`near:0.75`) for one or two pictures at most.
+**A fight is an exchange, not one blow.** Attack, miss, attack, miss, then the turn: `flurry` (three misses, about 3 seconds of text), then `stop_fist`, then a quiet line, then `flick_launch`. After the launch show where they land, in a second picture. Light it: `"in": "school_hall night"` with `"lamps": 0` switches the lamps off, and the `aura` and the flash then light the scene. `fx`: `aura` (light round a body: `"on"`, `"from"`), `speed_lines`, `impact`.
 **People.** One shape and one colour each: small and yellow against huge and wine red.
 **Places.** Rooms are bright: walls and ceilings of a build get `"shadow": false` on every part. The side camera needs 4 m of free space in front of the fighters.
 
 ## 0B. The laughed-at one wins (`form: underdog`)
-`rank` everybody got something great > `mine` I got a joke > `laugh` they laugh, a face that hurts > `sign` one small thing is not normal > `wrong` it gets dangerous > `show` the impossible happens, and stays on the screen > `reveal` what the joke really is, in one sentence > `after`, `last` a small quiet line, then the funniest consequence. The joke is a creature with a face (`library/builds`: `snail`, `brute`, `watcher`, `dog`, `moon`), tiny next to something huge. Never explain the power before it is seen.
+`rank` everybody got something great > `mine` I got a joke > `laugh` they laugh, a face that hurts > `sign` one small thing is not normal > `wrong` it gets dangerous > `show` the impossible happens, and stays on the screen > `reveal` what the joke really is, in one sentence > `after`, `last` a small quiet line, then the funniest consequence. The joke is a creature with a face (`library/builds`: `snail`, `brute`, `watcher`, `dog`, `moon`), tiny next to something huge. A monster must look dangerous: dark, bent forward, claws, teeth, burning eyes, taller than two people (`brute`; its jaw opens on `roar`, its eyes go round on `surprised`). Never explain the power before it is seen.
 
 ## 0C. The calm answer (`form: comeback`)
 `insult` the unfair sentence, in the first two seconds, said to the camera's side > `calm` five words, no anger > `again` the bully goes further > `trap` they say or do the one thing that will be used against them > `snap` it closes, seen, not told > `still` a face with the music off > `after`, `last` the last word. Half of it is speech: `"quote": "bruno"`. Camera: `over` one, `over` the other, `face` on the word that hurts, `side` when it turns. No lesson. Nobody is insulted for a body, a country or an illness.
 
 ## 0D. The last safe place (`form: survival`)
 `loss` what one touch or one bite does, seen in the first sentence > `shelter` where we live now > `law` the one thing nobody may do > `quiet` a joke, a warm moment > `tempt` somebody known knocks > `open` they do it > `truth` what was really outside > `last` the place again, changed. Dark, but faces are bright: a lamp or a window beside every face.
+
+**Said, so seen.** A thing the sentence names must be in its picture, and a deed it names must be done in it: "he threw it in" needs the thing, the bin and `throw_in`. `tell.py` blocks the rest. When it is meant to stay hidden (somebody knocks outside), put the word in `"unseen": ["knocked"]`. In `comeback`, the words in `trap` must be said by the bully first, and a word of them must come back at the end.
 
 **A video is told, not played.** One narrator tells it. Every sentence gets its own picture, and the picture shows what the sentence NAMES. People standing in a room and talking is not a story.
 

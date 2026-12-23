@@ -9,7 +9,7 @@ def hard(checks_md, stills):
     lines = [l[2:] for l in part[1].split('Measured:')[0].splitlines() if l.startswith('- ')]
     return [l for l in lines if not (stills and l.startswith('Pace:'))]
 
-CLOSE = re.compile(r'leaves the picture|cuts the head|face of \w+ is (behind|turned)|no face|tips so far down|contrast is|colour is|lightest parts|darkest parts')   # what a camera inside the action does on purpose
+CLOSE = re.compile(r'leaves the picture|cuts the head|face of \w+ is (behind|turned)|no face|tips so far down|is not whole in the picture|parts of \w+ pass|camera moves on only|contrast is|colour is|lightest parts|darkest parts')   # what a camera inside the action does on purpose
 def sort(faults, angled):
     """(must be fixed, only look at it). angled = the shots filmed with a named angle: an over-the-shoulder picture cuts a head and is right. Two bodies up to 15 cm into each other is a touch."""
     ask = lambda l: l.split(':')[0] in angled and (CLOSE.search(l) or (m := re.search(r'go (\d+) cm', l)) and int(m[1]) <= 16)

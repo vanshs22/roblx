@@ -24,6 +24,9 @@ save('builds', 'school_hall', {'about': 'a long school corridor, lockers on both
     p('sign', [.1, .3, 1], [W / 2 - .2, 2.65, 1], '#3ddc7a', look='glow')]})
 save('builds', 'school_ceiling', {'about': 'the ceiling of the corridor; it throws no shadow, so the corridor is bright', 'ground': False, 'parts': [p('ceiling', [W, .1, 8.8], [0, H, 2.4], '#d8cfbd', look='glow'), *[p(f'lamp{i}', [1.5, .06, .4], [x, H - .08, 1], '#fff6da', look='glow') for i, x in enumerate((-7, -3.5, 0, 3.5, 7))],
     *[p(f'beam{i}', [.22, .3, 8.4], [x, H - .16, 2.4], '#d2c5a6') for i, x in enumerate((-8.7, -5.2, -1.7, 1.7, 5.2, 8.7))]]})
+d = json.loads((LIB / 'builds/school_ceiling.json').read_text()); d['about'] = 'the same ceiling with the lamps off. A scene with "lamps": 0 takes it by itself'
+for q in d['parts']: q.update(look='plain', colour='#3b4256' if q['name'] == 'ceiling' else '#8f97a8' if q['name'].startswith('lamp') else '#2c3140')
+save('builds', 'school_ceiling_off', d)
 
 def holed(x, colour, n):   # a wall across the corridor with the hole a flying body leaves: head, arms spread, legs
     z0, z1, c = -1.6, 6.6, 1.0; d = '#8a6a55'

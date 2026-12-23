@@ -51,7 +51,7 @@
    "key": {
     "purpose": "#ffc400"
    },
-   "in": "school_hall noon",
+   "in": "school_hall night",
    "action": {
     "play": "free_punch",
     "a": "bruno",
@@ -114,7 +114,7 @@
    },
    "angles": [
     {
-     "see": "pov kai"
+     "see": "over kai to=bruno"
     },
     {
      "on": "fight-0.12",
@@ -196,7 +196,7 @@
   {
    "step": "cost",
    "say": "So every Friday, Bruno gets one free punch.",
-   "in": "school_hall noon",
+   "in": "school_hall night",
    "action": {
     "play": "free_punch",
     "a": "bruno",
@@ -287,7 +287,7 @@
     },
     {
      "on": "so",
-     "in": "school_hall noon",
+     "in": "school_hall night",
      "who": {
       "bruno": {
        "at": [
@@ -334,18 +334,65 @@
        "on": "little",
        "see": "hero mia to=bruno"
       }
-     ]
+     ],
+     "lamps": 0
     }
    ]
   },
   {
    "step": "clash",
-   "say": "He swings. And his fist just stops.",
+   "say": "He swings. I lean. He swings again. I am not even there.",
+   "rest": 0.2,
+   "in": "school_hall night",
+   "action": {
+    "play": "flurry",
+    "a": "bruno",
+    "b": "kai",
+    "hit": "not",
+    "at": [
+     -0.8,
+     0.9
+    ]
+   },
+   "who": {
+    "mia": {
+     "at": [
+      2.3,
+      -0.3
+     ],
+     "turn": -70,
+     "do": [
+      "cower"
+     ],
+     "feel": [
+      "scared",
+      "surprised @not"
+     ]
+    },
+    "p2": {
+     "at": [
+      -1.9,
+      -0.7
+     ],
+     "turn": 50,
+     "do": [
+      "recoil @again"
+     ],
+     "feel": [
+      "surprised"
+     ]
+    }
+   },
+   "lamps": 0
+  },
+  {
+   "step": "clash",
+   "say": "Then his fist just stops.",
    "key": {
     "stops": "#ffc400"
    },
    "rest": 0.55,
-   "in": "school_hall noon",
+   "in": "school_hall night",
    "action": {
     "play": "stop_fist",
     "a": "bruno",
@@ -383,11 +430,7 @@
    ],
    "angles": [
     {
-     "see": "hero bruno"
-    },
-    {
-     "on": "and",
-     "see": "pov kai"
+     "see": "over kai to=bruno"
     },
     {
      "on": "stops-0.15",
@@ -397,14 +440,16 @@
      "on": "stops+0.35",
      "see": "side kai low"
     }
-   ]
+   ],
+   "lamps": 0
   },
   {
    "step": "still",
    "say": "He whispered, \"What are you?\"",
    "quote": "bruno",
    "hush": true,
-   "see": "face bruno"
+   "see": "face bruno",
+   "lamps": 0
   },
   {
    "step": "turn",
@@ -412,7 +457,7 @@
    "key": {
     "flicked": "#ffc400"
    },
-   "in": "school_hall noon",
+   "in": "school_hall night",
    "action": {
     "play": "flick_launch",
     "a": "kai",
@@ -452,7 +497,8 @@
       "flat @said"
      ]
     }
-   }
+   },
+   "lamps": 0
   },
   {
    "step": "blow",
@@ -460,145 +506,224 @@
    "key": {
     "walls": "#ffc400"
    },
-   "in": "broken_hall noon",
-   "who": {
-    "kai": {
-     "at": [
-      0.4,
-      1
-     ],
-     "turn": 90,
-     "do": [
-      "point 8,1.2,1"
-     ],
-     "feel": "embarrassed"
-    },
-    "bruno": {
-     "at": [
-      8.0,
-      0.9
-     ],
-     "turn": 60,
-     "do": [
-      "sit 0.05"
-     ],
-     "feel": "dizzy"
-    }
-   },
-   "fx": [
+   "rest": 0.4,
+   "pictures": [
     {
-     "effect": "smoke",
-     "at": [
-      3,
-      0.1,
-      1.2
+     "in": "broken_hall night",
+     "lamps": 0,
+     "who": {
+      "kai": {
+       "at": [
+        0.1,
+        1.0
+       ],
+       "turn": 90,
+       "do": [
+        "point 8,1.2,1"
+       ],
+       "feel": "embarrassed"
+      },
+      "bruno": {
+       "at": [
+        1.3,
+        0.95
+       ],
+       "turn": -90,
+       "do": [
+        "launched 8.0,0.95 @one for 0.8"
+       ],
+       "feel": "shock"
+      }
+     },
+     "fx": [
+      {
+       "effect": "impact",
+       "at": [
+        3,
+        1.2,
+        0.95
+       ],
+       "from": "one+0.22",
+       "to": "one+0.52",
+       "size": 1.8
+      },
+      {
+       "effect": "impact",
+       "at": [
+        5.2,
+        1.2,
+        0.95
+       ],
+       "from": "one+0.5",
+       "to": "one+0.80",
+       "size": 1.8
+      },
+      {
+       "effect": "smoke",
+       "at": [
+        3,
+        0.3,
+        1
+       ],
+       "from": "one+0.22",
+       "size": 1.1,
+       "colour": "#d8cbb5"
+      },
+      {
+       "effect": "smoke",
+       "at": [
+        5.4,
+        0.3,
+        1
+       ],
+       "from": "one+0.5",
+       "size": 1.1,
+       "colour": "#d8cbb5"
+      },
+      {
+       "effect": "smoke",
+       "at": [
+        7.6,
+        0.3,
+        1
+       ],
+       "from": "one+0.75",
+       "size": 1.1,
+       "colour": "#d8cbb5"
+      },
+      {
+       "effect": "shake",
+       "from": "one+0.2",
+       "to": "one+0.95",
+       "size": 2.2
+      }
      ],
-     "size": 0.6,
-     "colour": "#d8cbb5"
-    },
-    {
-     "effect": "smoke",
-     "at": [
-      5.6,
-      0.1,
-      0.6
-     ],
-     "size": 0.6,
-     "colour": "#d8cbb5"
-    }
-   ],
-   "angles": [
-    {
-     "see": "face kai near:1.1",
-     "camera": {
-      "keys": [
-       {
-        "at": 0,
-        "from": [
-         -1.7,
-         1.55,
-         2.0
-        ],
-        "look": [
-         4,
-         1.0,
-         0.95
-        ],
-        "fov": 50,
-        "tilt": -4,
-        "focus": 3
-       },
-       {
-        "at": "end",
-        "from": [
-         -1.1,
-         1.5,
-         1.8
-        ],
-        "look": [
-         4,
-         1.0,
-         0.95
-        ],
-        "fov": 50,
-        "tilt": -4,
-        "focus": 3
+     "angles": [
+      {
+       "see": "face kai near:1.1",
+       "camera": {
+        "keys": [
+         {
+          "at": 0,
+          "from": [
+           -2.6,
+           2.0,
+           2.3
+          ],
+          "look": [
+           4,
+           1.0,
+           0.95
+          ],
+          "fov": 50,
+          "tilt": -4,
+          "focus": "kai"
+         },
+         {
+          "at": "end",
+          "from": [
+           -2.2,
+           1.9,
+           2.1
+          ],
+          "look": [
+           4,
+           1.0,
+           0.95
+          ],
+          "fov": 50,
+          "tilt": -4,
+          "focus": "kai"
+         }
+        ]
        }
-      ]
-     }
+      }
+     ],
+     "sound": [
+      "bricks and rubble falling @finger -12db"
+     ]
     },
     {
      "on": "three",
-     "see": "low bruno",
-     "camera": {
-      "keys": [
-       {
-        "at": 0,
-        "from": [
-         9.7,
-         0.95,
-         2.3
-        ],
-        "look": [
-         7.95,
-         0.9,
-         0.85
-        ],
-        "fov": 54,
-        "tilt": 5,
-        "focus": 2
-       },
-       {
-        "at": "end",
-        "from": [
-         9.75,
-         1.2,
-         2.4
-        ],
-        "look": [
-         7.95,
-         0.95,
-         0.85
-        ],
-        "fov": 58,
-        "tilt": 5,
-        "focus": 2
+     "in": "broken_hall night",
+     "lamps": 0,
+     "who": {
+      "bruno": {
+       "at": [
+        8.0,
+        0.9
+       ],
+       "turn": 60,
+       "do": [
+        "sit 0.05"
+       ],
+       "feel": "dizzy"
+      }
+     },
+     "fx": [
+      {
+       "effect": "smoke",
+       "at": [
+        7,
+        0.2,
+        0.4
+       ],
+       "size": 1.0,
+       "colour": "#d8cbb5"
+      }
+     ],
+     "angles": [
+      {
+       "see": "low bruno",
+       "camera": {
+        "keys": [
+         {
+          "at": 0,
+          "from": [
+           9.899999999999999,
+           1.05,
+           2.35
+          ],
+          "look": [
+           7.95,
+           0.9,
+           0.85
+          ],
+          "fov": 64,
+          "tilt": 5,
+          "focus": 2
+         },
+         {
+          "at": "end",
+          "from": [
+           9.95,
+           1.3,
+           2.4499999999999997
+          ],
+          "look": [
+           7.95,
+           0.95,
+           0.85
+          ],
+          "fov": 64,
+          "tilt": 5,
+          "focus": 2
+         }
+        ]
        }
-      ]
-     }
+      }
+     ],
+     "sound": [
+      "a last brick drops on the floor @walls+0.2 -14db"
+     ]
     }
-   ],
-   "sound": [
-    "bricks and rubble falling @finger -12db",
-    "a last brick drops on the floor @walls+0.2 -14db"
-   ],
-   "rest": 0.4
+   ]
   },
   {
    "step": "after",
    "say": "My little sister just sighed. \"You always hold back.\"",
    "quote": "mia",
-   "in": "school_hall noon",
+   "in": "school_hall night",
    "who": {
     "mia": {
      "at": [
@@ -636,7 +761,8 @@
      "on": "you",
      "see": "face mia to=kai"
     }
-   ]
+   ],
+   "lamps": 0
   },
   {
    "step": "last",

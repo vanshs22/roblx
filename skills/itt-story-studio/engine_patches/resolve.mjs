@@ -311,7 +311,7 @@ const readMoves = (figure, context) => {
 		if (entry.move === 'launched' && !entry.to) fail(`${here}: give "to": [x, z], where they land.`);
 		if (entry.move === 'turn' && entry.facing === undefined) fail(`${here}: give "facing" in degrees.`);
 		if (['look', 'point'].includes(entry.move) && !move.target && !(entry.move === 'look' && entry.target === null)) fail(`${here}: give "target": "camera", a figure, a named thing or [x, height, z].`);
-		if ((['pick_up', 'put_down', 'hand_over', 'drop', 'equip', 'unequip'].includes(entry.move) || (entry.move === 'throw' && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
+		if ((['pick_up', 'put_down', 'hand_over', 'drop', 'equip', 'unequip'].includes(entry.move) || (['throw', 'kick'].includes(entry.move) && entry.thing)) && !things.includes(entry.thing)) fail(`${here}: "thing" must be the "name" of a thing listed in this shot file. Named things: ${things.join(', ') || 'none'}.`);
 		if (entry.move === 'put_down' && !entry.to) fail(`${here}: give "to": [x, z], where the thing goes.`);
 		if (['back_off', 'shove_along', 'stagger'].includes(entry.move) && !entry.to) fail(`${here}: give "to": [x, z], the spot to reach.`);
 		if ((entry.move === 'drop' || (entry.move === 'throw' && entry.thing && !entry.who)) && !entry.to) fail(`${here}: give "to": [x, z], where the thing lands.`);

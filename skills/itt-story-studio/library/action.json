@@ -1,5 +1,5 @@
 {
- "_about": "Two bodies in one action, ready to use. a does it, b gets it; a stands left of b (turn the whole with \"turn\"). gap = metres between them for bodies of height 1. Times are seconds before (-) or after the contact. do: [second, move, extras]; to = metres from the own place, + is away from the other. reach = the hand goes to the contact point (height as a share of b, forward as a share of the gap; a number = metres it stops short of it, when two hands meet). angles = the cameras if the story names none: [second, see]. slow = [from, to, speed]. Story: \"action\": {\"play\": name, \"a\": who, \"b\": who, \"hit\": word, \"at\": [x, z]}.",
+ "_about": "Two bodies in one action, ready to use. a does it, b gets it; a stands left of b (turn the whole with \"turn\"). gap = metres between them for bodies of height 1. Times are seconds before (-) or after the contact. do: [second, move, extras]; to = metres from the own place, + is away from the other. reach = the hand goes to the contact point (height as a share of b, forward as a share of the gap; a number = metres it stops short of it, when two hands meet). angles = the cameras if the story names none: [second, see]. slow = [from, to, speed]. Story: \"action\": {\"play\": name, \"a\": who, \"b\": who, \"hit\": word, \"at\": [x, z]}. With a thing in it (\"thing\": \"lunchbox\" in the story): t = who has it at the start (\"a\", \"b\") or how many metres from a it lies or stands; \"extra\" = more things the phrase needs, metres from a.",
  "free_punch": {
   "about": "one clean punch, the other one goes down",
   "gap": 1.05,
@@ -574,6 +574,665 @@
    [
     0.5,
     "hero b"
+   ]
+  ]
+ },
+ "snatch": {
+  "about": "a takes the thing out of b's hands and holds it up",
+  "gap": 1.12,
+  "contact": [
+   0.5,
+   0.66
+  ],
+  "lead": 0.85,
+  "tail": 1.8,
+  "t": "b",
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    0.95,
+    "hold_up",
+    {
+     "thing": true,
+     "for": 2.2
+    }
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.8,
+    "hand_over",
+    {
+     "thing": true,
+     "who": true
+    }
+   ],
+   [
+    1.0,
+    "recoil"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "smug"
+   ],
+   [
+    0.8,
+    "laugh"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "surprised"
+   ],
+   [
+    0.1,
+    "shock"
+   ]
+  ],
+  "fx": [
+   [
+    "shake",
+    0,
+    0.2,
+    0.7
+   ]
+  ],
+  "slow": [],
+  "sound": [
+   [
+    "a tin box snatched away, a quick rattle",
+    -0.05,
+    -9
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "over b"
+   ],
+   [
+    -0.2,
+    "fist b"
+   ],
+   [
+    0.75,
+    "hero a"
+   ]
+  ],
+  "hand": "left"
+ },
+ "hand_over": {
+  "about": "a gives the thing to b",
+  "gap": 1.15,
+  "contact": [
+   0.5,
+   0.66
+  ],
+  "lead": 0.85,
+  "tail": 1.2,
+  "t": "a",
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.8,
+    "hand_over",
+    {
+     "thing": true,
+     "who": true
+    }
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "flat"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "flat"
+   ],
+   [
+    0.2,
+    "surprised"
+   ]
+  ],
+  "fx": [],
+  "slow": [],
+  "sound": [
+   [
+    "a small box handed over, soft tap",
+    0,
+    -14
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a"
+   ],
+   [
+    -0.2,
+    "fist b"
+   ],
+   [
+    0.7,
+    "face b"
+   ]
+  ]
+ },
+ "kick_away": {
+  "about": "the thing lies between them and a kicks it far away past b",
+  "gap": 1.7,
+  "contact": [
+   0.42,
+   0.1
+  ],
+  "lead": 0.6,
+  "tail": 1.2,
+  "t": 0.62,
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.4,
+    "kick",
+    {
+     "thing": true,
+     "to": [
+      "g",
+      4.2
+     ],
+     "flight": 0.8
+    }
+   ],
+   [
+    0.7,
+    "hands_on_hips"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    0.05,
+    "look",
+    {
+     "target": "thing"
+    }
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "smug"
+   ],
+   [
+    0.4,
+    "laugh"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "worried"
+   ],
+   [
+    0.1,
+    "sad"
+   ]
+  ],
+  "fx": [
+   [
+    "impact",
+    0,
+    0.22,
+    0.6
+   ],
+   [
+    "shake",
+    0,
+    0.25,
+    1.2
+   ]
+  ],
+  "slow": [
+   [
+    -0.1,
+    0.12,
+    0.35
+   ]
+  ],
+  "sound": [
+   [
+    "a hard kick on a tin box, metal clang",
+    0,
+    -7
+   ],
+   [
+    "a tin box tumbles over the ground",
+    0.75,
+    -12
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a low"
+   ],
+   [
+    -0.15,
+    "feet a"
+   ],
+   [
+    0.3,
+    "face b"
+   ]
+  ]
+ },
+ "throw_in": {
+  "about": "a throws the thing into a bin, b has to watch",
+  "gap": 2.3,
+  "contact": [
+   0.55,
+   0.62
+  ],
+  "lead": 1.0,
+  "tail": 1.0,
+  "t": "a",
+  "extra": [
+   [
+    "bin",
+    1.35
+   ]
+  ],
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.9,
+    "throw",
+    {
+     "thing": true,
+     "to": [
+      "g",
+      1.35
+     ],
+     "height": 0.55,
+     "flight": 0.44
+    }
+   ],
+   [
+    0.4,
+    "hands_on_hips"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.3,
+    "look",
+    {
+     "target": "thing"
+    }
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "smug"
+   ],
+   [
+    0.3,
+    "laugh"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "worried"
+   ],
+   [
+    0.1,
+    "sad"
+   ]
+  ],
+  "fx": [
+   [
+    "shake",
+    0,
+    0.2,
+    0.8
+   ]
+  ],
+  "slow": [],
+  "sound": [
+   [
+    "a tin box falls into a metal bin, loud clang",
+    0,
+    -7
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a"
+   ],
+   [
+    -0.3,
+    "over b"
+   ],
+   [
+    0.35,
+    "face b"
+   ]
+  ]
+ },
+ "slam_down": {
+  "about": "a slams the thing on the table in front of b",
+  "gap": 1.75,
+  "contact": [
+   0.5,
+   0.5
+  ],
+  "lead": 0.6,
+  "tail": 1.2,
+  "t": "a",
+  "extra": [
+   [
+    "table",
+    0.88
+   ]
+  ],
+  "a": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -0.55,
+    "put_down",
+    {
+     "thing": true,
+     "to": [
+      "g",
+      0.88
+     ],
+     "height": 0.78
+    }
+   ],
+   [
+    0.8,
+    "hands_on_hips"
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    0.05,
+    "recoil"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "determined"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "smug"
+   ],
+   [
+    0.05,
+    "shock"
+   ]
+  ],
+  "fx": [
+   [
+    "impact",
+    0,
+    0.2,
+    0.5
+   ],
+   [
+    "shake",
+    0,
+    0.3,
+    1.4
+   ]
+  ],
+  "slow": [],
+  "sound": [
+   [
+    "a tin box slammed on a wooden table",
+    0,
+    -6
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a"
+   ],
+   [
+    -0.2,
+    "over b"
+   ],
+   [
+    0.35,
+    "face b"
+   ]
+  ]
+ },
+ "flurry": {
+  "about": "three fast attacks in a row, all of them miss; the other one hardly moves. The contact is the third one. Give the sentence about 3 seconds",
+  "gap": 1.12,
+  "contact": [
+   0.92,
+   0.9
+  ],
+  "lead": 2.2,
+  "tail": 0.9,
+  "a": [
+   [
+    -9,
+    "guard"
+   ],
+   [
+    -2.0,
+    "punch",
+    {
+     "hand": "left",
+     "reach": true
+    }
+   ],
+   [
+    -1.02,
+    "punch",
+    {
+     "hand": "right",
+     "reach": true
+    }
+   ],
+   [
+    -0.36,
+    "kick",
+    {}
+   ],
+   [
+    0.45,
+    "stagger",
+    {
+     "to": [
+      0,
+      0.35
+     ],
+     "for": 0.7
+    }
+   ]
+  ],
+  "b": [
+   [
+    -9,
+    "stand"
+   ],
+   [
+    -1.86,
+    "lean_away",
+    {
+     "for": 0.85
+    }
+   ],
+   [
+    -0.9,
+    "dodge",
+    {
+     "for": 0.8
+    }
+   ],
+   [
+    -0.2,
+    "back_off",
+    {
+     "to": 0.55,
+     "for": 0.4
+    }
+   ],
+   [
+    0.4,
+    "stand"
+   ]
+  ],
+  "a_feel": [
+   [
+    -9,
+    "angry"
+   ],
+   [
+    0.4,
+    "shock"
+   ]
+  ],
+  "b_feel": [
+   [
+    -9,
+    "flat"
+   ],
+   [
+    0.3,
+    "smug"
+   ]
+  ],
+  "fx": [
+   [
+    "speed_lines",
+    -1.75,
+    -1.45,
+    0.7
+   ],
+   [
+    "speed_lines",
+    -0.78,
+    -0.5,
+    0.7
+   ],
+   [
+    "speed_lines",
+    -0.08,
+    0.25,
+    0.9
+   ],
+   [
+    "puff",
+    0.02,
+    0.7,
+    0.9,
+    "a"
+   ]
+  ],
+  "slow": [
+   [
+    -1.7,
+    -1.45,
+    0.35
+   ],
+   [
+    -0.05,
+    0.18,
+    0.35
+   ]
+  ],
+  "sound": [
+   [
+    "a fast punch whoosh, a miss",
+    -1.66,
+    -11
+   ],
+   [
+    "a fast punch whoosh, a miss",
+    -0.68,
+    -10
+   ],
+   [
+    "a heavy kick whoosh through the air",
+    -0.05,
+    -8
+   ]
+  ],
+  "angles": [
+   [
+    -9,
+    "side a"
+   ],
+   [
+    -1.75,
+    "face b"
+   ],
+   [
+    -1.05,
+    "over a"
+   ],
+   [
+    -0.35,
+    "side a low"
+   ],
+   [
+    0.4,
+    "face a"
    ]
   ]
  }

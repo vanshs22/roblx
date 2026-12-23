@@ -1,0 +1,666 @@
+{
+ "title": "Two lunches",
+ "form": "comeback",
+ "genre": "comedy",
+ "insult": "Did you find it in the trash?",
+ "trap": "Trash goes in the bin",
+ "twist": "there are always two lunches in the box, and one is for the bully",
+ "feeling": "anger, then a grin, then something warm",
+ "narrator": {
+  "kokoro": "am_puck",
+  "pitch": 1.1,
+  "pace": 1.0
+ },
+ "cast": {
+  "kai": {
+   "look": "hidden_hero",
+   "voice": {
+    "kokoro": "am_puck",
+    "pitch": 1.1,
+    "pace": 0.95
+   }
+  },
+  "bruno": {
+   "look": "school_giant",
+   "voice": {
+    "kokoro": "am_onyx",
+    "pitch": 0.95,
+    "pace": 1.08
+   }
+  },
+  "grandpa": {
+   "look": "grandpa"
+  },
+  "p1": {
+   "look": "best_friend"
+  },
+  "p2": {
+   "look": "hero_girl"
+  },
+  "p3": {
+   "look": "small_kid"
+  }
+ },
+ "hold": 1.0,
+ "lines": [
+  {
+   "step": "insult",
+   "say": "\"Nice lunch box. Did you find it in the trash?\"",
+   "quote": "bruno",
+   "key": {
+    "trash": "#ff5a4d"
+   },
+   "in": "schoolyard noon",
+   "who": {
+    "bruno": {
+     "at": [
+      0.75,
+      0.5
+     ],
+     "turn": -80,
+     "do": [
+      "point lunchbox @find"
+     ],
+     "feel": [
+      "smug",
+      "talk@Nice for 0.9",
+      "talk@Did for 1.2"
+     ]
+    },
+    "kai": {
+     "at": [
+      -0.75,
+      0.9
+     ],
+     "turn": 75,
+     "do": [
+      "look bruno",
+      "look down @trash"
+     ],
+     "feel": [
+      "smile",
+      "sad@trash"
+     ]
+    },
+    "p1": {
+     "at": [
+      -2.0,
+      -1.1
+     ],
+     "turn": 30,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@trash"
+     ]
+    },
+    "p2": {
+     "at": [
+      -1.1,
+      -1.6
+     ],
+     "turn": 15,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@trash"
+     ]
+    },
+    "p3": {
+     "at": [
+      0.6,
+      -1.7
+     ],
+     "turn": -5,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@trash"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "lunchbox",
+     "name": "lunchbox",
+     "held_by": "kai",
+     "hand": "left"
+    }
+   ],
+   "angles": [
+    {
+     "see": "over bruno to=kai"
+    },
+    {
+     "on": "find",
+     "see": "hero bruno to=kai"
+    }
+   ],
+   "sound": [
+    "kids playing in a schoolyard -19db",
+    "kids giggle @trash -13db"
+   ],
+   "rest": 0.35
+  },
+  {
+   "step": "calm",
+   "say": "\"It was my grandpa's,\" I said.",
+   "quote": "kai",
+   "in": "porch golden",
+   "who": {
+    "grandpa": {
+     "at": [
+      -0.5,
+      1.0
+     ],
+     "turn": 55,
+     "do": [
+      "look kai",
+      "wave @said"
+     ],
+     "feel": [
+      "happy"
+     ]
+    },
+    "kai": {
+     "at": [
+      0.75,
+      1.0
+     ],
+     "turn": -55,
+     "do": [
+      "look grandpa",
+      "hold_up lunchbox @grandpa's for 1.4"
+     ],
+     "feel": [
+      "happy"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "lunchbox",
+     "name": "lunchbox",
+     "held_by": "kai"
+    }
+   ],
+   "camera": {
+    "keys": [
+     {
+      "at": 0,
+      "from": [
+       0.3,
+       1.25,
+       5.4
+      ],
+      "look": [
+       0.1,
+       0.85,
+       1.0
+      ],
+      "fov": 38,
+      "focus": "kai"
+     },
+     {
+      "at": "end",
+      "from": [
+       0.3,
+       1.2,
+       4.9
+      ],
+      "look": [
+       0.1,
+       0.85,
+       1.0
+      ],
+      "fov": 38,
+      "focus": "kai"
+     }
+    ]
+   },
+   "sound": [
+    "a warm evening, crickets -18db"
+   ],
+   "rest": 0.35
+  },
+  {
+   "step": "again",
+   "say": "He just snatched it out of my hands. The whole yard laughed.",
+   "rest": 0.4,
+   "in": "schoolyard noon",
+   "action": {
+    "play": "snatch",
+    "a": "bruno",
+    "b": "kai",
+    "hit": "snatched",
+    "thing": "lunchbox",
+    "at": [
+     -0.8,
+     0.9
+    ]
+   },
+   "who": {
+    "p1": {
+     "at": [
+      -2.0,
+      -1.1
+     ],
+     "turn": 30,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@yard"
+     ]
+    },
+    "p2": {
+     "at": [
+      -1.1,
+      -1.6
+     ],
+     "turn": 15,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@yard"
+     ]
+    },
+    "p3": {
+     "at": [
+      0.6,
+      -1.7
+     ],
+     "turn": -5,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile",
+      "laugh@yard"
+     ]
+    }
+   },
+   "angles": [
+    {
+     "see": "side bruno"
+    },
+    {
+     "on": "hands-0.2",
+     "see": "hero bruno to=kai"
+    },
+    {
+     "on": "yard",
+     "see": "low p2"
+    }
+   ],
+   "sound": [
+    "a crowd of kids laughing @yard -11db"
+   ]
+  },
+  {
+   "step": "trap",
+   "say": "\"Trash goes in the bin,\" he said. And he threw it in.",
+   "rest": 0.75,
+   "quote": "bruno",
+   "key": {
+    "trash": "#ff5a4d"
+   },
+   "in": "schoolyard noon",
+   "action": {
+    "play": "throw_in",
+    "a": "bruno",
+    "b": "kai",
+    "hit": "threw+0.25",
+    "thing": "lunchbox",
+    "at": [
+     -1.1,
+     0.9
+    ]
+   },
+   "who": {
+    "bruno": {
+     "feel": [
+      "talk~smug@Trash for 1.3"
+     ]
+    },
+    "p1": {
+     "at": [
+      -2.0,
+      -1.1
+     ],
+     "turn": 30,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile"
+     ]
+    },
+    "p2": {
+     "at": [
+      -1.1,
+      -1.6
+     ],
+     "turn": 15,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile"
+     ]
+    },
+    "p3": {
+     "at": [
+      0.6,
+      -1.7
+     ],
+     "turn": -5,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "smile"
+     ]
+    }
+   },
+   "angles": [
+    {
+     "see": "over kai to=bruno"
+    },
+    {
+     "on": "And",
+     "see": "side bruno"
+    },
+    {
+     "on": "end+0.05",
+     "see": "face kai to=bruno"
+    }
+   ]
+  },
+  {
+   "step": "snap",
+   "say": "\"There were two lunches in there, Bruno. One was yours.\"",
+   "rest": 0.6,
+   "quote": "kai",
+   "key": {
+    "yours": "#ffd84a"
+   },
+   "in": "schoolyard sunset",
+   "who": {
+    "kai": {
+     "at": [
+      -0.75,
+      1.0
+     ],
+     "turn": 70,
+     "do": [
+      "look bruno",
+      "point bin @there"
+     ],
+     "feel": [
+      "determined",
+      "talk~determined@There for 1.7",
+      "talk~determined@One for 0.8"
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.15,
+      0.5
+     ],
+     "turn": -75,
+     "do": [
+      "look kai",
+      "look bin @yours"
+     ],
+     "feel": [
+      "smug",
+      "shock@yours"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "bin",
+     "name": "bin",
+     "at": [
+      0.25,
+      -0.5
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "see": "over bruno to=kai"
+    },
+    {
+     "on": "One",
+     "see": "face kai to=bruno"
+    },
+    {
+     "on": "yours+0.3",
+     "see": "face bruno to=kai"
+    }
+   ],
+   "sound": [
+    "wind over an empty yard -19db",
+    "a single deep drum hit @yours -10db"
+   ]
+  },
+  {
+   "step": "still",
+   "say": "Nobody laughed now.",
+   "rest": 0.8,
+   "hush": true,
+   "unseen": [
+    "laughed"
+   ],
+   "in": "schoolyard sunset",
+   "who": {
+    "p1": {
+     "at": [
+      -2.0,
+      -1.1
+     ],
+     "turn": 30,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "shock"
+     ]
+    },
+    "p2": {
+     "at": [
+      -1.1,
+      -1.6
+     ],
+     "turn": 15,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "shock"
+     ]
+    },
+    "p3": {
+     "at": [
+      0.6,
+      -1.7
+     ],
+     "turn": -5,
+     "do": [
+      "look bruno"
+     ],
+     "feel": [
+      "shock"
+     ]
+    },
+    "bruno": {
+     "at": [
+      1.15,
+      0.5
+     ],
+     "turn": -40,
+     "do": [
+      "look bin @now"
+     ],
+     "feel": [
+      "embarrassed"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "bin",
+     "name": "bin",
+     "at": [
+      0.25,
+      -0.5
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "see": "low p2"
+    }
+   ],
+   "sound": [
+    "one crow, far away @now -15db"
+   ]
+  },
+  {
+   "step": "after",
+   "say": "Guess who had his whole arm in the trash.",
+   "in": "schoolyard sunset",
+   "who": {
+    "bruno": {
+     "at": [
+      0.95,
+      0.3
+     ],
+     "turn": -90,
+     "do": [
+      "pick_up lunchbox @arm"
+     ],
+     "feel": [
+      "embarrassed"
+     ]
+    },
+    "kai": {
+     "at": [
+      -0.95,
+      0.0
+     ],
+     "turn": 60,
+     "do": [
+      "arms_crossed",
+      "look bruno"
+     ],
+     "feel": [
+      "smug"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "bin",
+     "name": "bin",
+     "at": [
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "thing": "lunchbox",
+     "name": "lunchbox",
+     "at": [
+      0.1,
+      0.62,
+      0.3
+     ]
+    }
+   ],
+   "angles": [
+    {
+     "see": "side bruno to=kai"
+    },
+    {
+     "on": "trash-0.1",
+     "see": "face kai to=bruno"
+    }
+   ],
+   "sound": [
+    "rummaging in a metal bin @arm -9db",
+    "kids whisper -17db"
+   ],
+   "rest": 0.5
+  },
+  {
+   "step": "last",
+   "say": "Now he carries my lunch box. Every single day.",
+   "in": "school_front golden",
+   "who": {
+    "kai": {
+     "at": [
+      -0.65,
+      -1.6
+     ],
+     "turn": 10,
+     "do": [
+      "walk -0.65,0.6",
+      "look camera @Every"
+     ],
+     "feel": [
+      "happy",
+      "smug@Every"
+     ]
+    },
+    "bruno": {
+     "at": [
+      0.65,
+      -2.0
+     ],
+     "turn": 0,
+     "do": [
+      "walk 0.65,0.2",
+      "look down @lunch"
+     ],
+     "feel": [
+      "embarrassed",
+      "smile@single"
+     ]
+    }
+   },
+   "things": [
+    {
+     "thing": "lunchbox",
+     "name": "lunchbox",
+     "held_by": "bruno"
+    }
+   ],
+   "angles": [
+    {
+     "see": "side bruno to=kai near:1.1"
+    },
+    {
+     "on": "Every",
+     "see": "hero bruno near:1.1"
+    }
+   ],
+   "sound": [
+    "two pairs of footsteps on a road -15db",
+    "a tin box rattles @box -13db"
+   ]
+  }
+ ]
+}
