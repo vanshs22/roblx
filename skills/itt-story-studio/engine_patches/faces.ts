@@ -158,10 +158,8 @@ const FACES: Record<string, Drawing> = {
 		const [rx, ry] = h.eye(1);
 		const rl = h.r(-1);
 		const rr = h.r(1) * 1.1;
-		h.curve([lx - rl, ly - rl * 0.3], [lx + rl * 0.15, ly + rl * 0.1], [lx + rl, ly + rl * 0.5], h.t * 1.5, 0.5);
-		h.curve([lx - rl, ly - rl * 0.3], [lx, ly - rl * 0.15], [lx + rl * 0.95, ly - rl * 0.8], h.t * 1.3, 0.5);
-		h.curve([rx + rr, ry - rr * 0.25], [rx - rr * 0.1, ry + rr * 0.15], [rx - rr, ry + rr * 0.45], h.t * 1.5, 0.5);
-		h.curve([rx + rr, ry - rr * 0.25], [rx, ry - rr * 0.2], [rx - rr * 0.9, ry - rr * 0.85], h.t * 1.3, 0.5);
+		h.curve([lx - rl, ly + rl * 0.15], [lx, ly - rl * 0.75], [lx + rl, ly + rl * 0.15], h.t * 1.5, 0.5);   // eyes shut with laughing
+		h.curve([rx - rr, ry + rr * 0.15], [rx, ry - rr * 0.75], [rx + rr, ry + rr * 0.15], h.t * 1.5, 0.5);
 		const [x, y] = h.m;
 		const w = h.w * 1.35;
 		const ht = w * 1.2;

@@ -173,12 +173,16 @@ def worlds(s):
     return out
 
 CROWDED = r'\b(whole (town|school|street|village|square)|everyone|everybody|crowd)\b'
-FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': 'tunic', 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'shoes': '#4a3220', 'soles': '#24170e'}
-        for i, (skin, hair, c, top) in enumerate([('#e0ac87', 'mop', '#3b2418', '#6b4a32'), ('#8d5a3c', 'long', '#1b1620', '#2f4a3a'), ('#f0c6a0', 'mop', '#a4461f', '#5a2f3c')], 1)}
+_FOLK = [('#e0ac87', 'mop', '#3b2418', 'doublet', '#6b4a32', None), ('#8d5a3c', 'long', '#1b1620', 'robe', '#2f4a3a', '#24352c'), ('#f0c6a0', 'swept', '#a4461f', 'coat', '#5a2f3c', None),
+         ('#c98e68', 'bun', '#2a1a12', 'robe', '#35456b', None), ('#f0c6a0', 'curls', '#6d4a2a', 'doublet', '#7a5a2c', '#4a3a24'), ('#6e4530', 'buzz', '#141014', 'longcoat', '#3f4450', None),
+         ('#e8b998', 'ponytail', '#c9a060', 'coat', '#314f57', '#1e3138'), ('#b07c5c', 'afro', '#1b1410', 'robe', '#6a3560', None)]
+FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': kind, 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'shoes': '#4a3220', 'soles': '#24170e', **({'extras': [{'kind': 'cloak', 'colour': cloak}]} if cloak else {})}
+        for i, (skin, hair, c, kind, top, cloak) in enumerate(_FOLK, 1)}
 
 def crowd_of(say):
-    """The sentence names many people: put many people behind."""
-    return [{'cast': list(FOLK), 'count': 16, 'area': [-5, -10, 5, -3.5], 'faces': [[0, ['giggle', 'smile', 'happy']]]}] if re.search(CROWDED, say.lower()) else []
+    """The sentence names many people: put many people behind. They laugh only when the sentence does."""
+    if not re.search(CROWDED, say.lower()): return []
+    return [{'cast': list(FOLK), 'count': 18, 'area': [-5, -10, 5, -3.5], 'faces': [[0, ['giggle', 'smile', 'happy'] if re.search(r'\blaugh', say.lower()) else ['flat', 'worried', 'sideeye']]]}]
 
 def score_of(n, last, l, tension):
     """Which music a sentence wants; "score" on the line overrides."""
@@ -244,6 +248,8 @@ def rushed(board):
             out.append(f"picture {x['n']} (line {x['beat']}, {x['see']}) lasts {x['seconds']} s, the eye needs {need}: drop it, start the next picture later (\"on\": \"word+0.3\"), give the line \"rest\" if it is its last one ({r2(need - x['seconds'] + 0.05)} s short), or say why in \"quick\"")
     return out
 
+FULL_WORDS = (90, 150)
+
 def check(s):
     """What the reference videos have and a weak story lacks."""
     out, L = [], s['lines']; words = [w for l in L for w in l['say'].split()]; said = [q for l in L for q in spoken(l['say'], l.get('quote'))]; told = sum(len(t.split()) for w, t in said if w == 'narrator')
@@ -257,7 +263,11 @@ def check(s):
     steps = [l.get('step') for l in L]; order = [list(STEPS).index(x) for x in steps if x in STEPS]
     out += [f'line {i}: "step" must be one of {", ".join(STEPS)}' for i, x in enumerate(steps, 1) if x not in STEPS] + [f'no line is the "{x}"' for x in F['need'] if x not in steps]
     if order != sorted(order): out.append('the steps are out of order: ' + ' > '.join(STEPS))
-    if not s.get('long') and not F['words'][0] <= len(words) <= F['words'][1]: out.append(f'{len(words)} words; {F["words"][0]} to {F["words"][1]} fill 20-27 seconds')
+    lo, hi = F['words'] if s.get('short') else FULL_WORDS
+    if not s.get('long') and not lo <= len(words) <= hi: out.append(f'{len(words)} words; {lo} to {hi} fill {"20-27" if s.get("short") else "45-65"} seconds. "short": true only for a test clip')
+    if not s.get('short'):
+        if re.match(r'\s*(on |one day|once |in the |when i was|my name)', L[0]['say'].lower()): out.append('line 1: that is how a report starts. Open in the middle of the danger or the wonder')
+        if sum('"' in l['say'] for l in L) < 2: out.append('nobody speaks. Give at least two lines a character\'s own words in "quotes", with "quote": who says them')
     if told < F['told'] * len(words): out.append(f'the narrator says {told} of {len(words)} words: this is told, not played. Quotes are short')
     at = 'hook' if 'hook' in STEPS else F['need'][0]; said_by = sum(len(l['say'].split()) for l in L[:next((i for i, x in enumerate(steps) if x == at), 9) + 1])
     if at in steps and said_by > F['hook']: out.append(f'the "{at}" ends after {said_by} words; the viewer has to know within {F["hook"]} what is at stake')
@@ -270,7 +280,8 @@ def check(s):
     if len(kinds) > len(P) / 2 and len(set(kinds)) < F['angles']: out.append(f'only {len(set(kinds))} kinds of camera; {F["angles"]} or more keep the eye busy')
     per = max(1, len(words) / 3.3 / 25)
     out += [f'line {i}: needs "in" (place and time) and "see" or "camera"' for i, p in P if 'in' not in p or not ('see' in p or 'camera' in p)]
-    if len({p.get('in') for _, p in P}) < int(F['settings'] * per): out.append(f'{len({p.get("in") for _, p in P})} settings (place + time of day); {F["settings"]} or more keep people watching')
+    need = min(int(F['settings'] * per), F['settings'] + 1)   # a long story needs one more setting, not twice as many
+    if len({p.get('in') for _, p in P}) < need: out.append(f'{len({p.get("in") for _, p in P})} settings (place + time of day); {need} or more keep people watching')
     aim = lambda p: (p.get('see', '').split() + ['', ''])[:2]; bare = [i for i, p in P if not p.get('angle') and (p.get('of') or not p.get('who') or 'see' in p and aim(p)[0] != 'view' and aim(p)[1] not in p['who'])]
     if len(bare) < int(F['things'] * per): out.append(f'{len(bare)} pictures of a thing or a place; {F["things"]} or more. Show what the sentence names')
     for i, p in P:   # what hid a face in the test films

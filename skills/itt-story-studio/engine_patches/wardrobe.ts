@@ -252,12 +252,52 @@ const EXTRAS: Record<string, (figure: Figure, colour: string | undefined, detail
 			figure.head.add(half);
 		}
 	},
-	beard: (figure, colour = '#f0ede6') => {
-		const roll = seeded(8);
-		for (let i = 0; i < 26; i++) {
-			const a = -1.45 + (i % 13) * (2.9 / 12);
-			const puff = solid(new IcosahedronGeometry(0.15 + roll() * 0.06, 2), cloth(tint(colour, -roll() * 0.12), 0.9));
-			figure.head.add(put(puff, Math.sin(a) * 0.64, (i < 13 ? 0.2 : 0.02) + 0.13 * a * a, Math.cos(a) * 0.6));
+	// one sculpted beard: a full jaw, a point below the chin and a moustache, never a row of balls
+	beard: (figure, colour = '#d9d4ca') => {
+		const hair = cloth(colour, 0.85);
+		const lock = (points: number[][], wide: number) => solid(new TubeGeometry(new CatmullRomCurve3(points.map(([x, y, z]) => new Vector3(x, y, z))), 24, wide, 8), hair);
+		for (const s of [-1, 1]) {
+			figure.head.add(lock([[s * 0.64, 0.42, 0.38], [s * 0.5, 0.14, 0.58], [s * 0.2, 0.02, 0.66], [0, -0.02, 0.68]], 0.1));
+			figure.head.add(lock([[0, 0.34, 0.69], [s * 0.18, 0.33, 0.69], [s * 0.34, 0.2, 0.66]], 0.05));
+			figure.head.add(lock([[s * 0.34, 0.08, 0.6], [s * 0.14, -0.16, 0.66], [0, -0.34, 0.66]], 0.085));
+		}
+		const point = put(solid(new ConeGeometry(0.28, 0.55, 20), hair), 0, -0.2, 0.55);
+		point.rotation.x = Math.PI;
+		point.scale.z = 0.55;
+		figure.head.add(point);
+	},
+	highcollar: (figure, colour = '#1c1c24') => {
+		const wool = matte({color: colour, roughness: 0.6});
+		for (const s of [-1, 1]) {
+			const wing = put(solid(rounded(0.16, 0.7, 0.8, 0.06), wool), s * 0.72, 2.3, -0.12);
+			wing.rotation.z = -s * 0.28;
+			figure.chest.add(wing);
+		}
+		figure.chest.add(put(solid(rounded(1.4, 0.75, 0.16, 0.06), wool), 0, 2.3, -0.55));
+	},
+	pauldrons: (figure, colour = '#3a2a22') => {
+		const leather = matte({color: colour, roughness: 0.55});
+		const metal = matte({color: '#9aa1ad', metalness: 0.85, roughness: 0.3});
+		for (const s of [-1, 1]) {
+			for (const [y, r, m] of [[2.02, 0.5, leather], [1.86, 0.55, leather], [1.8, 0.57, metal]] as const) {
+				const plate = put(solid(new SphereGeometry(r, 24, 12, 0, Math.PI * 2, 0, m === metal ? Math.PI * 0.12 : Math.PI * 0.42), m), s * 1.12, y - r * 0.55, 0);
+				plate.rotation.z = -s * 0.25;
+				figure.chest.add(plate);
+			}
+		}
+	},
+	belt: (figure, colour = '#33241a') => {
+		const leather = matte({color: colour, roughness: 0.5});
+		const metal = matte({color: '#b9974e', metalness: 0.8, roughness: 0.3});
+		figure.chest.add(put(solid(rounded(2.06, 0.26, 1.08, 0.05), leather), 0, 0.12, 0), put(solid(rounded(0.36, 0.32, 0.1, 0.03), metal), 0, 0.12, 0.56));
+	},
+	stole: (figure, colour = '#7b2d3a') => {
+		const silk = matte({color: colour, roughness: 0.6});
+		const gold = matte({color: '#d8b25a', metalness: 0.7, roughness: 0.35});
+		for (const s of [-1, 1]) {
+			const tail = put(solid(rounded(0.34, 2.3, 0.08, 0.03), silk), s * 0.45, 0.9, 0.56);
+			tail.rotation.z = s * 0.06;
+			figure.chest.add(tail, put(solid(rounded(0.36, 0.1, 0.1, 0.02), gold), s * 0.52, -0.24, 0.57));
 		}
 	},
 	chain: (figure, colour = '#f2c14e') => {

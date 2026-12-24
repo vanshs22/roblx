@@ -366,6 +366,54 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 			if (side === 'pz') outline(pen, [[w * 0.62, 0.16 * ppu], [w * 0.56, h * 0.42], [w * 0.57, h]], ppu * 0.03, g.trim, false);
 		},
 	}),
+	// smooth woven cloth, each with its own cut, so that no two roles share a silhouette or a front
+	doublet: (g) => ({
+		length: 2.5, cuff: 'trim', roughness: 0.72, bumpScale: 0.5,
+		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.1),
+		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
+		torso: (side, pen, w, h, ppu) => {
+			fill(pen, w, h, g.colour, 5);
+			if (side !== 'pz') return;
+			shape(pen, [[w * 0.36, 0], [w * 0.64, 0], [w * 0.5, h * 0.36]], tint(g.colour, 0.38), g.trim, ppu * 0.035);
+			outline(pen, [[w * 0.5, h * 0.36], [w * 0.5, h]], ppu * 0.03, g.trim, false);
+			for (const y of [0.46, 0.58, 0.7]) for (const x of [0.43, 0.57]) shape(pen, [[w * x, h * y - ppu * 0.05], [w * x + ppu * 0.05, h * y], [w * x, h * y + ppu * 0.05], [w * x - ppu * 0.05, h * y]], g.trim);
+			outline(pen, [[w * 0.08, h * 0.93], [w * 0.92, h * 0.93]], ppu * 0.05, g.trim, false);
+		},
+	}),
+	coat: (g) => ({
+		length: 2.7, cuff: 'trim', roughness: 0.55, bumpScale: 0.5,
+		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.08),
+		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
+		torso: (side, pen, w, h, ppu) => {
+			fill(pen, w, h, g.colour, 5);
+			if (side !== 'pz') return;
+			for (const s of [-1, 1]) shape(pen, [[w * (0.5 + s * 0.08), 0], [w * (0.5 + s * 0.4), 0], [w * (0.5 + s * 0.22), h * 0.22], [w * (0.5 + s * 0.3), h * 0.26], [w * (0.5 + s * 0.03), h * 0.52]], tint(g.colour, 0.14), g.trim, ppu * 0.025);
+			for (const y of [0.58, 0.7, 0.82]) for (const x of [0.39, 0.61]) shape(pen, [[w * x - ppu * 0.05, h * y - ppu * 0.05], [w * x + ppu * 0.05, h * y - ppu * 0.05], [w * x + ppu * 0.05, h * y + ppu * 0.05], [w * x - ppu * 0.05, h * y + ppu * 0.05]], g.trim);
+			outline(pen, [[w * 0.5, h * 0.52], [w * 0.5, h]], ppu * 0.025, tint(g.colour, -0.45), false);
+		},
+	}),
+	robe: (g) => ({
+		length: 2.7, cuff: 'hem', roughness: 0.9, bumpScale: 0.8,
+		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.18),
+		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
+		torso: (side, pen, w, h, ppu) => {
+			fill(pen, w, h, g.colour, 5);
+			if (isCap(side)) return;
+			for (const x of [0.12, 0.22, 0.78, 0.88]) outline(pen, [[w * x, h * 0.3], [w * (x + (x - 0.5) * 0.12), h]], ppu * 0.035, tint(g.colour, -0.3), false);
+			outline(pen, [[w * 0.04, h * 0.95], [w * 0.96, h * 0.95]], ppu * 0.09, g.trim, false);
+		},
+	}),
+	longcoat: (g) => ({
+		length: 2.8, cuff: 'trim', roughness: 0.45, bumpScale: 0.4,
+		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.06),
+		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
+		torso: (side, pen, w, h, ppu) => {
+			fill(pen, w, h, g.colour, 5);
+			if (side !== 'pz') return;
+			shape(pen, [[w * 0.5, 0], [w * 0.74, 0], [w * 0.34, h], [w * 0.2, h]], tint(g.colour, 0.1), g.trim, ppu * 0.02);
+			for (const [x, y] of [[0.57, 0.2], [0.49, 0.42], [0.41, 0.64]]) outline(pen, [[w * x - ppu * 0.14, h * y], [w * x + ppu * 0.14, h * y]], ppu * 0.06, g.trim, false);
+		},
+	}),
 	knit: (g) => ({
 		length: 1.62,
 		cuff: 'rib',

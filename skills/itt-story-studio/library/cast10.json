@@ -10,8 +10,8 @@
     "colour": "#1b1620"
    },
    "top": {
-    "kind": "tunic",
-    "colour": "#22232b",
+    "kind": "doublet",
+    "colour": "#243049",
     "trim": "#c9a45c"
    },
    "legs": {
@@ -22,7 +22,7 @@
    "extras": [
     {
      "kind": "drape",
-     "colour": "#2b3325"
+     "colour": "#2f4a2e"
     }
    ],
    "shoes": "#4a3220",
@@ -62,17 +62,17 @@
   }
  },
  "rook": {
-  "note": "the rival: white spikes, a red sash, a gold chain",
+  "note": "the rival: pale swept hair, a wine-red high-collar coat, leather shoulder plates",
   "face": "smug",
   "cast": {
    "skin": "#8d5a3c",
    "hair": {
-    "style": "spiky",
+    "style": "swept",
     "colour": "#e9e6ee"
    },
    "top": {
-    "kind": "tunic",
-    "colour": "#30343c",
+    "kind": "coat",
+    "colour": "#5a1d22",
     "trim": "#d8d8e0"
    },
    "legs": {
@@ -82,11 +82,14 @@
    "eyes": "sharp",
    "extras": [
     {
-     "kind": "sash",
-     "colour": "#b3282d"
+     "kind": "highcollar",
+     "colour": "#3b1418"
     },
     {
-     "kind": "chain"
+     "kind": "pauldrons"
+    },
+    {
+     "kind": "belt"
     }
    ],
    "shoes": "#4a3220",
@@ -95,7 +98,7 @@
  },
  "oren": {
   "note": "the old teacher: bald, white beard, round glasses",
-  "face": "smile",
+  "face": "flat",
   "cast": {
    "skin": "#d9a47e",
    "hair": {
@@ -103,8 +106,8 @@
     "colour": "#000000"
    },
    "top": {
-    "kind": "tunic",
-    "colour": "#6b4a32",
+    "kind": "robe",
+    "colour": "#2f5550",
     "trim": "#c9a45c"
    },
    "legs": {
@@ -115,11 +118,15 @@
    "extras": [
     {
      "kind": "beard",
-     "colour": "#ece8e0"
+     "colour": "#d9d4ca"
     },
     {
      "kind": "glasses",
      "colour": "#8a6a34"
+    },
+    {
+     "kind": "stole",
+     "colour": "#7b2d3a"
     },
     {
      "kind": "cloak",
@@ -295,9 +302,9 @@
     "colour": "#d9d6e4"
    },
    "top": {
-    "kind": "tunic",
-    "colour": "#101014",
-    "trim": "#8d8d9c"
+    "kind": "longcoat",
+    "colour": "#161b2b",
+    "trim": "#9fb4d8"
    },
    "legs": {
     "kind": "trousers",
@@ -305,6 +312,10 @@
    },
    "eyes": "sharp",
    "extras": [
+    {
+     "kind": "highcollar",
+     "colour": "#0e1016"
+    },
     {
      "kind": "cloak",
      "colour": "#15141b"
