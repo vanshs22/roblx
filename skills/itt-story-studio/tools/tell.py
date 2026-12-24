@@ -93,6 +93,7 @@ def looked_at(see, place, people, at, builds=(), things=(), held=()):
     side = num.get('side', 0); turn = people[about].get('turn', 0) if person else 0
     seen = [x for x in people if x != about] if person and size in ('wide', 'full') else []; seen += [x for x in things if person and size in ('wide', 'full', 'mid') and any(isinstance(o, str) and re.search(rf'\b(look|point|give|grab) {re.escape(x)}\b', o) for o in people[about].get('do', []))]; seen += [x for x in held if person and size in ('wide', 'full', 'mid') and x not in seen]   # what they look at or hold stays in the picture
     swing = num.get('arc', 28) / 2
+    if person and size == 'close': seen += [x for x in held if x not in seen]   # what is in the hand stays in the picture
     key = lambda f, s: {'on': about, 'framing': f, 'yaw': r2(turn * 0.35 + s), **({'rise': rise} if rise is not None else {}), **({'include': seen} if seen else {})}
     return {'keys': [{'at': 0, **key(f0, side - (5 if move in ('static', 'push_in', 'pull_out') else swing))}, {'at': 'end', **key(f1, side + (-2 if move in ('static', 'push_in', 'pull_out') else swing))}]}
 

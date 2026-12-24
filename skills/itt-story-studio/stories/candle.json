@@ -12,6 +12,15 @@
   "pace": 0.96
  },
  "cast": {
+  "folk1": {
+   "look": "mira"
+  },
+  "folk2": {
+   "look": "pip"
+  },
+  "folk3": {
+   "look": "oren"
+  },
   "kael": {
    "look": "kael"
   },
@@ -356,16 +365,16 @@
     },
     {
      "in": "lane night",
-     "see": "close kael side:35",
+     "see": "close kael side:-28",
      "who": {
       "kael": {
        "at": [
         0,
         1.0
        ],
-       "turn": -20,
+       "turn": 25,
        "do": [
-        "look -1.2,1.3,3 @blew"
+        "look 1.2,1.3,3 @blew"
        ],
        "feel": [
         "calm"
@@ -489,28 +498,24 @@
        "feel": [
         "angry"
        ]
-      },
-      "mira": {
-       "at": [
-        -2.0,
-        -1.2
-       ],
-       "turn": 30,
-       "feel": [
-        "happy"
-       ]
-      },
-      "pip": {
-       "at": [
-        1.9,
-        -1.6
-       ],
-       "turn": -30,
-       "feel": [
-        "happy"
-       ]
       }
      },
+     "crowds": [
+      {
+       "cast": [
+        "folk1",
+        "folk2",
+        "folk3"
+       ],
+       "count": 14,
+       "area": [
+        -5,
+        -9,
+        5,
+        -2.5
+       ]
+      }
+     ],
      "on": "Rook",
      "crowd_ok": true,
      "fx": [
@@ -541,7 +546,7 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "mid kael orbit arc:100",
+     "see": "full kael orbit arc:100",
      "who": {
       "kael": {
        "at": [
@@ -594,7 +599,7 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "full stranger",
+     "see": "mid stranger",
      "who": {
       "stranger": {
        "at": [
