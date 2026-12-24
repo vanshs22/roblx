@@ -32,14 +32,14 @@ def hold_time(scene, still):
     if still:
         T, who = 0, still['who']
         for f in scene['figures']:
-            if f['who'] == who and 'pose' in still: f.update(still['pose'], frozen=[0, 0.4])
+            if f['who'] == who and 'pose' in still: f.update(still['pose'], frozen=[0, 0.4], still=True)
         scene['stopped'] = 0.5
     else:
         T, who = stop.get('from', 0), stop.get('on'); still = {'who': who, 'size': stop.get('size', 1.2)}
         for f in scene['figures']:
             m = next((m for m in f['moves'] if f['who'] == who and m['move'] in STRIKES), None)
             if m:
-                T = max(T, 0.4); m['at'] = r2(T - 0.4); f['frozen'] = [T, T]   # 0.4 s in, the arm is fully out
+                T = max(T, 0.4); m['at'] = r2(T - 0.4); f['frozen'] = [T, T]; f['still'] = True   # 0.4 s in, the arm is fully out
                 still['pose'] = {'at': f['at'], 'facing': f['facing'], 'moves': [{'at': 0, 'move': 'stand'}, {**m, 'at': 0}]}
         scene['stopped'] = T
     on = who if any(f['who'] == who for f in scene['figures']) else next((f['who'] for f in scene['figures']), None)
