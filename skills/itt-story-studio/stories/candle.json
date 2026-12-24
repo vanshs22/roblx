@@ -173,7 +173,7 @@
    "pictures": [
     {
      "in": "keep night",
-     "see": "face kael side:30",
+     "see": "close kael side:-20",
      "who": {
       "kael": {
        "at": [
@@ -1095,26 +1095,6 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "eye stranger side:15",
-     "who": {
-      "stranger": {
-       "at": [
-        0,
-        0.8
-       ],
-       "turn": 0,
-       "do": [
-        "look camera @You"
-       ],
-       "feel": [
-        "stern",
-        "smug@supposed"
-       ]
-      }
-     }
-    },
-    {
-     "in": "lane night",
      "see": "face kael side:40",
      "who": {
       "kael": {
@@ -1135,12 +1115,33 @@
        "held_by": "kael"
       }
      ],
+     "quick": "who is being spoken to"
+    },
+    {
+     "in": "lane night",
+     "see": "eye stranger side:15",
+     "who": {
+      "stranger": {
+       "at": [
+        0,
+        0.8
+       ],
+       "turn": 0,
+       "do": [
+        "look camera @able"
+       ],
+       "feel": [
+        "stern",
+        "smug@that"
+       ]
+      }
+     },
      "on": "able"
     }
    ],
    "quote": "stranger",
    "sound": [
-    "a sharp screeching horror string sting and a metal boom @able -6db"
+    "a sharp screeching horror string sting and a metal boom @that -6db"
    ],
    "rest": 0.3,
    "pace": 0.85
