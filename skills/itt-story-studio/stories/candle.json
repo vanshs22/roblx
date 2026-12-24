@@ -35,92 +35,12 @@
  "lines": [
   {
    "step": "rank",
-   "say": "On naming day, every child gets a lantern.",
-   "must": "children in a town square each hold a lit lantern",
+   "say": "On naming night, everyone got a lantern.",
+   "must": "at night a boy holds only a small candle while another holds a lantern",
    "pictures": [
     {
-     "in": "square noon",
-     "see": "side rook",
-     "who": {
-      "rook": {
-       "at": [
-        0,
-        1.0
-       ],
-       "turn": 8,
-       "do": [
-        "look camera @day",
-        "wave @day"
-       ],
-       "feel": [
-        "smug"
-       ]
-      },
-      "mira": {
-       "at": [
-        1.35,
-        0.4
-       ],
-       "turn": -18,
-       "do": [
-        "look 0,1.4,4"
-       ],
-       "feel": [
-        "happy"
-       ]
-      }
-     },
-     "things": [
-      {
-       "thing": "lantern",
-       "name": "lantern",
-       "held_by": "rook"
-      },
-      {
-       "thing": "lantern",
-       "name": "lantern2",
-       "held_by": "mira"
-      }
-     ],
-     "quick": "the opening picture cuts early to the next child"
-    },
-    {
-     "in": "square noon",
-     "see": "full pip",
-     "who": {
-      "pip": {
-       "at": [
-        0,
-        1.0
-       ],
-       "turn": 6,
-       "do": [
-        "jump @child"
-       ],
-       "feel": [
-        "happy"
-       ]
-      }
-     },
-     "things": [
-      {
-       "thing": "lantern",
-       "name": "lantern",
-       "held_by": "pip"
-      }
-     ],
-     "on": "every"
-    }
-   ]
-  },
-  {
-   "step": "mine",
-   "say": "I got a candle.",
-   "must": "the hero holds only a small candle and looks at it",
-   "pictures": [
-    {
-     "in": "square noon",
-     "see": "side kael",
+     "in": "market night",
+     "see": "close kael side:20",
      "who": {
       "kael": {
        "at": [
@@ -129,10 +49,71 @@
        ],
        "turn": 8,
        "do": [
-        "look camera @candle"
+        "look camera @naming"
        ],
        "feel": [
-        "flat",
+        "flat"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "candle",
+       "name": "candle",
+       "held_by": "kael"
+      }
+     ],
+     "quick": "the opening face, then what the others got"
+    },
+    {
+     "in": "market night",
+     "see": "full rook",
+     "who": {
+      "rook": {
+       "at": [
+        0,
+        1.0
+       ],
+       "turn": 8,
+       "do": [
+        "wave @lantern"
+       ],
+       "feel": [
+        "smug"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "rook"
+      }
+     ],
+     "on": "got"
+    }
+   ],
+   "rest": 0.35
+  },
+  {
+   "step": "mine",
+   "say": "I got a candle.",
+   "must": "the boy looks at his small candle",
+   "pictures": [
+    {
+     "in": "market night",
+     "see": "face kael side:-25",
+     "who": {
+      "kael": {
+       "at": [
+        0,
+        1.0
+       ],
+       "turn": 8,
+       "do": [
+        "nod @candle"
+       ],
+       "feel": [
         "surprised@candle"
        ]
       }
@@ -146,15 +127,15 @@
      ]
     }
    ],
-   "rest": 0.5
+   "rest": 0.4
   },
   {
    "step": "laugh",
    "say": "The whole town laughed. Even my teacher.",
-   "must": "many people and an old bearded man laugh at the hero",
+   "must": "a crowd and an old bearded man laugh at the boy",
    "pictures": [
     {
-     "in": "square golden",
+     "in": "square night",
      "see": "over kael to=rook",
      "who": {
       "kael": {
@@ -172,55 +153,15 @@
       },
       "rook": {
        "at": [
-        -1.3,
-        0.2
+        -0.5,
+        0.0
        ],
-       "turn": 14,
-       "do": [
-        "laugh @town"
-       ],
-       "feel": [
-        "smug",
-        "laugh@town"
-       ]
-      },
-      "mira": {
-       "at": [
-        1.3,
-        0.1
-       ],
-       "turn": -14,
-       "do": [
-        "laugh @laughed"
-       ],
-       "feel": [
-        "laugh"
-       ]
-      },
-      "pip": {
-       "at": [
-        -0.55,
-        -0.9
-       ],
-       "turn": 6,
+       "turn": 8,
        "do": [
         "laugh @town"
        ],
        "feel": [
         "laugh"
-       ]
-      },
-      "teacher": {
-       "at": [
-        0.7,
-        -0.8
-       ],
-       "turn": -6,
-       "do": [
-        "laugh"
-       ],
-       "feel": [
-        "smile"
        ]
       }
      },
@@ -231,10 +172,10 @@
        "held_by": "kael"
       }
      ],
-     "quick": "a short beat on who is laughing"
+     "quick": "a short beat on who laughs"
     },
     {
-     "in": "square golden",
+     "in": "square night",
      "see": "full teacher",
      "who": {
       "teacher": {
@@ -250,34 +191,20 @@
         "smile",
         "laugh@my"
        ]
-      },
-      "pip": {
-       "at": [
-        1.0,
-        0.2
-       ],
-       "turn": -20,
-       "do": [
-        "laugh"
-       ],
-       "feel": [
-        "laugh"
-       ]
       }
      },
      "on": "my"
     }
    ],
    "sound": [
-    "a crowd of people laughing @town -13db"
+    "a crowd of people laughing @town -10db"
    ],
-   "rest": 0.3,
-   "later": "by evening"
+   "rest": 0.3
   },
   {
    "step": "sign",
-   "say": "That night, the flame stood perfectly still.",
-   "must": "at night the hero stares at a candle flame",
+   "say": "At home, the flame stood perfectly still.",
+   "must": "indoors at night the boy stares at a candle flame that does not move",
    "pictures": [
     {
      "in": "cottage night",
@@ -286,12 +213,11 @@
       "kael": {
        "at": [
         0,
-        1.0
+        0.8
        ],
        "turn": 6,
        "do": [
-        "look camera @that",
-        "nod @night"
+        "look camera @home"
        ],
        "feel": [
         "calm"
@@ -305,21 +231,20 @@
        "held_by": "kael"
       }
      ],
-     "later": "that night",
-     "quick": "the hook holds on the face only a moment"
+     "quick": "the eyes first"
     },
     {
      "in": "cottage night",
-     "see": "full kael side:-25",
+     "see": "close kael side:-25",
      "who": {
       "kael": {
        "at": [
         0,
-        0.6
+        0.8
        ],
-       "turn": 20,
+       "turn": 14,
        "do": [
-        "look 0,1.3,3 @flame"
+        "nod @still"
        ],
        "feel": [
         "surprised@still"
@@ -341,10 +266,10 @@
   {
    "step": "wrong",
    "say": "Then Rook came to take it.",
-   "must": "a white haired boy walks up to the hero at night",
+   "must": "a white haired boy walks up to take the candle",
    "pictures": [
     {
-     "in": "high_street night",
+     "in": "lane night",
      "see": "low rook",
      "who": {
       "rook": {
@@ -390,18 +315,18 @@
   {
    "step": "show",
    "say": "He swung at my head. I blew the flame sideways.",
-   "must": "the white haired boy swings his fist at the hero",
+   "must": "a fist flies at the boy and he blows his candle flame sideways",
    "pictures": [
     {
-     "in": "high_street night",
-     "see": "full rook side:35",
+     "in": "lane night",
+     "see": "over kael to=rook side:20",
      "who": {
       "rook": {
        "at": [
-        -0.75,
-        1.0
+        -0.3,
+        0.2
        ],
-       "turn": 65,
+       "turn": 10,
        "do": [
         "punch @swung"
        ],
@@ -411,10 +336,10 @@
       },
       "kael": {
        "at": [
-        0.7,
-        1.0
+        0.3,
+        1.5
        ],
-       "turn": -65,
+       "turn": 180,
        "feel": [
         "surprised"
        ]
@@ -426,20 +351,21 @@
        "name": "candle",
        "held_by": "kael"
       }
-     ]
+     ],
+     "back": true
     },
     {
-     "in": "high_street night",
-     "see": "face kael side:30",
+     "in": "lane night",
+     "see": "close kael side:-35",
      "who": {
       "kael": {
        "at": [
         0,
         1.0
        ],
-       "turn": 10,
+       "turn": 20,
        "do": [
-        "look camera"
+        "look 2,1.3,3 @blew"
        ],
        "feel": [
         "calm"
@@ -456,36 +382,38 @@
      "on": "blew",
      "fx": [
       {
-       "effect": "sparks",
-       "on": "kael",
+       "effect": "flame_bend",
+       "on": "candle",
        "from": "flame",
        "to": "end",
-       "size": 0.5
+       "size": 0.9
+      },
+      {
+       "effect": "magic_ribbons",
+       "on": "kael",
+       "from": "sideways",
+       "to": "end"
       }
      ]
     }
-   ],
-   "sound": [
-    "a fast whoosh @swung -8db",
-    "a soft puff of breath @blew -8db"
    ],
    "hush": true
   },
   {
    "step": "reveal",
    "say": "And everything stopped. The clock. Rook. The whole street.",
-   "must": "everything is frozen: the boy stuck mid swing, lights hanging in the air, a clock tower",
+   "must": "the fist hangs in the air, a clock has stopped and the street is frozen",
    "pictures": [
     {
-     "in": "high_street night",
-     "see": "side rook to=kael side:35",
+     "in": "lane night",
+     "see": "fist rook to=kael",
      "who": {
       "rook": {
        "at": [
-        -0.75,
+        -0.65,
         1.0
        ],
-       "turn": 65,
+       "turn": 68,
        "do": [
         "punch @and"
        ],
@@ -495,13 +423,10 @@
       },
       "kael": {
        "at": [
-        0.7,
+        0.65,
         1.0
        ],
-       "turn": -60,
-       "do": [
-        "look rook"
-       ],
+       "turn": -68,
        "feel": [
         "calm"
        ]
@@ -526,26 +451,50 @@
      "cut": "flash"
     },
     {
-     "in": "high_street night",
-     "see": "full kael side:-30",
-     "who": {
-      "kael": {
+     "in": "lane night",
+     "see": "close clock",
+     "things": [
+      {
+       "thing": "clock",
+       "name": "clock",
        "at": [
         0,
-        1.0
+        1.5,
+        0
        ],
-       "turn": 10,
-       "do": [
-        "look 1,1.5,4"
+       "scale": 2.4
+      }
+     ],
+     "on": "The",
+     "quick": "one of three fast pictures of the frozen world",
+     "fx": [
+      {
+       "effect": "time_stop",
+       "on": "clock",
+       "from": 0,
+       "to": "end",
+       "size": 0.8
+      }
+     ]
+    },
+    {
+     "in": "lane night",
+     "see": "full rook side:30",
+     "who": {
+      "rook": {
+       "at": [
+        0,
+        0.8
        ],
+       "turn": 40,
        "feel": [
-        "surprised"
+        "angry"
        ]
       },
       "mira": {
        "at": [
-        -2.4,
-        -1.5
+        -2.0,
+        -1.2
        ],
        "turn": 30,
        "feel": [
@@ -554,58 +503,21 @@
       },
       "pip": {
        "at": [
-        2.2,
-        -2.0
+        1.9,
+        -1.6
        ],
        "turn": -30,
        "feel": [
         "happy"
        ]
-      },
-      "teacher": {
-       "at": [
-        1.4,
-        -3.0
-       ],
-       "turn": -10,
-       "feel": [
-        "smile"
-       ]
-      },
-      "rook": {
-       "at": [
-        -1.2,
-        0.6
-       ],
-       "turn": 70,
-       "feel": [
-        "angry"
-       ]
       }
      },
-     "builds": [
-      {
-       "build": "clock_tower",
-       "name": "clock_tower",
-       "at": [
-        2.6,
-        -7
-       ]
-      }
-     ],
-     "things": [
-      {
-       "thing": "candle",
-       "name": "candle",
-       "held_by": "kael"
-      }
-     ],
-     "on": "clock",
+     "on": "Rook",
      "crowd_ok": true,
      "fx": [
       {
        "effect": "time_stop",
-       "on": "kael",
+       "on": "rook",
        "from": 0,
        "to": "end",
        "size": 2.2
@@ -618,25 +530,28 @@
    ],
    "key": {
     "stopped": "#9fd8ff"
-   }
+   },
+   "rest": 0.4,
+   "tone": "emphatic",
+   "pace": 0.85
   },
   {
    "step": "after",
    "say": "I walked around him, smiling.",
-   "must": "the hero walks calmly round the frozen boy",
+   "must": "the boy strolls round the frozen attacker, smiling",
    "pictures": [
     {
-     "in": "high_street night",
-     "see": "side kael side:28",
+     "in": "lane night",
+     "see": "mid kael orbit arc:100",
      "who": {
       "kael": {
        "at": [
-        1.6,
-        1.6
+        1.0,
+        1.3
        ],
        "turn": -30,
        "do": [
-        "walk -1.2,2.0 @walked"
+        "walk -0.9,1.6 @walked"
        ],
        "feel": [
         "smile",
@@ -646,9 +561,9 @@
       "rook": {
        "at": [
         0,
-        0.8
+        0.6
        ],
-       "turn": 65,
+       "turn": 40,
        "feel": [
         "angry"
        ]
@@ -668,6 +583,12 @@
        "from": 0,
        "to": "end",
        "size": 1.1
+      },
+      {
+       "effect": "magic_ribbons",
+       "on": "kael",
+       "from": 0,
+       "to": "end"
       }
      ]
     }
@@ -676,10 +597,10 @@
   {
    "step": "last",
    "say": "Then someone else moved. Someone I had never seen.",
-   "must": "a pale stranger with long white hair and a black cloak walks toward the camera",
+   "must": "a pale stranger with long white hair walks toward the camera",
    "pictures": [
     {
-     "in": "high_street night",
+     "in": "lane night",
      "see": "full stranger",
      "who": {
       "stranger": {
@@ -707,7 +628,7 @@
      ]
     },
     {
-     "in": "high_street night",
+     "in": "lane night",
      "see": "eye stranger side:30",
      "who": {
       "stranger": {

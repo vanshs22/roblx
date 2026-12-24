@@ -102,7 +102,7 @@ def unshown(i, l, P):
     text = re.sub(r"[^\w' ]", ' ', l['say'].lower()); ps = [p for n, p in P if n == i]; skip = {w for w in l.get('unseen', [])}; out = []; has = set(); do = set()
     for p in ps:
         a = p.get('action', {}); has |= {a.get('thing')} | {n for n, _ in ACTIONS.get(a.get('play'), {}).get('extra', [])} | {x.get(k) for k in ('thing', 'build', 'name') for x in (*p.get('things', []), *p.get('builds', []))} | {x['thing'] for x in p.get('piles', []) if 'thing' in x}
-        has |= {x.get('name') for x in p.get('crowds', [])} | set(p.get('who', {})) | ({'crowd'} if p.get('crowds') or len(p.get('who', {})) >= 5 else set())
+        has |= {x.get('name') for x in p.get('crowds', [])} | set(p.get('who', {})) | ({'crowd'} if p.get('crowds') or len(p.get('who', {})) >= 5 or crowd_of(l['say']) else set())
         do |= {a.get('play')} | {m[1] for m in ACTIONS.get(a.get('play'), {}).get('a', [])} | {(o['move'] if isinstance(o, dict) else o.split()[0]) for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])) for o in w.get('do', w.get('moves', []))}
         do |= {'laugh'} if any('laugh' in str(w.get('feel', w.get('faces', ''))) for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', []))) else set()
     for w, things in SAID['things'].items():

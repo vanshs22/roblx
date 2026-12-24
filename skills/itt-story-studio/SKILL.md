@@ -46,6 +46,18 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
 6. **Checks.** `tools/gate.py`, `tools/video_qa.py`, `tools/compare.py`. Fix the story or the skill; never bypass a fault.
 
+## Release rules (tell.py, soundtrack.py, gate.py and video_qa.py block on most of these)
+
+Run in this order; never finish a film without step 5, or it keeps the engine's preview sound:
+1. **Hook and script lock.** Open close and dark on the strangest thing. No wide daylight opening.
+2. **Cast and look stills.** One world per story. Old worlds: tunics, cloaks, trousers, boots; never track pants or white sneakers. `high_street` is modern; use `market`, `lane`, `square`, `cottage`.
+3. **A close picture for every deed.** Swung, blew, froze: `fist`, `over`, `pov` or `close` on it. A long sentence about a frozen moment is three fast pictures, not one wide one. Walking round someone: `orbit arc:100`.
+4. **Render.** `gate.py <engine>/render <project> <name> --draft --final` (no watermark). Fix each BLOCK by reshooting that line.
+5. **Sound.** `soundtrack.py`, then `finish.py --sound`. Score per beat, sound on spoken verbs, silence before the twist. Line fields: `"score"`, `"tone"` (`whisper`, `tense`, `emphatic`).
+6. **QA.** `video_qa.py` must report 0 faults. Then look at a frame sheet yourself: the checks do not see whether a deed reads.
+
+Effects for the look: `magic_ribbons` (in front of the hero), `flame_bend` (on the flame), `time_stop`, `crack`, `shake`. A line naming a whole town or everyone gets a crowd by itself.
+
 ## 0. GATES - nothing is shown to the user until all pass
 Failure that created these: props were built blind from numbers, judged from ONE front still, and shown. Square tyres, a sword not in the hand, a flat helmet reached the user.
 1. **Reference line.** Per prop write 3 silhouette features (Model T: round spoked wheels, upright boxy cabin, brass lamps; sallet: dome, brim, open face, neck tail; sword: hilt+guard+blade, gripped fist).
