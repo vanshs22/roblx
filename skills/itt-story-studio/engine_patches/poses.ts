@@ -266,8 +266,8 @@ export const MOVES: Record<string, Spec> = {
 		pose: ({s, side}) => {
 			const load = smooth(s / 0.2);
 			const jab = smooth((s - 0.25) / 0.1) * (1 - 0.75 * smooth((s - 0.45) / 0.22));
-			const [l, r] = step(side, -0.6, 0.4 + 0.35 * jab);
-			return {air: 0.3 * Math.sin(Math.PI * clamp(s / 0.2)), ...feet(1.84 - 0.08 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0.45 * Math.sin(Math.PI * clamp((s - 0.25) / 0.1)))}), hips: {x: 0.06 * jab, y: -side * (-0.12 * load + 0.3 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: -side * (-0.5 * load + 0.95 * jab)}, head: {x: 0.02, y: -side * (0.45 * load - 0.95 * jab)}, [armOf(side)]: {x: 0.55 * load * (1 - jab) - 1.55 * jab, y: 0.2 * -side * (1 - jab), bend: 1.7 * load * (1 - jab) + 0.04}, [other(side)]: {x: -0.8 * load + 1.25 * jab, z: side * 0.3 * jab, bend: 1.3 - 0.8 * jab}};   // the other arm swings back for balance, never across the chest
+			const [l, r] = step(side, -0.38, 0.28 + 0.18 * jab);
+			return {air: 0.3 * Math.sin(Math.PI * clamp(s / 0.2)), ...feet(1.95 - 0.03 * jab, l, r, {pitch: step(side, 0.55 * jab, 0), up: step(side, 0.24 * jab, 0.45 * Math.sin(Math.PI * clamp((s - 0.25) / 0.1)))}), hips: {x: 0.06 * jab, y: -side * (-0.12 * load + 0.3 * jab)}, chest: {x: 0.06 + 0.16 * jab, y: -side * (-0.5 * load + 0.95 * jab)}, head: {x: 0.02, y: -side * (0.45 * load - 0.95 * jab)}, [armOf(side)]: {x: 0.55 * load * (1 - jab) - 1.55 * jab, y: 0.2 * -side * (1 - jab), bend: 1.7 * load * (1 - jab) + 0.04}, [other(side)]: {x: -0.8 * load + 1.25 * jab, z: side * 0.3 * jab, bend: 1.3 - 0.8 * jab}};   // the other arm swings back for balance, never across the chest
 		},
 	},
 	kick: {
@@ -360,10 +360,10 @@ export const MOVES: Record<string, Spec> = {
 	point: {length: 1.6, enter: 0.22, leave: 0.3, aims: true, pose: ({side}) => ({chest: {y: -0.16 * side, x: 0.08}, [other(side)]: {x: 0.12, bend: 0.5}})},
 	wave: {wide: true, length: 1.5, enter: 0.22, leave: 0.28, pose: ({s, side}) => ({chest: {z: -0.06 * side}, [armOf(side)]: {x: -2.55, y: -0.2 * side, z: side * (0.35 + 0.1 * Math.sin(s * 13)), bend: 0.75 + 0.45 * Math.sin(s * 13), wrist: 0.25 * Math.sin(s * 13 - 0.9)}})},
 	laugh: {   // head thrown back, one hand pointing at what is funny, the other on the hip, the shoulders bouncing
-		length: 1.8, enter: 0.2, leave: 0.3,
+		wide: true, length: 1.8, enter: 0.2, leave: 0.3,
 		pose: ({s, seed, side}) => {
 			const beat = Math.abs(Math.sin((s + seed * 0.07) * 12));
-			return {hips: {x: -0.06}, chest: {x: 0.04 - 0.2 * beat, z: wave(s, 0.9, 0.07)}, head: {x: -0.34 + 0.22 * beat, z: wave(s, 1.1, 0.1)}, [armOf(side)]: {x: -1.25 - 0.14 * beat, z: side * 0.12, bend: 0.2 + 0.12 * beat}, [other(side)]: {x: 0.18, z: -side * 0.5, bend: 1.5, lift: 0.08 * beat}};
+			return {hips: {x: -0.06}, chest: {x: 0.06 - 0.12 * beat, z: wave(s, 0.9, 0.07)}, head: {x: -0.1 + 0.16 * beat, z: wave(s, 1.1, 0.1)}, [armOf(side)]: {x: -1.25 - 0.14 * beat, z: side * 0.12, bend: 0.2 + 0.12 * beat}, [other(side)]: {x: 0.18, z: -side * 0.5, bend: 1.5, lift: 0.08 * beat}};
 		},
 	},
 	nod: {length: 0.8, enter: 0.1, leave: 0.15, pose: ({s}) => ({chest: {x: 0.03 + 0.03 * Math.sin(s * 15.7 - 1.9)}, head: {x: 0.17 + 0.2 * Math.sin(s * 15.7 - 1.5)}})},

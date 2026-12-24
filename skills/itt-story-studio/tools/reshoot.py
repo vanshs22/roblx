@@ -7,14 +7,30 @@ import json, math, pathlib, re, subprocess, sys
 CAMERA = re.compile(r'no face|face of|cuts the head|leaves the picture|is turned|is not whole|in front of|hides|camera|contrast|too dark')
 TRIES = (('swing', 25), ('swing', -25), ('back', 1.18))
 
-def reshot(camera, how, by):
-    """A new camera from the first one: swung round what it looks at, pulled back from it, or pushing in."""
+FRAMINGS = ('face', 'chest_up', 'waist_up', 'knees_up', 'whole_body', 'wide', 'far')   # camera.ts, tight to wide
+
+def reshot(camera, how, by, why=()):
+    """A new camera from the first one, following what the fault asks: higher, or include someone; else swung, pulled back or pushed in.
+    A key is either absolute (from/look) or tied to a body or a thing (on/framing/yaw)."""
     keys = json.loads(json.dumps(camera['keys']))
+    high = any('camera higher' in w for w in why)
+    wanted = [n for w in why for n in re.findall(r'[Aa]dd "include"(?: with |: ")(\w+)', w)]
+    step = lambda k, n: FRAMINGS[max(0, min(len(FRAMINGS) - 1, FRAMINGS.index(k.get('framing', 'chest_up')) + n))]
     for k in keys:
-        (x, y, z), (a, b, c) = k['from'], k['look']; dx, dz = x - a, z - c
-        if how == 'swing': r = math.radians(by); k['from'] = [round(a + dx * math.cos(r) + dz * math.sin(r), 3), y, round(c - dx * math.sin(r) + dz * math.cos(r), 3)]
-        elif how == 'back': k['from'] = [round(a + dx * by, 3), round(b + (y - b) * by, 3), round(c + dz * by, 3)]
-    if how == 'push': keys[-1]['from'] = [round(f + (l - f) * by, 3) for f, l in zip(keys[0]['from'], keys[0]['look'])]
+        if wanted and 'on' in k: k['include'] = list(dict.fromkeys([*k.get('include', []), *(n for n in wanted if n != k['on'])]))
+        if 'from' in k:
+            (x, y, z), (a, b, c) = k['from'], k['look']; dx, dz = x - a, z - c
+            if high: k['from'] = [x, round(y + 0.35, 3), z]
+            elif how == 'swing' and not wanted: r = math.radians(by); k['from'] = [round(a + dx * math.cos(r) + dz * math.sin(r), 3), y, round(c - dx * math.sin(r) + dz * math.cos(r), 3)]
+            elif how == 'back' or wanted: f = by if how == 'back' and not wanted else 1.18; k['from'] = [round(a + dx * f, 3), round(b + (y - b) * f, 3), round(c + dz * f, 3)]
+        elif high: k['rise'] = round(k.get('rise', 0.08) + 0.35, 3)
+        elif how == 'swing' and not wanted:
+            turn = 'yaw' if 'yaw' in k else 'side'; k[turn] = k.get(turn, 0) + by
+        elif how == 'back' or wanted: k['framing'] = step(k, 1)
+    if how == 'push':
+        last = keys[-1]
+        if 'from' in last: last['from'] = [round(f + (l - f) * by, 3) for f, l in zip(keys[0]['from'], keys[0]['look'])]
+        else: last['framing'] = step(keys[0], -1)
     return {**camera, 'keys': keys}
 
 def shot_at(t, seconds, names):
@@ -45,7 +61,7 @@ def main(engine, proj, name, *rest):
         for n in todo:
             f = proj / 'shots' / f'{n}.json'; shot = json.loads(f.read_text()); first.setdefault(n, shot['camera'])
             how, by = ('push', 0.22) if any('still' in w for w in bad[n]) else TRIES[tried.get(n, 0)]
-            shot['camera'] = reshot(first[n], how, by); tried[n] = tried.get(n, 0) + 1; f.write_text(json.dumps(shot, indent=1))
+            shot['camera'] = reshot(first[n], how, by, bad[n]); tried[n] = tried.get(n, 0) + 1; f.write_text(json.dumps(shot, indent=1))
             print(f'reshoot {n}: {how} {by} because {bad[n][0][:90]}')
 
 if __name__ == '__main__':
@@ -54,5 +70,9 @@ if __name__ == '__main__':
         s = reshot(c, 'swing', 90)['keys'][0]['from']; assert abs(s[0] - 4) < 1e-6 and abs(s[2]) < 1e-6
         assert reshot(c, 'back', 1.5)['keys'][0]['from'] == [0, 1, 6] and reshot(c, 'push', 0.25)['keys'][1]['from'] == [0, 1, 3] and c['keys'][0]['from'] == [0, 1, 4]
         assert shot_at(2.5, [2, 2], ['a', 'b']) == 'b' and shot_at(9, [2], ['a']) == 'a'
+        t = {'keys': [{'on': 'kael', 'framing': 'face', 'yaw': 10}]}
+        assert reshot(t, 'swing', 25)['keys'][0]['yaw'] == 35 and reshot(t, 'back', 1.18)['keys'][0]['framing'] == 'chest_up'
+        assert reshot(t, 'swing', 25, ['put the camera higher'])['keys'][0] == {**t['keys'][0], 'rise': 0.43}
+        assert reshot(t, 'swing', 25, ['Add "include" with mira to the camera', 'Add "include": "candle" to the camera.'])['keys'][0]['include'] == ['mira', 'candle']
         print('selftest ok'); sys.exit(0)
     sys.exit(main(*sys.argv[1:]))
