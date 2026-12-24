@@ -132,7 +132,7 @@ def era(s, looks):
         worn = {**looks.get(c.get('look'), {}), **c.get('change', {})}
         kinds = {v.get('kind') for k, v in worn.items() if k in ('top', 'legs', 'feet') and isinstance(v, dict)}
         if kinds & MODERN: out.append(f'{w}: {", ".join(sorted(kinds & MODERN))} is modern clothing in an old-world story')
-        elif not worn.get('feet'): out.append(f'{w}: bare default shoes are white sneakers; give "feet": {{"kind": "boots"}} in "change"')
+        elif not (worn.get('feet') or worn.get('shoes') and worn.get('soles')): out.append(f'{w}: default shoes are white sneakers; give a dark "shoes" and "soles" colour in "change"')
     return out
 def worlds(s):
     """One story, one world; and the tape only runs back when the story goes back."""
@@ -146,7 +146,7 @@ def worlds(s):
     return out
 
 CROWDED = r'\b(whole town|whole school|everyone|everybody|crowd)\b'
-FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': 'tunic', 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'feet': {'kind': 'boots', 'colour': '#3a2618'}}
+FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': 'tunic', 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'shoes': '#4a3220', 'soles': '#24170e'}
         for i, (skin, hair, c, top) in enumerate([('#e0ac87', 'mop', '#3b2418', '#6b4a32'), ('#8d5a3c', 'long', '#1b1620', '#2f4a3a'), ('#f0c6a0', 'mop', '#a4461f', '#5a2f3c')], 1)}
 
 def crowd_of(say):

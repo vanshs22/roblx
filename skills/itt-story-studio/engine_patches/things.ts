@@ -578,7 +578,7 @@ export const THINGS: Record<string, ThingMaker> = {
 		const g = group(at(post(0.1, 0.02, '#b9974e', 0.1, 20), 0, 0.01, 0), at(post(0.045, 0.16, o.colour ?? '#f1e6c8', 0.045, 16), 0, 0.1, 0));
 		const flame = bulb(0.035, Math.max(0.5, o.lamps));
 		flame.scale.set(1, 1.9, 1);
-		g.add(at(flame, 0, 0.24, 0), lit(Math.max(0.35, o.lamps), 5, 5, 0.24));
+		g.add(at(flame, 0, 0.24, 0), lit(Math.max(0.35, o.lamps), 3.2, 5, 0.24));
 		return g;
 	},
 	umbrella: (o) => {

@@ -319,7 +319,7 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "over kael to=rook side:20",
+     "see": "pov kael to=rook",
      "who": {
       "rook": {
        "at": [
@@ -356,16 +356,16 @@
     },
     {
      "in": "lane night",
-     "see": "close kael side:-35",
+     "see": "close kael side:35",
      "who": {
       "kael": {
        "at": [
         0,
         1.0
        ],
-       "turn": 20,
+       "turn": -20,
        "do": [
-        "look 2,1.3,3 @blew"
+        "look -1.2,1.3,3 @blew"
        ],
        "feel": [
         "calm"
@@ -469,11 +469,10 @@
      "quick": "one of three fast pictures of the frozen world",
      "fx": [
       {
-       "effect": "time_stop",
-       "on": "clock",
+       "effect": "drain",
        "from": 0,
        "to": "end",
-       "size": 0.8
+       "amount": 0.7
       }
      ]
     },
@@ -486,7 +485,7 @@
         0,
         0.8
        ],
-       "turn": 40,
+       "turn": 30,
        "feel": [
         "angry"
        ]
@@ -561,7 +560,7 @@
       "rook": {
        "at": [
         0,
-        0.6
+        0.2
        ],
        "turn": 40,
        "feel": [
@@ -583,12 +582,6 @@
        "from": 0,
        "to": "end",
        "size": 1.1
-      },
-      {
-       "effect": "magic_ribbons",
-       "on": "kael",
-       "from": 0,
-       "to": "end"
       }
      ]
     }

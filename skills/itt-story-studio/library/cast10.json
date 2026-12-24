@@ -25,12 +25,8 @@
      "colour": "#2b3325"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "mira": {
@@ -61,12 +57,8 @@
      "kind": "brooch"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "rook": {
@@ -97,12 +89,8 @@
      "kind": "chain"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "oren": {
@@ -138,12 +126,8 @@
      "colour": "#4c3b2a"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "sable": {
@@ -175,12 +159,8 @@
      "colour": "#cfd2dc"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "pip": {
@@ -209,12 +189,8 @@
     }
    ],
    "height": 0.78,
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "brisa": {
@@ -242,12 +218,8 @@
      "colour": "#1f6a6c"
     }
    ],
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "bront": {
@@ -279,12 +251,8 @@
     }
    ],
    "height": 1.18,
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "nyx": {
@@ -313,12 +281,8 @@
     }
    ],
    "height": 0.92,
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  },
  "vesper": {
@@ -351,12 +315,8 @@
     }
    ],
    "height": 1.08,
-   "feet": {
-    "kind": "boots",
-    "colour": "#3a2618",
-    "trim": "#8a6a34",
-    "size": 1.08
-   }
+   "shoes": "#4a3220",
+   "soles": "#24170e"
   }
  }
 }
