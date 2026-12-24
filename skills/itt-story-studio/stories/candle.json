@@ -49,7 +49,7 @@
    "must": "at night a boy holds a small candle while a bully watches him",
    "pictures": [
     {
-     "in": "market night",
+     "in": "keep night",
      "see": "close kael side:20",
      "who": {
       "kael": {
@@ -73,7 +73,8 @@
        "held_by": "kael"
       }
      ],
-     "quick": "the opening face in the candle light"
+     "quick": "the opening face in the candle light",
+     "lamps": 0
     },
     {
      "in": "market night",
@@ -100,7 +101,8 @@
        "held_by": "kael"
       }
      ],
-     "on": "that"
+     "on": "that",
+     "lamps": 0
     }
    ],
    "rest": 0.4
@@ -398,7 +400,7 @@
   },
   {
    "step": "sign",
-   "say": "At home, the wind burst in and tore the papers off my table.",
+   "say": "At home, wind burst in and tore my papers away.",
    "must": "indoors at night the wind rushes in while the boy holds the candle",
    "pictures": [
     {
@@ -572,7 +574,7 @@
     },
     {
      "in": "lane night",
-     "see": "over kael to=rook",
+     "see": "full rook side:25",
      "who": {
       "rook": {
        "at": [
@@ -581,32 +583,14 @@
        ],
        "turn": 10,
        "do": [
-        "point kael @Give"
+        "point camera @Give"
        ],
        "feel": [
         "angry"
        ]
-      },
-      "kael": {
-       "at": [
-        0.2,
-        2.0
-       ],
-       "turn": 180,
-       "feel": [
-        "flat"
-       ]
       }
      },
-     "things": [
-      {
-       "thing": "candle",
-       "name": "candle",
-       "held_by": "kael"
-      }
-     ],
-     "on": "Give",
-     "back": true
+     "on": "Give"
     }
    ],
    "quote": "rook",
@@ -733,6 +717,39 @@
        "to": "end"
       }
      ]
+    },
+    {
+     "in": "lane night",
+     "see": "face kael side:70",
+     "who": {
+      "kael": {
+       "at": [
+        0,
+        1.0
+       ],
+       "turn": 25,
+       "feel": [
+        "calm"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "candle",
+       "name": "candle",
+       "held_by": "kael"
+      }
+     ],
+     "on": "sideways",
+     "fx": [
+      {
+       "effect": "flame_bend",
+       "on": "candle",
+       "from": 0,
+       "to": "end",
+       "size": 0.9
+      }
+     ]
     }
    ],
    "hush": true,
@@ -741,8 +758,8 @@
   },
   {
    "step": "reveal",
-   "say": "And everything stopped. The clock. His fist. The whole street.",
-   "must": "the fist hangs in the air, a clock has stopped and the street is frozen",
+   "say": "And everything stopped. The clock. His fist.",
+   "must": "the fist hangs in the air and a clock has stopped",
    "pictures": [
     {
      "in": "lane night",
@@ -855,9 +872,25 @@
       }
      ],
      "on": "His",
-     "crowd_ok": true,
      "quick": "two"
-    },
+    }
+   ],
+   "sound": [
+    "a deep magical boom, time stops @stopped -6db",
+    "a clock ticks twice and stops @clock -10db"
+   ],
+   "key": {
+    "stopped": "#9fd8ff"
+   },
+   "rest": 0.3,
+   "tone": "emphatic",
+   "pace": 0.85
+  },
+  {
+   "step": "reveal",
+   "say": "The whole street hung still.",
+   "must": "the whole street is frozen around the fist",
+   "pictures": [
     {
      "in": "lane night",
      "see": "wide rook",
@@ -873,53 +906,19 @@
        ]
       }
      },
-     "on": "whole",
-     "crowd_ok": true,
-     "camera": {
-      "keys": [
-       {
-        "at": 0,
-        "from": [
-         0.5,
-         3.4,
-         7
-        ],
-        "look": [
-         0,
-         1.2,
-         -6
-        ],
-        "fov": 46,
-        "tilt": 0
-       },
-       {
-        "at": "end",
-        "from": [
-         0.3,
-         3.0,
-         5.5
-        ],
-        "look": [
-         0,
-         1.2,
-         -6
-        ],
-        "fov": 44,
-        "tilt": 0
-       }
-      ]
-     }
+     "lamps": 0,
+     "fx": [
+      {
+       "effect": "time_stop",
+       "on": "rook",
+       "from": 0,
+       "to": "end",
+       "size": 1.6
+      }
+     ]
     }
    ],
-   "sound": [
-    "a deep magical boom, time stops @stopped -6db",
-    "a clock ticks twice and stops @clock -10db"
-   ],
-   "key": {
-    "stopped": "#9fd8ff"
-   },
-   "rest": 0.8,
-   "tone": "emphatic",
+   "rest": 0.6,
    "pace": 0.85
   },
   {
