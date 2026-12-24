@@ -205,6 +205,51 @@ const ribbons: Maker = ({amount, size, colour}, roll) => {
 	);
 };
 
+// thin curved threads between the lens and the hero: depth
+const magicRibbons: Maker = ({amount, size, colour}, roll) => {
+	const each = 90;
+	const seeds = seedsFor(Math.max(2, Math.round(3 * amount)), roll);
+	return swarm(seeds.length * each, flat({map: softDot(), color: hot(colour ?? '#ffc85a', 2.4), blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
+		const k = Math.floor(i / each);
+		const [a, b, c] = seeds[k];
+		const along = (i % each) / each;
+		const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+		const near = spot.clone().lerp(camera.position, 0.32 + 0.12 * b);
+		const sweep = (along - 0.5) * 2.6 + Math.sin(t * 1.3 + a * 6.283) * 0.25;
+		const at = near.addScaledVector(right, sweep * size * 0.7);
+		at.y += size * (-0.55 + 0.35 * k + 0.16 * Math.sin(sweep * 2.4 + c * 6.283 + t * 2));
+		const wide = 0.035 * size * Math.sin(Math.PI * along) * strength;
+		return {at, size: [wide, wide]};
+	});
+};
+
+// somebody blows: the flame lies over sideways and the breath shows
+const flameBend: Maker = ({size, colour}, roll) => {
+	const seeds = seedsFor(80, roll);
+	const flame = hot(colour ?? '#ffb347', 3);
+	return together(
+		swarm(40, flat({map: softDot(), color: flame, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
+			const along = i / 40;
+			const bend = Math.min(1, t / 0.15);
+			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+			const at = spot.clone().lerp(camera.position, 0.08).addScaledVector(right, along * size * 0.7 * bend);
+			at.y += along * size * (0.5 * (1 - bend) + 0.08) + Math.sin(t * 30 + i) * 0.008;
+			const wide = size * 0.16 * (1 - along * 0.85) * strength;
+			return {at, size: [wide, wide]};
+		}),
+		swarm(40, flat({map: softDot(), color: new Color('#e8f0ff'), opacity: 0.35}), (i, {t, spot, camera, strength}) => {
+			const [a, b, c] = seeds[40 + i];
+			const go = (t * 1.8 + a) % 1;
+			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+			const at = spot.clone().lerp(camera.position, 0.1).addScaledVector(right, (go - 0.75) * size * 1.2);
+			at.y += (b - 0.5) * go * size * 0.35 + 0.02;
+			const wide = size * (0.03 + 0.1 * go * c) * strength;
+			return {at, size: [wide, wide]};
+		}),
+		lamp(colour ?? '#ffb347', 1.6 * size, 4, 0),
+	);
+};
+
 const puffs = (count: number, colour: string, opacity: number, place: (seed: number[], frame: Frame) => {at: Vector3; size: number} | null, roll: () => number) => {
 	const seeds = seedsFor(count, roll);
 	const {canvas, pen} = canvasOf(160, 160);
@@ -482,12 +527,12 @@ const crack: Maker = ({size}, roll) => {
 	});
 };
 
-const MAKERS: Record<string, Maker> = {time_stop: timeStop, crack, ribbons, aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
+const MAKERS: Record<string, Maker> = {magic_ribbons: magicRibbons, flame_bend: flameBend, time_stop: timeStop, crack, ribbons, aura, speed_lines, impact, rain, snow, fire, smoke, puff, sparks, confetti, glow, notes, words, lightning};
 const ON_THE_PICTURE = ['glow_eyes', 'drain', 'shake'];
 
 export const EFFECT_NAMES = [...Object.keys(MAKERS), ...ON_THE_PICTURE];
 
-const FADES: Record<string, number> = {time_stop: 0.2, crack: 0.01, aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
+const FADES: Record<string, number> = {magic_ribbons: 0.25, flame_bend: 0.05, time_stop: 0.2, crack: 0.01, aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
 
 const strengthOf = (plan: EffectPlan, t: number) => {
 	const fade = FADES[plan.effect] ?? 0.01;

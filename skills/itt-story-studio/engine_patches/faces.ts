@@ -318,8 +318,8 @@ const FACES: Record<string, Drawing> = {
 		h.curve([x - h.w * 0.6, y + h.w * 0.2], [x - h.w * 0.06, y - h.w * 0.18], [x + h.w * 0.6, y + h.w * 0.06], h.t * 1.05, 0.6);
 	},
 	calm: (h) => {   // heavy lids, a short straight mouth: somebody nothing surprises
-		h.ring(-1, {dot: 0.95, pupil: [0.1, -0.25], lid: {close: 0.56, tilt: 0.12, weight: 2.4}});
-		h.ring(1, {dot: 0.95, pupil: [0.1, -0.25], size: 0.98, lid: {close: 0.54, tilt: 0.12, weight: 2.4}});
+		h.ring(-1, {dot: 0.95, pupil: [0.1, -0.25], lid: {close: 0.32, tilt: 0.14, weight: 2.4}});
+		h.ring(1, {dot: 0.95, pupil: [0.1, -0.25], size: 0.98, lid: {close: 0.3, tilt: 0.14, weight: 2.4}});
 		brow(h, -1, 1.55, 1.6, 0.6);
 		brow(h, 1, 1.55, 1.6, 0.6);
 		flatMouth(h, 0.45, -0.04);
@@ -703,8 +703,8 @@ const handFor = (pen: Pen, style: FaceStyle, at: (p: Point) => Point, s: (v: num
 				pen.clip();
 			}
 			// decal eye (reference look): dark almond with a heavy upper lid line, small catch-light, no white ring
-			const ex = r * 0.58;
-			const ey = ry * 0.82;
+			const ex = r * 0.5;
+			const ey = ry * 0.74;
 			pen.fillStyle = options.fill ?? '#f6f4f0';
 			pen.beginPath();
 			pen.ellipse(x, y, r * 0.98, ry * 0.92, 0, 0, Math.PI * 2);
@@ -713,13 +713,17 @@ const handFor = (pen: Pen, style: FaceStyle, at: (p: Point) => Point, s: (v: num
 			pen.beginPath();
 			pen.ellipse(x, y, r * 0.98, ry * 0.92, 0, 0, Math.PI * 2);
 			pen.clip();
-			pen.fillStyle = '#1d1512';
-			pen.beginPath();
-			pen.ellipse(x + look[0] * r * 0.3, y + ry * 0.08, ex * 1.02, ey * 1.12, 0, 0, Math.PI * 2);
-			pen.fill();
-			pen.restore();
 			const px = x + look[0] * r * 0.3;
 			const py = y + ry * 0.08;
+			const iris = pen.createLinearGradient(px, py - ey, px, py + ey);   // dark under the lid, warm and light below
+			iris.addColorStop(0, '#1a100c');
+			iris.addColorStop(1, '#a8703f');
+			pen.fillStyle = iris;
+			pen.beginPath();
+			pen.ellipse(px, py, ex * 1.02, ey * 1.12, 0, 0, Math.PI * 2);
+			pen.fill();
+			dot(pen, px, py, ex * 0.42, '#0d0806');
+			pen.restore();
 			dot(pen, px - ex * 0.28, py - ey * 0.32, ex * 0.26, '#ffffff');
 			dot(pen, px + ex * 0.3, py + ey * 0.42, ex * 0.1, '#ffffff');
 			pen.restore();

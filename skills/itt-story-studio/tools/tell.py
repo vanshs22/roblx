@@ -144,6 +144,14 @@ def worlds(s):
             out.append(f'line {i}: "rew" is for going back in time, and the line does not say we go back ("One hour earlier, ...")')
     return out
 
+CROWDED = r'\b(whole town|whole school|everyone|everybody|crowd)\b'
+FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': 'tunic', 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'feet': {'kind': 'boots', 'colour': '#3a2618'}}
+        for i, (skin, hair, c, top) in enumerate([('#e0ac87', 'mop', '#3b2418', '#6b4a32'), ('#8d5a3c', 'long', '#1b1620', '#2f4a3a'), ('#f0c6a0', 'mop', '#a4461f', '#5a2f3c')], 1)}
+
+def crowd_of(say):
+    """The sentence names many people: put many people behind."""
+    return [{'cast': list(FOLK), 'count': 16, 'area': [-5, -10, 5, -3.5], 'faces': [[0, ['giggle', 'smile', 'happy']]]}] if re.search(CROWDED, say.lower()) else []
+
 def score_of(n, last, l, tension):
     """Which music a sentence wants; "score" on the line overrides."""
     if n == last: return 'horror_reveal'
@@ -256,7 +264,7 @@ def main(path, engine, voices, only_check=False):
     shutil.rmtree(P, ignore_errors=True); [(P / d).mkdir(parents=True) for d in ('shots', 'scenes', 'sound/takes', 'places')]
     if old.exists(): shutil.move(old, keep)
     shutil.copytree(LIB / 'builds', P / 'builds'); V = load(LIB / 'voices.json')
-    dump({w: {k: v for k, v in {**looks.get(c.get('look'), {}), **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()}, P / 'cast.json')
+    dump({w: {k: v for k, v in {**looks.get(c.get('look'), {}), **c.get('change', {})}.items() if k != 'outfit' and v is not None} for w, c in s['cast'].items()} | (FOLK if any(crowd_of(l['say']) for l in s['lines']) else {}), P / 'cast.json')
     def voice(w):
         c = s['narrator'] if w == 'narrator' else s['cast'][w].get('voice') or dict(zip(('kokoro', 'pitch', 'pace'), V['looks'].get(s['cast'][w].get('look'), V['narrator'])[0]))
         return {'kokoro': c['kokoro'], 'pitch': c.get('pitch', 1.0), 'pace': c.get('pace', 1.0)}
@@ -305,6 +313,7 @@ def main(path, engine, voices, only_check=False):
         timed = lambda d: {k: at(v) if k in ('at', 'from', 'to', 'thrown', 'lifts') and isinstance(v, str) and v not in people and v not in [t.get('name') for t in p.get('things', [])] else v for k, v in d.items()}
         for k in ('things', 'crowds', 'ropes', 'piles', 'birds', 'lamps', 'air', 'captions'):
             if k in p: scene[k] = p[k]
+        if 'crowds' not in p and crowd_of(l['say']): scene['crowds'] = crowd_of(l['say'])
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
         if light == 'night' and place: scene.setdefault('lamps', 1.0)   # warm street lamps against a blue night, also on the faces
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
@@ -368,6 +377,7 @@ if __name__ == '__main__':
         two = {'lines': [{'say': 'I ran.', 'in': 'keep noon'}, {'say': 'I hid.', 'in': 'gym noon', 'cut': 'rew'}]}; assert len(worlds(two)) == 2 and not worlds({'lines': [{'say': 'One hour earlier, I hid.', 'in': 'gym noon', 'cut': 'rew'}]})
         old = {'lines': [{'say': 'x', 'in': 'keep noon'}], 'cast': {'a': {'look': 'a'}}}
         assert era(old, {'a': {'legs': {'kind': 'track'}}}) and not era(old, {'a': {'legs': {'kind': 'trousers'}, 'feet': {'kind': 'boots'}}})
+        assert crowd_of('The whole town laughed.') and not crowd_of('I ran.')
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
