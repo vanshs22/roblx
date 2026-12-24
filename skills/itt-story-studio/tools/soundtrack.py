@@ -48,9 +48,12 @@ def main(engine, project, out, earshot, cache):
     for t, cut in edit['cuts']:
         if cut in MAP['cuts']: want(MAP['cuts'][cut], t - 0.12, 0, 3, f'{cut} cut')
     offsets = {s['scene']: x['starts_at'] - s['scene_from'] for x in short['shots'] for s in [json.load(open(P / x['file']))]}
+    stopped = -9.0
     for scene, at in offsets.items():
         for f in json.load(open(P / scene)).get('effects', []):
-            if f['effect'] in MAP['effects']: want(MAP['effects'][f['effect']], at + f['from'], 0, 3, f['effect'])
+            again = f['effect'] == 'time_stop' and at + f['from'] - stopped < 3
+            if f['effect'] == 'time_stop': stopped = at + f['from']
+            if f['effect'] in MAP['effects'] and not again: want(MAP['effects'][f['effect']], at + f['from'], 0, 3, f['effect'])
     for q in json.load(open(P / 'sounds.json')) if (P / 'sounds.json').exists() else []: want((q['sound'], q['db'] - 3), q['at'], 0, 3, 'written in the story')
     spoke = json.load(open(P / 'words.json'))['words']; story = json.load(open(P / 'story.json')); heard_words = []
     for word, at in spoke:
@@ -69,11 +72,10 @@ def main(engine, project, out, earshot, cache):
         return read(f)
     beds = {m['place']: MAP['ambience'].get(m['place'], MAP['ambience']['_default']) for m in mood}; need = sorted({(w[1], i % 4) for i, w in enumerate(wants)} | {(b[0], 0) for b in beds.values()})
     with ThreadPoolExecutor(4) as pool: made = dict(zip(need, pool.map(lambda q: make(*q), need)))
-    last = {}
     for i, (t, words, level, pan, why) in enumerate(wants):
         a = made[(words, i % 4)]
-        if a is None or t - last.get(words, -9) < 0.06: continue
-        last[words] = t; a = a / (np.sqrt((a[np.abs(a).max(1) > np.abs(a).max() * 0.1] ** 2).mean()) + 1e-9) * 0.5; hit = int(np.argmax(np.abs(a).max(1))) / SR   # the moment you hear is the moment you see
+        if a is None or any(c['sound'] == words and abs(t - c['at']) < 0.06 for c in cues): continue
+        a = a / (np.sqrt((a[np.abs(a).max(1) > np.abs(a).max() * 0.1] ** 2).mean()) + 1e-9) * 0.5; hit = int(np.argmax(np.abs(a).max(1))) / SR   # the moment you hear is the moment you see
         put('foley', a, t - (hit if hit < 0.6 or 'riser' in words else 0) + (1.5 if 'riser' in words else 0), level, pan); cues.append({'at': round(t, 3), 'sound': words, 'why': why, 'pan': round(pan, 2), 'db': round(float(level), 1)})
     # ---- the place behind it
     edges = [(m['place'], when(m['at']), when(m['to'])) for m in mood]; joined = []
