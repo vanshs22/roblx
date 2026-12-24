@@ -425,14 +425,6 @@
        "name": "candle",
        "held_by": "kael"
       }
-     ],
-     "fx": [
-      {
-       "effect": "wind",
-       "on": "kael",
-       "from": "wind",
-       "to": "end"
-      }
      ]
     },
     {
@@ -460,15 +452,7 @@
        "held_by": "kael"
       }
      ],
-     "on": "tore",
-     "fx": [
-      {
-       "effect": "wind",
-       "on": "kael",
-       "from": 0,
-       "to": "end"
-      }
-     ]
+     "on": "tore"
     }
    ],
    "sound": [
@@ -504,14 +488,6 @@
        "thing": "candle",
        "name": "candle",
        "held_by": "kael"
-      }
-     ],
-     "fx": [
-      {
-       "effect": "wind",
-       "on": "kael",
-       "from": 0,
-       "to": "end"
       }
      ]
     },

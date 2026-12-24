@@ -16,7 +16,12 @@ clean = lambda w: re.sub(r"[^\w']", '', w).lower()
 def dressed(where, engine):
     """The place with the scanned things of library/dressing.json; {} when the engine's own file is used as it is."""
     own, theirs, more = LIB / 'places' / f'{where}.json', pathlib.Path(engine or '') / 'library/places' / f'{where}.json', load(LIB / 'dressing.json').get(where)
-    place = load(own) if own.exists() else load(theirs) if more and theirs.exists() else {}
+    place = load(own) if own.exists() else load(theirs) if theirs.exists() and (more or where in OLD) else {}
+    if where in OLD and place:   # the old world has no party flags, shop signs or lettering, whichever file brought them
+        if base := place.pop('base', None):
+            under = load(pathlib.Path(engine or '') / f'library/places/{base}.json')
+            place = {**under, **place, **{k: under.get(k, []) + place.get(k, []) for k in ('ground', 'backdrop', 'things', 'scatter') if k in under or k in place}}
+        place['things'] = [{k: v for k, v in x.items() if k != 'text'} for x in place.get('things', []) if x.get('thing') not in ('bunting', 'post_box', 'sign', 'balloon', 'traffic_cone') and x.get('thing') not in place.get('leave_out', [])]
     return {**place, **{k: place.get(k, []) + v for k, v in (more or {}).items()}} if place else {}
 
 def pictures(line): return line.get('pictures') or [line]

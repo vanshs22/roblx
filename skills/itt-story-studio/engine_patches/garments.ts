@@ -368,7 +368,7 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 	}),
 	// smooth woven cloth, each with its own cut, so that no two roles share a silhouette or a front
 	doublet: (g) => ({
-		length: 2.5, cuff: 'trim', roughness: 0.72, bumpScale: 0.5,
+		length: 2.5, cuff: 'rib', roughness: 0.72, bumpScale: 0.5,
 		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.1),
 		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
 		torso: (side, pen, w, h, ppu) => {
@@ -381,7 +381,7 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 		},
 	}),
 	coat: (g) => ({
-		length: 2.7, cuff: 'trim', roughness: 0.55, bumpScale: 0.5,
+		length: 2.7, cuff: 'rib', roughness: 0.55, bumpScale: 0.5,
 		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.08),
 		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
 		torso: (side, pen, w, h, ppu) => {
@@ -393,7 +393,7 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 		},
 	}),
 	robe: (g) => ({
-		length: 2.7, cuff: 'hem', roughness: 0.9, bumpScale: 0.8,
+		length: 2.7, cuff: 'rib', roughness: 0.9, bumpScale: 0.8,
 		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.18),
 		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
 		torso: (side, pen, w, h, ppu) => {
@@ -404,7 +404,7 @@ const TOPS_RAW: Record<string, (g: Trim) => Top> = {
 		},
 	}),
 	longcoat: (g) => ({
-		length: 2.8, cuff: 'trim', roughness: 0.45, bumpScale: 0.4,
+		length: 2.8, cuff: 'rib', roughness: 0.45, bumpScale: 0.4,
 		bump: (side, pen, w, h) => noiseHeight(pen, w, h, side.charCodeAt(1), 0.06),
 		sleeve: (_side, pen, w, h) => fill(pen, w, h, g.colour, 5),
 		torso: (side, pen, w, h, ppu) => {
