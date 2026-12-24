@@ -29,8 +29,9 @@ def coloured_again(film, P):
     cap = cv2.VideoCapture(str(film)); shots = []
     for f, b in zip(sorted((P / 'shots').glob('*.json')), json.load(open(P / 'storyboard.json'))):
         shot = json.load(open(f)); scene = json.load(open(P / shot['scene']))
-        cap.set(cv2.CAP_PROP_POS_MSEC, (b['start'] + b['seconds'] * 0.8) * 1000); ok, img = cap.read()
-        if ok: shots.append((b['peak'], float(cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 1].mean()), scene.get('stopped') == 0.5))   # 0.5: stopped in an earlier picture already
+        for part in (0.08, 0.5, 0.92):   # just after the cut, the middle and the end: colour creeps back at any of them
+            cap.set(cv2.CAP_PROP_POS_MSEC, (b['start'] + b['seconds'] * part) * 1000); ok, img = cap.read()
+            if ok: shots.append((round(b['start'] + b['seconds'] * part, 2), float(cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 1].mean()), scene.get('stopped') == 0.5))   # 0.5: stopped in an earlier picture already
     return flips(shots)
 
 def check(film, project=None):

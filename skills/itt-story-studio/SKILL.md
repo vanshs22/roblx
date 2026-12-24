@@ -111,3 +111,9 @@ Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreg
 
 ## Not verified
 Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.
+
+## The render loop (do not skip)
+
+1. `python3 -I tools/reshoot.py <engine> <project> <name> --hd --final` renders, checks, and takes failed pictures again with another camera (3 tries each). Read `renders/<name>-reshoot.json`.
+2. `soundtrack.py`, `finish.py --sound`, then `video_qa.py`. Any `AUDIO BLOCK` or QA fault: fix the story or the skill, and run again. Only changed pictures are rendered again.
+3. Never hand over a film with a fault left, and say what the checks cannot see: how it sounds, and whether it is any good.

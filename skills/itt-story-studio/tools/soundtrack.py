@@ -106,7 +106,7 @@ def main(engine, project, out, earshot, cache):
     for at in drops:   # the vacuum before the twist: 0.9 s with no music at all
         gain = np.interp(np.arange(n) / SR, [at - 0.9, at - 0.75, at, at + 0.3], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.3 + 0.7 * gain)[:, None]
     for m in timed:   # in stopped time the street is gone
-        if m['score'] == 'time_stop_void': bus['ambience'][int(m['at'] * SR):int(m['to'] * SR)] *= 0.05
+        if m['score'] == 'time_stop_void': bus['ambience'][int(m['at'] * SR):int(m['to'] * SR)] *= 0   # dead silence, then only the drone
     for at in [when(m['blow']) for m in mood if 'blow' in m]:   # half a second of nothing makes the hit twice as big
         gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.4, at - 0.03, at], [1, 0, 0, 1])[:, None]; bus['music'] *= gain; bus['ambience'] *= gain; bus['foley'] *= 0.25 + 0.75 * gain
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -14)
@@ -124,6 +124,11 @@ def main(engine, project, out, earshot, cache):
         if loud(bus['music'], at - 0.7, at - 0.05) > 0.2 * loud(bus['music'], 0, seconds): faults.append(f'the music does not stop before the twist at {at:.1f} s')
     for at, words in heard_words:
         if not any(c['sound'] == words and abs(c['at'] - when(at)) < 0.6 for c in cues): faults.append(f'no sound of {words!r} at {when(at):.1f} s')
+    swish = [c for c in cues if 'whoosh' in c['sound']]
+    if len(swish) > 0.2 * len(cues): faults.append(f'{len(swish)} of {len(cues)} sounds are a whoosh; 1 in 5 at most')
+    faults += [f'a whoosh in stopped time at {c["at"]:.1f} s' for c in swish for m in timed if m['score'] == 'time_stop_void' and m['at'] + 0.3 < c['at'] < m['to']]
+    ends = [t for _, t in spoke]; gaps = np.diff(ends)
+    if len(gaps) > 8 and float(np.std(gaps)) < 0.08: faults.append('the voice never pauses differently: give lines "rest" of different lengths')
     json.dump({'faults': faults, 'drops': drops, 'scores': [m['score'] for m in timed]}, open(P / 'sound/audio_qa.json', 'w'), indent=1); [print('AUDIO BLOCK ' + f) for f in faults]
     print(f"soundtrack: {seconds:.1f} s, {len(cues)} sounds from {len(need)} takes, moods {len({m['score'] for m in timed})}, words {clear:.1f} dB above the rest"); return 0
 
