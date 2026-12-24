@@ -329,7 +329,7 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "pov kael to=rook",
+     "see": "over kael to=rook",
      "who": {
       "rook": {
        "at": [
@@ -366,7 +366,7 @@
     },
     {
      "in": "lane night",
-     "see": "close kael side:-28",
+     "see": "close kael side:55",
      "who": {
       "kael": {
        "at": [
@@ -462,29 +462,43 @@
     },
     {
      "in": "lane night",
-     "see": "close clock",
-     "things": [
-      {
-       "thing": "clock",
-       "name": "clock",
-       "at": [
-        0,
-        1.5,
-        0
-       ],
-       "scale": 2.4
-      }
-     ],
+     "see": "wide clock",
      "on": "The",
      "quick": "one of three fast pictures of the frozen world",
-     "fx": [
-      {
-       "effect": "drain",
-       "from": 0,
-       "to": "end",
-       "amount": 0.7
-      }
-     ]
+     "camera": {
+      "keys": [
+       {
+        "at": 0,
+        "from": [
+         1.0,
+         1.6,
+         -5
+        ],
+        "look": [
+         0,
+         9,
+         -30
+        ],
+        "fov": 30,
+        "tilt": 0
+       },
+       {
+        "at": "end",
+        "from": [
+         0.8,
+         1.8,
+         -7
+        ],
+        "look": [
+         0,
+         9,
+         -30
+        ],
+        "fov": 25,
+        "tilt": 0
+       }
+      ]
+     }
     },
     {
      "in": "lane night",

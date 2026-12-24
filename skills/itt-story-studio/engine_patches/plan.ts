@@ -46,6 +46,7 @@ export type MovePlan = {on?: 'back' | 'waist';
 export type RidePlan = {build: string; part: string | null; seat: Vec3};
 
 export type FigurePlan = {
+	frozen?: [number, number];   // [second of the shot from which the body holds, second of the performance it holds]
 	who: string;
 	rides?: RidePlan;
 	at: Vec2;
@@ -131,6 +132,7 @@ export type ShotPlan = {
 	clock?: number;
 	scene?: string;
 	events?: {t: number; what: string}[];
+	stopped?: number;   // time stands still: crowd, birds and ropes hold
 	warp?: [number, number][];   // [second of the shot, second of the performance]: slow motion and frozen frames, while the voice goes on
 	time: string;
 	lamps?: number;

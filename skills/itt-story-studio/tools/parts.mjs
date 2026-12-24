@@ -27,7 +27,7 @@ if (process.argv[2] === '--selftest') {
 const [engine, folder, name, n, ...rest] = process.argv.slice(2);
 const root = resolve(engine), project = resolve(folder), out = (end) => join(project, 'renders', `${name}${end}`);
 const {resolveShort} = await import(pathToFileURL(join(root, 'resolve.mjs')));
-const film = resolveShort(project, {quality: rest.includes('--full') ? 'full' : 'draft'}).plan, groups = split(film.shots, Number(n));
+const film = resolveShort(project, {quality: rest.includes('--full') ? 'full' : rest.includes('--hd') ? 'hd' : 'draft'}).plan, groups = split(film.shots, Number(n));
 const key = createHash('sha1').update(JSON.stringify([film, groups, rest])).digest('hex'), keyFile = out('-key.txt');
 if (existsSync(join(project, 'renders'))) for (const f of stale(readdirSync(join(project, 'renders')), name, existsSync(keyFile) && readFileSync(keyFile, 'utf8') === key)) rmSync(join(project, 'renders', f));
 mkdirSync(join(project, 'renders'), {recursive: true}); writeFileSync(keyFile, key);

@@ -151,7 +151,10 @@ export const castActor = (plan: FigurePlan, figure: Figure, scale: number, seed:
 	return actor;
 };
 
-export const walkAt = (actor: Actor, t: number) => {
+export const stoppedTime = (actor: Actor, t: number) => (actor.plan.frozen && t >= actor.plan.frozen[0] ? actor.plan.frozen[1] : t);
+
+export const walkAt = (actor: Actor, shown: number) => {
+	const t = stoppedTime(actor, shown);
 	if (actor.carrier) return {place: actor.carrier(t).spot, phase: 0, stride: 1, speed: 0, way: null};
 	let place = new Vector3(actor.plan.at[0], actor.plan.lift, actor.plan.at[1]);
 	let [phase, stride, speed, way] = [0, 1, 0, null as number | null];
@@ -179,7 +182,8 @@ const pushAt = (actor: Actor, t: number) => {
 	return {speed: c.clone().sub(a).setY(0).length() / (2 * d), push: c.clone().add(a).addScaledVector(b, -2).dot(ahead) / (d * d)};
 };
 
-export const turnAt = (actor: Actor, t: number) => {
+export const turnAt = (actor: Actor, shown: number) => {
+	const t = stoppedTime(actor, shown);
 	let angle = actor.headings[0].angle;
 	for (const heading of actor.headings) if (t >= heading.t) angle += (heading.angle - angle) * smooth((t - heading.t) / Math.max(0.01, heading.length));
 	return angle + (actor.carrier ? actor.carrier(t).turn : 0);
@@ -646,7 +650,8 @@ const legsAside = (pose: Body, w: number) => {
 
 const STREAM = 0.34;
 
-export const poseActor = (world: World, actor: Actor, t: number) => {
+export const poseActor = (world: World, actor: Actor, shown: number) => {
+	const t = stoppedTime(actor, shown);
 	if (world.posing.has(actor)) return;
 	world.posing.add(actor);
 	posed(world, actor, t);

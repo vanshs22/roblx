@@ -187,6 +187,11 @@
   "crack": [
    "a heavy impact crack",
    -10
+  ],
+  "flame_bend": [
+   "a sharp puff of breath and a candle flame fluttering",
+   -9,
+   0.0
   ]
  },
  "cuts": {
@@ -225,24 +230,9 @@
  "_said": "A word the narrator says brings its own sound: \"regex\": [words, dB, seconds after the word]",
  "said": {
   "laugh(ed|s|ing)?": [
-   "a crowd of people laughing",
-   -12,
-   0.05
-  ],
-  "footsteps?|walked|came up": [
-   "slow footsteps echoing alone",
+   "a few people outdoors chuckling mockingly and murmuring",
    -14,
-   0.1
-  ],
-  "swung|punch(ed)?|swing(s)?": [
-   "a fast whoosh",
-   -12,
-   0.0
-  ],
-  "blew|blow(s)?": [
-   "a sharp puff of breath",
-   -9,
-   0.0
+   0.05
   ],
   "flame|fire": [
    "a flame flaring up",

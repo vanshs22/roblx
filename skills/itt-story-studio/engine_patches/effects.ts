@@ -207,9 +207,9 @@ const ribbons: Maker = ({amount, size, colour}, roll) => {
 
 // thin curved threads between the lens and the hero: depth
 const magicRibbons: Maker = ({amount, size, colour}, roll) => {
-	const each = 90;
+	const each = 420;   // close enough to read as one smooth band, not beads
 	const seeds = seedsFor(Math.max(2, Math.round(3 * amount)), roll);
-	return swarm(seeds.length * each, flat({map: softDot(), color: hot(colour ?? '#ffc85a', 2.4), blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
+	return swarm(seeds.length * each, flat({map: softDot(), color: hot(colour ?? '#ffc85a', 1.5), opacity: 0.16, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
 		const k = Math.floor(i / each);
 		const [a, b, c] = seeds[k];
 		const along = (i % each) / each;
@@ -218,7 +218,7 @@ const magicRibbons: Maker = ({amount, size, colour}, roll) => {
 		const sweep = (along - 0.5) * 2.6 + Math.sin(t * 1.3 + a * 6.283) * 0.25;
 		const at = near.addScaledVector(right, sweep * size * 0.7);
 		at.y += size * (-0.55 + 0.35 * k + 0.16 * Math.sin(sweep * 2.4 + c * 6.283 + t * 2));
-		const wide = 0.035 * size * Math.sin(Math.PI * along) * strength;
+		const wide = 0.075 * size * Math.sin(Math.PI * along) ** 1.5 * strength;
 		return {at, size: [wide, wide]};
 	});
 };
@@ -228,13 +228,13 @@ const flameBend: Maker = ({size, colour}, roll) => {
 	const seeds = seedsFor(80, roll);
 	const flame = hot(colour ?? '#ffb347', 3);
 	return together(
-		swarm(40, flat({map: softDot(), color: flame, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
-			const along = i / 40;
+		swarm(140, flat({map: softDot(), color: flame, opacity: 0.45, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
+			const along = i / 140;
 			const bend = Math.min(1, t / 0.15);
 			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
 			const at = spot.clone().lerp(camera.position, 0.08).addScaledVector(right, along * size * 0.7 * bend);
 			at.y += along * size * (0.5 * (1 - bend) + 0.08) + Math.sin(t * 30 + i) * 0.008;
-			const wide = size * 0.16 * (1 - along * 0.85) * strength;
+			const wide = size * 0.13 * (1 - along) ** 0.7 * (1 + 0.15 * Math.sin(t * 47 + i * 0.3)) * strength;
 			return {at, size: [wide, wide]};
 		}),
 		swarm(40, flat({map: softDot(), color: new Color('#e8f0ff'), opacity: 0.35}), (i, {t, spot, camera, strength}) => {
@@ -493,20 +493,24 @@ const impact: Maker = ({colour, size}, roll) => {
 const TURN = Math.PI * 2;
 
 // time stopped: motes hang exactly where they were, a cold ring round whatever is held
-const timeStop: Maker = ({amount, size, colour}, roll) => {
-	const seeds = seedsFor(Math.round(220 * amount), roll);
-	const tone = hot(colour ?? '#9fd8ff', 2.4);
+const timeStop: Maker = ({amount, size, colour, t0}, roll) => {
+	const seeds = seedsFor(Math.round(260 * amount), roll);
+	const tone = hot(colour ?? '#cfe6ff', 1.6);
 	return together(
-		swarm(seeds.length, flat({map: softDot(), color: tone, blending: AdditiveBlending}), (i, {spot, strength}) => {
+		swarm(seeds.length, flat({map: softDot(), color: tone, opacity: 0.75, blending: AdditiveBlending}), (i, {spot, strength}) => {
 			const [a, b, c, d] = seeds[i];
-			const ring = i % 3 === 0;
-			const angle = a * TURN;
-			const reach = size * (ring ? 0.8 : 0.3 + b * 2.2);
-			const at = new Vector3(spot.x + Math.cos(angle) * reach, spot.y + (ring ? Math.sin(angle * 2) * 0.05 : (c - 0.5) * size * 2.4), spot.z + Math.sin(angle) * reach);
-			const wide = (ring ? 0.09 : 0.03 + d * 0.06) * strength;
+			const reach = size * (0.3 + b * 2.4);
+			const at = new Vector3(spot.x + Math.cos(a * TURN) * reach, spot.y + (c - 0.5) * size * 2.6, spot.z + Math.sin(a * TURN) * reach);
+			const wide = (0.008 + d * d * 0.032) * strength;
 			return {at, size: [wide, wide]};
 		}),
-		lamp(colour ?? '#9fd8ff', 1.2 * size, 4, 0),
+		swarm(64, flat({map: softDot(), color: hot('#bfe0ff', 2.2), opacity: 0.6, blending: AdditiveBlending}), (i, {t, spot, strength}) => {
+			const go = t / 0.45;   // only in the picture where time stops
+			if (go > 1 || t0 <= 0) return null;
+			const reach = size * (0.2 + 3.2 * go);
+			const wide = 0.16 * (1 - go) * strength;
+			return {at: new Vector3(spot.x + Math.cos((i / 64) * TURN) * reach, spot.y, spot.z + Math.sin((i / 64) * TURN) * reach), size: [wide, wide]};
+		}),
 	);
 };
 
@@ -537,6 +541,7 @@ const FADES: Record<string, number> = {magic_ribbons: 0.25, flame_bend: 0.3, tim
 const strengthOf = (plan: EffectPlan, t: number) => {
 	const fade = FADES[plan.effect] ?? 0.01;
 	const up = plan.t0 <= 0 ? 1 : Math.min(1, Math.max(0, (t - plan.t0) / fade));
+	if (plan.effect === 'drain' || plan.effect === 'time_stop') return t <= plan.t1 + 0.05 ? up : 0;   // a state holds to the cut
 	return up * Math.min(1, Math.max(0, (plan.t1 - t) / fade));
 };
 

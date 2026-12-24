@@ -18,8 +18,25 @@ def pictures(film):
 def sound(film):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(film), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
 
+def flips(shots):
+    """[(second, saturation, stopped)] -> the seconds of stopped pictures that are nearly as colourful as the moving ones."""
+    live = [s for _, s, stopped in shots if not stopped]
+    return [t for t, s, stopped in shots if stopped and live and s > 0.7 * sum(live) / len(live)]
+
+def coloured_again(film, P):
+    if not (P / 'storyboard.json').exists(): return []
+    import cv2
+    cap = cv2.VideoCapture(str(film)); shots = []
+    for f, b in zip(sorted((P / 'shots').glob('*.json')), json.load(open(P / 'storyboard.json'))):
+        shot = json.load(open(f)); scene = json.load(open(P / shot['scene']))
+        cap.set(cv2.CAP_PROP_POS_MSEC, (b['start'] + b['seconds'] * 0.8) * 1000); ok, img = cap.read()
+        if ok: shots.append((b['peak'], float(cv2.cvtColor(img, cv2.COLOR_BGR2HSV)[..., 1].mean()), scene.get('stopped') == 0.5))   # 0.5: stopped in an earlier picture already
+    return flips(shots)
+
 def check(film, project=None):
     v, a, stamps = probe(film); num, den = map(int, v['r_frame_rate'].split('/')); fps = num / den; g = pictures(film); faults = []; bad = lambda kind, t, text: faults.append({'kind': kind, 't': round(float(t), 2), 'text': text})
+    ends = pathlib.Path(project or '.') / 'edit.json'; tail = round(json.load(open(ends)).get('black', 0) * fps) if project and ends.exists() else 0
+    if tail: g, stamps = g[:-tail], stamps[:-tail]   # the planned black at the very end is no fault
     step = np.diff(stamps)
     for i in np.flatnonzero(np.abs(step - 1 / fps) > 0.25 / fps): bad('STAMP', stamps[i], f'{step[i] * 1000:.0f} ms between two pictures, not {1000 / fps:.0f}')
     if len(g) != len(stamps): bad('MISSING', 0, f'{len(stamps)} pictures in the file, {len(g)} can be decoded')
@@ -47,8 +64,10 @@ def check(film, project=None):
         lufs, peak = float(re.search(r'I:\s+(-?[\d.]+|-inf)', said)[1]), float(re.search(r'Peak:\s+(-?[\d.]+|-inf)', said)[1]); out |= {'lufs': lufs, 'true_peak': peak}
         if not -15.5 < lufs < -12.5: bad('LOUD', 0, f'{lufs} LUFS, wanted -14')
         if peak > -0.5: bad('CLIP', 0, f'true peak {peak} dB')
-        if abs(float(a['duration']) - len(g) / fps) > 0.12: bad('SYNC', len(g) / fps, f"sound lasts {float(a['duration']):.2f} s, pictures {len(g) / fps:.2f} s")
+        if abs(float(a['duration']) - len(g) / fps - tail / fps) > 0.12: bad('SYNC', len(g) / fps, f"sound lasts {float(a['duration']):.2f} s, pictures {len(g) / fps:.2f} s")
     else: bad('MUTE', 0, 'no sound')
+    if project:
+        for t in coloured_again(film, pathlib.Path(project)): bad('COLOUR', t, 'time stands still here, but the colour is back')
     heard = pathlib.Path(project or '.') / 'sound/audio_qa.json'
     if project:
         for text in (json.load(open(heard))['faults'] if heard.exists() else ['the sound was never built: run soundtrack.py and give finish.py --sound']): bad('AUDIO', 0, text)
@@ -75,6 +94,7 @@ def selftest():
         def film(name, vf='null', src=base, af='volume=-14dB', extra=()):
             p = f'{tmp}/{name}.mp4'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', src, '-f', 'lavfi', '-i', tone, '-vf', vf, '-af', af + ',loudnorm=I=-14:TP=-1.5' if af else 'anull', *extra, '-c:v', 'libx264', '-preset', 'ultrafast', '-ar', '48000', p], check=True); return {f['kind'] for f in check(p)[1]}
         good = film('good'); assert not good, good
+        assert flips([(0, 100, False), (1, 30, True), (2, 90, True)]) == [2]
         assert 'FROZEN' in film('frozen', "loop=loop=20:size=1:start=40,setpts=N/30/TB"); assert 'STAMP' in film('gap', "select='not(between(n,40,48))'", extra=('-fps_mode', 'vfr'))
         assert 'BLACK' in film('black', "drawbox=c=black:t=fill:enable='between(n,30,33)'"); assert 'LOUD' in film('quiet', af=''), 'a quiet film must fail'
     print('selftest ok')

@@ -349,7 +349,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			actor.figure.setFace(actor.plan.faces.findLast((entry) => t >= entry.t)?.face ?? 'smile');
 		}
 		for (const rig of rigs.values()) if (rig.worn()) rig.pose(t);
-		for (const each of [...ropes, ...crowds, ...piles, ...birds]) each.pose(t);
+		for (const each of [...ropes, ...crowds, ...piles, ...birds]) each.pose(shot.stopped === undefined ? t : Math.min(t, shot.stopped));
 		for (const [name, object] of loose) {
 			const {spot, turned} = placeThing(world, name, t);
 			object.position.copy(spot);

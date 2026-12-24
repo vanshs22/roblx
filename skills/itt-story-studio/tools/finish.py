@@ -71,7 +71,7 @@ if __name__ == '__main__':
         parts.append(f'[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{tempo}[p{i}]')
     graph = ';'.join(parts) + ';' + ''.join(f'[p{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
     own = sys.argv[sys.argv.index('--sound') + 1] if '--sound' in sys.argv else None   # made for the finished film: nothing to stretch
-    sound = ['-i', own] if own else ['-filter_complex', graph]
+    sound = ['-i', own, '-af', f'atrim=0:{len(tl) / fps},apad=pad_dur={edit.get("black", 0)}'] if own else ['-filter_complex', graph]
     enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', *sound, '-map', '1:v', '-map', '2:a' if own else '[a]', '-shortest', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sys.argv[3]], stdin=subprocess.PIPE)
     cutf = [(round(t * fps), k) for t, k in edit['cuts'] if k != 'cut']; hard = {round(t * fps) for t, _ in edit['cuts']}
     pos = -1; now = nxt = None
@@ -93,4 +93,5 @@ if __name__ == '__main__':
             if k in ('dissolve', 'wipe', 'iris'): img = join(held, img, k, u) if 0 <= u < 1 and held is not None else img
             elif -1 < u < 1: img = look(img, k, u)
         enc.stdin.write(img.tobytes())
+    for _ in range(round(edit.get('black', 0) * fps)): enc.stdin.write(bytes(w * h * 3))   # the cliffhanger ends on black
     enc.stdin.close(); sys.exit(enc.wait())

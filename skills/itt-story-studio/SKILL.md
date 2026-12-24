@@ -52,9 +52,14 @@ Run in this order; never finish a film without step 5, or it keeps the engine's 
 1. **Hook and script lock.** Open close and dark on the strangest thing. No wide daylight opening.
 2. **Cast and look stills.** One world per story. Old worlds: tunics, cloaks, trousers, boots; never track pants or white sneakers. `high_street` is modern; use `market`, `lane`, `square`, `cottage`.
 3. **A close picture for every deed.** Swung, blew, froze: `fist`, `over`, `pov` or `close` on it. A long sentence about a frozen moment is three fast pictures, not one wide one. Walking round someone: `orbit arc:100`.
-4. **Render.** `gate.py <engine>/render <project> <name> --draft --final` (no watermark). Fix each BLOCK by reshooting that line.
-5. **Sound.** `soundtrack.py`, then `finish.py --sound`. Score per beat, sound on spoken verbs, silence before the twist. Line fields: `"score"`, `"tone"` (`whisper`, `tense`, `emphatic`).
+4. **Render.** `gate.py <engine>/render <project> <name> --hd --final` (no watermark). Fix each BLOCK by changing that line and rendering again (nothing reshoots by itself). A hidden face is a BLOCK in every kind of picture.
+5. **Sound.** `soundtrack.py`, then `finish.py --sound`. Score per beat, action sounds from the moves and effects, silence before the twist. Line fields: `"score"`, `"tone"` (`whisper`, `tense`, `emphatic`).
 6. **QA.** `video_qa.py` must report 0 faults. Then look at a frame sheet yourself: the checks do not see whether a deed reads.
+
+**State carries over (tell.py does it, do not restage it).** After a `time_stop`, every later picture stays grey, dusty and still, and whoever was caught mid-blow keeps that pose on that spot, until a picture says `"resume": true`. Give the stopped figure its `punch` in the picture that stops time.
+**A blow** needs both people in one picture (`fist a to=b` or `over b to=a`); shake and impact sound come from the move itself, never from the word.
+**A landmark that stands in the place** (a clock tower) is filmed with the picture's own `camera` keys. Never spawn a second small copy of it in the air.
+**Rooms at night** get low lamps by themselves. The film ends on 0.4 s of black (`"black"` in the story changes it).
 
 Effects for the look: `magic_ribbons` (in front of the hero), `flame_bend` (on the flame), `time_stop`, `crack`, `shake`. A line naming a whole town or everyone gets a crowd by itself.
 

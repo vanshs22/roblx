@@ -21,6 +21,31 @@ def dressed(where, engine):
 
 def pictures(line): return line.get('pictures') or [line]
 
+STRIKES = ('punch', 'kick', 'slap', 'headbutt', 'shove')
+
+def hold_time(scene, still):
+    """Once time stops it stays stopped, in every later picture: grey, dust, a still crowd, and the one caught mid-deed in the same pose, on the same spot.
+    Returns what is held, None while time runs. A picture with "resume" lets it run again."""
+    stop = next((e for e in scene['effects'] if e['effect'] == 'time_stop'), None)
+    if not stop and not still: return None
+    rest = [e for e in scene['effects'] if e['effect'] not in ('time_stop', 'drain')]
+    if still:
+        T, who = 0, still['who']
+        for f in scene['figures']:
+            if f['who'] == who and 'pose' in still: f.update(still['pose'], frozen=[0, 0.4])
+        scene['stopped'] = 0.5
+    else:
+        T, who = stop.get('from', 0), stop.get('on'); still = {'who': who, 'size': stop.get('size', 1.2)}
+        for f in scene['figures']:
+            m = next((m for m in f['moves'] if f['who'] == who and m['move'] in STRIKES), None)
+            if m:
+                T = max(T, 0.4); m['at'] = r2(T - 0.4); f['frozen'] = [T, T]   # 0.4 s in, the arm is fully out
+                still['pose'] = {'at': f['at'], 'facing': f['facing'], 'moves': [{'at': 0, 'move': 'stand'}, {**m, 'at': 0}]}
+        scene['stopped'] = T
+    on = who if any(f['who'] == who for f in scene['figures']) else next((f['who'] for f in scene['figures']), None)
+    scene['effects'] = rest + ([{'effect': 'time_stop', 'on': on, 'from': T, 'to': stop['to'] if stop else 60, 'size': still['size']}] if on else []) + [{'effect': 'drain', 'from': T, 'to': 60, 'amount': 0.65}]
+    return still
+
 def shots_of(L):
     """[(line, picture)] as the viewer gets them: every angle is one, with the scene it looks at. A picture without "in" goes on with the scene before it."""
     out, base = [], {}
@@ -168,6 +193,8 @@ DELIVERY = {'whisper': (0.9, -5), 'tense': (1.07, 0), 'emphatic': (0.92, 2)}
 HERO_VERBS = r'\b(swung|swings|punched|blew|threw|kicked|grabbed|drew|froze|stopped)\b'
 TIGHT = ('close', 'extreme', 'face', 'fist', 'pov', 'over', 'eye', 'down', 'hero', 'shoulder')
 
+BOTH = ('fist', 'over')
+
 def verbs(s):
     """Open on something worth seeing, and give every strong deed its own close picture."""
     out = []
@@ -176,6 +203,7 @@ def verbs(s):
         if i == 1 and not s.get('slow_open') and ps:
             if str(ps[0].get('see', '')).split(' ')[0] not in TIGHT: out.append('line 1: the film opens wide. Open close on the strangest thing (close, face, eye, over), or say why in "slow_open"')
             if str(ps[0].get('in', '')).endswith(' noon'): out.append('line 1: the film opens in flat daylight. Open at night, dusk or golden, or say why in "slow_open"')
+        if re.search(r'\b(swung|punched|hit|slapped|kicked)\b', l['say'].lower()) and not sizes & {'fist', 'over'}: out.append(f'line {i}: a blow needs both people in one picture: fist a to=b, or over b to=a')
         if said and not sizes & set(TIGHT): out.append(f'line {i}: "{said[1]}" is the deed of this sentence and no picture is close on it. Add one (close, fist, over, pov)')
     return out
 
@@ -257,7 +285,11 @@ def check(s):
             if a['see'].split()[:2] == b['see'].split()[:2]: out.append(f'line {i}: "{b["see"]}" twice in a row. Go round: over, fist, face, side')
             continue
         if 'see' in a and 'see' in b and a.get('in') == b.get('in') and aimed(a) == aimed(b) and aimed(a) in b.get('who', {}) and abs(turned(a) - turned(b)) < 25: out.append(f'line {i}: {aimed(b)} again, in the same place from the same side. Show what they talk about, another place, or side:30 further round')
-    out += [f'line {i}: nothing moves. Give somebody (or a build) something to "do" on a word' for i, p in P if not any('@' in str(o) or str(o).split()[0] in ('walk', 'run', 'float', 'fly', 'wave', 'cheer', 'laugh', 'dance', 'clap', 'beg', 'cower', 'back_off', 'sink', 'rise', 'roar') for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])) for o in w.get('do', w.get('moves', []))) and not p.get('fx') and 'action' not in p]
+    still, stopped = set(), False   # a stopped world is meant to hold
+    for _, p in P:
+        stopped = (stopped or any(e.get('effect') == 'time_stop' for e in p.get('fx', []))) and not p.get('resume')
+        if stopped: still.add(id(p))
+    out += [f'line {i}: nothing moves. Give somebody (or a build) something to "do" on a word' for i, p in P if not any('@' in str(o) or str(o).split()[0] in ('walk', 'run', 'float', 'fly', 'wave', 'cheer', 'laugh', 'dance', 'clap', 'beg', 'cower', 'back_off', 'sink', 'rise', 'roar') for w in (*p.get('who', {}).values(), *p.get('builds', []), *p.get('crowds', [])) for o in w.get('do', w.get('moves', []))) and not p.get('fx') and 'action' not in p and id(p) not in still]
     for i, l in enumerate(L, 1): out += unshown(i, l, P)
     lone = [i for i, p in P if p.get('see', '').split()[:1] and p['see'].split()[0] in ('face', 'hero', 'side', 'close', 'mid', 'full') and len(p.get('who', {})) == 1 and not (p.get('builds') or p.get('things') or p.get('crowds') or 'action' in p)]
     if s.get('form', 'mystery') != 'mystery' and len(lone) > 3: out.append(f'{len(lone)} pictures of one person alone with nothing (lines {", ".join(map(str, dict.fromkeys(lone)))}); 3 at most. Add the other person, onlookers, or the thing the sentence is about')
@@ -308,7 +340,7 @@ def main(path, engine, voices, only_check=False):
             if z - c['at'] >= 0.36 or not kept: kept.append(c)
             else: print(f'NOTE line {c["n"]}: no time left for "{c.get("see", "own camera")}"; give the line a "rest" or fewer angles')
         g['cams'] = kept
-    seen_shots, lost, wide = 0, [], []
+    seen_shots, lost, wide, still = 0, [], [], None
     for i, (g, z) in enumerate(zip(plan, [x['from'] for x in plan[1:]] + [grid(total)]), 1):
         p, a, l, n = g['p'], g['from'], g['cams'][0]['l'], g['cams'][0]['n']; slow = [[*x] for x in p.get('slow', [])]; here = [(w, r2(b - a)) for w, b in words if a - 0.1 <= b < z]; film = lambda q: when(q, here, z - a); slow = [[film(b), film(e), v] for b, e, v in slow]; do = None
         if 'action' in p:
@@ -331,11 +363,15 @@ def main(path, engine, voices, only_check=False):
             if k in p: scene[k] = p[k]
         if 'crowds' not in p and crowd_of(l['say']): scene['crowds'] = crowd_of(l['say'])
         if 'crowds' in p: scene['crowds'] = [{**c, **({'moves': [timed(m) for m in c['moves']]} if 'moves' in c else {}), **({'faces': [[at(f[0]), *f[1:]] for f in c['faces']]} if 'faces' in c else {})} for c in p['crowds']]
-        if light == 'night' and place: scene.setdefault('lamps', 1.0)   # warm street lamps against a blue night, also on the faces
+        if light == 'night' and place: scene.setdefault('lamps', 0 if where in ('cottage', 'room', 'living_room', 'bedroom') else 1.0)   # warm street lamps against a blue night, also on the faces
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
         scene['builds'] = [b for b in place.get('builds', []) if b.get('name') not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
-        if any(e['effect'] == 'time_stop' for e in scene['effects']) and not any(e['effect'] == 'drain' for e in scene['effects']):   # stopped time also loses its colour
-            scene['effects'] += [{**e, 'effect': 'drain', 'amount': 0.7} for e in scene['effects'] if e['effect'] == 'time_stop'][:1]
+        if p.get('resume'): still = None
+        still = hold_time(scene, still)
+        for f in scene['figures']:
+            for m in [m for m in f['moves'] if m['move'] in STRIKES and 'frozen' not in f]:   # a blow is felt and heard at the frame it lands
+                scene['effects'].append({'effect': 'shake', 'from': r2(m['at'] + 0.3), 'to': r2(m['at'] + 0.6), 'size': 2})
+                noises.append({'at': r2(a + m['at'] + 0.3), 'sound': 'a fast heavy punch through the air', 'db': -9})
         for e in scene['effects']:   # letters hang 1.5 m over a head by themselves: outside every near picture
             if e['effect'] == 'words' and 'on' in e: e.setdefault('rise', -0.05); e.setdefault('size', 1.8)
         scene['events'] = [{'at': S(b), 'what': 'the words: ' + w} for w, b in here if b >= 0]   # the words are what a face reacts to
@@ -364,7 +400,7 @@ def main(path, engine, voices, only_check=False):
         k = int(v['at'] * RATE); track[k:k + len(a)] += a[:len(track) - k]
     (P / 'sound/takes/raw.wav').unlink(missing_ok=True); save(track, P / 'sound/voice.wav'); keys = {clean(w): c for l in s['lines'] for w, c in l.get('key', {}).items() if all(clean(w) in map(clean, m.get('key', {})) or clean(w) not in map(clean, m['say'].split()) for m in s['lines'])}   # a word is coloured everywhere or nowhere
     dump({'voice_seconds': round(spoken_end, 3), 'words': words, 'measured': bool(voices), 'caption_words': F['caption']['words'], 'caption_size': F['caption']['size'], **({'coloured': keys} if keys else {})}, P / 'words.json')
-    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': [], 'cards': cards}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
+    for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': [], 'cards': cards, 'black': s.get('black', 0.4)}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
     shutil.copy(path, P / 'story.json')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
     if len(noises) < len(board) * 0.6: print(f'NOTE {len(noises)} sounds for {len(board)} pictures: give most pictures a "sound", such as "a thick rope snapping @snapped"')
@@ -394,7 +430,11 @@ if __name__ == '__main__':
         old = {'lines': [{'say': 'x', 'in': 'keep noon'}], 'cast': {'a': {'look': 'a'}}}
         assert era(old, {'a': {'legs': {'kind': 'track'}}}) and not era(old, {'a': {'legs': {'kind': 'trousers'}, 'feet': {'kind': 'boots'}}})
         assert crowd_of('The whole town laughed.') and not crowd_of('I ran.')
-        calm = {'lines': [{'say': 'He swung.', 'in': 'keep noon', 'see': 'full a'}]}; assert len(verbs(calm)) == 3 and not verbs({'lines': [{'say': 'He swung.', 'in': 'keep night', 'see': 'close a'}]})
+        sc = {'effects': [{'effect': 'time_stop', 'on': 'r', 'from': 1.0, 'to': 2}], 'figures': [{'who': 'r', 'at': [1, 2], 'facing': 30, 'moves': [{'at': 0.2, 'move': 'punch'}]}]}
+        held = hold_time(sc, None); assert sc['figures'][0]['frozen'] == [1.0, 1.0] and sc['figures'][0]['moves'][0]['at'] == 0.6 and sc['stopped'] == 1.0
+        nxt = {'effects': [], 'figures': [{'who': 'r', 'at': [0, 0], 'facing': 0, 'moves': []}]}; assert hold_time(nxt, held) and nxt['figures'][0]['at'] == [1, 2] and nxt['figures'][0]['frozen'] == [0, 0.4] and any(e['effect'] == 'drain' for e in nxt['effects'])
+        assert hold_time({'effects': [], 'figures': []}, None) is None
+        calm = {'lines': [{'say': 'He swung.', 'in': 'keep noon', 'see': 'full a'}]}; assert len(verbs(calm)) == 4 and len(verbs({'lines': [{'say': 'He swung.', 'in': 'keep night', 'see': 'close a'}]})) == 1 and not verbs({'lines': [{'say': 'He swung.', 'in': 'keep night', 'see': 'fist a to=b'}]})
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
