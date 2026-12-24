@@ -532,7 +532,7 @@ const ON_THE_PICTURE = ['glow_eyes', 'drain', 'shake'];
 
 export const EFFECT_NAMES = [...Object.keys(MAKERS), ...ON_THE_PICTURE];
 
-const FADES: Record<string, number> = {magic_ribbons: 0.25, flame_bend: 0.05, time_stop: 0.2, crack: 0.01, aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
+const FADES: Record<string, number> = {magic_ribbons: 0.25, flame_bend: 0.3, time_stop: 0.2, crack: 0.01, aura: 0.2, speed_lines: 0.06, rain: 0.5, snow: 0.6, fire: 0.25, smoke: 0.3, glow: 0.3, sparks: 0.2, notes: 0.2, words: 0.15, drain: 0.35, shake: 0.15, glow_eyes: 0.12};
 
 const strengthOf = (plan: EffectPlan, t: number) => {
 	const fade = FADES[plan.effect] ?? 0.01;
