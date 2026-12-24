@@ -39,8 +39,7 @@
     -6.9,
     -3.4
    ],
-   "turn": 60,
-   "text": "BAKER"
+   "turn": 60
   },
   {
    "thing": "house",
@@ -65,8 +64,7 @@
     -11.5
    ],
    "turn": -52,
-   "colour": "#f0d9a8",
-   "text": "BOOKS"
+   "colour": "#f0d9a8"
   },
   {
    "thing": "timber_house",
@@ -153,26 +151,6 @@
     1.2
    ],
    "scale": 0.9
-  },
-  {
-   "thing": "post_box",
-   "at": [
-    -3.5,
-    -6.4
-   ]
-  },
-  {
-   "thing": "bunting",
-   "at": [
-    0,
-    1.6,
-    -7
-   ],
-   "size": [
-    9,
-    3.6,
-    0
-   ]
   }
  ],
  "scatter": [

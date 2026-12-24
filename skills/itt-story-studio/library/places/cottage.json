@@ -30,7 +30,6 @@
     0.15
    ],
    "colour": "#e6d3a8",
-   "text": "plaster",
    "trim": "#7a4a28"
   },
   {
@@ -46,7 +45,6 @@
     0.15
    ],
    "colour": "#dcc697",
-   "text": "plaster",
    "trim": "#7a4a28"
   },
   {
@@ -62,7 +60,6 @@
     0.15
    ],
    "colour": "#dcc697",
-   "text": "plaster",
    "trim": "#7a4a28"
   },
   {
@@ -78,8 +75,7 @@
     -1.9,
     1.7,
     -2.98
-   ],
-   "text": "#7a5a34"
+   ]
   },
   {
    "thing": "table",

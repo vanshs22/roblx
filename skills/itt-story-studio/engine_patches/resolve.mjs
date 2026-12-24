@@ -331,7 +331,7 @@ const readMoves = (figure, context) => {
 
 const readFaces = (figure, context, words, length, since = 0) => {
 	const {time, where} = context;
-	const list = figure.faces ?? [[0, 'smile']];
+	const list = figure.faces ?? [[0, 'flat']];
 	const out = [];
 	const entries = list.map((entry, i) => {
 		const here = `${where} face ${i + 1}`;
@@ -348,7 +348,7 @@ const readFaces = (figure, context, words, length, since = 0) => {
 		const stop = Math.min(until, entry.length ? entry.t + entry.length : until);
 		const mood = entries.slice(0, i).findLast(({face}) => face !== 'talk')?.face; // the feeling stays in the eyes and brows while the mouth talks
 		out.push(...mouthsFor(words, entry.t, stop).map((step) => (mood ? {...step, face: `${step.face}~${mood}`} : step)));
-		if (stop < until - 0.01) out.push({t: stop, face: mood ?? 'smile'});
+		if (stop < until - 0.01) out.push({t: stop, face: mood ?? 'flat'});
 	});
 	return withBlinks(out, length, figure.who.length * 0.37, since);
 };
@@ -521,7 +521,7 @@ const shiftScene = (raw, by) => {
 	const first = (each) => (each.at <= 0 && !each.to && STANDS.includes(each.move) ? LONG_AGO : move(each.at));
 	return {
 		...raw,
-		figures: (raw.figures ?? []).map((figure) => ({...figure, moves: (figure.moves ?? []).map((each) => ({...each, at: first(each)})), faces: (figure.faces ?? [[0, 'smile']]).map(([at, ...rest], i) => [i === 0 && at <= 0 ? LONG_AGO : move(at), ...rest])})),
+		figures: (raw.figures ?? []).map((figure) => ({...figure, moves: (figure.moves ?? []).map((each) => ({...each, at: first(each)})), faces: (figure.faces ?? [[0, 'flat']]).map(([at, ...rest], i) => [i === 0 && at <= 0 ? LONG_AGO : move(at), ...rest])})),
 		builds: (raw.builds ?? []).map((build) => ({...build, ...(build.moves ? {moves: build.moves.map((each) => ({...each, at: move(each.at)}))} : {}), ...(build.faces ? {faces: build.faces.map(([at, ...rest]) => [move(at), ...rest])} : {})})),
 		effects: (raw.effects ?? []).map((each) => ({...each, from: move(each.from ?? 0), ...(each.to === undefined || typeof each.to !== 'number' ? {} : {to: move(each.to)})})),
 		sounds: (raw.sounds ?? []).map((each) => ({...each, at: move(each.at)})),

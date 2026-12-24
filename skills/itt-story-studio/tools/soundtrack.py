@@ -47,8 +47,6 @@ def main(engine, project, out, earshot, cache):
             want(MAP['events'][e['kind']], s['from'] + e['t'], e['pan'], e['away'], f"{e.get('who') or e.get('thing')} {e['kind']}", ground=ground, stuff=stuff)
     for t, cut in edit['cuts']:
         if cut in MAP['cuts']: want(MAP['cuts'][cut], t - 0.12, 0, 3, f'{cut} cut')
-    lonely = silent_cuts([when(t) for t, _ in edit['cuts'][1:]], [w[0] for w in wants] + [when(v['at']) for v in voices])   # a cut nobody hears feels like a mistake: a breath of movement sits on it
-    for t in lonely: wants.append((t, *MAP['cuts']['plain'], 0, 'a cut with nothing on it'))
     offsets = {s['scene']: x['starts_at'] - s['scene_from'] for x in short['shots'] for s in [json.load(open(P / x['file']))]}
     for scene, at in offsets.items():
         for f in json.load(open(P / scene)).get('effects', []):

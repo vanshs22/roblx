@@ -33,7 +33,8 @@ def hold_time(scene, still):
         T, who = 0, still['who']
         for f in scene['figures']:
             if f['who'] == who and 'pose' in still: f.update(still['pose'], frozen=[0, 0.4], still=True)
-        scene['stopped'] = 0.5
+        scene['stopped'] = still['T']
+        if still.get('crowds') and 'crowds' not in scene: scene['crowds'] = still['crowds']
     else:
         T, who = stop.get('from', 0), stop.get('on'); still = {'who': who, 'size': stop.get('size', 1.2)}
         for f in scene['figures']:
@@ -41,7 +42,7 @@ def hold_time(scene, still):
             if m:
                 T = max(T, 0.4); m['at'] = r2(T - 0.4); f['frozen'] = [T, T]; f['still'] = True   # 0.4 s in, the arm is fully out
                 still['pose'] = {'at': f['at'], 'facing': f['facing'], 'moves': [{'at': 0, 'move': 'stand'}, {**m, 'at': 0}]}
-        scene['stopped'] = T
+        scene['stopped'] = T; still['T'] = T; still['crowds'] = scene.get('crowds')
     on = who if any(f['who'] == who for f in scene['figures']) else next((f['who'] for f in scene['figures']), None)
     scene['effects'] = rest + ([{'effect': 'time_stop', 'on': on, 'from': T, 'to': stop['to'] if stop else 60, 'size': still['size']}] if on else []) + [{'effect': 'drain', 'from': T, 'to': 60, 'amount': 0.65}]
     return still
@@ -171,7 +172,7 @@ def worlds(s):
             out.append(f'line {i}: "rew" is for going back in time, and the line does not say we go back ("One hour earlier, ...")')
     return out
 
-CROWDED = r'\b(whole town|whole school|everyone|everybody|crowd)\b'
+CROWDED = r'\b(whole (town|school|street|village|square)|everyone|everybody|crowd)\b'
 FOLK = {f'folk{i}': {'skin': skin, 'hair': {'style': hair, 'colour': c}, 'top': {'kind': 'tunic', 'colour': top, 'trim': '#c9a45c'}, 'legs': {'kind': 'trousers', 'colour': '#3f3026'}, 'shoes': '#4a3220', 'soles': '#24170e'}
         for i, (skin, hair, c, top) in enumerate([('#e0ac87', 'mop', '#3b2418', '#6b4a32'), ('#8d5a3c', 'long', '#1b1620', '#2f4a3a'), ('#f0c6a0', 'mop', '#a4461f', '#5a2f3c')], 1)}
 
@@ -392,7 +393,6 @@ def main(path, engine, voices, only_check=False):
             board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', '')), **({'quick': c.get('quick') or p.get('quick')} if c.get('quick') or p.get('quick') else {})})
             mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush', STEPS[l['step']] >= 0.9)), 'score': l.get('score') or score_of(n, len(s['lines']), l, STEPS[l['step']])})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
-        if i > 1 and p['in'] != plan[i - 2]['p']['in'] and not p.get('sound') and not do: noises.append({'at': r2(a), 'sound': 'a soft fast whoosh', 'db': -21})
     track = np.zeros(int((total + 0.5) * RATE))
     import wave
     for v in takes:
@@ -403,7 +403,6 @@ def main(path, engine, voices, only_check=False):
     for f, d in (('sounds', noises), ('voices', takes), ('mood', mood), ('edit', {'cuts': cuts, 'slow': [], 'cards': cards, 'black': s.get('black', 0.4)}), ('storyboard', board), ('short', {'name': name, 'words': 'words.json', 'cast': 'cast.json', 'hold_after': r2(total - spoken_end), 'fps': 30, 'cut_lead': 0, 'music': 'tune', 'shots': shots})): dump(d, P / f'{f}.json')
     shutil.copy(path, P / 'story.json')
     for x in board: print(f"  {x['n']:2} {x['start']:5.1f}s {x['seconds']:3.1f}s  {x['in']:18} {x['see']:28} {x['say'][:60]}")
-    if len(noises) < len(board) * 0.6: print(f'NOTE {len(noises)} sounds for {len(board)} pictures: give most pictures a "sound", such as "a thick rope snapping @snapped"')
     if len(wide) > 6 and sum(wide) < 0.7 * len(wide): lost.append(f'only {sum(wide)} of {len(wide)} pictures show somebody from head to feet; seven of ten or more, or it feels zoomed in and the place is lost. Use side, side low, over with near:1.4, back, or near:1.4 on the others')
     lost += rushed(board)
     [print('BLOCK ' + x) for x in lost]

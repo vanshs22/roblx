@@ -7,42 +7,51 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync}
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const split = (shots, n) => {
-	const total = shots.at(-1).to, groups = [];
-	for (const shot of shots) {
-		const k = Math.min(n - 1, Math.floor(((shot.from + shot.to) / 2 / total) * n));
-		(groups[k] ??= []).push(shot.name);
-	}
-	return groups.filter(Boolean);
+// One shot is one cached film: its key is everything that shows in it. A change to one shot redraws that shot only.
+export const keyOf = (film, shot, engine, rest) => {
+	const {shots, frames, sheet, voice, vo, preview, captions = [], ...all} = film;
+	const own = captions.filter((c) => (c.from ?? c.t ?? 0) < shot.to && (c.to ?? 1e9) > shot.from);
+	return createHash('sha1').update(JSON.stringify([all, shot, own, engine, rest])).digest('hex').slice(0, 16);
 };
-// Files of parts to throw away before drawing: all of them when the story changed, else those of a part that was cut off.
-export const stale = (files, name, same) => files.filter((f) => { const m = f.startsWith(`${name}.p`) && f.slice(name.length).match(/^\.p(\d+)[.-]/); return m && !(same && files.includes(`${name}.p${m[1]}-checks.md`)); });
 if (process.argv[2] === '--selftest') {
-	const left = ['v1.p0-checks.md', 'v1.p0.mp4', 'v1.p1-timing.md', 'v1.mp4', 'v10.p0.mp4'];
-	if (stale(left, 'v1', true).join() !== 'v1.p1-timing.md' || stale(left, 'v1', false).length !== 3) process.exit(1);
-	const shots = [0, 1, 2, 3, 4].map((i) => ({name: `s${i}`, from: i, to: i + 1}));
-	if (split(shots, 2).flat().join() !== 's0,s1,s2,s3,s4' || split(shots, 2).length !== 2 || split(shots, 9).flat().length !== 5) process.exit(1);
+	const film = {cast: {}, shots: [], captions: [{from: 0, to: 1, text: 'a'}, {from: 1, to: 2, text: 'b'}]}, one = {name: 'x', from: 0, to: 1};
+	if (keyOf(film, one, 'e', []) === keyOf(film, {...one, to: 1.1}, 'e', [])) process.exit(1);
+	if (keyOf(film, one, 'e', []) !== keyOf({...film, captions: [film.captions[0], {from: 1, to: 2, text: 'c'}]}, one, 'e', [])) process.exit(1);
 	console.log('selftest ok'); process.exit(0);
 }
 const [engine, folder, name, n, ...rest] = process.argv.slice(2);
 const root = resolve(engine), project = resolve(folder), out = (end) => join(project, 'renders', `${name}${end}`);
 const {resolveShort} = await import(pathToFileURL(join(root, 'resolve.mjs')));
-const film = resolveShort(project, {quality: rest.includes('--full') ? 'full' : rest.includes('--hd') ? 'hd' : 'draft'}).plan, groups = split(film.shots, Number(n));
-const key = createHash('sha1').update(JSON.stringify([film, groups, rest])).digest('hex'), keyFile = out('-key.txt');
-if (existsSync(join(project, 'renders'))) for (const f of stale(readdirSync(join(project, 'renders')), name, existsSync(keyFile) && readFileSync(keyFile, 'utf8') === key)) rmSync(join(project, 'renders', f));
-mkdirSync(join(project, 'renders'), {recursive: true}); writeFileSync(keyFile, key);
-const codes = await Promise.all(groups.map((shots, i) => existsSync(out(`.p${i}-checks.md`)) ? 0 : new Promise((done) => {
-	const child = spawn('node', ['short.mjs', project, '--name', `${name}.p${i}`, '--shots', ...shots, ...rest], {cwd: root, stdio: ['ignore', 'ignore', 'pipe']});
-	let error = ''; child.stderr.on('data', (d) => { error = (error + d).slice(0, 700); });
-	child.on('exit', (code) => { if (![0, 3].includes(code)) console.error(`part ${i}: ${error}`); done(code); });
-})));
-if (codes.some((code) => ![0, 3].includes(code))) process.exit(2);
-writeFileSync(out('-parts.txt'), groups.map((_, i) => `file '${out(`.p${i}-silent.mp4`)}'`).join('\n'));
+const film = resolveShort(project, {quality: rest.includes('--full') ? 'full' : rest.includes('--hd') ? 'hd' : 'draft'}).plan;
+mkdirSync(join(project, 'renders'), {recursive: true});
+const sources = createHash('sha1');
+for (const dir of [root, join(root, 'src')]) for (const f of readdirSync(dir).sort()) if (/\.(ts|tsx|mjs)$/.test(f) && f !== 'photo-data.ts') sources.update(readFileSync(join(dir, f)));
+const built = sources.digest('hex');
+const ids = film.shots.map((shot) => `c_${keyOf(film, shot, built, rest)}`), kept = (id, end) => join(project, 'renders', `${id}${end}`);
+const todo = film.shots.map((shot, i) => [shot.name, ids[i]]).filter(([, id]) => !existsSync(kept(id, '-checks.md')));
+console.log(`parts: ${film.shots.length - todo.length} shots kept, ${todo.length} to draw`);
+let failed = false;
+const worker = async () => {
+	for (let next = todo.shift(); next; next = todo.shift()) {
+		const [shot, id] = next;
+		for (const f of readdirSync(join(project, 'renders'))) if (f.startsWith(id)) rmSync(join(project, 'renders', f));   // cut off half way
+		const code = await new Promise((done) => {
+			const child = spawn('node', ['short.mjs', project, '--name', id, '--shots', shot, ...rest], {cwd: root, stdio: ['ignore', 'ignore', 'pipe']});
+			let error = ''; child.stderr.on('data', (d) => { error = (error + d).slice(0, 700); });
+			child.on('exit', (c) => { if (![0, 3].includes(c)) console.error(`shot ${shot}: ${error}`); done(c); });
+		});
+		failed ||= ![0, 3].includes(code);
+		console.log(`parts: drew ${shot}`);
+	}
+};
+await Promise.all(Array.from({length: Number(n)}, worker));
+if (failed) process.exit(2);
+writeFileSync(out('-parts.txt'), ids.map((id) => `file '${kept(id, '-silent.mp4')}'`).join('\n'));
 const joined = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', out('-parts.txt'), '-c', 'copy', out('-silent.mp4')], {encoding: 'utf8'});
 if (joined.status) { console.error(joined.stderr); process.exit(2); }
-const plans = groups.map((_, i) => JSON.parse(readFileSync(out(`.p${i}-plan.json`))));
-const plan = {...plans[0], shots: plans[0].shots.map((shot) => plans[groups.findIndex((g) => g.includes(shot.name))].shots.find((s) => s.name === shot.name))};
+const plans = ids.map((id) => JSON.parse(readFileSync(kept(id, '-plan.json'))));
+const plan = {...film, ...plans[0], frames: film.frames, captions: film.captions, shots: film.shots.map((shot, i) => plans[i].shots.find((s) => s.name === shot.name))};
 const {mixShort} = await import(pathToFileURL(join(root, '..', 'sound', 'mix.mjs')));
 mixShort({folder: project, plan, silent: out('-silent.mp4'), out: out('.mp4'), from: 0});
-const faults = new Set(groups.flatMap((_, i) => (readFileSync(out(`.p${i}-checks.md`), 'utf8').split('Faults:')[1] ?? '').split('Measured:')[0].split('\n').filter((l) => l.startsWith('- '))));
+const faults = new Set(ids.flatMap((id) => (readFileSync(kept(id, '-checks.md'), 'utf8').split('Faults:')[1] ?? '').split('Measured:')[0].split('\n').filter((l) => l.startsWith('- '))));
 writeFileSync(out('-checks.md'), `Faults:\n${[...faults].join('\n')}\n\nMeasured:\n`);

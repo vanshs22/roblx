@@ -383,7 +383,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 			around.mirror.draw(renderer, scene, camera);
 			for (const object of around.dry) object.visible = true;
 		}
-		finish.draw(Math.round((shot.from + t) * plan.fps) * 0.37, focus, effects.drained(t), shot.from + t);
+		finish.draw(Math.round((shot.from + t) * plan.fps) * 0.37, focus, effects.drained(t), shot.from + Math.min(t, shot.stopped ?? t));   // the dust in the air holds still too
 	};
 
 	const ray = new Raycaster();

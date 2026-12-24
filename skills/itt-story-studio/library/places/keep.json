@@ -275,15 +275,6 @@
    ]
   },
   {
-   "thing": "sign",
-   "at": [
-    3.2,
-    -1.2
-   ],
-   "turn": -18,
-   "text": "KINGSDALE\n2 MILES"
-  },
-  {
    "thing": "barrel",
    "at": [
     -4.2,
@@ -390,15 +381,6 @@
    ],
    "scale": 0.8,
    "colour": "#a31d2a"
-  },
-  {
-   "thing": "bunting",
-   "at": [
-    0,
-    4,
-    -30
-   ],
-   "scale": 1.2
   }
  ],
  "scatter": [

@@ -499,7 +499,7 @@ const timeStop: Maker = ({amount, size, colour, t0}, roll) => {
 	return together(
 		swarm(seeds.length, flat({map: softDot(), color: tone, opacity: 0.75, blending: AdditiveBlending}), (i, {spot, strength}) => {
 			const [a, b, c, d] = seeds[i];
-			const reach = size * (0.3 + b * 2.4);
+			const reach = size * (0.9 + b * 2.4);   // not on the chin and eyes of whoever is filmed close
 			const at = new Vector3(spot.x + Math.cos(a * TURN) * reach, spot.y + (c - 0.5) * size * 2.6, spot.z + Math.sin(a * TURN) * reach);
 			const wide = (0.008 + d * d * 0.032) * strength;
 			return {at, size: [wide, wide]};
@@ -596,7 +596,7 @@ export const buildEffects = (plans: EffectPlan[], spotOf: (plan: EffectPlan, t: 
 		for (const {plan, effect} of made) {
 			const strength = strengthOf(plan, t);
 			effect.object.visible = strength > 0 || (t >= plan.t0 && t <= plan.t1);
-			if (effect.object.visible) effect.pose({t: t - Math.min(plan.t0, t), spot: spotOf(plan, t), camera, look, strength});
+			if (effect.object.visible) effect.pose({t: t - Math.min(plan.t0, t), spot: spotOf(plan, plan.effect === 'time_stop' ? plan.t0 : t), camera, look, strength});
 		}
 		for (const {plan, object} of eyes) object.visible = strengthOf(plan, t) > 0.5;
 	};
