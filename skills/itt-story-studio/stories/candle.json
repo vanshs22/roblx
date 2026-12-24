@@ -713,14 +713,14 @@
       {
        "effect": "magic_ribbons",
        "on": "kael",
-       "from": "sideways",
+       "from": "blew",
        "to": "end"
       }
      ]
     },
     {
      "in": "lane night",
-     "see": "face kael side:70",
+     "see": "face kael side:-20",
      "who": {
       "kael": {
        "at": [
