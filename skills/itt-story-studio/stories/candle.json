@@ -555,12 +555,12 @@
      "who": {
       "kael": {
        "at": [
-        1.2,
-        2.1
+        1.3,
+        2.35
        ],
        "turn": -30,
        "do": [
-        "walk -1.3,2.3 @walked"
+        "walk -1.3,2.55 @walked"
        ],
        "feel": [
         "smile",

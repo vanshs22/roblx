@@ -506,7 +506,7 @@ const timeStop: Maker = ({amount, size, colour, t0}, roll) => {
 		}),
 		swarm(64, flat({map: softDot(), color: hot('#bfe0ff', 2.2), opacity: 0.6, blending: AdditiveBlending}), (i, {t, spot, strength}) => {
 			const go = t / 0.45;   // only in the picture where time stops
-			if (go > 1 || t0 <= 0) return null;
+			if (go > 1 || t0 <= 0.01) return null;
 			const reach = size * (0.2 + 3.2 * go);
 			const wide = 0.16 * (1 - go) * strength;
 			return {at: new Vector3(spot.x + Math.cos((i / 64) * TURN) * reach, spot.y, spot.z + Math.sin((i / 64) * TURN) * reach), size: [wide, wide]};
@@ -540,7 +540,7 @@ const FADES: Record<string, number> = {magic_ribbons: 0.25, flame_bend: 0.3, tim
 
 const strengthOf = (plan: EffectPlan, t: number) => {
 	const fade = FADES[plan.effect] ?? 0.01;
-	const up = plan.t0 <= 0 ? 1 : Math.min(1, Math.max(0, (t - plan.t0) / fade));
+	const up = plan.t0 <= 0.01 ? 1 : Math.min(1, Math.max(0, (t - plan.t0) / fade));
 	if (plan.effect === 'drain' || plan.effect === 'time_stop') return t <= plan.t1 + 0.05 ? up : 0;   // a state holds to the cut
 	return up * Math.min(1, Math.max(0, (plan.t1 - t) / fade));
 };
