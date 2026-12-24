@@ -194,7 +194,8 @@
        ],
        "turn": 0,
        "do": [
-        "laugh @teacher"
+        "laugh @teacher",
+        "look 0,0.6,4"
        ],
        "feel": [
         "smile",
@@ -279,7 +280,7 @@
    "pictures": [
     {
      "in": "lane night",
-     "see": "low rook",
+     "see": "full rook",
      "who": {
       "rook": {
        "at": [
@@ -500,33 +501,23 @@
        ]
       }
      },
-     "crowds": [
-      {
-       "cast": [
-        "folk1",
-        "folk2",
-        "folk3"
-       ],
-       "count": 14,
-       "area": [
-        -5,
-        -9,
-        5,
-        -2.5
-       ]
-      }
-     ],
-     "on": "Rook",
-     "crowd_ok": true,
      "fx": [
       {
        "effect": "time_stop",
        "on": "rook",
        "from": 0,
        "to": "end",
-       "size": 2.2
+       "size": 1.6
+      },
+      {
+       "effect": "drain",
+       "from": 0,
+       "to": "end",
+       "amount": 0.35
       }
-     ]
+     ],
+     "on": "Rook",
+     "crowd_ok": true
     }
    ],
    "sound": [
