@@ -12,6 +12,29 @@ KINDS = {
  'tender': dict(bpm=78, minor=False, root=48, chords=[0, 5, 3, 4], theme=[2, None, 4, None, 7, None, None, 6, 5, None, 4, None, 2, None, None, None], voice='keys'),
  'curious': dict(bpm=104, minor=True, root=50, chords=[0, 0, 3, 4], theme=[0, None, 2, None, 4, None, 3, 2, None, None, 1, None, 0, None, None, None], voice='pluck'),
  'dread': dict(bpm=70, minor=True, root=43, chords=[0, 0, 5, 0], theme=[7, None, None, None, None, None, 5, None, None, None, None, None, 4, None, None, None], voice='bell')}
+# one score per kind of beat; time_stop_void is a single low breath, nothing that keeps time
+KINDS.update({
+ 'hook_tension': dict(bpm=76, minor=True, root=45, chords=[0, 0, 5, 4], theme=[7, None, None, 6, None, None, 4, None, None, None, 7, None, None, None, None, None], voice='bell'),
+ 'humiliation': dict(bpm=96, minor=True, root=48, chords=[0, 3, 0, 4], theme=[4, None, 3, None, 2, None, 1, None, 0, None, None, None, 0, None, None, None], voice='reed'),
+ 'danger_pulse': dict(bpm=132, minor=True, root=41, chords=[0, 0, 1, 0], theme=[0, None, 0, None, 1, None, 0, None, 0, None, 0, None, 3, None, 1, None], voice='pluck'),
+ 'time_stop_void': dict(bpm=40, minor=True, root=33, chords=[0, 0, 0, 0], theme=[None] * 16, voice='bell'),
+ 'horror_reveal': dict(bpm=58, minor=True, root=38, chords=[0, 1, 0, 1], theme=[8, None, None, None, None, None, None, None, 7, None, None, None, None, None, None, None], voice='bell')})
+
+def scored(moods, seconds):
+    """Each run of one score is its own piece; the runs cross-fade over 0.15 s."""
+    runs = []
+    for m in moods:
+        if runs and runs[-1][0] == m['score']: runs[-1][2] = m['to']
+        else: runs.append([m['score'], m['at'], m['to']])
+    out = np.zeros((int(SR * seconds), 2)); fade = int(SR * 0.15)
+    for i, (kind, a, b) in enumerate(runs):
+        a = 0 if i == 0 else a; b = seconds if i == len(runs) - 1 else b
+        inside = [{**m, 'at': m['at'] - a, 'to': m['to'] - a, 'part': 'rise'} for m in moods if m['at'] < b and m['to'] > a]
+        x = compose(inside, b - a + 0.6, kind)[:len(out) - int(a * SR)][:int((b - a) * SR) + fade]
+        if len(x) > 2 * fade: x[:fade] *= np.linspace(0, 1, fade)[:, None]; x[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        out[int(a * SR):int(a * SR) + len(x)] += x * (0.45 if kind == 'time_stop_void' else 1)
+    return out
+
 MAJOR, MINOR = [0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 8, 10]
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 

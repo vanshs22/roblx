@@ -6,7 +6,7 @@ import hashlib, json, pathlib, re, subprocess, sys, tempfile, wave
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from music import SR, compose
+from music import SR, compose, scored
 from play import LIB, prop_facts
 MAP = json.load(open(LIB / 'audio.json')); GENRES = json.load(open(LIB / 'genres.json')); BRIDGE = 0.45; db = lambda x: 10 ** (x / 20)
 
@@ -54,6 +54,10 @@ def main(engine, project, out, earshot, cache):
         for f in json.load(open(P / scene)).get('effects', []):
             if f['effect'] in MAP['effects']: want(MAP['effects'][f['effect']], at + f['from'], 0, 3, f['effect'])
     for q in json.load(open(P / 'sounds.json')) if (P / 'sounds.json').exists() else []: want((q['sound'], q['db'] - 3), q['at'], 0, 3, 'written in the story')
+    spoke = json.load(open(P / 'words.json'))['words']; story = json.load(open(P / 'story.json')); heard_words = []
+    for word, at in spoke:
+        for pattern, (words, level, after) in MAP['said'].items():
+            if re.fullmatch(pattern, re.sub(r"[^a-z']", '', word.lower())): want((words, level), at + after, 0, 3, f'the word "{word}"'); heard_words.append((at + after, words))
     turn = next((m['at'] for m in mood if m['part'] == 'climax'), None)
     if turn: want(MAP['reveal'], turn - 1.5, 0, 3, 'the climax is coming')
     def make(words, take):
@@ -89,9 +93,8 @@ def main(engine, project, out, earshot, cache):
         s = next((s for s in shots if s['from'] <= v['at'] + 0.2 < s['to']), shots[-1]); pan = s['people'].get(v['who'], 0) if v['who'] != 'narrator' else 0; a = a - np.convolve(a, np.ones(480) / 480, 'same'); a = np.tanh(a / (np.sqrt((a ** 2).mean()) + 1e-9) * 0.11 * 1.6) / 1.6
         put('voice', np.repeat(a[:, None], 2, 1), when(v['at']), v.get('gain', 0), pan * 0.35)
     # ---- music
-    kind = GENRES.get(story.get('genre', 'drama').split('+')[0], {}).get('music', 'tender'); kind = story.get('music', kind); own = next(iter(sorted((LIB / 'audio').glob(f'music_{kind}.[!j]*'))), None) if (LIB / 'audio').exists() else None
-    if own: x = read(own); x = np.tile(x, (n // len(x) + 1, 1))[:n]; x *= np.interp(np.arange(n) / SR, [when(m['at']) for m in mood], [0.45 + 0.55 * m['tension'] for m in mood])[:, None]; x[-SR // 2:] *= np.linspace(1, 0, SR // 2)[:, None]
-    else: x = compose([{**m, 'at': when(m['at']), 'to': when(m['to'])} for m in mood], seconds, kind)
+    timed = [{**m, 'at': when(m['at']), 'to': when(m['to']), 'score': m.get('score', 'wonder')} for m in mood]
+    x = scored(timed, seconds)
     # ---- a room answers, a field does not
     wet = np.zeros(n); inside = [(when(m['at']), when(m['to']), MAP['rooms'].get(m['place'], 0)) for m in mood]
     for a, b, size in inside: wet[int(a * SR):int(b * SR)] = size
@@ -101,11 +104,14 @@ def main(engine, project, out, earshot, cache):
     m = min(n, len(x)); bus['music'][:m] = x[:m] / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-26)
     late = int(0.017 * SR); m1 = bus['music'].mean(1); side = np.concatenate([np.zeros(late), m1[:-late]]); low = np.convolve(side, np.ones(110) / 110, 'same'); side = (side - low) * 0.9   # width for the music above 400 Hz only; it cancels out on a mono phone
     bus['music'] = bus['music'] + np.stack([side, -side], 1)
-    for at in [when(m['at']) for m in mood if m.get('hush')]:   # the breath before the secret
-        gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.25, at + 0.55, at + 1.5], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.4 + 0.6 * gain)[:, None]
+    drops = [b['at'] for a, b in zip(timed, timed[1:]) if b['score'] != a['score'] and b['score'] in ('time_stop_void', 'horror_reveal')]
+    for at in drops:   # the vacuum before the twist: 0.9 s with no music at all
+        gain = np.interp(np.arange(n) / SR, [at - 0.9, at - 0.75, at, at + 0.3], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.3 + 0.7 * gain)[:, None]
+    for m in timed:   # in stopped time the street is gone
+        if m['score'] == 'time_stop_void': bus['ambience'][int(m['at'] * SR):int(m['to'] * SR)] *= 0.05
     for at in [when(m['blow']) for m in mood if 'blow' in m]:   # half a second of nothing makes the hit twice as big
         gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.4, at - 0.03, at], [1, 0, 0, 1])[:, None]; bus['music'] *= gain; bus['ambience'] *= gain; bus['foley'] *= 0.25 + 0.75 * gain
-    v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -9)
+    v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -14)
     tmp = pathlib.Path(tempfile.mkdtemp()) / 'mix.raw'; mix.astype(np.float32).tofile(tmp); src = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(tmp)]
     said = subprocess.run(['ffmpeg', '-hide_banner', *src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(said[said.rindex('{'):])
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *src, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true,aresample=192000,alimiter=limit=0.68:attack=2:release=60:level=false", '-ar', str(SR), '-c:a', 'pcm_s16le', str(out)], check=True)
@@ -113,7 +119,15 @@ def main(engine, project, out, earshot, cache):
     said = v[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; rest = (mix - v)[np.abs(smooth_env(v, 0.01, 0.1)) > 0.02]; clear = 20 * np.log10((np.sqrt((said ** 2).mean()) + 1e-9) / (np.sqrt((rest ** 2).mean()) + 1e-9)) if len(said) else 99
     credits = ['# Sound credits', '', '- Sound effects and ambience: rendered by Earshot (MIT, https://github.com/Leonxlnx/earshot); its sounds are free to use.', '- Voices: Kokoro text to speech (Apache-2.0).', f'- Music: {"see below" if own else "composed for this film by tools/music.py"}.'] + [f"- {json.load(open(j))['attribution']}" for j in sorted((LIB / 'audio').glob('*.json')) if any(j.stem == f'ambience_{p}' for p in beds) or own and j.stem == own.stem]
     (P / 'CREDITS.md').write_text('\n'.join(credits) + '\n')
-    print(f"soundtrack: {seconds:.1f} s, {len(cues)} sounds from {len(need)} takes, music {own.name if own else kind}, words {clear:.1f} dB above the rest"); return 0
+    loud = lambda x, a, b: float(np.sqrt((x[int(max(0, a) * SR):int(b * SR)] ** 2).mean() + 1e-12)); faults = []
+    if len({m['score'] for m in timed}) < 3: faults.append('the music has fewer than 3 moods')
+    if not drops: faults.append('no music drop before a twist')
+    for at in drops:
+        if loud(bus['music'], at - 0.7, at - 0.05) > 0.2 * loud(bus['music'], 0, seconds): faults.append(f'the music does not stop before the twist at {at:.1f} s')
+    for at, words in heard_words:
+        if not any(c['sound'] == words and abs(c['at'] - when(at)) < 0.6 for c in cues): faults.append(f'no sound of {words!r} at {when(at):.1f} s')
+    json.dump({'faults': faults, 'drops': drops, 'scores': [m['score'] for m in timed]}, open(P / 'sound/audio_qa.json', 'w'), indent=1); [print('AUDIO BLOCK ' + f) for f in faults]
+    print(f"soundtrack: {seconds:.1f} s, {len(cues)} sounds from {len(need)} takes, moods {len({m['score'] for m in timed})}, words {clear:.1f} dB above the rest"); return 0
 
 if __name__ == '__main__':
     a = sys.argv[1:]

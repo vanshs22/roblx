@@ -49,6 +49,9 @@ def check(film, project=None):
         if peak > -0.5: bad('CLIP', 0, f'true peak {peak} dB')
         if abs(float(a['duration']) - len(g) / fps) > 0.12: bad('SYNC', len(g) / fps, f"sound lasts {float(a['duration']):.2f} s, pictures {len(g) / fps:.2f} s")
     else: bad('MUTE', 0, 'no sound')
+    heard = pathlib.Path(project or '.') / 'sound/audio_qa.json'
+    if project:
+        for text in (json.load(open(heard))['faults'] if heard.exists() else ['the sound was never built: run soundtrack.py and give finish.py --sound']): bad('AUDIO', 0, text)
     if project and a:
         P = pathlib.Path(project); when = stretched(edit['slow']); planned = [when(t) for t, k in edit['cuts'] if k == 'cut' and t > 0]
         for t in planned:

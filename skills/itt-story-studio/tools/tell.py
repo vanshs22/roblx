@@ -131,6 +131,17 @@ def worlds(s):
             out.append(f'line {i}: "rew" is for going back in time, and the line does not say we go back ("One hour earlier, ...")')
     return out
 
+def score_of(n, last, l, tension):
+    """Which music a sentence wants; "score" on the line overrides."""
+    if n == last: return 'horror_reveal'
+    if any(e.get('effect') == 'time_stop' for p in pictures(l) for e in p.get('fx', [])): return 'time_stop_void'
+    if n == 1: return 'hook_tension'
+    if l['step'] == 'laugh': return 'humiliation'
+    return 'danger_pulse' if tension >= 0.75 else 'wonder'
+
+# how a line is told: (pace, gain dB)
+DELIVERY = {'whisper': (0.9, -5), 'tense': (1.07, 0), 'emphatic': (0.92, 2)}
+
 def jumps(L):
     """The hour changes and nothing says why: "later": "why" on the line that changes it."""
     out, before = [], None
@@ -143,7 +154,7 @@ def jumps(L):
     return out
 
 # how a line is said: (speed, pitch, loudness in dB). "tone" on the line; a pause before it is "pause"
-TONES = {'plain': (1, 1, 0), 'whisper': (0.9, 0.98, -5), 'shout': (1.08, 1.07, 3), 'cold': (0.9, 0.93, 0), 'scared': (1.1, 1.06, -1), 'soft': (0.92, 1.0, -2)}
+TONES = {'plain': (1, 1, 0), 'whisper': (0.9, 0.98, -5), 'shout': (1.08, 1.07, 3), 'cold': (0.9, 0.93, 0), 'scared': (1.1, 1.06, -1), 'soft': (0.92, 1.0, -2), 'tense': (1.07, 1.02, 0), 'emphatic': (0.9, 0.98, 2)}
 
 aimed = lambda p: (p.get('see', '').split() + ['', ''])[1]
 
@@ -305,7 +316,7 @@ def main(path, engine, voices, only_check=False):
             bend = warp(slow, b - a, e - a); dump({'scene': f'scenes/{i:02d}.json', 'scene_from': b0, **({'warp': bend} if bend else {}), **cap, 'camera': cam}, P / f'shots/{nn}.json'); shots.append({'name': nn, 'file': f'shots/{nn}.json', 'starts_at': round(b, 4)}); cuts.append([round(b, 4), c.get('cut', 'cut')])
             if 'card' in c: cards.append([round(b, 4), round(e, 4), c['card']])
             board.append({'n': seen_shots, 'beat': n, 'start': r2(b), 'seconds': r2(e - b), 'peak': r2(b + (e - b) * 0.6), 'say': l['say'], 'in': p['in'], 'see': see or 'own camera', 'why': c.get('why', p.get('why', '')), **({'quick': c.get('quick') or p.get('quick')} if c.get('quick') or p.get('quick') else {})})
-            mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush', STEPS[l['step']] >= 0.9))})
+            mood.append({'at': r2(b), 'to': r2(e), 'part': 'payoff' if l['step'] == 'last' else 'climax' if STEPS[l['step']] >= 0.9 else l['step'], **({'hit': r2(a + do['hit'])} if do else {}), **({'blow': r2(a + do['hit'])} if do and b <= a + do['hit'] < e and any(f['effect'] == 'impact' and f['size'] >= 1.3 for f in do['fx']) else {}), 'beat': n, 'tension': STEPS[l['step']], 'place': where, 'time': light, 'genre': s.get('genre', 'drama'), 'hush': bool(l.get('hush', STEPS[l['step']] >= 0.9)), 'score': l.get('score') or score_of(n, len(s['lines']), l, STEPS[l['step']])})
         for q in p.get('sound', []): m = re.fullmatch(r'(.*?)(?:\s*@(\S+))?(?:\s+(-?\d+)db)?', q.strip()); noises.append({'at': r2(a + film(m[2] or 0.02)), 'sound': m[1], 'db': int(m[3] or -15)})
         if i > 1 and p['in'] != plan[i - 2]['p']['in'] and not p.get('sound') and not do: noises.append({'at': r2(a), 'sound': 'a soft fast whoosh', 'db': -21})
     track = np.zeros(int((total + 0.5) * RATE))
@@ -340,6 +351,7 @@ if __name__ == '__main__':
         play = {**good, 'lines': [{**l, 'in': 'lane noon', 'quote': 'dad', 'say': f'"{l["say"]}"'.replace('""', '"')} for l in good['lines']]}; assert any('settings' in b for b in check(play)) and any('told, not played' in b for b in check(play))
         hid = {**good, 'lines': [*good['lines'][:4], {'step': 'wrong', 'say': good['lines'][4]['say'], 'in': 'porch noon', 'see': 'full dad push_in', 'who': {'dad': {'at': [0, 1], 'turn': 150, 'do': ['wave']}}, 'things': [{'thing': 'balloon', 'at': [0.2, 2]}]}, *good['lines'][5:]]}; assert len([b for b in check(hid) if 'time jumps' not in b]) == 2, check(hid)
         assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
+        assert score_of(9, 9, {}, 1) == 'horror_reveal' and score_of(1, 9, {'say': 'x', 'in': 'gym noon'}, 0.2) == 'hook_tension'
         two = {'lines': [{'say': 'I ran.', 'in': 'keep noon'}, {'say': 'I hid.', 'in': 'gym noon', 'cut': 'rew'}]}; assert len(worlds(two)) == 2 and not worlds({'lines': [{'say': 'One hour earlier, I hid.', 'in': 'gym noon', 'cut': 'rew'}]})
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))

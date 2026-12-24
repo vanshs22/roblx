@@ -179,6 +179,14 @@
   "rain": [
    "rain falling",
    -28
+  ],
+  "time_stop": [
+   "a deep sub bass boom, time slowing down",
+   -12
+  ],
+  "crack": [
+   "a heavy impact crack",
+   -10
   ]
  },
  "cuts": {
@@ -213,5 +221,53 @@
  "reveal": [
   "a tension riser",
   -23
- ]
+ ],
+ "_said": "A word the narrator says brings its own sound: \"regex\": [words, dB, seconds after the word]",
+ "said": {
+  "laugh(ed|s|ing)?": [
+   "a crowd of people laughing",
+   -12,
+   0.05
+  ],
+  "footsteps?|walked|came up": [
+   "slow footsteps echoing alone",
+   -14,
+   0.1
+  ],
+  "swung|punch(ed)?|swing(s)?": [
+   "a fast whoosh",
+   -12,
+   0.0
+  ],
+  "blew|blow(s)?": [
+   "a sharp puff of breath",
+   -9,
+   0.0
+  ],
+  "flame|fire": [
+   "a flame flaring up",
+   -18,
+   0.0
+  ],
+  "stopped|froze|frozen": [
+   "a deep sub bass boom, time slowing down",
+   -7,
+   0.0
+  ],
+  "clock": [
+   "a clock ticking slower and slower",
+   -14,
+   0.0
+  ],
+  "moved": [
+   "a sharp horror string sting",
+   -10,
+   0.1
+  ],
+  "broke|cracked|smashed|landed": [
+   "a heavy impact crack",
+   -8,
+   0.0
+  ]
+ }
 }
