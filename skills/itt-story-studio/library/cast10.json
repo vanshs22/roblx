@@ -15,18 +15,22 @@
     "trim": "#c9a45c"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#1b1a22",
-    "trim": "#c9a45c"
+    "kind": "trousers",
+    "colour": "#1b1a22"
    },
-   "shoes": "#17141a",
    "eyes": "sharp",
    "extras": [
     {
      "kind": "drape",
      "colour": "#2b3325"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "mira": {
@@ -44,11 +48,9 @@
     "trim": "#e6c27a"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#3a2230",
-    "trim": "#e6c27a"
+    "kind": "trousers",
+    "colour": "#3a2230"
    },
-   "shoes": "#17141a",
    "eyes": "big",
    "extras": [
     {
@@ -58,7 +60,13 @@
     {
      "kind": "brooch"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "rook": {
@@ -76,11 +84,9 @@
     "trim": "#d8d8e0"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#23252c",
-    "trim": "#d8d8e0"
+    "kind": "trousers",
+    "colour": "#23252c"
    },
-   "shoes": "#17141a",
    "eyes": "sharp",
    "extras": [
     {
@@ -90,7 +96,13 @@
     {
      "kind": "chain"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "oren": {
@@ -108,11 +120,9 @@
     "trim": "#c9a45c"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#3f3026",
-    "trim": "#c9a45c"
+    "kind": "trousers",
+    "colour": "#3f3026"
    },
-   "shoes": "#17141a",
    "eyes": "small",
    "extras": [
     {
@@ -127,7 +137,13 @@
      "kind": "cloak",
      "colour": "#4c3b2a"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "sable": {
@@ -145,11 +161,9 @@
     "trim": "#b48ce0"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#17151d",
-    "trim": "#b48ce0"
+    "kind": "trousers",
+    "colour": "#17151d"
    },
-   "shoes": "#17141a",
    "eyes": "bold",
    "extras": [
     {
@@ -160,7 +174,13 @@
      "kind": "brooch",
      "colour": "#cfd2dc"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "pip": {
@@ -178,11 +198,9 @@
     "trim": "#fff1c8"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#5a4632",
-    "trim": "#fff1c8"
+    "kind": "trousers",
+    "colour": "#5a4632"
    },
-   "shoes": "#17141a",
    "eyes": "big",
    "extras": [
     {
@@ -190,7 +208,13 @@
      "colour": "#d9c9a0"
     }
    ],
-   "height": 0.78
+   "height": 0.78,
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "brisa": {
@@ -208,18 +232,22 @@
     "trim": "#e0c890"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#102c31",
-    "trim": "#e0c890"
+    "kind": "trousers",
+    "colour": "#102c31"
    },
-   "shoes": "#17141a",
    "eyes": "round",
    "extras": [
     {
      "kind": "drape",
      "colour": "#1f6a6c"
     }
-   ]
+   ],
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "bront": {
@@ -237,11 +265,9 @@
     "trim": "#d9b377"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#3d2c1f",
-    "trim": "#d9b377"
+    "kind": "trousers",
+    "colour": "#3d2c1f"
    },
-   "shoes": "#17141a",
    "eyes": "small",
    "extras": [
     {
@@ -252,7 +278,13 @@
      "kind": "rope"
     }
    ],
-   "height": 1.18
+   "height": 1.18,
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "nyx": {
@@ -270,11 +302,9 @@
     "trim": "#7ff0e6"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#2a2733",
-    "trim": "#7ff0e6"
+    "kind": "trousers",
+    "colour": "#2a2733"
    },
-   "shoes": "#17141a",
    "eyes": "wide",
    "extras": [
     {
@@ -282,7 +312,13 @@
      "colour": "#d8402f"
     }
    ],
-   "height": 0.92
+   "height": 0.92,
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  },
  "vesper": {
@@ -300,11 +336,9 @@
     "trim": "#8d8d9c"
    },
    "legs": {
-    "kind": "track",
-    "colour": "#0d0d11",
-    "trim": "#8d8d9c"
+    "kind": "trousers",
+    "colour": "#0d0d11"
    },
-   "shoes": "#17141a",
    "eyes": "sharp",
    "extras": [
     {
@@ -316,7 +350,13 @@
      "colour": "#8fb8d8"
     }
    ],
-   "height": 1.08
+   "height": 1.08,
+   "feet": {
+    "kind": "boots",
+    "colour": "#3a2618",
+    "trim": "#8a6a34",
+    "size": 1.08
+   }
   }
  }
 }

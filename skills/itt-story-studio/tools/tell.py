@@ -119,7 +119,20 @@ def unshown(i, l, P):
     return out
 
 OLD = ('castle_gate', 'keep', 'broken_hall', 'throne_room', 'market', 'square', 'cottage', 'high_street')
-NEW = ('gym', 'school_front', 'school_hall')
+NEW = ('gym', 'school_front', 'school_hall', 'high_street')
+MODERN = {'track', 'jeans', 'hoodie', 'tee', 'jacket', 'jersey', 'sneakers'}
+
+def era(s, looks):
+    """In an old-world story nobody wears today's clothes or white sneakers."""
+    places = {p['in'].split()[0] for l in s['lines'] for p in pictures(l) if isinstance(p.get('in'), str)}
+    if not places & set(OLD) or s.get('mixed_worlds'): return []
+    out = []
+    for w, c in s.get('cast', {}).items():
+        worn = {**looks.get(c.get('look'), {}), **c.get('change', {})}
+        kinds = {v.get('kind') for k, v in worn.items() if k in ('top', 'legs', 'feet') and isinstance(v, dict)}
+        if kinds & MODERN: out.append(f'{w}: {", ".join(sorted(kinds & MODERN))} is modern clothing in an old-world story')
+        elif not worn.get('feet'): out.append(f'{w}: bare default shoes are white sneakers; give "feet": {{"kind": "boots"}} in "change"')
+    return out
 def worlds(s):
     """One story, one world; and the tape only runs back when the story goes back."""
     places = {p['in'].split()[0] for l in s['lines'] for p in pictures(l) if isinstance(p.get('in'), str)}
@@ -235,7 +248,7 @@ def check(s):
     return out
 
 def main(path, engine, voices, only_check=False):
-    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s); [print('BLOCK ' + b) for b in bad]
+    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s) + era(s, looks); [print('BLOCK ' + b) for b in bad]
     if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; size_of = lambda w: {**looks.get(s['cast'][w].get('look'), {}), **s['cast'][w].get('change', {})}.get('height', 1)
     name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
@@ -353,6 +366,8 @@ if __name__ == '__main__':
         assert feelings(['sad', 'talk~annoyed @1 for 0.5'], lambda q: float(q)) == [[0.0, 'sad'], [0.98, 'annoyed'], [1.0, 'talk', 0.5]]
         assert score_of(9, 9, {}, 1) == 'horror_reveal' and score_of(1, 9, {'say': 'x', 'in': 'gym noon'}, 0.2) == 'hook_tension'
         two = {'lines': [{'say': 'I ran.', 'in': 'keep noon'}, {'say': 'I hid.', 'in': 'gym noon', 'cut': 'rew'}]}; assert len(worlds(two)) == 2 and not worlds({'lines': [{'say': 'One hour earlier, I hid.', 'in': 'gym noon', 'cut': 'rew'}]})
+        old = {'lines': [{'say': 'x', 'in': 'keep noon'}], 'cast': {'a': {'look': 'a'}}}
+        assert era(old, {'a': {'legs': {'kind': 'track'}}}) and not era(old, {'a': {'legs': {'kind': 'trousers'}, 'feet': {'kind': 'boots'}}})
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
