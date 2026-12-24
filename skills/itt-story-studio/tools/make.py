@@ -70,7 +70,7 @@ def main():
     film = out / f'{n}.{o.name}.mp4'
     run('motion (a figure that stands still, walks through, faces away or leaves the picture stops the film)', 'node', T / 'motion.mjs', E, P, '--block', stop=(1, 2, 3))
     if o.hd and not watched(E / f'{n}.watch.json', o.story): say('HD waits for the blind watcher: draft first, then tools/watch.py on the draft until every sentence is understood'); return 3
-    run('render', py, '-I', T / 'gate.py', E / 'render', P, o.name, '--full' if o.hd else '--draft', *(['--final'] if o.hd else []), stop=(2,))
+    run('render', py, '-I', T / 'gate.py', E / 'render', P, o.name, '--full' if o.hd else '--draft', '--final', stop=(2,))
     run('sound', py, T / 'soundtrack.py', E, P, out / f'{n}.wav', '--earshot', o.earshot, '--cache', out / 'takes'); run('edit', py, '-I', T / 'finish.py', P, o.name, film, '--sound', out / f'{n}.wav')
     bad = run('quality', py, T / 'video_qa.py', film, P, stop=()); run('next to real videos', py, T / 'compare.py', film, '--form', json.loads(pathlib.Path(o.story).read_text()).get('form', 'mystery'), stop=())
     sheet = out / f'{n}.{o.name}.jpg'; subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', str(film), '-vf', 'fps=2,scale=180:-1,tile=13x5', '-frames:v', '1', str(sheet)]); say(f'FILM {film}\nLOOK at {sheet}: two pictures of every second. Then show the user the film'); return 1 if bad else 0

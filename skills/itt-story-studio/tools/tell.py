@@ -92,8 +92,9 @@ def looked_at(see, place, people, at, builds=(), things=(), held=()):
     if held and person and size in ('mid', 'full'): f0 = f1 = 'wide'   # what is held up stands above the head: without room the face slides under the caption
     side = num.get('side', 0); turn = people[about].get('turn', 0) if person else 0
     seen = [x for x in people if x != about] if person and size in ('wide', 'full') else []; seen += [x for x in things if person and size in ('wide', 'full', 'mid') and any(isinstance(o, str) and re.search(rf'\b(look|point|give|grab) {re.escape(x)}\b', o) for o in people[about].get('do', []))]; seen += [x for x in held if person and size in ('wide', 'full', 'mid') and x not in seen]   # what they look at or hold stays in the picture
+    swing = num.get('arc', 28) / 2
     key = lambda f, s: {'on': about, 'framing': f, 'yaw': r2(turn * 0.35 + s), **({'rise': rise} if rise is not None else {}), **({'include': seen} if seen else {})}
-    return {'keys': [{'at': 0, **key(f0, side - (5 if move in ('static', 'push_in', 'pull_out') else 14))}, {'at': 'end', **key(f1, side + (-2 if move in ('static', 'push_in', 'pull_out') else 14))}]}
+    return {'keys': [{'at': 0, **key(f0, side - (5 if move in ('static', 'push_in', 'pull_out') else swing))}, {'at': 'end', **key(f1, side + (-2 if move in ('static', 'push_in', 'pull_out') else swing))}]}
 
 SAID = load(LIB / 'said.json')
 def unshown(i, l, P):
@@ -118,7 +119,7 @@ def unshown(i, l, P):
         if m and m[1] not in skip and not seen & set(signs): out.append(f'line {i}: "{m[1]}" is said and nothing shows it. A stranger needs a sign: {", ".join(signs[:5])}')
     return out
 
-OLD = ('castle_gate', 'keep', 'broken_hall', 'throne_room', 'market', 'square', 'cottage', 'high_street')
+OLD = ('castle_gate', 'keep', 'broken_hall', 'throne_room', 'market', 'square', 'cottage', 'lane')
 NEW = ('gym', 'school_front', 'school_hall', 'high_street')
 MODERN = {'track', 'jeans', 'hoodie', 'tee', 'jacket', 'jersey', 'sneakers'}
 
@@ -162,6 +163,20 @@ def score_of(n, last, l, tension):
 
 # how a line is told: (pace, gain dB)
 DELIVERY = {'whisper': (0.9, -5), 'tense': (1.07, 0), 'emphatic': (0.92, 2)}
+
+HERO_VERBS = r'\b(swung|swings|punched|blew|threw|kicked|grabbed|drew|froze|stopped)\b'
+TIGHT = ('close', 'extreme', 'face', 'fist', 'pov', 'over', 'eye', 'down', 'hero', 'shoulder')
+
+def verbs(s):
+    """Open on something worth seeing, and give every strong deed its own close picture."""
+    out = []
+    for i, l in enumerate(s['lines'], 1):
+        ps = pictures(l); sizes = {str(p.get('see', '')).split(' ')[0] for p in ps}; said = re.search(HERO_VERBS, l['say'].lower())
+        if i == 1 and not s.get('slow_open') and ps:
+            if str(ps[0].get('see', '')).split(' ')[0] not in TIGHT: out.append('line 1: the film opens wide. Open close on the strangest thing (close, face, eye, over), or say why in "slow_open"')
+            if str(ps[0].get('in', '')).endswith(' noon'): out.append('line 1: the film opens in flat daylight. Open at night, dusk or golden, or say why in "slow_open"')
+        if said and not sizes & set(TIGHT): out.append(f'line {i}: "{said[1]}" is the deed of this sentence and no picture is close on it. Add one (close, fist, over, pov)')
+    return out
 
 def jumps(L):
     """The hour changes and nothing says why: "later": "why" on the line that changes it."""
@@ -256,7 +271,7 @@ def check(s):
     return out
 
 def main(path, engine, voices, only_check=False):
-    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s) + era(s, looks); [print('BLOCK ' + b) for b in bad]
+    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s) + era(s, looks) + verbs(s); [print('BLOCK ' + b) for b in bad]
     if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; size_of = lambda w: {**looks.get(s['cast'][w].get('look'), {}), **s['cast'][w].get('change', {})}.get('height', 1)
     name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
@@ -378,6 +393,7 @@ if __name__ == '__main__':
         old = {'lines': [{'say': 'x', 'in': 'keep noon'}], 'cast': {'a': {'look': 'a'}}}
         assert era(old, {'a': {'legs': {'kind': 'track'}}}) and not era(old, {'a': {'legs': {'kind': 'trousers'}, 'feet': {'kind': 'boots'}}})
         assert crowd_of('The whole town laughed.') and not crowd_of('I ran.')
+        calm = {'lines': [{'say': 'He swung.', 'in': 'keep noon', 'see': 'full a'}]}; assert len(verbs(calm)) == 3 and not verbs({'lines': [{'say': 'He swung.', 'in': 'keep night', 'see': 'close a'}]})
         said = {'step': 'insult', 'say': 'Bruno grabbed my lunch box.', 'in': 'schoolyard noon', 'who': {'bruno': {'do': ['laugh @box']}}, 'see': 'mid bruno'}; assert len(unshown(1, said, [(1, said)])) == 2 and unshown(1, said, [(1, {**said, 'action': {'play': 'snatch', 'a': 'bruno', 'b': 'kai', 'thing': 'lunchbox'}})]) == [] and len(unshown(1, {**said, 'unseen': ['grabbed']}, [(1, said)])) == 1
         for ex in ('slow',): assert check(load(LIB.parent / f'stories/{ex}.json')) == [], check(load(LIB.parent / f'stories/{ex}.json'))
         assert unsaid(1, {'say': "It's my dad.", 'angles': [{'on': 'there'}, {'on': "it's+0.2"}], 'who': {'a': {'do': ['wave @dad', 'jump @boo']}}}) == [f'line 1: something waits for the word "{w}", but the line does not say it' for w in ('boo', 'there')]
