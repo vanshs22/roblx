@@ -251,7 +251,7 @@
     },
     {
      "in": "square night",
-     "see": "face rook side:-20",
+     "see": "face rook side:35",
      "who": {
       "rook": {
        "at": [
@@ -583,7 +583,7 @@
        ],
        "turn": 10,
        "do": [
-        "point camera @Give"
+        "nod @Give"
        ],
        "feel": [
         "angry"
