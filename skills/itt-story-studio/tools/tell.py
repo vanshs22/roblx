@@ -26,6 +26,24 @@ def dressed(where, engine):
 
 def pictures(line): return line.get('pictures') or [line]
 
+def block(s, places):
+    """Whoever has no "at" gets one: inside the place's "stand" box, apart from the others, turned to them; and the same spot again the next time we are there."""
+    seen = {}
+    for p in (p for l in s['lines'] for p in pictures(l) if 'in' in p):
+        where, people = p['in'].split()[0], p.get('who', {})
+        x0, x1, z0, z1 = places.get(where, {}).get('stand', [-2, 2, -1.5, 2])
+        x, z = (x0 + x1) / 2, min(max(0.4, z0), z1); taken = [q['at'] for q in people.values() if 'at' in q]
+        free = [w for w, q in people.items() if 'at' not in q]
+        for w in free:
+            spots = ([[x, z]] if len(people) == 1 else []) + [[x + dx, z + dz] for dz in (0, -0.9, 0.9, -1.8) for dx in (-0.7, 0.7, -1.6, 1.6)]
+            spots = ([seen[where, w]] if (where, w) in seen else []) + [[min(max(a, x0), x1), min(max(b, z0), z1)] for a, b in spots]
+            people[w]['at'] = next(([round(a, 2), round(b, 2)] for a, b in spots if all(math.dist((a, b), t) >= 0.9 for t in taken)), [round(x, 2), round(z, 2)])
+            taken.append(people[w]['at'])
+        for w in free:
+            others = [q['at'][0] for o, q in people.items() if o != w]
+            if others and 'turn' not in people[w]: people[w]['turn'] = 35 if people[w]['at'][0] < sum(others) / len(others) else -35
+        seen.update({(where, w): q['at'] for w, q in people.items()})
+
 STRIKES = ('punch', 'kick', 'slap', 'headbutt', 'shove')
 
 ARM, NOSE, HIGH, SHOULDER = 0.94, 0.3, 1.47, 0.34   # metres, measured: puncher to who is hit; hit to where the fist stops (5 cm off the face); how high (a blocky arm is 0.52 long: chin, not brow); shoulder beside the spine
@@ -246,7 +264,8 @@ def verbs(s):
         if i == 1 and not s.get('slow_open') and ps:
             if str(ps[0].get('see', '')).split(' ')[0] not in TIGHT: out.append('line 1: the film opens wide. Open close on the strangest thing (close, face, eye, over), or say why in "slow_open"')
             if str(ps[0].get('in', '')).endswith(' noon'): out.append('line 1: the film opens in flat daylight. Open at night, dusk or golden, or say why in "slow_open"')
-        if re.search(r'\b(swung|punched|hit|slapped|kicked)\b', l['say'].lower()) and not sizes & {'fist', 'over'}: out.append(f'line {i}: a blow needs both people in one picture: fist a to=b, or over b to=a')
+        # "it never hit me" is no blow
+        if re.search(r'(?<!never )(?<!not )\b(swung|punched|hit|slapped|kicked)\b', l['say'].lower()) and not sizes & {'fist', 'over'}: out.append(f'line {i}: a blow needs both people in one picture: fist a to=b, or over b to=a')
         if said and not sizes & set(TIGHT): out.append(f'line {i}: "{said[1]}" is the deed of this sentence and no picture is close on it. Add one (close, fist, over, pov)')
     return out
 
@@ -354,7 +373,7 @@ def check(s):
     return out
 
 def main(path, engine, voices, only_check=False):
-    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); bad = check(s) + era(s, looks) + verbs(s); [print('BLOCK ' + b) for b in bad]
+    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); block(s, load(LIB / 'where.json')['places']); bad = check(s) + era(s, looks) + verbs(s); [print('BLOCK ' + b) for b in bad]
     if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; size_of = lambda w: {**looks.get(s['cast'][w].get('look'), {}), **s['cast'][w].get('change', {})}.get('height', 1)
     name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
@@ -499,5 +518,8 @@ if __name__ == '__main__':
         sc = {'figures': [{'who': 'r', 'at': [-2, 0], 'facing': 0, 'moves': [{'at': 0, 'move': 'punch'}]}, {'who': 'k', 'at': [1, 0], 'facing': 0, 'moves': []}]}
         p = square_up(sc, lambda w: 1.0); r = sc['figures'][0]
         assert p == [round(1 - NOSE, 2), HIGH, 0] and r['moves'][0]['target'] == p and r['facing'] == 90 and abs(r['at'][0] - (1 - ARM)) < 0.01 and abs(r['at'][1] + SHOULDER) < 0.01 and r['moves'][0]['hand'] == 'right', (p, r)
+        st = {'lines': [{'in': 'lane night', 'who': {'a': {}, 'b': {}}}, {'in': 'lane', 'who': {'b': {}}}, {'in': 'lane', 'who': {'c': {'at': [-0.7, 0.4]}, 'd': {'turn': 180}}}]}; block(st, {'lane': {'stand': [-2, 2, -1, 2]}})
+        one, two, three = (l['who'] for l in st['lines'])
+        assert one['a'] == {'at': [-0.7, 0.4], 'turn': 35} and one['b'] == {'at': [0.7, 0.4], 'turn': -35} and two['b'] == {'at': [0.7, 0.4]} and math.dist(three['d']['at'], three['c']['at']) >= 0.9 and three['d']['turn'] == 180, st
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

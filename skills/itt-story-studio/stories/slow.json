@@ -1,4 +1,5 @@
 {
+ "slow_open": "a monster roars at the class in the first half second, in daylight on purpose: a comedy",
  "title": "Slow",
  "form": "underdog",
  "genre": "comedy",
@@ -87,7 +88,8 @@
    ],
    "angles": [
     {
-     "see": "face brute"
+     "see": "face brute",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "class",
@@ -96,7 +98,8 @@
    ],
    "sound": [
     "a huge monster roar @class -8db"
-   ]
+   ],
+   "rest": 2.09
   },
   {
    "step": "mine",
@@ -105,7 +108,7 @@
     "snail": "#a78bff"
    },
    "in": "school_front noon",
-   "rest": 0.35,
+   "rest": 2.72,
    "who": {
     "kai": {
      "at": [
@@ -142,7 +145,8 @@
    ],
    "angles": [
     {
-     "see": "side kai to=snail"
+     "see": "side kai to=snail",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "snail",
@@ -226,7 +230,8 @@
    },
    "angles": [
     {
-     "see": "over kai to=bruno"
+     "see": "over kai to=bruno",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "even",
@@ -236,7 +241,8 @@
    ],
    "sound": [
     "a crowd of kids laughing @school -13db"
-   ]
+   ],
+   "rest": 1.43
   },
   {
    "step": "sign",
@@ -433,7 +439,7 @@
    "step": "show",
    "say": "It jumped.",
    "pause": 0.1,
-   "rest": 0.8,
+   "rest": 1.97,
    "in": "school_front golden",
    "who": {
     "kai": {
@@ -530,7 +536,8 @@
         "focus": "brute"
        }
       ]
-     }
+     },
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "jumped+0.55",
@@ -718,7 +725,8 @@
    ],
    "angles": [
     {
-     "see": "face snail"
+     "see": "face snail",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "makes",
@@ -728,7 +736,8 @@
    "sound": [
     "a magical low hum, time stops @makes -10db"
    ],
-   "later": "the next day"
+   "later": "the next day",
+   "rest": 0.71
   },
   {
    "step": "after",
@@ -794,7 +803,8 @@
    "sound": [
     "a small ice cream bell @ice -12db"
    ],
-   "later": "that evening"
+   "later": "that evening",
+   "rest": 0.3
   },
   {
    "step": "last",

@@ -1,4 +1,6 @@
 {
+ "mixed_worlds": "a storybook town: the lane and the square are old, the children in it are of today",
+ "slow_open": "the moon itself is the strangest thing, huge between the houses",
  "title": "The Moon Counts The Kids",
  "rule": "every night at nine the moon comes down and counts the kids; a wrong number, and it opens your house",
  "odd": "Pip hides his dinner",
@@ -532,7 +534,8 @@
      "sound": [
       "a clock striking @0 -12db"
      ],
-     "why": "The moon squints in at the window."
+     "why": "The moon squints in at the window.",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "One",
@@ -618,7 +621,8 @@
         "fov": 38
        }
       ]
-     }
+     },
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "on": "Two",
@@ -704,10 +708,12 @@
         "fov": 38
        }
       ]
-     }
+     },
+     "quick": "a flash of a picture inside one breath"
     }
    ],
-   "later": "back to tonight"
+   "later": "back to tonight",
+   "rest": 1.94
   },
   {
    "step": "wrong",
@@ -717,7 +723,7 @@
    },
    "hush": true,
    "pause": 0.25,
-   "rest": 0.35,
+   "rest": 0.63,
    "in": "kids_room night",
    "see": "view under_bed push_in",
    "fx": [
@@ -1410,7 +1416,7 @@
    "key": {
     "dinner": "#ffd84a"
    },
-   "rest": 0.35,
+   "rest": 0.92,
    "pictures": [
     {
      "in": "lane sunset",
@@ -1514,7 +1520,8 @@
      "sound": [
       "a happy dinner bell @six -11db"
      ],
-     "why": "The first street again, but at sunset: the moon rises and the kids wave, the baby moon beside them."
+     "why": "The first street again, but at sunset: the moon rises and the kids wave, the baby moon beside them.",
+     "quick": "a flash of a picture inside one breath"
     },
     {
      "in": "kids_room sunset",
@@ -1724,7 +1731,8 @@
       "two giant and tiny burps @dinner+0.5 -8db"
      ],
      "why": "Everybody at one table; 1, 2, 3 and a big 4 pop over the girl, Pip, the baby moon and the giant moon.",
-     "on": "One"
+     "on": "One",
+     "quick": "a flash of a picture inside one breath"
     }
    ],
    "later": "the next evening"
