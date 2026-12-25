@@ -2,7 +2,8 @@ import {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill} from 'remotion';
 import type {Caption} from './plan';
 
-const CAPTION_HEIGHT = 0.77;
+const CAPTION_HEIGHT = 0.645;   // phone apps cover the bottom third and the right edge: on 1080x1920 words sit at y 1240, x 120 to 780
+const CAPTION_MIDDLE = 450 / 1080;
 
 const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: string; colour: string}[], width: number, height: number, at: number, big = 1, cinema = false) => {
 	const fit = (size: number) => {
@@ -11,9 +12,9 @@ const drawWord = (pen: CanvasRenderingContext2D, text: string, parts: {text: str
 		return pen.measureText(text).width;
 	};
 	const wanted = (98 * big * width) / 1080;
-	const size = wanted * Math.min(1, (width * 0.86) / fit(wanted));
+	const size = wanted * Math.min(1, (width * 0.6) / fit(wanted));
 	const long = fit(size);
-	const x = width / 2;
+	const x = width * CAPTION_MIDDLE;
 	const y = height * at;
 	pen.textAlign = 'center';
 	pen.textBaseline = 'middle';

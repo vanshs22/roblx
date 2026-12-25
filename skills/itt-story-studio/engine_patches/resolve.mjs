@@ -568,7 +568,7 @@ const readShot = (entry, timing, folder, cast, words, autoSounds, buildFiles) =>
 		return true;
 	};
 	for (const thing of things) if (thing.held && !names.includes(thing.held.who) && !isPart(thing.held.who, `${where} thing "${thing.name}"`)) fail(`${where}: "${thing.name}" is held by "${thing.held.who}", who is not in this shot. "held_by" is a figure, or a part of a figure or a build after a dot, such as "giant.hand".`);
-	if (raw.captions !== undefined && !(raw.captions >= 0.5 && raw.captions <= 0.86)) fail(`${where}: "captions" is the height of the caption, from 0.5 (the middle) to 0.86 (low). It is usually 0.69.`);
+	if (raw.captions !== undefined && !(raw.captions >= 0.5 && raw.captions <= 0.86)) fail(`${where}: "captions" is the height of the caption, from 0.5 (the middle) to 0.86 (low). It is usually 0.6.`);
 	const time = clockFor(words, timing);
 	for (const thing of things) {
 		if (!thing.spins) continue;

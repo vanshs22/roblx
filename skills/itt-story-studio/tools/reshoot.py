@@ -4,7 +4,7 @@ A camera fault gets another camera (swung round, or pulled back); a still pictur
 exit 0 = gate passes. The log is renders/<name>-reshoot.json."""
 import json, math, pathlib, re, subprocess, sys
 
-CAMERA = re.compile(r'no face|face of|cuts the head|leaves the picture|is turned|is not whole|in front of|hides|camera|contrast|too dark')
+CAMERA = re.compile(r'no face|face of|cuts the head|leaves the picture|is turned|is not whole|in front of|hides|camera|contrast|too dark|jumps')
 TRIES = (('swing', 25), ('swing', -25), ('back', 1.18))
 
 FRAMINGS = ('face', 'chest_up', 'waist_up', 'knees_up', 'whole_body', 'wide', 'far')   # camera.ts, tight to wide
@@ -41,6 +41,10 @@ def shot_at(t, seconds, names):
         if t < end: return name
     return names[-1] if names else None
 
+def filmed(said):
+    """The faults video_qa found in the film that another take can cure: a picture that stands still, or one that jumps."""
+    return [(k, float(t), text.strip()) for k, t, text in re.findall(r'^(STILL|JUMP) +([\d.]+)s (.*)$', said, re.M)]
+
 def main(engine, proj, name, *rest):
     here = pathlib.Path(__file__).parent; proj = pathlib.Path(proj).resolve(); first, tried, log = {}, {}, []
     while True:
@@ -51,9 +55,9 @@ def main(engine, proj, name, *rest):
             if line.startswith('BLOCK ') and (m := re.match(r'BLOCK (\w+):\s*(.*)', line)) and m[1] in names: bad.setdefault(m[1], []).append(m[2])
         film = proj / 'renders' / f'{name}.mp4'
         if film.exists() and (proj / 'storyboard.json').exists():
-            q = subprocess.run([sys.executable, '-I', str(here / 'video_qa.py'), str(film)], capture_output=True, text=True)
+            q = subprocess.run([sys.executable, '-I', str(here / 'video_qa.py'), str(film), str(proj)], capture_output=True, text=True)
             board = json.loads((proj / 'storyboard.json').read_text())
-            for t, text in re.findall(r'"kind": "STILL",\s*"t": ([\d.]+),\s*"text": "([^"]*)"', q.stdout): bad.setdefault(shot_at(float(t) + 1.7, [b['seconds'] for b in board], names), []).append(text)
+            for kind, t, text in filmed(q.stdout): bad.setdefault(shot_at(t + (1.7 if kind == 'STILL' else 0), [b['seconds'] for b in board], names), []).append(text)
         todo = [n for n, why in bad.items() if tried.get(n, 0) < len(TRIES) and any(CAMERA.search(w) or 'still' in w for w in why)]
         log.append({'faults': bad, 'reshot': todo})
         (proj / 'renders').mkdir(exist_ok=True); (proj / 'renders' / f'{name}-reshoot.json').write_text(json.dumps(log, indent=1))
@@ -74,5 +78,6 @@ if __name__ == '__main__':
         assert reshot(t, 'swing', 25)['keys'][0]['yaw'] == 35 and reshot(t, 'back', 1.18)['keys'][0]['framing'] == 'chest_up'
         assert reshot(t, 'swing', 25, ['put the camera higher'])['keys'][0] == {**t['keys'][0], 'rise': 0.43}
         assert reshot(t, 'swing', 25, ['Add "include" with mira to the camera', 'Add "include": "candle" to the camera.'])['keys'][0]['include'] == ['mira', 'candle']
+        assert filmed('STILL    2.00s almost\nJUMP    33.43s the picture jumps\nLOUD 0.00s x\n') == [('STILL', 2.0, 'almost'), ('JUMP', 33.43, 'the picture jumps')]
         print('selftest ok'); sys.exit(0)
     sys.exit(main(*sys.argv[1:]))

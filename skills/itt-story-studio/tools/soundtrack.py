@@ -108,7 +108,9 @@ def main(engine, project, out, earshot, cache):
     for at in drops:   # the vacuum before the twist: 0.9 s with no music at all
         gain = np.interp(np.arange(n) / SR, [at - 0.9, at - 0.75, at, at + 0.3], [1, 0, 0, 1]); bus['music'] *= gain[:, None]; bus['ambience'] *= (0.3 + 0.7 * gain)[:, None]
     for m in timed:   # in stopped time the street is gone
-        if m['score'] == 'time_stop_void': bus['ambience'][int(m['at'] * SR):int(m['to'] * SR)] *= 0   # dead silence, then only the drone
+        if m['score'] == 'time_stop_void':
+            bus['ambience'][int(m['at'] * SR):int(m['to'] * SR)] *= 0
+            hush = np.interp(np.arange(n) / SR, [m['at'] - 0.03, m['at'], m['at'] + 0.45, m['at'] + 0.7], [1, 0, 0, 1]); bus['music'] *= hush[:, None]   # the instant time stops there is nothing at all, then only the drone
     for at in [when(m['blow']) for m in mood if 'blow' in m]:   # half a second of nothing makes the hit twice as big
         gain = np.interp(np.arange(n) / SR, [at - 0.5, at - 0.4, at - 0.03, at], [1, 0, 0, 1])[:, None]; bus['music'] *= gain; bus['ambience'] *= gain; bus['foley'] *= 0.25 + 0.75 * gain
     v = bus['voice']; mix = v + duck(bus['foley'], v, -4) + duck(bus['ambience'], v, -4) + duck(bus['music'], v, -14)

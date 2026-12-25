@@ -350,7 +350,7 @@ export const writeReport = (plan, unposed, logs, mixed) => {
 	const notes = [];
 	const moving = plan.frames > 1 && logs.filter((log) => log.frame !== undefined).length > plan.fps;
 	const pace = readPace(plan);
-	const shotAtHeight = (at) => plan.shots.filter((shot) => (shot.captions ?? 0.69) === at);
+	const shotAtHeight = (at) => plan.shots.filter((shot) => (shot.captions ?? 0.645) === at);
 	const captions = new Map(logs.filter((log) => log.caption).flatMap((log) => shotAtHeight(log.at).map((shot) => [`${log.caption} ${shot.name}`, log])));
 	faults.push(...pace.faults);
 	notes.push(pace.note);

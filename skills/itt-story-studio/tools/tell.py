@@ -186,7 +186,7 @@ def unshown(i, l, P):
 
 OLD = ('castle_gate', 'keep', 'broken_hall', 'throne_room', 'market', 'square', 'cottage', 'lane')
 NEW = ('gym', 'school_front', 'school_hall', 'high_street')
-MODERN = {'track', 'jeans', 'hoodie', 'tee', 'jacket', 'jersey', 'sneakers'}
+MODERN = {'track', 'jeans', 'hoodie', 'tee', 'jacket', 'jersey', 'sneakers', 'stripes'}
 
 def era(s, looks):
     """In an old-world story nobody wears today's clothes or white sneakers."""
