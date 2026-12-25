@@ -71,7 +71,7 @@ def square_up(scene, sizes):
             if not any('to' in x and x['move'] in ('walk', 'run', 'back_off') for x in f['moves']):
                 m.setdefault('hand', 'right' if (u[0], -u[1]) > (0, 0) else 'left')   # the arm on the lens's side of two people, never the far one
                 side = SHOULDER if m['hand'] == 'right' else -SHOULDER; lens = 1 if m['hand'] == 'right' else -1
-                g['facing'] = round(math.degrees(math.atan2(-u[0] * 0.87 - u[1] * lens * 0.5, -u[1] * 0.87 + u[0] * lens * 0.5)))   # the one hit turns 30 degrees to the lens: the face and the fist in one picture
+                g['facing'] = round(math.degrees(math.atan2(-u[0] * 0.94 - u[1] * lens * 0.34, -u[1] * 0.94 + u[0] * lens * 0.34)))   # the one hit turns 20 degrees to the lens (30 swings their far shoulder into the puncher): the face and the fist in one picture
                 f['at'] = [r2(g['at'][0] - u[0] * ARM + u[1] * side), r2(g['at'][1] - u[1] * ARM - u[0] * side)]; f['facing'] = round(math.degrees(math.atan2(u[0], u[1])))
             point = m['target'] = [r2(g['at'][0] - u[0] * NOSE), r2(HIGH * sizes(g['who'])), r2(g['at'][1] - u[1] * NOSE)]
     return point
@@ -102,6 +102,21 @@ def punch_view(see, nose, bodies):
     a, b = bodies[w[1]]['at'], bodies[hit]['at']
     return f'fist {hit} to={w[1]} near:1.7 level', [0.25 * a[0] + 0.75 * b[0], nose[1] - 0.25, 0.25 * a[1] + 0.75 * b[1]]   # nearer the one hit: the face and all the hair stay in
 
+def walk_round(scene, still):
+    """A walker after the freeze steps round the arm that hangs in the air, not through it."""
+    held = next((f for f in scene['figures'] if still.get('pose') and f['who'] == still['who']), None)
+    if not held: return
+    point = next((m['target'] for m in held['moves'] if isinstance(m.get('target'), list)), None)
+    arm = [held['at'], [point[0], point[2]] if point else held['at']]
+    for f in scene['figures']:
+        m = next((m for m in f['moves'] if f is not held and m['move'] in ('walk', 'run') and isinstance(m.get('to'), list)), None)
+        if not m: continue
+        a, b = f['at'], m['to']; steps = [(a[0] + (b[0] - a[0]) * k / 20, a[1] + (b[1] - a[1]) * k / 20) for k in range(4, 21)]   # the start is beside the arm: not counted
+        if min(math.dist(p, (arm[0][0] + (arm[1][0] - arm[0][0]) * k / 4, arm[0][1] + (arm[1][1] - arm[0][1]) * k / 4)) for p in steps for k in range(5)) >= 0.75: continue
+        by = [r2(held['at'][0]), r2(max(arm[0][1], arm[1][1]) + 0.9)]   # round the near side, where the lens sees it
+        end = m.get('at', 0) + math.dist(a, by) / (1.35 if m['move'] == 'walk' else 3.7)
+        f['moves'].insert(f['moves'].index(m) + 1, {**m, 'at': r2(end)}); m['to'] = by
+
 def hold_time(scene, still):
     """Once time stops it stays stopped, in every later picture: grey, dust, a still crowd, and the one caught mid-deed in the same pose, on the same spot.
     Returns what is held, None while time runs. A picture with "resume" lets it run again."""
@@ -128,6 +143,7 @@ def hold_time(scene, still):
         scene['figures'].append({**still['hit'], 'moves': [{'at': 0, 'move': 'stand'}]})
     on = who if any(f['who'] == who for f in scene['figures']) else next((f['who'] for f in scene['figures']), None)
     scene['effects'] = rest + ([{'effect': 'time_stop', 'on': on, 'from': T, 'to': stop['to'] if stop else 60, 'size': still['size']}] if on else []) + [{'effect': 'drain', 'from': T, 'to': 60, 'amount': 0.65}]
+    walk_round(scene, still)
     return still
 
 def shots_of(L):
@@ -564,5 +580,7 @@ if __name__ == '__main__':
         one = {'place': 'p', 'effects': [], 'figures': [{'who': 'r', 'at': [0, 0], 'facing': 0, 'moves': [{'at': 1, 'move': 'punch'}]}, {'who': 'k', 'at': [2, 0], 'facing': 0, 'moves': []}]}; square_up(one, lambda w: 1.0); b = thrown(one)
         two = {'place': 'p', 'effects': [{'effect': 'time_stop', 'on': 'k', 'from': 0, 'to': 2}], 'figures': [{'who': 'r', 'at': [9, 9], 'facing': 0, 'moves': [{'at': 0, 'move': 'stand'}]}]}; carry_blow(two, b)
         assert two['effects'][0]['on'] == 'r' and two['figures'][0]['at'] == b['by']['at'] and two['figures'][0]['moves'][1]['target'] == b['move']['target'] and [f['who'] for f in two['figures']] == ['r', 'k'], two
+        sc = {'figures': [{'who': 'r', 'at': [0, 0], 'moves': [{'move': 'punch', 'target': [-0.6, 1.4, 0.4]}]}, {'who': 'k', 'at': [-1, 0.4], 'moves': [{'at': 0, 'move': 'walk', 'to': [1.6, 0.6]}]}]}; walk_round(sc, {'who': 'r', 'pose': 1})
+        assert [m['to'] for m in sc['figures'][1]['moves']] == [[0, 1.3], [1.6, 0.6]] and sc['figures'][1]['moves'][1]['at'] > 0.9, sc
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

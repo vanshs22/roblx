@@ -66,6 +66,7 @@ def main(engine, proj, name, *rest):
         for n in todo:
             f = proj / 'shots' / f'{n}.json'; shot = json.loads(f.read_text()); first.setdefault(n, shot['camera'])
             how, by = ('push', 0.22) if any('still' in w for w in bad[n]) else TRIES[tried.get(n, 0)]
+            if how == 'swing' and any('same side' in w for w in bad[n]): by *= 1.8   # 25 degrees still reads as the same view
             tried[n] = tried.get(n, 0) + 1; shot['camera'] = reshot(first[n], how, by, bad[n], tried[n]); f.write_text(json.dumps(shot, indent=1))
             print(f'reshoot {n}: {how} {by} because {bad[n][0][:90]}')
 

@@ -715,7 +715,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 	const {speed, push} = actor.legs.length ? pushAt(actor, t) : {speed: 0, push: 0};
 	const upright01 = uprightness(actor, t);
 	if (upright01 > 0.5) pose = stepRound(actor, pose, t, speed);
-	for (const {hand, w, grip, style} of held) if (style === 'hand') pose = blend(pose, {[armOf(hand === 'left' ? 1 : -1)]: grip === 'pole' ? {x: -0.62, z: hand === 'left' ? 0.3 : -0.3, bend: 1.0} : grip === 'hang' ? {x: -0.45, z: hand === 'left' ? 0.2 : -0.2, bend: 0.35} : CARRY}, w);   // a lantern or basket hangs low by the side, clear of the face
+	for (const {hand, w, grip, style} of held) if (style === 'hand') pose = blend(pose, {[armOf(hand === 'left' ? 1 : -1)]: grip === 'pole' ? {x: -0.62, z: hand === 'left' ? 0.3 : -0.3, bend: 1.0} : grip === 'hang' ? {x: -0.45, z: hand === 'left' ? 0.1 : -0.1, bend: 0.35} : CARRY}, w);   // a lantern or basket hangs low by the side, clear of the face
 	const aims: {limb: Limb; to: Vector3; w: number; twist?: number; front?: boolean; plain?: boolean}[] = [];
 	const still = clamp(1 - speed / 0.5);
 	let busy = 0;

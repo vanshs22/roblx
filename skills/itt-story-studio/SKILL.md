@@ -57,6 +57,7 @@ Run in this order; never finish a film without step 5, or it keeps the engine's 
 6. **QA.** `video_qa.py` must report 0 faults. Then look at a frame sheet yourself: the checks do not see whether a deed reads.
 
 **State carries over (tell.py does it, do not restage it).** After a `time_stop`, every later picture stays grey, dusty and still, and whoever was caught mid-blow keeps that pose on that spot, until a picture says `"resume": true`. Give the stopped figure its `punch` in the picture that stops time.
+**Walking past one** after the freeze is routed round the outstretched arm by tell.py.
 **Walking round a frozen figure:** they stand where the stop picture left them, not where a later line puts them. Lead the walk a step clear of the outstretched arm.
 **A blow** needs both people in one picture (`fist a to=b` or `over b to=a`); shake and impact sound come from the move itself, never from the word.
 **A landmark that stands in the place** (a clock tower) is filmed with the picture's own `camera` keys. Never spawn a second small copy of it in the air.
