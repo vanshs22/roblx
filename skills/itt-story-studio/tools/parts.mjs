@@ -51,7 +51,10 @@ const joined = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe'
 if (joined.status) { console.error(joined.stderr); process.exit(2); }
 const plans = ids.map((id) => JSON.parse(readFileSync(kept(id, '-plan.json'))));
 const plan = {...film, ...plans[0], frames: film.frames, captions: film.captions, shots: film.shots.map((shot, i) => plans[i].shots.find((s) => s.name === shot.name))};
+// Pace is about the whole film: a kept part still carries the pace of an older cut, so it is judged once, on the joined plan.
+const {readPace} = await import(pathToFileURL(join(root, 'pace.mjs')));
+const faults = new Set(ids.flatMap((id) => (readFileSync(kept(id, '-checks.md'), 'utf8').split('Faults:')[1] ?? '').split('Measured:')[0].split('\n').filter((l) => l.startsWith('- ') && !l.startsWith('- Pace:'))));
+for (const f of readPace(plan).faults) faults.add(`- ${f}`);
+writeFileSync(out('-checks.md'), `Faults:\n${[...faults].join('\n')}\n\nMeasured:\n`);
 const {mixShort} = await import(pathToFileURL(join(root, '..', 'sound', 'mix.mjs')));
 mixShort({folder: project, plan, silent: out('-silent.mp4'), out: out('.mp4'), from: 0});
-const faults = new Set(ids.flatMap((id) => (readFileSync(kept(id, '-checks.md'), 'utf8').split('Faults:')[1] ?? '').split('Measured:')[0].split('\n').filter((l) => l.startsWith('- '))));
-writeFileSync(out('-checks.md'), `Faults:\n${[...faults].join('\n')}\n\nMeasured:\n`);

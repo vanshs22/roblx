@@ -113,7 +113,7 @@ def walk_round(scene, still):
         if not m: continue
         a, b = f['at'], m['to']; steps = [(a[0] + (b[0] - a[0]) * k / 20, a[1] + (b[1] - a[1]) * k / 20) for k in range(4, 21)]   # the start is beside the arm: not counted
         if min(math.dist(p, (arm[0][0] + (arm[1][0] - arm[0][0]) * k / 4, arm[0][1] + (arm[1][1] - arm[0][1]) * k / 4)) for p in steps for k in range(5)) >= 0.75: continue
-        by = [r2(held['at'][0]), r2(max(arm[0][1], arm[1][1]) + 0.9)]   # round the near side, where the lens sees it
+        by = [r2(a[0] - 0.2), r2(max(arm[0][1], arm[1][1]) + 0.9)]   # first straight out from under the fist, then past on the near side, where the lens sees it
         end = m.get('at', 0) + math.dist(a, by) / (1.35 if m['move'] == 'walk' else 3.7)
         f['moves'].insert(f['moves'].index(m) + 1, {**m, 'at': r2(end)}); m['to'] = by
 
@@ -581,6 +581,6 @@ if __name__ == '__main__':
         two = {'place': 'p', 'effects': [{'effect': 'time_stop', 'on': 'k', 'from': 0, 'to': 2}], 'figures': [{'who': 'r', 'at': [9, 9], 'facing': 0, 'moves': [{'at': 0, 'move': 'stand'}]}]}; carry_blow(two, b)
         assert two['effects'][0]['on'] == 'r' and two['figures'][0]['at'] == b['by']['at'] and two['figures'][0]['moves'][1]['target'] == b['move']['target'] and [f['who'] for f in two['figures']] == ['r', 'k'], two
         sc = {'figures': [{'who': 'r', 'at': [0, 0], 'moves': [{'move': 'punch', 'target': [-0.6, 1.4, 0.4]}]}, {'who': 'k', 'at': [-1, 0.4], 'moves': [{'at': 0, 'move': 'walk', 'to': [1.6, 0.6]}]}]}; walk_round(sc, {'who': 'r', 'pose': 1})
-        assert [m['to'] for m in sc['figures'][1]['moves']] == [[0, 1.3], [1.6, 0.6]] and sc['figures'][1]['moves'][1]['at'] > 0.9, sc
+        assert [m['to'] for m in sc['figures'][1]['moves']] == [[-1.2, 1.3], [1.6, 0.6]] and sc['figures'][1]['moves'][1]['at'] > 0.9, sc
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))
