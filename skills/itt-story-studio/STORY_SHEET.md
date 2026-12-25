@@ -190,6 +190,10 @@ A picture ABOUT a detail of a person (boots, hands) also gets `"of": "boots"`.
 **One movement a picture.** A giant that goes up and comes down again in two seconds looks like a mistake; let it start half hidden and rise.
 **Somebody always does something.** `tell.py` blocks a picture in which nobody moves.
 
+**Shot names a director knows** also work as the first word of `see`: `cold_open_macro` (close), `hero_bokeh_mcu` (mid), `ots_combat_clear` (over), `macro_verb_insert` (close), `scale_tilt_reveal` (low), `dutch_tension_push`, `rapid_reaction_cut` (face), `front_orbit_arc` (full, orbit), `crowd_frozen_wide` (wide), `cliffhanger_push_to_black` (eye, push in).
+
+**A punch needs no placing.** Give the attacker `"do": ["punch @swung"]` and the other person in the picture: the attacker is stood an arm's length away, the fist stops 5 cm from the face, and `fist a to=b` films both faces and the gap. If time stops on it, the one about to be hit stays in every later frozen picture.
+
 ## 3. People and things
 
 The head of the file: `title form genre narrator cast lines` and the fields your form asks for (`fields` in `library/forms.json`). Copy the head of an example. `"cast": {"kai": {"look": "hidden_hero", "voice": {"kokoro": "am_onyx", "pitch": 0.95}}}`: a voice only for somebody who speaks.
@@ -198,7 +202,9 @@ Looks (`library/looks.json`): `hidden_hero` (yellow hoodie boy), `little_sister`
 ```json
 "who": {"mia": {"at": [0, 0.6], "turn": 10, "do": ["look dad", "recoil @snapped"], "feel": ["worried", "shock@snapped"]}}
 ```
-`at` is [right, toward us] in metres. `turn` 0 faces us, 180 shows the back. The hero wears one strong colour nobody else has.
+`at` is [right, toward us] in metres. `turn` 0 faces us, 180 shows the back. **Leave both out** unless the place matters: whoever has no `at` gets one, apart from the others, turned to them, and the same spot the next time you are in that place.
+
+Faces may also be named as a director would: `stoic curious humiliated bracing smirk glint`. The hero wears one strong colour nobody else has.
 
 - `do`: `verb what @word for seconds`. `float 3 @up for 1.2`, `walk 0,2`, `look up`, `look dad`, `wave @never`, `hold_up`, `point sign`, `cheer`, `cower`, `recoil`, `shout`, `jump`, `kneel`, `lie_down`.
 - `feel`: `smile happy laugh worried sad crying scared terrified shock surprised angry smug embarrassed determined`. `talk@word for 0.9` moves the mouth and keeps the feeling. Put it on a line somebody says.

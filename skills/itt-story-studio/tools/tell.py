@@ -26,6 +26,14 @@ def dressed(where, engine):
 
 def pictures(line): return line.get('pictures') or [line]
 
+# A director's names for shots, as the first word of "see"; the words after it stay ("ots_combat_clear a to=b" is "over a to=b").
+PRESETS = {'cold_open_macro': ('close', ''), 'hero_bokeh_mcu': ('mid', ''), 'ots_combat_clear': ('over', ''), 'macro_verb_insert': ('close', ''), 'scale_tilt_reveal': ('low', ''), 'dutch_tension_push': ('dutch', ' push_in'), 'rapid_reaction_cut': ('face', ''), 'front_orbit_arc': ('full', ' orbit'), 'crowd_frozen_wide': ('wide', ''), 'cliffhanger_push_to_black': ('eye', ' push_in')}
+
+def presets(s):
+    for p in (x for l in s['lines'] for p in pictures(l) for x in (p.get('angles') or [p])):
+        first, _, rest = str(p.get('see', '')).partition(' ')
+        if first in PRESETS: p['see'] = f'{PRESETS[first][0]} {rest}{PRESETS[first][1]}'.strip()
+
 def block(s, places):
     """Whoever has no "at" gets one: inside the place's "stand" box, apart from the others, turned to them; and the same spot again the next time we are there."""
     seen = {}
@@ -151,10 +159,13 @@ def acting(orders, at, spot=(0, 0.5), turn=0):
         out.append(d)
     return out if any(m['at'] == 0 and m['move'] not in ('look', 'talk', 'turn') for m in out) else [{'at': 0, 'move': 'stand'}, *out]
 
+MOODS = {'smirk': 'smug', 'stoic': 'flat', 'curious': 'thinking', 'humiliated': 'sad', 'bracing': 'determined', 'glint': 'sideeye'}   # a director's words for the engine's faces
+
 def feelings(f, at):
     out = []
     for x in [f] if isinstance(f, str) else f:
         m = re.fullmatch(r'([\w~-]+)(?:\s*@(\S+))?(?:\s+for\s+([\d.]+))?', x.strip()); t, (word, _, mood) = at(m[2] or 0), m[1].partition('~')
+        word, mood = MOODS.get(word, word), MOODS.get(mood, mood)
         if mood: out.append([max(0, r2(t - 0.02)), mood])   # talk~annoyed: the feeling first, then the mouth on top of it
         out.append([t if not mood else max(0.02, t), word, *([float(m[3])] if m[3] else [])])
     return out
@@ -255,6 +266,11 @@ HERO_VERBS = r'\b(swung|swings|punched|blew|threw|kicked|grabbed|drew|froze|stop
 TIGHT = ('close', 'extreme', 'face', 'fist', 'pov', 'over', 'eye', 'down', 'hero', 'shoulder')
 
 BOTH = ('fist', 'over')
+
+def move_names(engine):
+    """The moves the engine knows, so a wrong one is refused now and not after a render."""
+    f = pathlib.Path(engine or '') / 'render/src/poses.ts'
+    return set(re.findall(r'^\t(\w+): \{', f.read_text().split('export const MOVES', 1)[1], re.M)) if f.exists() else set()
 
 def verbs(s):
     """Open on something worth seeing, and give every strong deed its own close picture."""
@@ -373,7 +389,7 @@ def check(s):
     return out
 
 def main(path, engine, voices, only_check=False):
-    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); block(s, load(LIB / 'where.json')['places']); bad = check(s) + era(s, looks) + verbs(s); [print('BLOCK ' + b) for b in bad]
+    s = load(path); looks = load(LIB / 'looks.json'); looks.update({k: v['cast'] for k, v in load(LIB / 'cast10.json').items() if k != '_'}); presets(s); block(s, load(LIB / 'where.json')['places']); bad = check(s) + era(s, looks) + verbs(s); [print('BLOCK ' + b) for b in bad]
     if bad or only_check: print(f'{len(bad)} to fix'); return 3 if bad else 0
     F = FORMS[s.get('form', 'mystery')]; STEPS = F['steps']; size_of = lambda w: {**looks.get(s['cast'][w].get('look'), {}), **s['cast'][w].get('change', {})}.get('height', 1)
     name = pathlib.Path(path).stem; P = pathlib.Path(engine) / name; keep = P / 'renders'; old = pathlib.Path(tempfile.mkdtemp()) / 'renders'
@@ -410,6 +426,7 @@ def main(path, engine, voices, only_check=False):
             else: print(f'NOTE line {c["n"]}: no time left for "{c.get("see", "own camera")}"; give the line a "rest" or fewer angles')
         g['cams'] = kept
     seen_shots, lost, wide, still = 0, [], [], None
+    known = move_names(engine)
     for i, (g, z) in enumerate(zip(plan, [x['from'] for x in plan[1:]] + [grid(total)]), 1):
         p, a, l, n = g['p'], g['from'], g['cams'][0]['l'], g['cams'][0]['n']; slow = [[*x] for x in p.get('slow', [])]; here = [(w, r2(b - a)) for w, b in words if a - 0.1 <= b < z]; film = lambda q: when(q, here, z - a); slow = [[film(b), film(e), v] for b, e, v in slow]; do = None
         if 'action' in p:
@@ -425,6 +442,7 @@ def main(path, engine, voices, only_check=False):
         S = clock(slow); at = lambda q: S(film(q)); where, light = p['in'].split(); own = LIB / 'places' / f'{where}.json'; place = dressed(where, engine)
         if place: dump({k: v for k, v in place.items() if k not in ('builds', 'views')}, P / 'places' / own.name)
         people = p.get('who', {}); scene = {'place': f'../places/{where}.json' if place else where, 'time': light, 'figures': [{'who': w, 'at': q.get('at', [0, 0.5]), 'facing': q.get('turn', 0), **({'lift': q['lift']} if 'lift' in q else {}), 'moves': acting(q.get('do', []), at, q.get('at', [0, 0.5]), q.get('turn', 0)), 'faces': feelings(q.get('feel', 'smile'), at)} for w, q in people.items()]}
+        lost += [f'line {n}: {f["who"]}: there is no move "{m["move"]}" (see STORY_SHEET.md)' for f in scene['figures'] for m in f['moves'] if known and m['move'] not in known]
         for f in scene['figures'] if do else []:   # the action first, then what the story adds to it
             if f['who'] in do['who']: d = do['who'][f['who']]; q = people[f['who']]; f.update({'at': d['at'], 'facing': d['facing'], 'moves': sorted(d['moves'] + [m for m in (f['moves'] if q.get('do') else []) if m['at'] > 0], key=lambda m: m['at']), 'faces': sorted(d['faces'] + (f['faces'] if q.get('feel') else []), key=lambda x: x[0])})
         timed = lambda d: {k: at(v) if k in ('at', 'from', 'to', 'thrown', 'lifts') and isinstance(v, str) and v not in people and v not in [t.get('name') for t in p.get('things', [])] else v for k, v in d.items()}
@@ -521,5 +539,7 @@ if __name__ == '__main__':
         st = {'lines': [{'in': 'lane night', 'who': {'a': {}, 'b': {}}}, {'in': 'lane', 'who': {'b': {}}}, {'in': 'lane', 'who': {'c': {'at': [-0.7, 0.4]}, 'd': {'turn': 180}}}]}; block(st, {'lane': {'stand': [-2, 2, -1, 2]}})
         one, two, three = (l['who'] for l in st['lines'])
         assert one['a'] == {'at': [-0.7, 0.4], 'turn': 35} and one['b'] == {'at': [0.7, 0.4], 'turn': -35} and two['b'] == {'at': [0.7, 0.4]} and math.dist(three['d']['at'], three['c']['at']) >= 0.9 and three['d']['turn'] == 180, st
+        assert feelings('talk~smirk @x', lambda q: 1.0) == [[0.98, 'smug'], [1.0, 'talk']] and feelings(['stoic'], lambda q: 0) == [[0, 'flat']]
+        sh = {'lines': [{'see': 'ots_combat_clear a to=b'}, {'pictures': [{'see': 'dutch_tension_push a'}]}]}; presets(sh); assert sh['lines'][0]['see'] == 'over a to=b' and sh['lines'][1]['pictures'][0]['see'] == 'dutch a push_in', sh
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

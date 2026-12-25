@@ -1,0 +1,475 @@
+{
+ "title": "The clap",
+ "form": "underdog",
+ "genre": "fantasy",
+ "joke": "the dark girl is the one to fear",
+ "sign": "the rain of petals hangs still",
+ "twist": "one clap stops the world, and someone claps back",
+ "feeling": "mocked, cornered, powerful, then afraid",
+ "short": true,
+ "narrator": {
+  "kokoro": "af_heart",
+  "pitch": 1.0,
+  "pace": 0.98
+ },
+ "cast": {
+  "nell": {
+   "look": "mira"
+  },
+  "bram": {
+   "look": "rook"
+  },
+  "stranger": {
+   "look": "vesper"
+  }
+ },
+ "hold": 0.8,
+ "black": 0.5,
+ "lines": [
+  {
+   "step": "rank",
+   "say": "My lamp was the very last one lit, and Bram wanted it.",
+   "must": "a girl holds the only lantern at night while a boy watches",
+   "pictures": [
+    {
+     "in": "keep night",
+     "see": "close nell side:20",
+     "who": {
+      "nell": {
+       "do": [
+        "look camera @last"
+       ],
+       "feel": [
+        "worried"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "quick": "the opening face"
+    },
+    {
+     "in": "market night",
+     "see": "face bram side:-25",
+     "who": {
+      "nell": {
+       "do": [
+        "look bram"
+       ],
+       "feel": [
+        "flat"
+       ]
+      },
+      "bram": {
+       "do": [
+        "look nell @Bram"
+       ],
+       "feel": [
+        "smirk"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "on": "Bram"
+    }
+   ],
+   "rest": 0.63
+  },
+  {
+   "step": "mine",
+   "say": "It was all I had.",
+   "must": "the girl holds the lantern close",
+   "pictures": [
+    {
+     "in": "keep night",
+     "see": "mid nell side:35",
+     "who": {
+      "nell": {
+       "do": [
+        "look down @all"
+       ],
+       "feel": [
+        "worried"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ]
+    }
+   ],
+   "rest": 0.48
+  },
+  {
+   "step": "laugh",
+   "say": "\"Give it here, or go home in the dark.\"",
+   "quote": "bram",
+   "must": "the boy demands the lantern",
+   "rest": 2.2,
+   "pictures": [
+    {
+     "in": "market night",
+     "see": "over nell to=bram",
+     "who": {
+      "nell": {
+       "do": [
+        "look bram @Give",
+        "recoil @here"
+       ],
+       "feel": [
+        "worried"
+       ]
+      },
+      "bram": {
+       "do": [
+        "point nell @Give",
+        "talk"
+       ],
+       "feel": [
+        "angry"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "quick": "a flash of a picture inside one breath"
+    },
+    {
+     "in": "market night",
+     "see": "face bram side:25",
+     "who": {
+      "nell": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "flat"
+       ]
+      },
+      "bram": {
+       "do": [
+        "talk",
+        "nod @go"
+       ],
+       "feel": [
+        "smirk"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "on": "go"
+    }
+   ]
+  },
+  {
+   "step": "sign",
+   "say": "In the lane my hands began to tingle.",
+   "must": "the girl looks at her own hands in the empty lane",
+   "rest": 0.4,
+   "pictures": [
+    {
+     "in": "square night",
+     "see": "full nell side:-30",
+     "who": {
+      "nell": {
+       "do": [
+        "walk 0.4,0.6 @lane",
+        "look down @began"
+       ],
+       "feel": [
+        "worried"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ]
+    },
+    {
+     "in": "square night",
+     "see": "face nell side:15",
+     "who": {
+      "nell": {
+       "do": [
+        "look down @tingle"
+       ],
+       "feel": [
+        "shock@tingle"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "on": "tingle"
+    }
+   ]
+  },
+  {
+   "step": "show",
+   "say": "Then he swung his big fist straight at my face.",
+   "must": "a fist flies at the face of the girl",
+   "hush": true,
+   "rest": 0.3,
+   "pictures": [
+    {
+     "in": "lane night",
+     "see": "fist bram to=nell",
+     "who": {
+      "nell": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "scared"
+       ]
+      },
+      "bram": {
+       "do": [
+        "punch @swung"
+       ],
+       "feel": [
+        "angry"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ]
+    },
+    {
+     "in": "lane night",
+     "see": "face nell side:30",
+     "who": {
+      "nell": {
+       "do": [
+        "recoil @face"
+       ],
+       "feel": [
+        "scared",
+        "flat@face"
+       ]
+      },
+      "bram": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "flat"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "on": "straight"
+    }
+   ]
+  },
+  {
+   "step": "reveal",
+   "say": "I clapped once, and the whole world stopped.",
+   "must": "the girl claps and the fist hangs in the air",
+   "rest": 0.4,
+   "pictures": [
+    {
+     "in": "lane night",
+     "see": "close nell side:-30",
+     "who": {
+      "nell": {
+       "do": [
+        "clap @clapped"
+       ],
+       "feel": [
+        "flat",
+        "smile@once"
+       ]
+      }
+     }
+    },
+    {
+     "in": "lane night",
+     "see": "fist bram to=nell",
+     "who": {
+      "nell": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "smile"
+       ]
+      },
+      "bram": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "angry"
+       ]
+      }
+     },
+     "fx": [
+      {
+       "effect": "time_stop",
+       "on": "bram",
+       "from": 0,
+       "to": "end",
+       "size": 1.2
+      }
+     ],
+     "on": "whole",
+     "cut": "flash"
+    }
+   ]
+  },
+  {
+   "step": "after",
+   "say": "So I walked past his nose with my lamp.",
+   "must": "the girl walks past the frozen boy with the lantern",
+   "rest": 1.66,
+   "pictures": [
+    {
+     "in": "lane night",
+     "see": "full nell side:25",
+     "who": {
+      "nell": {
+       "do": [
+        "walk 1.6,1.2 @walked"
+       ],
+       "feel": [
+        "smile"
+       ]
+      },
+      "bram": {
+       "do": [
+        "stand"
+       ],
+       "feel": [
+        "angry"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "fx": [
+      {
+       "effect": "time_stop",
+       "on": "bram",
+       "from": 0,
+       "to": "end",
+       "size": 1.2
+      }
+     ],
+     "quick": "a flash of a picture inside one breath"
+    },
+    {
+     "in": "lane night",
+     "see": "face nell side:-20",
+     "who": {
+      "nell": {
+       "do": [
+        "look camera"
+       ],
+       "feel": [
+        "smile"
+       ]
+      }
+     },
+     "things": [
+      {
+       "thing": "lantern",
+       "name": "lantern",
+       "held_by": "nell"
+      }
+     ],
+     "on": "past"
+    }
+   ]
+  },
+  {
+   "step": "last",
+   "say": "Behind me, somebody else clapped back.",
+   "must": "a pale stranger claps in the frozen street",
+   "rest": 0.6,
+   "pace": 0.9,
+   "pictures": [
+    {
+     "in": "lane night",
+     "see": "mid stranger",
+     "who": {
+      "stranger": {
+       "do": [
+        "clap @else"
+       ],
+       "feel": [
+        "smirk"
+       ]
+      }
+     }
+    },
+    {
+     "in": "lane night",
+     "see": "face stranger side:-25",
+     "who": {
+      "stranger": {
+       "do": [
+        "look camera"
+       ],
+       "feel": [
+        "smirk"
+       ]
+      }
+     },
+     "on": "clapped"
+    }
+   ]
+  }
+ ]
+}

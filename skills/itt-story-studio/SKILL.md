@@ -62,6 +62,8 @@ Run in this order; never finish a film without step 5, or it keeps the engine's 
 **A landmark that stands in the place** (a clock tower) is filmed with the picture's own `camera` keys. Never spawn a second small copy of it in the air.
 **Rooms at night** get low lamps by themselves. The film ends on 0.4 s of black (`"black"` in the story changes it).
 
+**Words** sit at 0.645 of the height, centred at x 450 of 1080, inside what phone apps leave free; the gate checks they cross no face. **Time stopping** brings half a second of total silence, then only the drone; frozen people keep a steel-blue edge so dark skin and cloth keep their shape. **Old worlds** also ban striped tops. A candle that is blown (`flame_bend`) bends away from the face.
+
 Effects for the look: `magic_ribbons` (in front of the hero), `flame_bend` (on the flame), `time_stop`, `crack`, `shake`. A line naming a whole town or everyone gets a crowd by itself.
 
 ## 0. GATES - nothing is shown to the user until all pass
