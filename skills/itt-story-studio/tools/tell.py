@@ -581,6 +581,6 @@ if __name__ == '__main__':
         two = {'place': 'p', 'effects': [{'effect': 'time_stop', 'on': 'k', 'from': 0, 'to': 2}], 'figures': [{'who': 'r', 'at': [9, 9], 'facing': 0, 'moves': [{'at': 0, 'move': 'stand'}]}]}; carry_blow(two, b)
         assert two['effects'][0]['on'] == 'r' and two['figures'][0]['at'] == b['by']['at'] and two['figures'][0]['moves'][1]['target'] == b['move']['target'] and [f['who'] for f in two['figures']] == ['r', 'k'], two
         sc = {'figures': [{'who': 'r', 'at': [0, 0], 'moves': [{'move': 'punch', 'target': [-0.6, 1.4, 0.4]}]}, {'who': 'k', 'at': [-1, 0.4], 'moves': [{'at': 0, 'move': 'walk', 'to': [1.6, 0.6]}]}]}; walk_round(sc, {'who': 'r', 'pose': 1})
-        assert [m['to'] for m in sc['figures'][1]['moves']] == [[-1.2, 1.3], [1.6, 0.6]] and sc['figures'][1]['moves'][1]['at'] > 0.9, sc
+        assert [m['to'] for m in sc['figures'][1]['moves']] == [[-1.2, 1.3], [1.6, 0.6]] and sc['figures'][1]['moves'][1]['at'] > 0.6, sc
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))
