@@ -37,13 +37,14 @@ def presets(s):
 def block(s, places):
     """Whoever has no "at" gets one: inside the place's "stand" box, apart from the others, turned to them; and the same spot again the next time we are there."""
     seen = {}
+    reach = {p['in'].split()[0] for l in s['lines'] for p in pictures(l) if 'in' in p and any(str(d).split(' ')[0] in ('point', 'push', 'shove', 'beg', 'clap', 'catch', 'dodge') for q in p.get('who', {}).values() for d in q.get('do', []))}   # an arm held out needs more room
     for p in (p for l in s['lines'] for p in pictures(l) if 'in' in p):
         where, people = p['in'].split()[0], p.get('who', {})
         x0, x1, z0, z1 = places.get(where, {}).get('stand', [-2, 2, -1.5, 2])
         x, z = (x0 + x1) / 2, min(max(0.4, z0), z1); taken = [q['at'] for q in people.values() if 'at' in q]
         free = [w for w, q in people.items() if 'at' not in q]
         for w in free:
-            spots = ([[x, z]] if len(people) == 1 else []) + [[x + dx, z + dz] for dz in (0, -0.9, 0.9, -1.8) for dx in (-0.7, 0.7, -1.6, 1.6)]
+            spots = ([[x, z]] if len(people) == 1 else []) + [[x + dx, z + dz] for dz in (0, -0.9, 0.9, -1.8) for dx in ((-0.95, 0.95, -1.9, 1.9) if where in reach else (-0.7, 0.7, -1.6, 1.6))]
             spots = ([seen[where, w]] if (where, w) in seen else []) + [[min(max(a, x0), x1), min(max(b, z0), z1)] for a, b in spots]
             people[w]['at'] = next(([round(a, 2), round(b, 2)] for a, b in spots if all(math.dist((a, b), t) >= 0.9 for t in taken)), [round(x, 2), round(z, 2)])
             taken.append(people[w]['at'])
@@ -74,6 +75,24 @@ def square_up(scene, sizes):
                 f['at'] = [r2(g['at'][0] - u[0] * ARM + u[1] * side), r2(g['at'][1] - u[1] * ARM - u[0] * side)]; f['facing'] = round(math.degrees(math.atan2(u[0], u[1])))
             point = m['target'] = [r2(g['at'][0] - u[0] * NOSE), r2(HIGH * sizes(g['who'])), r2(g['at'][1] - u[1] * NOSE)]
     return point
+
+def carry_blow(scene, blow):
+    """A punch written once is still in the air when time stops in a later picture of the same place."""
+    stop = next((e for e in scene['effects'] if e['effect'] == 'time_stop'), None)
+    f = next((f for f in scene['figures'] if blow and f['who'] == blow['by']['who']), None)
+    if not stop or not f or blow['place'] != scene['place'] or any(m['move'] in STRIKES for g in scene['figures'] for m in g['moves']): return
+    f.update(at=blow['by']['at'], facing=blow['by']['facing'], moves=[{'at': 0, 'move': 'stand'}, {**blow['move'], 'at': 0}]); stop['on'] = f['who']
+    hit = blow['hit']; g = next((g for g in scene['figures'] if g['who'] == hit['who']), None)
+    if g: g.update(at=hit['at'], facing=hit['facing'])
+    else: scene['figures'].append({**hit, 'moves': [{'at': 0, 'move': 'stand'}]})
+
+def thrown(scene):
+    """The punch in this picture, to remember: who threw it, at whom, from where."""
+    for f in scene['figures']:
+        for m in f['moves']:
+            if m['move'] == 'punch' and isinstance(m.get('target'), list) and len(scene['figures']) > 1:
+                hit = min((g for g in scene['figures'] if g is not f), key=lambda g: math.dist(g['at'], (m['target'][0], m['target'][2])))
+                return {'place': scene['place'], 'by': dict(f), 'move': dict(m), 'hit': dict(hit)}
 
 def punch_view(see, nose, bodies):
     """"fist rook to=kael" with a punch in it: film the one who is hit, from the puncher's side, both heads and the gap between them. None when it does not apply."""
@@ -427,6 +446,7 @@ def main(path, engine, voices, only_check=False):
         g['cams'] = kept
     seen_shots, lost, wide, still = 0, [], [], None
     known = move_names(engine)
+    blow = None
     for i, (g, z) in enumerate(zip(plan, [x['from'] for x in plan[1:]] + [grid(total)]), 1):
         p, a, l, n = g['p'], g['from'], g['cams'][0]['l'], g['cams'][0]['n']; slow = [[*x] for x in p.get('slow', [])]; here = [(w, r2(b - a)) for w, b in words if a - 0.1 <= b < z]; film = lambda q: when(q, here, z - a); slow = [[film(b), film(e), v] for b, e, v in slow]; do = None
         if 'action' in p:
@@ -454,7 +474,7 @@ def main(path, engine, voices, only_check=False):
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
         scene['builds'] = [b for b in place.get('builds', []) if b.get('name') not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
         if p.get('resume'): still = None
-        nose = None if do else square_up(scene, size_of)
+        carry_blow(scene, blow); nose = None if do else square_up(scene, size_of); blow = thrown(scene) or blow
         still = hold_time(scene, still)
         nose = nose or next((m['target'] for f in scene['figures'] for m in f['moves'] if m['move'] == 'punch' and isinstance(m.get('target'), list)), None)
         for f in scene['figures']:
@@ -541,5 +561,8 @@ if __name__ == '__main__':
         assert one['a'] == {'at': [-0.7, 0.4], 'turn': 35} and one['b'] == {'at': [0.7, 0.4], 'turn': -35} and two['b'] == {'at': [0.7, 0.4]} and math.dist(three['d']['at'], three['c']['at']) >= 0.9 and three['d']['turn'] == 180, st
         assert feelings('talk~smirk @x', lambda q: 1.0) == [[0.98, 'smug'], [1.0, 'talk']] and feelings(['stoic'], lambda q: 0) == [[0, 'flat']]
         sh = {'lines': [{'see': 'ots_combat_clear a to=b'}, {'pictures': [{'see': 'dutch_tension_push a'}]}]}; presets(sh); assert sh['lines'][0]['see'] == 'over a to=b' and sh['lines'][1]['pictures'][0]['see'] == 'dutch a push_in', sh
+        one = {'place': 'p', 'effects': [], 'figures': [{'who': 'r', 'at': [0, 0], 'facing': 0, 'moves': [{'at': 1, 'move': 'punch'}]}, {'who': 'k', 'at': [2, 0], 'facing': 0, 'moves': []}]}; square_up(one, lambda w: 1.0); b = thrown(one)
+        two = {'place': 'p', 'effects': [{'effect': 'time_stop', 'on': 'k', 'from': 0, 'to': 2}], 'figures': [{'who': 'r', 'at': [9, 9], 'facing': 0, 'moves': [{'at': 0, 'move': 'stand'}]}]}; carry_blow(two, b)
+        assert two['effects'][0]['on'] == 'r' and two['figures'][0]['at'] == b['by']['at'] and two['figures'][0]['moves'][1]['target'] == b['move']['target'] and [f['who'] for f in two['figures']] == ['r', 'k'], two
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

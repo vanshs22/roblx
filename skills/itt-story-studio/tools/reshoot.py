@@ -4,12 +4,12 @@ A camera fault gets another camera (swung round, or pulled back); a still pictur
 exit 0 = gate passes. The log is renders/<name>-reshoot.json."""
 import json, math, pathlib, re, subprocess, sys
 
-CAMERA = re.compile(r'no face|face of|cuts the head|leaves the picture|is turned|is not whole|in front of|hides|camera|contrast|too dark|jumps')
+CAMERA = re.compile(r'no face|face of|cuts the head|leaves the picture|is turned|is not whole|in front of|hides|camera|contrast|too dark|jumps|same side')
 TRIES = (('swing', 25), ('swing', -25), ('back', 1.18))
 
 FRAMINGS = ('face', 'chest_up', 'waist_up', 'knees_up', 'whole_body', 'wide', 'far')   # camera.ts, tight to wide
 
-def reshot(camera, how, by, why=()):
+def reshot(camera, how, by, why=(), times=1):
     """A new camera from the first one, following what the fault asks: higher, or include someone; else swung, pulled back or pushed in.
     A key is either absolute (from/look) or tied to a body or a thing (on/framing/yaw)."""
     keys = json.loads(json.dumps(camera['keys']))
@@ -20,10 +20,10 @@ def reshot(camera, how, by, why=()):
         if wanted and 'on' in k: k['include'] = list(dict.fromkeys([*k.get('include', []), *(n for n in wanted if n != k['on'])]))
         if 'from' in k:
             (x, y, z), (a, b, c) = k['from'], k['look']; dx, dz = x - a, z - c
-            if high: k['from'] = [x, round(y + 0.35, 3), z]
+            if high: k['from'] = [x, round(y + 0.35 * times, 3), z]
             elif how == 'swing' and not wanted: r = math.radians(by); k['from'] = [round(a + dx * math.cos(r) + dz * math.sin(r), 3), y, round(c - dx * math.sin(r) + dz * math.cos(r), 3)]
-            elif how == 'back' or wanted: f = by if how == 'back' and not wanted else 1.18; k['from'] = [round(a + dx * f, 3), round(b + (y - b) * f, 3), round(c + dz * f, 3)]
-        elif high: k['rise'] = round(k.get('rise', 0.08) + 0.35, 3)
+            elif how == 'back' or wanted: f = by if how == 'back' and not wanted else 1.18 ** times; k['from'] = [round(a + dx * f, 3), round(b + (y - b) * f, 3), round(c + dz * f, 3)]
+        elif high: k['rise'] = round(k.get('rise', 0.08) + 0.35 * times, 3)
         elif how == 'swing' and not wanted:
             turn = 'yaw' if 'yaw' in k else 'side'; k[turn] = k.get(turn, 0) + by
         elif how == 'back' or wanted: k['framing'] = step(k, 1)
@@ -52,6 +52,7 @@ def main(engine, proj, name, *rest):
         print(r.stdout[-3000:], r.stderr[-800:], sep='')
         names = sorted(f.stem for f in (proj / 'shots').glob('*.json')); bad = {}
         for line in r.stdout.splitlines():
+            if m := re.match(r'BLOCK Pace: the cut to "(\w+)" shows the (same place from the same side)', line): bad.setdefault(m[1], []).append(m[2])
             if line.startswith('BLOCK ') and (m := re.match(r'BLOCK (\w+):\s*(.*)', line)) and m[1] in names: bad.setdefault(m[1], []).append(m[2])
         film = proj / 'renders' / f'{name}.mp4'
         if film.exists() and (proj / 'storyboard.json').exists():
@@ -65,7 +66,7 @@ def main(engine, proj, name, *rest):
         for n in todo:
             f = proj / 'shots' / f'{n}.json'; shot = json.loads(f.read_text()); first.setdefault(n, shot['camera'])
             how, by = ('push', 0.22) if any('still' in w for w in bad[n]) else TRIES[tried.get(n, 0)]
-            shot['camera'] = reshot(first[n], how, by, bad[n]); tried[n] = tried.get(n, 0) + 1; f.write_text(json.dumps(shot, indent=1))
+            tried[n] = tried.get(n, 0) + 1; shot['camera'] = reshot(first[n], how, by, bad[n], tried[n]); f.write_text(json.dumps(shot, indent=1))
             print(f'reshoot {n}: {how} {by} because {bad[n][0][:90]}')
 
 if __name__ == '__main__':
@@ -79,5 +80,6 @@ if __name__ == '__main__':
         assert reshot(t, 'swing', 25, ['put the camera higher'])['keys'][0] == {**t['keys'][0], 'rise': 0.43}
         assert reshot(t, 'swing', 25, ['Add "include" with mira to the camera', 'Add "include": "candle" to the camera.'])['keys'][0]['include'] == ['mira', 'candle']
         assert filmed('STILL    2.00s almost\nJUMP    33.43s the picture jumps\nLOUD 0.00s x\n') == [('STILL', 2.0, 'almost'), ('JUMP', 33.43, 'the picture jumps')]
+        assert reshot(c, 'swing', 25, ['put the camera higher'], 2)['keys'][0]['from'] == [0, 1.7, 4]
         print('selftest ok'); sys.exit(0)
     sys.exit(main(*sys.argv[1:]))
