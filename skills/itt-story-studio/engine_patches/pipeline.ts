@@ -58,8 +58,8 @@ const blurShader = {
 			vec3 sum = texture2D(tDiffuse, vUv).rgb;
 			float weight = 1.0;
 			float spin = fract(sin(dot(vUv, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831;
-			for (int i = 0; i < 56; i++) {
-				float k = (float(i) + 0.5) / 56.0;
+			for (int i = 0; i < 32; i++) {
+				float k = (float(i) + 0.5) / 32.0;
 				float r = sqrt(k) * radius;
 				float a = float(i) * 2.39996 + spin;
 				vec2 uv = vUv + vec2(cos(a), sin(a)) * r * texel;
@@ -76,7 +76,7 @@ const blurShader = {
 
 export const buildRenderer = (canvas: HTMLCanvasElement, width: number, height: number, fine: boolean) => {
 	const renderer = new WebGLRenderer({canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
-	renderer.setPixelRatio(fine ? 1.5 : 1);   // 2 costs twice as much and looks the same; 1 speckles at edges
+	renderer.setPixelRatio(fine ? 1.25 : 1);   // 1.5 cost a third more per picture for no visible gain; 1 speckles at edges
 	renderer.setSize(width, height, false);
 	renderer.outputColorSpace = SRGBColorSpace;
 	renderer.shadowMap.enabled = true;
@@ -112,8 +112,8 @@ export const buildFinish = (renderer: WebGLRenderer, scene: Scene, camera: Persp
 	composer.addPass(new RenderPass(scene, camera));
 	const shade = new GTAOPass(scene, camera, size.x, size.y);
 	shade.blendIntensity = FINISH.shade.strength;
-	shade.updateGtaoMaterial({radius: FINISH.shade.radius, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 12});
-	shade.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 8, rings: 2, samples: 12});
+	shade.updateGtaoMaterial({radius: FINISH.shade.radius, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 8});
+	shade.updatePdMaterial({lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 8, rings: 2, samples: 8});
 	const thin = air && buildAir(scene, camera, shade.depthTexture, air, size.y, centre);
 	leaveOut(shade, scene);
 	composer.addPass(shade);
