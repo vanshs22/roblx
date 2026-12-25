@@ -9,7 +9,7 @@ import {writeReport} from './report.mjs';
 import {placeNames, resolveBuildsAlone, resolveShort, timingTable} from './resolve.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const BROWSER = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+const BROWSER = process.env.BROWSER ?? '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const SOURCE = join(HERE, 'src');
 const BUNDLES = join(tmpdir(), 'block-shorts-bundles', createHash('sha256').update(HERE).digest('hex').slice(0, 16));
 
@@ -111,15 +111,16 @@ const openKit = async () => {
 	[process.stdout, process.stderr].forEach(hideMeasurements);
 	const serveUrl = await bundled();
 	const renderer = await import('@remotion/renderer');
-	const chromiumOptions = {gl: 'angle'};
-	const browser = await renderer.openBrowser('chrome', {browserExecutable: BROWSER, chromiumOptions, logLevel: 'error'});
+	const chromiumOptions = {gl: process.env.GL ?? 'angle'};
+	const chromeMode = process.env.CHROME_MODE;   // 'chrome-for-testing' lets Chrome use an NVIDIA GPU on Linux (tools/colab_job.py)
+	const browser = await renderer.openBrowser('chrome', {browserExecutable: BROWSER, chromiumOptions, chromeMode, logLevel: 'error'});
 	const logs = [];
 	const onBrowserLog = ({text}) => {
 		const at = text.indexOf('KIT|');
 		if (at >= 0) logs.push(JSON.parse(text.slice(at + 4)));
 		else if (/rror/.test(text)) console.log(`browser: ${text.slice(0, 600)}`);
 	};
-	const shared = {serveUrl, puppeteerInstance: browser, browserExecutable: BROWSER, chromiumOptions, onBrowserDownload: refuseDownload, onBrowserLog, timeoutInMilliseconds: 600_000, logLevel: 'error'};
+	const shared = {serveUrl, puppeteerInstance: browser, browserExecutable: BROWSER, chromiumOptions, chromeMode, onBrowserDownload: refuseDownload, onBrowserLog, timeoutInMilliseconds: 600_000, logLevel: 'error'};
 	const compose = (plan) => renderer.selectComposition({...shared, id: 'Short', inputProps: plan});
 	const close = () => (browser.connection?.send ? browser.connection.send('Browser.close') : browser.close({silent: true}));
 	return {renderer, shared, logs, compose, close};
