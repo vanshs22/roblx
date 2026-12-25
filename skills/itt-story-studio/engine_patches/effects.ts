@@ -263,14 +263,17 @@ const flameBend: Maker = ({size, colour, t0}, roll) => {
 	tongue.userData.flat = true;
 	tongue.frustumCulled = false;
 	tongue.renderOrder = 7;
-	const long = size * 0.5;
+	const long = size * 0.6;
+	let away = 1;   // the flame is blown away from the face we are looking at, never into it
 	const up = new Vector3(0, 1, 0);
 	const tip = new Vector3();
 	const bendAt = (t: number) => (t0 <= 0.01 ? 1 : Math.min(1, t / 0.25));   // a picture that opens on it finds it already bent
 	const body: Effect = {
 		object: tongue,
-		pose: ({t, spot, camera, strength}) => {
+		pose: ({t, spot, camera, look, strength}) => {
 			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion).setY(0).normalize();
+			away = spot.clone().sub(look).dot(right) < -0.02 ? -1 : 1;
+			right.multiplyScalar(away);
 			const bend = bendAt(t);
 			const at = spot.clone().addScaledVector(up, -0.05);
 			const spots = geometry.attributes.position;
@@ -279,7 +282,7 @@ const flameBend: Maker = ({size, colour, t0}, roll) => {
 				const lean = bend * (Math.PI / 2) * Math.min(1, u * 1.7) + 0.06 * Math.sin(t * 23 - u * 9) * u;
 				const along = right.clone().multiplyScalar(Math.sin(lean)).addScaledVector(up, Math.cos(lean));
 				if (k) at.addScaledVector(along, long / rows);
-				const side = along.clone().cross(camera.position.clone().sub(at)).normalize().multiplyScalar(size * 0.11 * (1 - 0.25 * bend));
+				const side = along.clone().cross(camera.position.clone().sub(at)).normalize().multiplyScalar(size * 0.15 * (1 - 0.25 * bend));
 				spots.setXYZ((rows - k) * 2, at.x - side.x, at.y - side.y, at.z - side.z);
 				spots.setXYZ((rows - k) * 2 + 1, at.x + side.x, at.y + side.y, at.z + side.z);
 			}
@@ -294,7 +297,7 @@ const flameBend: Maker = ({size, colour, t0}, roll) => {
 		swarm(24, flat({map: softDot(), color: hot('#ffb347', 3), opacity: 0.9, blending: AdditiveBlending}), (i, {t, camera, strength}) => {
 			const [a, b, c] = seeds[i];
 			const go = (t * 1.6 + a) % 1;
-			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+			const right = new Vector3(away, 0, 0).applyQuaternion(camera.quaternion);
 			const at = tip.clone().addScaledVector(right, go * long * 0.9 * bendAt(t));
 			at.y += (b - 0.5) * go * long * 0.5 + go * go * 0.05;
 			const wide = (0.008 + c * 0.012) * (1 - go) * strength * bendAt(t);
@@ -303,7 +306,7 @@ const flameBend: Maker = ({size, colour, t0}, roll) => {
 		swarm(40, flat({map: softDot(), color: new Color('#e8f0ff'), opacity: 0.35}), (i, {t, spot, camera, strength}) => {
 			const [a, b, c] = seeds[40 + i];
 			const go = (t * 1.8 + a) % 1;
-			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+			const right = new Vector3(away, 0, 0).applyQuaternion(camera.quaternion);
 			const at = spot.clone().lerp(camera.position, 0.1).addScaledVector(right, (go - 0.75) * size * 1.2);
 			at.y += (b - 0.5) * go * size * 0.35 + 0.02;
 			const wide = size * (0.03 + 0.1 * go * c) * strength;
@@ -540,12 +543,14 @@ const timeStop: Maker = ({amount, size, colour, t0}, roll) => {
 			const wide = (0.008 + d * d * 0.032) * strength;
 			return {at, size: [wide, wide]};
 		}),
-		swarm(64, flat({map: softDot(), color: hot('#bfe0ff', 2.2), opacity: 0.6, blending: AdditiveBlending}), (i, {t, spot, strength}) => {
+		swarm(64, flat({map: softDot(), color: hot('#bfe0ff', 2.2), opacity: 0.6, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
 			const go = t / 0.45;   // only in the picture where time stops
 			if (go > 1 || t0 <= 0.01) return null;
 			const reach = size * (0.2 + 3.2 * go);
-			const wide = 0.16 * (1 - go) * strength;
-			return {at: new Vector3(spot.x + Math.cos((i / 64) * TURN) * reach, spot.y, spot.z + Math.sin((i / 64) * TURN) * reach), size: [wide, wide]};
+			const at = new Vector3(spot.x + Math.cos((i / 64) * TURN) * reach, spot.y, spot.z + Math.sin((i / 64) * TURN) * reach);
+			const near = at.distanceTo(camera.position);   // the ring passes the lens: a dot near it shrinks away, never a white blob that pops
+			const wide = Math.min(0.16 * (1 - go), 0.03 * near) * Math.min(1, Math.max(0, (near - 1) / 1.5)) * strength;
+			return {at, size: [wide, wide]};
 		}),
 	);
 };
@@ -636,6 +641,6 @@ export const buildEffects = (plans: EffectPlan[], spotOf: (plan: EffectPlan, t: 
 		}
 		for (const {plan, object} of eyes) object.visible = strengthOf(plan, t) > 0.5;
 	};
-	const drained = (t: number) => Math.max(0, ...drains.map((plan) => strengthOf(plan, t)));
+	const drained = (t: number) => Math.max(0, ...drains.map((plan) => strengthOf(plan, t) * Math.min(1, plan.amount ?? 1)));
 	return {group, pose, shake, drained};
 };

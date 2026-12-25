@@ -76,7 +76,11 @@ def hold_time(scene, still):
             if m:
                 T = max(T, 0.4); m['at'] = r2(T - 0.4); f['frozen'] = [T, T]; f['still'] = True   # 0.4 s in, the arm is fully out
                 still['pose'] = {'at': f['at'], 'facing': f['facing'], 'moves': [{'at': 0, 'move': 'stand'}, {**m, 'at': 0}]}
+                if isinstance(m.get('target'), list) and len(scene['figures']) > 1:   # the one about to be hit is kept too: a stopped fist never hangs at nobody
+                    g = min((g for g in scene['figures'] if g is not f), key=lambda g: math.dist(g['at'], (m['target'][0], m['target'][2]))); still['hit'] = g
         scene['stopped'] = T; still['T'] = T; still['crowds'] = scene.get('crowds')
+    if still.get('hit') and any(f['who'] == who for f in scene['figures']) and not any(f['who'] == still['hit']['who'] for f in scene['figures']):
+        scene['figures'].append({**still['hit'], 'moves': [{'at': 0, 'move': 'stand'}]})
     on = who if any(f['who'] == who for f in scene['figures']) else next((f['who'] for f in scene['figures']), None)
     scene['effects'] = rest + ([{'effect': 'time_stop', 'on': on, 'from': T, 'to': stop['to'] if stop else 60, 'size': still['size']}] if on else []) + [{'effect': 'drain', 'from': T, 'to': 60, 'amount': 0.65}]
     return still

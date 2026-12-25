@@ -1,4 +1,4 @@
-import {Box3, type InstancedMesh, type Intersection, Matrix4, type Mesh, type MeshBasicMaterial, type Object3D, PerspectiveCamera, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
+import {Box3, type InstancedMesh, type Intersection, Matrix4, type Mesh, type MeshBasicMaterial, MeshStandardMaterial, type Object3D, PerspectiveCamera, PointLight, Quaternion, Raycaster, Scene, Vector2, Vector3, type WebGLRenderer} from 'three';
 import {BODY, buildFigure, type Figure, STUD} from './body';
 import {buildRig, drawnBox, isPartOfRig, isSeenThrough, mouthFault, type Rig} from './builds';
 import {buildCameraPath} from './camera';
@@ -375,6 +375,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 		for (const rig of rigs.values()) rig.pose(t);
 		effects.shake(camera, t);
 		for (const object of loose.values()) { const wick = object.getObjectByName('wick'); if (wick) wick.visible = true; }
+		cold.value = effects.drained(t) > 0 ? Math.min(1, effects.drained(t) / 0.65) : 0;
 		effects.pose(t, camera, focus.look);
 		scene.updateMatrixWorld(true);
 		return focus;
@@ -418,6 +419,18 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	};
 	const passing = (actor: Actor, t: number) => actor.plan.moves.some(({move, t: from, length: lasts}) => ['hand_over', 'receive'].includes(move) && t >= from + 0.15 && t <= from + (lasts ?? 1.1) - 0.2);
 	const people = () => [...actors.values()].map(({figure}) => figure.root as Object3D).concat(crowds.map(({group}) => group), [...rigs.values()].map(({root}) => root));
+	const cold = {value: 0};   // a steel-blue edge on everybody held still, so that dark skin and dark cloth keep their shape when the colour goes
+	if (shot.effects.some(({effect}) => effect === 'drain')) for (const root of people()) root.traverse((object) => {
+		for (const material of [(object as Mesh).material ?? []].flat()) {
+			if (!(material instanceof MeshStandardMaterial) || material.userData.rimmed) continue;
+			material.userData.rimmed = true;
+			material.onBeforeCompile = (shader) => {
+				shader.uniforms.cold = cold;
+				shader.fragmentShader = 'uniform float cold;\n' + shader.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight += vec3(0.22, 0.45, 1.0) * cold * pow(1.0 - saturate(dot(normalize(vViewPosition), normal)), 3.0) * 1.4;\n#include <opaque_fragment>');
+			};
+			material.needsUpdate = true;
+		}
+	});
 	const wordSpots = (object: Object3D) => {
 		const spots: Vector3[] = [];
 		object.traverse((part) => {
