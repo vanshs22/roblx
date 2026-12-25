@@ -28,6 +28,35 @@ def pictures(line): return line.get('pictures') or [line]
 
 STRIKES = ('punch', 'kick', 'slap', 'headbutt', 'shove')
 
+ARM, NOSE, HIGH, SHOULDER = 0.92, 0.25, 1.47, 0.22   # metres, measured: puncher to who is hit; hit to where the fist stops (5 cm off the face); how high (a blocky arm is 0.52 long: chin, not brow); shoulder beside the spine
+
+def square_up(scene, sizes):
+    """A punch at a person: the puncher stands at arm's length, turned to them, and the fist stops at their nose. A written point, not a name, so that a held pose never moves.
+    Returns that point for the camera, or None."""
+    point = None
+    for f in scene['figures']:
+        for m in f['moves']:
+            if m['move'] != 'punch' or 'target' in m: continue
+            named = m.pop('thing', None) if any(g['who'] == m.get('thing') for g in scene['figures']) else None
+            others = [g for g in scene['figures'] if g is not f and (not named or g['who'] == named)]
+            if not others: continue
+            g = min(others, key=lambda g: math.dist(g['at'], f['at'])); d = math.dist(g['at'], f['at']) or 1; u = ((g['at'][0] - f['at'][0]) / d, (g['at'][1] - f['at'][1]) / d)
+            if not any('to' in x and x['move'] in ('walk', 'run', 'back_off') for x in f['moves']):
+                m.setdefault('hand', 'right' if (u[0], -u[1]) > (0, 0) else 'left')   # the arm on the lens's side of two people, never the far one
+                side = SHOULDER if m['hand'] == 'right' else -SHOULDER; lens = 1 if m['hand'] == 'right' else -1
+                g['facing'] = round(math.degrees(math.atan2(-u[0] * 0.87 - u[1] * lens * 0.5, -u[1] * 0.87 + u[0] * lens * 0.5)))   # the one hit turns 30 degrees to the lens: the face and the fist in one picture
+                f['at'] = [r2(g['at'][0] - u[0] * ARM + u[1] * side), r2(g['at'][1] - u[1] * ARM - u[0] * side)]; f['facing'] = round(math.degrees(math.atan2(u[0], u[1])))
+            point = m['target'] = [r2(g['at'][0] - u[0] * NOSE), r2(HIGH * sizes(g['who'])), r2(g['at'][1] - u[1] * NOSE)]
+    return point
+
+def punch_view(see, nose, bodies):
+    """"fist rook to=kael" with a punch in it: film the one who is hit, from the puncher's side, both heads and the gap between them. None when it does not apply."""
+    w = see.split()
+    hit = next((x[3:] for x in w if x.startswith('to=')), None)
+    if not nose or w[0] != 'fist' or hit not in bodies or w[1] not in bodies: return None
+    a, b = bodies[w[1]]['at'], bodies[hit]['at']
+    return f'fist {hit} to={w[1]} near:1.55 level', [(a[0] + b[0]) / 2, nose[1] - 0.25, (a[1] + b[1]) / 2]
+
 def hold_time(scene, still):
     """Once time stops it stays stopped, in every later picture: grey, dust, a still crowd, and the one caught mid-deed in the same pose, on the same spot.
     Returns what is held, None while time runs. A picture with "resume" lets it run again."""
@@ -384,7 +413,9 @@ def main(path, engine, voices, only_check=False):
         mine = [{**{k: v for k, v in b.items() if k not in ('do', 'feel')}, **({'moves': acting(b['do'], at, b['at'][::2] if len(b.get('at', [])) == 3 else b.get('at', (0, 0)), b.get('facing', 0))} if 'do' in b else {}), **({'faces': feelings(b['feel'], at)} if 'feel' in b else {})} for b in p.get('builds', [])]
         scene['builds'] = [b for b in place.get('builds', []) if b.get('name') not in (*p.get('without', []), *(m['name'] for m in mine))] + mine; scene['builds'] = [{**b, 'build': b['build'] + '_off'} if p.get('lamps') == 0 and (LIB / 'builds' / f'{b["build"]}_off.json').exists() else b for b in scene['builds']]; scene['effects'] = [{'from': 0, **timed(f)} for f in p.get('fx', [])] + (do['fx'] if do else []); cap = {'captions': scene.pop('captions')} if 'captions' in scene else {}
         if p.get('resume'): still = None
+        nose = None if do else square_up(scene, size_of)
         still = hold_time(scene, still)
+        nose = nose or next((m['target'] for f in scene['figures'] for m in f['moves'] if m['move'] == 'punch' and isinstance(m.get('target'), list)), None)
         for f in scene['figures']:
             for m in [m for m in f['moves'] if m['move'] in STRIKES and 'frozen' not in f]:   # a blow is felt and heard at the frame it lands
                 scene['effects'].append({'effect': 'shake', 'from': r2(m['at'] + 0.3), 'to': r2(m['at'] + 0.6), 'size': 2})
@@ -400,7 +431,8 @@ def main(path, engine, voices, only_check=False):
             if 'name' in x and 'at' in x: bodies.setdefault(x['name'], {'at': [x['at'][0], x['at'][-1]], 'lift': x['at'][1] if len(x['at']) == 3 else 0, 'facing': 0, 'height': 0.55, 'moves': []})
         for c, e in zip(g['cams'], [x['at'] for x in g['cams'][1:]] + [z]):
             b, l, n = c['at'], c['l'], c['n']; see = c.get('see', ''); q = {**p, 'see': see}; seen_shots += 1; nn = f'{seen_shots:02d}_{l["step"]}'; b0, e0 = S(b - a), S(e - a)
-            cam = c.get('camera') or (camera(see, bodies, b0, e0, do and do['contact']) if see.split()[0] in ANGLES else looked_at(see, place, people, at, [x['name'] for x in p.get('builds', [])], [x['name'] for x in p.get('things', []) if 'name' in x], [x['name'] for x in p.get('things', []) if 'name' in x and x.get('held_by') in ((aimed(q),) if aimed(q) and see.startswith('mid') else people)]))
+            hit = None if do else punch_view(see, nose, bodies) if see else None
+            cam = c.get('camera') or (camera(hit[0] if hit else see, bodies, b0, e0, hit[1] if hit else do and do['contact']) if see.split()[0] in ANGLES else looked_at(see, place, people, at, [x['name'] for x in p.get('builds', [])], [x['name'] for x in p.get('things', []) if 'name' in x], [x['name'] for x in p.get('things', []) if 'name' in x and x.get('held_by') in ((aimed(q),) if aimed(q) and see.startswith('mid') else people)]))
             if c.get('see') and see.split()[0] in ANGLES and empty(cam, {k: v for k, v in bodies.items()}, e0): lost.append(f'line {n}: "{see}" shows nobody. Another angle, or move them')
             if 'from' in cam.get('keys', [{}])[-1] and bodies: wide.append(whole(cam, bodies, e0))
             cam = {**cam, 'keys': [{**k, 'at': k['at'] if k['at'] == 'end' else film(k['at']), **({'focus': next(iter(people))} if 'from' in k and people and 'focus' not in k else {})} for k in cam['keys']]} if 'keys' in cam else cam
@@ -460,5 +492,8 @@ if __name__ == '__main__':
         assert all(len(v) == 3 for v in TONES.values()) and TONES['whisper'][2] < 0 < TONES['shout'][2]
         known = ' '.join(p.read_text(errors='ignore') for p in (pathlib.Path(__file__).parent.parent / 'engine_patches').glob('*.ts')) + ' run clock calendar sign words scared terrified shock sad smug annoyed angry shout'
         unknown = [w for signs in SAID['states'].values() for w in signs if not re.search(rf'\b{w}', known)]; assert not unknown, f'signs nothing can draw: {unknown}'
+        sc = {'figures': [{'who': 'r', 'at': [-2, 0], 'facing': 0, 'moves': [{'at': 0, 'move': 'punch'}]}, {'who': 'k', 'at': [1, 0], 'facing': 0, 'moves': []}]}
+        p = square_up(sc, lambda w: 1.0); r = sc['figures'][0]
+        assert p == [round(1 - NOSE, 2), HIGH, 0] and r['moves'][0]['target'] == p and r['facing'] == 90 and abs(r['at'][0] - (1 - ARM)) < 0.01 and abs(r['at'][1] + SHOULDER) < 0.01 and r['moves'][0]['hand'] == 'right', (p, r)
         print('selftest ok'); sys.exit(0)
     v = pathlib.Path(a[a.index('--voices') + 1]) if '--voices' in a else None; sys.exit(main(a[0], a[1], v, '--check' in a))

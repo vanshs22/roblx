@@ -6,6 +6,7 @@ import {buildCrowd, type CutOff, type Standing} from './crowd';
 import {buildEffects} from './effects';
 import {buildBirds, buildPile} from './flocks';
 import {type Actor, armsOutUnasked, castActor, footsteps, holderOf, contactsIn, gripsAt, landings, keepThings, placeThing, pointOf, poseActor, prepareReaches, reachMisses, thingMiddle, turnAt, walkAt, type World} from './moves';
+import {hour} from './parts';
 import {bodyBehindArms, type BodyPart, crossingBetween, crossingsWithin, pointsOf} from './overlap';
 import {buildFinish} from './pipeline';
 import {buildPlace, lampsAt, makeThing, softShadow} from './place';
@@ -106,6 +107,7 @@ const isPartOf = (object: Object3D, root: Object3D) => {
 const FACE_LIGHT: Record<string, [string, number]> = {noon: ['#fff4e2', 2.6], morning: ['#ffeed2', 2.8], overcast: ['#fff4e6', 3], golden: ['#ffe2b8', 3.4], sunset: ['#ffd9b0', 4.6], night: ['#ffe0bd', 6.5]};
 
 export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, width: number, height: number) => {
+	hour.night = shot.time === 'night';
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(30, width / height, 0.12, 900);
 	const actors = new Map<string, Actor>();
@@ -295,6 +297,8 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 	const spotOf = ({effect, who, hand, thing, at, rise}: EffectPlan, t: number) => {
 		const spot = new Vector3(...(at ?? [0, 0, 0]));
 		if (thing) spot.copy(thingMiddle(world, thing, t));
+		const wick = effect === 'flame_bend' && thing ? loose.get(thing)?.getObjectByName('wick') : undefined;
+		if (wick) wick.visible = false, wick.getWorldPosition(spot);
 		if (who) {
 			const {figure, scale, plan: own} = actors.get(who)!;
 			if (hand) (hand === 'left' ? figure.handL : figure.handR).getWorldPosition(spot);
@@ -370,6 +374,7 @@ export const buildStage = (renderer: WebGLRenderer, plan: Plan, shot: ShotPlan, 
 		lightFace(focus.look);
 		for (const rig of rigs.values()) rig.pose(t);
 		effects.shake(camera, t);
+		for (const object of loose.values()) { const wick = object.getObjectByName('wick'); if (wick) wick.visible = true; }
 		effects.pose(t, camera, focus.look);
 		scene.updateMatrixWorld(true);
 		return focus;

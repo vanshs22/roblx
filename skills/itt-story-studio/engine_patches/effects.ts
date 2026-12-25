@@ -223,18 +223,81 @@ const magicRibbons: Maker = ({amount, size, colour}, roll) => {
 	});
 };
 
-// somebody blows: the flame lies over sideways and the breath shows
-const flameBend: Maker = ({size, colour}, roll) => {
+const FLAME = `
+	uniform float time; uniform float strength; uniform vec3 inner; uniform vec3 outer; uniform float seed;
+	varying vec2 vUv;
+	float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+	float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+		return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+	float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.1 + 7.0) * 0.3 + noise(p * 4.3 + 19.0) * 0.15; }
+	void main() {
+		float x = (vUv.x - 0.5) * 2.0; float y = vUv.y;
+		float bend = (fbm(vec2(y * 2.2 - time * 2.4 + seed, time * 0.6)) - 0.5) * 0.9 * y;
+		float body = 1.0 - smoothstep(0.0, 1.0, abs(x + bend) / (0.78 * pow(1.0 - y, 0.62) * smoothstep(-0.08, 0.16, y) + 0.001));
+		float lick = fbm(vec2(x * 2.6 + seed, y * 2.4 - time * 3.1));
+		float heat = body * 1.5 - y * 0.55 - lick * 0.95 * (0.35 + y);
+		float edge = smoothstep(0.02, 0.1, heat);
+		vec3 colour = mix(outer, inner, smoothstep(0.12, 0.42, heat));
+		colour = mix(colour, vec3(2.7, 2.3, 1.2), smoothstep(0.55, 0.95, heat));
+		gl_FragColor = vec4(colour * edge, edge) * strength;
+	}`;
+
+const flameMaterial = (colour: string | undefined, seed: number) =>
+	new ShaderMaterial({
+			transparent: true,
+			premultipliedAlpha: true,
+			depthWrite: false,
+			side: DoubleSide,
+			uniforms: {time: {value: 0}, strength: {value: 1}, seed: {value: seed}, inner: {value: hot(colour ?? '#ff9a1e', 2)}, outer: {value: hot(colour ?? '#ee3a12', 1.5)}},
+			vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+			fragmentShader: FLAME,
+		});
+
+// somebody blows: one tongue of flame stands on the wick and lies over along a curve, embers torn off its tip
+const flameBend: Maker = ({size, colour, t0}, roll) => {
 	const seeds = seedsFor(80, roll);
-	const flame = hot(colour ?? '#ffb347', 3);
+	const rows = 20;
+	const geometry = new PlaneGeometry(1, 1, 1, rows);
+	const material = flameMaterial(colour, roll() * 50);
+	const tongue = new Mesh(geometry, material);
+	tongue.userData.flat = true;
+	tongue.frustumCulled = false;
+	tongue.renderOrder = 7;
+	const long = size * 0.5;
+	const up = new Vector3(0, 1, 0);
+	const tip = new Vector3();
+	const bendAt = (t: number) => (t0 <= 0.01 ? 1 : Math.min(1, t / 0.25));   // a picture that opens on it finds it already bent
+	const body: Effect = {
+		object: tongue,
+		pose: ({t, spot, camera, strength}) => {
+			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion).setY(0).normalize();
+			const bend = bendAt(t);
+			const at = spot.clone().addScaledVector(up, -0.05);
+			const spots = geometry.attributes.position;
+			for (let k = 0; k <= rows; k++) {   // row 0 of a plane is its top edge
+				const u = k / rows;
+				const lean = bend * (Math.PI / 2) * Math.min(1, u * 1.7) + 0.06 * Math.sin(t * 23 - u * 9) * u;
+				const along = right.clone().multiplyScalar(Math.sin(lean)).addScaledVector(up, Math.cos(lean));
+				if (k) at.addScaledVector(along, long / rows);
+				const side = along.clone().cross(camera.position.clone().sub(at)).normalize().multiplyScalar(size * 0.11 * (1 - 0.25 * bend));
+				spots.setXYZ((rows - k) * 2, at.x - side.x, at.y - side.y, at.z - side.z);
+				spots.setXYZ((rows - k) * 2 + 1, at.x + side.x, at.y + side.y, at.z + side.z);
+			}
+			tip.copy(at);
+			spots.needsUpdate = true;
+			material.uniforms.time.value = t;
+			material.uniforms.strength.value = strength;
+		},
+	};
 	return together(
-		swarm(140, flat({map: softDot(), color: flame, opacity: 0.45, blending: AdditiveBlending}), (i, {t, spot, camera, strength}) => {
-			const along = i / 140;
-			const bend = Math.min(1, t / 0.15);
+		body,
+		swarm(24, flat({map: softDot(), color: hot('#ffb347', 3), opacity: 0.9, blending: AdditiveBlending}), (i, {t, camera, strength}) => {
+			const [a, b, c] = seeds[i];
+			const go = (t * 1.6 + a) % 1;
 			const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
-			const at = spot.clone().lerp(camera.position, 0.08).addScaledVector(right, along * size * 0.7 * bend);
-			at.y += along * size * (0.5 * (1 - bend) + 0.08) + Math.sin(t * 30 + i) * 0.008;
-			const wide = size * 0.13 * (1 - along) ** 0.7 * (1 + 0.15 * Math.sin(t * 47 + i * 0.3)) * strength;
+			const at = tip.clone().addScaledVector(right, go * long * 0.9 * bendAt(t));
+			at.y += (b - 0.5) * go * long * 0.5 + go * go * 0.05;
+			const wide = (0.008 + c * 0.012) * (1 - go) * strength * bendAt(t);
 			return {at, size: [wide, wide]};
 		}),
 		swarm(40, flat({map: softDot(), color: new Color('#e8f0ff'), opacity: 0.35}), (i, {t, spot, camera, strength}) => {
@@ -290,36 +353,9 @@ const puff: Maker = ({amount, size, colour}, roll) =>
 		return {at: new Vector3(spot.x + Math.cos(angle) * out, spot.y + 0.1 + c * 0.3 * size + u * 0.25, spot.z + Math.sin(angle) * out), size: (0.25 + u * 0.35) * size * (1 - u ** 2)};
 	}, roll);
 
-const FLAME = `
-	uniform float time; uniform float strength; uniform vec3 inner; uniform vec3 outer; uniform float seed;
-	varying vec2 vUv;
-	float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-	float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
-		return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-	float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.1 + 7.0) * 0.3 + noise(p * 4.3 + 19.0) * 0.15; }
-	void main() {
-		float x = (vUv.x - 0.5) * 2.0; float y = vUv.y;
-		float bend = (fbm(vec2(y * 2.2 - time * 2.4 + seed, time * 0.6)) - 0.5) * 0.9 * y;
-		float body = 1.0 - smoothstep(0.0, 1.0, abs(x + bend) / (0.78 * pow(1.0 - y, 0.62) * smoothstep(-0.08, 0.16, y) + 0.001));
-		float lick = fbm(vec2(x * 2.6 + seed, y * 2.4 - time * 3.1));
-		float heat = body * 1.5 - y * 0.55 - lick * 0.95 * (0.35 + y);
-		float edge = smoothstep(0.02, 0.1, heat);
-		vec3 colour = mix(outer, inner, smoothstep(0.12, 0.42, heat));
-		colour = mix(colour, vec3(2.7, 2.3, 1.2), smoothstep(0.55, 0.95, heat));
-		gl_FragColor = vec4(colour * edge, edge) * strength;
-	}`;
-
 const fire: Maker = ({amount, size, colour}, roll) => {
 	const tongues = Array.from({length: 3}, (_, i) => {
-		const material = new ShaderMaterial({
-			transparent: true,
-			premultipliedAlpha: true,
-			depthWrite: false,
-			side: DoubleSide,
-			uniforms: {time: {value: 0}, strength: {value: 1}, seed: {value: roll() * 50}, inner: {value: hot(colour ?? '#ff9a1e', 2)}, outer: {value: hot(colour ?? '#ee3a12', 1.5)}},
-			vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-			fragmentShader: FLAME,
-		});
+		const material = flameMaterial(colour, roll() * 50);
 		const geometry = new PlaneGeometry(0.95, 1.35);
 		geometry.translate(0, 0.62, 0);
 		const mesh = new Mesh(geometry, material);

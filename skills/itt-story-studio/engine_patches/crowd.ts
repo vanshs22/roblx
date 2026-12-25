@@ -122,8 +122,9 @@ const spreadLooks = (members: Member[], guests: number, looks: number) => {
 			return;
 		}
 		const gapTo = (look: number) => Math.min(Infinity, ...worn.flatMap((other, k) => (other === look ? Math.hypot(members[k].at[0] - at[0], members[k].at[1] - at[1]) : [])));
-		const least = Math.min(...used.slice(guests));
-		const free = used.map((count, look) => ({count, look})).filter(({count, look}) => look >= guests && count <= least + 1);
+		const from = looks > guests ? guests : 0;   // a story with its own folk repeats them; strangers in today's clothes stay out
+		const least = Math.min(...used.slice(from));
+		const free = used.map((count, look) => ({count, look})).filter(({count, look}) => look >= from && count <= least + 1);
 		const best = free.map(({look, count}) => ({look, score: Math.min(gapTo(look), 9) - count * 1.5})).sort((a, b) => b.score - a.score)[0];
 		used[best.look]++;
 		worn.push(best.look);
@@ -136,7 +137,7 @@ export const buildCrowd = (plan: CrowdPlan, cast: Record<string, CastEntry>, nam
 	const roll = seeded(plan.seed * 97 + 5);
 	const members = membersOf(plan, plan.rope ? onRope(plan, world) : spotsIn(plan, avoid, cut, roll), length, roll);
 	const guests = plan.cast.filter((who) => !named.includes(who)).slice(0, members.length);
-	const others = townsfolk(Math.min(MOST_LOOKS, members.length - guests.length), plan.seed, named.map((who) => cast[who].top.colour), plan.feet);
+	const others = guests.length >= 6 ? [] : townsfolk(Math.min(MOST_LOOKS, members.length - guests.length), plan.seed, named.map((who) => cast[who].top.colour), plan.feet);
 	const looks = [...guests.map((who) => cast[who]), ...others];
 	const worn = spreadLooks(members, guests.length, looks.length);
 	const troupes: Troupe[] = looks.map((entry, k) => {

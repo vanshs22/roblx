@@ -3,7 +3,7 @@ import {rounded, solid} from './body';
 import {tint} from './garments';
 import {HOME_THINGS} from './home-things';
 import {MORE_THINGS} from './more-things';
-import {at, ball, board, box, bulb, doorAt, facade, foliage, gable, gableWall, glowOf, group, hull, lines, noteWords, lit, METAL, painted, plain, post, rockShape, ROOFS, shelfRow, type ThingMaker, WARM, windowAt} from './parts';
+import {at, ball, board, box, bulb, doorAt, facade, foliage, gable, gableWall, glowOf, group, hour, hull, lines, noteWords, lit, METAL, painted, plain, post, rockShape, ROOFS, shelfRow, type ThingMaker, WARM, windowAt} from './parts';
 import {seeded} from './pen';
 import {block, surface} from './surfaces';
 
@@ -503,7 +503,7 @@ export const THINGS: Record<string, ThingMaker> = {
 		const [w, h] = o.size ?? [1.5, 1.6, 0];
 		const view = painted(w, h, (pen, pw, ph) => {
 			const sky = pen.createLinearGradient(0, 0, 0, ph);
-			const dark = o.lamps > 1.2;
+			const dark = hour.night || o.lamps > 1.2;
 			sky.addColorStop(0, o.colour ?? (dark ? '#101c44' : '#6fb4ea'));
 			sky.addColorStop(0.8, dark ? '#3a4f8c' : '#e9f3f7');
 			pen.fillStyle = sky;
@@ -577,6 +577,7 @@ export const THINGS: Record<string, ThingMaker> = {
 	candle: (o) => {   // a stub in a brass dish, its flame a bright drop
 		const g = group(at(post(0.1, 0.02, '#b9974e', 0.1, 20), 0, 0.01, 0), at(post(0.045, 0.16, o.colour ?? '#f1e6c8', 0.045, 16), 0, 0.1, 0));
 		const flame = bulb(0.035, Math.max(0.5, o.lamps));
+		flame.name = 'wick';   // a flame_bend effect stands on it and takes its place
 		flame.scale.set(1, 1.9, 1);
 		g.add(at(flame, 0, 0.24, 0), lit(Math.max(0.35, o.lamps), 3.2, 5, 0.24));
 		return g;

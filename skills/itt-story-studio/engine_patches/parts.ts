@@ -86,26 +86,29 @@ export const board = (w: number, h: number, text: string, back: string, ink: str
 		lettering(pen, pw, ph, text, ink);
 	});
 
+export const hour = {night: false};   // set by the stage: a window never shows a blue day in a night picture
+
 export const pane = (w: number, h: number, lamps: number, seed: number) => {
-	const glowing = lamps > 0 && seeded(seed * 31 + 3)() < 0.35 + lamps * 0.4;
+	const {night} = hour;
+	const glowing = (night || lamps > 0) && seeded(seed * 31 + 3)() < 0.35 + lamps * 0.4;
 	const glass = painted(
 		w,
 		h,
 		(pen, pw, ph) => {
 			const sky = pen.createLinearGradient(0, 0, pw * 0.3, ph);
-			sky.addColorStop(0, glowing ? '#ffe3a1' : '#a9d3ee');
-			sky.addColorStop(0.55, glowing ? '#ffc766' : '#5f95bd');
-			sky.addColorStop(1, glowing ? '#f2a44c' : '#36607f');
+			sky.addColorStop(0, glowing ? '#ffe3a1' : night ? '#22345c' : '#a9d3ee');
+			sky.addColorStop(0.55, glowing ? '#ffc766' : night ? '#131f3d' : '#5f95bd');
+			sky.addColorStop(1, glowing ? '#f2a44c' : night ? '#0b1226' : '#36607f');
 			pen.fillStyle = sky;
 			pen.fillRect(0, 0, pw, ph);
-			pen.fillStyle = 'rgba(255,255,255,0.28)';
+			pen.fillStyle = night && !glowing ? 'rgba(170,200,255,0.10)' : 'rgba(255,255,255,0.28)';
 			pen.beginPath();
 			pen.moveTo(pw * 0.1, ph);
 			pen.lineTo(pw * 0.5, 0);
 			pen.lineTo(pw * 0.72, 0);
 			pen.lineTo(pw * 0.32, ph);
 			pen.fill();
-			pen.fillStyle = glowing ? 'rgba(160,80,30,0.4)' : 'rgba(245,240,228,0.75)';
+			pen.fillStyle = glowing ? 'rgba(160,80,30,0.4)' : night ? 'rgba(40,48,74,0.75)' : 'rgba(245,240,228,0.75)';
 			pen.beginPath();
 			pen.moveTo(0, 0);
 			pen.quadraticCurveTo(pw * 0.2, ph * 0.5, 0, ph);
@@ -120,7 +123,7 @@ export const pane = (w: number, h: number, lamps: number, seed: number) => {
 		const material = glass.material as MeshStandardMaterial;
 		material.emissive = new Color('#ffb65c');
 		material.emissiveMap = material.map;
-		material.emissiveIntensity = 0.9 * lamps;
+		material.emissiveIntensity = 0.9 * Math.max(lamps, night ? 0.7 : 0);
 	}
 	return glass;
 };

@@ -49,7 +49,7 @@ def camera(see, people, t0, t1, contact=None):
         lying = any(m['move'] in ('fall', 'fall_front', 'lie_down', 'launched') and m['at'] <= t1 for m in me['moves'])
         go = lambda p, a, b, y: [p[0] + u[0] * a + n[0] * b, y, p[1] + u[1] * a + n[1] * b]
         big = max(H, oh) if o else H; half = math.dist(mid, (x, z)); wide = max(1.7 * big + 1.1 * half + 0.35, (half + 0.42 * big + 0.3 * bool(me.get('broad') or other.get('broad'))) / 0.262 if o else 0)   # both whole between the edges of a 9:16 picture
-        v = u if me.get('gets') else (-u[0], -u[1])   # the lens stands on the side of the one who hits: no arm in front of the hand
+        v = u if me.get('gets') else (0, 0) if 'level' in words else (-u[0], -u[1])   # the lens stands on the side of the one who hits: no arm in front of the hand
         c = contact or [x + u[0] * 0.3, 1.2 * H, z + u[1] * 0.3]
         at, look, fov, tilt = {
             # low looks at the head of somebody who fell backwards

@@ -745,7 +745,8 @@ const posed = (world: World, actor: Actor, t: number) => {
 		if (spec.strikes && move.target && !move.thing && BLOWS.includes(move.move)) {
 			const beat = heldAt(s, length, spec);
 			const on = smooth((beat - spec.strikes + 0.1) / 0.1) * (1 - smooth((beat - spec.strikes - 0.05) / 0.14));
-			const to = pointOf(world, move.target, t).add(new Vector3(0, -0.34, 0));
+			const to = pointOf(world, move.target, t);
+			if (!Array.isArray(move.target)) to.y -= 0.34;   // a named person is hit on the chest; a written point is where the fist stops
 			const {left} = waysOf(turn);
 			for (const limb of move.move === 'push' ? (['L', 'R'] as const) : [limbOf(move.hand ?? 'right')]) aims.push({limb, to: move.move === 'push' ? to.clone().addScaledVector(left, limb === 'L' ? 0.14 : -0.14) : to, w: on, twist: 0});
 		}
@@ -1035,10 +1036,11 @@ export const reachMisses = (world: World) => {
 	const misses: {who: string; move: string; thing: string; t: number; metres: number}[] = [];
 	for (const actor of world.actors.values()) {
 		for (const {move, spec} of actor.gestures) {
-			if (!spec.aims || move.move === 'point') continue;
-			const t = move.t + grabTime(move.move);
+			const blow = move.move === 'punch' && Array.isArray(move.target);
+			if (!blow && (!spec.aims || move.move === 'point')) continue;
+			const t = move.t + (blow ? 0.4 : grabTime(move.move));
 			for (const each of world.actors.values()) poseActor(world, each, t);
-			const metres = Math.max(...grabSpots(world, actor, move).map(({limb, to}) => handPoint(actor.figure, limb).distanceTo(to)));
+			const metres = blow ? handPoint(actor.figure, limbOf(move.hand ?? 'right')).distanceTo(pointOf(world, move.target!, t)) : Math.max(...grabSpots(world, actor, move).map(({limb, to}) => handPoint(actor.figure, limb).distanceTo(to)));
 			misses.push({who: actor.plan.who, move: move.move, thing: move.thing ?? '', t, metres});
 		}
 	}
