@@ -15,6 +15,7 @@ export const LIMITS = {
 	stillSeconds: 1,
 	cameraMoving: 0.85,
 	reachMetres: 0.06,
+	blowMetres: 0.1,
 	captionMargin: 0.02,
 	hiddenShare: 0.34,
 	emptySeconds: 0.1,
@@ -217,7 +218,10 @@ const bodyFaults = (plan, shot, frames, moving) => {
 			if (crossing.metres > LIMITS.crossedMetres && crossing.metres > (worst.get(key)?.metres ?? 0)) worst.set(key, {...crossing, frame});
 		}
 	}
+	// A blow aimed at a written point is meant to arrive: the striking arm may touch the one it hits, but not pass through them.
+	const blows = shot.figures.filter(({moves}) => moves.some((move) => move.move === 'punch' && Array.isArray(move.target))).map(({who}) => who);
 	for (const {who, other, parts, metres, frame} of worst.values()) {
+		if (other && metres <= LIMITS.blowMetres && (blows.includes(who) || blows.includes(other)) && parts.includes(' arm')) continue;
 		const when = `at ${(frame / plan.fps).toFixed(2)} s`;
 		const deep = `${Math.round(metres * 100)} cm`;
 		faults.push(other ? `${shot.name}: ${when} ${who} and ${other} go ${deep} through each other (${parts}). Move them apart.` : `${shot.name}: ${when} the ${parts} of ${who} go ${deep} into each other. Use the other "hand", or another move there.`);

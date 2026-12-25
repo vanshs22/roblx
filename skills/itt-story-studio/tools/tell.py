@@ -28,7 +28,7 @@ def pictures(line): return line.get('pictures') or [line]
 
 STRIKES = ('punch', 'kick', 'slap', 'headbutt', 'shove')
 
-ARM, NOSE, HIGH, SHOULDER = 0.92, 0.25, 1.47, 0.22   # metres, measured: puncher to who is hit; hit to where the fist stops (5 cm off the face); how high (a blocky arm is 0.52 long: chin, not brow); shoulder beside the spine
+ARM, NOSE, HIGH, SHOULDER = 0.94, 0.3, 1.47, 0.34   # metres, measured: puncher to who is hit; hit to where the fist stops (5 cm off the face); how high (a blocky arm is 0.52 long: chin, not brow); shoulder beside the spine
 
 def square_up(scene, sizes):
     """A punch at a person: the puncher stands at arm's length, turned to them, and the fist stops at their nose. A written point, not a name, so that a held pose never moves.
@@ -55,7 +55,7 @@ def punch_view(see, nose, bodies):
     hit = next((x[3:] for x in w if x.startswith('to=')), None)
     if not nose or w[0] != 'fist' or hit not in bodies or w[1] not in bodies: return None
     a, b = bodies[w[1]]['at'], bodies[hit]['at']
-    return f'fist {hit} to={w[1]} near:1.55 level', [(a[0] + b[0]) / 2, nose[1] - 0.25, (a[1] + b[1]) / 2]
+    return f'fist {hit} to={w[1]} near:1.7 level', [0.25 * a[0] + 0.75 * b[0], nose[1] - 0.25, 0.25 * a[1] + 0.75 * b[1]]   # nearer the one hit: the face and all the hair stay in
 
 def hold_time(scene, still):
     """Once time stops it stays stopped, in every later picture: grey, dust, a still crowd, and the one caught mid-deed in the same pose, on the same spot.

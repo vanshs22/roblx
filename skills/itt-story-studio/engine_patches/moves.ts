@@ -208,7 +208,7 @@ const breathe = (pose: Pose, s: number, seed: number) => {
 
 // Shoulder and elbow together, so the end of the arm is exactly on the spot. The elbow always hangs the same way
 // (down, back and a little out), so the arm never flips however the hand travels. twist > 0 lifts the elbow outwards.
-const aimArm = (limb: Limb, to: Vector3, twist = 0.35, stiff = false): {turn: Quaternion; bend: number} => {
+const aimArm = (limb: Limb, to: Vector3, twist = 0.35, stiff = false, plain = false): {turn: Quaternion; bend: number} => {
 	const side = limb === 'L' ? 1 : -1;
 	const far = Math.max(to.length(), 1e-4);
 	let [low, top] = [0, stiff ? 0 : ARM.most];
@@ -222,6 +222,8 @@ const aimArm = (limb: Limb, to: Vector3, twist = 0.35, stiff = false): {turn: Qu
 		const z = elbow.clone().addScaledVector(y, -elbow.dot(y)).normalize();
 		return new Matrix4().makeBasis(new Vector3().crossVectors(y, z), y, z);
 	};
+	// plain: the shortest turn from hanging. A blow aimed upward runs along the elbow's usual way, which would roll the arm into the chest.
+	if (plain) return {turn: new Quaternion().setFromUnitVectors(handAt(side, low).normalize(), to.clone().normalize()), bend: low};
 	const own = frame(handAt(side, low), new Vector3(0, 0, -1));
 	const wanted = frame(to, new Vector3(side * (0.25 + 0.7 * twist), -0.75, -0.6));
 	return {turn: new Quaternion().setFromRotationMatrix(wanted.multiply(own.transpose())), bend: low};
@@ -714,7 +716,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 	const upright01 = uprightness(actor, t);
 	if (upright01 > 0.5) pose = stepRound(actor, pose, t, speed);
 	for (const {hand, w, grip, style} of held) if (style === 'hand') pose = blend(pose, {[armOf(hand === 'left' ? 1 : -1)]: grip === 'pole' ? {x: -0.62, z: hand === 'left' ? 0.3 : -0.3, bend: 1.0} : CARRY}, w);
-	const aims: {limb: Limb; to: Vector3; w: number; twist?: number; front?: boolean}[] = [];
+	const aims: {limb: Limb; to: Vector3; w: number; twist?: number; front?: boolean; plain?: boolean}[] = [];
 	const still = clamp(1 - speed / 0.5);
 	let busy = 0;
 	for (const {t: from, move, spec, length} of actor.gestures) {
@@ -732,6 +734,10 @@ const posed = (world: World, actor: Actor, t: number) => {
 		// The body leads, the arms follow, the head comes last: nothing starts or stops on the same frame.
 		const lead = envelope(s + Math.min(EARLY, spec.enter * 0.3), length + EARLY, spec);
 		const late = envelope(s - LATE, length, spec);
+		if (move.move === 'punch' && Array.isArray(move.target)) {   // aimed at somebody an arm away: the other arm stays by the side, not out into them
+			const off = armOf(side === 1 ? -1 : 1);
+			if (shape[off]) shape[off] = {...shape[off], x: Math.max(0, shape[off]!.x ?? 0), bend: 0.25};
+		}
 		const {hips, legL, legR, air, high, squash, chest, head, ...arms} = shape;
 		const down = upright01 * still;
 		pose = blend(pose, {chest}, lead);
@@ -748,7 +754,7 @@ const posed = (world: World, actor: Actor, t: number) => {
 			const to = pointOf(world, move.target, t);
 			if (!Array.isArray(move.target)) to.y -= 0.34;   // a named person is hit on the chest; a written point is where the fist stops
 			const {left} = waysOf(turn);
-			for (const limb of move.move === 'push' ? (['L', 'R'] as const) : [limbOf(move.hand ?? 'right')]) aims.push({limb, to: move.move === 'push' ? to.clone().addScaledVector(left, limb === 'L' ? 0.14 : -0.14) : to, w: on, twist: 0});
+			for (const limb of move.move === 'push' ? (['L', 'R'] as const) : [limbOf(move.hand ?? 'right')]) aims.push({limb, to: move.move === 'push' ? to.clone().addScaledVector(left, limb === 'L' ? 0.14 : -0.14) : to, w: on, twist: 0, plain: move.move === 'punch' && Array.isArray(move.target)});
 		}
 		if (!spec.aims || w <= 0) continue;
 		if (move.move === 'point') aims.push({limb: limbOf(move.hand ?? 'right'), to: pointOf(world, move.target ?? 'camera', t), w, twist: 0});
@@ -805,14 +811,14 @@ const posed = (world: World, actor: Actor, t: number) => {
 	const aimArms = () => {
 		const now = new Map([...start].map(([arm, {turn, bend}]) => [arm, {turn: turn.clone(), bend}]));
 		for (const [arm, {turn}] of start) arm.quaternion.copy(turn);
-		for (const {limb, to, w, arm, bender, twist, front} of reaching) {
+		for (const {limb, to, w, arm, bender, twist, front, plain} of reaching) {
 			const near = figure.chest.worldToLocal(to.clone());
 			if (front && near.y > -0.4 && near.y < 2) near.z = Math.max(near.z, 0.95 * smooth((1.5 - Math.abs(near.x)) / 0.4) * smooth(near.z / 0.3));   // round the chest, never through it
 			const out = arm.position.x;   // a shoulder moved aside comes back as far as the hand needs
 			for (let i = 1; i <= 10 && near.distanceTo(arm.position) > 1.54; i++) arm.position.x = out + (Math.sign(out) * SHOULDER.x - out) * (i / 10);
 			near.sub(arm.position);
 			if (near.length() < 1.12) near.addScaledVector(new Vector3(limb === 'L' ? 0.5 : -0.5, 0.1, 0.86), 1.12 - near.length());   // a hand that crosses its own shoulder would throw the elbow about
-			const aimed = aimArm(limb, near, twist, bender.stiff);
+			const aimed = aimArm(limb, near, twist, bender.stiff, plain);
 			const mixed = now.get(arm)!;
 			mixed.turn.slerp(aimed.turn, clamp(w));
 			mixed.bend += (aimed.bend - mixed.bend) * clamp(w);
@@ -902,7 +908,8 @@ const DOWN = new Vector3(0, -1, 0);
 
 export const ARMS_OUT = 0.24;
 
-export const armsOutUnasked = (world: World, actor: Actor, t: number) => {
+export const armsOutUnasked = (world: World, actor: Actor, now: number) => {
+	const t = stoppedTime(actor, now);   // held still in the middle of a punch, the move still asks
 	const asked =
 		stanceAt(actor, t).some(({spec, w}) => spec.wide && w > 0.02 && w <= 1) ||
 		actor.gestures.some(({t: from, spec, length}) => (spec.wide || spec.aims) && t >= from && t <= from + length) ||
