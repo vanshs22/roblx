@@ -1,25 +1,37 @@
-# Handoff, 2026-12-26 (expanded camera grammar)
+# Handoff, 2026-12-26 (Phases 1-3 complete)
 
 ## What we were doing
-Making `itt-story-studio` complete enough that any AI given only this skill + a topic can produce a high-quality, directed cinematic vertical short.
+Making `itt-story-studio` complete enough that any AI given only this skill + a topic (or script) can produce a high-quality, directed cinematic vertical short.
 
-## Done
-- Full camera grammar, materials/emission, animation notes, and mandatory per-frame production checklist.
-- Character tier guidance (neck locked).
-- Acceptance test story (`stories/acceptance_test.json`).
-- Safe enforcement helper (`tools/director_rules.py`).
-- SKILL.md opening section that forces full director process from topic alone.
-- **Camera grammar expanded** with additional cinematic moves: `vertical_arc`, `backward_tracking`, `crane_down`, `backward_orbit`, `dolly_in`, `fpv`, `360_arc`, `selfie`, `tilt`, `side_tracking`, `drone`, plus compounds `crane_to_face` and `tracking_to_ots`. Selection rules updated. Helper mapping updated.
+## Done — Phases 1, 2, and 3
+**Phase 1 — Script excellence**
+- `SCRIPT_QUALITY.md` added: mandatory script lock, 2–3 hook options, want/obstacle/payoff, emotional turns, quality gates, strong vs weak openings.
+- Supports fighting/anime, movie, sad/relatable, town, haunted/dark, or any tone.
+- SKILL.md updated to force script lock before picture table.
 
-## Still required for maximum reliability (optional next layer)
-1. Wire `director_rules.py` calls into the camera-selection points of `attention.py` and `tell.py` (after testing with the engine).
-2. Implement the higher character tier assets (layered hair, expanded cloak/tassel, more mouth shapes, springs).
-3. Add remaining gates (face-brightness, pose-drift, fist-occlusion, hit-stop).
-4. Prove the Colab path and do a fresh-engine equality check + human soundtrack listen.
+**Phase 2 — Character design tier**
+- `CHARACTER_TIER.md` expanded: handsome/good-looking recipes for heroes and villains, layered flowing hair, detailed cloaks with embroidery/tassels, intentional accessories, more mouth shapes.
+- Higher tier is the default for protagonists and antagonists.
+- Mandatory turnaround + fit gates before story stills. Neck locked.
+
+**Phase 3 — Director and camera intelligence**
+- Expanded camera grammar is the default decision system.
+- `director_rules.py` now has `plan_camera()` and `continuous_or_cut()` for the planning pass.
+- SKILL.md forces a camera planning pass on every beat: flowing vs cut, movement choice, and why.
+- Rules for continuous movement vs hard cuts and motivated transitions added.
+- Helper must be used during story drafting.
+
+Previous: materials, animation notes, production checklist, acceptance test, expanded grammar moves.
+
+## Still required (later phases)
+- Phase 4: Look development (contrast, saturation, procedural, shadows, depth, foliage, set richness).
+- Phase 5: Elevated sound, SFX, voice, captions.
+- Phase 6: Stronger multi-pass agent/crew sign-off.
+- Phase 7: Wire helper deeper into tools + Colab proof + character asset implementation.
 
 ## To continue
 Engine is external. Unzip, `npm ci --ignore-scripts` in `render/`, then `tools/make.py`.
-Give any AI this skill folder + a topic. It must follow the opening section and the production checklist.
+Give any AI this skill folder + a topic. It must follow the script lock, camera planning pass, and higher character tier.
 Never weaken a check.
 
-The skill is now the complete package for topic-to-cinematic-video, with an expanded camera grammar.
+Phases 1–3 are now fully in the skill.
