@@ -5,7 +5,6 @@ description: Plan and render Roblox-style vertical story scenes on the third-par
 # ITT story studio
 **Start here: read `STORY_SHEET.md`, write one story file, run its steps.** Pick the form (mystery, power, underdog, comeback, survival), battle 8 hooks, play the crew one role at a time (`tools/crew.py`), let the user choose, then stills, then the user's yes, then the video. Everything below is reference for when you build new props, looks or places.
 
-
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 `engine_patches/` = every engine file this skill edits; `tools/make.py` copies each to its place (`.ts`/`.tsx` to `render/src/`, `.mjs` to `render/`, `audio.mjs` to `sound/`). What is done and left: `HANDOFF.md`.
@@ -38,9 +37,36 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 
+## Camera language (derived from full analysis of 9 reference vertical shorts)
+These rules are mandatory for the director role and for `tools/attention.py` / `tools/tell.py` suggestions. They come from frame-by-frame review of the Drive reference set (classic Roblox-style shorts with strong close coverage, character-to-character dialogue, and motivated action angles).
+
+**Beat → preferred camera**
+- Dialogue / conversation between two people: over-the-shoulder or short character-to-character swing. Both faces must stay readable. Avoid pure wide.
+- Emotional reaction, "wait", reveal, or important line: push-in or hold on the face (`face`, `eye`, tight `over`).
+- Action / punch / impact / weapon: close (`fist`, `over`, `pov`) or dynamic low / slight dutch. Keep the deed readable.
+- Walking past or around a frozen figure: side or orbit that keeps the outstretched arm clear and the face visible when possible.
+- Opening: start close or medium-close on the strangest or most interesting thing. No wide daylight establishing as the first picture.
+- Crowd or town moment: medium or slight high that still reads individual faces in the foreground; never lose the hero.
+
+**Hard constraints (already partially enforced, now explicit)**
+- A hidden face is always a BLOCK.
+- Same-view consecutive pictures are reshot.
+- Captions stay in the safe zone and never cross a face.
+- Frozen-time pairs should be filmed from the side when faces would otherwise be hidden.
+- Every picture must have a justified camera word or explicit `camera` keys with `include` + `focus`.
+
+**Character style tier (target)**
+The reference videos stay mostly classic blocky Roblox. The desired look (semi-human proportions under clothing + Roblox-readable face + anime-like hair and accessory detail) requires a higher tier:
+- Keep neck proportions locked.
+- Prefer layered hair (volume + flow strands) that can use loose/spring parts.
+- Cloaks: collar + side falls + back drape + optional embroidery/tassel (extend the verified cloak rules).
+- Accessories (brooch, belt, lantern, weapon) must sit correctly and pass the fit gate.
+- Face: simple readable eyes/mouth with additional emotion shapes (cheek-puff, better variants). Face-brightness gate still needed.
+- Turnaround gate must pass for any hero/villain before story render.
+
 ## The six steps of every film, in this order
-1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing.
-2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it.
+1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply the camera language rules above when drafting the picture table.
+2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier for protagonists.
 3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher.
 4. **Full render.** Shots 1.0 to 3.2 s. Camera words: `side over shoulder fist face eye hero low reveal silhouette dutch pov feet top down back`. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
 5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
