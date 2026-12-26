@@ -34,39 +34,43 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `library/story_shapes.json` | five story skeletons |
 | `generators/castle.py` | throne room, castle gate, cottage; copy it to make a new place. A place file may carry `builds` (scenery) |
 | `library/craft.json` | the craft book: story, camera, edit, acting, sound and light words with a recipe for each |
+| `library/camera_rules.json` | **beat-to-camera mapping** (dialogue, emotion, action, frozen pair, opening). Director must prefer these. |
+| `CHARACTER_TIER.md` | target character recipes (layered hair, expanded cloak, accessories, face shapes). Use for heroes/villains. |
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 
-## Camera language (derived from full analysis of 9 reference vertical shorts)
-These rules are mandatory for the director role and for `tools/attention.py` / `tools/tell.py` suggestions. They come from frame-by-frame review of the Drive reference set (classic Roblox-style shorts with strong close coverage, character-to-character dialogue, and motivated action angles).
+## Camera language (mandatory — see also `library/camera_rules.json`)
+These rules are mandatory for the director role. `tools/attention.py` and `tools/tell.py` must prefer or enforce them. They come from frame-by-frame review of the Drive reference set.
 
-**Beat → preferred camera**
-- Dialogue / conversation between two people: over-the-shoulder or short character-to-character swing. Both faces must stay readable. Avoid pure wide.
-- Emotional reaction, "wait", reveal, or important line: push-in or hold on the face (`face`, `eye`, tight `over`).
-- Action / punch / impact / weapon: close (`fist`, `over`, `pov`) or dynamic low / slight dutch. Keep the deed readable.
-- Walking past or around a frozen figure: side or orbit that keeps the outstretched arm clear and the face visible when possible.
-- Opening: start close or medium-close on the strangest or most interesting thing. No wide daylight establishing as the first picture.
-- Crowd or town moment: medium or slight high that still reads individual faces in the foreground; never lose the hero.
+**Beat → preferred camera** (full table in `library/camera_rules.json`)
+- Dialogue / conversation: over-the-shoulder or short character-to-character swing. Both faces readable. Avoid pure wide.
+- Emotional reaction / "wait" / important line: push-in or hold on the face (`face`, `eye`, tight `over`).
+- Reveal: slow push or side angle.
+- Action / punch / impact: close (`fist`, `over`, `pov`) or dynamic low / slight dutch.
+- Frozen-time pair: **side or orbit** so faces are not hidden. Keep the outstretched arm clear.
+- Opening: start close or medium-close on the strangest thing. No wide daylight opening.
+- Crowd: medium or slight high that still reads foreground faces.
 
-**Hard constraints (already partially enforced, now explicit)**
+**Enforcement notes for tools**
+- When a line has no explicit camera, `tell.py` / `attention.py` should suggest or insert the preferred camera from the beat type above.
+- Frozen pairs default to side angle.
+- Every picture must have a justified camera word or explicit `camera` keys with `include` + `focus`.
 - A hidden face is always a BLOCK.
 - Same-view consecutive pictures are reshot.
 - Captions stay in the safe zone and never cross a face.
-- Frozen-time pairs should be filmed from the side when faces would otherwise be hidden.
-- Every picture must have a justified camera word or explicit `camera` keys with `include` + `focus`.
 
-**Character style tier (target)**
-The reference videos stay mostly classic blocky Roblox. The desired look (semi-human proportions under clothing + Roblox-readable face + anime-like hair and accessory detail) requires a higher tier:
+## Character style tier (target — see `CHARACTER_TIER.md`)
+The reference videos stay mostly classic blocky Roblox. The desired look requires a higher tier:
 - Keep neck proportions locked.
-- Prefer layered hair (volume + flow strands) that can use loose/spring parts.
-- Cloaks: collar + side falls + back drape + optional embroidery/tassel (extend the verified cloak rules).
+- Layered hair (volume + flow strands) that can use loose/spring parts.
+- Cloaks: collar + side falls + back drape + optional embroidery/tassel (extend verified cloak rules).
 - Accessories (brooch, belt, lantern, weapon) must sit correctly and pass the fit gate.
-- Face: simple readable eyes/mouth with additional emotion shapes (cheek-puff, better variants). Face-brightness gate still needed.
-- Turnaround gate must pass for any hero/villain before story render.
+- Face: simple readable eyes/mouth + more emotion shapes (cheek-puff, additional mouths). Face-brightness gate still needed.
+- Turnaround + fit gates must pass for any hero/villain before story stills.
 
 ## The six steps of every film, in this order
-1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply the camera language rules above when drafting the picture table.
-2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier for protagonists.
+1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply the camera language rules (and `library/camera_rules.json`) when drafting the picture table.
+2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier (`CHARACTER_TIER.md`) for protagonists and antagonists.
 3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher.
 4. **Full render.** Shots 1.0 to 3.2 s. Camera words: `side over shoulder fist face eye hero low reveal silhouette dutch pov feet top down back`. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
 5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
@@ -107,7 +111,7 @@ Failure that created these: props were built blind from numbers, judged from ONE
 - Sword grip: put the grip centre at the hand origin, blade along the grip axis, guard 0.3 wide. Tilt by baking turn into parts.
 
 ## 1. Read the story first (before any JSON)
-Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md`.
+Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md` and `CHARACTER_TIER.md`.
 
 ## 2. Worn builds - hard-won rules
 - Part `at` inside a build is BUILD space; do NOT use `on` between parts of one build (children landed far off). One flat parts list, `"ground": false`.
