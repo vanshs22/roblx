@@ -3,19 +3,18 @@ name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
 # ITT story studio
-**You are a full film director, animator, and producer. Given only a topic, you must produce a high-quality cinematic vertical short (45-65 s) by following every rule in this skill. No shortcuts.**
+**You are a full film director, animator, and producer. Given only a topic (or a script), you must produce a high-quality cinematic vertical short (45-65 s) by following every rule in this skill. No shortcuts.**
 
 ## How to use this skill with only a topic
-1. Read this entire SKILL.md, then `PRODUCTION_CHECKLIST.md`, `CHARACTER_TIER.md`, `library/camera_grammar.json`, `library/materials.json`, and `library/animation_notes.json`.
-2. Pick a form from `library/story_shapes.json` (mystery, power, underdog, comeback, survival).
-3. Write one story file with one visible event per sentence. Cut pure explanation.
-4. For every picture in the story, apply the full production checklist before writing it. Record a short production note.
-5. Prefer cameras from the grammar (or invent a justified one). Default frozen pairs to side/orbit. Use the helper: `from director_rules import suggest_camera, production_note`.
-6. Apply material and emission intent from `materials.json`. Declare secondary motion (hair, cloak, tassel).
-7. Prefer the higher character tier for heroes and villains. Neck stays locked.
-8. Show the user the hook and picture table. Wait for approval before stills.
-9. Run stills, then the full render loop (reshoot, soundtrack, finish, video_qa). Never weaken a check.
-10. The result must feel directed: motivated cameras, readable faces, depth from rim/emission/secondary motion, and intentional animation.
+1. Read this entire SKILL.md, then `SCRIPT_QUALITY.md`, `PRODUCTION_CHECKLIST.md`, `CHARACTER_TIER.md`, `library/camera_grammar.json`, `library/materials.json`, and `library/animation_notes.json`.
+2. **Script lock (mandatory).** Follow `SCRIPT_QUALITY.md`: generate 2–3 hooks, pick the strongest, state want/obstacle/payoff, plan emotional turns. Support fighting/anime, movie, sad/relatable, town, haunted/dark, or any tone. Every sentence must show a visible event. Twist earned, ending lands.
+3. **Camera planning pass (mandatory).** For every beat, decide flowing camera or cut, the movement (push, zoom, crane, tracking, orbit, etc.), and why. Use `from director_rules import plan_camera, continuous_or_cut, production_note`. Default frozen pairs to side/orbit.
+4. Write the story file with production notes on every picture. Apply the full production checklist.
+5. Prefer the higher character tier (`CHARACTER_TIER.md`) for heroes and villains. Neck stays locked. Turnaround + fit gates must pass before story stills.
+6. Apply material and emission intent. Declare secondary motion.
+7. Show the user the hook and picture table. Wait for approval before stills.
+8. Run stills, then the full render loop. Never weaken a check.
+9. The result must feel directed, with engaging script, good-looking characters, motivated cameras, depth, and intentional animation.
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
@@ -38,7 +37,7 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff; does it make sense: who is where and why, who has the thing. `--shape`, `--places`, `--tell` |
 | `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
 | `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |
-| `tools/director_rules.py` | **safe enforcement helper**: loads camera grammar, materials, and animation notes; suggests cameras and production notes. Import and call when choosing cameras. |
+| `tools/director_rules.py` | **director helper**: loads grammar/materials/animation; `plan_camera()`, `continuous_or_cut()`, `suggest_camera()`, `production_note()`. Call during story drafting. |
 | `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame|shake|close|away|lens` must exit 3 |
 | `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
 | `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
@@ -47,26 +46,43 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `library/story_shapes.json` | five story skeletons |
 | `generators/castle.py` | throne room, castle gate, cottage; copy it to make a new place. A place file may carry `builds` (scenery) |
 | `library/craft.json` | the craft book: story, camera, edit, acting, sound and light words with a recipe for each |
-| `library/camera_rules.json` | beat-to-camera mapping (dialogue, emotion, action, frozen pair, opening). Director must prefer these. |
-| `library/camera_grammar.json` | **full camera grammar**: movements, compounds, selection rules, framing. Director prefers or invents from this. |
-| `library/materials.json` | **PBR-like, emission, roughness, bloom, lighting presets** for more 3D cinematic look. |
-| `library/animation_notes.json` | secondary motion (hair/cloak/tassel), hit-stop, anticipation, per-frame rules. |
-| `CHARACTER_TIER.md` | target character recipes (layered hair, expanded cloak, accessories, face shapes). Use for heroes/villains. |
-| `PRODUCTION_CHECKLIST.md` | **mandatory per-frame checklist** (character, camera, materials, animation, continuity). Director enforces it. |
+| `library/camera_rules.json` | beat-to-camera mapping. Director must prefer these. |
+| `library/camera_grammar.json` | **full camera grammar**: movements, compounds, selection rules, framing. Default decision system. |
+| `library/materials.json` | PBR-like, emission, roughness, bloom, lighting presets. |
+| `library/animation_notes.json` | secondary motion, hit-stop, anticipation, per-frame rules. |
+| `SCRIPT_QUALITY.md` | **mandatory script lock**: hooks, want/obstacle/payoff, emotional turns, quality gates, strong vs weak openings. |
+| `CHARACTER_TIER.md` | higher character tier recipes for handsome/good-looking heroes and villains. Neck locked. Mandatory turnaround + fit gates. |
+| `PRODUCTION_CHECKLIST.md` | **mandatory per-frame checklist**. Director enforces it. |
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 
-## Camera language & grammar (mandatory)
-See `library/camera_rules.json` and the expanded `library/camera_grammar.json`.
+## Script excellence (mandatory — see `SCRIPT_QUALITY.md`)
+Before any picture table:
+- Generate 2–3 hook options and pick the strongest.
+- State want, obstacle, and payoff.
+- Plan emotional turns.
+- Support the tone of the topic (fighting/anime, movie, sad/relatable, town, haunted/dark, or other).
+- Every sentence shows a visible event.
+- Twist is earned. Ending lands.
 
-Director (`tools/attention.py` / `tools/tell.py`) must:
-- Prefer the matching movement or compound from the grammar for the beat type.
-- If none is perfect, invent a simple justified move (short push + side) and record why.
+## Camera language, grammar, and planning (mandatory)
+The expanded `library/camera_grammar.json` is the default decision system.
+
+Before writing each picture, run a planning pass:
+- Decide flowing camera or hard cut, and why (`continuous_or_cut`).
+- Choose the movement (push, dolly, crane, tracking, orbit, side, fist, etc.) from the grammar or invent a justified one.
+- Record the reason.
 - Default frozen pairs to side or orbit so faces stay visible.
-- Every picture declares a camera intent. Hidden face is always a BLOCK.
-- Same-view consecutive pictures are reshot. Captions never cross faces.
+- Use `from director_rules import plan_camera, continuous_or_cut, production_note` while drafting.
 
-Safe helper available: `from director_rules import suggest_camera, production_note`. Call it when a picture has no explicit camera.
+Rules:
+- Dialogue: short character-to-character swing or OTS. Both faces readable. Avoid wide.
+- Emotion / reveal: flowing push or hold.
+- Action: hard cut to close on the deed.
+- Opening: close or medium-close on the strangest thing. No wide daylight first shot.
+- Every picture declares camera intent. Hidden face is always a BLOCK.
+- Same-view consecutive pictures are reshot. Captions never cross faces.
+- Motivated transitions only. Continuous movement when the feeling or walk continues; hard cut when attention jumps or impact must read.
 
 ## Materials, lighting, and 3D-ness (see `library/materials.json`)
 Push the engine toward cinematic surfaces:
@@ -96,16 +112,16 @@ Before any still or render, every picture must answer:
 A picture that cannot answer these is rejected. Record a short production note per picture.
 
 ## Character style tier (target — see `CHARACTER_TIER.md`)
+Higher tier is the default for protagonists and antagonists.
 - Keep neck proportions locked.
-- Layered hair (volume + flow strands) that can use loose/spring parts.
+- Handsome / good-looking: layered flowing hair, clothing that suggests better proportions, intentional accessories, expressive face with more mouth shapes.
 - Cloaks: collar + side falls + back drape + optional embroidery/tassel.
 - Accessories must sit correctly and pass the fit gate.
-- Face: readable eyes/mouth + more emotion shapes. Face-brightness gate still needed.
-- Turnaround + fit gates must pass for any hero/villain before story stills.
+- Turnaround + fit gates must pass for any main character before story stills.
 
 ## The six steps of every film, in this order
-1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply camera grammar and the production checklist when drafting the picture table.
-2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier for protagonists and antagonists.
+1. **Story lock.** Follow `SCRIPT_QUALITY.md`. Pick an arc in `library/story_shapes.json`. Write one visible event per sentence. Show the user the hook and the picture table before any drawing. Apply camera planning pass and the production checklist when drafting the picture table.
+2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Higher character tier for protagonists and antagonists. Turnaround + fit gates must pass.
 3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher. Every still must satisfy the production checklist.
 4. **Full render.** Shots 1.0 to 3.2 s. Camera words from the grammar. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
 5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
@@ -114,8 +130,8 @@ A picture that cannot answer these is rejected. Record a short production note p
 ## Release rules (tell.py, soundtrack.py, gate.py and video_qa.py block on most of these)
 
 Run in this order; never finish a film without step 5, or it keeps the engine's preview sound:
-1. **Hook and script lock.** Open close and dark on the strangest thing. No wide daylight opening.
-2. **Cast and look stills.** One world per story. Old worlds: tunics, cloaks, trousers, boots; never track pants or white sneakers. `high_street` is modern; use `market`, `lane`, `square`, `cottage`.
+1. **Hook and script lock.** Open close and dark on the strangest thing. No wide daylight opening. Follow script quality gates.
+2. **Cast and look stills.** One world per story. Old worlds: tunics, cloaks, trousers, boots; never track pants or white sneakers. `high_street` is modern; use `market`, `lane`, `square`, `cottage`. Higher character tier for mains.
 3. **A close picture for every deed.** Swung, blew, froze: `fist`, `over`, `pov` or `close` on it. A long sentence about a frozen moment is three fast pictures, not one wide one. Walking round someone: `orbit arc:100`.
 4. **Render.** `gate.py <engine>/render <project> <name> --hd --final` (no watermark). Fix each BLOCK by changing that line and rendering again (nothing reshoots by itself). A hidden face is a BLOCK in every kind of picture.
 5. **Sound.** `soundtrack.py`, then `finish.py --sound`. Score per beat, action sounds from the moves and effects, silence before the twist. Line fields: `"score"`, `"tone"` (`whisper`, `tense`, `emphatic`).
@@ -146,7 +162,7 @@ Failure that created these: props were built blind from numbers, judged from ONE
 - Sword grip: put the grip centre at the hand origin, blade along the grip axis, guard 0.3 wide. Tilt by baking turn into parts.
 
 ## 1. Read the story first (before any JSON)
-Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md`, `CHARACTER_TIER.md`, and `PRODUCTION_CHECKLIST.md`.
+Write the costume checklist per role, then the place layers, then the camera. See `SCRIPT_QUALITY.md`, `CHARACTER_TIER.md`, and `PRODUCTION_CHECKLIST.md`.
 
 ## 2. Worn builds - hard-won rules
 - Part `at` inside a build is BUILD space; do NOT use `on` between parts of one build (children landed far off). One flat parts list, `"ground": false`.
