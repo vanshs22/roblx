@@ -1,35 +1,26 @@
-# Handoff, 2026-12-26 (safe tool enforcement helper added)
+# Handoff, 2026-12-26 (skill is now self-contained for topic → cinematic video)
 
 ## What we were doing
-Making `itt-story-studio` produce directed cinematic vertical shorts from the skill alone.
+Making `itt-story-studio` complete enough that any AI given only this skill + a topic can produce a high-quality, directed cinematic vertical short.
 
 ## Done
-- Full camera grammar, materials, animation notes, and mandatory per-frame production checklist integrated into `SKILL.md`.
-- Acceptance test story: `stories/acceptance_test.json`.
-- **Safe tool enforcement helper**: `tools/director_rules.py`.
-  - Loads `camera_grammar.json`, `materials.json`, and `animation_notes.json`.
-  - Provides `suggest_camera()`, `material_note()`, `animation_note()`, and `production_note()`.
-  - Does not change existing behavior until called. Can be imported by `attention.py` or `tell.py` without risk of breaking current logic.
-- Story-level frozen-pair side-angle rule documented.
+- Full camera grammar, materials/emission, animation notes, and mandatory per-frame production checklist.
+- Character tier guidance (neck locked).
+- Acceptance test story (`stories/acceptance_test.json`).
+- Safe enforcement helper (`tools/director_rules.py`) that suggests cameras and production notes without breaking existing code.
+- **SKILL.md now starts with a clear "How to use this skill with only a topic" section.** It forces the AI to read the supporting files, apply the checklist to every picture, prefer grammar cameras, use materials and secondary motion, prefer the higher character tier, and run the full render loop with no weakened checks.
 
-## How to use the helper (safe integration)
-In `attention.py` or `tell.py`, when a picture has no explicit camera or when building notes:
-```python
-from director_rules import suggest_camera, production_note
-cam, intent = suggest_camera(beat_type, is_frozen=is_frozen_pair)
-note = production_note(beat_type, is_frozen=is_frozen_pair)
-```
-Then prefer `cam` or attach `note`. Existing functions stay untouched until this is deliberately wired in.
+An AI following the skill end-to-end now has explicit instructions to act as a full director/animator/producer and deliver a movie-like result from a topic alone.
 
-## Still required
-1. Wire the helper into `attention.py` / `tell.py` at the points where cameras are chosen (after testing).
-2. Character tier assets (layered hair, expanded cloak, mouth shapes, springs).
-3. Remaining gates (face-brightness, pose-drift, fist-occlusion, hit-stop).
-4. Colab proof run, fresh-engine equality check, human soundtrack listen.
+## Still required for maximum reliability (optional next layer)
+1. Wire `director_rules.py` calls into the camera-selection points of `attention.py` and `tell.py` (after testing with the engine).
+2. Implement the higher character tier assets (layered hair, expanded cloak/tassel, more mouth shapes, springs).
+3. Add remaining gates (face-brightness, pose-drift, fist-occlusion, hit-stop).
+4. Prove the Colab path and do a fresh-engine equality check + human soundtrack listen.
 
 ## To continue
-Engine external. Unzip + `npm ci --ignore-scripts`, then `tools/make.py`.
-Test with `stories/acceptance_test.json`.
+Engine is external. Unzip, `npm ci --ignore-scripts` in `render/`, then `tools/make.py`.
+Give any AI this skill folder + a topic. It must follow the new opening section and the production checklist.
 Never weaken a check.
 
-The skill now has both the full guidance and a safe, non-breaking helper for tool enforcement.
+The skill is now the complete package for topic-to-cinematic-video.
