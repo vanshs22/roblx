@@ -18,20 +18,34 @@
     "eye": {"use": "intense emotion", "notes": "Very tight."},
     "reveal": {"use": "twist, reveal", "notes": "Slow push or side."},
     "tracking": {"use": "following a walk", "notes": "Keep subject framed."},
-    "handheld": {"use": "urgency", "notes": "Subtle, not shaky mess."}
+    "handheld": {"use": "urgency", "notes": "Subtle, not shaky mess."},
+    "vertical_arc": {"use": "dramatic rise or fall around subject", "notes": "Vertical sweep that keeps the subject centered."},
+    "backward_tracking": {"use": "character walking toward camera, reveal behind", "notes": "Camera moves backward with the subject."},
+    "crane_down": {"use": "opening or reveal from above", "notes": "Starts high and lowers onto the subject."},
+    "backward_orbit": {"use": "dramatic circle while moving back", "notes": "Orbit combined with pull. Keep faces readable."},
+    "dolly_in": {"use": "emotion, important line, closer emphasis", "notes": "Smooth push closer. Alias for strong push_in."},
+    "fpv": {"use": "action, what the character is doing with hands", "notes": "First-person view of the deed or tool."},
+    "360_arc": {"use": "dramatic full circle around subject or pair", "notes": "Full orbit. Use only when faces stay readable."},
+    "selfie": {"use": "intimate reaction or talking to camera", "notes": "Close personal angle. Keep face readable."},
+    "tilt": {"use": "unease, looking up or down a tall figure or place", "notes": "Slight vertical tilt. Not extreme."},
+    "side_tracking": {"use": "walking alongside a character", "notes": "Parallel tracking. Keep subject framed."},
+    "drone": {"use": "establishing or rising reveal of place", "notes": "High aerial feel. Do not start a story with pure wide daylight drone."}
   },
   "compounds": {
     "push_and_orbit": {"use": "dramatic frozen or emotional moment"},
     "character_swing": {"use": "dialogue between two people", "notes": "Short arc or cut from one OTS to the reverse."},
-    "side_frozen": {"use": "time_stop pair", "notes": "Mandatory side or orbit so faces stay visible."}
+    "side_frozen": {"use": "time_stop pair", "notes": "Mandatory side or orbit so faces stay visible."},
+    "crane_to_face": {"use": "opening that settles on a face", "notes": "Crane down then settle close."},
+    "tracking_to_ots": {"use": "walk that becomes dialogue", "notes": "Side tracking then settle into OTS."}
   },
   "selection_rules": [
     "Dialogue → ots / shoulder / short character_swing. Avoid wide.",
-    "Emotion / wait / important line → push_in / face / eye.",
-    "Action / punch → fist / over / pov / low.",
+    "Emotion / wait / important line → push_in / dolly_in / face / eye.",
+    "Action / punch → fist / over / pov / fpv / low.",
     "Frozen pair → side or orbit (mandatory).",
-    "Opening → close or medium-close on the strangest thing. No wide daylight first shot.",
-    "If no exact match, invent a simple justified move (short push + side) and record the reason.",
+    "Opening → close or medium-close on the strangest thing. No wide daylight first shot. Crane_down allowed only if it quickly settles close.",
+    "Walking reveal → backward_tracking or side_tracking.",
+    "If no exact match, invent a simple justified move (short push + side, or one of the new arcs) and record the reason.",
     "Every picture must declare camera intent. Hidden face is always a BLOCK."
   ],
   "framing": {
