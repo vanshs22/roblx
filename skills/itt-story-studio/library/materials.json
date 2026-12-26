@@ -1,0 +1,27 @@
+{
+  "_comment": "Material and lighting recipes to push the third-party engine toward more 3D / cinematic look. Approximate PBR, emission, bloom where patches allow.",
+  "surfaces": {
+    "metal": {"roughness": 0.2, "metalness": 0.8, "notes": "Swords, armor, brooches. Add edge wear if possible."},
+    "cloth": {"roughness": 0.7, "metalness": 0.0, "notes": "Cloaks, tunics. Prefer loose/spring for folds."},
+    "stone": {"roughness": 0.85, "metalness": 0.0, "notes": "Walls, ground. Slight color variation."},
+    "wood": {"roughness": 0.6, "metalness": 0.0, "notes": "Furniture, doors."},
+    "skin": {"roughness": 0.5, "metalness": 0.0, "notes": "Faces must stay readable. Face-brightness gate."}
+  },
+  "emission": {
+    "lantern": {"strength": 2.5, "color": "#ffcc88", "notes": "Practical light. Must not hide face."},
+    "eye_glow": {"strength": 1.2, "color": "#88ccff", "notes": "Use sparingly. Check readability."},
+    "magic": {"strength": 3.0, "color": "#66aaff", "notes": "Ribbons, effects."},
+    "clock_face": {"strength": 1.5, "color": "#ffddaa", "notes": "Night windows / Roman numerals."},
+    "weapon_glow": {"strength": 2.0, "color": "#ff4444", "notes": "Impact moments."}
+  },
+  "effects": {
+    "bloom": "enable if engine/patch supports; keep controlled so faces do not blow out",
+    "rim_light": "steel-blue on frozen figures; warm practical on night scenes",
+    "procedural": "slight roughness noise, dirt, or color variation on large surfaces"
+  },
+  "lighting_presets": {
+    "night": {"practical": ["lantern", "window"], "rim": true, "fill": "low"},
+    "frozen": {"desaturate": true, "rim": "steel-blue", "emission": "reduced"},
+    "day": {"key": "noon or golden", "avoid": "strong backlight on faces"}
+  }
+}
