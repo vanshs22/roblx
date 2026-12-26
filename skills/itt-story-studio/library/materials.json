@@ -14,6 +14,15 @@
     "clock_face": {"strength": 1.5, "color": "#ffddaa", "notes": "Night windows / Roman numerals."},
     "weapon_glow": {"strength": 2.0, "color": "#ff4444", "notes": "Impact moments."}
   },
+  "look": {
+    "contrast": "keep faces readable; avoid crushed shadows on skin",
+    "saturation": "match tone (muted for sad/haunted, richer for anime/fight)",
+    "procedural": "slight roughness noise, dirt, or color variation on large surfaces",
+    "shadows": "soft enough to model form, defined enough to read",
+    "depth": "rim + occlusion + practicals + layered background",
+    "foliage": "vary density and color; avoid uniform plants",
+    "set_dressing": "objects that belong; add depth without cluttering acting zone"
+  },
   "effects": {
     "bloom": "enable if engine/patch supports; keep controlled so faces do not blow out",
     "rim_light": "steel-blue on frozen figures; warm practical on night scenes",
@@ -22,6 +31,8 @@
   "lighting_presets": {
     "night": {"practical": ["lantern", "window"], "rim": true, "fill": "low"},
     "frozen": {"desaturate": true, "rim": "steel-blue", "emission": "reduced"},
-    "day": {"key": "noon or golden", "avoid": "strong backlight on faces"}
+    "day": {"key": "noon or golden", "avoid": "strong backlight on faces"},
+    "haunted": {"key": "cool", "practical": ["candle", "window"], "saturation": "low"},
+    "anime_fight": {"key": "high contrast", "rim": true, "saturation": "rich"}
   }
 }
