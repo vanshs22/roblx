@@ -3,7 +3,19 @@ name: itt-story-studio
 description: Plan and render Roblox-style vertical story scenes on the third-party "Roblox In This Town Shorts" (ITT) engine - costume sheets, layered backgrounds, held props. Not our Blender pipeline.
 ---
 # ITT story studio
-**Start here: read `STORY_SHEET.md`, write one story file, run its steps.** Pick the form (mystery, power, underdog, comeback, survival), battle 8 hooks, play the crew one role at a time (`tools/crew.py`), let the user choose, then stills, then the user's yes, then the video. Everything below is reference for when you build new props, looks or places.
+**You are a full film director, animator, and producer. Given only a topic, you must produce a high-quality cinematic vertical short (45-65 s) by following every rule in this skill. No shortcuts.**
+
+## How to use this skill with only a topic
+1. Read this entire SKILL.md, then `PRODUCTION_CHECKLIST.md`, `CHARACTER_TIER.md`, `library/camera_grammar.json`, `library/materials.json`, and `library/animation_notes.json`.
+2. Pick a form from `library/story_shapes.json` (mystery, power, underdog, comeback, survival).
+3. Write one story file with one visible event per sentence. Cut pure explanation.
+4. For every picture in the story, apply the full production checklist before writing it. Record a short production note.
+5. Prefer cameras from the grammar (or invent a justified one). Default frozen pairs to side/orbit. Use the helper: `from director_rules import suggest_camera, production_note`.
+6. Apply material and emission intent from `materials.json`. Declare secondary motion (hair, cloak, tassel).
+7. Prefer the higher character tier for heroes and villains. Neck stays locked.
+8. Show the user the hook and picture table. Wait for approval before stills.
+9. Run stills, then the full render loop (reshoot, soundtrack, finish, video_qa). Never weaken a check.
+10. The result must feel directed: motivated cameras, readable faces, depth from rim/emission/secondary motion, and intentional animation.
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
@@ -26,7 +38,7 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff; does it make sense: who is where and why, who has the thing. `--shape`, `--places`, `--tell` |
 | `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
 | `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |
-| `tools/director_rules.py` | **safe enforcement helper**: loads camera grammar, materials, and animation notes; suggests cameras and production notes. Import and call when choosing cameras. Does not change existing behavior until used. |
+| `tools/director_rules.py` | **safe enforcement helper**: loads camera grammar, materials, and animation notes; suggests cameras and production notes. Import and call when choosing cameras. |
 | `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame|shake|close|away|lens` must exit 3 |
 | `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
 | `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
@@ -54,7 +66,7 @@ Director (`tools/attention.py` / `tools/tell.py`) must:
 - Every picture declares a camera intent. Hidden face is always a BLOCK.
 - Same-view consecutive pictures are reshot. Captions never cross faces.
 
-Safe helper available: `from director_rules import suggest_camera, production_note`. Call it when a picture has no explicit camera. See `HANDOFF.md` for usage.
+Safe helper available: `from director_rules import suggest_camera, production_note`. Call it when a picture has no explicit camera.
 
 ## Materials, lighting, and 3D-ness (see `library/materials.json`)
 Push the engine toward cinematic surfaces:
