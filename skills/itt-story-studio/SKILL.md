@@ -8,7 +8,7 @@ description: Plan and render Roblox-style vertical story scenes on the third-par
 
 Engine is NOT in this repo (third-party, licence unknown, ~100 MB). Get it from the Drive zip, `npm ci --ignore-scripts`
 in `render/`, set `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
-`engine_patches/` = my edited `wardrobe.ts garments.ts faces.ts hair.ts` (cloth depth, decal eyes, strand hair); copy the `.ts` files over `render/src/`, `resolve.mjs` over `render/`, `audio.mjs` over `sound/`.
+`engine_patches/` = every engine file this skill edits; `tools/make.py` copies each to its place (`.ts`/`.tsx` to `render/src/`, `.mjs` to `render/`, `audio.mjs` to `sound/`). What is done and left: `HANDOFF.md`.
 Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place needs ~60-90 s; run in background, don't pipe through a short timeout).
 
 ## Shared systems (change a rule here, never one film)
