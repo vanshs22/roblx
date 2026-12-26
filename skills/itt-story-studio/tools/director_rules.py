@@ -26,14 +26,16 @@ def suggest_camera(beat_type, has_partner=False, is_frozen=False):
     mapping = {
         'dialogue': 'over',
         'talk': 'over',
-        'emotion': 'face',
+        'emotion': 'dolly_in',
         'react': 'face',
         'reveal': 'reveal',
         'action': 'fist',
         'punch': 'fist',
         'opening': 'face',
-        'open': 'face',
+        'open': 'crane_down',
         'crowd': 'mid',
+        'walk': 'side_tracking',
+        'tracking': 'backward_tracking',
     }
     cam = mapping.get(beat_type, 'mid')
     intent = next((r for r in rules if beat_type in r.lower()), f'preferred {cam} for {beat_type}')
