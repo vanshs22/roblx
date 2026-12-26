@@ -34,45 +34,65 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `library/story_shapes.json` | five story skeletons |
 | `generators/castle.py` | throne room, castle gate, cottage; copy it to make a new place. A place file may carry `builds` (scenery) |
 | `library/craft.json` | the craft book: story, camera, edit, acting, sound and light words with a recipe for each |
-| `library/camera_rules.json` | **beat-to-camera mapping** (dialogue, emotion, action, frozen pair, opening). Director must prefer these. |
+| `library/camera_rules.json` | beat-to-camera mapping (dialogue, emotion, action, frozen pair, opening). Director must prefer these. |
+| `library/camera_grammar.json` | **full camera grammar**: movements, compounds, selection rules, framing. Director prefers or invents from this. |
+| `library/materials.json` | **PBR-like, emission, roughness, bloom, lighting presets** for more 3D cinematic look. |
+| `library/animation_notes.json` | secondary motion (hair/cloak/tassel), hit-stop, anticipation, per-frame rules. |
 | `CHARACTER_TIER.md` | target character recipes (layered hair, expanded cloak, accessories, face shapes). Use for heroes/villains. |
+| `PRODUCTION_CHECKLIST.md` | **mandatory per-frame checklist** (character, camera, materials, animation, continuity). Director enforces it. |
 | `library/*.json` | shots, genres, props, looks, outfits, sounds |
 | `engine_patches/` | camera operator, moves, poses, light, speed |
 
-## Camera language (mandatory — see also `library/camera_rules.json`)
-These rules are mandatory for the director role. `tools/attention.py` and `tools/tell.py` must prefer or enforce them. They come from frame-by-frame review of the Drive reference set.
+## Camera language & grammar (mandatory)
+See `library/camera_rules.json` and the expanded `library/camera_grammar.json`.
 
-**Beat → preferred camera** (full table in `library/camera_rules.json`)
-- Dialogue / conversation: over-the-shoulder or short character-to-character swing. Both faces readable. Avoid pure wide.
-- Emotional reaction / "wait" / important line: push-in or hold on the face (`face`, `eye`, tight `over`).
-- Reveal: slow push or side angle.
-- Action / punch / impact: close (`fist`, `over`, `pov`) or dynamic low / slight dutch.
-- Frozen-time pair: **side or orbit** so faces are not hidden. Keep the outstretched arm clear.
-- Opening: start close or medium-close on the strangest thing. No wide daylight opening.
-- Crowd: medium or slight high that still reads foreground faces.
+Director (`tools/attention.py` / `tools/tell.py`) must:
+- Prefer the matching movement or compound from the grammar for the beat type.
+- If none is perfect, invent a simple justified move (short push + side) and record why.
+- Default frozen pairs to side or orbit so faces stay visible.
+- Every picture declares a camera intent. Hidden face is always a BLOCK.
+- Same-view consecutive pictures are reshot. Captions never cross faces.
 
-**Enforcement notes for tools**
-- When a line has no explicit camera, `tell.py` / `attention.py` should suggest or insert the preferred camera from the beat type above.
-- Frozen pairs default to side angle.
-- Every picture must have a justified camera word or explicit `camera` keys with `include` + `focus`.
-- A hidden face is always a BLOCK.
-- Same-view consecutive pictures are reshot.
-- Captions stay in the safe zone and never cross a face.
+## Materials, lighting, and 3D-ness (see `library/materials.json`)
+Push the engine toward cinematic surfaces:
+- Roughness / metalness intent on metal, cloth, stone, wood, skin.
+- Emission for lanterns, eyes, magic, clock faces, weapon glows.
+- Controlled bloom and rim lights (steel-blue on frozen, warm practical on night).
+- Procedural variation (noise, wear, dirt) on large surfaces where patches allow.
+- Lighting presets for night, frozen, and day that keep faces readable.
+
+## Animation thinking (see `library/animation_notes.json`)
+Every picture declares primary action + secondary motion:
+- Layered hair, cloak, tassel use loose/spring where possible.
+- Anticipation, hit-stop (on impact), and follow-through.
+- More mouth shapes and cheek-puff for emotion.
+- Crowd has subtle life. Frozen pose carries until resume.
+
+## Per-frame production checklist (mandatory — see `PRODUCTION_CHECKLIST.md`)
+Before any still or render, every picture must answer:
+1. Characters: pose, expression, gaze, hands, primary action.
+2. Camera: intent, framing, movement, why (from grammar or invented).
+3. Background & objects: layers, practical lights, prop interaction, emission.
+4. Materials & lighting: roughness/metalness, emission sources, rim.
+5. 3D-ness: what gives depth (occlusion, rim, emission, secondary motion).
+6. Animation: primary + secondary + timing notes.
+7. Continuity: what carries from the previous picture.
+
+A picture that cannot answer these is rejected. Record a short production note per picture.
 
 ## Character style tier (target — see `CHARACTER_TIER.md`)
-The reference videos stay mostly classic blocky Roblox. The desired look requires a higher tier:
 - Keep neck proportions locked.
 - Layered hair (volume + flow strands) that can use loose/spring parts.
-- Cloaks: collar + side falls + back drape + optional embroidery/tassel (extend verified cloak rules).
-- Accessories (brooch, belt, lantern, weapon) must sit correctly and pass the fit gate.
-- Face: simple readable eyes/mouth + more emotion shapes (cheek-puff, additional mouths). Face-brightness gate still needed.
+- Cloaks: collar + side falls + back drape + optional embroidery/tassel.
+- Accessories must sit correctly and pass the fit gate.
+- Face: readable eyes/mouth + more emotion shapes. Face-brightness gate still needed.
 - Turnaround + fit gates must pass for any hero/villain before story stills.
 
 ## The six steps of every film, in this order
-1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply the camera language rules (and `library/camera_rules.json`) when drafting the picture table.
-2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier (`CHARACTER_TIER.md`) for protagonists and antagonists.
-3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher.
-4. **Full render.** Shots 1.0 to 3.2 s. Camera words: `side over shoulder fist face eye hero low reveal silhouette dutch pov feet top down back`. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
+1. **Story lock.** Pick an arc in `library/story_shapes.json`. Write one visible event per sentence; cut sentences that only explain. Show the user the hook and the picture table before any drawing. Apply camera grammar and the production checklist when drafting the picture table.
+2. **Cast sheet.** Start from `library/cast10.json`; `python3 tools/cast_sheet.py <engine> sheet.jpg <roster>`; look at it. Prefer the higher character tier for protagonists and antagonists.
+3. **Stills.** `tools/make.py <story> --stills`; `tools/watch.py` for the blind watcher. Every still must satisfy the production checklist.
+4. **Full render.** Shots 1.0 to 3.2 s. Camera words from the grammar. A line's `"cut": "rew"` is the tape-rewind opening; `"card": {"title": .., "rows": [..]}` is a rank or scan card.
 5. **Sound and captions.** `tools/soundtrack.py`, then `tools/finish.py`; `"caption_style": "cinematic"` for the gold serif.
 6. **Checks.** `tools/gate.py`, `tools/video_qa.py`, `tools/compare.py`. Fix the story or the skill; never bypass a fault.
 
@@ -111,7 +131,7 @@ Failure that created these: props were built blind from numbers, judged from ONE
 - Sword grip: put the grip centre at the hand origin, blade along the grip axis, guard 0.3 wide. Tilt by baking turn into parts.
 
 ## 1. Read the story first (before any JSON)
-Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md` and `CHARACTER_TIER.md`.
+Write the costume checklist per role, then the place layers, then the camera. See `docs/CHARACTER_DESIGN_PLANNING.md`, `CHARACTER_TIER.md`, and `PRODUCTION_CHECKLIST.md`.
 
 ## 2. Worn builds - hard-won rules
 - Part `at` inside a build is BUILD space; do NOT use `on` between parts of one build (children landed far off). One flat parts list, `"ground": false`.
