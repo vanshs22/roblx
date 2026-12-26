@@ -1,0 +1,42 @@
+{
+  "_comment": "Expanded camera grammar for movie-like production. Director (attention.py / tell.py) must prefer or invent from this list. Every picture needs a justified intent.",
+  "movements": {
+    "push_in": {"use": "emotion, reveal, important line", "notes": "Slow push on face or subject."},
+    "pull_out": {"use": "reveal context after close", "notes": "Use sparingly."},
+    "orbit": {"use": "walking around frozen figure, dramatic moment", "notes": "Keep faces readable; clear of outstretched arms."},
+    "arc": {"use": "character-to-character transition", "notes": "Short swing between speakers."},
+    "ots": {"use": "dialogue", "notes": "Over-the-shoulder. Both faces readable."},
+    "shoulder": {"use": "dialogue, over", "notes": "Alias for OTS family."},
+    "side": {"use": "frozen pair, profile, action", "notes": "Default for frozen pairs so faces are not hidden."},
+    "profile": {"use": "tension, two people facing", "notes": "Readable profiles."},
+    "low": {"use": "action, power, impact", "notes": "Dynamic low angle."},
+    "high": {"use": "crowd, looking down on fallen", "notes": "Keep foreground faces readable."},
+    "dutch": {"use": "unease, action", "notes": "Slight tilt only."},
+    "pov": {"use": "impact, what a character sees", "notes": "Close and motivated."},
+    "fist": {"use": "punch, impact", "notes": "Close on the deed."},
+    "face": {"use": "emotion, reaction", "notes": "Tight on face."},
+    "eye": {"use": "intense emotion", "notes": "Very tight."},
+    "reveal": {"use": "twist, reveal", "notes": "Slow push or side."},
+    "tracking": {"use": "following a walk", "notes": "Keep subject framed."},
+    "handheld": {"use": "urgency", "notes": "Subtle, not shaky mess."}
+  },
+  "compounds": {
+    "push_and_orbit": {"use": "dramatic frozen or emotional moment"},
+    "character_swing": {"use": "dialogue between two people", "notes": "Short arc or cut from one OTS to the reverse."},
+    "side_frozen": {"use": "time_stop pair", "notes": "Mandatory side or orbit so faces stay visible."}
+  },
+  "selection_rules": [
+    "Dialogue → ots / shoulder / short character_swing. Avoid wide.",
+    "Emotion / wait / important line → push_in / face / eye.",
+    "Action / punch → fist / over / pov / low.",
+    "Frozen pair → side or orbit (mandatory).",
+    "Opening → close or medium-close on the strangest thing. No wide daylight first shot.",
+    "If no exact match, invent a simple justified move (short push + side) and record the reason.",
+    "Every picture must declare camera intent. Hidden face is always a BLOCK."
+  ],
+  "framing": {
+    "safe_zone": "captions at 0.645 height, never cross faces",
+    "headroom": "keep head in frame on OTS and close shots",
+    "lead_room": "space in the direction of gaze or movement"
+  }
+}
