@@ -1,0 +1,102 @@
+{
+  "title": "Acceptance full",
+  "form": "underdog",
+  "genre": "fantasy",
+  "tone": "movie / cinematic with anime potential",
+  "joke": "the small flame stops the big fist",
+  "sign": "flame does not move",
+  "twist": "blowing sideways freezes time",
+  "feeling": "mocked then powerful",
+  "script_lock": {
+    "hooks": [
+      "My candle would not flicker, and that was about to ruin Rook.",
+      "Everyone else got a lantern. I got a stub of wax.",
+      "The flame stood still while the wind tore my papers."
+    ],
+    "chosen": "My candle would not flicker, and that was about to ruin Rook.",
+    "want": "keep the candle and prove it is not worthless",
+    "obstacle": "Rook and the crowd mock and attack",
+    "payoff": "the flame stops time and the hero walks free",
+    "emotional_turns": ["mocked", "determined", "powerful", "uneasy"]
+  },
+  "look_decision": {
+    "lighting_key": "night practical",
+    "color_grade": "warm practicals with cool rim on freeze",
+    "material_emphasis": "cloth cloak, metal lantern, wax candle",
+    "depth": "rim + practical lantern + layered street"
+  },
+  "character_tier": "higher (layered hair, cloak with tassel, expressive face)",
+  "narrator": {"kokoro": "am_puck", "pitch": 1.05, "pace": 0.96},
+  "cast": {"kael": {"look": "kael"}, "rook": {"look": "rook"}},
+  "hold": 0.8,
+  "black": 0.5,
+  "lines": [
+    {
+      "step": "open",
+      "say": "My candle would not flicker, and that was about to ruin Rook.",
+      "must": "close on boy with candle at night",
+      "pictures": [
+        {
+          "in": "lane night",
+          "see": "face kael side:15",
+          "camera_intent": "opening close",
+          "camera_plan": {"style": "short push", "why": "strangest thing first"},
+          "who": {"kael": {"do": ["look camera"], "feel": ["calm"]}},
+          "things": [{"thing": "candle", "name": "candle", "held_by": "kael"}],
+          "production_note": "Higher tier character. Candle emission. Faces readable."
+        }
+      ]
+    },
+    {
+      "step": "dialogue",
+      "say": "Rook laughed and swung at my face.",
+      "must": "character-to-character then close on the punch",
+      "pictures": [
+        {
+          "in": "lane night",
+          "see": "over kael to=rook",
+          "camera_intent": "dialogue OTS",
+          "camera_plan": {"style": "short swing", "why": "character-to-character"},
+          "who": {
+            "kael": {"do": ["look rook"], "feel": ["flat"]},
+            "rook": {"do": ["point kael"], "feel": ["smug"]}
+          },
+          "things": [{"thing": "candle", "name": "candle", "held_by": "kael"}],
+          "production_note": "OTS, both faces readable. Flowing short swing."
+        },
+        {
+          "in": "lane night",
+          "see": "fist rook to=kael",
+          "camera_intent": "action close",
+          "camera_plan": {"style": "hard cut", "why": "deed must read"},
+          "who": {
+            "rook": {"do": ["punch"], "feel": ["angry"]},
+            "kael": {"feel": ["surprised"]}
+          },
+          "things": [{"thing": "candle", "name": "candle", "held_by": "kael"}],
+          "production_note": "Hard cut to close. Secondary motion on cloak."
+        }
+      ]
+    },
+    {
+      "step": "reveal",
+      "say": "I blew the flame sideways and everything stopped.",
+      "must": "side angle on frozen pair so faces stay visible",
+      "pictures": [
+        {
+          "in": "lane night",
+          "see": "side rook kael",
+          "camera_intent": "frozen_pair side",
+          "camera_plan": {"style": "side hold", "why": "faces visible"},
+          "who": {
+            "rook": {"do": ["punch"], "feel": ["angry"]},
+            "kael": {"feel": ["calm"]}
+          },
+          "things": [{"thing": "candle", "name": "candle", "held_by": "kael"}],
+          "fx": [{"effect": "time_stop", "on": "rook", "from": 0, "to": "end"}],
+          "production_note": "Mandatory side. Blue rim. Candle emission. Silence before this beat."
+        }
+      ]
+    }
+  ]
+}
