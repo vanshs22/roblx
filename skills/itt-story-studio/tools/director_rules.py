@@ -43,27 +43,39 @@ def suggest_camera(beat_type, has_partner=False, is_frozen=False):
 
 def plan_camera(beat_type, is_frozen=False, is_dialogue=False, is_action=False):
     """Planning pass: decide flowing camera or cut, movement, and why.
-    Call this while drafting the story, before writing the picture."""
+    Call this while drafting the story, before writing the picture.
+    Flowing camera moves toward the subject or what is being talked about. Motion must be smooth."""
     cam, intent = suggest_camera(beat_type, is_frozen=is_frozen)
     if is_frozen:
-        return {'camera': 'side', 'style': 'cut or short orbit', 'why': 'faces must stay visible on frozen pair'}
+        return {'camera': 'side', 'style': 'smooth short orbit or hold', 'why': 'faces must stay visible on frozen pair', 'motion': 'smooth'}
     if is_dialogue:
-        return {'camera': 'over', 'style': 'short character swing or OTS cut', 'why': 'character-to-character, both faces readable'}
+        return {'camera': 'over', 'style': 'smooth short character swing or OTS', 'why': 'moves to the speaker or what is talked about', 'motion': 'smooth'}
     if is_action:
-        return {'camera': 'fist', 'style': 'hard cut to close', 'why': 'deed must read clearly'}
+        return {'camera': 'fist', 'style': 'hard cut to close', 'why': 'deed must read clearly', 'motion': 'cut'}
     if beat_type in ('emotion', 'reveal', 'react'):
-        return {'camera': cam, 'style': 'flowing push or dolly', 'why': 'hold and push on the feeling'}
-    return {'camera': cam, 'style': 'motivated cut or short move', 'why': intent}
+        return {'camera': cam, 'style': 'smooth flowing push or dolly toward the face', 'why': 'hold and push on the feeling', 'motion': 'smooth'}
+    return {'camera': cam, 'style': 'smooth motivated move toward subject', 'why': intent, 'motion': 'smooth'}
 
 def continuous_or_cut(beat_type, is_action=False, is_emotion=False):
-    """When to use continuous movement vs hard cut."""
+    """When to use continuous movement vs hard cut. Flowing motion is smooth and follows the subject."""
     if is_action:
         return 'hard cut', 'impact reads better as a cut to close'
     if is_emotion or beat_type in ('reveal', 'emotion'):
-        return 'flowing', 'push or hold keeps the feeling'
+        return 'flowing smooth', 'push or hold keeps the feeling and moves toward the face'
     if beat_type == 'dialogue':
-        return 'short swing or motivated cut', 'character-to-character'
-    return 'motivated cut', 'change only when attention moves'
+        return 'smooth short swing', 'moves to the speaker or what is talked about'
+    return 'smooth motivated move', 'camera follows attention; stays still only when the moment needs a hold'
+
+def look_decision(tone='cinematic'):
+    """Suggest a look decision from materials."""
+    m = load_materials()
+    presets = m.get('lighting_presets', {})
+    key = 'night' if 'night' in tone or 'haunted' in tone else 'day'
+    if 'anime' in tone or 'fight' in tone:
+        key = 'anime_fight'
+    if 'haunted' in tone or 'dark' in tone:
+        key = 'haunted'
+    return {'lighting_key': key, 'preset': presets.get(key, {}), 'notes': m.get('look', {})}
 
 def material_note(surface='cloth', emission=None):
     m = load_materials()
@@ -83,4 +95,4 @@ def animation_note(has_cloak=False, has_hair=False, is_impact=False):
 def production_note(beat_type, is_frozen=False, has_partner=False):
     """Short production note for a picture."""
     plan = plan_camera(beat_type, is_frozen=is_frozen)
-    return f"camera: {plan['camera']} ({plan['style']}). why: {plan['why']}. secondary: hair/cloak if present. faces readable."
+    return f"camera: {plan['camera']} ({plan['style']}). why: {plan['why']}. motion: {plan.get('motion', 'smooth')}. secondary: hair/cloak if present. faces readable."
