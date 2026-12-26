@@ -1,0 +1,43 @@
+{
+  "_comment": "Mandatory beat-to-camera rules derived from reference analysis. tools/attention.py and tools/tell.py should prefer or enforce these. Every picture must justify its camera.",
+  "beats": {
+    "dialogue": {
+      "preferred": ["over", "shoulder", "side"],
+      "avoid": ["wide", "far"],
+      "notes": "Character-to-character swing or OTS. Both faces readable. Short cuts between speakers."
+    },
+    "emotion": {
+      "preferred": ["face", "eye", "over"],
+      "avoid": ["wide"],
+      "notes": "Push-in or hold on the reacting face."
+    },
+    "reveal": {
+      "preferred": ["reveal", "face", "over", "side"],
+      "notes": "Slow push or side angle so the reveal is readable."
+    },
+    "action": {
+      "preferred": ["fist", "over", "pov", "low", "dutch"],
+      "notes": "Close on the deed. Dynamic angle ok. Keep impact readable."
+    },
+    "frozen_pair": {
+      "preferred": ["side", "orbit"],
+      "avoid": ["back"],
+      "notes": "Film frozen pairs from the side so faces are not hidden. Keep outstretched arm clear."
+    },
+    "opening": {
+      "preferred": ["face", "over", "close"],
+      "avoid": ["wide"],
+      "notes": "Start close or medium-close on the strangest thing. No wide daylight opening."
+    },
+    "crowd": {
+      "preferred": ["medium", "high"],
+      "notes": "Foreground faces still readable. Never lose the hero."
+    }
+  },
+  "hard": [
+    "hidden face is always a BLOCK",
+    "same-view consecutive pictures must be reshot",
+    "captions never cross a face",
+    "every picture needs a justified camera word or include+focus"
+  ]
+}
