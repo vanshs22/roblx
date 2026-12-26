@@ -1,4 +1,4 @@
-# Handoff, 2026-12-26 (skill is now self-contained for topic → cinematic video)
+# Handoff, 2026-12-26 (expanded camera grammar)
 
 ## What we were doing
 Making `itt-story-studio` complete enough that any AI given only this skill + a topic can produce a high-quality, directed cinematic vertical short.
@@ -7,10 +7,9 @@ Making `itt-story-studio` complete enough that any AI given only this skill + a 
 - Full camera grammar, materials/emission, animation notes, and mandatory per-frame production checklist.
 - Character tier guidance (neck locked).
 - Acceptance test story (`stories/acceptance_test.json`).
-- Safe enforcement helper (`tools/director_rules.py`) that suggests cameras and production notes without breaking existing code.
-- **SKILL.md now starts with a clear "How to use this skill with only a topic" section.** It forces the AI to read the supporting files, apply the checklist to every picture, prefer grammar cameras, use materials and secondary motion, prefer the higher character tier, and run the full render loop with no weakened checks.
-
-An AI following the skill end-to-end now has explicit instructions to act as a full director/animator/producer and deliver a movie-like result from a topic alone.
+- Safe enforcement helper (`tools/director_rules.py`).
+- SKILL.md opening section that forces full director process from topic alone.
+- **Camera grammar expanded** with additional cinematic moves: `vertical_arc`, `backward_tracking`, `crane_down`, `backward_orbit`, `dolly_in`, `fpv`, `360_arc`, `selfie`, `tilt`, `side_tracking`, `drone`, plus compounds `crane_to_face` and `tracking_to_ots`. Selection rules updated. Helper mapping updated.
 
 ## Still required for maximum reliability (optional next layer)
 1. Wire `director_rules.py` calls into the camera-selection points of `attention.py` and `tell.py` (after testing with the engine).
@@ -20,7 +19,7 @@ An AI following the skill end-to-end now has explicit instructions to act as a f
 
 ## To continue
 Engine is external. Unzip, `npm ci --ignore-scripts` in `render/`, then `tools/make.py`.
-Give any AI this skill folder + a topic. It must follow the new opening section and the production checklist.
+Give any AI this skill folder + a topic. It must follow the opening section and the production checklist.
 Never weaken a check.
 
-The skill is now the complete package for topic-to-cinematic-video.
+The skill is now the complete package for topic-to-cinematic-video, with an expanded camera grammar.
