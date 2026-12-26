@@ -112,6 +112,15 @@ Layers, front to back: (1) ground surface + 2-3 colour patches + path; (2) foreg
 - `generators/phases.py <engine>`: interaction film (`film1`, storyboard in `projects/film1`) and 16-test benchmark (`bench1`, report `docs/VISUAL_BENCHMARK_REPORT.md`).
 - Off Windows copy `engine_patches/audio.mjs` over `sound/audio.mjs` (system ffmpeg), otherwise video has no sound and no checks.
 
+## GPU render on Colab (optional)
+This machine has no GPU. A Colab notebook renders jobs from the Drive folder `itt_jobs`. Not yet run on Colab: trust it only after `log.txt` shows the GPU check passing.
+1. Once: put `colab/itt_gpu.ipynb` in `itt_jobs`. The user opens it, picks a GPU runtime, Run all, allows Drive.
+2. Make the sound here (`soundtrack.py`), then `python3 -I tools/colab.py <engine> <project> <name> --sound mix.wav -o job.tar.gz`.
+3. The Drive connector takes about 7 MB a file: `split -n 5 -d job.tar.gz part`, upload as `job.tar.gz.p1of5` to `p5of5`.
+4. Results: `itt_jobs/out/<job>/` (`video.mp4`, `log.txt`, `done.txt`, checks). The GPU is released after 15 idle minutes.
+- A job is code that runs with the user's Drive mounted: the folder stays private, never shared.
+- The engine is third-party: a job goes only to the owner's Drive, never into the repository.
+
 ## Not verified
 Licence of the engine unknown. Cloche sits high on the bun; helm still slightly mushroom; sword blade thin.
 

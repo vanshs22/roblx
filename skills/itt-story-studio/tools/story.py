@@ -161,4 +161,6 @@ if __name__ == '__main__':
     odd('doing in the castle_gate', scenes={**hall['scenes'], 'g': {'place': 'castle_gate', 'time': 'noon'}}, scene='g', how='he goes down himself'); odd('mixes two worlds', scenes={**hall['scenes'], 'g': {'place': 'living_room', 'time': 'noon'}}, scene='g')
     odd('outside the castle_gate', scenes={**hall['scenes'], 'g': {'place': 'castle_gate', 'time': 'noon', 'spots': {'a': [9, 0]}}}); odd('Say how and why', scene='g'); odd('a moment ago', scene='g', how='he goes down himself now'); odd('jumps from a to m', prop={'duck': 'm'}); odd('holds nothing', do={'m': ['give a']}); odd('narrator says', say=['narrator', 'x'])
     bad('does nothing in the turn', **{**hall, 'hero': 'm', 'beats': run}); bad('where did', **{**hall, 'beats': [{k: v for k, v in x.items() if k != 'prop'} for x in run[:4]] + [{**run[4], 'prop': {'duck': 'a'}}] + run[5:]})
-    assert all([x['part'] for x in v['steps']] == PARTS for v in SHAPES.values()); assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')
+    ARCS = {'rank_reversal', 'chaos_first', 'lose_learn_rematch'}   # arcs with their own step names
+    assert all([x['part'] for x in v['steps']] == PARTS for k, v in SHAPES.items() if k not in ARCS)
+    assert all(len(v['steps']) >= 5 and all({'part', 'where', 'shows', 'asks'} <= set(x) for x in v['steps']) for v in SHAPES.values()); assert len(GENRES) == 17 and max(tension(good)) == tension(good)[5]; print('selftest ok')
