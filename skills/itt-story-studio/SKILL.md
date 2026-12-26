@@ -26,6 +26,7 @@ Render: `node render/short.mjs <project> --name N --stills 0.5` (a big place nee
 | `tools/story.py` | is it a story: genre, wants, causes, feelings, payoff; does it make sense: who is where and why, who has the thing. `--shape`, `--places`, `--tell` |
 | `tools/play.py` | performance: who stands where, acts, props, owners, feelings; one timeline per scene |
 | `tools/attention.py` | director: what the viewer needs to see now, from where, when to cut |
+| `tools/director_rules.py` | **safe enforcement helper**: loads camera grammar, materials, and animation notes; suggests cameras and production notes. Import and call when choosing cameras. Does not change existing behavior until used. |
 | `tools/motion.mjs` | animation audit without rendering; also lists every contact for the sound. `--break detach|slide|pop|cut|face|frame|shake|close|away|lens` must exit 3 |
 | `tools/soundtrack.py`, `music.py`, `openverse.py` | sound |
 | `tools/finish.py`, `video_qa.py`, `bench.mjs` | edit, check of the finished file, time per render stage |
@@ -52,6 +53,8 @@ Director (`tools/attention.py` / `tools/tell.py`) must:
 - Default frozen pairs to side or orbit so faces stay visible.
 - Every picture declares a camera intent. Hidden face is always a BLOCK.
 - Same-view consecutive pictures are reshot. Captions never cross faces.
+
+Safe helper available: `from director_rules import suggest_camera, production_note`. Call it when a picture has no explicit camera. See `HANDOFF.md` for usage.
 
 ## Materials, lighting, and 3D-ness (see `library/materials.json`)
 Push the engine toward cinematic surfaces:
