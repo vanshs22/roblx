@@ -1,0 +1,21 @@
+{
+  "_comment": "High-class animation rules. Every picture must declare primary action + secondary motion.",
+  "secondary": {
+    "hair": "layered + loose/spring so it has weight",
+    "cloak": "collar + side falls + back drape + optional tassel; spring if possible",
+    "tassel": "loose part that moves with the body",
+    "lantern": "slight swing if carried"
+  },
+  "timing": {
+    "hit_stop": "short pause on punch/impact (still to implement in patches)",
+    "anticipation": "small wind-up before big action",
+    "follow_through": "arms, hair, cloak continue after the hit"
+  },
+  "face": {
+    "mouth_shapes": "add more variants + cheek-puff for emotion",
+    "eye": "readable; glow only when story demands"
+  },
+  "crowd": "subtle shifts, not frozen statues",
+  "continuity": "frozen pose carries until resume; walker starts clear of fist",
+  "per_frame_rule": "For every picture declare: who does what, secondary motion, prop interaction, background life, material/lighting notes."
+}
